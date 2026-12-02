@@ -83,6 +83,8 @@ Si una dependencia cambia un payload, corregir un único borde y comprobarlo con
 
 `scripts/runtimes/cli.ts` decide y aplica las versiones: `plan` (cuarentena de 3 días, Pi y puente por el peer, Claude Code por `stable`, CodeGraph con el `digest` de su release), `apply` (`runtime.json`, lockfiles regenerados con `bun install --lockfile-only`, `VERSION`, bootstrap de `install.sh` y notas), `next-version` y `guard`. Ein usa los mismos comandos para una subida a mano.
 
+Las notas de una versión de mantenimiento resumen las novedades de cada programa que sube, sin modelo y sin coste: `apply --version` lee el changelog de Pi (jsDelivr), los del puente y Claude Code (raw de GitHub) y las releases de CodeGraph, y de las versiones posteriores a la fijada hasta la nueva toma hasta seis entradas, primero lo añadido y después lo corregido, con la cuenta de lo que queda fuera y el enlace a las notas oficiales. Si una fuente falla, la sección deja solo el enlace. Al final van la marca `<!-- n_ein-release {"code":"<versión>"} -->`, con la versión de n_ein cuyo código lleva (la heredada de la base, o la base si fue una release normal), que el launcher usa para distinguir una versión que solo sube programas base.
+
 `.github/workflows/runtimes.yml` corre cada día y a demanda:
 
 1. Lee los issues con la etiqueta `runtimes` (bloqueos y revisiones) y toma el último tag publicado de la preview.
@@ -94,7 +96,7 @@ Un puente con líneas de red nuevas respecto al actual no entra: el vigía abre 
 
 La PR a main debe integrarse antes de la siguiente release normal: `release.yml` compara los runtimes con el tag anterior y falla si alguno baja. Crearla exige el ajuste del repositorio que deja a Actions abrir PR. Si la matriz falló por la infraestructura de GitHub, cerrar el issue de bloqueo desbloquea esas versiones.
 
-En la máquina, el launcher dice qué runtimes trae la versión nueva y enseña en Sistema lo que el vigía no publicó; `setup` revierte una actualización que no pasa `doctor` y después limpia runtimes sin uso y backups antiguos ([distribución](11-distribucion.md#instalación)).
+En la máquina, el launcher dice qué runtimes trae la versión nueva (de qué versión a cuál, y si solo sube programas base), enseña sus novedades con `n` y en Sistema lo que el vigía no publicó; `setup` revierte una actualización que no pasa `doctor` y después limpia runtimes sin uso y backups antiguos ([distribución](11-distribucion.md#instalación)).
 
 ## Fuera de alcance inicial
 

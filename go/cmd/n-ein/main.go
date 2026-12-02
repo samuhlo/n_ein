@@ -2,6 +2,7 @@
 package main
 
 import (
+	"bufio"
 	"flag"
 	"fmt"
 	"os"
@@ -143,6 +144,16 @@ func run(args []string) error {
 		if err := cmd.Run(); err != nil {
 			return fmt.Errorf("vuelta atrás: %w", err)
 		}
+		launcher := filepath.Join(packageRoot, "bin", "n-ein")
+		return syscall.Exec(launcher, append([]string{launcher}, args...), os.Environ())
+	}
+	if selected.launch == "notes" {
+		painter := brand.ForWriter(os.Stdout)
+		fmt.Fprintln(os.Stdout)
+		printNotes(os.Stdout, painter, selected.notes, releaseNotes)
+		// Las notas quedan en el terminal; la portada vuelve cuando se han leído.
+		fmt.Fprintf(os.Stdout, "\n  %s ", painter.Fg(brand.Faint, "enter vuelve a la portada"))
+		_, _ = bufio.NewReader(os.Stdin).ReadString('\n')
 		launcher := filepath.Join(packageRoot, "bin", "n-ein")
 		return syscall.Exec(launcher, append([]string{launcher}, args...), os.Environ())
 	}

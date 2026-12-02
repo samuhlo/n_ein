@@ -43,11 +43,14 @@ type uiModel struct {
 	started time.Time
 	now     time.Time
 	intro   bool
-	// update es la versión nueva del canal, cuando la hay, y brings los runtimes que cambia.
+	// update es la versión nueva del canal, cuando la hay, y brings los runtimes que cambia;
+	// maintenance, que solo cambia programas base, y notes, las versiones cuyas novedades se enseñan con n.
 	// noticeAt marca cuándo se vio el aviso por primera vez: el parpadeo cuenta desde ahí.
-	update   string
-	brings   string
-	noticeAt time.Time
+	update      string
+	brings      string
+	maintenance bool
+	notes       []string
+	noticeAt    time.Time
 }
 
 func newUIModel(state appState, view int, intro bool) uiModel {
@@ -138,12 +141,12 @@ func (m uiModel) Update(message tea.Msg) (tea.Model, tea.Cmd) {
 			return m, nil
 		}
 		ticking := m.intro
-		m.update = msg.version
+		m.update, m.maintenance, m.notes = msg.version, msg.maintenance, msg.versions
 		m.brings = strings.Join(runtimeChanges(m.state.home.runtimes, msg.runtimes), " · ")
 		m.state = withUpdate(m.state, msg)
 		// El foco sigue en lo que estaba: un enter por costumbre no debe actualizar.
 		if m.view == homeView {
-			m.row++
+			m.row += 2
 		}
 		if ticking {
 			return m, nil
@@ -237,7 +240,7 @@ func (m uiModel) View() tea.View {
 	if m.intro {
 		elapsed = m.now.Sub(m.started).Seconds()
 	}
-	frame := screen{width: m.width, height: m.height, elapsed: elapsed, update: m.update, brings: m.brings, blinkOff: !blink(m.now.Sub(m.noticeAt).Seconds())}
+	frame := screen{width: m.width, height: m.height, elapsed: elapsed, update: m.update, brings: m.brings, maintenance: m.maintenance, blinkOff: !blink(m.now.Sub(m.noticeAt).Seconds())}
 	view := tea.NewView(render(m.state, m.view, m.row, m.filter, m.focus, painter, frame))
 	view.AltScreen = true
 	if painter.Color {
@@ -248,12 +251,13 @@ func (m uiModel) View() tea.View {
 
 // screen es lo que la pintura necesita del terminal; ancho 0 significa salida sin TTY.
 type screen struct {
-	width    int
-	height   int
-	elapsed  float64
-	update   string // versión nueva, si la hay
-	brings   string // runtimes que cambia la versión nueva: «Pi 1.5.2 · Claude Code 2.1.311»
-	blinkOff bool   // el aviso está en la parte apagada de su parpadeo
+	width       int
+	height      int
+	elapsed     float64
+	update      string // versión nueva, si la hay
+	brings      string // runtimes que cambia la versión nueva: «Pi 1.5.1 → 1.5.2 · Claude Code 2.1.311»
+	maintenance bool   // la versión nueva solo sube programas base
+	blinkOff    bool   // el aviso está en la parte apagada de su parpadeo
 }
 
 func (s screen) total() int {
@@ -295,6 +299,26 @@ func clip(text string, room int) string {
 	return string(runes[:room-1]) + "…"
 }
 
+// wrapParts junta las partes en líneas de como mucho width columnas sin partir ninguna; la que no cabe sola se recorta.
+func wrapParts(parts []string, sep string, width int) []string {
+	var lines []string
+	current := ""
+	for _, part := range parts {
+		if current != "" && visibleWidth(current+sep+part) <= width {
+			current += sep + part
+			continue
+		}
+		if current != "" {
+			lines = append(lines, current)
+		}
+		current = clip(part, width)
+	}
+	if current != "" {
+		lines = append(lines, current)
+	}
+	return lines
+}
+
 func center(text string, total int) string {
 	return strings.Repeat(" ", max(0, (total-visibleWidth(text))/2)) + text
 }
@@ -329,14 +353,44 @@ func renderHome(state appState, selected int, p brand.Painter, s screen) string 
 		context := strings.Join([]string{home.name, home.branch, home.changes}, " · ")
 		b.WriteString(center(p.Fg(brand.Muted, clip(context, total-4)), total) + "\n\n")
 		// El aviso tiene su fila: al apagarse en el parpadeo deja el hueco y el menú no se mueve.
-		// Lo que trae queda fijo debajo, sin parpadear.
+		// Lo que trae queda fijo debajo, sin parpadear, partido en líneas que caben.
 		if s.update != "" {
+			// En una pantalla estrecha, «solo programas base» baja a la línea de lo que trae.
+			title := "▲ nueva versión " + s.update
+			kind := ""
+			if s.maintenance {
+				kind = "solo programas base"
+				if visibleWidth(title+" · "+kind) <= total-4 {
+					title, kind = title+" · "+kind, ""
+				}
+			}
+			keys := "u actualizar · n novedades"
+			inline := visibleWidth(title+" · "+keys) <= total-4
 			if !s.blinkOff {
-				b.WriteString(center(p.Bold(p.Fg(brand.Yellow, "▲ nueva versión "+s.update))+p.Fg(brand.Faint, " · u actualizar"), total))
+				head := p.Bold(p.Fg(brand.Yellow, title))
+				if inline {
+					head += p.Fg(brand.Faint, " · "+keys)
+				}
+				b.WriteString(center(head, total))
 			}
 			b.WriteString("\n")
+			var parts []string
 			if s.brings != "" {
-				b.WriteString(center(p.Fg(brand.Faint, clip("trae "+s.brings, total-4)), total) + "\n")
+				parts = strings.Split(s.brings, " · ")
+				if !s.maintenance {
+					parts[0] = "trae " + parts[0]
+				}
+			}
+			if kind != "" {
+				parts = append([]string{kind}, parts...)
+			}
+			if len(parts) > 0 {
+				for _, line := range wrapParts(parts, " · ", total-4) {
+					b.WriteString(center(p.Fg(brand.Muted, line), total) + "\n")
+				}
+			}
+			if !inline {
+				b.WriteString(center(p.Fg(brand.Faint, keys), total) + "\n")
 			}
 			b.WriteString("\n")
 		}

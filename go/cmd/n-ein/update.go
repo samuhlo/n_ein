@@ -2,6 +2,7 @@ package main
 
 import (
 	"encoding/json"
+	"fmt"
 	"io"
 	"net/http"
 	"os"
@@ -13,6 +14,7 @@ import (
 
 	tea "charm.land/bubbletea/v2"
 
+	"n_ein/internal/brand"
 	"n_ein/internal/layout"
 	"n_ein/internal/release"
 )
@@ -23,8 +25,9 @@ import (
 // nunca espera a la red. La respuesta se guarda unas horas porque la API de
 // GitHub sin token admite 60 consultas por hora y por IP. Con la versión se lee
 // su runtime.json para decir qué runtimes trae: el vigía de CI publica versiones
-// que solo suben Pi, el puente, Claude Code o CodeGraph. Sus issues abiertos dicen
-// qué versiones no publicó y por qué.
+// que solo suben Pi, el puente, Claude Code o CodeGraph, y la marca de sus notas
+// dice de qué versión es el código de n_ein. Sus issues abiertos dicen qué
+// versiones no publicó y por qué. Las notas se leen enteras solo al pedir novedades.
 // =============================================================================
 
 const updateCacheTTL = 6 * time.Hour
@@ -35,6 +38,10 @@ type updateFound struct {
 	version  string
 	runtimes map[string]string
 	pending  map[string]pendingRuntime
+	// maintenance: el código de n_ein es el instalado y solo cambian programas base.
+	maintenance bool
+	// versions: las publicadas después de la instalada, de la más nueva a la más vieja.
+	versions []string
 }
 
 // pendingRuntime es una versión que el vigía no publicó: rompe n_ein (blocked) o espera revisión (review).
@@ -46,6 +53,8 @@ type pendingRuntime struct {
 type updateCache struct {
 	Checked  time.Time                 `json:"checked"`
 	Latest   string                    `json:"latest"`
+	Versions []string                  `json:"versions,omitempty"`
+	Code     string                    `json:"code,omitempty"`
 	Runtimes map[string]string         `json:"runtimes,omitempty"`
 	Pending  map[string]pendingRuntime `json:"pending,omitempty"`
 }
@@ -74,26 +83,61 @@ func pinsFrom(data []byte) map[string]string {
 	return pins
 }
 
-// releaseRuntimes lee el runtime.json de una versión publicada, sin pasar por la API de GitHub.
-func releaseRuntimes(version string) map[string]string {
+// releaseFile lee un archivo de una versión publicada, sin pasar por la API de GitHub.
+func releaseFile(version, path string) ([]byte, bool) {
 	base := os.Getenv("N_EIN_RELEASE_RAW")
 	if base == "" {
 		base = "https://raw.githubusercontent.com/samuhlo/n_ein"
 	}
 	client := &http.Client{Timeout: 4 * time.Second}
-	response, err := client.Get(strings.TrimRight(base, "/") + "/v" + version + "/runtime.json")
+	response, err := client.Get(strings.TrimRight(base, "/") + "/v" + version + "/" + path)
 	if err != nil {
-		return nil
+		return nil, false
 	}
 	defer response.Body.Close()
 	if response.StatusCode != http.StatusOK {
-		return nil
+		return nil, false
 	}
 	data, err := io.ReadAll(io.LimitReader(response.Body, 1<<20))
-	if err != nil {
+	return data, err == nil
+}
+
+// releaseRuntimes lee el runtime.json de una versión publicada.
+func releaseRuntimes(version string) map[string]string {
+	data, ok := releaseFile(version, "runtime.json")
+	if !ok {
 		return nil
 	}
 	return pinsFrom(data)
+}
+
+// releaseNotes lee las notas de una versión publicada; "" si no están.
+func releaseNotes(version string) string {
+	data, ok := releaseFile(version, "docs/releases/"+version+".md")
+	if !ok {
+		return ""
+	}
+	return string(data)
+}
+
+var releaseMarker = regexp.MustCompile(`<!-- n_ein-release (\{.*?\}) -->`)
+
+// releaseCode es la versión de n_ein cuyo código lleva una release de mantenimiento; "" en las demás.
+func releaseCode(notes string) string {
+	match := releaseMarker.FindStringSubmatch(notes)
+	if match == nil {
+		return ""
+	}
+	var marker struct {
+		Code string `json:"code"`
+	}
+	if json.Unmarshal([]byte(match[1]), &marker) != nil {
+		return ""
+	}
+	if _, err := release.Parse(marker.Code); err != nil {
+		return ""
+	}
+	return marker.Code
 }
 
 // newerRelease devuelve la última versión del canal y sus runtimes si supera a la instalada (versión "" si no),
@@ -110,14 +154,18 @@ func newerRelease(channel, installed string, now time.Time) updateFound {
 	var cached updateCache
 	if data, err := os.ReadFile(cachePath); err != nil || json.Unmarshal(data, &cached) != nil || now.Sub(cached.Checked) >= updateCacheTTL {
 		client := release.Client{API: os.Getenv("N_EIN_RELEASE_API"), HTTP: &http.Client{Timeout: 4 * time.Second}}
-		chosen, err := client.Select(channel, "", runtime.GOOS+"-"+runtime.GOARCH)
-		if err != nil {
+		published, err := client.Candidates(channel, runtime.GOOS+"-"+runtime.GOARCH)
+		if err != nil || len(published) == 0 {
 			// Sin red o sin release no hay aviso; tampoco se guarda, para reintentar en la próxima apertura.
 			return updateFound{}
 		}
-		cached = updateCache{Checked: now, Latest: chosen.Version}
-		if next, err := release.Parse(chosen.Version); err == nil && next.Compare(current) > 0 {
-			cached.Runtimes = releaseRuntimes(chosen.Version)
+		cached = updateCache{Checked: now, Latest: published[0].Version}
+		for _, item := range published[:min(len(published), maxNotes)] {
+			cached.Versions = append(cached.Versions, item.Version)
+		}
+		if next, err := release.Parse(cached.Latest); err == nil && next.Compare(current) > 0 {
+			cached.Runtimes = releaseRuntimes(cached.Latest)
+			cached.Code = releaseCode(releaseNotes(cached.Latest))
 		}
 		if issues, err := client.OpenIssues("runtimes"); err == nil {
 			cached.Pending = pendingFrom(issues)
@@ -131,9 +179,25 @@ func newerRelease(channel, installed string, now time.Time) updateFound {
 	found := updateFound{pending: cached.Pending}
 	if next, err := release.Parse(cached.Latest); err == nil && next.Compare(current) > 0 {
 		found.version, found.runtimes = cached.Latest, cached.Runtimes
+		if code, err := release.Parse(cached.Code); err == nil && code.Compare(current) <= 0 {
+			found.maintenance = true
+		}
+		// Una caché anterior a la lista de versiones solo conoce la última.
+		versions := cached.Versions
+		if len(versions) == 0 {
+			versions = []string{cached.Latest}
+		}
+		for _, version := range versions {
+			if parsed, err := release.Parse(version); err == nil && parsed.Compare(current) > 0 {
+				found.versions = append(found.versions, version)
+			}
+		}
 	}
 	return found
 }
+
+// maxNotes: las novedades enseñan como mucho las notas de estas versiones, empezando por la más nueva.
+const maxNotes = 10
 
 func checkUpdate(channel, installed string) tea.Cmd {
 	return func() tea.Msg {
@@ -211,24 +275,30 @@ func withPending(state appState, pending map[string]pendingRuntime) appState {
 	return state
 }
 
-// runtimeChanges nombra los runtimes que la versión nueva cambia respecto a los instalados.
+// runtimeChanges nombra los runtimes que la versión nueva cambia respecto a los instalados, con la versión de origen.
 func runtimeChanges(local, remote map[string]string) []string {
 	var changes []string
 	for _, name := range runtimeOrder {
-		if version := remote[name]; version != "" && version != local[name] {
-			changes = append(changes, runtimeNames[name]+" "+version)
+		version := remote[name]
+		if version == "" || version == local[name] {
+			continue
 		}
+		if from := local[name]; from != "" {
+			version = from + " → " + version
+		}
+		changes = append(changes, runtimeNames[name]+" "+version)
 	}
 	return changes
 }
 
-// withUpdate pone «Actualizar» en cabeza del menú y lo anota en Sistema, con los runtimes que cambian.
+// withUpdate pone «Actualizar» y «Novedades» en cabeza del menú y lo anota en Sistema, con los runtimes que cambian.
 func withUpdate(state appState, found updateFound) appState {
 	version := found.version
 	item := menuItem{"Actualizar", "→ " + version, "u", "update"}
-	state.menu = append([]menuItem{item}, state.menu...)
+	notes := menuItem{"Novedades", "qué trae", "n", "notes"}
+	state.menu = append([]menuItem{item, notes}, state.menu...)
 	views := append([]panel(nil), state.views...)
-	homeRows := []row{{item.label, item.note, item.key, item.action}}
+	homeRows := []row{{item.label, item.note, item.key, item.action}, {notes.label, notes.note, notes.key, notes.action}}
 	views[homeView].rows = append(homeRows, views[homeView].rows...)
 	for i, panel := range views {
 		rows := append([]row(nil), panel.rows...)
@@ -250,6 +320,33 @@ func withUpdate(state appState, found updateFound) appState {
 	}
 	state.views = views
 	return state
+}
+
+// printNotes escribe las notas de cada versión, de la más nueva a la más vieja; sin ellas, el enlace a la release.
+func printNotes(out io.Writer, p brand.Painter, versions []string, read func(string) string) {
+	for index, version := range versions {
+		if index > 0 {
+			fmt.Fprintln(out)
+		}
+		notes := read(version)
+		if notes == "" {
+			fmt.Fprintf(out, "  %s\n\n  notas no disponibles: https://github.com/samuhlo/n_ein/releases/tag/v%s\n", p.Heading(index+1, "n_ein "+version), version)
+			continue
+		}
+		for _, line := range strings.Split(strings.TrimRight(notes, "\n"), "\n") {
+			switch {
+			case releaseMarker.MatchString(line):
+				continue
+			case strings.HasPrefix(line, "# "):
+				line = p.Heading(index+1, strings.TrimPrefix(line, "# "))
+			case strings.HasPrefix(line, "## "):
+				line = p.Bold(p.Fg(brand.Concrete, strings.TrimPrefix(line, "## ")))
+			case strings.HasPrefix(line, "### "):
+				line = p.Fg(brand.Yellow, strings.TrimPrefix(line, "### "))
+			}
+			fmt.Fprintln(out, strings.TrimRight("  "+line, " "))
+		}
+	}
 }
 
 // blinkSeconds es lo que dura el parpadeo; después el aviso queda fijo y la portada deja de redibujarse.

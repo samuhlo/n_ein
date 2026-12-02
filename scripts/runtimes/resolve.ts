@@ -25,6 +25,7 @@ export type GithubRelease = {
   prerelease: boolean;
   published_at: string | null;
   assets: { name: string; digest?: string | null }[];
+  body?: string | null;
 };
 export type Registry = { pi: Packument; claudeBridge: Packument; claude: Packument; codegraph: GithubRelease[] };
 
@@ -252,7 +253,94 @@ export function breakingChanges(changelog: string, from: string, to: string): st
   return notes;
 }
 
-export function releaseNotes(version: string, changes: Change[], piBreaking: string[]): string {
+// Dónde publica cada programa sus notas: el resumen siempre las enlaza.
+export const NOTES_LINK: Record<Name, string> = {
+  pi: "https://github.com/earendil-works/pi/blob/main/packages/coding-agent/CHANGELOG.md",
+  claudeBridge: "https://github.com/elidickinson/pi-claude-bridge/blob/main/CHANGELOG.md",
+  claude: "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md",
+  codegraph: "https://github.com/colbymchenry/codegraph/releases",
+};
+
+/** Novedades de un programa entre dos versiones; sin `items` cuando sus notas no se pudieron leer. */
+export type News = { name: Name; from: string; to: string; items: string[]; more: number };
+
+const NEWS_LIMIT = 6;
+// Lo nuevo va antes que lo corregido; los cambios incompatibles de Pi tienen su propia sección.
+const FIRST = /^(new features|highlights|features|added)$/;
+const LAST = /^(fixed|fixes|bug fixes)$/;
+
+function plain(markdown: string): string {
+  return markdown.replace(/\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/\*\*/g, "").replace(/\s+/g, " ").trim();
+}
+
+// Una entrada con título en negrita se resume en el título; las demás, en su primera frase.
+function headline(bullet: string): string {
+  const bold = /^\*\*(.+?)\*\*/.exec(bullet.trim());
+  const text = plain(bold ? bold[1] : bullet).replace(/[:.]$/, "");
+  const sentence = /^(.{1,200}?\.)(?:\s|$)/.exec(text)?.[1] ?? text;
+  return sentence.length > 200 ? `${sentence.slice(0, 199)}…` : sentence;
+}
+
+/** Entradas de un changelog en Markdown (`## versión` y `### sección`) posteriores a `from`, hasta `to`. */
+export function summarize(changelog: string, from: string, to: string, limit = NEWS_LIMIT): { items: string[]; more: number } {
+  const found: { rank: number; text: string }[] = [];
+  for (const section of changelog.split(/^## /m).slice(1)) {
+    const version = /^\[?v?(\d+\.\d+\.\d+)\]?/.exec(section)?.[1];
+    if (!version || !newer(version, from) || newer(version, to)) continue;
+    for (const part of section.split(/^### /m)) {
+      const title = part === section ? "" : part.split("\n")[0].trim().toLowerCase();
+      if (title === "breaking changes") continue;
+      for (const bullet of part.split(/^- /m).slice(1)) {
+        const text = headline(bullet);
+        if (!text) continue;
+        const rank = FIRST.test(title) || /^(\*\*)?add/i.test(bullet) ? 0 : LAST.test(title) || /^(\*\*)?fix/i.test(bullet) ? 2 : 1;
+        found.push({ rank, text });
+      }
+    }
+  }
+  const items = found.map((item, index) => ({ ...item, index }))
+    .sort((a, b) => a.rank - b.rank || a.index - b.index)
+    .slice(0, limit)
+    .map((item) => item.text);
+  return { items, more: found.length - items.length };
+}
+
+// =============================================================================
+// [DATA] MARCA DE LA RELEASE
+// Las notas de mantenimiento dicen de qué versión es el código de n_ein que llevan. Con
+// ella el launcher distingue una versión que solo sube programas base de una que cambia n_ein.
+// =============================================================================
+
+const RELEASE_MARKER = /<!-- n_ein-release (\{.*?\}) -->/;
+const SEMVER_TEXT = /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/;
+
+/** Versión de n_ein cuyo código lleva una release de mantenimiento hecha sobre `base`. */
+export function releaseCode(baseNotes: string | null, base: string): string {
+  const match = baseNotes ? RELEASE_MARKER.exec(baseNotes) : null;
+  if (match) {
+    try {
+      const code = (JSON.parse(match[1]) as { code?: unknown }).code;
+      if (typeof code === "string" && SEMVER_TEXT.test(code)) return code;
+    } catch {
+      // Una marca rota cuenta como ausente: la base es la última versión con código propio.
+    }
+  }
+  return base;
+}
+
+function newsLines(item: News): string[] {
+  const lines = ["", `### ${LABEL[item.name]} ${item.from} → ${item.to}`, ""];
+  if (item.items.length === 0) {
+    lines.push(`No se pudieron leer sus notas al publicar. Notas oficiales: ${NOTES_LINK[item.name]}`);
+    return lines;
+  }
+  lines.push(...item.items.map((text) => `- ${text}`));
+  if (item.more > 0) lines.push(`- y ${item.more} ${item.more === 1 ? "cambio" : "cambios"} más`);
+  lines.push("", `Notas oficiales: ${NOTES_LINK[item.name]}`);
+  return lines;
+}
+
+export function releaseNotes(version: string, changes: Change[], piBreaking: string[], news: News[] = [], code = ""): string {
   const channel = version.includes("-") ? "preview" : "stable";
   const lines = [
     `# n_ein ${version}`,
@@ -263,6 +351,9 @@ export function releaseNotes(version: string, changes: Change[], piBreaking: str
     "",
     ...changes.map((change) => `- ${LABEL[change.name]}: ${change.from} → ${change.to}`),
   ];
+  if (news.length > 0) {
+    lines.push("", "## Novedades", "", "Lo más destacado de cada programa, extraído de sus notas.", ...news.flatMap(newsLines));
+  }
   if (piBreaking.length > 0) {
     lines.push("", "## Cambios incompatibles de Pi", "", "Pi los declara para extensiones e integraciones; la suite de n_ein pasó con ellos.", "", ...piBreaking.map((note) => `- ${note}`));
   }
@@ -273,6 +364,7 @@ export function releaseNotes(version: string, changes: Change[], piBreaking: str
     "Pulsa `u` en la portada del launcher. Si algo no va bien, Sistema → «volver a la versión anterior» restaura la instalación previa; las sesiones creadas con un Pi más nuevo pueden no abrirse con el anterior.",
     "",
   );
+  if (code) lines.push(`<!-- n_ein-release ${JSON.stringify({ code })} -->`, "");
   return lines.join("\n");
 }
 
