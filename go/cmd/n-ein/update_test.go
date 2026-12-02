@@ -23,6 +23,11 @@ func TestNewerReleaseAsksOnceAndCaches(t *testing.T) {
 			fmt.Fprint(w, `[{"body":"Rompe.\n<!-- n_ein-runtimes {\"kind\":\"blocked\",\"versions\":{\"pi\":\"1.6.0\"}} -->"},{"body":"<!-- n_ein-runtimes {\"kind\":\"review\",\"versions\":{\"claudeBridge\":\"0.14.0\"}} -->"},{"body":"<!-- n_ein-runtimes {\"kind\":\"blocked\",\"versions\":{\"pi\":\"9.0.0\"}} -->","pull_request":{}}]`)
 			return
 		}
+		if r.URL.Path == "/v0.2.0-alpha.2/docs/releases/0.2.0-alpha.2.md" {
+			rawCalls++
+			fmt.Fprint(w, "# n_ein 0.2.0-alpha.2\n\n<!-- n_ein-release {\"code\":\"0.2.0-alpha.1\"} -->\n")
+			return
+		}
 		if r.URL.Path == "/v0.2.0-alpha.2/runtime.json" {
 			rawCalls++
 			fmt.Fprint(w, `{"pi":{"version":"1.5.2"},"claude":{"version":"2.1.311"},"claudeBridge":{"version":"0.12.0"},"codegraph":{"version":"1.6.2"}}`)
@@ -34,7 +39,8 @@ func TestNewerReleaseAsksOnceAndCaches(t *testing.T) {
 			return
 		}
 		name := "n-ein-0.2.0-alpha.2-" + platform + ".tar.gz"
-		fmt.Fprintf(w, `[{"tag_name":"v0.2.0-alpha.2","prerelease":true,"assets":[{"name":%q,"browser_download_url":"https://example.org/a"},{"name":%q,"browser_download_url":"https://example.org/b"}]}]`, name, name+".sha256")
+		older := "n-ein-0.2.0-alpha.1-" + platform + ".tar.gz"
+		fmt.Fprintf(w, `[{"tag_name":"v0.2.0-alpha.1","prerelease":true,"assets":[{"name":%q,"browser_download_url":"https://example.org/c"},{"name":%q,"browser_download_url":"https://example.org/d"}]},{"tag_name":"v0.2.0-alpha.2","prerelease":true,"assets":[{"name":%q,"browser_download_url":"https://example.org/a"},{"name":%q,"browser_download_url":"https://example.org/b"}]}]`, older, older+".sha256", name, name+".sha256")
 	}))
 	defer server.Close()
 	t.Setenv("N_EIN_RELEASE_API", server.URL)
@@ -45,8 +51,14 @@ func TestNewerReleaseAsksOnceAndCaches(t *testing.T) {
 		t.Fatalf("versión nueva o sus runtimes no detectados: %+v", found)
 	}
 	found := newerRelease("preview", "0.1.0-preview.3", now.Add(time.Minute))
-	if found.version != "0.2.0-alpha.2" || found.runtimes["codegraph"] != "1.6.2" || calls != 1 || rawCalls != 1 {
+	if found.version != "0.2.0-alpha.2" || found.runtimes["codegraph"] != "1.6.2" || calls != 1 || rawCalls != 2 {
 		t.Fatalf("la caché no guardó versión y runtimes: %+v, %d+%d consultas", found, calls, rawCalls)
+	}
+	if found.maintenance || strings.Join(found.versions, ",") != "0.2.0-alpha.2,0.2.0-alpha.1" {
+		t.Fatalf("desde una versión anterior al código de la release, no es solo de programas base; las novedades cubren cada versión: %+v", found)
+	}
+	if found := newerRelease("preview", "0.2.0-alpha.1", now.Add(time.Minute)); !found.maintenance || strings.Join(found.versions, ",") != "0.2.0-alpha.2" {
+		t.Fatalf("con el código de n_ein ya instalado, la versión solo trae programas base: %+v", found)
 	}
 	if want := (pendingRuntime{Version: "1.6.0", Kind: "blocked"}); found.pending["pi"] != want || found.pending["claudeBridge"].Kind != "review" || len(found.pending) != 2 {
 		t.Fatalf("lo que el vigía no publicó no llega, o cuenta una PR: %+v", found.pending)
@@ -92,11 +104,14 @@ func TestSystemShowsWhatTheWatcherHeldBack(t *testing.T) {
 func TestRuntimeChangesNameWhatTheReleaseBrings(t *testing.T) {
 	local := map[string]string{"pi": "1.0.2", "claude": "2.1.311", "claudeBridge": "0.9.3", "codegraph": "1.6.1"}
 	remote := map[string]string{"pi": "1.5.2", "claude": "2.1.311", "claudeBridge": "0.12.0", "codegraph": "1.6.2"}
-	if got := strings.Join(runtimeChanges(local, remote), " · "); got != "Pi 1.5.2 · puente 0.12.0 · CodeGraph 1.6.2" {
+	if got := strings.Join(runtimeChanges(local, remote), " · "); got != "Pi 1.0.2 → 1.5.2 · puente 0.9.3 → 0.12.0 · CodeGraph 1.6.1 → 1.6.2" {
 		t.Fatalf("lo que trae la versión: %q", got)
 	}
 	if got := runtimeChanges(local, nil); len(got) != 0 {
 		t.Fatalf("sin runtime.json remoto no se inventa nada: %v", got)
+	}
+	if got := runtimeChanges(nil, map[string]string{"claude": "2.1.331"}); strings.Join(got, "") != "Claude Code 2.1.331" {
+		t.Fatalf("sin versión local se nombra solo la nueva: %v", got)
 	}
 }
 
@@ -112,23 +127,66 @@ func TestUpdateNoticeKeepsFocusAndOffersU(t *testing.T) {
 	m := newUIModel(state, homeView, false)
 	updated, _ := m.Update(updateFound{version: "0.2.0-alpha.2", runtimes: map[string]string{"pi": "1.5.2", "claude": "2.1.311"}})
 	m = updated.(uiModel)
-	if m.row != 1 || m.state.menu[m.row].action != "pi" {
+	if m.row != 2 || m.state.menu[m.row].action != "pi" || m.state.menu[1].action != "notes" {
 		t.Fatalf("el aviso movió el foco: fila %d", m.row)
 	}
 	system := m.state.views[1].rows
-	if got := system[0].value; !strings.Contains(got, "0.2.0-alpha.2") || !strings.Contains(got, "trae Pi 1.5.2") {
+	if got := system[0].value; !strings.Contains(got, "0.2.0-alpha.2") || !strings.Contains(got, "trae Pi 1.0.2 → 1.5.2") {
 		t.Fatalf("Sistema no anota la versión ni lo que trae: %q", got)
 	}
 	if system[1].value != "1.0.2 → 1.5.2 con u" || system[2].value != "2.1.311" {
 		t.Fatalf("Sistema no marca solo los runtimes que cambian: %#v", system)
 	}
 	drawn := renderHome(m.state, m.row, brand.Painter{}, screen{elapsed: brand.IntroSeconds, update: m.update, brings: m.brings})
-	if !strings.Contains(drawn, "nueva versión 0.2.0-alpha.2") || !strings.Contains(drawn, "trae Pi 1.5.2") || !strings.Contains(drawn, "Actualizar") {
+	if !strings.Contains(drawn, "nueva versión 0.2.0-alpha.2") || strings.Contains(drawn, "solo programas base") || !strings.Contains(drawn, "trae Pi 1.0.2 → 1.5.2") || !strings.Contains(drawn, "Novedades") {
 		t.Fatalf("la portada no avisa de qué trae:\n%s", drawn)
 	}
 	updated, _ = m.Update(key('u', "u"))
 	if updated.(uiModel).launch != "update" {
 		t.Fatal("u no lanza la actualización")
+	}
+	updated, _ = m.Update(key('n', "n"))
+	if updated.(uiModel).launch != "notes" {
+		t.Fatal("n no abre las novedades")
+	}
+}
+
+func TestMaintenanceNoticeNamesEachProgramAndFits(t *testing.T) {
+	state := appState{
+		menu:  []menuItem{{"Pi", "", "p", "pi"}},
+		home:  homeContext{name: "demo", channel: "preview", version: "0.9.0-alpha.5"},
+		views: []panel{{0, "INICIO", []row{{"Pi", "", "p", "pi"}}}},
+	}
+	brings := "Claude Code 2.1.326 → 2.1.331 · CodeGraph 1.6.4 → 1.6.5 · puente 0.13.0 → 0.13.1"
+	wide := renderHome(state, 0, brand.Painter{}, screen{width: 120, elapsed: brand.IntroSeconds, update: "0.9.0-alpha.6", brings: brings, maintenance: true})
+	if !strings.Contains(wide, "nueva versión 0.9.0-alpha.6 · solo programas base · u actualizar · n novedades") || strings.Contains(wide, "trae") {
+		t.Fatalf("la versión de mantenimiento no se distingue:\n%s", wide)
+	}
+	narrow := renderHome(state, 0, brand.Painter{}, screen{width: 50, elapsed: brand.IntroSeconds, update: "0.9.0-alpha.6", brings: brings, maintenance: true})
+	for _, want := range []string{"solo programas base", "Claude Code 2.1.326 → 2.1.331", "CodeGraph 1.6.4 → 1.6.5", "puente 0.13.0 → 0.13.1", "u actualizar · n novedades"} {
+		if !strings.Contains(narrow, want) {
+			t.Fatalf("en una pantalla estrecha se pierde %q:\n%s", want, narrow)
+		}
+	}
+	for _, line := range strings.Split(narrow, "\n") {
+		if visibleWidth(line) > 48 {
+			t.Fatalf("una línea del aviso se sale de la pantalla (%d): %q", visibleWidth(line), line)
+		}
+	}
+}
+
+func TestNotesPrintEachVersionWithoutMarker(t *testing.T) {
+	notes := map[string]string{"0.9.0-alpha.7": "# n_ein 0.9.0-alpha.7\n\n## Novedades\n\n### Claude Code 2.1.326 → 2.1.331\n\n- Added a box\n\nNotas oficiales: https://example.org/cc\n\n<!-- n_ein-release {\"code\":\"0.9.0-alpha.1\"} -->\n"}
+	var out strings.Builder
+	printNotes(&out, brand.Painter{}, []string{"0.9.0-alpha.7", "0.9.0-alpha.6"}, func(version string) string { return notes[version] })
+	text := out.String()
+	for _, want := range []string{"// 001  n_ein 0.9.0-alpha.7", "Claude Code 2.1.326 → 2.1.331", "- Added a box", "Notas oficiales: https://example.org/cc", "// 002  n_ein 0.9.0-alpha.6", "notas no disponibles: https://github.com/samuhlo/n_ein/releases/tag/v0.9.0-alpha.6"} {
+		if !strings.Contains(text, want) {
+			t.Fatalf("faltan las novedades %q:\n%s", want, text)
+		}
+	}
+	if strings.Contains(text, "n_ein-release") {
+		t.Fatalf("la marca de la release no es para leerla:\n%s", text)
 	}
 }
 

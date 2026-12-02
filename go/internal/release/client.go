@@ -9,6 +9,7 @@ import (
 	"io"
 	"net/http"
 	"net/url"
+	"sort"
 	"strings"
 	"time"
 )
@@ -120,27 +121,37 @@ func (c Client) Select(channel, version, platform string) (Candidate, error) {
 		}
 		return Candidate{}, fmt.Errorf("release incompleta o no publicada: %s", version)
 	}
-	var best Candidate
+	all, err := c.Candidates(channel, platform)
+	if err != nil {
+		return Candidate{}, err
+	}
+	if len(all) == 0 {
+		return Candidate{}, fmt.Errorf("%w de %s para %s; elige una versión publicada", ErrNoRelease, channel, platform)
+	}
+	return all[0], nil
+}
+
+// Candidates lista las releases completas del canal para la plataforma, de la más nueva a la más vieja.
+func (c Client) Candidates(channel, platform string) ([]Candidate, error) {
+	var found []Candidate
 	for page := 1; page <= 100; page++ {
 		var all []Published
 		if err := c.get(fmt.Sprintf("/releases?per_page=100&page=%d", page), &all); err != nil {
-			return Candidate{}, err
+			return nil, err
 		}
 		for _, r := range all {
 			if out, ok := candidate(r, channel, platform); ok {
-				a, _ := Parse(out.Version)
-				b, _ := Parse(best.Version)
-				if best.Version == "" || a.Compare(b) > 0 {
-					best = out
-				}
+				found = append(found, out)
 			}
 		}
 		if len(all) < 100 {
-			if best.Version != "" {
-				return best, nil
-			}
-			return Candidate{}, fmt.Errorf("%w de %s para %s; elige una versión publicada", ErrNoRelease, channel, platform)
+			sort.SliceStable(found, func(i, j int) bool {
+				a, _ := Parse(found[i].Version)
+				b, _ := Parse(found[j].Version)
+				return a.Compare(b) > 0
+			})
+			return found, nil
 		}
 	}
-	return Candidate{}, fmt.Errorf("demasiadas releases: indica --version")
+	return nil, fmt.Errorf("demasiadas releases: indica --version")
 }
