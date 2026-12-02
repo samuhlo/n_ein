@@ -6,10 +6,10 @@
     "thinking": "medium"
   },
   "codegraph": {
-    "version": "1.6.4",
+    "version": "1.6.5",
     "sha256": {
-      "darwin-arm64": "daa9142732eefed5b6d187aa82a2ca9c4f3ebce10d394fb79cf6c45b367618cc",
-      "linux-amd64": "8477f3841cba6ac8c45847d42eb5254f1f2d7fbc3045baf333e1cbe92267022d"
+      "darwin-arm64": "a68d71e1fd9f925b7c319a6c81cf473a28717975dccf0a3ee6d80572ca275fef",
+      "linux-amd64": "fc217463ca176eb87247a8506736b9593049513a9bd4e29feffda11d726b3e50"
     }
   },
   "routing": {
@@ -65,9 +65,9 @@
     }
   },
   "claude": {
-    "version": "2.1.326"
+    "version": "2.1.331"
   },
   "claudeBridge": {
-    "version": "0.13.0"
+    "version": "0.13.1"
   }
 }
