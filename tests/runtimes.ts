@@ -4,10 +4,10 @@ import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } f
 import { tmpdir } from "node:os";
 import { join, resolve as resolvePath } from "node:path";
 import {
-  EMPTY_STATE, breakingChanges, downgrades, markerText, newNetwork, nextVersion, releaseNotes, resolve, restrict, stateFromIssues,
+  EMPTY_STATE, NOTES_LINK, breakingChanges, downgrades, markerText, newNetwork, nextVersion, releaseCode, releaseNotes, resolve, restrict, stateFromIssues, summarize,
   type GithubRelease, type Packument, type Pins, type Plan, type Registry,
 } from "../scripts/runtimes/resolve.ts";
-import { applyPlan, baseTag, freshVersion, guard, issueDrafts, plan, previousTag, readPins, type PlanFile } from "../scripts/runtimes/cli.ts";
+import { applyPlan, baseTag, freshVersion, guard, issueDrafts, plan, previousTag, readPins, releaseExtras, type PlanFile } from "../scripts/runtimes/cli.ts";
 
 const root = resolvePath(import.meta.dir, "..");
 const temp = mkdtempSync(join(tmpdir(), "n-ein-runtimes-"));
@@ -111,6 +111,28 @@ try {
   assert.match(notes, /canal \*\*preview\*\*/);
   assert.match(notes, /- Pi: 1\.0\.2 → 1\.5\.2/);
   assert.match(notes, /volver a la versión anterior/);
+  assert.doesNotMatch(notes, /## Novedades|n_ein-release/, "sin novedades ni base, las notas no inventan secciones");
+
+  // [DATA] Novedades: resumen sin modelo de cada changelog, con lo nuevo antes que lo corregido
+  const claudeLog = "# Changelog\n\n## 2.1.331\n\n- Fixed a crash on resume\n- Added a search box to `/model`. Press down to pick.\n- Improved startup time\n\n## 2.1.330\n\n- Added [hooks](https://x.invalid) for mods\n\n## 2.1.326\n\n- Added antigua\n";
+  assert.deepEqual(summarize(claudeLog, "2.1.326", "2.1.331"), { items: ["Added a search box to `/model`.", "Added hooks for mods", "Improved startup time", "Fixed a crash on resume"], more: 0 }, "rango (from, to], sin enlaces Markdown y lo añadido primero");
+  assert.deepEqual(summarize(claudeLog, "2.1.326", "2.1.331", 2), { items: ["Added a search box to `/model`.", "Added hooks for mods"], more: 2 }, "con tope, cuenta lo que deja fuera");
+  const piLog = "# Changelog\n\n## [Unreleased]\n\n- Aún no\n\n## [1.7.0] - 2026-11-27\n\n### New Features\n\n- **[Terminal session resume](docs/x.md):** Compatible terminals reopen.\n\n### Breaking Changes\n\n- Removed telemetry\n\n### Fixed\n\n- Fixed paste\n";
+  assert.deepEqual(summarize(piLog, "1.6.1", "1.7.0").items, ["Terminal session resume", "Fixed paste"], "título en negrita, sin lo no publicado ni los incompatibles, que van aparte");
+  const codegraphLog = "## [1.6.5] - 2026-11-28\n\n### Highlights\n\n- **Large files no longer stall indexing.** A big file.\n\n## [1.6.4] - x\n\n- vieja\n";
+  assert.deepEqual(summarize(codegraphLog, "1.6.4", "1.6.5").items, ["Large files no longer stall indexing"], "las releases de GitHub se leen igual");
+  const news = [
+    { name: "claude" as const, from: "2.1.326", to: "2.1.331", items: ["Added a search box"], more: 3 },
+    { name: "codegraph" as const, from: "1.6.4", to: "1.6.5", items: [], more: 0 },
+  ];
+  const withNews = releaseNotes("0.9.0-alpha.7", full.changes, [], news, "0.9.0-alpha.1");
+  assert.match(withNews, /## Novedades[\s\S]*### Claude Code 2\.1\.326 → 2\.1\.331\n\n- Added a search box\n- y 3 cambios más\n\nNotas oficiales: https:\/\/github\.com\/anthropics\/claude-code\/blob\/main\/CHANGELOG\.md/, "cada resumen lleva su enlace");
+  assert.ok(withNews.includes(`### CodeGraph 1.6.4 → 1.6.5\n\nNo se pudieron leer sus notas al publicar. Notas oficiales: ${NOTES_LINK.codegraph}`), "sin notas, queda el enlace");
+  assert.match(withNews, /<!-- n_ein-release \{"code":"0\.9\.0-alpha\.1"\} -->\n$/, "la marca dice de qué versión es el código de n_ein");
+  assert.equal(releaseCode(withNews, "0.9.0-alpha.7"), "0.9.0-alpha.1", "una mantenimiento sobre otra hereda su código");
+  assert.equal(releaseCode("# n_ein 0.9.0-alpha.1\n\nNotas a mano.\n", "0.9.0-alpha.1"), "0.9.0-alpha.1", "sin marca, el código es el de la base");
+  assert.equal(releaseCode("<!-- n_ein-release {roto} -->", "0.9.0-alpha.2"), "0.9.0-alpha.2");
+  assert.equal(releaseCode(null, "0.9.0-alpha.2"), "0.9.0-alpha.2");
 
   // [FLOW] apply sobre una copia de los archivos reales
   const tree = join(temp, "tree");
@@ -119,6 +141,8 @@ try {
     cpSync(join(root, path), join(tree, path));
   }
   mkdirSync(join(tree, "docs", "releases"), { recursive: true });
+  writeFileSync(join(tree, "VERSION"), "9.9.9-alpha.1\n");
+  writeFileSync(join(tree, "docs/releases/9.9.9-alpha.1.md"), "# n_ein 9.9.9-alpha.1\n\n<!-- n_ein-release {\"code\":\"9.9.8\"} -->\n");
   // Destinos ficticios: la prueba no depende de las versiones que fije hoy el repositorio.
   const base = readPins(tree);
   const target: Plan = {
@@ -131,7 +155,7 @@ try {
     ],
   };
   const locked: string[] = [];
-  applyPlan(tree, target, { version: "9.9.9-alpha.2", piBreaking: [], lock: (dir) => { locked.push(dir.slice(tree.length + 1)); writeFileSync(join(dir, "bun.lock"), "fake\n"); } });
+  applyPlan(tree, target, { version: "9.9.9-alpha.2", extras: { piBreaking: [], news: [{ name: "pi", from: base.pi, to: "99.0.0", items: ["Nuevo"], more: 0 }] }, lock: (dir) => { locked.push(dir.slice(tree.length + 1)); writeFileSync(join(dir, "bun.lock"), "fake\n"); } });
   assert.deepEqual(readPins(tree), target.pins);
   const runtime = JSON.parse(readFileSync(join(tree, "runtime.json"), "utf8"));
   assert.deepEqual(runtime.routing, JSON.parse(readFileSync(join(root, "runtime.json"), "utf8")).routing, "el resto de runtime.json no cambia");
@@ -143,7 +167,10 @@ try {
   const bootstrap = readFileSync(join(tree, "install.sh"), "utf8");
   assert.match(bootstrap, /^bootstrap_tag="v9\.9\.9-alpha\.2"$/m, "el bootstrap de la raíz sigue a VERSION");
   assert.match(bootstrap, /--version 9\.9\.9-alpha\.2\]/);
-  assert.ok(readFileSync(join(tree, "docs/releases/9.9.9-alpha.2.md"), "utf8").includes(`CodeGraph: ${base.codegraph.version} → 99.0.3`));
+  const written = readFileSync(join(tree, "docs/releases/9.9.9-alpha.2.md"), "utf8");
+  assert.ok(written.includes(`CodeGraph: ${base.codegraph.version} → 99.0.3`));
+  assert.ok(written.includes(`### Pi ${base.pi} → 99.0.0\n\n- Nuevo`), "las novedades llegan a las notas");
+  assert.ok(written.includes('<!-- n_ein-release {"code":"9.9.8"} -->'), "la marca hereda el código de la base");
   assert.throws(() => applyPlan(tree, target, { lock: () => {} }), /el plan parte de/, "un plan que no parte de lo fijado se rechaza");
 
   // [FLOW] Tags: siguiente versión y guarda contra bajadas
@@ -251,6 +278,35 @@ try {
     assert.equal(approved.held.length, 0);
   } finally {
     server.stop(true);
+  }
+
+  // [DATA] Novedades leídas de cada fuente; una que falla deja el enlace sin bloquear las demás
+  const sources = Bun.serve({ port: 0, fetch: (request) => {
+    const path = new URL(request.url).pathname;
+    if (path === "/npm/@earendil-works/pi-coding-agent@1.7.0/CHANGELOG.md") return new Response(piLog);
+    if (path === "/raw/anthropics/claude-code/main/CHANGELOG.md") return new Response(claudeLog);
+    if (path === "/codegraph/releases") return Response.json([{ tag_name: "v1.6.5", body: codegraphLog }]);
+    return new Response("no", { status: 404 });
+  } });
+  const saved = { npm: process.env.N_EIN_CHANGELOG_BASE, raw: process.env.N_EIN_NEWS_RAW, cg: process.env.N_EIN_CODEGRAPH_API };
+  try {
+    process.env.N_EIN_CHANGELOG_BASE = `http://localhost:${sources.port}/npm`;
+    process.env.N_EIN_NEWS_RAW = `http://localhost:${sources.port}/raw`;
+    process.env.N_EIN_CODEGRAPH_API = `http://localhost:${sources.port}/codegraph`;
+    const extras = await releaseExtras([
+      { name: "pi", group: "pi", from: "1.6.1", to: "1.7.0" },
+      { name: "claudeBridge", group: "pi", from: "0.13.0", to: "0.13.1" },
+      { name: "claude", group: "claude", from: "2.1.326", to: "2.1.331" },
+      { name: "codegraph", group: "codegraph", from: "1.6.4", to: "1.6.5" },
+    ]);
+    assert.deepEqual(extras.news.map((item) => `${item.name}:${item.items.length}`), ["pi:2", "claudeBridge:0", "claude:4", "codegraph:1"]);
+    assert.deepEqual(extras.piBreaking, ["1.7.0: Removed telemetry"], "el changelog de Pi sirve también para sus incompatibles");
+  } finally {
+    sources.stop(true);
+    for (const [name, value] of [["N_EIN_CHANGELOG_BASE", saved.npm], ["N_EIN_NEWS_RAW", saved.raw], ["N_EIN_CODEGRAPH_API", saved.cg]] as const) {
+      if (value === undefined) delete process.env[name];
+      else process.env[name] = value;
+    }
   }
 
   console.log("runtimes: OK");

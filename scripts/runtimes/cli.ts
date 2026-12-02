@@ -17,8 +17,8 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, 
 import { tmpdir } from "node:os";
 import { join, relative, resolve as resolvePath } from "node:path";
 import {
-  EMPTY_STATE, LABEL, breakingChanges, commitSubject, downgrades, markerText, newNetwork, newer, nextVersion, releaseNotes, resolve, restrict, stateFromIssues,
-  type Change, type Group, type Issue, type Name, type Pins, type Plan, type Registry, type State,
+  EMPTY_STATE, LABEL, breakingChanges, commitSubject, downgrades, markerText, newNetwork, newer, nextVersion, releaseCode, releaseNotes, resolve, restrict, stateFromIssues, summarize,
+  type Change, type GithubRelease, type Group, type Issue, type Name, type News, type Pins, type Plan, type Registry, type State,
 } from "./resolve.ts";
 
 export type HeldItem = { name: Name; version: string; reason: "review"; lines: string[] };
@@ -148,7 +148,7 @@ export const bunLock: Lock = (dir) => {
   if (result.status !== 0) throw new Error(`bun install --lockfile-only en ${dir}: ${result.stderr.trim()}`);
 };
 
-export function applyPlan(source: string, chosen: Plan, options: { lock: Lock; version?: string; piBreaking?: string[] }): void {
+export function applyPlan(source: string, chosen: Plan, options: { lock: Lock; version?: string; extras?: ReleaseExtras }): void {
   const base = readPins(source);
   for (const change of chosen.changes) {
     const pinned = change.name === "codegraph" ? base.codegraph.version : base[change.name];
@@ -173,6 +173,10 @@ export function applyPlan(source: string, chosen: Plan, options: { lock: Lock; v
     options.lock(join(source, lock.dir));
   }
   if (options.version) {
+    // La versión de la que parte el árbol, y sus notas, dicen de quién es el código de n_ein.
+    const baseVersion = readFileSync(join(source, "VERSION"), "utf8").trim();
+    const baseNotes = join(source, "docs", "releases", `${baseVersion}.md`);
+    const code = releaseCode(existsSync(baseNotes) ? readFileSync(baseNotes, "utf8") : null, baseVersion);
     writeFileSync(join(source, "VERSION"), options.version + "\n");
     // El bootstrap de la raíz sigue a VERSION, como al preparar cualquier release.
     const bootstrap = join(source, "install.sh");
@@ -181,17 +185,51 @@ export function applyPlan(source: string, chosen: Plan, options: { lock: Lock; v
         .replace(/^bootstrap_tag="v[^"]*"$/m, `bootstrap_tag="v${options.version}"`)
         .replace(/--version \d+\.\d+\.\d+[0-9A-Za-z.-]*\]/, `--version ${options.version}]`));
     }
-    writeFileSync(join(source, "docs", "releases", `${options.version}.md`), releaseNotes(options.version, chosen.changes, options.piBreaking ?? []));
+    const extras = options.extras ?? { piBreaking: [], news: [] };
+    writeFileSync(join(source, "docs", "releases", `${options.version}.md`), releaseNotes(options.version, chosen.changes, extras.piBreaking, extras.news, code));
   }
 }
 
-export async function piBreaking(changes: Change[]): Promise<string[]> {
-  const pi = changes.find((change) => change.name === "pi");
-  if (!pi) return [];
-  const base = (process.env.N_EIN_CHANGELOG_BASE || "https://cdn.jsdelivr.net/npm").replace(/\/$/, "");
-  const changelog = await getText(`${base}/${LOCKS.pi!.pkg}@${pi.to}/CHANGELOG.md`);
-  if (changelog === null) log(`[RUNTIME] :: NOTES_PARTIAL :: reason: changelog de Pi ${pi.to} no disponible`);
-  return changelog ? breakingChanges(changelog, pi.from, pi.to) : [];
+// -----------------------------------------------------------------------------
+// [DATA] Notas de cada programa: changelogs públicos y releases de CodeGraph, sin modelo
+// -----------------------------------------------------------------------------
+
+async function changelogOf(change: Change): Promise<string | null> {
+  const npmFiles = (process.env.N_EIN_CHANGELOG_BASE || "https://cdn.jsdelivr.net/npm").replace(/\/$/, "");
+  const raw = (process.env.N_EIN_NEWS_RAW || "https://raw.githubusercontent.com").replace(/\/$/, "");
+  switch (change.name) {
+    case "pi":
+      return getText(`${npmFiles}/${LOCKS.pi!.pkg}@${change.to}/CHANGELOG.md`);
+    case "claudeBridge":
+      // El paquete de npm no lleva el changelog; su repositorio sí.
+      return getText(`${raw}/elidickinson/pi-claude-bridge/main/CHANGELOG.md`);
+    case "claude":
+      return getText(`${raw}/anthropics/claude-code/main/CHANGELOG.md`);
+    case "codegraph": {
+      const api = (process.env.N_EIN_CODEGRAPH_API || "https://api.github.com/repos/colbymchenry/codegraph").replace(/\/$/, "");
+      try {
+        const releases = await getJson<GithubRelease[]>(`${api}/releases?per_page=30`);
+        // Cada release abre con su `## [versión]`: juntas se leen como un changelog.
+        return releases.map((release) => release.body ?? "").join("\n");
+      } catch {
+        return null;
+      }
+    }
+  }
+}
+
+export type ReleaseExtras = { piBreaking: string[]; news: News[] };
+
+export async function releaseExtras(changes: Change[]): Promise<ReleaseExtras> {
+  const extras: ReleaseExtras = { piBreaking: [], news: [] };
+  for (const change of changes) {
+    const changelog = await changelogOf(change);
+    if (changelog === null) log(`[RUNTIME] :: NOTES_PARTIAL :: reason: notas de ${LABEL[change.name]} ${change.to} no disponibles`);
+    const summary = changelog ? summarize(changelog, change.from, change.to) : { items: [], more: 0 };
+    extras.news.push({ name: change.name, from: change.from, to: change.to, ...summary });
+    if (change.name === "pi" && changelog) extras.piBreaking = breakingChanges(changelog, change.from, change.to);
+  }
+  return extras;
 }
 
 // -----------------------------------------------------------------------------
@@ -316,7 +354,7 @@ async function main(argv: string[]): Promise<void> {
       const chosen = restrict(readPins(source), planned, groups);
       if (chosen.changes.length === 0) throw new Error("el plan no cambia nada en esos grupos");
       const version = flag(args, "version", "") || undefined;
-      applyPlan(source, chosen, { lock: bunLock, version, piBreaking: version ? await piBreaking(chosen.changes) : [] });
+      applyPlan(source, chosen, { lock: bunLock, version, extras: version ? await releaseExtras(chosen.changes) : undefined });
       process.stdout.write(commitSubject(chosen.changes) + "\n");
       return;
     }
