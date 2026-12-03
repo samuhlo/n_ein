@@ -10,6 +10,7 @@ import { createHandler } from "../previewer/src/server.ts";
 import { ReviewStore } from "../previewer/src/store.ts";
 import { text } from "../previewer/web/html.ts";
 import { renderPage } from "../previewer/web/view.ts";
+import { buildView } from "../previewer/src/view-model.ts";
 
 const packageRoot = resolve(import.meta.dir, "..");
 const scratch = realpathSync(mkdtempSync(join(tmpdir(), "nein-previewer-context-")));
@@ -190,6 +191,9 @@ const page = (outcome: Awaited<ReturnType<typeof review>>): string => text(rende
   const shown = text(renderPage(view));
   assert.match(shown, new RegExp(`<img src="data:image/png;base64,${png.toString("base64").replace(/[+/=]/g, "\\$&")}" alt="Menú a 240 px sin desbordar"`));
   assert.match(shown, /<code>\.venv\/bin\/python tests\/e2e_zen\.py --review-menu<\/code>/);
+  const terminal = buildView(store, outcome.session.id, { packageRoot, lang: "es" })!;
+  assert.deepEqual(terminal.run?.screenshots.slice(0, 1).map(shot => [shot.path, shot.exists, shot.caption, shot.command]),
+    [[kept, true, "Menú a 240 px sin desbordar", ".venv/bin/python tests/e2e_zen.py --review-menu"]], "la TUI recibe dónde está cada captura");
 }
 
 // --- Una imagen versionada o una revisión de solo lectura no aportan capturas ---------------

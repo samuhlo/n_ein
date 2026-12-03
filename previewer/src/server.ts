@@ -31,7 +31,7 @@ export function serverBuildId(packageRoot: string): string {
   const hash = createHash("sha256");
   if (existsSync(manifest)) return hash.update(readFileSync(manifest)).digest("hex");
   for (const path of ["VERSION", "previewer/src/server.ts", "previewer/src/open.ts", "previewer/src/store.ts", "previewer/src/chains.ts",
-    "previewer/src/probe-result.ts", "previewer/src/usage.ts", "previewer/src/screenshots.ts", "previewer/web/main.ts", "previewer/web/view.ts", "previewer/web/html.ts", "previewer/web/diff.ts",
+    "previewer/src/probe-result.ts", "previewer/src/usage.ts", "previewer/src/screenshots.ts", "previewer/web/main.ts", "previewer/web/view.ts", "previewer/web/html.ts", "previewer/src/diff.ts",
     "previewer/web/style.css", "pi-package/lang.ts", "brand.json", "pi-package/themes/ein.json"])
     hash.update(path).update(readFileSync(join(packageRoot, path)));
   return hash.digest("hex");

@@ -8,7 +8,7 @@ import { ensureServer, reviewerLink } from "../previewer/src/open.ts";
 import { createHandler, statePath } from "../previewer/src/server.ts";
 import { ReviewStore } from "../previewer/src/store.ts";
 import { runInNewContext } from "node:vm";
-import { marksFor, rowMarks, splitDiff } from "../previewer/web/diff.ts";
+import { marksFor, rowMarks, splitDiff } from "../previewer/src/diff.ts";
 import { html, text } from "../previewer/web/html.ts";
 import { renderPage } from "../previewer/web/view.ts";
 

@@ -1,9 +1,10 @@
 // =============================================================================
 // [FLOW] ENTRADA DEL REVISOR
 // uso: n-ein-previewer review [--base REF] [--head REF] [--pr URL] [--no-open] [--json]
-//      n-ein-previewer open | handoff [--json] | status | check
+//      n-ein-previewer open | handoff [--json] | status | check | serve --stdio
 // El usuario entra por `nein previewer` o el Panel; el agente, por bin/n-ein-previewer.
 // `status` y `check` son para el Panel y `doctor`: leen, no revisan ni crean nada.
+// `serve --stdio` es el canal de la TUI de Go: una petición JSON por línea.
 // =============================================================================
 
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
@@ -12,13 +13,14 @@ import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { review } from "./engine.ts";
 import { probeLabel } from "./probe-result.ts";
-import { git, resolveRange } from "./git.ts";
+import { current as currentOf, resolveRange } from "./git.ts";
 import { handoffBrief } from "./handoff.ts";
 import { ensureServer, reviewerLink } from "./open.ts";
 import { sandboxFor } from "./sandbox.ts";
 import { bundle } from "./server.ts";
 import { ReviewStore, runDirOf, storePath } from "./store.ts";
 import { ChainStore, planChain, reviewChain } from "./chains.ts";
+import { serveStdio } from "./stdio.ts";
 
 const packageRoot = resolve(import.meta.dir, "../..");
 const { values, positionals } = parseArgs({
@@ -34,30 +36,28 @@ const { values, positionals } = parseArgs({
     again: { type: "boolean", default: false },
     json: { type: "boolean", default: false },
     "no-open": { type: "boolean", default: false },
+    stdio: { type: "boolean", default: false },
   },
 });
 
-const USAGE = "uso: n-ein-previewer review [--base REF] [--head REF] [--pr URL] [--no-open] [--json]\n       n-ein-previewer chain --file MANIFIESTO [--plan] [--again] [--no-open] [--json]\n       n-ein-previewer chains\n       n-ein-previewer open [--chain NOMBRE]\n       n-ein-previewer handoff [--chain NOMBRE] [--json]\n       n-ein-previewer status [--chain NOMBRE]\n       n-ein-previewer check\n";
-const VERBS = ["review", "chain", "chains", "open", "handoff", "status", "check"];
+const USAGE = "uso: n-ein-previewer review [--base REF] [--head REF] [--pr URL] [--no-open] [--json]\n       n-ein-previewer chain --file MANIFIESTO [--plan] [--again] [--no-open] [--json]\n       n-ein-previewer chains\n       n-ein-previewer open [--chain NOMBRE]\n       n-ein-previewer handoff [--chain NOMBRE] [--json]\n       n-ein-previewer status [--chain NOMBRE]\n       n-ein-previewer check\n       n-ein-previewer serve --stdio\n";
+const VERBS = ["review", "chain", "chains", "open", "handoff", "status", "check", "serve"];
 if (!VERBS.includes(positionals[0] ?? "")) {
   process.stderr.write(USAGE);
   process.exit(64);
 }
 if ((values.chain && !["open", "handoff", "status"].includes(positionals[0]!))
   || ((values.file || values.plan || values.again) && positionals[0] !== "chain")
-  || (positionals[0] === "chain" && (values.base || values.head || values.pr))) {
+  || (positionals[0] === "chain" && (values.base || values.head || values.pr))
+  || (values.stdio !== (positionals[0] === "serve"))) {
   process.stderr.write(USAGE); process.exit(64);
 }
 
-/** Repositorio, head y rama del proyecto; un head suelto se nombra como lo hace el motor, `detached@<sha>`. */
-function current(): { repo: string; head: string; branch: string } {
-  const repo = git(values.project ?? process.cwd(), "rev-parse", "--show-toplevel");
-  const head = git(repo, "rev-parse", "HEAD");
-  try {
-    return { repo, head, branch: git(repo, "symbolic-ref", "--quiet", "--short", "HEAD") };
-  } catch {
-    return { repo, head, branch: `detached@${head.slice(0, 12)}` };
-  }
+const current = (): ReturnType<typeof currentOf> => currentOf(values.project ?? process.cwd());
+
+if (positionals[0] === "serve") {
+  await serveStdio(packageRoot);
+  process.exit(0);
 }
 
 async function link(sessionId: string): Promise<string> {

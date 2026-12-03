@@ -10,6 +10,8 @@ import { createHandler } from "../previewer/src/server.ts";
 import { renderPage, type SessionView } from "../previewer/web/view.ts";
 import { text } from "../previewer/web/html.ts";
 import { handoffBrief } from "../previewer/src/handoff.ts";
+import { buildView } from "../previewer/src/view-model.ts";
+import { assertInFixture } from "./previewer-contract.ts";
 
 const root = resolve(import.meta.dir, "..");
 const area = realpathSync(mkdtempSync(join(tmpdir(), "nein-chain-")));
@@ -126,6 +128,19 @@ assert.equal(historical.reviewLabel?.name, "PR 1");
 assert.match(text(renderPage(historical)), /Evidencia histórica/);
 assert.match(text(renderPage(historical)), /data-action="select" disabled/);
 assert.equal((await fetchView("?run=not-in-this-session")).status, 404);
+{
+  const balance = buildView(store, completed.session.id, { packageRoot: root, lang: "es" })!;
+  assert.equal(balance.chain?.complete, true, "integración revisada");
+  assert.equal(balance.findings[0]?.status, "resolved");
+  assert.deepEqual(balance.findings[0]?.history.map(event => [event.stage, event.outcome]).slice(0, 1), [["PR 1", "detected"]], "detectado en PR 1");
+  assert.equal(balance.findings[0]?.history[0]?.runId, firstRun, "cada paso del historial lleva a su revisión");
+  assert.equal(balance.chain?.stages.at(-1)?.kind, "integration");
+  assertInFixture(balance, "balance de cadena");
+  const stage = buildView(store, completed.session.id, { packageRoot: root, lang: "es", run: firstRun })!;
+  assert.deepEqual([stage.historical, stage.run?.headSha, stage.reviewLabel?.name], [true, one, "PR 1"]);
+  assert.equal(stage.findings.every(item => !item.canPick), true, "un tramo histórico es de solo lectura");
+  assert.equal(buildView(store, completed.session.id, { packageRoot: root, lang: "es", run: "not-in-this-session" }), null);
+}
 await reviewChain({ ...options, runner });
 assert.equal(visited.length, 5, "mismo snapshot completo: no consume modelo");
 const repeated = await reviewChain({ ...options, runner, again: true });

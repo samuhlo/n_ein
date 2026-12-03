@@ -17,6 +17,17 @@ export function tryGit(cwd: string, ...args: string[]): string | null {
   }
 }
 
+/** Repositorio, head y rama del proyecto; un head suelto se nombra como lo hace el motor, `detached@<sha>`. */
+export function current(cwd: string): { repo: string; head: string; branch: string } {
+  const repo = git(cwd, "rev-parse", "--show-toplevel");
+  const head = git(repo, "rev-parse", "HEAD");
+  try {
+    return { repo, head, branch: git(repo, "symbolic-ref", "--quiet", "--short", "HEAD") };
+  } catch {
+    return { repo, head, branch: `detached@${head.slice(0, 12)}` };
+  }
+}
+
 export type Range = {
   repo: string;
   /** Rama revisada; vacía si el head no es la punta de una rama. */

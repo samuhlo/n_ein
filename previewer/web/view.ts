@@ -11,7 +11,7 @@ import { probeLabel, probeState as evidenceState } from "../src/probe-result.ts"
 import type { Run, Session, Status, StoredFinding, Verdict } from "../src/store.ts";
 import type { ChainView, ChainEvent } from "../src/chains.ts";
 import type { Spec } from "../src/spec.ts";
-import { marksFor, rowMarks, splitDiff, type FileDiff, type Mark, type Row } from "./diff.ts";
+import { marksFor, rowMarks, splitDiff, type FileDiff, type Mark, type Row } from "../src/diff.ts";
 import { html, type Html } from "./html.ts";
 
 export type Lang = "es" | "en";
