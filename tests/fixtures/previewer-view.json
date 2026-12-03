@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "lang": "es",
+  "version": "r1:done,r2:running|2@2026-12-03T10:00:00.000Z|",
+  "session": { "id": "s1", "repo": "/repo/demo", "name": "demo", "branch": "feat/clip", "prUrl": "https://example.test/pr/1" },
+  "run": {
+    "id": "r1",
+    "baseSha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "headSha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "summary": "Recorta el texto a tres letras.",
+    "spec": { "source": "worktree", "path": "WORK.md", "modified": "2026-12-03 10:00 +01:00", "note": "" },
+    "tour": [{ "title": "El recorte", "plain": "Ahora corta a tres.", "why": "Los nombres se ven cortados.", "files": ["text.ts"] }],
+    "gaps": ["no hay tests del recorte"],
+    "skipped": ["e2e de Windows"],
+    "rejected": ["sin citas válidas"],
+    "screenshots": [{ "name": "a1.png", "caption": "Menú a 240 px", "command": "bun e2e", "source": ".test-artifacts/menu.png", "path": "/home/previewer/runs/r1/screenshots/a1.png", "exists": true }]
+  },
+  "latest": { "id": "r2", "status": "running", "error": "tiempo agotado", "started": "2026-12-03T10:05:00.000Z" },
+  "runs": { "count": 2, "usage": "0,40 $ · estimado parcial" },
+  "historical": false,
+  "reviewLabel": { "name": "PR 1", "revision": 1 },
+  "chain": {
+    "name": "serie",
+    "revision": 1,
+    "complete": false,
+    "busy": true,
+    "drift": ["one"],
+    "lastReviewed": { "stage": "PR 1", "revision": 1, "headSha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb" },
+    "stages": [{ "name": "PR 1", "kind": "change", "status": "done", "runId": "r1", "baseSha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "headSha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "prUrl": "https://example.test/pr/1", "error": "falló la sonda" }]
+  },
+  "findings": [{
+    "id": "f1",
+    "thread": "f1",
+    "number": 1,
+    "group": "current",
+    "status": "new",
+    "kind": "bug",
+    "severity": "high",
+    "title": "Corta nombres largos",
+    "plain": "Un nombre de más de tres letras se ve cortado.",
+    "condition": "si el texto es largo",
+    "consequence": "se corta",
+    "verification": "falta probarlo con emojis",
+    "headSha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "rating": { "verdict": "vale", "reason": "lo veo" },
+    "selected": true,
+    "canPick": true,
+    "citations": [{ "ref": "text.ts@bbbbbbb:L2", "path": "text.ts", "sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "start": 2, "end": 2, "text": "  return text.slice(0, 3);", "file": 0, "row": 3 }],
+    "probe": {
+      "command": "bash p.sh",
+      "state": "reproduced",
+      "label": "fallo reproducido",
+      "exitCode": 1,
+      "reason": "corta a tres",
+      "file": "p.sh",
+      "source": "exit 1",
+      "output": "falló",
+      "baseline": { "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "label": "comprobación superada", "reason": "la base no corta", "output": "ok" }
+    },
+    "evidenceNote": "La sonda antigua no identifica la condición comprobada.",
+    "checkNote": "sigue cortando",
+    "history": [{ "runId": "r1", "stage": "PR 1", "integration": false, "outcome": "detected", "revision": 1, "headSha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "note": "Corta nombres largos" }]
+  }],
+  "files": [{
+    "path": "text.ts",
+    "added": 1,
+    "removed": 1,
+    "marks": 1,
+    "open": true,
+    "rows": [
+      { "kind": "hunk", "text": "export function clip", "before": null, "after": null, "cited": false, "marks": [] },
+      { "kind": "same", "text": "export function clip(text: string): string {", "before": 1, "after": 1, "cited": false, "marks": [] },
+      { "kind": "removed", "text": "  return text;", "before": 2, "after": null, "cited": false, "marks": [] },
+      { "kind": "added", "text": "  return text.slice(0, 3);", "before": null, "after": 2, "cited": true, "marks": [1] }
+    ]
+  }],
+  "truncated": false,
+  "picked": 1
+}

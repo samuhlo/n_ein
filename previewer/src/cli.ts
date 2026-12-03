@@ -1,9 +1,10 @@
 // =============================================================================
 // [FLOW] ENTRADA DEL REVISOR
 // uso: n-ein-previewer review [--base REF] [--head REF] [--pr URL] [--no-open] [--json]
-//      n-ein-previewer open | handoff [--json] | status | check
+//      n-ein-previewer open | handoff [--json] | status | check | serve --stdio
 // El usuario entra por `nein previewer` o el Panel; el agente, por bin/n-ein-previewer.
 // `status` y `check` son para el Panel y `doctor`: leen, no revisan ni crean nada.
+// `serve --stdio` es el canal de la TUI de Go: una petición JSON por línea.
 // =============================================================================
 
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
@@ -12,13 +13,13 @@ import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { review } from "./engine.ts";
 import { probeLabel } from "./probe-result.ts";
-import { git, resolveRange } from "./git.ts";
+import { current as currentOf, resolveRange } from "./git.ts";
 import { handoffBrief } from "./handoff.ts";
-import { ensureServer, reviewerLink } from "./open.ts";
+import { launcherBin, openReviewer } from "./launcher.ts";
 import { sandboxFor } from "./sandbox.ts";
-import { bundle } from "./server.ts";
 import { ReviewStore, runDirOf, storePath } from "./store.ts";
 import { ChainStore, planChain, reviewChain } from "./chains.ts";
+import { createDispatcher, serveStdio } from "./stdio.ts";
 
 const packageRoot = resolve(import.meta.dir, "../..");
 const { values, positionals } = parseArgs({
@@ -34,35 +35,32 @@ const { values, positionals } = parseArgs({
     again: { type: "boolean", default: false },
     json: { type: "boolean", default: false },
     "no-open": { type: "boolean", default: false },
+    stdio: { type: "boolean", default: false },
   },
 });
 
-const USAGE = "uso: n-ein-previewer review [--base REF] [--head REF] [--pr URL] [--no-open] [--json]\n       n-ein-previewer chain --file MANIFIESTO [--plan] [--again] [--no-open] [--json]\n       n-ein-previewer chains\n       n-ein-previewer open [--chain NOMBRE]\n       n-ein-previewer handoff [--chain NOMBRE] [--json]\n       n-ein-previewer status [--chain NOMBRE]\n       n-ein-previewer check\n";
-const VERBS = ["review", "chain", "chains", "open", "handoff", "status", "check"];
+const USAGE = "uso: n-ein-previewer review [--base REF] [--head REF] [--pr URL] [--no-open] [--json]\n       n-ein-previewer chain --file MANIFIESTO [--plan] [--again] [--no-open] [--json]\n       n-ein-previewer chains\n       n-ein-previewer open [--chain NOMBRE]\n       n-ein-previewer handoff [--chain NOMBRE] [--json]\n       n-ein-previewer status [--chain NOMBRE]\n       n-ein-previewer check\n       n-ein-previewer serve --stdio\n";
+const VERBS = ["review", "chain", "chains", "open", "handoff", "status", "check", "serve"];
 if (!VERBS.includes(positionals[0] ?? "")) {
   process.stderr.write(USAGE);
   process.exit(64);
 }
 if ((values.chain && !["open", "handoff", "status"].includes(positionals[0]!))
   || ((values.file || values.plan || values.again) && positionals[0] !== "chain")
-  || (positionals[0] === "chain" && (values.base || values.head || values.pr))) {
+  || (positionals[0] === "chain" && (values.base || values.head || values.pr))
+  || (values.stdio !== (positionals[0] === "serve"))) {
   process.stderr.write(USAGE); process.exit(64);
 }
 
-/** Repositorio, head y rama del proyecto; un head suelto se nombra como lo hace el motor, `detached@<sha>`. */
-function current(): { repo: string; head: string; branch: string } {
-  const repo = git(values.project ?? process.cwd(), "rev-parse", "--show-toplevel");
-  const head = git(repo, "rev-parse", "HEAD");
-  try {
-    return { repo, head, branch: git(repo, "symbolic-ref", "--quiet", "--short", "HEAD") };
-  } catch {
-    return { repo, head, branch: `detached@${head.slice(0, 12)}` };
-  }
+const current = (): ReturnType<typeof currentOf> => currentOf(values.project ?? process.cwd());
+
+if (positionals[0] === "serve") {
+  await serveStdio(packageRoot);
+  process.exit(0);
 }
 
-async function link(sessionId: string): Promise<string> {
-  return reviewerLink(await ensureServer(packageRoot), sessionId);
-}
+// Con terminal y sin --json, la TUI se abre aquí al acabar; si no, vuelve la línea que dice dónde quedó.
+const here = !!process.stdin.isTTY && !!process.stdout.isTTY && !values.json;
 
 if (positionals[0] === "chains") {
   try {
@@ -82,8 +80,8 @@ if (positionals[0] === "chain") {
     const cwd = values.project ?? process.cwd();
     if (values.plan) { console.log(JSON.stringify(planChain(cwd, definition), null, 2)); process.exit(0); }
     const result = await reviewChain({ packageRoot, cwd, definition, again: values.again, signal: controller.signal });
-    const opened = !values["no-open"] ? await link(result.session.id).catch(error => { console.error(`[WARN] :: OPEN_FAIL :: ${String(error)}`); return null; }) : null;
-    if (values.json) console.log(JSON.stringify({ ...result, link: opened }, null, 2));
+    const open = (): ReturnType<typeof openReviewer> | null => values["no-open"] ? null : openReviewer(packageRoot, cwd, { chain: result.chain.name, here });
+    if (values.json) console.log(JSON.stringify({ ...result, opened: open()?.message ?? null }, null, 2));
     else {
       console.log(`// 000 CADENA · ${result.chain.name} · ${result.chain.complete ? "integración revisada" : "parcial: integración pendiente"}`);
       result.chain.stages.forEach((stage, i) => console.log(`▏ ${i + 1}. ${stage.name} · ${stage.status} · ${stage.baseSha.slice(0, 12)} → ${stage.headSha.slice(0, 12)}${stage.error ? ` · ${stage.error}` : ""}`));
@@ -92,28 +90,17 @@ if (positionals[0] === "chain") {
         const history = result.chain.history[f.thread] ?? [];
         console.log(`\n${f.status} · ${f.title}\n▏ ${f.plain}\n▏ ${history.map(e => `${e.stage}: ${e.outcome}`).join(" → ")}`);
       });
-      if (opened) console.log(`\n// 001 REVISOR\n▏ ${opened}`);
+      const opened = open();
+      if (opened && !opened.inPlace) console.log(`\n${opened.message}`);
     }
     process.exit(result.chain.complete && !controller.signal.aborted ? 0 : 1);
   } catch (error) { console.error(`[ERR] :: CHAIN_FAIL :: ${String(error)}`); process.exit(1); }
 }
 
 if (positionals[0] === "open") {
-  try {
-    const { repo, branch } = current();
-    const store = ReviewStore.forPackage(packageRoot);
-    const session = values.chain ? new ChainStore(store).find(repo, values.chain) : store.findSession(repo, branch);
-    store.close();
-    if (!session) {
-      process.stdout.write(`No hay revisiones de ${values.chain ? `la cadena ${values.chain}` : branch}: pide una con «${values.chain ? "chain --file" : "review"}».\n`);
-      process.exit(1);
-    }
-    process.stdout.write(`// 000  REVISOR · ${values.chain ? `cadena · ${values.chain}` : branch}\n▏ ${await link(session.id)}\n`);
-    process.exit(0);
-  } catch (error) {
-    process.stderr.write(`[ERR] :: OPEN_FAIL :: reason: ${error instanceof Error ? error.message : String(error)}\n`);
-    process.exit(1);
-  }
+  const opened = openReviewer(packageRoot, values.project ?? process.cwd(), { chain: values.chain, here });
+  if (!opened.inPlace) process.stdout.write(`${opened.message}\n`);
+  process.exit(opened.ok ? 0 : 1);
 }
 
 // El Panel lo lee en cada apertura: sin almacén no lo crea, y una rama sin cambios propios no se ofrece.
@@ -150,18 +137,26 @@ if (positionals[0] === "status") {
   }
 }
 
-// Para `doctor`: el aislamiento que tendrían las sondas aquí y la web compilando desde el paquete instalado.
+// Para `doctor`: el aislamiento que tendrían las sondas aquí y que la TUI tiene su vista y su launcher.
 if (positionals[0] === "check") {
   const area = mkdtempSync(join(tmpdir(), "nein-previewer-check-"));
   let line = "";
   try {
     for (const name of ["copy", "origin"]) mkdirSync(join(area, name));
     const { kind } = sandboxFor(join(area, "copy"), join(area, "origin"));
-    await bundle();
+    // La vista se prepara aquí: una petición sobre un almacén vacío prueba toda la cadena de módulos.
+    const store = new ReviewStore(":memory:");
+    try {
+      const answer = await createDispatcher({ packageRoot, store, lang: "es" })({ id: 1, op: "version", session: "doctor" });
+      if (answer.ok || answer.error !== "sesión desconocida") throw new Error("la vista del revisor no responde");
+    } finally {
+      store.close();
+    }
+    if (!launcherBin(packageRoot)) throw new Error("falta el launcher que abre la TUI");
     const isolation = kind === "none"
       ? `sin aislamiento: las revisiones no ejecutan tests ni sondas${process.platform === "linux" ? "; instala bubblewrap" : ""}`
       : `aislamiento ${kind}`;
-    line = `// 003 REVISOR · ${isolation} · web compila\n`;
+    line = `// 003 REVISOR · ${isolation} · TUI lista\n`;
   } catch (error) {
     process.stderr.write(`[ERR] :: CHECK_FAIL :: reason: ${error instanceof Error ? error.message : String(error)}\n`);
   }
@@ -200,14 +195,10 @@ try {
     packageRoot, cwd: values.project ?? process.cwd(), base: values.base, head: values.head, prUrl: values.pr,
     signal: controller.signal,
   });
-  // El enlace abre la sesión de esta rama; si el servidor no arranca, la revisión ya está guardada igual.
-  const opened = outcome.run.status === "done" && !values["no-open"]
-    ? await link(outcome.session.id).catch((error: unknown) => {
-      process.stderr.write(`[WARN] :: OPEN_FAIL :: reason: ${error instanceof Error ? error.message : String(error)}\n`);
-      return null;
-    })
-    : null;
-  if (values.json) process.stdout.write(`${JSON.stringify({ ...outcome, link: opened }, null, 2)}\n`);
+  // La revisión ya está guardada: si la TUI no se abre, la línea dice cómo abrirla.
+  const open = (): ReturnType<typeof openReviewer> | null => outcome.run.status === "done" && !values["no-open"]
+    ? openReviewer(packageRoot, values.project ?? process.cwd(), { here }) : null;
+  if (values.json) process.stdout.write(`${JSON.stringify({ ...outcome, opened: open()?.message ?? null }, null, 2)}\n`);
   else {
     const { run, findings } = outcome;
     console.log(`// 000  REVISIÓN ${run.status.toUpperCase()}`);
@@ -237,7 +228,8 @@ try {
     for (const item of run.skipped) console.log(`\n· omitido por la suite (esperado): ${item}`);
     for (const shot of run.screenshots) console.log(`\n· captura: ${shot.caption} · ${join(runDirOf(packageRoot, run.id), "screenshots", shot.name)}`);
     if (run.rejected.length) console.log(`\n· apartados: ${run.rejected.length} (sin citas válidas o mal formados)`);
-    if (opened) console.log(`\n// 003  REVISOR\n▏ ${opened}`);
+    const opened = open();
+    if (opened && !opened.inPlace) console.log(`\n${opened.message}`);
   }
   process.exit(outcome.run.status === "done" ? 0 : 1);
 } catch (error) {

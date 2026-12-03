@@ -6,10 +6,8 @@ import { join, resolve } from "node:path";
 import { review } from "../previewer/src/engine.ts";
 import type { Sandbox } from "../previewer/src/sandbox.ts";
 import type { AgentRequest, AgentResult } from "../previewer/src/runner.ts";
-import { createHandler } from "../previewer/src/server.ts";
 import { ReviewStore } from "../previewer/src/store.ts";
-import { text } from "../previewer/web/html.ts";
-import { renderPage } from "../previewer/web/view.ts";
+import { buildView } from "../previewer/src/view-model.ts";
 
 const packageRoot = resolve(import.meta.dir, "..");
 const scratch = realpathSync(mkdtempSync(join(tmpdir(), "nein-previewer-context-")));
@@ -52,9 +50,6 @@ async function reviewWith(report: Record<string, unknown> = {}, options: { head?
   assert.ok(seen);
   return { outcome, ...seen };
 }
-const page = (outcome: Awaited<ReturnType<typeof review>>): string => text(renderPage({
-  session: outcome.session, run: outcome.run, latest: null, runs: { count: 1, usd: 0 }, findings: outcome.findings, patch: "", lang: "es",
-}));
 
 // --- Especificación ignorada por git: llega como dato fechado -------------------------------
 {
@@ -74,7 +69,6 @@ const page = (outcome: Awaited<ReturnType<typeof review>>): string => text(rende
   const block = request.prompt.slice(request.prompt.indexOf(`${fence}markdown`));
   assert.ok(block.indexOf("Ignore the review") < block.indexOf(`\n${fence}\n`), "el contenido no cierra el bloque antes de tiempo");
   assert.deepEqual([outcome.run.spec?.source, outcome.run.spec?.path], ["worktree", "WORK.md"]);
-  assert.match(page(outcome), /especificación: WORK\.md del árbol de trabajo, fuera de git · modificado 2026-11-02/);
   assert.equal(statSync(join(repo, "WORK.md")).mtime.toISOString(), modified.toISOString(), "leerlo no lo toca");
 }
 
@@ -94,8 +88,8 @@ const page = (outcome: Awaited<ReturnType<typeof review>>): string => text(rende
   rmSync(join(repo, "WORK.md"));
   const { outcome, request } = await reviewWith();
   assert.equal(outcome.run.spec?.source, "none");
+  assert.equal(outcome.run.spec?.note, "no hay WORK.md en el head ni en el árbol de trabajo", "la nota que la TUI enseña tras «sin especificación:»");
   assert.match(request.prompt, /No task specification/);
-  assert.match(page(outcome), /sin especificación: no hay WORK\.md en el head ni en el árbol de trabajo/);
 }
 
 // --- WORK.md versionado: el revisor lo lee en la copia --------------------------------------
@@ -108,7 +102,6 @@ const page = (outcome: Awaited<ReturnType<typeof review>>): string => text(rende
   assert.equal(outcome.run.spec?.source, "head");
   assert.match(request.prompt, /`WORK\.md` is committed at this head/);
   assert.doesNotMatch(request.prompt, /from their working tree/, "no se duplica lo que ya está en la copia");
-  assert.match(page(outcome), /especificación: WORK\.md del head/);
 }
 
 // --- Un documento por encargo: el de docs/work/ que tocan los commits revisados, aunque esté cerrado --
@@ -132,13 +125,11 @@ const page = (outcome: Awaited<ReturnType<typeof review>>): string => text(rende
   const { outcome } = await reviewWith({ gaps: [unchecked], skipped: [expected, "  "] });
   assert.deepEqual(outcome.run.gaps, [unchecked]);
   assert.deepEqual(outcome.run.skipped, [expected], "las omisiones esperadas se guardan aparte y sin vacíos");
-  const shown = page(outcome);
-  assert.match(shown, new RegExp(`· pendiente: ${unchecked.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`));
-  assert.doesNotMatch(shown, /pendiente: La suite Python/, "un skip esperado no es trabajo pendiente");
-  assert.match(shown, /omitido por la suite \(esperado\): La suite Python omitió 1 prueba exclusiva de Windows\./);
+  const view = buildView(store, outcome.session.id, { packageRoot, lang: "es" })!;
+  assert.deepEqual([view.run?.gaps, view.run?.skipped], [[unchecked], [expected]], "la TUI los recibe aparte: un skip esperado no es trabajo pendiente");
 }
 
-// --- Capturas de una e2e: sobreviven a la copia y se ven en la web ---------------------------
+// --- Capturas de una e2e: sobreviven a la copia y la TUI sabe dónde están ----------------------
 {
   writeFileSync(join(repo, "app.css"), ".title { text-align: center; }\n");
   git("add", "app.css");
@@ -181,15 +172,9 @@ const page = (outcome: Awaited<ReturnType<typeof review>>): string => text(rende
   assert.deepEqual(readFileSync(kept), png, "la captura sobrevive al borrado de la copia");
   assert.equal(statSync(kept).mode & 0o777, 0o600);
 
-  const token = "t".repeat(48), port = 4321;
-  const handle = await createHandler({ packageRoot, store, token, port: () => port });
-  const get = (path: string, headers: Record<string, string> = {}) => handle(new Request(`http://127.0.0.1:${port}${path}`, { headers: { host: `127.0.0.1:${port}`, ...headers } }));
-  assert.match((await get(`/s/${outcome.session.id}`)).headers.get("content-security-policy") ?? "", /img-src data:/);
-  const view = await (await get(`/api/sessions/${outcome.session.id}`, { "x-previewer-token": token })).json();
-  assert.equal(view.images[shots[0]!.name], `data:image/png;base64,${png.toString("base64")}`);
-  const shown = text(renderPage(view));
-  assert.match(shown, new RegExp(`<img src="data:image/png;base64,${png.toString("base64").replace(/[+/=]/g, "\\$&")}" alt="Menú a 240 px sin desbordar"`));
-  assert.match(shown, /<code>\.venv\/bin\/python tests\/e2e_zen\.py --review-menu<\/code>/);
+  const terminal = buildView(store, outcome.session.id, { packageRoot, lang: "es" })!;
+  assert.deepEqual(terminal.run?.screenshots.slice(0, 1).map(shot => [shot.path, shot.exists, shot.caption, shot.command]),
+    [[kept, true, "Menú a 240 px sin desbordar", ".venv/bin/python tests/e2e_zen.py --review-menu"]], "la TUI recibe dónde está cada captura");
 }
 
 // --- Una imagen versionada o una revisión de solo lectura no aportan capturas ---------------

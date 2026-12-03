@@ -15,7 +15,7 @@ El experimento de equipo se conserva desactivado: `N_EIN_TEAM=1` lo habilita exp
 ## Estado y continuidad
 
 - Rama del proyecto: consultar Git y el documento de trabajo de la rama en `docs/work/`; la conversación actual prevalece sobre propuestas anteriores.
-- Versión del checkout: consultar `VERSION`. Entrega actual: `0.9.0-alpha.1`, canal preview. [Notas de versión](releases/0.9.0-alpha.1.md). La versión personal instalada se comprueba en su `install.json`; publicar no la actualiza por sí solo.
+- Versión del checkout: consultar `VERSION`. Entrega actual: `0.10.0-alpha.1`, canal preview. [Notas de versión](releases/0.10.0-alpha.1.md). La versión personal instalada se comprueba en su `install.json`; publicar no la actualiza por sí solo.
 - Pi, Claude Code, el puente de Claude y CodeGraph se fijan en `runtime.json`, con sus lockfiles; el vigía de runtimes los sube cuando la matriz pasa. No asumir que los binarios globales coinciden.
 - Preferencias y ajustes personales viven fuera del paquete, en `~/.n_ein`. Mantener credenciales en su hogar nativo; no copiarlas desde el banco.
 - Cada encargo que no se puede retomar desde el diff tiene su documento en `docs/work/`, única guía de ese encargo; al cerrarse pasa a `docs/work/closed/`. Decisiones duraderas, glosario e instrucciones del proyecto aportan memoria selectiva.
@@ -28,7 +28,9 @@ El TODO legible con el modo de actividad y la rama, un documento por encargo, la
 
 ## Entrega actual
 
-`0.9.0-alpha.1` trae a Pi las extensiones que lista el usuario (Herdr y Moshi), un comando para volver a la sesión con n_ein (también en Claude), la herramienta `nein_ask` para decisiones con opciones y una carpeta temporal por sesión. En Claude apaga los conectores de claude.ai salvo Context7 y los que encienda el proyecto. `review` compara frase a frase los textos que obedece el agente y `.codegraph/` queda fuera de Git con el exclude local. Trae Claude Code 2.1.325, que el vigía publicó en 0.8.0-alpha.3. Publicación verificada (adjuntos, attestation y Pages) en su documento de `docs/work/closed/`.
+`0.10.0-alpha.1` lleva p_reviewer a la terminal. Es una TUI en Go con las teclas del launcher, que habla con TypeScript por `n-ein-previewer serve --stdio` y se abre en una pestaña de Herdr. Con `a` escribe «aplica la revisión» en el panel del agente de origen, solo tras confirmar y con guardas. La web se retira ([decisión](01-decisiones.md#p_reviewer-en-la-terminal-3-de-diciembre)). El aviso de versión nueva dice qué programas cambian, de qué versión a cuál, y `n` enseña las novedades. Lleva los programas base de 0.9.0-alpha.7, que publicó el vigía. La publicación se sigue en su documento de `docs/work/`.
+
+`0.9.0-alpha.1` trajo a Pi las extensiones de Herdr y Moshi, el comando para volver a la sesión, `nein_ask` y una carpeta temporal por sesión, y en Claude apagó los conectores de claude.ai salvo Context7.
 
 ## Ruta de lectura
 

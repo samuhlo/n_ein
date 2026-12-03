@@ -11,6 +11,9 @@ export N_EIN_MODELS_FILE="$test_dir/models.json"
 export N_EIN_LANG_FILE="$test_dir/lang.json"
 export N_EIN_PREFERENCES_FILE="$test_dir/preferences.md"
 export N_EIN_SYSTEM_TMPDIR="$test_dir"
+# Una sesión abierta desde n_ein exporta N_EIN_ROOT, y el launcher lo antepone a su ubicación:
+# sin quitarlo, `bin/n-ein` probaría el paquete instalado del usuario en vez del candidato.
+unset N_EIN_ROOT
 
 candidate="$test_dir/candidate"
 target="$test_dir/installations/preview"
@@ -39,18 +42,12 @@ bun -e '
   finally {live.close();}
 ' "$target" "$project"
 "$target/bin/n-ein" --project "$project" work status --json > "$test_dir/work-status.json"
-# Su servidor arranca desde la instalación y compila la web con lo que el paquete trae.
-bun -e '
-  const [target] = process.argv.slice(1);
-  const { ensureServer } = await import(target + "/previewer/src/open.ts");
-  const state = await ensureServer(target);
-  const page = await fetch(`http://127.0.0.1:${state.port}/app.js`);
-  process.kill(state.pid, "SIGTERM");
-  if (!page.ok || !(await page.text()).includes("previewer-token")) throw new Error("web del revisor sin compilar");
-' "$target"
+# El canal de la TUI responde desde la instalación, sin sesiones ni modelo.
+printf '{"id":1,"op":"version","session":"smoke"}\n' | "$target/bin/n-ein-previewer" serve --stdio > "$test_dir/previewer-stdio"
+rg -q '"error":"sesión desconocida"' "$test_dir/previewer-stdio"
 # `nein previewer` llega al revisor instalado; su diagnóstico es el que muestra doctor --runtime.
 "$target/bin/n-ein" --project "$project" previewer check > "$test_dir/previewer-check"
-rg -q '^// 003 REVISOR · .* · web compila$' "$test_dir/previewer-check"
+rg -q '^// 003 REVISOR · .* · TUI lista$' "$test_dir/previewer-check"
 
 # La ruta nueva también funciona desde el paquete, antes de crear sesiones o llamar al modelo.
 git init -q -b main "$project"
