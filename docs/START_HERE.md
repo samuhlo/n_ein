@@ -28,7 +28,7 @@ El TODO legible con el modo de actividad y la rama, un documento por encargo, la
 
 ## Entrega actual
 
-`0.10.0-alpha.1` lleva p_reviewer a la terminal. Es una TUI en Go con las teclas del launcher, que habla con TypeScript por `n-ein-previewer serve --stdio` y se abre en una pestaña de Herdr. Con `a` escribe «aplica la revisión» en el panel del agente de origen, solo tras confirmar y con guardas. La web se retira ([decisión](01-decisiones.md#p_reviewer-en-la-terminal-3-de-diciembre)). El aviso de versión nueva dice qué programas cambian, de qué versión a cuál, y `n` enseña las novedades. Lleva los programas base de 0.9.0-alpha.7, que publicó el vigía. La publicación se sigue en su documento de `docs/work/`.
+`0.10.0-alpha.1` lleva p_reviewer a la terminal. Es una TUI en Go con las teclas del launcher, que habla con TypeScript por `n-ein-previewer serve --stdio` y se abre en una pestaña de Herdr. Con `a` escribe «aplica la revisión» en el panel del agente de origen, solo tras confirmar y con guardas. La web se retira ([decisión](01-decisiones.md#p_reviewer-en-la-terminal-3-de-diciembre)). El aviso de versión nueva dice qué programas cambian, de qué versión a cuál, y `n` enseña las novedades. Lleva los programas base de 0.9.0-alpha.7, que publicó el vigía. Publicación verificada (adjuntos, attestation y Pages) en su documento de `docs/work/closed/`.
 
 `0.9.0-alpha.1` trajo a Pi las extensiones de Herdr y Moshi, el comando para volver a la sesión, `nein_ask` y una carpeta temporal por sesión, y en Claude apagó los conectores de claude.ai salvo Context7.
 
