@@ -106,7 +106,7 @@ func (p *Process) call(op string, fields map[string]any, result any) error {
 
 // fail deja el cliente roto: tras una caída no se espera una respuesta que no llegará.
 func (p *Process) fail(cause error) error {
-	// GUARD -> Un servidor que responde basura puede seguir vivo leyendo: sin cortarlo, Wait no vuelve.
+	// BLINDAJE -> Un servidor que responde basura puede seguir vivo leyendo: sin cortarlo, Wait no vuelve.
 	_ = p.in.Close()
 	if p.cmd.Process != nil {
 		_ = p.cmd.Process.Kill()

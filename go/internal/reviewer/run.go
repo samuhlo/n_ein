@@ -68,7 +68,11 @@ func Open(options Options) error {
 	if herdr, ok := DetectHerdr(os.Getenv, exec.LookPath); ok {
 		model.notify = herdr
 		if origins, err := OriginsPath(options.PackageRoot, os.Getenv); err == nil {
-			model.apply = HerdrApplier{Herdr: herdr, Origins: origins, Key: originKey(found), Repo: found.Repo}
+			apply := HerdrApplier{Herdr: herdr, Origins: origins, Key: originKey(found), Repo: found.Repo}
+			if options.Chain == "" {
+				apply.Branch = found.Name
+			}
+			model.apply = apply
 		}
 	}
 	final, err := tea.NewProgram(model).Run()
@@ -77,4 +81,22 @@ func Open(options Options) error {
 		fmt.Println("// 003 REVISOR · revisión cancelada al salir")
 	}
 	return err
+}
+
+// Print escribe la revisión una vez, sin color: para un script, un agente o una terminal sin TUI.
+func Print(options Options, width int) (string, error) {
+	client, err := Connect(options.PackageRoot, options.Project)
+	if err != nil {
+		return "", err
+	}
+	defer client.Close()
+	session, _, err := Locate(client, options.Project, options.Chain)
+	if err != nil {
+		return "", err
+	}
+	view, err := client.View(session, "")
+	if err != nil {
+		return "", err
+	}
+	return Printed(view, width), nil
 }

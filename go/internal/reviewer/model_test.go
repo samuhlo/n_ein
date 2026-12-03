@@ -3,6 +3,7 @@ package reviewer
 import (
 	"errors"
 	"fmt"
+	"reflect"
 	"strings"
 	"testing"
 
@@ -129,6 +130,12 @@ func (c *fakeClient) Select(id string, selected bool) (View, error) {
 func drain(m Model, cmd tea.Cmd) Model {
 	for cmd != nil {
 		msg := cmd()
+		if batch, ok := msg.(tea.BatchMsg); ok {
+			for _, each := range batch {
+				m = drain(m, each)
+			}
+			return m
+		}
 		switch msg.(type) {
 		case loadedMsg, appliedMsg, versionMsg, checkedMsg, progressMsg, foundMsg, reviewDoneMsg, editorMsg:
 		default:
@@ -520,5 +527,37 @@ func TestRefreshKeepsTheCursorOnTheSameFinding(t *testing.T) {
 	m = drain(next.(Model), cmd)
 	if focused(t, m) != "f:f2" || !strings.Contains(screen(m), "Nuevo") {
 		t.Fatalf("la vista nueva conserva el hallazgo enfocado: %s", focused(t, m))
+	}
+}
+
+// Una palabra que falte en un idioma rompería la TUI al pintarla: las dos tablas van completas.
+func TestBothLanguagesFillEveryWord(t *testing.T) {
+	for _, table := range []words{spanish, english} {
+		value := reflect.ValueOf(table)
+		for i := range value.NumField() {
+			field := value.Field(i)
+			empty := field.IsZero()
+			if field.Kind() == reflect.Map || field.Kind() == reflect.Slice {
+				empty = field.Len() == 0
+			}
+			if empty {
+				t.Fatalf("%s: falta %s", table.lang, value.Type().Field(i).Name)
+			}
+		}
+	}
+}
+
+func TestOnceDrawsTourAndFindingsWithoutEscapes(t *testing.T) {
+	view := sampleView()
+	view.Chain = &Chain{Name: "serie", Complete: true, Stages: []Stage{{Name: "PR 1", Kind: "change", Status: "done", BaseSHA: "a", HeadSHA: "b"}}}
+	printed := Printed(view, 80)
+	for _, want := range []string{"// 000  REVISIÓN · CADENA · serie", "// 001  QUÉ CAMBIA", "1. El recorte", "// 002  HALLAZGOS",
+		"01 · alto · fallo · nuevo · sonda: fallo reproducido", "· pendiente: no hay tests", "// 004  CADENA", "Integración revisada", "PR https://example.test/pr/1"} {
+		if !strings.Contains(printed, want) {
+			t.Fatalf("falta %q en:\n%s", want, printed)
+		}
+	}
+	if strings.ContainsAny(printed, "\x1b▸") || strings.Contains(printed, "// 003") {
+		t.Fatalf("una pasada sin color, sin cursor y sin el diff:\n%s", printed)
 	}
 }

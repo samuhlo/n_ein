@@ -20,6 +20,7 @@ import { usageLabel, usageSummary } from "./usage.ts";
 /** Sube cuando cambia el significado de un campo; añadir uno lo vigila la muestra de tests/fixtures. */
 export const VIEW_SCHEMA = 1;
 const PATCH_LIMIT = 4 << 20;
+const PATCH_CACHE = 8;
 /** Un archivo largo sin marcas empieza plegado: el recorrido y las marcas lo abren. */
 const OPEN_ROWS = 60;
 
@@ -99,6 +100,8 @@ function readPatch(repo: string, baseSha: string, headSha: string, cache?: Patch
       truncated = true;
     }
     const result = { patch, truncated };
+    // El canal vive lo que la TUI: unos pocos diffs bastan para ir y volver del histórico.
+    if (cache && cache.size >= PATCH_CACHE) cache.delete(cache.keys().next().value!);
     cache?.set(key, result);
     return result;
   } catch {

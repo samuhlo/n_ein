@@ -49,7 +49,7 @@ type words struct {
 	confirmReview, reviewStarted, reviewDone, reviewBusy string
 	chainReview, fileChanged, nothingToOpen              string
 	reviewFailed, otherBranch, citedElsewhere            func(string) string
-	editorFailed, copiedText                             func(string) string
+	editorFailed, copiedText, otherSession               func(string) string
 }
 
 var spanish = words{
@@ -146,6 +146,9 @@ var spanish = words{
 	nothingToOpen:  "aquí no hay un archivo que abrir",
 	editorFailed:   func(err string) string { return "el editor no se abrió: " + err },
 	copiedText:     func(text string) string { return "copiado si tu terminal lo permite: " + text },
+	otherSession: func(branch string) string {
+		return "la rama activa es " + branch + " y la revisión es de otra: vuelve a ella antes de aplicar"
+	},
 }
 
 var english = words{
@@ -242,6 +245,9 @@ var english = words{
 	nothingToOpen:  "there is no file to open here",
 	editorFailed:   func(err string) string { return "the editor did not open: " + err },
 	copiedText:     func(text string) string { return "copied if your terminal allows it: " + text },
+	otherSession: func(branch string) string {
+		return "the active branch is " + branch + " and the review belongs to another: switch back before applying"
+	},
 }
 
 func wordsFor(lang string) words {

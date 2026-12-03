@@ -734,3 +734,25 @@ func (m Model) screen() string {
 	}
 	return strings.Join(append(append(header, body...), footer...), "\n")
 }
+
+// Printed pinta una vez, sin color ni cursor, lo que hace falta para decidir: qué cambia, los
+// hallazgos y la cadena. El diff se queda en la TUI: entero no cabe en la salida de un script.
+func Printed(view View, width int) string {
+	m := New(nil, view.Session.ID, brand.Painter{})
+	m.width = width
+	m.applyView(view, false)
+	header := m.headerLines(m.total())
+	// Sin pestañas: fuera la tira de vistas y el título de la vista activa.
+	lines := append([]string(nil), header[:len(header)-5]...)
+	titles := [4]string{m.w.tour, m.w.findings, m.w.changes, m.w.chain}
+	for _, tab := range m.tabs() {
+		if tab == tabChanges {
+			continue
+		}
+		lines = append(lines, "", "  "+m.p.Heading(tab+1, titles[tab]), "")
+		for _, line := range m.page(tab).lines {
+			lines = append(lines, strings.TrimRight(line, " "))
+		}
+	}
+	return strings.Join(lines, "\n") + "\n"
+}

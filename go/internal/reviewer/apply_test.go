@@ -77,6 +77,30 @@ func TestApplyRefusesABusyAgentAnotherFolderOrNoAgent(t *testing.T) {
 	}
 }
 
+func TestApplyRefusesWhenTheRepositoryIsOnAnotherBranch(t *testing.T) {
+	repo, _ := gitRepo(t)
+	h, calls := fakeHerdr(t, `[]`, `{"agent":"claude","agent_status":"idle","cwd":"`+repo+`","pane_id":"w1:p1","tab_id":"w1:t1"}`)
+	origins := filepath.Join(t.TempDir(), "herdr-origins.json")
+	if err := RecordOrigin(origins, "k", Origin{Pane: "w1:p1", Tab: "w1:t1"}); err != nil {
+		t.Fatal(err)
+	}
+	a := HerdrApplier{Herdr: h, Origins: origins, Key: "k", Repo: repo, Branch: "feat/clip"}
+	_, err := a.Send("aplica la revisión")
+	var failure applyError
+	if !errors.As(err, &failure) || failure.code != "branch" || failure.detail != "main" || prompted(calls()) {
+		t.Fatalf("con otra rama activa, el agente aplicaría la selección de otra sesión: %v", err)
+	}
+	a.Branch = "main"
+	if _, err := a.Send("aplica la revisión"); err != nil || !prompted(calls()) {
+		t.Fatalf("con la rama revisada activa sí se envía: %v", err)
+	}
+	m, _ := open(t, sampleView())
+	m.apply = &fakeApplier{fail: applyError{code: "branch", detail: "main"}}
+	if m = press(m, "a"); !strings.HasPrefix(m.message, "la rama activa es main y la revisión es de otra") {
+		t.Fatalf("la negativa lo explica: %q", m.message)
+	}
+}
+
 type fakeApplier struct {
 	target string
 	fail   error

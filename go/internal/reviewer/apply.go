@@ -5,12 +5,14 @@ package reviewer
 // `a` escribe «aplica la revisión» en el panel del agente que pidió abrir el
 // revisor, como si lo tecleara el usuario. Escribir en un panel ajeno es
 // delicado: solo se hace tras confirmar, y solo si ese panel sigue teniendo un
-// agente, está libre y trabaja en el mismo repositorio. Se comprueba al
-// preguntar y otra vez justo antes de enviar.
+// agente, está libre, trabaja en el mismo repositorio y ese repositorio
+// sigue en la rama revisada. Se comprueba al preguntar y otra vez justo
+// antes de enviar.
 // =============================================================================
 
 import (
 	"os"
+	"os/exec"
 	"path/filepath"
 	"strings"
 )
@@ -23,12 +25,23 @@ type applyError struct {
 
 func (e applyError) Error() string { return e.code + ": " + e.detail }
 
-// HerdrApplier entrega la selección al agente de origen a través de Herdr.
+// HerdrApplier entrega la selección al agente de origen a través de Herdr. Branch es la rama
+// de la sesión; vacía en una cadena, que el agente sitúa en su propia rama de trabajo.
 type HerdrApplier struct {
 	Herdr   Herdr
 	Origins string
 	Key     string
 	Repo    string
+	Branch  string
+}
+
+// activeBranch es la rama del repositorio, o «HEAD suelto» si no hay ninguna.
+func activeBranch(repo string) string {
+	out, err := exec.Command("git", "-C", repo, "symbolic-ref", "--quiet", "--short", "HEAD").Output()
+	if err != nil {
+		return "HEAD suelto"
+	}
+	return strings.TrimSpace(string(out))
 }
 
 // within dice si path está dentro de root, resolviendo enlaces (en macOS /tmp es /private/tmp).
@@ -65,6 +78,12 @@ func (a HerdrApplier) target() (Origin, HerdrAgent, error) {
 			cwd = *agent.Cwd
 		}
 		return origin, agent, applyError{code: "elsewhere", detail: cwd}
+	}
+	// BLINDAJE -> «aplica la revisión» lee la sesión de la rama activa: con otra, aplicaría otra selección.
+	if a.Branch != "" {
+		if current := activeBranch(a.Repo); current != a.Branch {
+			return origin, agent, applyError{code: "branch", detail: current}
+		}
 	}
 	return origin, agent, nil
 }

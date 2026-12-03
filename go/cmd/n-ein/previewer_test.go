@@ -46,18 +46,33 @@ func TestPreviewerStatusComesFromThePackageEntry(t *testing.T) {
 	}
 }
 
-func TestOpenAcceptsOnlyAChainName(t *testing.T) {
+func TestOpenAcceptsOnlyAChainNameAndOnce(t *testing.T) {
 	for _, item := range []struct {
 		args  []string
 		chain string
+		once  bool
 		ok    bool
 	}{
-		{nil, "", true}, {[]string{"open"}, "", true}, {[]string{"open", "--chain", "serie"}, "serie", true}, {[]string{"--chain", "serie"}, "serie", true},
-		{[]string{"open", "--chain"}, "", false}, {[]string{"open", "--json"}, "", false},
+		{nil, "", false, true}, {[]string{"open"}, "", false, true}, {[]string{"open", "--chain", "serie"}, "serie", false, true},
+		{[]string{"--chain", "serie", "--once"}, "serie", true, true}, {[]string{"--once"}, "", true, true},
+		{[]string{"open", "--chain"}, "", false, false}, {[]string{"open", "--json"}, "", false, false}, {[]string{"--once", "--once"}, "", false, false},
 	} {
-		chain, err := openArgs(item.args)
-		if chain != item.chain || (err == nil) != item.ok {
-			t.Fatalf("%v: %q %v", item.args, chain, err)
+		chain, once, err := openArgs(item.args)
+		if chain != item.chain || once != item.once || (err == nil) != item.ok {
+			t.Fatalf("%v: %q %v %v", item.args, chain, once, err)
+		}
+	}
+}
+
+func TestOptionsAloneOpenTheReviewerAndVerbsGoToTypeScript(t *testing.T) {
+	for _, args := range [][]string{nil, {"open"}, {"--chain", "serie"}, {"--once"}} {
+		if !opensReviewer(args) {
+			t.Fatalf("%v abre el revisor", args)
+		}
+	}
+	for _, args := range [][]string{{"review"}, {"handoff"}, {"chain", "--file", "x"}, {"status"}} {
+		if opensReviewer(args) {
+			t.Fatalf("%v es un verbo de bin/n-ein-previewer", args)
 		}
 	}
 }

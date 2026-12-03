@@ -14,7 +14,10 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"strings"
 	"syscall"
+
+	"github.com/charmbracelet/x/term"
 
 	"n_ein/internal/reviewer"
 )
@@ -65,30 +68,52 @@ func previewerItem(status previewerStatus, ok bool) menuItem {
 	return item
 }
 
-// openArgs lee `open [--chain NOMBRE]`; abrir no acepta nada más.
-func openArgs(args []string) (string, error) {
+// opensReviewer distingue abrir (`nein previewer`, `open`, o solo opciones como --chain) de los verbos de TS.
+func opensReviewer(args []string) bool {
+	return len(args) == 0 || args[0] == "open" || strings.HasPrefix(args[0], "--")
+}
+
+// openArgs lee `open [--chain NOMBRE] [--once]`; abrir no acepta nada más.
+func openArgs(args []string) (string, bool, error) {
 	if len(args) > 0 && args[0] == "open" {
 		args = args[1:]
 	}
-	switch {
-	case len(args) == 0:
-		return "", nil
-	case len(args) == 2 && args[0] == "--chain" && args[1] != "":
-		return args[1], nil
+	chain, once := "", false
+	for i := 0; i < len(args); i++ {
+		switch {
+		case args[i] == "--once" && !once:
+			once = true
+		case args[i] == "--chain" && chain == "" && i+1 < len(args) && args[i+1] != "":
+			chain = args[i+1]
+			i++
+		default:
+			return "", false, fmt.Errorf("uso: nein previewer [open] [--chain NOMBRE] [--once]")
+		}
 	}
-	return "", fmt.Errorf("uso: nein previewer [open] [--chain NOMBRE]")
+	return chain, once, nil
 }
 
 // launchPreviewer abre la TUI con una terminal delante; el resto lo hace bin/n-ein-previewer,
 // que recibe el proceso: ctrl+c le llega directo, cancela la revisión y borra su copia.
 func launchPreviewer(packageRoot, project string, args []string) error {
-	if len(args) == 0 || args[0] == "open" {
-		chain, err := openArgs(args)
+	if opensReviewer(args) {
+		chain, once, err := openArgs(args)
 		if err != nil {
 			return err
 		}
-		if isTerminal(os.Stdin) && isTerminal(os.Stdout) && os.Getenv("TERM") != "dumb" {
-			err = reviewer.Open(reviewer.Options{PackageRoot: packageRoot, Project: project, Chain: chain})
+		options := reviewer.Options{PackageRoot: packageRoot, Project: project, Chain: chain}
+		if once {
+			// Una pasada sin color: con terminal, a su ancho; sin ella, al del launcher.
+			width := defaultWidth + 32
+			if columns, _, sizeErr := term.GetSize(os.Stdout.Fd()); sizeErr == nil && columns > 0 {
+				width = columns
+			}
+			var text string
+			if text, err = reviewer.Print(options, width); err == nil {
+				fmt.Print(text)
+			}
+		} else if isTerminal(os.Stdin) && isTerminal(os.Stdout) && os.Getenv("TERM") != "dumb" {
+			err = reviewer.Open(options)
 		} else {
 			err = openElsewhere(packageRoot, project, chain)
 		}

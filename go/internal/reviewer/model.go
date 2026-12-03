@@ -489,15 +489,20 @@ func (m Model) Update(message tea.Msg) (tea.Model, tea.Cmd) {
 		} else {
 			m.say(m.w.reviewDone, false)
 		}
-		if m.notify != nil {
+		m.busy = true
+		cmds := []tea.Cmd{m.load(m.run, true)}
+		if notify := m.notify; notify != nil {
 			title := m.w.reviewDone
 			if msg.err != nil {
 				title = m.w.reviewFailed("")
 			}
-			_ = m.notify.Notify(title, branch)
+			// El aviso llama a herdr: fuera de Update, para no congelar la pantalla.
+			cmds = append(cmds, func() tea.Msg {
+				_ = notify.Notify(title, branch)
+				return nil
+			})
 		}
-		m.busy = true
-		return m, m.load(m.run, true)
+		return m, tea.Batch(cmds...)
 	case editorMsg:
 		switch {
 		case msg.err != nil:
@@ -952,6 +957,8 @@ func (m Model) applyFailure(err error) string {
 		return m.w.busy(failure.detail)
 	case "elsewhere":
 		return m.w.elsewhere(failure.detail)
+	case "branch":
+		return m.w.otherSession(failure.detail)
 	}
 	return m.w.gone(failure.detail)
 }
