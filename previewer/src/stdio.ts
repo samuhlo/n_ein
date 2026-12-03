@@ -45,7 +45,7 @@ export function createDispatcher(options: { packageRoot: string; store: ReviewSt
       const { repo, branch } = current(text(request.project) ?? process.cwd());
       const chain = text(request.chain);
       const session = chain ? new ChainStore(store).find(repo, chain) : store.findSession(repo, branch);
-      return { session: session?.id ?? null, name: chain ? `cadena ${chain}` : branch };
+      return { session: session?.id ?? null, name: chain ? `cadena ${chain}` : branch, repo };
     },
     rate: (request) => {
       const verdict = VERDICTS.find((item): item is Verdict => item === request.verdict);

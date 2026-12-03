@@ -1,0 +1,802 @@
+package reviewer
+
+// =============================================================================
+// [UI] MODELO DE LA TUI
+// Estado de la navegación (vista, cursor, plegados, saltos) y las decisiones
+// del usuario. Lo que se guarda pasa por el cliente; cada respuesta trae la
+// vista entera, así marcas y contadores no se recalculan aquí.
+// =============================================================================
+
+import (
+	"fmt"
+	"image/color"
+	"strings"
+	"time"
+	"unicode/utf8"
+
+	tea "charm.land/bubbletea/v2"
+
+	"n_ein/internal/brand"
+)
+
+const (
+	pollEvery   = 3 * time.Second
+	reasonLimit = 500
+	maxWidth    = 160
+	textWidth   = 100
+)
+
+type input struct {
+	finding string
+	thread  string
+	text    string
+}
+
+// position es un sitio al que `ctrl+o` vuelve: la vista, el elemento y la revisión que se veía.
+type position struct {
+	tab int
+	key string
+	run string
+}
+
+type pageCache struct {
+	entries map[int]cachedPage
+}
+
+type cachedPage struct {
+	gen   int
+	width int
+	page  page
+}
+
+type Model struct {
+	client       Client
+	session      string
+	run          string
+	view         View
+	loaded       bool
+	loadError    string
+	busy         bool
+	w            words
+	p            brand.Painter
+	tab          int
+	cursor       [4]int
+	scroll       [4]int
+	expanded     map[string]bool
+	openResolved bool
+	folds        map[int]bool
+	citeNext     map[string]int
+	drafts       map[string]string
+	input        *input
+	searching    bool
+	filter       string
+	help         bool
+	message      string
+	messageError bool
+	stack        []position
+	restore      *position
+	width        int
+	height       int
+	gen          int
+	cache        *pageCache
+	apply        Applier
+}
+
+// Applier entrega la selección al agente; nil cuando la TUI no sabe a quién.
+type Applier interface {
+	Apply(view View) (string, error)
+}
+
+func New(client Client, session string, painter brand.Painter) Model {
+	return Model{
+		client: client, session: session, p: painter, w: spanish, tab: tabFindings,
+		expanded: map[string]bool{}, folds: map[int]bool{}, citeNext: map[string]int{}, drafts: map[string]string{},
+		cache: &pageCache{entries: map[int]cachedPage{}},
+	}
+}
+
+// ----------------------------------------------------------------------------
+// MENSAJES Y ÓRDENES
+// ----------------------------------------------------------------------------
+
+type loadedMsg struct {
+	view       View
+	err        error
+	keep       bool
+	note       string
+	clearDraft string
+}
+
+type versionMsg struct {
+	version string
+	err     error
+}
+
+type tickMsg time.Time
+
+type appliedMsg struct {
+	note string
+	err  error
+}
+
+func poll() tea.Cmd {
+	return tea.Tick(pollEvery, func(at time.Time) tea.Msg { return tickMsg(at) })
+}
+
+func (m Model) load(run string, keep bool) tea.Cmd {
+	client, session := m.client, m.session
+	return func() tea.Msg {
+		view, err := client.View(session, run)
+		return loadedMsg{view: view, err: err, keep: keep}
+	}
+}
+
+func (m Model) rate(f Finding, verdict, reason, note string) tea.Cmd {
+	client := m.client
+	return func() tea.Msg {
+		view, err := client.Rate(f.ID, verdict, reason)
+		return loadedMsg{view: view, err: err, keep: true, note: note, clearDraft: f.Thread}
+	}
+}
+
+func (m Model) pick(f Finding, selected bool) tea.Cmd {
+	client := m.client
+	return func() tea.Msg {
+		view, err := client.Select(f.ID, selected)
+		return loadedMsg{view: view, err: err, keep: true}
+	}
+}
+
+func (m Model) Init() tea.Cmd {
+	return tea.Batch(m.load(m.run, false), poll())
+}
+
+// ----------------------------------------------------------------------------
+// PÁGINAS, CURSOR Y DESPLAZAMIENTO
+// ----------------------------------------------------------------------------
+
+func (m Model) total() int {
+	if m.width <= 0 {
+		return 96
+	}
+	return max(40, min(m.width-1, maxWidth))
+}
+
+func (m Model) pageWidth(tab int) int {
+	if tab == tabChanges {
+		return m.total() - 2
+	}
+	return min(m.total(), textWidth) - 2
+}
+
+func (m Model) page(tab int) page {
+	width := m.pageWidth(tab)
+	if cached, ok := m.cache.entries[tab]; ok && cached.gen == m.gen && cached.width == width {
+		return cached.page
+	}
+	var built page
+	switch tab {
+	case tabTour:
+		built = m.tourPage(width)
+	case tabFindings:
+		built = m.findingsPage(width)
+	case tabChanges:
+		built = m.changesPage(width)
+	case tabChain:
+		built = m.chainPage(width)
+	}
+	m.cache.entries[tab] = cachedPage{gen: m.gen, width: width, page: built}
+	return built
+}
+
+func (m Model) contentHeight(header, footer int) int {
+	if m.height <= 0 {
+		return 30
+	}
+	return max(3, m.height-header-footer)
+}
+
+func (m Model) room() int {
+	return m.contentHeight(len(m.headerLines(m.total())), 3)
+}
+
+func (m Model) current() (item, bool) {
+	pg := m.page(m.tab)
+	index := m.cursor[m.tab]
+	if index < 0 || index >= len(pg.items) {
+		return item{}, false
+	}
+	return pg.items[index], true
+}
+
+func (m Model) currentFinding() (Finding, bool) {
+	it, ok := m.current()
+	if !ok || it.finding < 0 {
+		return Finding{}, false
+	}
+	return m.view.Findings[it.finding], true
+}
+
+// ensureVisible ajusta el desplazamiento solo si el elemento enfocado ha salido de la ventana:
+// así se puede leer un hallazgo más alto que la pantalla con ctrl+d.
+func (m *Model) ensureVisible() {
+	pg := m.page(m.tab)
+	room := m.room()
+	if len(pg.items) == 0 {
+		m.cursor[m.tab] = 0
+	} else {
+		m.cursor[m.tab] = max(0, min(m.cursor[m.tab], len(pg.items)-1))
+		it := pg.items[m.cursor[m.tab]]
+		top := m.scroll[m.tab]
+		if it.line >= top+room || it.line+max(1, it.height) <= top {
+			if it.line < top {
+				top = it.line
+			} else {
+				top = it.line + min(max(1, it.height), room) - room
+			}
+		}
+		m.scroll[m.tab] = top
+	}
+	m.scroll[m.tab] = max(0, min(m.scroll[m.tab], len(pg.lines)-room))
+	m.scroll[m.tab] = max(0, m.scroll[m.tab])
+}
+
+func (m *Model) focus(key string) bool {
+	for index, it := range m.page(m.tab).items {
+		if it.key == key {
+			m.cursor[m.tab] = index
+			m.ensureVisible()
+			return true
+		}
+	}
+	return false
+}
+
+func (m *Model) invalidate() {
+	m.gen++
+}
+
+func (m *Model) say(message string, isError bool) {
+	m.message, m.messageError = message, isError
+}
+
+// applyView pone una vista nueva conservando, si se pide, dónde estaba el cursor en cada pestaña.
+func (m *Model) applyView(view View, keep bool) {
+	keys := map[int]string{}
+	if keep && m.loaded {
+		for _, tab := range m.tabs() {
+			pg := m.page(tab)
+			if index := m.cursor[tab]; index >= 0 && index < len(pg.items) {
+				keys[tab] = pg.items[index].key
+			}
+		}
+	}
+	first := !m.loaded
+	m.view, m.loaded, m.loadError = view, true, ""
+	m.w = wordsFor(view.Lang)
+	m.invalidate()
+	if !keep {
+		m.folds = map[int]bool{}
+		m.cursor, m.scroll = [4]int{}, [4]int{}
+	}
+	if first && len(view.Findings) == 0 {
+		m.tab = tabTour
+	}
+	if m.tab == tabChain && view.Chain == nil {
+		m.tab = tabFindings
+	}
+	saved := m.tab
+	for tab, key := range keys {
+		m.tab = tab
+		if !m.focus(key) {
+			m.ensureVisible()
+		}
+	}
+	m.tab = saved
+	if m.restore != nil {
+		m.tab = m.restore.tab
+		m.focus(m.restore.key)
+		m.restore = nil
+	}
+	m.ensureVisible()
+}
+
+func (m *Model) move(delta int) {
+	m.cursor[m.tab] += delta
+	m.ensureVisible()
+}
+
+// halfPage baja (o sube) media pantalla: dentro de un elemento alto desplaza, si no salta de elemento.
+func (m *Model) halfPage(down bool) {
+	pg := m.page(m.tab)
+	it, ok := m.current()
+	if !ok {
+		return
+	}
+	room := m.room()
+	half := max(1, room/2)
+	top := m.scroll[m.tab]
+	if down && it.line+it.height > top+room {
+		m.scroll[m.tab] = min(top+half, it.line+it.height-room)
+		return
+	}
+	if !down && top > it.line {
+		m.scroll[m.tab] = max(it.line, top-half)
+		return
+	}
+	index := m.cursor[m.tab]
+	for index >= 0 && index < len(pg.items) {
+		next := index + 1
+		if !down {
+			next = index - 1
+		}
+		if next < 0 || next >= len(pg.items) {
+			break
+		}
+		index = next
+		if (down && pg.items[index].line >= it.line+half) || (!down && pg.items[index].line <= it.line-half) {
+			break
+		}
+	}
+	m.cursor[m.tab] = index
+	m.ensureVisible()
+}
+
+func (m *Model) switchTab(delta int) {
+	tabs := m.tabs()
+	at := 0
+	for i, tab := range tabs {
+		if tab == m.tab {
+			at = i
+		}
+	}
+	m.tab = tabs[(at+delta+len(tabs))%len(tabs)]
+	m.filter, m.searching = "", false
+	m.invalidate()
+	m.ensureVisible()
+}
+
+func (m *Model) push() {
+	if it, ok := m.current(); ok {
+		m.stack = append(m.stack, position{tab: m.tab, key: it.key, run: m.run})
+	}
+}
+
+// jumpRow lleva el cursor a una fila del diff, abriendo su archivo.
+func (m *Model) jumpRow(file, row int) {
+	m.push()
+	m.tab, m.filter = tabChanges, ""
+	m.folds[file] = true
+	m.invalidate()
+	m.focus(fmt.Sprintf("row:%d:%d", file, row))
+}
+
+func (m *Model) jumpFinding(number int) {
+	for _, f := range m.view.Findings {
+		if f.Number == number {
+			m.push()
+			m.tab, m.filter = tabFindings, ""
+			if f.Group == "resolved" {
+				m.openResolved = true
+			}
+			m.invalidate()
+			m.focus("f:" + f.Thread)
+			return
+		}
+	}
+}
+
+// ----------------------------------------------------------------------------
+// ACTUALIZACIÓN
+// ----------------------------------------------------------------------------
+
+func (m Model) Update(message tea.Msg) (tea.Model, tea.Cmd) {
+	switch msg := message.(type) {
+	case tea.WindowSizeMsg:
+		m.width, m.height = msg.Width, msg.Height
+		m.invalidate()
+		if m.loaded {
+			m.ensureVisible()
+		}
+		return m, nil
+	case loadedMsg:
+		m.busy = false
+		if msg.err != nil {
+			if !m.loaded {
+				m.loadError = msg.err.Error()
+			} else {
+				m.say(msg.err.Error(), true)
+			}
+			return m, nil
+		}
+		if msg.clearDraft != "" {
+			delete(m.drafts, msg.clearDraft)
+		}
+		m.applyView(msg.view, msg.keep)
+		if msg.note != "" {
+			m.say(msg.note, false)
+		}
+		return m, nil
+	case tickMsg:
+		if m.busy || !m.loaded {
+			return m, poll()
+		}
+		client, session := m.client, m.session
+		return m, tea.Batch(poll(), func() tea.Msg {
+			version, err := client.Version(session)
+			return versionMsg{version: version, err: err}
+		})
+	case versionMsg:
+		// La versión cuenta revisiones y decisiones; una vista histórica también la sigue.
+		if msg.err == nil && msg.version != m.view.Version && !m.busy {
+			m.busy = true
+			return m, m.load(m.run, true)
+		}
+		return m, nil
+	case appliedMsg:
+		if msg.err != nil {
+			m.say(msg.err.Error(), true)
+		} else {
+			m.say(msg.note, false)
+		}
+		return m, nil
+	case tea.PasteMsg:
+		if m.input != nil {
+			m.input.text = limitRunes(m.input.text+strings.ReplaceAll(cleanText(msg.Content), "\n", " "), reasonLimit)
+		}
+		return m, nil
+	case tea.KeyPressMsg:
+		return m.key(msg)
+	}
+	return m, nil
+}
+
+func limitRunes(text string, limit int) string {
+	if utf8.RuneCountInString(text) <= limit {
+		return text
+	}
+	return string([]rune(text)[:limit])
+}
+
+func dropLast(text string) string {
+	if text == "" {
+		return text
+	}
+	_, size := utf8.DecodeLastRuneInString(text)
+	return text[:len(text)-size]
+}
+
+func (m Model) key(key tea.KeyPressMsg) (tea.Model, tea.Cmd) {
+	value := key.String()
+	if value == "ctrl+c" {
+		return m, tea.Quit
+	}
+	if !m.loaded {
+		if value == "q" || value == "esc" {
+			return m, tea.Quit
+		}
+		return m, nil
+	}
+	if m.input != nil {
+		return m.editReason(key, value)
+	}
+	if m.searching {
+		switch value {
+		case "esc":
+			m.searching, m.filter = false, ""
+		case "enter":
+			m.searching = false
+		case "backspace":
+			m.filter = dropLast(m.filter)
+		default:
+			if key.Text != "" {
+				m.filter += cleanText(key.Text)
+			}
+		}
+		m.cursor[m.tab] = 0
+		m.invalidate()
+		m.ensureVisible()
+		return m, nil
+	}
+	if m.help {
+		if value == "esc" || value == "?" || value == "q" {
+			m.help = false
+		}
+		return m, nil
+	}
+	m.message = ""
+	switch value {
+	case "q":
+		return m, tea.Quit
+	case "?":
+		m.help = true
+	case "tab":
+		m.switchTab(1)
+	case "shift+tab":
+		m.switchTab(-1)
+	case "j", "down":
+		m.move(1)
+	case "k", "up":
+		m.move(-1)
+	case "g", "home":
+		m.cursor[m.tab] = 0
+		m.scroll[m.tab] = 0
+		m.ensureVisible()
+	case "G", "shift+g", "end":
+		m.cursor[m.tab] = len(m.page(m.tab).items) - 1
+		m.ensureVisible()
+	case "ctrl+d", "pgdown":
+		m.halfPage(true)
+	case "ctrl+u", "pgup":
+		m.halfPage(false)
+	case "/", "f":
+		m.searching, m.filter = true, ""
+		m.invalidate()
+	case "esc":
+		switch {
+		case m.filter != "":
+			m.filter = ""
+			m.invalidate()
+			m.ensureVisible()
+		case m.view.Historical:
+			return m.toBalance()
+		}
+	case "ctrl+o":
+		return m.back()
+	case "r":
+		m.busy = true
+		return m, m.load(m.run, true)
+	case "a":
+		return m.applySelection()
+	default:
+		return m.tabKey(value)
+	}
+	return m, nil
+}
+
+func (m Model) toBalance() (tea.Model, tea.Cmd) {
+	m.run, m.stack = "", nil
+	m.busy = true
+	return m, m.load("", false)
+}
+
+func (m Model) back() (tea.Model, tea.Cmd) {
+	if len(m.stack) == 0 {
+		if m.view.Historical {
+			return m.toBalance()
+		}
+		return m, nil
+	}
+	last := m.stack[len(m.stack)-1]
+	m.stack = m.stack[:len(m.stack)-1]
+	if last.run != m.run {
+		m.run, m.restore, m.busy = last.run, &last, true
+		return m, m.load(last.run, false)
+	}
+	m.tab, m.filter = last.tab, ""
+	m.invalidate()
+	m.focus(last.key)
+	return m, nil
+}
+
+func (m Model) tabKey(value string) (tea.Model, tea.Cmd) {
+	switch m.tab {
+	case tabFindings:
+		return m.findingKey(value)
+	case tabChanges:
+		m.changesKey(value)
+	case tabTour:
+		if it, ok := m.current(); ok && value == "enter" && it.step >= 0 && m.view.Run != nil {
+			for _, path := range m.view.Run.Tour[it.step].Files {
+				for index, file := range m.view.Files {
+					if file.Path == path {
+						m.push()
+						m.tab, m.filter = tabChanges, ""
+						m.folds[index] = true
+						m.invalidate()
+						m.focus(fmt.Sprintf("file:%d", index))
+						return m, nil
+					}
+				}
+			}
+		}
+	case tabChain:
+		if it, ok := m.current(); ok && value == "enter" && it.stage >= 0 {
+			stage := m.view.Chain.Stages[it.stage]
+			if stage.Status != "done" || stage.RunID == nil {
+				m.say(m.w.stageNotDone, false)
+				return m, nil
+			}
+			m.push()
+			m.run, m.busy = *stage.RunID, true
+			m.restore = &position{tab: tabFindings}
+			return m, m.load(*stage.RunID, false)
+		}
+	}
+	return m, nil
+}
+
+func (m Model) findingKey(value string) (tea.Model, tea.Cmd) {
+	it, ok := m.current()
+	if !ok {
+		return m, nil
+	}
+	if it.group == "resolved" && value == "enter" {
+		m.openResolved = !m.openResolved
+		m.invalidate()
+		m.ensureVisible()
+		return m, nil
+	}
+	if it.finding < 0 {
+		return m, nil
+	}
+	f := m.view.Findings[it.finding]
+	readOnly := func() (tea.Model, tea.Cmd) {
+		m.say(m.w.readOnly, false)
+		return m, nil
+	}
+	switch value {
+	case "enter":
+		m.expanded[f.Thread] = !m.expanded[f.Thread]
+		m.invalidate()
+		m.ensureVisible()
+	case "1", "2", "3":
+		if m.view.Historical {
+			return readOnly()
+		}
+		verdict := map[string]string{"1": "vale", "2": "descartar", "3": "investigar"}[value]
+		reason, drafted := m.drafts[f.Thread]
+		if !drafted && f.Rating != nil && f.Rating.Reason != nil {
+			reason = *f.Rating.Reason
+		}
+		m.busy = true
+		return m, m.rate(f, verdict, reason, "")
+	case "space", "x":
+		if m.view.Historical {
+			return readOnly()
+		}
+		if !f.CanPick {
+			if f.Status == "resolved" {
+				m.say(m.w.resolvedNoPick, false)
+			} else {
+				m.say(m.w.dismissedNoPick, false)
+			}
+			return m, nil
+		}
+		m.busy = true
+		return m, m.pick(f, !f.Selected)
+	case "m":
+		if m.view.Historical {
+			return readOnly()
+		}
+		text, drafted := m.drafts[f.Thread]
+		if !drafted && f.Rating != nil && f.Rating.Reason != nil {
+			text = *f.Rating.Reason
+		}
+		m.input = &input{finding: f.ID, thread: f.Thread, text: text}
+	case "c":
+		var placed []Citation
+		for _, citation := range f.Citations {
+			if citation.File != nil && citation.Row != nil {
+				placed = append(placed, citation)
+			}
+		}
+		if len(placed) == 0 {
+			if len(f.Citations) == 0 {
+				m.say(m.w.noCitation, false)
+			} else {
+				m.say(m.w.citationOut, false)
+			}
+			return m, nil
+		}
+		target := placed[m.citeNext[f.Thread]%len(placed)]
+		m.citeNext[f.Thread]++
+		m.jumpRow(*target.File, *target.Row)
+	}
+	return m, nil
+}
+
+func (m *Model) changesKey(value string) {
+	pg := m.page(m.tab)
+	it, ok := m.current()
+	if !ok {
+		return
+	}
+	switch value {
+	case "enter":
+		if it.row < 0 {
+			m.folds[it.file] = !m.fileOpen(it.file)
+			m.invalidate()
+			m.ensureVisible()
+			return
+		}
+		if marks := m.view.Files[it.file].Rows[it.row].Marks; len(marks) > 0 {
+			m.jumpFinding(marks[0])
+		}
+	case "n", "N":
+		step := 1
+		if value == "N" {
+			step = -1
+		}
+		for index := m.cursor[m.tab] + step; index >= 0 && index < len(pg.items); index += step {
+			candidate := pg.items[index]
+			if candidate.row >= 0 && len(m.view.Files[candidate.file].Rows[candidate.row].Marks) > 0 {
+				m.cursor[m.tab] = index
+				m.ensureVisible()
+				return
+			}
+		}
+		m.say(m.w.noMarks, false)
+	case "]", "[":
+		step := 1
+		if value == "[" {
+			step = -1
+		}
+		for index := m.cursor[m.tab] + step; index >= 0 && index < len(pg.items); index += step {
+			if pg.items[index].row < 0 {
+				m.cursor[m.tab] = index
+				m.ensureVisible()
+				return
+			}
+		}
+	}
+}
+
+func (m Model) editReason(key tea.KeyPressMsg, value string) (tea.Model, tea.Cmd) {
+	switch value {
+	case "esc":
+		m.input = nil
+	case "enter":
+		edit := m.input
+		m.input = nil
+		for _, f := range m.view.Findings {
+			if f.ID != edit.finding {
+				continue
+			}
+			if f.Rating == nil {
+				// Sin valoración, el motivo espera a que se elija una, como en la web.
+				m.drafts[f.Thread] = edit.text
+				m.invalidate()
+				m.say(m.w.chooseVerdict, false)
+				return m, nil
+			}
+			m.busy = true
+			return m, m.rate(f, f.Rating.Verdict, edit.text, m.w.reasonSaved)
+		}
+	case "backspace":
+		m.input.text = dropLast(m.input.text)
+	case "ctrl+u":
+		m.input.text = ""
+	default:
+		if key.Text != "" {
+			m.input.text = limitRunes(m.input.text+cleanText(key.Text), reasonLimit)
+		}
+	}
+	return m, nil
+}
+
+// applySelection lo amplía la apertura en Herdr; sin destino, enseña la frase que hay que decir.
+func (m Model) applySelection() (tea.Model, tea.Cmd) {
+	if m.view.Historical {
+		m.say(m.w.readOnly, false)
+		return m, nil
+	}
+	if m.apply == nil {
+		m.say(m.w.picked(m.view.Picked), false)
+		return m, nil
+	}
+	apply, view := m.apply, m.view
+	return m, func() tea.Msg {
+		note, err := apply.Apply(view)
+		return appliedMsg{note: note, err: err}
+	}
+}
+
+func (m Model) View() tea.View {
+	view := tea.NewView(m.screen())
+	view.AltScreen = true
+	if m.p.Color {
+		view.BackgroundColor = color.RGBA{R: 0x0B, G: 0x0B, B: 0x0B, A: 0xFF}
+	}
+	return view
+}

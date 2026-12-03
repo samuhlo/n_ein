@@ -1,17 +1,21 @@
 // =============================================================================
 // [FLOW] REVISOR DESDE EL LAUNCHER
-// `nein previewer` y la entrada del Panel pasan por bin/n-ein-previewer. El
-// launcher no lee el almacén, solo el resumen que da `status`, y una revisión
-// solo empieza cuando el usuario la elige: cuesta modelo y tiempo.
+// `nein previewer` abre la TUI del revisor; los demás verbos (review, chain,
+// handoff…) pasan a bin/n-ein-previewer. El launcher no lee el almacén, solo el
+// resumen que da `status`, y una revisión solo empieza cuando el usuario la
+// elige: cuesta modelo y tiempo.
 // =============================================================================
 package main
 
 import (
 	"encoding/json"
+	"errors"
 	"fmt"
 	"os"
 	"path/filepath"
 	"syscall"
+
+	"n_ein/internal/reviewer"
 )
 
 type previewerStatus struct {
@@ -60,8 +64,38 @@ func previewerItem(status previewerStatus, ok bool) menuItem {
 	return item
 }
 
-// launchPreviewer cede el proceso al revisor: ctrl+c le llega directo, cancela la revisión y borra su copia.
+// openArgs lee `open [--chain NOMBRE]`; abrir no acepta nada más.
+func openArgs(args []string) (string, error) {
+	if len(args) > 0 && args[0] == "open" {
+		args = args[1:]
+	}
+	switch {
+	case len(args) == 0:
+		return "", nil
+	case len(args) == 2 && args[0] == "--chain" && args[1] != "":
+		return args[1], nil
+	}
+	return "", fmt.Errorf("uso: nein previewer [open] [--chain NOMBRE]")
+}
+
+// launchPreviewer abre la TUI con una terminal delante; el resto lo hace bin/n-ein-previewer,
+// que recibe el proceso: ctrl+c le llega directo, cancela la revisión y borra su copia.
 func launchPreviewer(packageRoot, project string, args []string) error {
+	if len(args) == 0 || args[0] == "open" {
+		chain, err := openArgs(args)
+		if err != nil {
+			return err
+		}
+		if isTerminal(os.Stdin) && isTerminal(os.Stdout) && os.Getenv("TERM") != "dumb" {
+			err := reviewer.Open(reviewer.Options{PackageRoot: packageRoot, Project: project, Chain: chain}, nil)
+			var none reviewer.NoReviewError
+			if errors.As(err, &none) {
+				fmt.Println(none.Error())
+				os.Exit(1)
+			}
+			return err
+		}
+	}
 	if len(args) == 0 {
 		args = []string{"open"}
 	}

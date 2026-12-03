@@ -45,3 +45,19 @@ func TestPreviewerStatusComesFromThePackageEntry(t *testing.T) {
 		t.Fatalf("estado del revisor: %#v %v", status, ok)
 	}
 }
+
+func TestOpenAcceptsOnlyAChainName(t *testing.T) {
+	for _, item := range []struct {
+		args  []string
+		chain string
+		ok    bool
+	}{
+		{nil, "", true}, {[]string{"open"}, "", true}, {[]string{"open", "--chain", "serie"}, "serie", true}, {[]string{"--chain", "serie"}, "serie", true},
+		{[]string{"open", "--chain"}, "", false}, {[]string{"open", "--json"}, "", false},
+	} {
+		chain, err := openArgs(item.args)
+		if chain != item.chain || (err == nil) != item.ok {
+			t.Fatalf("%v: %q %v", item.args, chain, err)
+		}
+	}
+}

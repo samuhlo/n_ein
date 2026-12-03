@@ -26,6 +26,24 @@ func TestPaletteMatchesBrandJSON(t *testing.T) {
 	}
 }
 
+func TestDiffColorsMatchTheEinTheme(t *testing.T) {
+	data, err := os.ReadFile(filepath.Join("..", "..", "..", "pi-package", "themes", "ein.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var theme struct {
+		Vars map[string]string `json:"vars"`
+	}
+	if err := json.Unmarshal(data, &theme); err != nil {
+		t.Fatal(err)
+	}
+	for name, value := range map[string]string{"green": Added, "red": Removed} {
+		if !strings.EqualFold(theme.Vars[name], value) {
+			t.Fatalf("%s: ein.json %s, Go %s", name, theme.Vars[name], value)
+		}
+	}
+}
+
 func TestPanelSettlesOnWordmark(t *testing.T) {
 	mono := Painter{}
 	final := mono.Large(IntroSeconds)

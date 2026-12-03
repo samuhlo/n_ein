@@ -29,6 +29,9 @@ const (
 	TileHigh  = "#1A1A1A"
 	TileLow   = "#141414"
 	TileCard  = "#161616"
+	// Added y Removed tiñen el diff del revisor; duplican green y red del tema ein de Pi.
+	Added   = "#A3B86C"
+	Removed = "#D96C5F"
 )
 
 // IntroSeconds es la apertura completa del Panel; después, la marca es estática.

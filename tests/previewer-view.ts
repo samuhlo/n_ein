@@ -188,8 +188,8 @@ assert.ok(view);
   assert.equal(historic.historical, true, "una actualización histórica sigue siendo histórica");
   await fails({ op: "view", session: session.id, run: "nope" }, /revisión desconocida/);
 
-  assert.deepEqual(await ok({ op: "find", project: repo }), { session: session.id, name: "feat/clip" });
-  assert.deepEqual(await ok({ op: "find", project: repo, chain: "sin-cadena" }), { session: null, name: "cadena sin-cadena" });
+  assert.deepEqual(await ok({ op: "find", project: join(repo, ".") }), { session: session.id, name: "feat/clip", repo });
+  assert.deepEqual(await ok({ op: "find", project: repo, chain: "sin-cadena" }), { session: null, name: "cadena sin-cadena", repo });
   await fails({ op: "nada" }, /operación desconocida/);
   assert.deepEqual(await respond(dispatch, "{no es json"), { id: null, ok: false, error: "petición ilegible" });
   assert.deepEqual(await respond(dispatch, JSON.stringify({ id: 7, op: "version", session: session.id })),
@@ -238,7 +238,7 @@ store.close();
   const code = await new Promise<number | null>((done) => child.once("close", done));
   assert.equal(code, 0);
   const [found, shown] = lines.map((line) => JSON.parse(line));
-  assert.deepEqual(found, { id: 1, ok: true, result: { session: session.id, name: "feat/clip" } });
+  assert.deepEqual(found, { id: 1, ok: true, result: { session: session.id, name: "feat/clip", repo } });
   assert.equal(shown.ok, true);
   assert.equal(shown.result.findings.length, 3);
 }

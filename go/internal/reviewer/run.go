@@ -1,0 +1,67 @@
+package reviewer
+
+// =============================================================================
+// [FLOW] ABRIR LA TUI EN ESTA TERMINAL
+// Arranca el canal stdio del paquete, busca la sesión de la rama (o de la
+// cadena) y cede la terminal a la TUI. Sin revisiones no hay nada que abrir:
+// se dice cómo pedir una, sin revisar por cuenta propia.
+// =============================================================================
+
+import (
+	"fmt"
+	"os/exec"
+	"path/filepath"
+
+	tea "charm.land/bubbletea/v2"
+
+	"n_ein/internal/brand"
+)
+
+type Options struct {
+	PackageRoot string
+	Project     string
+	Chain       string
+}
+
+// NoReviewError no es un fallo: la rama todavía no tiene revisiones.
+type NoReviewError struct{ Name string }
+
+func (e NoReviewError) Error() string {
+	return fmt.Sprintf(spanish.noSession, e.Name)
+}
+
+// Connect arranca `n-ein-previewer serve --stdio` del paquete en el proyecto.
+func Connect(packageRoot, project string) (*Process, error) {
+	cmd := exec.Command(filepath.Join(packageRoot, "bin", "n-ein-previewer"), "serve", "--stdio")
+	cmd.Dir = project
+	return Start(cmd)
+}
+
+// Locate devuelve la sesión de la rama o de la cadena, o NoReviewError si no hay.
+func Locate(client Client, project, chain string) (string, Found, error) {
+	found, err := client.Find(project, chain)
+	if err != nil {
+		return "", found, err
+	}
+	if found.Session == nil {
+		return "", found, NoReviewError{Name: found.Name}
+	}
+	return *found.Session, found, nil
+}
+
+// Open abre la TUI en la terminal actual hasta que el usuario sale.
+func Open(options Options, apply Applier) error {
+	client, err := Connect(options.PackageRoot, options.Project)
+	if err != nil {
+		return err
+	}
+	defer client.Close()
+	session, _, err := Locate(client, options.Project, options.Chain)
+	if err != nil {
+		return err
+	}
+	model := New(client, session, brand.Painter{Color: brand.Enabled()})
+	model.apply = apply
+	_, err = tea.NewProgram(model).Run()
+	return err
+}
