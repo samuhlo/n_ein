@@ -12,6 +12,7 @@ import (
 	"errors"
 	"fmt"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"syscall"
 
@@ -87,14 +88,16 @@ func launchPreviewer(packageRoot, project string, args []string) error {
 			return err
 		}
 		if isTerminal(os.Stdin) && isTerminal(os.Stdout) && os.Getenv("TERM") != "dumb" {
-			err := reviewer.Open(reviewer.Options{PackageRoot: packageRoot, Project: project, Chain: chain}, nil)
-			var none reviewer.NoReviewError
-			if errors.As(err, &none) {
-				fmt.Println(none.Error())
-				os.Exit(1)
-			}
-			return err
+			err = reviewer.Open(reviewer.Options{PackageRoot: packageRoot, Project: project, Chain: chain}, nil)
+		} else {
+			err = openElsewhere(packageRoot, project, chain)
 		}
+		var none reviewer.NoReviewError
+		if errors.As(err, &none) {
+			fmt.Println(none.Error())
+			os.Exit(1)
+		}
+		return err
 	}
 	if len(args) == 0 {
 		args = []string{"open"}
@@ -104,6 +107,39 @@ func launchPreviewer(packageRoot, project string, args []string) error {
 		return err
 	}
 	return syscall.Exec(bin, append([]string{bin}, args...), os.Environ())
+}
+
+// openElsewhere atiende al agente y a los comandos de Pi y Claude: su terminal está ocupada,
+// así que la TUI va a una pestaña de Herdr o se dice qué escribir.
+func openElsewhere(packageRoot, project, chain string) error {
+	client, err := reviewer.Connect(packageRoot, project)
+	if err != nil {
+		return err
+	}
+	_, found, err := reviewer.Locate(client, project, chain)
+	_ = client.Close()
+	if err != nil {
+		return err
+	}
+	herdr, inHerdr := reviewer.DetectHerdr(os.Getenv, exec.LookPath)
+	self, err := os.Executable()
+	if err != nil {
+		return err
+	}
+	origins, err := reviewer.OriginsPath(packageRoot, os.Getenv)
+	if err != nil {
+		return err
+	}
+	// La pestaña nueva usa el mismo canal, hogar y almacén que quien la pide.
+	channel := filepath.Base(filepath.Dir(filepath.Dir(origins)))
+	env := []string{"N_EIN_CHANNEL=" + channel}
+	for _, name := range []string{"N_EIN_HOME", "N_EIN_PREVIEWER_DB"} {
+		if value := os.Getenv(name); value != "" {
+			env = append(env, name+"="+value)
+		}
+	}
+	fmt.Println(reviewer.OpenElsewhere(herdr, inHerdr, found, reviewer.Launch{Launcher: self, PackageRoot: packageRoot, Chain: chain, Env: env}, origins))
+	return nil
 }
 
 // launchWork abre el encargo portable con el mismo hogar y ejecutor del paquete.

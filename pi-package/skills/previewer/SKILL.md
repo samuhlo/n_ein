@@ -10,10 +10,10 @@ p_reviewer reviews a work branch in a disposable copy and keeps one session per 
 ## Open the reviewer
 
 1. Commit the work first: p_reviewer reviews commits, not uncommitted changes. It finds the job's work document among the commits it reviews; an ignored or uncommitted `WORK.md` from older projects still reaches it from the working tree.
-2. From the project, run `"$N_EIN_ROOT/bin/n-ein-previewer" review` with a timeout of 25 minutes. It takes a few minutes and one model run, and ends with a local link.
-3. Report briefly: the summary and the specification it judged against (or that it had none), then each finding with its status (new, still present, resolved, not checked) and its evidence: explicit reproduction, check passed, inapplicable scenario, execution error or inconclusive result. A legacy exit code alone proves neither a defect nor a fix. A resolution based only on current code inspection must say so. Give the link: the user reads the tour, rates and selects there. Do not start fixing anything.
+2. From the project, run `"$N_EIN_ROOT/bin/n-ein-previewer" review` with a timeout of 25 minutes. It takes a few minutes and one model run. When it ends it opens the reviewer, a terminal UI: inside Herdr, in a new focused tab; elsewhere, its last line says how to open it.
+3. Report briefly: the summary and the specification it judged against (or that it had none), then each finding with its status (new, still present, resolved, not checked) and its evidence: explicit reproduction, check passed, inapplicable scenario, execution error or inconclusive result. A legacy exit code alone proves neither a defect nor a fix. A resolution based only on current code inspection must say so. Relay the line it prints about where the reviewer opened: the user reads the tour, rates and selects there. Do not start fixing anything.
 
-To show an existing review again without running a new one, run `"$N_EIN_ROOT/bin/n-ein-previewer" open` and give the link it prints. The link carries a private token: give it only to the user.
+To show an existing review again without running a new one, run `"$N_EIN_ROOT/bin/n-ein-previewer" open` and relay what it prints: it opens the reviewer in a Herdr tab, focuses the one already showing this branch, or says what to type in a terminal.
 
 ## Apply the review
 
@@ -40,6 +40,6 @@ Each step's base defaults to the preceding head; an explicit base must match it.
 
 The command freezes all SHAs, shares one session and preserves thread decisions. Repeating the same manifest and reviewer resumes unfinished stages without charging for completed ones. `--again` explicitly reruns a complete snapshot; changed refs or reviewer code create a new snapshot. Report partial results as partial. A moved ref does not make the saved snapshot a review of its new tip.
 
-Use `chains` to list saved chains and `open --chain <name>` to return to the balance without inference. Historical stage links are for reading evidence; rate and select in the current balance. "First detected in PR 2" is evidence of detection, not proof that PR 2 introduced the defect.
+Use `chains` to list saved chains and `open --chain <name>` to return to the balance without inference. A stage opened from the reviewer's chain view shows its evidence read-only; rate and select in the current balance. "First detected in PR 2" is evidence of detection, not proof that PR 2 introduced the defect.
 
 When applying a chain review, use `handoff --chain <name>` and follow its final-head target and history. Preserve existing work when establishing the correct work branch; never apply it to an earlier PR merely because it is checked out. Only the user's selected, unresolved findings are in scope. An unchecked selection remains marked for reproduction. Offer to re-review the chain after authorized corrections, and run it when requested or already authorized within the task; merging, pushing and publication still require their own instruction.
