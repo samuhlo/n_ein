@@ -11,6 +11,9 @@ export N_EIN_MODELS_FILE="$test_dir/models.json"
 export N_EIN_LANG_FILE="$test_dir/lang.json"
 export N_EIN_PREFERENCES_FILE="$test_dir/preferences.md"
 export N_EIN_SYSTEM_TMPDIR="$test_dir"
+# Una sesión abierta desde n_ein exporta N_EIN_ROOT, y el launcher lo antepone a su ubicación:
+# sin quitarlo, `bin/n-ein` probaría el paquete instalado del usuario en vez del candidato.
+unset N_EIN_ROOT
 
 candidate="$test_dir/candidate"
 target="$test_dir/installations/preview"
