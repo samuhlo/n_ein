@@ -79,7 +79,6 @@ bun run tests/previewer-chains.ts
 bun run tests/previewer-handoff.ts
 bun run tests/previewer-view.ts
 bun run tests/previewer-open.ts
-bun run tests/previewer-web.ts
 bun run tests/previewer-bench.ts
 
 (

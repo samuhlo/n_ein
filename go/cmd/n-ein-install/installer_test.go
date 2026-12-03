@@ -90,7 +90,7 @@ func sourceFixture(t *testing.T) (source, self, target, data string) {
 	}
 	// El Pi de doctor: responde como el proveedor local salvo que la prueba pida una extensión rota.
 	writeFixture(t, source, "bin/n-ein-dev", "#!/bin/sh\nif [ -n \"$N_EIN_TEST_PI_FAIL\" ]; then echo 'extensión rota' >&2; exit 1; fi\nif [ -f \"$N_EIN_MODELS_FILE\" ]; then echo 'models.json inválido' >&2; exit 64; fi\nif [ -f \"$N_EIN_PI_EXTENSIONS_FILE\" ]; then echo 'extensión personal' >&2; exit 1; fi\ncase \"$N_EIN_SYSTEM_TMPDIR\" in */n-ein-doctor-*) ;; *) echo 'temporal real' >&2; exit 1 ;; esac\nprintf '{\"text\":\"nein-doctor-ok codegraph_explore\"}\\n'\n", 0o755)
-	writeFixture(t, source, "bin/n-ein-previewer", "#!/bin/sh\n[ \"$1\" = check ] || exit 64\nif [ -n \"$N_EIN_TEST_PREVIEWER_FAIL\" ]; then echo 'la web no compila' >&2; exit 1; fi\necho '// 003 REVISOR · aislamiento sandbox-exec · web compila'\n", 0o755)
+	writeFixture(t, source, "bin/n-ein-previewer", "#!/bin/sh\n[ \"$1\" = check ] || exit 64\nif [ -n \"$N_EIN_TEST_PREVIEWER_FAIL\" ]; then echo 'falta el launcher que abre la TUI' >&2; exit 1; fi\necho '// 003 REVISOR · aislamiento sandbox-exec · TUI lista'\n", 0o755)
 	writeFixture(t, source, "brand.json", `{"colors":{"yellow":"#FFCA40"}}`, 0o644)
 	key, hash := fakeCodeGraphRelease(t, "1.6.1")
 	writeFixture(t, source, "runtime.json", fmt.Sprintf(`{"schema":1,"pi":{"version":"0.87.1","model":"openai-codex/gpt-6-sol","thinking":"high"},"claude":{"version":"2.1.302"},"claudeBridge":{"version":"0.9.3"},"worker":{"model":"openai-codex/gpt-6-luna","thinking":"high"},"codegraph":{"version":"1.6.1","sha256":{%q:%q}}}`, key, hash), 0o644)
@@ -122,7 +122,6 @@ func sourceFixture(t *testing.T) (source, self, target, data string) {
 	writeFixture(t, source, "pi-package/workspace/cli.ts", "export {}\n", 0o644)
 	writeFixture(t, source, "previewer/src/cli.ts", "export {}\n", 0o644)
 	writeFixture(t, source, "previewer/agent/reviewer.md", "# Reviewer\n", 0o644)
-	writeFixture(t, source, "previewer/web/main.ts", "export {}\n", 0o644)
 	writeFixture(t, source, "pi-package/skills/synced/foreign.txt", "generated cache\n", 0o644)
 	writeFixture(t, data, "auth.json", "private auth\n", 0o600)
 	writeFixture(t, data, "sessions/keep.jsonl", "session\n", 0o600)
@@ -363,7 +362,7 @@ func TestDoctorRuntimeSeparatesPackageAndDependencies(t *testing.T) {
 	}
 	t.Setenv("N_EIN_TEST_PI_FAIL", "")
 	t.Setenv("N_EIN_TEST_PREVIEWER_FAIL", "1")
-	if _, err := call(t, self, "doctor", "--target", target, "--runtime"); err == nil || !strings.Contains(err.Error(), "la web no compila") {
+	if _, err := call(t, self, "doctor", "--target", target, "--runtime"); err == nil || !strings.Contains(err.Error(), "falta el launcher que abre la TUI") {
 		t.Fatalf("doctor aceptó un revisor roto: %v", err)
 	}
 	t.Setenv("N_EIN_TEST_PREVIEWER_FAIL", "")

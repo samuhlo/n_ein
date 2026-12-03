@@ -3,7 +3,7 @@
 Estado: activo · Rama: feat/revisor-terminal · Tests: ./scripts/check.sh (bun + go test)
 Autorización: implementar el plan del 3 de diciembre («1 1 Si 2 recomendacion 3 recomendacion. Hazlo»): TUI en Go, apertura en Herdr, aplicar hacia el agente, retirar la web y las mejoras de la segunda fase, con commits en esta rama. Merge, push, PR, versión e instalación personal quedan fuera.
 Objetivo: el revisor se usa desde la terminal, también por SSH: TUI en Go con la estética y las teclas del launcher, que se abre en una pestaña de Herdr y devuelve la selección al agente. La web desaparece.
-Siguiente: T6.
+Siguiente: T7.
 
 ## Pedidos
 
@@ -32,7 +32,7 @@ Costuras de test: `buildView` y el despachador stdio en TS; en Go, render puro, 
 - [x] T3 · Paridad con la web — `model_test.go` (evidencia y detalle plegado, especificación, recorrido y capturas, diff con marcas y plegados, cadena e histórico de solo lectura, filtro, actualización que conserva cursor e histórico, inglés); la limpieza de control falla si se desactiva; en vivo: `c` y `ctrl+o`. Mismo commit que T2.
 - [x] T4 · Apertura — `open_test.go` (pestaña nueva con orden entrecomillada y origen, reutilizar la de la rama, comilla o fallo de Herdr → orden manual, fuera de Herdr) y `tests/previewer-open.ts` (rojo por módulo ausente, verde); real en Herdr: `open` sin terminal abrió «revisor · demo/feat/clip» con la TUI y una segunda petición la enfocó.
 - [x] T5 · Aplicar hacia el agente — `apply_test.go` (envío y foco al agente libre del repositorio; ocupado, bloqueado, otra carpeta, sin agente, sin origen o panel cerrado no escriben; confirmación, cancelación, frase de cadena, sin Herdr o sin selección solo guían); real en Herdr con un sustituto inofensivo llamado `claude`: recibió «aplica la revisión» tras `s`, y con estado working se negó.
-- [ ] T6 · Retirar la web — código, doctor, instalador, smoke, typecheck, evals y documentación. Blocked by: T3, T4.
+- [x] T6 · Retirar la web — sin `previewer/web`, `server.ts` ni `open.ts`; `doctor` dice «TUI lista»; instalador, smoke (canal stdio y `check` del paquete instalado), tipos, contexto y cadenas sin la web; `prelo/open.ts` imprime la orden de la TUI; decisión del 3 de diciembre, frontera y guía actualizadas. Tests de Go y del revisor en verde.
 - [ ] T7 · Segunda fase — editor, OSC 8/52, progreso, `R` y aviso de Herdr. Blocked by: T3, T4.
 - [ ] T8 · Cierre — suite completa, `review`, aceptación real en Herdr. Blocked by: T1–T7.
 

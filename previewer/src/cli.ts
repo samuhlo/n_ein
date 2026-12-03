@@ -15,12 +15,11 @@ import { review } from "./engine.ts";
 import { probeLabel } from "./probe-result.ts";
 import { current as currentOf, resolveRange } from "./git.ts";
 import { handoffBrief } from "./handoff.ts";
-import { openReviewer } from "./launcher.ts";
+import { launcherBin, openReviewer } from "./launcher.ts";
 import { sandboxFor } from "./sandbox.ts";
-import { bundle } from "./server.ts";
 import { ReviewStore, runDirOf, storePath } from "./store.ts";
 import { ChainStore, planChain, reviewChain } from "./chains.ts";
-import { serveStdio } from "./stdio.ts";
+import { createDispatcher, serveStdio } from "./stdio.ts";
 
 const packageRoot = resolve(import.meta.dir, "../..");
 const { values, positionals } = parseArgs({
@@ -138,18 +137,26 @@ if (positionals[0] === "status") {
   }
 }
 
-// Para `doctor`: el aislamiento que tendrían las sondas aquí y la web compilando desde el paquete instalado.
+// Para `doctor`: el aislamiento que tendrían las sondas aquí y que la TUI tiene su vista y su launcher.
 if (positionals[0] === "check") {
   const area = mkdtempSync(join(tmpdir(), "nein-previewer-check-"));
   let line = "";
   try {
     for (const name of ["copy", "origin"]) mkdirSync(join(area, name));
     const { kind } = sandboxFor(join(area, "copy"), join(area, "origin"));
-    await bundle();
+    // La vista se prepara aquí: una petición sobre un almacén vacío prueba toda la cadena de módulos.
+    const store = new ReviewStore(":memory:");
+    try {
+      const answer = await createDispatcher({ packageRoot, store, lang: "es" })({ id: 1, op: "version", session: "doctor" });
+      if (answer.ok || answer.error !== "sesión desconocida") throw new Error("la vista del revisor no responde");
+    } finally {
+      store.close();
+    }
+    if (!launcherBin(packageRoot)) throw new Error("falta el launcher que abre la TUI");
     const isolation = kind === "none"
       ? `sin aislamiento: las revisiones no ejecutan tests ni sondas${process.platform === "linux" ? "; instala bubblewrap" : ""}`
       : `aislamiento ${kind}`;
-    line = `// 003 REVISOR · ${isolation} · web compila\n`;
+    line = `// 003 REVISOR · ${isolation} · TUI lista\n`;
   } catch (error) {
     process.stderr.write(`[ERR] :: CHECK_FAIL :: reason: ${error instanceof Error ? error.message : String(error)}\n`);
   }

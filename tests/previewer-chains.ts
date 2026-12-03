@@ -6,9 +6,6 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { planChain, reviewChain, ChainStore } from "../previewer/src/chains.ts";
 import { ReviewStore } from "../previewer/src/store.ts";
-import { createHandler } from "../previewer/src/server.ts";
-import { renderPage, type SessionView } from "../previewer/web/view.ts";
-import { text } from "../previewer/web/html.ts";
 import { handoffBrief } from "../previewer/src/handoff.ts";
 import { buildView } from "../previewer/src/view-model.ts";
 import { assertInFixture } from "./previewer-contract.ts";
@@ -106,28 +103,6 @@ assert.equal(store.findings(completed.session.id, firstRun)[0]?.status, "new", "
 assert.equal(store.findings(completed.session.id, firstRun)[0]?.selected, true, "las decisiones son del hilo, no de una foto antigua");
 assert.throws(() => store.findings(completed.session.id, "another-session"), /histórica/);
 
-const token = "t".repeat(48), port = 4321;
-const handle = await createHandler({ packageRoot: root, store, token, port: () => port });
-const fetchView = async (suffix = "") => {
-  const response = await handle(new Request(`http://127.0.0.1:${port}/api/sessions/${completed.session.id}${suffix}`,
-    { headers: { host: `127.0.0.1:${port}`, "x-previewer-token": token } }));
-  return response;
-};
-const finalView = await (await fetchView()).json() as SessionView;
-assert.equal(finalView.chain?.complete, true);
-assert.equal(finalView.findings[0]?.status, "resolved");
-const page = text(renderPage(finalView));
-assert.match(page, /Integración revisada/);
-assert.match(page, /Historial del hallazgo/);
-assert.match(page, /detectado en: PR 1/);
-assert.match(page, new RegExp(`href="\\?run=${firstRun}"`));
-const historical = await (await fetchView(`?run=${firstRun}`)).json() as SessionView;
-assert.equal(historical.historical, true);
-assert.equal(historical.run?.headSha, one);
-assert.equal(historical.reviewLabel?.name, "PR 1");
-assert.match(text(renderPage(historical)), /Evidencia histórica/);
-assert.match(text(renderPage(historical)), /data-action="select" disabled/);
-assert.equal((await fetchView("?run=not-in-this-session")).status, 404);
 {
   const balance = buildView(store, completed.session.id, { packageRoot: root, lang: "es" })!;
   assert.equal(balance.chain?.complete, true, "integración revisada");
