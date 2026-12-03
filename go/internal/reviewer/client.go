@@ -26,6 +26,7 @@ type Client interface {
 	Version(session string) (string, error)
 	Rate(finding, verdict, reason string) (View, error)
 	Select(finding string, selected bool) (View, error)
+	Progress(run string) (Progress, error)
 	Close() error
 }
 
@@ -164,6 +165,15 @@ func (p *Process) Rate(finding, verdict, reason string) (View, error) {
 
 func (p *Process) Select(finding string, selected bool) (View, error) {
 	return p.view("select", map[string]any{"finding": finding, "selected": selected})
+}
+
+func (p *Process) Progress(run string) (Progress, error) {
+	var progress Progress
+	err := p.call("progress", map[string]any{"run": run}, &progress)
+	if progress.Activity != nil {
+		*progress.Activity = cleanText(*progress.Activity)
+	}
+	return progress, err
 }
 
 // Close cierra la entrada y espera: el servidor termina al leer el final.

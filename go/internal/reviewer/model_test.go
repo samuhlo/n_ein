@@ -64,11 +64,21 @@ type fakeClient struct {
 	view  View
 	calls []string
 	fail  error
+	found *Found
 }
 
-func (c *fakeClient) Find(project, chain string) (Found, error) { return Found{Session: ptr("s1")}, nil }
+func (c *fakeClient) Find(project, chain string) (Found, error) {
+	if c.found != nil {
+		return *c.found, nil
+	}
+	return Found{Session: ptr("s1"), Name: "feat/clip"}, nil
+}
+
+func (c *fakeClient) Progress(run string) (Progress, error) {
+	return Progress{Status: "running", Started: "2026-12-03T10:00:00Z", Activity: ptr("bash · bun test")}, nil
+}
 func (c *fakeClient) Version(session string) (string, error) { return c.view.Version, nil }
-func (c *fakeClient) Close() error                            { return nil }
+func (c *fakeClient) Close() error                           { return nil }
 
 func (c *fakeClient) View(session, run string) (View, error) {
 	c.calls = append(c.calls, "view:"+run)
@@ -120,7 +130,7 @@ func drain(m Model, cmd tea.Cmd) Model {
 	for cmd != nil {
 		msg := cmd()
 		switch msg.(type) {
-		case loadedMsg, appliedMsg, versionMsg, checkedMsg:
+		case loadedMsg, appliedMsg, versionMsg, checkedMsg, progressMsg, foundMsg, reviewDoneMsg, editorMsg:
 		default:
 			return m
 		}
@@ -321,6 +331,11 @@ func TestNoticesForARunningOrFailedReviewAndHistoricalEvidence(t *testing.T) {
 	m, _ = open(t, view)
 	if !strings.Contains(screen(m), "la última revisión no terminó: tiempo agotado (25 min)") {
 		t.Fatalf("revisión fallida:\n%s", screen(m))
+	}
+	view.Latest = &Latest{ID: "r3", Status: "cancelled"}
+	m, _ = open(t, view)
+	if !strings.Contains(screen(m), "la última revisión no terminó: cancelado") {
+		t.Fatalf("una cancelación sin motivo usa la palabra del idioma:\n%s", screen(m))
 	}
 	view = sampleView()
 	view.Run = nil

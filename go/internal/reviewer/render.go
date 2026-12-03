@@ -554,7 +554,7 @@ func (m Model) chainPage(width int) page {
 		b.add(p.Fg(brand.Structure, fmt.Sprintf("%d.", index+1)) + " " + p.Bold(p.Fg(brand.Concrete, name)) +
 			p.Fg(brand.Muted, fmt.Sprintf(" · %s · %s → %s", w.stageStatus[stage.Status], short(stage.BaseSHA), short(stage.HeadSHA))))
 		if stage.PRURL != nil {
-			b.wrapped(*stage.PRURL, "   ", brand.Faint)
+			b.add("   " + p.Fg(brand.Faint, m.link(*stage.PRURL, "PR")))
 		}
 		if stage.Error != nil {
 			b.wrapped(*stage.Error, "   ", brand.Yellow)
@@ -607,10 +607,18 @@ func (m Model) headerLines(total int) []string {
 	if latest := view.Latest; latest != nil {
 		switch latest.Status {
 		case "running":
-			lines = append(lines, "  "+p.Fg(brand.Yellow, "▸ "+w.running))
+			line := w.running
+			if m.progress != nil && m.progress.Status == "running" {
+				activity := ""
+				if m.progress.Activity != nil {
+					activity = *m.progress.Activity
+				}
+				line = w.reviewing(elapsed(m.progress.Started, m.now()), activity)
+			}
+			lines = append(lines, "  "+p.Fg(brand.Yellow, ansi.Truncate("▸ "+line, total-2, "…")))
 		case "done":
 		default:
-			reason := latest.Status
+			reason := w.stageStatus[latest.Status]
 			if latest.Error != nil {
 				reason = *latest.Error
 			}
@@ -642,6 +650,8 @@ func (m Model) footerLines(total int) []string {
 	p, w := m.p, m.w
 	status := ""
 	switch {
+	case m.reviewAsk:
+		status = p.Bold(p.Fg(brand.Yellow, w.confirmReview))
 	case m.confirm != "":
 		status = p.Bold(p.Fg(brand.Yellow, w.confirm(m.phrase(), m.confirm)))
 	case m.input != nil:
@@ -668,7 +678,7 @@ func (m Model) footerLines(total int) []string {
 	}
 	keys := w.keys[m.tab]
 	switch {
-	case m.confirm != "":
+	case m.confirm != "" || m.reviewAsk:
 		keys = w.keysConfirm
 	case m.input != nil || m.searching:
 		keys = w.keysInput

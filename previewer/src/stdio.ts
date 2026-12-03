@@ -6,18 +6,56 @@
 // solo protocolo; el proceso termina cuando la TUI cierra su entrada.
 // =============================================================================
 
+import { closeSync, fstatSync, openSync, readSync } from "node:fs";
+import { join } from "node:path";
 import { createInterface } from "node:readline";
 import { loadLang } from "../../pi-package/lang.ts";
 import { ChainStore } from "./chains.ts";
 import { current } from "./git.ts";
-import { ReviewStore, VERDICTS, type Verdict } from "./store.ts";
+import { ReviewStore, runDirOf, VERDICTS, type Verdict } from "./store.ts";
 import { buildView, versionOf, type Lang, type PatchCache, type ViewModel } from "./view-model.ts";
 
 export type Response = { id: unknown; ok: true; result: unknown } | { id: unknown; ok: false; error: string };
 export type Dispatch = (request: Record<string, unknown>) => Promise<Response>;
 
 const REASON_LIMIT = 500;
+/** Basta el final del registro para saber qué hace el revisor; puede pesar varios MB. */
+const TAIL_BYTES = 512 * 1024;
 const text = (value: unknown): string | null => (typeof value === "string" ? value : null);
+
+/** La última herramienta que empezó el revisor, con su argumento principal: «bash · bun test». */
+export function lastActivity(eventsPath: string): string | null {
+  let tail = "";
+  try {
+    const fd = openSync(eventsPath, "r");
+    try {
+      const size = fstatSync(fd).size;
+      const length = Math.min(size, TAIL_BYTES);
+      const buffer = Buffer.alloc(length);
+      readSync(fd, buffer, 0, length, size - length);
+      tail = buffer.toString("utf8");
+    } finally {
+      closeSync(fd);
+    }
+  } catch {
+    return null;
+  }
+  const lines = tail.split("\n");
+  for (let index = lines.length - 1; index >= 0; index--) {
+    let event: unknown;
+    try {
+      event = JSON.parse(lines[index]!);
+    } catch {
+      continue;
+    }
+    if (typeof event !== "object" || event === null || !("type" in event) || event.type !== "tool_execution_start") continue;
+    const { toolName, args } = event as { toolName?: unknown; args?: Record<string, unknown> };
+    const main = [args?.path, args?.command, args?.query, args?.pattern].find((value) => typeof value === "string") as string | undefined;
+    const name = typeof toolName === "string" ? toolName : "herramienta";
+    return main ? `${name} · ${main.replace(/\s+/g, " ").slice(0, 160)}` : name;
+  }
+  return null;
+}
 
 export function createDispatcher(options: { packageRoot: string; store: ReviewStore; lang: Lang }): Dispatch {
   const { store } = options;
@@ -39,6 +77,11 @@ export function createDispatcher(options: { packageRoot: string; store: ReviewSt
       const version = versionOf(store, text(request.session) ?? "");
       if (version === null) throw new Error("sesión desconocida");
       return { version };
+    },
+    progress: (request) => {
+      const run = store.run(text(request.run) ?? "");
+      if (!run) throw new Error("revisión desconocida");
+      return { status: run.status, started: run.started, activity: lastActivity(join(runDirOf(options.packageRoot, run.id), "events.jsonl")) };
     },
     // La sesión de la rama actual, o de una cadena por su nombre; leer no la crea.
     find: (request) => {

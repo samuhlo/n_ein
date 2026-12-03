@@ -190,6 +190,22 @@ assert.ok(view);
 
   assert.deepEqual(await ok({ op: "find", project: join(repo, ".") }), { session: session.id, name: "feat/clip", repo });
   assert.deepEqual(await ok({ op: "find", project: repo, chain: "sin-cadena" }), { session: null, name: "cadena sin-cadena", repo });
+  // Progreso de una revisión: la última herramienta que usó el revisor, leída del final de su registro.
+  const running = store.startRun({ sessionId: session.id, baseSha, headSha, model: "m/x", thinking: "high" });
+  mkdirSync(runDirOf(root, running.id), { recursive: true });
+  writeFileSync(join(runDirOf(root, running.id), "events.jsonl"), [
+    JSON.stringify({ type: "tool_execution_start", toolName: "read", args: { path: "src/a.ts" } }),
+    JSON.stringify({ type: "message_update", text: "x".repeat(300_000) }),
+    JSON.stringify({ type: "tool_execution_start", toolName: "bash", args: { command: "bun test tests/clip.test.ts" } }),
+    "{roto",
+  ].join("\n"));
+  const progress = (await ok({ op: "progress", run: running.id })) as { status: string; started: string; activity: string | null };
+  assert.deepEqual([progress.status, progress.started, progress.activity], ["running", running.started, "bash · bun test tests/clip.test.ts"]);
+  const quiet = store.startRun({ sessionId: session.id, baseSha, headSha, model: "m/x", thinking: "high" });
+  assert.equal(((await ok({ op: "progress", run: quiet.id })) as { activity: string | null }).activity, null, "sin registro todavía no hay actividad");
+  await fails({ op: "progress", run: "nope" }, /revisión desconocida/);
+  store.finishRun(running.id, { status: "cancelled" });
+  store.finishRun(quiet.id, { status: "cancelled" });
   await fails({ op: "nada" }, /operación desconocida/);
   assert.deepEqual(await respond(dispatch, "{no es json"), { id: null, ok: false, error: "petición ilegible" });
   assert.deepEqual(await respond(dispatch, JSON.stringify({ id: 7, op: "version", session: session.id })),

@@ -12,6 +12,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"time"
 
 	tea "charm.land/bubbletea/v2"
 
@@ -63,11 +64,17 @@ func Open(options Options) error {
 		return err
 	}
 	model := New(client, session, brand.Painter{Color: brand.Enabled()})
+	model.packageRoot = options.PackageRoot
 	if herdr, ok := DetectHerdr(os.Getenv, exec.LookPath); ok {
+		model.notify = herdr
 		if origins, err := OriginsPath(options.PackageRoot, os.Getenv); err == nil {
 			model.apply = HerdrApplier{Herdr: herdr, Origins: origins, Key: originKey(found), Repo: found.Repo}
 		}
 	}
-	_, err = tea.NewProgram(model).Run()
+	final, err := tea.NewProgram(model).Run()
+	// BLINDAJE -> Una revisión lanzada con R no sigue sola al salir: se cancela y borra su copia.
+	if last, ok := final.(Model); ok && last.job != nil && last.job.Stop(time.Minute) {
+		fmt.Println("// 003 REVISOR · revisión cancelada al salir")
+	}
 	return err
 }

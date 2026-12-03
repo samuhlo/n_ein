@@ -82,6 +82,12 @@ type Model struct {
 	cache        *pageCache
 	apply        Applier
 	confirm      string
+	reviewAsk    bool
+	notify       Notifier
+	packageRoot  string
+	job          *reviewJob
+	progress     *Progress
+	now          func() time.Time
 }
 
 // Applier entrega la selección al agente que pidió la revisión; nil fuera de Herdr.
@@ -94,7 +100,7 @@ func New(client Client, session string, painter brand.Painter) Model {
 	return Model{
 		client: client, session: session, p: painter, w: spanish, tab: tabFindings,
 		expanded: map[string]bool{}, folds: map[int]bool{}, citeNext: map[string]int{}, drafts: map[string]string{},
-		cache: &pageCache{entries: map[int]cachedPage{}},
+		cache: &pageCache{entries: map[int]cachedPage{}}, now: time.Now,
 	}
 }
 
@@ -125,6 +131,25 @@ type checkedMsg struct {
 type appliedMsg struct {
 	agent string
 	err   error
+}
+
+type progressMsg struct {
+	progress Progress
+	err      error
+}
+
+type foundMsg struct {
+	found Found
+	err   error
+}
+
+type reviewDoneMsg struct {
+	err error
+}
+
+type editorMsg struct {
+	err  error
+	warn string
 }
 
 func poll() tea.Cmd {
@@ -430,10 +455,57 @@ func (m Model) Update(message tea.Msg) (tea.Model, tea.Cmd) {
 			return m, poll()
 		}
 		client, session := m.client, m.session
-		return m, tea.Batch(poll(), func() tea.Msg {
+		cmds := []tea.Cmd{poll(), func() tea.Msg {
 			version, err := client.Version(session)
 			return versionMsg{version: version, err: err}
-		})
+		}}
+		if latest := m.view.Latest; latest != nil && latest.Status == "running" {
+			cmds = append(cmds, func() tea.Msg {
+				progress, err := client.Progress(latest.ID)
+				return progressMsg{progress: progress, err: err}
+			})
+		}
+		return m, tea.Batch(cmds...)
+	case progressMsg:
+		if msg.err == nil {
+			m.progress = &msg.progress
+		}
+		return m, nil
+	case foundMsg:
+		switch {
+		case msg.err != nil:
+			m.say(msg.err.Error(), true)
+		case msg.found.Session == nil || *msg.found.Session != m.session:
+			m.say(m.w.otherBranch(msg.found.Name), false)
+		default:
+			m.reviewAsk = true
+		}
+		return m, nil
+	case reviewDoneMsg:
+		branch := m.view.Session.Branch
+		m.job = nil
+		if msg.err != nil {
+			m.say(m.w.reviewFailed(msg.err.Error()), true)
+		} else {
+			m.say(m.w.reviewDone, false)
+		}
+		if m.notify != nil {
+			title := m.w.reviewDone
+			if msg.err != nil {
+				title = m.w.reviewFailed("")
+			}
+			_ = m.notify.Notify(title, branch)
+		}
+		m.busy = true
+		return m, m.load(m.run, true)
+	case editorMsg:
+		switch {
+		case msg.err != nil:
+			m.say(m.w.editorFailed(msg.err.Error()), true)
+		case msg.warn != "":
+			m.say(msg.warn, false)
+		}
+		return m, nil
 	case versionMsg:
 		// La versión cuenta revisiones y decisiones; una vista histórica también la sigue.
 		if msg.err == nil && msg.version != m.view.Version && !m.busy {
@@ -494,6 +566,21 @@ func (m Model) key(key tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 	}
 	if m.input != nil {
 		return m.editReason(key, value)
+	}
+	if m.reviewAsk {
+		m.reviewAsk = false
+		if value != "s" && value != "y" && value != "enter" {
+			m.say(m.w.cancelled, false)
+			return m, nil
+		}
+		job, err := startReview(m.packageRoot, m.view.Session.Repo)
+		if err != nil {
+			m.say(m.w.reviewFailed(err.Error()), true)
+			return m, nil
+		}
+		m.job = job
+		m.say(m.w.reviewStarted, false)
+		return m, func() tea.Msg { return reviewDoneMsg{err: job.result()} }
 	}
 	if m.confirm != "" {
 		switch value {
@@ -578,6 +665,22 @@ func (m Model) key(key tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 		return m, m.load(m.run, true)
 	case "a":
 		return m.applySelection()
+	case "o":
+		target, ok := m.editTarget()
+		if !ok {
+			m.say(m.w.nothingToOpen, false)
+			return m, nil
+		}
+		return m, tea.ExecProcess(editorCommand(target), func(err error) tea.Msg { return editorMsg{err: err, warn: target.warn} })
+	case "y":
+		text := m.copyText()
+		if text == "" {
+			return m, nil
+		}
+		m.say(m.w.copiedText(text), false)
+		return m, tea.SetClipboard(text)
+	case "R":
+		return m.askReview()
 	default:
 		return m.tabKey(value)
 	}
@@ -803,6 +906,28 @@ func (m Model) editReason(key tea.KeyPressMsg, value string) (tea.Model, tea.Cmd
 		}
 	}
 	return m, nil
+}
+
+// askReview comprueba que se puede revisar aquí y que la rama activa es la de esta sesión, y pregunta.
+func (m Model) askReview() (tea.Model, tea.Cmd) {
+	switch {
+	case m.view.Historical:
+		m.say(m.w.readOnly, false)
+		return m, nil
+	case m.view.Chain != nil:
+		m.say(m.w.chainReview, false)
+		return m, nil
+	case m.job != nil || (m.view.Latest != nil && m.view.Latest.Status == "running"):
+		m.say(m.w.reviewBusy, false)
+		return m, nil
+	case m.packageRoot == "":
+		return m, nil
+	}
+	client, repo := m.client, m.view.Session.Repo
+	return m, func() tea.Msg {
+		found, err := client.Find(repo, "")
+		return foundMsg{found: found, err: err}
+	}
 }
 
 // phrase es lo que el usuario diría en n_ein; la skill previewer la reconoce.
