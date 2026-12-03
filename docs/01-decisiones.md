@@ -189,7 +189,7 @@ Samu trabaja casi siempre por SSH en el Mac mini, dentro de Herdr, y la web del 
 - **Dónde se abre:** con terminal delante, en el sitio; sin ella (el agente, los comandos de Pi y Claude), en una pestaña nueva de Herdr con foco, o en la que ya enseña esa rama; fuera de Herdr se dice qué escribir. Nunca una ventana gráfica: por SSH saldría en la otra máquina.
 - **`a` devuelve la selección al agente** que pidió abrir el revisor: tras confirmar, escribe «aplica la revisión» en su panel, solo si sigue habiendo un agente, libre y en el mismo repositorio. Si no, lo explica y copia la frase.
 
-Detalle en la [guía](guia.md) y en el encargo `docs/work/` de la rama `feat/revisor-terminal`.
+Detalle en la [guía](guia.md) y en [su encargo](work/closed/2026-12-03-revisor-terminal.md).
 
 ## Recomendaciones de diseño, revisables
 
