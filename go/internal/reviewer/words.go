@@ -38,6 +38,10 @@ type words struct {
 	reasonSaved, reasonDraft, noCitation, citationOut    string
 	noMarks, stageNotDone, filter                        string
 	noResults, loading                                   string
+	phrase, nothingPicked, keysConfirm, cancelled        string
+	noOrigin, noAgent                                    string
+	phraseChain, copied, busy, elsewhere, gone           func(string) string
+	confirm, sent                                        func(string, string) string
 }
 
 var spanish = words{
@@ -77,7 +81,7 @@ var spanish = words{
 	historical: "Evidencia histórica · valora y selecciona en el balance actual", readOnly: "evidencia histórica: esc vuelve al balance para decidir",
 	keys: [4]string{
 		"tab vistas · j/k mover · enter abrir · / filtrar · ? ayuda · q salir",
-		"1 vale · 2 descartar · 3 investigar · espacio enviar · m motivo · c cita · ? ayuda",
+		"1/2/3 valorar · espacio enviar · m motivo · c cita · a aplicar · ? ayuda",
 		"enter abrir · n/N marcas · ]/[ archivos · ctrl+o volver · ? ayuda",
 		"enter ver tramo · esc balance · ? ayuda · q salir",
 	},
@@ -91,6 +95,7 @@ var spanish = words{
 		"1 · 2 · 3          vale · descartar · investigar",
 		"espacio · x        enviar a n_ein o quitarlo",
 		"m                  escribir el motivo",
+		"a                  pasar lo marcado al agente que pidió la revisión (pregunta antes)",
 		"c                  ir a la cita en el diff (repite para la siguiente)",
 		"n · N              siguiente · anterior marca en el diff",
 		"] · [              siguiente · anterior archivo",
@@ -103,6 +108,17 @@ var spanish = words{
 	reasonSaved:   "motivo guardado", reasonDraft: "motivo", noCitation: "este hallazgo no cita líneas",
 	citationOut: "la cita cae fuera de este diff", noMarks: "no hay marcas en el diff", stageNotDone: "este tramo no tiene una revisión terminada",
 	filter: "filtro", noResults: "sin resultados", loading: "cargando la revisión…",
+	phrase:        "aplica la revisión",
+	phraseChain:   func(name string) string { return "aplica la revisión de la cadena " + name },
+	nothingPicked: "no hay nada marcado: espacio marca lo que quieras corregir",
+	copied:        func(p string) string { return "di «" + p + "» en n_ein; la he copiado si tu terminal lo permite" },
+	confirm:       func(p, target string) string { return "¿envío «" + p + "» a " + target + "? s/n" },
+	keysConfirm:   "s enviar · n cancelar", cancelled: "no se ha enviado nada",
+	sent:          func(agent, p string) string { return "enviado a " + agent + ": «" + p + "»" },
+	noOrigin:      "no sé qué agente pidió esta revisión", noAgent: "en el panel de origen ya no hay un agente",
+	busy:          func(status string) string { return "el agente está ocupado (" + status + "): espera a que termine" },
+	elsewhere:     func(cwd string) string { return "ese agente trabaja en otra carpeta: " + cwd },
+	gone:          func(detail string) string { return "el panel del agente no responde: " + detail },
 }
 
 var english = words{
@@ -142,7 +158,7 @@ var english = words{
 	historical: "Historical evidence · rate and select in the current balance", readOnly: "historical evidence: esc returns to the balance to decide",
 	keys: [4]string{
 		"tab views · j/k move · enter open · / filter · ? help · q quit",
-		"1 valid · 2 dismiss · 3 investigate · space send · m reason · c citation · ? help",
+		"1/2/3 rate · space send · m reason · c citation · a apply · ? help",
 		"enter open · n/N marks · ]/[ files · ctrl+o back · ? help",
 		"enter view stage · esc balance · ? help · q quit",
 	},
@@ -156,6 +172,7 @@ var english = words{
 		"1 · 2 · 3          valid · dismiss · investigate",
 		"space · x          send to n_ein or take it back",
 		"m                  write the reason",
+		"a                  hand what is marked to the agent that asked for the review (asks first)",
 		"c                  go to the citation in the diff (repeat for the next)",
 		"n · N              next · previous mark in the diff",
 		"] · [              next · previous file",
@@ -168,6 +185,17 @@ var english = words{
 	reasonSaved:   "reason saved", reasonDraft: "reason", noCitation: "this finding cites no lines",
 	citationOut: "the citation falls outside this diff", noMarks: "no marks in the diff", stageNotDone: "this stage has no finished review",
 	filter: "filter", noResults: "no results", loading: "loading the review…",
+	phrase:        "apply the review",
+	phraseChain:   func(name string) string { return "apply the review of chain " + name },
+	nothingPicked: "nothing is marked: space marks what you want fixed",
+	copied:        func(p string) string { return "say «" + p + "» in n_ein; copied if your terminal allows it" },
+	confirm:       func(p, target string) string { return "send «" + p + "» to " + target + "? y/n" },
+	keysConfirm:   "y send · n cancel", cancelled: "nothing was sent",
+	sent:          func(agent, p string) string { return "sent to " + agent + ": «" + p + "»" },
+	noOrigin:      "I do not know which agent asked for this review", noAgent: "the original pane no longer has an agent",
+	busy:          func(status string) string { return "the agent is busy (" + status + "): wait until it finishes" },
+	elsewhere:     func(cwd string) string { return "that agent works in another folder: " + cwd },
+	gone:          func(detail string) string { return "the agent's pane does not answer: " + detail },
 }
 
 func wordsFor(lang string) words {

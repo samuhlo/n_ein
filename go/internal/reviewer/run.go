@@ -9,6 +9,7 @@ package reviewer
 
 import (
 	"fmt"
+	"os"
 	"os/exec"
 	"path/filepath"
 
@@ -49,19 +50,24 @@ func Locate(client Client, project, chain string) (string, Found, error) {
 	return *found.Session, found, nil
 }
 
-// Open abre la TUI en la terminal actual hasta que el usuario sale.
-func Open(options Options, apply Applier) error {
+// Open abre la TUI en la terminal actual hasta que el usuario sale. Dentro de Herdr,
+// `a` puede devolver la selección al agente que pidió abrir esta rama.
+func Open(options Options) error {
 	client, err := Connect(options.PackageRoot, options.Project)
 	if err != nil {
 		return err
 	}
 	defer client.Close()
-	session, _, err := Locate(client, options.Project, options.Chain)
+	session, found, err := Locate(client, options.Project, options.Chain)
 	if err != nil {
 		return err
 	}
 	model := New(client, session, brand.Painter{Color: brand.Enabled()})
-	model.apply = apply
+	if herdr, ok := DetectHerdr(os.Getenv, exec.LookPath); ok {
+		if origins, err := OriginsPath(options.PackageRoot, os.Getenv); err == nil {
+			model.apply = HerdrApplier{Herdr: herdr, Origins: origins, Key: originKey(found), Repo: found.Repo}
+		}
+	}
 	_, err = tea.NewProgram(model).Run()
 	return err
 }

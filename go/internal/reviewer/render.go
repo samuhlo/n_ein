@@ -642,6 +642,8 @@ func (m Model) footerLines(total int) []string {
 	p, w := m.p, m.w
 	status := ""
 	switch {
+	case m.confirm != "":
+		status = p.Bold(p.Fg(brand.Yellow, w.confirm(m.phrase(), m.confirm)))
 	case m.input != nil:
 		status = p.Fg(brand.Muted, w.reasonDraft+": ") + p.Fg(brand.Concrete, m.input.text) + p.Fg(brand.Yellow, "█")
 	case m.searching:
@@ -666,6 +668,8 @@ func (m Model) footerLines(total int) []string {
 	}
 	keys := w.keys[m.tab]
 	switch {
+	case m.confirm != "":
+		keys = w.keysConfirm
 	case m.input != nil || m.searching:
 		keys = w.keysInput
 	case m.help:

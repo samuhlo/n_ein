@@ -8,6 +8,7 @@ package reviewer
 // =============================================================================
 
 import (
+	"errors"
 	"fmt"
 	"image/color"
 	"strings"
@@ -80,11 +81,13 @@ type Model struct {
 	gen          int
 	cache        *pageCache
 	apply        Applier
+	confirm      string
 }
 
-// Applier entrega la selección al agente; nil cuando la TUI no sabe a quién.
+// Applier entrega la selección al agente que pidió la revisión; nil fuera de Herdr.
 type Applier interface {
-	Apply(view View) (string, error)
+	Check() (string, error)
+	Send(phrase string) (string, error)
 }
 
 func New(client Client, session string, painter brand.Painter) Model {
@@ -114,9 +117,14 @@ type versionMsg struct {
 
 type tickMsg time.Time
 
+type checkedMsg struct {
+	target string
+	err    error
+}
+
 type appliedMsg struct {
-	note string
-	err  error
+	agent string
+	err   error
 }
 
 func poll() tea.Cmd {
@@ -433,12 +441,19 @@ func (m Model) Update(message tea.Msg) (tea.Model, tea.Cmd) {
 			return m, m.load(m.run, true)
 		}
 		return m, nil
+	case checkedMsg:
+		if msg.err != nil {
+			m.say(m.applyFailure(msg.err)+" · "+m.w.copied(m.phrase()), true)
+			return m, tea.SetClipboard(m.phrase())
+		}
+		m.confirm = msg.target
+		return m, nil
 	case appliedMsg:
 		if msg.err != nil {
-			m.say(msg.err.Error(), true)
-		} else {
-			m.say(msg.note, false)
+			m.say(m.applyFailure(msg.err)+" · "+m.w.copied(m.phrase()), true)
+			return m, tea.SetClipboard(m.phrase())
 		}
+		m.say(m.w.sent(msg.agent, m.phrase()), false)
 		return m, nil
 	case tea.PasteMsg:
 		if m.input != nil {
@@ -479,6 +494,21 @@ func (m Model) key(key tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 	}
 	if m.input != nil {
 		return m.editReason(key, value)
+	}
+	if m.confirm != "" {
+		switch value {
+		case "s", "y", "enter":
+			m.confirm = ""
+			apply, phrase := m.apply, m.phrase()
+			return m, func() tea.Msg {
+				agent, err := apply.Send(phrase)
+				return appliedMsg{agent: agent, err: err}
+			}
+		case "n", "esc", "q":
+			m.confirm = ""
+			m.say(m.w.cancelled, false)
+		}
+		return m, nil
 	}
 	if m.searching {
 		switch value {
@@ -775,20 +805,49 @@ func (m Model) editReason(key tea.KeyPressMsg, value string) (tea.Model, tea.Cmd
 	return m, nil
 }
 
-// applySelection lo amplía la apertura en Herdr; sin destino, enseña la frase que hay que decir.
+// phrase es lo que el usuario diría en n_ein; la skill previewer la reconoce.
+func (m Model) phrase() string {
+	if m.view.Chain != nil {
+		return m.w.phraseChain(m.view.Chain.Name)
+	}
+	return m.w.phrase
+}
+
+func (m Model) applyFailure(err error) string {
+	var failure applyError
+	if !errors.As(err, &failure) {
+		return err.Error()
+	}
+	switch failure.code {
+	case "no-origin":
+		return m.w.noOrigin
+	case "no-agent":
+		return m.w.noAgent
+	case "busy":
+		return m.w.busy(failure.detail)
+	case "elsewhere":
+		return m.w.elsewhere(failure.detail)
+	}
+	return m.w.gone(failure.detail)
+}
+
+// applySelection pregunta a quién iría lo marcado y espera confirmación; sin Herdr, copia la frase.
 func (m Model) applySelection() (tea.Model, tea.Cmd) {
-	if m.view.Historical {
+	switch {
+	case m.view.Historical:
 		m.say(m.w.readOnly, false)
 		return m, nil
-	}
-	if m.apply == nil {
-		m.say(m.w.picked(m.view.Picked), false)
+	case m.view.Picked == 0:
+		m.say(m.w.nothingPicked, false)
 		return m, nil
+	case m.apply == nil:
+		m.say(m.w.copied(m.phrase()), false)
+		return m, tea.SetClipboard(m.phrase())
 	}
-	apply, view := m.apply, m.view
+	apply := m.apply
 	return m, func() tea.Msg {
-		note, err := apply.Apply(view)
-		return appliedMsg{note: note, err: err}
+		target, err := apply.Check()
+		return checkedMsg{target: target, err: err}
 	}
 }
 

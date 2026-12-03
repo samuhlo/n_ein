@@ -120,7 +120,7 @@ func drain(m Model, cmd tea.Cmd) Model {
 	for cmd != nil {
 		msg := cmd()
 		switch msg.(type) {
-		case loadedMsg, appliedMsg, versionMsg:
+		case loadedMsg, appliedMsg, versionMsg, checkedMsg:
 		default:
 			return m
 		}

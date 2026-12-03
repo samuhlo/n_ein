@@ -88,7 +88,7 @@ func launchPreviewer(packageRoot, project string, args []string) error {
 			return err
 		}
 		if isTerminal(os.Stdin) && isTerminal(os.Stdout) && os.Getenv("TERM") != "dumb" {
-			err = reviewer.Open(reviewer.Options{PackageRoot: packageRoot, Project: project, Chain: chain}, nil)
+			err = reviewer.Open(reviewer.Options{PackageRoot: packageRoot, Project: project, Chain: chain})
 		} else {
 			err = openElsewhere(packageRoot, project, chain)
 		}

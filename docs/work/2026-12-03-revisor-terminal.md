@@ -3,7 +3,7 @@
 Estado: activo · Rama: feat/revisor-terminal · Tests: ./scripts/check.sh (bun + go test)
 Autorización: implementar el plan del 3 de diciembre («1 1 Si 2 recomendacion 3 recomendacion. Hazlo»): TUI en Go, apertura en Herdr, aplicar hacia el agente, retirar la web y las mejoras de la segunda fase, con commits en esta rama. Merge, push, PR, versión e instalación personal quedan fuera.
 Objetivo: el revisor se usa desde la terminal, también por SSH: TUI en Go con la estética y las teclas del launcher, que se abre en una pestaña de Herdr y devuelve la selección al agente. La web desaparece.
-Siguiente: T5.
+Siguiente: T6.
 
 ## Pedidos
 
@@ -31,7 +31,7 @@ Costuras de test: `buildView` y el despachador stdio en TS; en Go, render puro, 
 - [x] T2 · TUI mínima — `go test ./internal/reviewer` (contrato rojo→verde, cliente stdio con servidor falso, incluido el cuelgue ante una respuesta ilegible); en vivo en un panel de Herdr: valorar, motivo y selección aparecen en `handoff`.
 - [x] T3 · Paridad con la web — `model_test.go` (evidencia y detalle plegado, especificación, recorrido y capturas, diff con marcas y plegados, cadena e histórico de solo lectura, filtro, actualización que conserva cursor e histórico, inglés); la limpieza de control falla si se desactiva; en vivo: `c` y `ctrl+o`. Mismo commit que T2.
 - [x] T4 · Apertura — `open_test.go` (pestaña nueva con orden entrecomillada y origen, reutilizar la de la rama, comilla o fallo de Herdr → orden manual, fuera de Herdr) y `tests/previewer-open.ts` (rojo por módulo ausente, verde); real en Herdr: `open` sin terminal abrió «revisor · demo/feat/clip» con la TUI y una segunda petición la enfocó.
-- [ ] T5 · Aplicar hacia el agente — `a` con guardas y confirmación; sin Herdr, frase y copia. Blocked by: T4.
+- [x] T5 · Aplicar hacia el agente — `apply_test.go` (envío y foco al agente libre del repositorio; ocupado, bloqueado, otra carpeta, sin agente, sin origen o panel cerrado no escriben; confirmación, cancelación, frase de cadena, sin Herdr o sin selección solo guían); real en Herdr con un sustituto inofensivo llamado `claude`: recibió «aplica la revisión» tras `s`, y con estado working se negó.
 - [ ] T6 · Retirar la web — código, doctor, instalador, smoke, typecheck, evals y documentación. Blocked by: T3, T4.
 - [ ] T7 · Segunda fase — editor, OSC 8/52, progreso, `R` y aviso de Herdr. Blocked by: T3, T4.
 - [ ] T8 · Cierre — suite completa, `review`, aceptación real en Herdr. Blocked by: T1–T7.
@@ -40,4 +40,5 @@ Costuras de test: `buildView` y el despachador stdio en TS; en Go, render puro, 
 
 - 3 dic · Petición: «Uso casi siempre ssh al macmini para trabajar de momento, basicamente porque lo tengo siempre encendido y me es mas comodo. Lo uso con herdr para que me sea mas comodo. El caso que tal y como tengo ahora mismo el previewr, por web, me esta siendo incomodo de usar. Estaba pensando en que tal seria montarlo con la misma estetica en Go, y que se abrira en terminal, con una navegacion como el launcher de nein ( rollo neovim ), que me abriera en otra pestaña de Herdr si detecta que estoy ahi, o en una terminal nueva si no. Ademas, que mejoras se le podria meter con Go y terminal ( rollo mejor comunicacion directa con nein ), investiga para hacer un buen subproducto. Hazme un plan, buscando los puntos fuertes y debiles, que deberia tener si o si y que cosas ves mas innecesarias para nein.»
 - 3 dic · Respuesta al plan: «1 1 Si 2 recomendacion 3 recomendacion. Hazlo». Decisiones: retirar la web en la misma entrega; `a` envía tras confirmar con guardas; fuera de Herdr, en el sitio o el comando, sin ventanas gráficas.
+- 3 dic · `herdr agent prompt` exige que el agente sea el proceso en primer plano del panel: un `cat` anunciado con `report-agent` no vale. La prueba real usó un binario Go mínimo llamado `claude` (una copia de `/bin/cat` la mata macOS por su firma).
 - 3 dic · Causa medida de la incomodidad: el servidor escucha en 127.0.0.1 con puerto aleatorio (`server.ts:193`) y solo acepta ese nombre (`server.ts:140`); por SSH hace falta un túnel que caduca con cada arranque. Herdr 0.8.0 comprobado en vivo: `tab create` devuelve `tab` y `root_pane`, `agent get` da `agent_status` y `cwd`, y las herramientas del agente heredan `HERDR_PANE_ID`.

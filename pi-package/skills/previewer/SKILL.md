@@ -21,6 +21,8 @@ To show an existing review again without running a new one, run `"$N_EIN_ROOT/bi
 2. Follow what it prints: one task per selected finding in the work document and no others, reproduce before fixing, one commit per task. A finding that does not reproduce is reported back with the evidence, not fixed.
 3. If nothing is selected, or there is no session for the branch, say so and stop.
 
+The reviewer can send that phrase for the user: its `a` key, after they confirm, types «aplica la revisión» (or the chain's) into the session that opened it. Treat it exactly as if the user had typed it.
+
 Asking to apply the review authorizes fixing exactly the selected findings on this branch. Merging, pushing and pull requests still wait for the user.
 
 ## Review a PR chain
