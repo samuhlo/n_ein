@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "pi": {
-    "version": "1.7.0",
+    "version": "1.8.0",
     "model": "nein/auto",
     "thinking": "medium"
   },
   "codegraph": {
-    "version": "1.6.6",
+    "version": "1.6.7",
     "sha256": {
-      "darwin-arm64": "d4e45319732af632f27c1ae21ed752370830c98d349015874432f6ea486b9184",
-      "linux-amd64": "1741f00de6c6a5a6664b6ae19b1f58a6d4582008d52ebd2535cb2d7384109bb7"
+      "darwin-arm64": "76ed0835ec605ee7c3542325c33af358e53f75db9280eae1eea6636f62f7542e",
+      "linux-amd64": "55910bef8053997c5ffd0224e87d6543a498f0ad7ac320458fb33df662217a16"
     }
   },
   "routing": {
@@ -68,6 +68,6 @@
     "version": "2.1.332"
   },
   "claudeBridge": {
-    "version": "0.13.1"
+    "version": "0.13.2"
   }
 }
