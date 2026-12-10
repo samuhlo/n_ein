@@ -3,8 +3,10 @@
 // Compone cada pantalla como una rejilla de celdas (carácter, color, fondo,
 // negrita), que es todo lo que Bubble Tea puede pintar, y la vuelca a HTML.
 //
-// Uso: bun docs/design/tui-go/_generar.ts          escribe los tres HTML
-//      bun docs/design/tui-go/_generar.ts --texto  imprime las pantallas en texto
+// Uso: bun docs/design/tui-go/_generar.ts                  escribe los tres HTML
+//      bun docs/design/tui-go/_generar.ts --ansi [a|b|c|id]  pinta las pantallas en el terminal
+//      bun docs/design/tui-go/_generar.ts --texto            las imprime sin color
+//      bun docs/design/tui-go/_generar.ts --pagina <ruta>    una sola página con las tres
 // =============================================================================
 
 import { join } from "node:path";
@@ -612,12 +614,85 @@ const variants: Variant[] = [
   },
 ];
 
+// ---- terminal y página publicada -------------------------------------------------
+
+const rgb = (hex: string): string => [1, 3, 5].map((k) => parseInt(hex.slice(k, k + 2), 16)).join(";");
+
+/** La pantalla con color real, para verla en el propio terminal. */
+function ansi(s: Screen): string {
+  return s.cells.map((row) => {
+    let out = "", last = "";
+    for (const cell of row) {
+      const style = `\x1b[0;${cell.b ? "1;" : ""}38;2;${rgb(cell.fg)}${cell.bg ? `;48;2;${rgb(cell.bg)}` : ""}m`;
+      if (style !== last) { out += style; last = style; }
+      out += cell.ch;
+    }
+    return out + "\x1b[0m";
+  }).join("\n");
+}
+
+/** Una sola página con las tres variantes, sin <html> ni <body>: la envuelve quien la publica. */
+function artifactHtml(): string {
+  const nav = variants.map((v) => `<a href="#${v.key}">${v.key} · ${v.name}</a>`).join("");
+  const body = variants.map((v) => {
+    const frames = v.frames.map((f, k) => `
+<section id="${f.id}">
+<h3><em>//</em> <span>${String(k + 1).padStart(3, "0")}</span>  ${esc(f.title)}</h3>
+<p class="say">${esc(f.say)}</p>
+<div class="wrap"><div class="term" style="--cols:${f.screen.w}" role="img" aria-label="Maqueta de terminal: ${v.name}, ${esc(f.title)}">
+<div class="bar">nein · ${f.screen.w} × ${f.screen.h}</div>
+<div class="scr">${f.screen.cells.map(rowHtml).join("")}</div>
+</div></div>
+<dl>
+<dt>ya llega por RPC</dt><dd>${f.ready}</dd>
+<dt>se escribe en Go</dt><dd>${f.build}</dd>${f.channel ? `\n<dt>pide canal propio</dt><dd>${f.channel}</dd>` : ""}
+</dl>
+</section>`).join("\n");
+    return `
+<article id="${v.key}">
+<h2>variante ${v.key} · <b>${esc(v.name)}</b></h2>
+<p class="lead"><b>En qué se distingue.</b> ${esc(v.premise)}</p>
+<p class="lead"><b>Qué cuesta.</b> ${esc(v.cost)}</p>
+${frames}
+</article>`;
+  }).join("\n");
+  const extra = `
+:root{color-scheme:dark}
+body{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{padding:32px 0 80px}
+nav{display:flex;flex-wrap:wrap;gap:8px 3ch;margin:18px 0 0}
+nav a{color:${C.concrete};text-decoration:none;border-bottom:1px solid ${C.structure};padding-bottom:2px}
+nav a:hover,nav a:focus-visible{border-color:${C.yellow};outline:none}
+article{margin-top:72px;border-top:1px solid ${C.structure};padding-top:28px}
+h2{font-size:15px;font-weight:400;color:${C.muted};margin:0 0 14px}h2 b{color:${C.concrete};font-weight:400}
+h3{font-size:14px;font-weight:400;margin:0 0 6px;letter-spacing:.02em}h3 span{color:${C.structure}}h3 em{color:${C.yellow};font-style:normal}
+.term{font-size:max(6.5px,min(13px,calc((100vw - 34px)/(var(--cols)*.605))))}
+`;
+  return `<title>TUI de n_ein en Go</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>${STYLE}${extra}</style>
+<main>
+<h1><b>n<em>_</em>ein</b>   tui en go · tres direcciones</h1>
+<p class="lead">Cómo se vería una interfaz propia en Go y Bubble Tea con Pi como motor. Cada pantalla es una rejilla de celdas que solo usa carácter, color, fondo y negrita, que es lo que Bubble Tea pinta. El contenido es de ejemplo.</p>
+<nav aria-label="Variantes">${nav}</nav>
+${body}
+</main>
+`;
+}
+
 const here = import.meta.dir;
-if (process.argv.includes("--texto")) {
+const args = process.argv.slice(2);
+const mode = args[0] ?? "";
+if (mode === "--texto" || mode === "--ansi") {
+  const only = (args[1] ?? "").toLowerCase();
   for (const v of variants) for (const f of v.frames) {
-    console.log(`\n=== ${v.key} · ${f.title} (${f.screen.w}×${f.screen.h})`);
-    console.log(f.screen.cells.map((row) => row.map((c) => c.ch).join("").trimEnd()).join("\n"));
+    if (only && only !== v.key.toLowerCase() && only !== f.id) continue;
+    console.log(`\n${v.key} · ${v.name} · ${f.title} (${f.screen.w}×${f.screen.h}) · ${f.id}\n`);
+    console.log(mode === "--ansi" ? ansi(f.screen) : f.screen.cells.map((row) => row.map((c) => c.ch).join("").trimEnd()).join("\n"));
   }
+} else if (mode === "--pagina") {
+  await Bun.write(args[1], artifactHtml());
+  console.log(args[1]);
 } else {
   for (const v of variants) await Bun.write(join(here, v.file), pageHtml(v));
   console.log(variants.map((v) => v.file).join(" "));
