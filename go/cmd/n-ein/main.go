@@ -67,7 +67,8 @@ func run(args []string) error {
 	}
 	previewer := *runtime == "" && flags.Arg(0) == "previewer"
 	work := *runtime == "" && flags.Arg(0) == "work"
-	if flags.NArg() != 0 && *runtime == "" && !previewer && !work {
+	session := *runtime == "" && flags.Arg(0) == "tui"
+	if flags.NArg() != 0 && *runtime == "" && !previewer && !work && !session {
 		return fmt.Errorf("argumentos inesperados: %v", flags.Args())
 	}
 	if *runtime != "" && *once {
@@ -98,6 +99,9 @@ func run(args []string) error {
 	}
 	if previewer {
 		return launchPreviewer(packageRoot, absProject, flags.Args()[1:])
+	}
+	if session {
+		return launchTUI(packageRoot, absProject, flags.Args()[1:])
 	}
 	state := loadState(packageRoot, absProject)
 	view := viewIndex(*viewName)
