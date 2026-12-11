@@ -19,17 +19,24 @@ const child = spawn(
   { cwd, env: { ...process.env, PI_CODING_AGENT_DIR: join(cwd, "agent"), PI_OFFLINE: "1", PI_SKIP_VERSION_CHECK: "1" }, stdio: ["pipe", "pipe", "pipe"] },
 );
 let text = "",
-  errors = "";
+  errors = "",
+  asked = false;
+const statuses = (): string[] =>
+  text.split("\n").slice(0, -1).filter(Boolean).map((line) => JSON.parse(line))
+    .filter((event) => event.type === "extension_ui_request" && event.statusKey === "nein-usage").map((event) => event.statusText);
 child.stdout.on("data", (chunk) => {
   text += chunk.toString();
-  if (text.includes('"text":"USAGE_DONE"') && text.includes("nein-usage")) child.stdin.end();
+  // El segundo turno llega como por WebSocket: sin cabeceras, con la cuota en un evento del flujo.
+  if (!asked && statuses().length === 1 && text.includes('"type":"agent_settled"')) {
+    asked = true;
+    child.stdin.write(JSON.stringify({ type: "prompt", message: "flujo" }) + "\n");
+  }
+  if (statuses().length >= 2) child.stdin.end();
 });
 child.stderr.on("data", (chunk) => (errors += chunk.toString()));
 const timer = setTimeout(() => child.kill("SIGTERM"), 15_000);
 child.stdin.write(JSON.stringify({ type: "prompt", message: "hola" }) + "\n");
 await new Promise((done) => child.once("close", done));
 clearTimeout(timer);
-const status = text.split("\n").filter(Boolean).map((line) => JSON.parse(line)).find((event) => event.type === "extension_ui_request" && event.statusKey === "nein-usage");
-assert.ok(status, errors + text.slice(-2000));
-assert.equal(status.statusText, "Codex 5h 37%");
-console.log("usage Pi: las cabeceras de la respuesta llegan a la línea de estado");
+assert.deepEqual(statuses(), ["Codex 5h 37%", "Codex 5h 9% · sem 1%"], errors + text.slice(-2000));
+console.log("usage Pi: las cabeceras de la respuesta y la cuota del flujo llegan a la línea de estado");

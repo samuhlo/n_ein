@@ -1,5 +1,5 @@
 import { strict as assert } from "node:assert";
-import { readingFrom, reachedNotice, statusText } from "../pi-package/extensions/usage-core.ts";
+import { readingFrom, readingFromEvent, reachedNotice, statusText } from "../pi-package/extensions/usage-core.ts";
 
 const now = Date.UTC(2026, 10, 3, 12, 0, 0);
 const seconds = (ms: number) => String(Math.floor(ms / 1000));
@@ -61,4 +61,36 @@ const codexOut = readingFrom({ "x-codex-primary-used-percent": "100", "x-codex-p
 assert.equal(codexOut.reached, true);
 assert.match(reachedNotice(codexOut, now), /Codex.*\/nein:models/s);
 
-console.log("usage: cabeceras de Codex y Claude a ventanas, línea de estado y aviso de cuota agotada");
+// Codex por WebSocket no devuelve cabeceras: la misma lectura viaja en el flujo. Evento real de Pi 1.7.0.
+const streamed = readingFromEvent({
+  type: "codex.rate_limits",
+  plan_type: "plus",
+  rate_limits: {
+    allowed: true,
+    limit_reached: false,
+    primary: { used_percent: 9, window_minutes: 300, reset_after_seconds: 7706, reset_at: Math.floor((now + 65 * 60_000) / 1000) },
+    secondary: { used_percent: 1, window_minutes: 10080, reset_after_seconds: 560434, reset_at: Math.floor((now + 6 * 86_400_000) / 1000) },
+  },
+  code_review_rate_limits: null,
+  credits: { has_credits: false, unlimited: false, balance: "0" },
+})!;
+assert.equal(streamed.provider, "Codex");
+assert.equal(streamed.reached, false);
+assert.deepEqual(streamed.windows.map((w) => [w.label, w.percent, w.resetsAt]), [["5h", 9, now + 65 * 60_000], ["sem", 1, now + 6 * 86_400_000]]);
+assert.equal(statusText([streamed], now), "Codex 5h 9% · sem 1%");
+// Una sola ventana medida es una lectura; la que falta no se inventa.
+assert.deepEqual(readingFromEvent({ type: "codex.rate_limits", rate_limits: { primary: { used_percent: 80, window_minutes: 300 }, secondary: null } })?.windows, [{ label: "5h", percent: 80, resetsAt: undefined }]);
+const streamedOut = readingFromEvent({ type: "codex.rate_limits", rate_limits: { limit_reached: true, primary: { used_percent: 97, window_minutes: 300 } } })!;
+assert.equal(streamedOut.reached, true, "Codex dice que el límite se alcanzó aunque el porcentaje no llegue a 100");
+assert.match(reachedNotice(streamedOut, now), /Codex.*\/nein:models/s);
+// El resto del flujo no es una lectura: los trozos de texto pasan por aquí uno a uno.
+for (const other of [
+  { type: "response.output_text.delta", delta: "hola" },
+  { type: "codex.response.metadata", headers: { "x-codex-turn-state": "x" } },
+  { type: "codex.rate_limits" },
+  { type: "codex.rate_limits", rate_limits: { primary: { used_percent: "9", window_minutes: 300 } } },
+  { type: "codex.rate_limits", rate_limits: { primary: { used_percent: 9 } } },
+  null, "codex.rate_limits", 7,
+]) assert.equal(readingFromEvent(other), undefined, JSON.stringify(other));
+
+console.log("usage: cabeceras y eventos del flujo de Codex, cabeceras de Claude, línea de estado y aviso de cuota agotada");

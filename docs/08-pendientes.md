@@ -20,7 +20,6 @@ Intent y ejecución por conversación, nuevo encargo, memoria selectiva, recuper
 - Canal estable, distribución remota y actualización automática: decisiones y verificación de entrega propias.
 - Licencia propia del proyecto: pendiente de decisión antes de ampliar su distribución.
 - Modelo local: descartado por Samu el 5 de octubre.
-- Cuotas de Codex en pantalla: con Pi 1.7.0 el proveedor de Codex usa WebSocket por defecto y solo entrega cabeceras de respuesta por SSE, así que `usage.ts` no recibe lecturas y la línea de estado de Pi y el carril de `nein tui` no enseñan la cuota de Codex. Visto el 11 de diciembre leyendo `pi-ai/dist/api/openai-codex-responses.js`; no se ha comprobado con una sesión por SSE. Queda decidir entre fijar `"transport": "sse"` en los ajustes de Pi o buscar otra fuente.
 - `nein tui` como entrada por defecto: sigue siendo adicional hasta haberla usado en encargos reales ([decisión](01-decisiones.md#interfaz-de-sesión-propia-en-go-con-pi-como-motor-11-de-diciembre)).
 
 ## Riesgos a vigilar

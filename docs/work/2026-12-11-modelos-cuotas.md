@@ -1,0 +1,39 @@
+# Modelos de nein/auto, cuotas de Codex y selector de modelos en `nein tui`
+
+Estado: activo · Rama: feat/modelos-cuotas · Tests: ./scripts/check.sh (bun + go test)
+Autorización: implementación pedida el 11 de diciembre («El nein/auto deberia tener otro modelo, ya salio hasta 6.2 sol, creo que lo mejoraria. Soluciona lo de las cuotas, crea un mejor selector de modelos si este no va bien.»), con commits en esta rama, apilada sobre `feat/tui-go`. Push, PR, merge, versión e instalación personal no se han pedido.
+Objetivo: `nein/auto` enruta a GPT-6.2 Sol, la cuota de Codex vuelve a verse en Pi y en `nein tui`, y desde `nein tui` se elige el modelo de la sesión y el de cada clase de encargo.
+Siguiente: T2.
+
+## Pedidos
+
+- P1 «El nein/auto deberia tener otro modelo, ya salio hasta 6.2 sol» → tabla de partida del enrutador (`pi-package/router.ts`, `runtime.json`), lo que la enseña (README, guía, panel del launcher, banner) y los humos del paquete. Sonda: `loadModels` del paquete da `openai-codex/gpt-6.2-sol` para ordinario, riesgo y abierto; un turno real con `nein/auto` responde con `gpt-6.2-sol`.
+- P2 «Soluciona lo de las cuotas» → `pi-package/extensions/usage.ts` y `usage-core.ts`; consumidores: la línea de estado de Pi (`setStatus nein-usage`) y el carril de `nein tui`. Sonda: con el evento real `codex.rate_limits` la línea es `Codex 5h 9% · sem 1%`; en un turno real por WebSocket el carril de `nein tui` pinta la cuota. Las cabeceras de Claude y de Codex por SSE siguen leyéndose igual.
+- P3 «crea un mejor selector de modelos si este no va bien» → `/modelo` de `nein tui`. Juicio: el actual solo cambia el modelo de la sesión con dos listas planas; la tabla de `nein/auto` no se puede tocar desde `nein tui` porque el panel `/nein:models` de Pi no cruza por RPC. Sonda: `/modelo` abre una tabla (sesión, principal, las cuatro clases y Claude) con modelo y esfuerzo; `enter` abre el catálogo filtrable con contexto y niveles válidos; guardar escribe `models.json` del canal con el mismo formato que `/nein:models` y aplica la fila de sesión al momento; `esc` no escribe nada.
+
+Costuras de test: `tests/usage.ts` (lectura pura), `tests/models.ts` (valores del paquete y fichero compartido con Go), `go test ./internal/models` (leer y escribir ajustes), `./internal/engine` (catálogo con contexto y niveles) y `./internal/tui` (panel por teclas con motor falso y ajustes en un directorio temporal).
+
+## Decisiones
+
+- Cuota de Codex por el evento `codex.rate_limits` del flujo, que Pi entrega a las extensiones como `provider_stream_event`, además de las cabeceras. Motivo: comprobado el 11 de diciembre con un turno real: por WebSocket no hay `after_provider_response`, pero el evento llega con las dos ventanas. No se fija `"transport": "sse"`: perdería la conexión reutilizada.
+- Solo cambian ordinario, riesgo y abierto. Mecánico sigue en `gpt-6-luna`: no hay Luna posterior en el catálogo. El revisor (`gpt-6.1-sol`, fijo y calibrado con sus evals) no se toca.
+- `nein/auto` sigue declarando 272K de contexto aunque 6.2 Sol admite 500K. Motivo: Luna tiene 272K y por encima de 272K el precio de Sol se duplica.
+- El cambio de modelo no trae eval propio: es el sucesor al mismo precio y lo pide Samu. Se dice así en las decisiones.
+- Go escribe `models.json` directamente, con las mismas reglas que `pi-package/models.ts`, y un fichero de ejemplo compartido por los tests de los dos lados fija el formato. Motivo: el launcher ya lo lee en Go; guardar por un comando de Pi obligaría a tener el motor vivo y a esperar un aviso para saber si se guardó.
+- El panel es una vista como la de cambios: ocupa el sitio de la conversación y nada se escribe hasta guardar. La fila «sesión» cambia el modelo de esta conversación sin guardarlo; «principal» se guarda y vale al abrir la siguiente.
+- El esfuerzo solo recorre los niveles que el modelo admite, con la regla de Pi (`getSupportedThinkingLevels`).
+- Fuera: tocar `~/.n_ein/preview/models.json` de la instalación de Samu (tiene sus propios ajustes, que mandan sobre el paquete), el panel `/nein:models` de Pi y el modelo del revisor.
+
+## Tareas
+
+- [x] T1 · Cuota de Codex por el flujo — `bun run tests/usage.ts` (evento real a ventanas, lo que no es lectura se ignora) y `tests/usage-pi.ts` (Pi real por RPC: un turno con cabeceras y otro con la cuota en el flujo dejan `Codex 5h 37%` y `Codex 5h 9% · sem 1%` en la línea de estado), los dos vistos en rojo antes.
+- [ ] T2 · `nein/auto` a GPT-6.2 Sol — tabla, `runtime.json`, tests, humos y documentación. Blocked by: none.
+- [ ] T3 · Ajustes de modelos en Go — paquete `internal/models` que lee y escribe `models.json`; el launcher lo usa. Blocked by: none.
+- [ ] T4 · Catálogo con contexto y niveles — `engine.ModelInfo` con la ventana y los niveles de razonamiento válidos. Blocked by: none.
+- [ ] T5 · Panel de modelos en `nein tui` — tabla, catálogo filtrable, guardar y aplicar a la sesión. Blocked by: T3, T4.
+- [ ] T6 · Prueba en vivo, fotos, revisión y cierre. Blocked by: T1, T2, T5.
+
+## Registro
+
+- 11 de diciembre · petición: «El nein/auto deberia tener otro modelo, ya salio hasta 6.2 sol, creo que lo mejoraria. Soluciona lo de las cuotas, crea un mejor selector de modelos si este no va bien.»
+- 11 de diciembre · `~/.n_ein/preview/models.json` de Samu fija las cuatro clases (`openai/gpt-6.1-sol`, `openai/gpt-6-luna`): en su instalación mandan esos ajustes, no la tabla del paquete. Avisar al cerrar.
