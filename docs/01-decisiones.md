@@ -220,6 +220,8 @@ Samu pidió actualizar el modelo de `nein/auto` («ya salio hasta 6.2 sol, creo 
 - **Go escribe `models.json` directamente**, con las reglas de `pi-package/models.ts`, en vez de pedírselo a Pi con un comando. El launcher ya lo leía en Go; así guardar no depende de que el motor siga vivo ni hay que esperar un aviso para saber si se guardó. El precio son dos escritores del mismo fichero: un ejemplo compartido por los tests de los dos lados (`tests/fixtures/models-settings.json`) fija el formato, y Go conserva los usos y las claves que no conoce.
 - **El esfuerzo solo recorre los niveles que el modelo admite**, con la regla de Pi. Un nivel que Pi recortaría al usarlo no se ofrece.
 
+Detalle en la [guía](guia.md#sesión-propia) y en [su encargo](work/closed/2026-12-11-modelos-cuotas.md).
+
 ## Recomendaciones de diseño, revisables
 
 El 7 de octubre Samu autorizó implementar y evaluar el reparto temprano y la investigación acotada con el mismo mecanismo de equipo, tras la [auditoría del piloto](../evals/results/2026-10-07-auditoria-paralelismo.md). La lectura puede delegarse sin preparar un encargo de escritura. Se mide por separado el ahorro de contexto y el avance paralelo, conservando checks e integración. Esto amplía el experimento; no demuestra ahorro ni activa por sí solo la preview personal. El estado de implementación y evaluación vive en WORK.md.

@@ -1,9 +1,9 @@
 # Modelos de nein/auto, cuotas de Codex y selector de modelos en `nein tui`
 
-Estado: activo · Rama: feat/modelos-cuotas · Tests: ./scripts/check.sh (bun + go test)
+Estado: cerrado · Rama: feat/modelos-cuotas · Tests: ./scripts/check.sh (bun + go test)
 Autorización: implementación pedida el 11 de diciembre («El nein/auto deberia tener otro modelo, ya salio hasta 6.2 sol, creo que lo mejoraria. Soluciona lo de las cuotas, crea un mejor selector de modelos si este no va bien.»), con commits en esta rama, apilada sobre `feat/tui-go`. Push, PR, merge, versión e instalación personal no se han pedido.
 Objetivo: `nein/auto` enruta a GPT-6.2 Sol, la cuota de Codex vuelve a verse en Pi y en `nein tui`, y desde `nein tui` se elige el modelo de la sesión y el de cada clase de encargo.
-Siguiente: T6.
+Siguiente: nada dentro de este encargo. Push, PR, merge, versión e instalación no se han pedido.
 
 ## Pedidos
 
@@ -31,9 +31,12 @@ Costuras de test: `tests/usage.ts` (lectura pura), `tests/models.ts` (valores de
 - [x] T3 · Ajustes de modelos en Go — `go test ./internal/models ./cmd/n-ein` y `bun run tests/models.ts`: Go lee el fichero de ejemplo que también lee Pi y escribe uno equivalente; conserva usos y claves que no conoce, no pisa un fichero inválido, no guarda una elección inválida y no crea el fichero para no decir nada. Seis mutaciones, cada una con su test en rojo.
 - [x] T4 · Catálogo con contexto y niveles — `go test ./internal/engine`: contra Pi real y contra la transcripción grabada el enrutador da 272K y solo `medium`, y el modelo de prueba, de `off` a `high`; la regla de niveles, con ocho tablas del catálogo real.
 - [x] T5 · Panel de modelos en `nein tui` — `go test ./internal/tui`: pantalla exacta de la tabla y del catálogo, guardar una clase (fichero del canal, sin tocar la sesión), fila de la sesión (modelo y esfuerzo al motor, sin escribir), descartar con aviso, volver al paquete conservando lo ajeno, esfuerzo de Claude, niveles según el modelo, id fuera del catálogo, fichero inválido al abrir y al guardar, modelo rechazado por Pi, `/nein:models` como alias, una pregunta de Pi por delante y de 40×12 a 200×50 sin desbordar. En vivo: catálogo real de 28 modelos.
-- [ ] T6 · Prueba en vivo, fotos, revisión y cierre. Blocked by: T1, T2, T5.
+- [x] T6 · Prueba en vivo, fotos, revisión y cierre — `nein tui` contra Pi 1.7.0 y la suscripción real, con los ajustes en un fichero de prueba: la clase guardada desde el panel la usó el enrutador (`mecanico → gpt-6.1-terra (low)`), `[riesgo]` fue a `gpt-6.2-sol (high)`, el carril pintó `codex 5h 12% · sem 2%` y un modelo puesto en la fila de la sesión respondió el turno siguiente. Dieciséis mutaciones del panel, cada una con su test en rojo. `./scripts/check.sh` sobre `48d1fd0`: «checks locales: OK».
 
 ## Registro
 
-- 11 de diciembre · petición: «El nein/auto deberia tener otro modelo, ya salio hasta 6.2 sol, creo que lo mejoraria. Soluciona lo de las cuotas, crea un mejor selector de modelos si este no va bien.»
-- 11 de diciembre · `~/.n_ein/preview/models.json` de Samu fija las cuatro clases (`openai/gpt-6.1-sol`, `openai/gpt-6-luna`): en su instalación mandan esos ajustes, no la tabla del paquete. Avisar al cerrar.
+- Petición del 11 de diciembre: «El nein/auto deberia tener otro modelo, ya salio hasta 6.2 sol, creo que lo mejoraria. Soluciona lo de las cuotas, crea un mejor selector de modelos si este no va bien.»
+- Resultado: los tres pedidos hechos. Commits: T1 `2b68069`, T2 `352caee`, T3 `9ac2331`, T4 `6e30c57`, T5 `c18e982` y `48d1fd0` (lo que enseñó la prueba en vivo).
+- Comprobación final: `./scripts/check.sh` sobre `48d1fd0`, «checks locales: OK»; fotos en https://claude.ai/code/artifact/125a06e3-7ff5-4aa6-a813-54068e087801 (primera sección).
+- Sorpresas: la cuota no necesitaba cambiar el transporte, Pi ya entrega el evento `codex.rate_limits` del flujo. A 80 columnas los modelos del puente de Claude perdían el proveedor; se estrechó la columna del origen.
+- Pendiente fuera del encargo: `~/.n_ein/preview/models.json` de Samu fija las cuatro clases (`openai/gpt-6.1-sol`, `openai/gpt-6-luna`), así que su instalación no pasa sola a Sol 6.2; el panel no se ha mirado dentro de Herdr ni por su SSH; el revisor sigue en `gpt-6.1-sol`.
