@@ -111,6 +111,13 @@ type Model struct {
 	files     func() []string
 	fileList  []string
 	filesAt   time.Time
+	// rail es la última medida del carril; inspect, quien la toma, y route, lo que eligió el enrutador.
+	rail       survey
+	inspect    func() survey
+	route      engine.Route
+	railHidden bool
+	surveying  bool
+	stale      bool
 	// asks son las preguntas abiertas; la primera es la que se ve.
 	asks []ask
 	// scroll son las líneas que quedan por debajo de lo que se ve: cero sigue el final.
@@ -132,13 +139,16 @@ type Model struct {
 }
 
 func New(session engine.Engine, options Options, painter brand.Painter) Model {
-	return Model{
+	m := Model{
 		engine: session, options: options, w: wordsFor(options.Lang), p: painter,
 		now: time.Now, tick: 80 * time.Millisecond, tools: map[string]int{}, status: map[string]string{},
 		painted: &painted{entries: map[int]paintedEntry{}},
 		editor:  newEditor(painter), dismissed: "\x00",
 		files: func() []string { return gitFiles(options.Project) },
 	}
+	m.rail.stats.ContextPercent = -1
+	m.inspect = m.look
+	return m
 }
 
 // ----------------------------------------------------------------------------
@@ -175,7 +185,11 @@ func (m Model) beat() tea.Cmd {
 	return tea.Tick(m.tick, func(at time.Time) tea.Msg { return tickMsg(at) })
 }
 
-func (m Model) Init() tea.Cmd { return tea.Batch(m.wait(), m.loadCommands()) }
+func (m Model) Init() tea.Cmd {
+	// Init no puede marcar la medida como en marcha: la primera se lanza tal cual.
+	inspect := m.inspect
+	return tea.Batch(m.wait(), m.loadCommands(), func() tea.Msg { return surveyMsg{inspect()} })
+}
 
 func (m Model) working() bool { return m.phase != idle }
 
@@ -245,6 +259,13 @@ func (m Model) update(message tea.Msg) (Model, tea.Cmd) {
 			m.echo = max(0, m.echo-1)
 		}
 		return m, nil
+	case surveyMsg:
+		m.rail, m.surveying = msg.survey, false
+		if m.stale {
+			m.stale = false
+			return m, m.measure()
+		}
+		return m, nil
 	case commandsMsg:
 		if msg.err == nil {
 			m.commands = msg.list
@@ -259,6 +280,7 @@ func (m Model) update(message tea.Msg) (Model, tea.Cmd) {
 			m.note("warning", m.w.newRefused)
 		default:
 			m.reset()
+			return m, m.measure()
 		}
 		return m, nil
 	case unqueuedMsg:
@@ -309,6 +331,14 @@ func (m Model) key(key tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 		return m.askKey(key)
 	}
 	switch value {
+	case "ctrl+b":
+		if m.width >= railFrom {
+			m.railHidden = !m.railHidden
+			if !m.railHidden {
+				return m, m.measure()
+			}
+		}
+		return m, nil
 	case "pgup":
 		m.scroll = min(m.scroll+max(1, m.room()/2), m.maxScroll())
 		return m, nil
@@ -465,6 +495,8 @@ func (m Model) apply(event engine.Event) (Model, tea.Cmd) {
 			text, m.sent = m.sent[0], m.sent[1:]
 		}
 		m.entries = append(m.entries, entry{kind: userEntry, text: text})
+	case engine.Route:
+		m.route = e
 	case engine.Queue:
 		m.queue = append(append([]string{}, e.Steering...), e.FollowUp...)
 	case engine.TextDelta:
@@ -524,6 +556,7 @@ func (m Model) apply(event engine.Event) (Model, tea.Cmd) {
 		default:
 			m.note("info", m.w.compacted(thousands(e.Before), thousands(e.After)))
 		}
+		return m, m.measure()
 	case engine.ToolStarted:
 		m.tools[e.ID] = len(m.entries)
 		m.entries = append(m.entries, entry{kind: toolEntry, id: e.ID, tool: e.Name, args: e.Args})
@@ -543,6 +576,8 @@ func (m Model) apply(event engine.Event) (Model, tea.Cmd) {
 		if m.working() {
 			m.phase = thinking
 		}
+		// Una herramienta puede haber tocado el árbol o el documento de trabajo.
+		return m, m.measure()
 	case engine.Question:
 		m.open(e)
 	case engine.Notice:
@@ -559,6 +594,7 @@ func (m Model) apply(event engine.Event) (Model, tea.Cmd) {
 		}
 		m.rest()
 		m.echo = 0
+		return m, m.measure()
 	case engine.Exited:
 		m.rest()
 		m.asks, m.compacting, m.queue = nil, false, nil

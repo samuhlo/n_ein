@@ -157,6 +157,43 @@ func (p *Pi) Compact() error {
 	return p.call("compact", nil, nil)
 }
 
+func (p *Pi) Stats() (Stats, error) {
+	var state struct {
+		Model *struct {
+			Provider string `json:"provider"`
+			ID       string `json:"id"`
+		} `json:"model"`
+		Thinking string `json:"thinkingLevel"`
+	}
+	if err := p.call("get_state", nil, &state); err != nil {
+		return Stats{}, err
+	}
+	var usage struct {
+		Context *struct {
+			Tokens  *int     `json:"tokens"`
+			Window  int      `json:"contextWindow"`
+			Percent *float64 `json:"percent"`
+		} `json:"contextUsage"`
+	}
+	if err := p.call("get_session_stats", nil, &usage); err != nil {
+		return Stats{}, err
+	}
+	stats := Stats{Thinking: termtext.Clean(state.Thinking), ContextPercent: -1}
+	if state.Model != nil {
+		stats.Model = termtext.Clean(state.Model.Provider + "/" + state.Model.ID)
+	}
+	if context := usage.Context; context != nil {
+		stats.ContextWindow = context.Window
+		if context.Tokens != nil {
+			stats.ContextTokens = *context.Tokens
+		}
+		if context.Percent != nil {
+			stats.ContextPercent = *context.Percent
+		}
+	}
+	return stats, nil
+}
+
 func (p *Pi) Abort() error {
 	p.mu.Lock()
 	p.aborting = true

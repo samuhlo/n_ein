@@ -10,6 +10,7 @@ import (
 	"testing"
 
 	"n_ein/internal/brand"
+	"n_ein/internal/workdoc"
 )
 
 func write(t *testing.T, path, content string) {
@@ -149,7 +150,7 @@ func TestWorkDocFollowsTheBranch(t *testing.T) {
 	t.Setenv("N_EIN_WORK_DOC", "")
 	for branch, want := range expected {
 		write(t, filepath.Join(project, ".git", "HEAD"), "ref: refs/heads/"+branch+"\n")
-		doc := activeWorkDoc(project)
+		doc := workdoc.Active(project)
 		if want.Doc == nil {
 			if doc != "" {
 				t.Fatalf("%s: sin documento propio y con dos abiertos no se adivina: %s", branch, doc)

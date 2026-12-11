@@ -58,6 +58,8 @@ func summary(events []Event) []string {
 		switch e := event.(type) {
 		case UserMessage:
 			lines = append(lines, "usuario: "+e.Text)
+		case Route:
+			lines = append(lines, fmt.Sprintf("ruta: %s %s (%s)", e.Model, e.Thinking, e.Class))
 		case Queue:
 			lines = append(lines, fmt.Sprintf("cola: %q %q", e.Steering, e.FollowUp))
 		case TextDelta:
@@ -158,8 +160,15 @@ func session(t *testing.T, e Engine, between func(step string, events []Event)) 
 		expect(t, name, events, want...)
 		between(name, events)
 	}
+	// El primer encargo fija la clase de trabajo y, con ella, el modelo que responde.
+	first := announced("tui-1", "echo hola")
 	step("herramienta", turn(t, e, "bash: echo hola", nil),
-		slices.Concat(announced("tui-1", "echo hola"), []string{"acaba tui-1 bash: bien"}, closing)...)
+		slices.Concat(first[:1], []string{"ruta: tui-test/model off (ordinario)"}, first[1:], []string{"acaba tui-1 bash: bien"}, closing)...)
+
+	stats, err := e.Stats()
+	if err != nil || stats.Model != "nein/auto" || stats.Thinking != "medium" || stats.ContextWindow != 272000 {
+		t.Fatalf("medidas de la sesión: %+v, %v", stats, err)
+	}
 
 	step("rechazo", turn(t, e, "bash: rm -rf victima", answer(t, e, Confirm(false))),
 		slices.Concat(announced("tui-2", "rm -rf victima"),
@@ -255,7 +264,8 @@ func session(t *testing.T, e Engine, between func(step string, events []Event)) 
 		t.Fatalf("lo devuelto por la cola: %q", returned)
 	}
 
-	commands, err := e.Commands()
+	var commands []Command
+	commands, err = e.Commands()
 	if err != nil {
 		t.Fatalf("comandos: %v", err)
 	}
@@ -288,8 +298,10 @@ func session(t *testing.T, e Engine, between func(step string, events []Event)) 
 	if fresh, err := e.NewSession(); err != nil || !fresh {
 		t.Fatalf("sesión nueva: %v, %v", fresh, err)
 	}
+	// En la conversación nueva el enrutador vuelve a elegir.
 	step("sesión nueva", turn(t, e, "di algo", nil),
-		"usuario: di algo", "texto 0: TUI_DONE sin herramienta.", "mensaje stop: TUI_DONE sin herramienta.", "asentado")
+		"usuario: di algo", "ruta: tui-test/model off (ordinario)",
+		"texto 0: TUI_DONE sin herramienta.", "mensaje stop: TUI_DONE sin herramienta.", "asentado")
 }
 
 // drain espera el cierre del canal y devuelve lo último que contó el motor.

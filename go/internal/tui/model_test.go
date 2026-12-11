@@ -29,6 +29,7 @@ type fakeEngine struct {
 	fresh    int
 	keep     bool
 	compacts int
+	stats    engine.Stats
 }
 
 func newFake() *fakeEngine {
@@ -59,6 +60,7 @@ func (f *fakeEngine) Unqueue() ([]string, error) {
 func (f *fakeEngine) Commands() ([]engine.Command, error) { return f.commands, nil }
 func (f *fakeEngine) NewSession() (bool, error)           { f.fresh++; return !f.keep, nil }
 func (f *fakeEngine) Compact() error                      { f.compacts++; return nil }
+func (f *fakeEngine) Stats() (engine.Stats, error)        { return f.stats, nil }
 
 type harness struct {
 	t      *testing.T
@@ -66,6 +68,8 @@ type harness struct {
 	engine *fakeEngine
 	now    time.Time
 	quit   bool
+	// surveys cuenta las veces que la interfaz mide el carril.
+	surveys int
 }
 
 func open(t *testing.T, width, height int) *harness {
@@ -75,6 +79,7 @@ func open(t *testing.T, width, height int) *harness {
 	h.model = New(fake, Options{Project: "/home/samu/proyecto", Channel: "preview", Lang: "es"}, brand.Painter{})
 	h.model.now = func() time.Time { return h.now }
 	h.model.tick = time.Millisecond
+	h.model.inspect = func() survey { h.surveys++; return survey{} }
 	h.send(tea.WindowSizeMsg{Width: width, Height: height})
 	return h
 }

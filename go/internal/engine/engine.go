@@ -42,6 +42,8 @@ type Engine interface {
 	NewSession() (bool, error)
 	// Compact pide a Pi que resuma la conversación; el resultado llega como Compacted.
 	Compact() error
+	// Stats mide la sesión: el modelo elegido y cuánto contexto lleva usado.
+	Stats() (Stats, error)
 	// Close cierra la sesión y espera a que no quede ningún proceso del motor.
 	Close() error
 }
@@ -68,6 +70,17 @@ type Command struct {
 	Source      string
 }
 
+// Stats es el estado medible de la sesión. Model es `proveedor/id`; con `nein/auto`, el modelo
+// que de verdad responde llega en el evento Route. ContextPercent es negativo cuando Pi aún no
+// lo sabe, como justo después de compactar.
+type Stats struct {
+	Model          string
+	Thinking       string
+	ContextPercent float64
+	ContextTokens  int
+	ContextWindow  int
+}
+
 // Event es algo que el motor cuenta a la interfaz.
 type Event interface{ event() }
 
@@ -76,6 +89,15 @@ type Event interface{ event() }
 // con las skills y plantillas ya expandidas.
 type UserMessage struct {
 	Text string
+}
+
+// Route dice qué modelo eligió el enrutador de n_ein para el encargo, con qué esfuerzo y por
+// qué clase de trabajo lo tomó.
+type Route struct {
+	Model    string
+	Thinking string
+	Class    string
+	Reason   string
 }
 
 // Queue es la cola entera cada vez que cambia: lo que espera a que el modelo termine sus
@@ -212,6 +234,7 @@ type Exited struct {
 
 func (UserMessage) event()   {}
 func (Queue) event()         {}
+func (Route) event()         {}
 func (TextDelta) event()     {}
 func (ThinkingDelta) event() {}
 func (MessageDone) event()   {}

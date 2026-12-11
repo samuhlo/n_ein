@@ -29,6 +29,9 @@ func (m Model) total() int {
 	if width <= 0 {
 		width = 80
 	}
+	if m.railShown() {
+		width -= railWidth + railGap
+	}
 	return max(minWidth, min(width-4, textWidth))
 }
 
@@ -257,6 +260,9 @@ func (m Model) keys() string {
 	if len(m.tools) > 0 || len(m.receipts()) > 0 {
 		parts = append(parts, w.tabHint)
 	}
+	if m.width >= railFrom {
+		parts = append(parts, w.railKey)
+	}
 	return strings.Join(append(parts, w.keysQuit), " · ")
 }
 
@@ -267,9 +273,14 @@ func (m Model) screen() string {
 	if height <= 0 {
 		height = 24
 	}
+	// La cabecera cruza la pantalla entera, también sobre el carril.
+	across := total
+	if m.railShown() {
+		across += railGap + railWidth
+	}
 	left := p.Wordmark() + "   " + p.Fg(brand.Muted, m.w.session)
-	right := ansi.Truncate(m.place(), max(0, total-ansi.StringWidth(left)-2), "…")
-	header := left + strings.Repeat(" ", max(1, total-ansi.StringWidth(left)-ansi.StringWidth(right))) + p.Fg(brand.Faint, right)
+	right := ansi.Truncate(m.place(), max(0, across-ansi.StringWidth(left)-2), "…")
+	header := left + strings.Repeat(" ", max(1, across-ansi.StringWidth(left)-ansi.StringWidth(right))) + p.Fg(brand.Faint, right)
 
 	content := m.body(total)
 	body := content.lines
@@ -330,6 +341,19 @@ func (m Model) screen() string {
 	}
 	if len(lines) > height {
 		lines = lines[len(lines)-height:]
+	}
+	if m.railShown() {
+		// El carril ocupa desde la primera línea de la conversación hasta la última con contenido;
+		// las teclas quedan libres debajo.
+		rail := m.railLines(max(0, len(lines)-4))
+		edge := 2 + total + railGap/2
+		for index := 2; index < len(lines)-2; index++ {
+			line := lines[index] + strings.Repeat(" ", max(0, edge-ansi.StringWidth(lines[index]))) + p.Fg(brand.Structure, "│")
+			if at := index - 2; at < len(rail) && rail[at] != "" {
+				line += "  " + rail[at]
+			}
+			lines[index] = line
+		}
 	}
 	return strings.Join(lines, "\n")
 }

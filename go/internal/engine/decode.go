@@ -39,7 +39,7 @@ type decoded struct {
 var quiet = map[string]bool{
 	"agent_start": true, "agent_end": true, "turn_start": true, "turn_end": true,
 	"message_start": true, "tool_execution_update": true,
-	"entry_appended": true, "session_info_changed": true, "thinking_level_changed": true,
+	"session_info_changed": true, "thinking_level_changed": true,
 	"summarization_retry_scheduled": true, "summarization_retry_attempt_start": true,
 	"summarization_retry_finished": true, "bash_execution_update": true,
 }
@@ -106,6 +106,30 @@ func decode(line []byte) decoded {
 		done.Output = termtext.Clean(output.String())
 		done.Details, _ = cleanValue(record.Result.Details).(map[string]any)
 		result.events = []Event{done}
+	case "entry_appended":
+		// El enrutador de n_ein guarda su elección como estado del modelo virtual de Pi.
+		var record struct {
+			Entry struct {
+				Type string `json:"customType"`
+				Data struct {
+					State struct {
+						Class  string `json:"clase"`
+						Reason string `json:"motivo"`
+						Route  struct {
+							Model    string `json:"model"`
+							Thinking string `json:"thinking"`
+						} `json:"route"`
+					} `json:"state"`
+				} `json:"data"`
+			} `json:"entry"`
+		}
+		if json.Unmarshal(line, &record) == nil && record.Entry.Type == "pi.virtual-model-state" && record.Entry.Data.State.Route.Model != "" {
+			state := record.Entry.Data.State
+			result.events = []Event{Route{
+				Model: termtext.Clean(state.Route.Model), Thinking: termtext.Clean(state.Route.Thinking),
+				Class: termtext.Clean(state.Class), Reason: termtext.Clean(state.Reason),
+			}}
+		}
 	case "queue_update":
 		var record struct {
 			Steering []string `json:"steering"`

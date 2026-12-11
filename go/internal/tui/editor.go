@@ -376,6 +376,7 @@ func (m *Model) reset() {
 	m.entries, m.message, m.tools = nil, 0, map[string]int{}
 	m.painted.entries = map[int]paintedEntry{}
 	m.scroll, m.focus, m.queue, m.sent, m.echo = 0, false, nil, nil, 0
+	m.route = engine.Route{}
 }
 
 // remember recorre lo ya enviado; lo que se estaba escribiendo espera al volver abajo.

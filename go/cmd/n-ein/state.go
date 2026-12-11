@@ -8,12 +8,12 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
-	"regexp"
 	"sort"
 	"strings"
 	"time"
 
 	"n_ein/internal/layout"
+	"n_ein/internal/workdoc"
 )
 
 type row struct {
@@ -96,271 +96,32 @@ func known(value string) string {
 	return value
 }
 
-func workSection(content, title string) string {
-	lines := strings.Split(strings.ReplaceAll(content, "\r\n", "\n"), "\n")
-	start := -1
-	for i, line := range lines {
-		if strings.EqualFold(strings.TrimSpace(line), "## "+title) {
-			start = i + 1
-			break
-		}
-	}
-	if start < 0 {
-		return ""
-	}
-	var body []string
-	for _, line := range lines[start:] {
-		if strings.HasPrefix(line, "## ") {
-			break
-		}
-		body = append(body, line)
-	}
-	return strings.TrimSpace(strings.Join(body, "\n"))
-}
-
-// firstSection admite los títulos del documento de trabajo en castellano y en inglés: sigue el idioma de los artefactos.
-func firstSection(content string, titles ...string) string {
-	for _, title := range titles {
-		if body := workSection(content, title); body != "" {
-			return body
-		}
-	}
-	return ""
-}
-
-// Estados de una tarea, como state en claude-plugin/hooks/work-core.ts.
-const (
-	taskOpen = iota
-	taskDone
-	taskWaiting
-	taskDropped
-)
-
-type workTask struct {
-	state int
-	text  string
-}
-
-var (
-	taskLine    = regexp.MustCompile(`^\s*[-*]\s+\[([ xX])\]\s+(.+)$`)
-	taskID      = regexp.MustCompile(`(?i)^(T\d+[a-z]?)\s*·\s*(.*)$`)
-	taskBlock   = regexp.MustCompile(`(?i)\s*Blocked by:.*$`)
-	taskWait    = regexp.MustCompile(`(?i)\s[—–-]\s*(en espera|espera|waiting)\s*:`)
-	taskDrop    = regexp.MustCompile(`(?i)\s[—–-]\s*(descartada|dropped)\s*:`)
-	taskMark    = regexp.MustCompile(`(?i)\s[—–-]\s*(en espera|espera|waiting|descartada|dropped)\s*:.*$`)
-	headerList  = regexp.MustCompile(`(?i)^(Estado|Status|Rama|Branch|Tests?)\s*:`)
-	headerField = regexp.MustCompile(`(?i)^(Estado|Status|Rama|Branch|Objetivo|Objective|Goal)\s*:\s*(.*)$`)
-	headRef     = regexp.MustCompile(`(?m)^ref:\s*refs/heads/(.+)$`)
-	gitdirLine  = regexp.MustCompile(`(?m)^gitdir:\s*(.+)$`)
-)
-
-// [CORE] currentTask repite focusOf de claude-plugin/hooks/work-core.ts: la primera abierta tras la
-// última hecha y, si no queda ninguna después, la primera abierta; lo que espera a alguien o se
-// descartó nunca es la actual. tests/fixtures/work-focus.md y work-repo/ obligan a que coincidan.
-func currentTask(list []workTask) (workTask, bool) {
-	lastDone := -1
-	for i, task := range list {
-		if task.state == taskDone {
-			lastDone = i
-		}
-	}
-	for _, task := range list[lastDone+1:] {
-		if task.state == taskOpen {
-			return task, true
-		}
-	}
-	for _, task := range list {
-		if task.state == taskOpen {
-			return task, true
-		}
-	}
-	return workTask{}, false
-}
-
-// taskLabel deja id y título: el detalle tras « — » y lo bloqueado no caben en una fila.
-func taskLabel(text string) string {
-	key, title := taskParts(text)
-	if key == "" {
-		return title
-	}
-	return key + " · " + title
-}
-
-func taskParts(text string) (key, title string) {
-	clean := strings.Join(strings.Fields(strings.NewReplacer("**", "", "__", "", "`", "").Replace(text)), " ")
-	rest := clean
-	if match := taskID.FindStringSubmatch(clean); match != nil {
-		key, rest = match[1], match[2]
-	}
-	title = strings.TrimSuffix(strings.TrimSpace(taskBlock.ReplaceAllString(strings.Split(taskMark.ReplaceAllString(rest, ""), " — ")[0], "")), ".")
-	if title == "" {
-		title = rest
-	}
-	return key, title
-}
-
-// workHeader lee la cabecera de un documento de docs/work/: estado, rama y objetivo.
-type workHeader struct {
-	status, branch, objective string
-}
-
-func parseWorkHeader(content string) workHeader {
-	var header workHeader
-	for _, line := range strings.Split(content, "\n") {
-		if strings.HasPrefix(line, "## ") {
-			break
-		}
-		text := strings.TrimSpace(line)
-		fields := []string{text}
-		// Solo las claves cortas comparten línea con « · »; el objetivo es texto libre.
-		if headerList.MatchString(text) {
-			fields = strings.Split(text, " · ")
-		}
-		for _, field := range fields {
-			match := headerField.FindStringSubmatch(strings.TrimSpace(field))
-			if match == nil {
-				continue
-			}
-			value := strings.TrimSpace(match[2])
-			switch strings.ToLower(match[1]) {
-			case "estado", "status":
-				header.status = workStatus(value)
-			case "rama", "branch":
-				header.branch = strings.ReplaceAll(value, "`", "")
-			default:
-				header.objective = value
-			}
-		}
-	}
-	return header
-}
-
-func workStatus(value string) string {
-	text := strings.ToLower(value)
-	switch {
-	case strings.Contains(text, "cerrad") || strings.Contains(text, "closed") || strings.Contains(text, "hecho") || strings.Contains(text, "done"):
-		return "closed"
-	case strings.Contains(text, "espera") || strings.Contains(text, "waiting") || strings.Contains(text, "hold"):
-		return "waiting"
-	case text == "":
-		return ""
-	}
-	return "active"
-}
-
-// currentBranch lee .git/HEAD sin lanzar Git; en un worktree, .git apunta a su HEAD propio.
-func currentBranch(project string) string {
-	gitdir := filepath.Join(project, ".git")
-	if info, err := os.Stat(gitdir); err == nil && !info.IsDir() {
-		data, err := os.ReadFile(gitdir)
-		match := gitdirLine.FindStringSubmatch(string(data))
-		if err != nil || match == nil {
-			return ""
-		}
-		gitdir = strings.TrimSpace(match[1])
-		if !filepath.IsAbs(gitdir) {
-			gitdir = filepath.Join(project, gitdir)
-		}
-	}
-	data, err := os.ReadFile(filepath.Join(gitdir, "HEAD"))
-	if match := headRef.FindStringSubmatch(string(data)); err == nil && match != nil {
-		return strings.TrimSpace(match[1])
-	}
-	return ""
-}
-
-// [CORE] activeWorkDoc repite chooseWorkDoc de work-core.ts: el abierto de docs/work/ cuya cabecera
-// nombra la rama actual (el más reciente si hay varios); si no, el WORK.md de la raíz; si no, el
-// único abierto que no esté en espera. Con varios y ninguno de la rama no se adivina.
-func activeWorkDoc(project string) string {
-	if configured := os.Getenv("N_EIN_WORK_DOC"); configured != "" {
-		if !filepath.IsAbs(configured) {
-			configured = filepath.Join(project, configured)
-		}
-		if info, err := os.Stat(configured); err == nil && !info.IsDir() {
-			return configured
-		}
-		return ""
-	}
-	branch := currentBranch(project)
-	paths, _ := filepath.Glob(filepath.Join(project, "docs", "work", "*.md"))
-	sort.Strings(paths)
-	mine, active := "", []string{}
-	for _, path := range paths {
-		data, err := os.ReadFile(path)
-		if err != nil {
-			continue
-		}
-		header := parseWorkHeader(string(data))
-		if header.status == "closed" {
-			continue
-		}
-		if branch != "" && header.branch == branch {
-			mine = path
-		}
-		if header.status != "waiting" {
-			active = append(active, path)
-		}
-	}
-	if mine != "" {
-		return mine
-	}
-	if legacy := filepath.Join(project, "WORK.md"); fileExists(legacy) {
-		return legacy
-	}
-	if len(active) == 1 {
-		return active[0]
-	}
-	return ""
-}
-
-func fileExists(path string) bool {
-	info, err := os.Stat(path)
-	return err == nil && !info.IsDir()
-}
-
 func workState(project string) (objective, tasks, current, evidence string) {
-	path := activeWorkDoc(project)
+	path := workdoc.Active(project)
 	data, err := os.ReadFile(path)
 	if path == "" || err != nil {
 		return "sin documento", "sin documento", "sin documento", "desconocida"
 	}
 	content := string(data)
-	objectiveText := parseWorkHeader(content).objective
-	if objectiveText == "" {
-		objectiveText = firstSection(content, "Objetivo", "Goal", "Acuerdo confirmado")
-	}
-	objective = known(strings.Split(objectiveText, "\n")[0])
-	taskSection := firstSection(content, "Tareas", "Tasks", "Checklist")
-	var list, waiting []workTask
-	for _, line := range strings.Split(taskSection, "\n") {
-		match := taskLine.FindStringSubmatch(line)
-		if match == nil {
-			continue
-		}
-		task := workTask{state: taskOpen, text: match[2]}
-		switch {
-		case taskDrop.MatchString(task.text):
-			task.state = taskDropped
-		case match[1] != " ":
-			task.state = taskDone
-		case taskWait.MatchString(task.text):
-			task.state = taskWaiting
+	objective = known(workdoc.Objective(content))
+	list := workdoc.Tasks(content)
+	var waiting []workdoc.Task
+	for _, task := range list {
+		if task.State == workdoc.Waiting {
 			waiting = append(waiting, task)
 		}
-		list = append(list, task)
 	}
 	total, done := 0, 0
 	for _, task := range list {
-		if task.state != taskDropped {
+		if task.State != workdoc.Dropped {
 			total++
 		}
-		if task.state == taskDone {
+		if task.State == workdoc.Done {
 			done++
 		}
 	}
-	if next, ok := currentTask(list); ok {
-		current = taskLabel(next.text)
+	if next, ok := workdoc.Current(list); ok {
+		current = workdoc.Label(next.Text)
 	}
 	if total == 0 {
 		tasks, current = "sin tareas", "sin tareas"
@@ -369,7 +130,7 @@ func workState(project string) (objective, tasks, current, evidence string) {
 		if current == "" && len(waiting) > 0 {
 			keys := make([]string, 0, len(waiting))
 			for _, task := range waiting {
-				key, title := taskParts(task.text)
+				key, title := workdoc.Parts(task.Text)
 				if key == "" {
 					key = title
 				}
@@ -380,7 +141,7 @@ func workState(project string) (objective, tasks, current, evidence string) {
 			current = "todo completado"
 		}
 	}
-	if firstSection(content, "Registro", "Log", "Evidencia", "Evidence") == "" {
+	if workdoc.Section(content, "Registro", "Log", "Evidencia", "Evidence") == "" {
 		evidence = "sin comprobaciones"
 	} else {
 		evidence = "consignada · vigencia desconocida"
@@ -571,7 +332,7 @@ func loadState(root, project string) appState {
 	objective, tasks, current, evidence := workState(project)
 	// La fuente de las filas del encargo es el documento que se leyó, no un nombre fijo.
 	workSource := "documento de trabajo"
-	if doc := activeWorkDoc(project); doc != "" {
+	if doc := workdoc.Active(project); doc != "" {
 		if rel, err := filepath.Rel(project, doc); err == nil {
 			workSource = filepath.ToSlash(rel)
 		}

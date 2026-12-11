@@ -28,6 +28,10 @@ type words struct {
 	redirect, queued                                                     string
 	cmdNew, cmdNewNote, cmdCompact, cmdCompactNote, cmdQuit, cmdQuitNote string
 	newRefused, busyFirst                                                string
+	railJob, railChanges, railSession                                    string
+	railModel, railBranch, railContext                                   string
+	railNoJob, railNoChanges, railKey                                    string
+	others                                                               func(int) string
 	retrying, compacting                                                 string
 	retry                                                                func(int, int, string, string) string
 	exhausted, compactFailed                                             func(string) string
@@ -79,6 +83,10 @@ var spanish = words{
 	cmdCompact: "compactar", cmdCompactNote: "resume la conversación para liberar contexto",
 	cmdQuit: "salir", cmdQuitNote: "cierra la sesión",
 	newRefused: "una extensión impidió empezar una sesión nueva", busyFirst: "ein está trabajando: interrumpe antes con esc",
+	railJob: "ENCARGO", railChanges: "CAMBIOS", railSession: "SESIÓN",
+	railModel: "modelo", railBranch: "rama", railContext: "contexto",
+	railNoJob: "sin documento de trabajo", railNoChanges: "sin cambios", railKey: "ctrl+b carril",
+	others:   func(n int) string { return fmt.Sprintf("… %d más", n) },
 	retrying: "reintentando", compacting: "compactando el contexto",
 	retry: func(attempt, limit int, wait, reason string) string {
 		return fmt.Sprintf("reintento %d de %d en %s: %s", attempt, limit, wait, reason)
@@ -142,6 +150,10 @@ var english = words{
 	cmdCompact: "compact", cmdCompactNote: "summarises the conversation to free context",
 	cmdQuit: "quit", cmdQuitNote: "closes the session",
 	newRefused: "an extension refused to start a new session", busyFirst: "ein is working: interrupt first with esc",
+	railJob: "JOB", railChanges: "CHANGES", railSession: "SESSION",
+	railModel: "model", railBranch: "branch", railContext: "context",
+	railNoJob: "no work document", railNoChanges: "no changes", railKey: "ctrl+b rail",
+	others:   func(n int) string { return fmt.Sprintf("… %d more", n) },
 	retrying: "retrying", compacting: "compacting the context",
 	retry: func(attempt, limit int, wait, reason string) string {
 		return fmt.Sprintf("retry %d of %d in %s: %s", attempt, limit, wait, reason)
