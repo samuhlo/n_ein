@@ -32,6 +32,8 @@ const (
 	router = "nein/auto"
 
 	queryLimit = 80
+	// originWidth es el ancho de la columna que dice de dónde sale el valor de la fila.
+	originWidth = 7
 )
 
 type modelsMsg struct {
@@ -258,6 +260,16 @@ func (v *modelsView) options() []option {
 	return list
 }
 
+// filter cambia lo escrito en el catálogo. El cursor va a la primera coincidencia o, sin nada
+// escrito, al modelo que la fila ya tiene.
+func (v *modelsView) filter(query string) {
+	v.query, v.pick = limitRunes(query, queryLimit), 0
+	if v.query == "" {
+		current := v.choice(v.rows[v.cursor]).Model
+		v.pick = max(0, slices.IndexFunc(v.options(), func(o option) bool { return o.name() == current }))
+	}
+}
+
 // ----------------------------------------------------------------------------
 // TECLAS
 // ----------------------------------------------------------------------------
@@ -295,8 +307,8 @@ func (m Model) modelsKey(key tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 			v.cycle(row, 1)
 			break
 		}
-		v.picking, v.query = true, ""
-		v.pick = max(0, slices.IndexFunc(v.options(), func(o option) bool { return o.name() == v.choice(row).Model }))
+		v.picking = true
+		v.filter("")
 	case "s", "ctrl+s":
 		return m.saveModels()
 	}
@@ -328,12 +340,12 @@ func (m Model) pickKey(key tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 	case value == "backspace":
 		if v.query != "" {
 			_, size := utf8.DecodeLastRuneInString(v.query)
-			v.query, v.pick = v.query[:len(v.query)-size], 0
+			v.filter(v.query[:len(v.query)-size])
 		}
 	case value == "ctrl+u":
-		v.query, v.pick = "", 0
+		v.filter("")
 	case key.Text != "":
-		v.query, v.pick = limitRunes(v.query+termtext.Clean(key.Text), queryLimit), 0
+		v.filter(v.query + termtext.Clean(key.Text))
 	}
 	return m, nil
 }
@@ -341,7 +353,7 @@ func (m Model) pickKey(key tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 // modelsPaste lleva lo pegado al filtro del catálogo, en una línea.
 func (m *Model) modelsPaste(content string) {
 	if v := m.models; v.picking {
-		v.query, v.pick = limitRunes(v.query+strings.Join(strings.Fields(termtext.Clean(content)), " "), queryLimit), 0
+		v.filter(v.query + strings.Join(strings.Fields(termtext.Clean(content)), " "))
 	}
 }
 
@@ -433,8 +445,8 @@ type modelsColumns struct {
 func modelsLayout(width int) modelsColumns {
 	bar := len(models.Thinking) + 1
 	switch {
-	case width >= 68:
-		return modelsColumns{label: 11, level: 11, bar: true, origin: true, model: width - 11 - 2 - 2 - bar - 11 - 2 - 13}
+	case width >= 64:
+		return modelsColumns{label: 11, level: 11, bar: true, origin: true, model: width - 11 - 2 - 2 - bar - 11 - 2 - originWidth - 2}
 	case width >= 50:
 		return modelsColumns{label: 11, level: 11, bar: true, model: width - 11 - 2 - 2 - bar - 11 - 2}
 	}
@@ -537,7 +549,7 @@ func (m Model) modelsBody(width, rows int) ([]string, int) {
 		}
 		line := label + gap + model + gap + effort
 		if columns.origin {
-			line += gap + p.Fg(brand.Faint, pad(origin, 11))
+			line += gap + p.Fg(brand.Faint, pad(origin, originWidth))
 		}
 		if v.changed(row) {
 			line += " " + p.Fg(brand.Yellow, "•")

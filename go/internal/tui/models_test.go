@@ -94,14 +94,14 @@ func TestModelsPanelShowsEveryUse(t *testing.T) {
 
   // 001  MODELOS
 
-  uso          modelo                                               esfuerzo             origen
-▸ sesión       nein/auto → gpt-6.2-sol                              ▰▰▰▰▱▱▱ medium       ahora
-  principal    nein/auto                                            ▰▰▰▰▱▱▱ medium       paquete
-  mecánico     openai-codex/gpt-6-luna                              ▰▰▰▰▰▱▱ high         paquete
-  ordinario    openai-codex/gpt-6.2-sol                             ▰▰▰▰▱▱▱ medium       paquete
-  riesgo       openai-codex/gpt-6.2-sol                             ▰▰▰▰▰▱▱ high         paquete
-  abierto      claude-bridge/claude-opus-5-5                        ▰▰▰▰▰▱▱ high         ajuste
-  claude       el de Claude Code                                    ▰▰▰▰▱   xhigh        ajuste
+  uso          modelo                                                   esfuerzo             origen
+▸ sesión       nein/auto → gpt-6.2-sol                                  ▰▰▰▰▱▱▱ medium       ahora
+  principal    nein/auto                                                ▰▰▰▰▱▱▱ medium       paquete
+  mecánico     openai-codex/gpt-6-luna                                  ▰▰▰▰▰▱▱ high         paquete
+  ordinario    openai-codex/gpt-6.2-sol                                 ▰▰▰▰▱▱▱ medium       paquete
+  riesgo       openai-codex/gpt-6.2-sol                                 ▰▰▰▰▰▱▱ high         paquete
+  abierto      claude-bridge/claude-opus-5-5                            ▰▰▰▰▰▱▱ high         ajuste
+  claude       el de Claude Code                                        ▰▰▰▰▱   xhigh        ajuste
 
 
 
@@ -140,14 +140,14 @@ func TestModelsPanelSavesAClassForTheNextJob(t *testing.T) {
 	h.key(tea.KeyEnter, 0)
 	screen := h.model.screen()
 	// El esfuerzo que tenía la clase se conserva; lo cambiado se marca y aún no se ha escrito nada.
-	if !strings.Contains(screen, "▸ riesgo       claude-bridge/claude-opus-5-5                        ▰▰▰▰▰▱▱ high         ajuste      •") {
+	if !strings.Contains(screen, "▸ riesgo       claude-bridge/claude-opus-5-5                            ▰▰▰▰▰▱▱ high         ajuste  •") {
 		t.Fatalf("pantalla:\n%s", screen)
 	}
 	if h.settings() != nil {
 		t.Fatalf("se escribió antes de guardar: %v", h.settings())
 	}
 	h.typeText("e")
-	if !strings.Contains(h.model.screen(), "▰▰▰▰▰▰▱ xhigh        ajuste      •") {
+	if !strings.Contains(h.model.screen(), "▰▰▰▰▰▰▱ xhigh        ajuste  •") {
 		t.Fatalf("pantalla:\n%s", h.model.screen())
 	}
 	h.typeText("s")
@@ -165,6 +165,29 @@ func TestModelsPanelSavesAClassForTheNextJob(t *testing.T) {
 	}
 }
 
+// Guardar toca solo las filas cambiadas: lo que otro escribió mientras el panel estaba abierto
+// (el panel de Pi, otra sesión) sigue ahí, y solo se anuncia lo que cambió aquí.
+func TestModelsPanelSavesOnlyWhatChangedHere(t *testing.T) {
+	h := modelling(t, 104, 24)
+	h.keep(`{"schema":1,"agents":{"abierto":{"model":"claude-bridge/claude-opus-5-5","thinking":"high"}},"claude":{"effort":"low"}}`)
+	h.openModels()
+	h.keep(`{"schema":1,"agents":{"ordinario":{"model":"openai-codex/gpt-6-luna","thinking":"low"}},"claude":{"effort":"max"}}`)
+	h.down(4)
+	h.typeText("e")
+	h.typeText("s")
+	want := map[string]any{"schema": 1.0, "claude": map[string]any{"effort": "max"}, "agents": map[string]any{
+		"ordinario": map[string]any{"model": "openai-codex/gpt-6-luna", "thinking": "low"},
+		"riesgo":    map[string]any{"model": "openai-codex/gpt-6.2-sol", "thinking": "xhigh"},
+	}}
+	if got := h.settings(); !reflect.DeepEqual(got, want) {
+		t.Fatalf("guardado: %v", got)
+	}
+	screen := h.model.screen()
+	if strings.Count(screen, "desde el próximo encargo") != 1 || strings.Contains(screen, "al abrir") {
+		t.Fatalf("pantalla:\n%s", screen)
+	}
+}
+
 func TestModelsPanelSessionRowAppliesNow(t *testing.T) {
 	h := modelling(t, 104, 24)
 	h.event(engine.Route{Model: "openai-codex/gpt-6-luna", Thinking: "high", Class: "mecanico"})
@@ -176,7 +199,7 @@ func TestModelsPanelSessionRowAppliesNow(t *testing.T) {
 	if h.engine.model != "" {
 		t.Fatalf("el modelo cambió antes de guardar: %q", h.engine.model)
 	}
-	if !strings.Contains(h.model.screen(), "▸ sesión       openai-codex/gpt-6.2-sol                             ▰▰▰▰▰▱▱ high         ahora       •") {
+	if !strings.Contains(h.model.screen(), "▸ sesión       openai-codex/gpt-6.2-sol                                 ▰▰▰▰▰▱▱ high         ahora   •") {
 		t.Fatalf("pantalla:\n%s", h.model.screen())
 	}
 	before := h.surveys
@@ -250,16 +273,16 @@ func TestModelsPanelRestoresThePackageValue(t *testing.T) {
 	h.keep(`{"schema":1,"agents":{"principal":{"model":"openai-codex/gpt-6-luna","thinking":"low"},"riesgo":{"model":"claude-bridge/claude-opus-5-5","thinking":"max"},"futuro":{"model":"a/b","thinking":"low"}},"claude":{"effort":"max"}}`)
 	h.openModels()
 	h.down(4)
-	if !strings.Contains(h.model.screen(), "▸ riesgo       claude-bridge/claude-opus-5-5                        ▰▰▰▰▰▰▰ max          ajuste\n") {
+	if !strings.Contains(h.model.screen(), "▸ riesgo       claude-bridge/claude-opus-5-5                            ▰▰▰▰▰▰▰ max          ajuste\n") {
 		t.Fatalf("pantalla:\n%s", h.model.screen())
 	}
 	h.typeText("r")
-	if !strings.Contains(h.model.screen(), "▸ riesgo       openai-codex/gpt-6.2-sol                             ▰▰▰▰▰▱▱ high         paquete     •") {
+	if !strings.Contains(h.model.screen(), "▸ riesgo       openai-codex/gpt-6.2-sol                                 ▰▰▰▰▰▱▱ high         paquete •") {
 		t.Fatalf("pantalla:\n%s", h.model.screen())
 	}
 	h.down(2)
 	h.typeText("r")
-	if !strings.Contains(h.model.screen(), "▸ claude       el de Claude Code                                    ▱▱▱▱▱   por defecto  claude code •") {
+	if !strings.Contains(h.model.screen(), "▸ claude       el de Claude Code                                        ▱▱▱▱▱   por defecto  claude  •") {
 		t.Fatalf("pantalla:\n%s", h.model.screen())
 	}
 	h.typeText("s")
@@ -283,12 +306,12 @@ func TestModelsPanelClaudeOnlyHasEffort(t *testing.T) {
 	h.down(6)
 	// enter no abre catálogo: Claude usa el modelo de Claude Code.
 	h.key(tea.KeyEnter, 0)
-	if h.model.models.picking || !strings.Contains(h.model.screen(), "▰▱▱▱▱   low          ajuste      •") {
+	if h.model.models.picking || !strings.Contains(h.model.screen(), "▰▱▱▱▱   low          ajuste  •") {
 		t.Fatalf("pantalla:\n%s", h.model.screen())
 	}
 	h.key(tea.KeyLeft, 0)
 	h.key(tea.KeyLeft, 0)
-	if !strings.Contains(h.model.screen(), "▰▰▰▰▰   max          ajuste      •") {
+	if !strings.Contains(h.model.screen(), "▰▰▰▰▰   max          ajuste  •") {
 		t.Fatalf("pantalla:\n%s", h.model.screen())
 	}
 	h.typeText("s")
@@ -315,7 +338,7 @@ func TestModelsPanelEffortFollowsTheModel(t *testing.T) {
 	for range 4 {
 		h.key(tea.KeyLeft, 0)
 	}
-	if !strings.Contains(h.model.screen(), "▸ mecánico     openai-codex/gpt-6-luna                              ▰▱▱▱▱▱▱ off          ajuste      •") {
+	if !strings.Contains(h.model.screen(), "▸ mecánico     openai-codex/gpt-6-luna                                  ▰▱▱▱▱▱▱ off          ajuste  •") {
 		t.Fatalf("pantalla:\n%s", h.model.screen())
 	}
 	// Desde el primer nivel, hacia atrás se da la vuelta.
@@ -327,7 +350,7 @@ func TestModelsPanelEffortFollowsTheModel(t *testing.T) {
 	h.key(tea.KeyEnter, 0)
 	h.typeText("6.2")
 	h.key(tea.KeyEnter, 0)
-	if !strings.Contains(h.model.screen(), "▸ mecánico     openai-codex/gpt-6.2-sol                             ▰▰▱▱▱▱▱ minimal      ajuste      •") {
+	if !strings.Contains(h.model.screen(), "▸ mecánico     openai-codex/gpt-6.2-sol                                 ▰▰▱▱▱▱▱ minimal      ajuste  •") {
 		t.Fatalf("pantalla:\n%s", h.model.screen())
 	}
 	// Un modelo que no razona solo tiene «off», venga de donde venga.
@@ -336,7 +359,7 @@ func TestModelsPanelEffortFollowsTheModel(t *testing.T) {
 	h.typeText("eco")
 	h.key(tea.KeyEnter, 0)
 	h.typeText("e")
-	if !strings.Contains(h.model.screen(), "▸ ordinario    local/eco                                            ▰▱▱▱▱▱▱ off          ajuste      •") {
+	if !strings.Contains(h.model.screen(), "▸ ordinario    local/eco                                                ▰▱▱▱▱▱▱ off          ajuste  •") {
 		t.Fatalf("pantalla:\n%s", h.model.screen())
 	}
 }
@@ -410,6 +433,28 @@ func TestModelsCatalogFiltersAsYouType(t *testing.T) {
 	}
 }
 
+// Al borrar todo lo escrito el cursor vuelve al modelo que la fila ya tiene, no al primero.
+func TestModelsCatalogCursorReturnsToTheCurrentModel(t *testing.T) {
+	h := modelling(t, 104, 24)
+	h.openModels()
+	h.down(4)
+	h.key(tea.KeyEnter, 0)
+	h.typeText("lu")
+	if !strings.Contains(h.model.screen(), "▸ openai-codex/gpt-6-luna ") {
+		t.Fatalf("pantalla:\n%s", h.model.screen())
+	}
+	h.key(tea.KeyBackspace, 0)
+	h.key(tea.KeyBackspace, 0)
+	if screen := h.model.screen(); !strings.Contains(screen, "▸ openai-codex/gpt-6.2-sol ") || !strings.Contains(screen, "2 de 4") {
+		t.Fatalf("pantalla:\n%s", screen)
+	}
+	h.typeText("lu")
+	h.key('u', tea.ModCtrl)
+	if !strings.Contains(h.model.screen(), "▸ openai-codex/gpt-6.2-sol ") {
+		t.Fatalf("pantalla:\n%s", h.model.screen())
+	}
+}
+
 func TestModelsCatalogTakesAModelPiDoesNotList(t *testing.T) {
 	h := modelling(t, 104, 24)
 	h.openModels()
@@ -424,7 +469,7 @@ func TestModelsCatalogTakesAModelPiDoesNotList(t *testing.T) {
 	h.key(tea.KeyLeft, 0)
 	h.key(tea.KeyLeft, 0)
 	h.key(tea.KeyLeft, 0)
-	if !strings.Contains(h.model.screen(), "▸ ordinario    openai/gpt-7-prueba                                  ▰▱▱▱▱▱▱ off          ajuste      •") {
+	if !strings.Contains(h.model.screen(), "▸ ordinario    openai/gpt-7-prueba                                      ▰▱▱▱▱▱▱ off          ajuste  •") {
 		t.Fatalf("pantalla:\n%s", h.model.screen())
 	}
 	// Lo que no tiene forma de proveedor/modelo no se ofrece.
@@ -475,7 +520,7 @@ func TestModelsPanelStaysOpenWhenSavingFails(t *testing.T) {
 	h.keep(`{roto`)
 	h.typeText("s")
 	screen := h.model.screen()
-	if h.model.models == nil || !strings.Contains(screen, "× models.json inválido") || !strings.Contains(screen, "xhigh        ajuste      •") {
+	if h.model.models == nil || !strings.Contains(screen, "× models.json inválido") || !strings.Contains(screen, "xhigh        ajuste  •") {
 		t.Fatalf("pantalla:\n%s", screen)
 	}
 	// Nada se aplicó a medias: la sesión tampoco cambió.
@@ -542,7 +587,7 @@ func TestModelsPanelYieldsToAQuestion(t *testing.T) {
 		t.Fatalf("pantalla:\n%s", screen)
 	}
 	h.key(tea.KeyEnter, 0)
-	if screen := h.model.screen(); !strings.Contains(screen, "▸ mecánico     openai-codex/gpt-6-luna                              ▰▰▰▰▰▰▱ xhigh        ajuste      •") {
+	if screen := h.model.screen(); !strings.Contains(screen, "▸ mecánico     openai-codex/gpt-6-luna                                  ▰▰▰▰▰▰▱ xhigh        ajuste  •") {
 		t.Fatalf("pantalla:\n%s", screen)
 	}
 	if answer, ok := h.engine.answers["q1"]; !ok || answer != engine.Confirm(false) {
