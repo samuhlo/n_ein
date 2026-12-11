@@ -32,6 +32,8 @@ type Options struct {
 	Lang    string
 	// Reopen arranca otro motor sobre la sesión guardada, para cuando Pi se cae; nil si no se puede.
 	Reopen func() (engine.Engine, error)
+	// Handoff dice si Pi se cerró para relevar a Claude y con qué resumen; nil si no hay relevo.
+	Handoff func() (string, bool)
 }
 
 type entryKind int
@@ -148,6 +150,8 @@ type Model struct {
 	gone      error
 	exited    bool
 	reopening bool
+	// handoff es el resumen con el que Pi pidió el relevo a Claude al cerrarse.
+	handoff string
 }
 
 func New(session engine.Engine, options Options, painter brand.Painter) Model {
@@ -694,6 +698,13 @@ func (m Model) apply(event engine.Event) (Model, tea.Cmd) {
 	case engine.Exited:
 		m.rest()
 		m.asks, m.compacting, m.queue = nil, false, nil
+		// Pi se cierra solo para relevar a Claude: no es una caída, la interfaz cede la terminal.
+		if m.options.Handoff != nil && !m.closing {
+			if summary, ok := m.options.Handoff(); ok {
+				m.handoff, m.closing = summary, true
+				break
+			}
+		}
 		if e.Err != nil && !m.closing {
 			m.gone = e.Err
 		}
@@ -708,6 +719,9 @@ func thousands(count int) string {
 	}
 	return fmt.Sprintf("%dk", count/1000)
 }
+
+// Handoff devuelve el resumen del relevo a Claude con el que terminó la sesión, o nada.
+func (m Model) Handoff() string { return m.handoff }
 
 // tooSmall dice si la terminal no da para pintar la sesión.
 func (m Model) tooSmall() bool {

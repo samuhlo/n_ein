@@ -186,6 +186,12 @@ if [[ -s "$handoff_signal" ]]; then
     printf '[ERR] :: HANDOFF_BAD :: target: %s\n' "$destination" >&2
     exit 69
   fi
+  # La interfaz propia (`nein tui`) habla con Pi por tuberías y es ella quien tiene la terminal:
+  # recibe el relevo en el fichero que indicó y abre Claude cuando la ha soltado.
+  if [[ -n "${N_EIN_HANDOFF_OUT:-}" ]]; then
+    printf '%s\n%s\n' "$destination" "$summary_path" > "$N_EIN_HANDOFF_OUT"
+    exit 0
+  fi
   # Claude tiene su propia carpeta temporal: recibe el temporal original.
   TMPDIR="$system_tmp" "$repo_dir/bin/n-ein-claude-dev" --handoff "$summary_path"
   exit $?

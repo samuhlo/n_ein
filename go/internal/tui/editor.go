@@ -34,10 +34,9 @@ const (
 )
 
 // hidden son los comandos de extensión que dependen de un panel de la TUI de Pi que no cruza
-// por RPC, y el relevo, que todavía no sabe ceder esta terminal: no se ofrecen para no hacer nada.
+// por RPC: no se ofrecen para no hacer nada.
 var hidden = map[string]bool{
 	"nein:models": true, "nein:comandos": true, "nein:contexto": true, "todo": true, "nein:equipo": true,
-	"handoff": true,
 }
 
 func newEditor(painter brand.Painter) textarea.Model {

@@ -438,3 +438,51 @@ func TestRealPiResumesAcrossInterfaces(t *testing.T) {
 		t.Fatalf("debía ser una sola sesión compartida y hay %d", len(sessions))
 	}
 }
+
+// El relevo a Claude con una interfaz delante: Pi prepara el resumen y se cierra, y el lanzador
+// se lo entrega a quien tiene la terminal en vez de abrir Claude sobre las tuberías del motor.
+func TestRealPiHandsTheHandoffToTheInterface(t *testing.T) {
+	area, err := filepath.EvalSymlinks(t.TempDir())
+	if err != nil {
+		t.Fatal(err)
+	}
+	cmd := launcher(t, area, "--mode", "rpc")
+	out := filepath.Join(area, "relevo")
+	opened := filepath.Join(area, "claude-abierto")
+	claude := filepath.Join(area, "claude")
+	// Un Claude falso que deja huella si alguien lo abre.
+	script := "#!/bin/sh\nif [ \"$1\" = --version ]; then echo '2.1.332 (Claude Code)'; exit 0; fi\ntouch '" + opened + "'\n"
+	if err := os.WriteFile(claude, []byte(script), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	cmd.Env = append(cmd.Env, "N_EIN_HANDOFF_OUT="+out, "N_EIN_CLAUDE_BIN="+claude, "N_EIN_CLAUDE_DIR="+filepath.Join(area, "claude-home"))
+	pi, err := start(cmd, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = pi.Close() })
+	if _, err := pi.Prompt("relevo: sigamos con claude"); err != nil {
+		t.Fatal(err)
+	}
+	// Pi se cierra solo al asentarse el turno: no hay que pedírselo.
+	told := drain(t, pi)
+	lines := summary(told)
+	if !slices.Contains(lines, "acaba tui-1 nein_handoff: bien") {
+		t.Fatalf("el relevo no se preparó:\n  %s", strings.Join(lines, "\n  "))
+	}
+	data, err := os.ReadFile(out)
+	if err != nil {
+		t.Fatalf("el lanzador no entregó el relevo: %v\n  %s", err, strings.Join(lines, "\n  "))
+	}
+	fields := strings.Split(strings.TrimSpace(string(data)), "\n")
+	if len(fields) != 2 || fields[0] != "claude" {
+		t.Fatalf("relevo entregado: %q", data)
+	}
+	if content, err := os.ReadFile(fields[1]); err != nil || !strings.Contains(string(content), "sigamos con claude") {
+		t.Fatalf("el resumen del relevo: %v\n%s", err, content)
+	}
+	if _, err := os.Stat(opened); err == nil {
+		t.Fatal("el lanzador abrió Claude sobre las tuberías del motor")
+	}
+	gone(t, pi)
+}

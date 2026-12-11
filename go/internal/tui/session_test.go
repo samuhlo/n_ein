@@ -185,3 +185,31 @@ func TestReopenThatFailsKeepsTheCause(t *testing.T) {
 		t.Fatal("otra tecla debía salir")
 	}
 }
+
+// Pi se cierra solo cuando el modelo pide el relevo: la interfaz cede la terminal en vez de
+// tratarlo como una caída.
+func TestHandoffLeavesWithItsSummary(t *testing.T) {
+	h := open(t, 72, 24)
+	ready := false
+	h.model.options.Handoff = func() (string, bool) { return "/hogar/handoffs/resumen.md", ready }
+	h.model.options.Reopen = func() (engine.Engine, error) { t.Fatal("un relevo no se reabre"); return nil, nil }
+	h.settle("sigamos con claude")
+	ready = true
+	h.send(eventMsg{engine.Exited{Err: errors.New("terminó sin avisar")}})
+	h.send(closedMsg{})
+	if !h.quit || h.model.Handoff() != "/hogar/handoffs/resumen.md" {
+		t.Fatalf("salió %v con relevo %q\n%s", h.quit, h.model.Handoff(), h.model.screen())
+	}
+	if strings.Contains(h.model.screen(), "Pi se cerró") {
+		t.Fatalf("un relevo no es una caída:\n%s", h.model.screen())
+	}
+
+	// Sin relevo preparado, que Pi se cierre solo sigue siendo una caída.
+	crashed := open(t, 72, 24)
+	crashed.model.options.Handoff = func() (string, bool) { return "", false }
+	crashed.send(eventMsg{engine.Exited{Err: errors.New("exit status 1")}})
+	crashed.send(closedMsg{})
+	if crashed.quit || crashed.model.Handoff() != "" || !strings.Contains(crashed.model.screen(), "Pi se cerró") {
+		t.Fatalf("pantalla:\n%s", crashed.model.screen())
+	}
+}

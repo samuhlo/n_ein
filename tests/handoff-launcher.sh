@@ -121,6 +121,17 @@ if rg -q 'n_ein_worker' "$N_EIN_TEST_ARGS"; then
   exit 1
 fi
 
+# [FLOW] Con una interfaz propia delante (N_EIN_HANDOFF_OUT), el lanzador no abre Claude sobre sus
+# tuberías: le entrega el relevo y termina, para que sea ella quien ceda la terminal.
+rm -f "$N_EIN_TEST_ARGS"
+N_EIN_HANDOFF_OUT="$test_dir/relevo" "$repo_dir/bin/n-ein-dev"
+if [[ -e "$N_EIN_TEST_ARGS" ]]; then
+  printf 'Con N_EIN_HANDOFF_OUT el lanzador no debe abrir Claude.\n' >&2
+  exit 1
+fi
+test "$(sed -n '1p' "$test_dir/relevo")" = "claude"
+test "$(sed -n '2p' "$test_dir/relevo")" = "$N_EIN_TEST_SUMMARY"
+
 # [FLOW] Al salir de Claude en una terminal, la pista de n_ein lleva su id si tiene transcripción.
 mkdir -p "$N_EIN_CLAUDE_DIR/projects/-proyecto"
 printf '{}\n' > "$N_EIN_CLAUDE_DIR/projects/-proyecto/4f1c-test.jsonl"

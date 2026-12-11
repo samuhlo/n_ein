@@ -161,6 +161,7 @@ func TestSlashListsWhatCanRun(t *testing.T) {
 		"    /compactar    resume la conversación para liberar contexto",
 		"    /salir        cierra la sesión",
 		"    /nein:estado  Ver objetivo, tareas, criterios y siguiente paso",
+		"    /handoff      Prepara el relevo a Claude",
 		"    /skill:tdd    Test-first development",
 		"",
 		"  ↑↓ elegir · tab completa · enter ejecuta · esc cierra",

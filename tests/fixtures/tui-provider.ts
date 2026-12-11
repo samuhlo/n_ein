@@ -1,7 +1,8 @@
 // Proveedor determinista de la TUI: emite por trozos y cediendo el turno entre ellos, como un
 // proveedor real, para que el cliente reciba deltas. Un encargo «bash: <comando>» piensa, anuncia y
 // pide ese comando; con su resultado, o ante cualquier otro encargo, responde un texto y cierra.
-// «falla una vez» devuelve primero un error de los que Pi reintenta.
+// «falla una vez» devuelve primero un error de los que Pi reintenta, y «relevo: <frase>» pide el
+// relevo a Claude citando esa frase.
 import { createAssistantMessageEventStream } from "@earendil-works/pi-ai";
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 
@@ -43,6 +44,7 @@ export default function (pi: ExtensionAPI) {
       const last = context.messages.at(-1);
       const asked = last?.role === "user" ? lastText(last) : "";
       const command = asked.match(/bash: ([\s\S]+)$/)?.[1];
+      const handoff = asked.match(/^relevo: ([\s\S]+)$/)?.[1];
       const partial: any = {
         role: "assistant",
         api: model.api,
@@ -76,7 +78,13 @@ export default function (pi: ExtensionAPI) {
         }
         stream.push({ type: "start", partial });
         await pause();
-        if (command) {
+        if (handoff) {
+          const toolCall = { type: "toolCall", id: `tui-${++calls}`, name: "nein_handoff", arguments: { destination: "claude", request: handoff } };
+          partial.content.push(toolCall);
+          stream.push({ type: "toolcall_start", contentIndex: 0, partial });
+          stream.push({ type: "toolcall_end", contentIndex: 0, toolCall, partial });
+          partial.stopReason = "toolUse";
+        } else if (command) {
           const thinking = { type: "thinking", thinking: "" };
           partial.content.push(thinking);
           stream.push({ type: "thinking_start", contentIndex: 0, partial });

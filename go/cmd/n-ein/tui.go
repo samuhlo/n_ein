@@ -10,6 +10,7 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"syscall"
 
 	"n_ein/internal/tui"
 )
@@ -47,5 +48,14 @@ func launchTUI(packageRoot, project string, args []string) error {
 	channel := packageChannel(packageRoot)
 	// Un lang.json ilegible no impide abrir: readLang devuelve entonces el idioma por defecto.
 	lang, _, _ := readLang(channel)
-	return tui.Open(packageRoot, tui.Options{Project: project, Channel: channel, Lang: lang.Chat}, session)
+	handoff, err := tui.Open(packageRoot, tui.Options{Project: project, Channel: channel, Lang: lang.Chat}, session)
+	if err != nil || handoff == "" {
+		return err
+	}
+	// [FLOW] Relevo: Pi ya terminó y la interfaz soltó la terminal; Claude la recibe entera.
+	launcher := filepath.Join(packageRoot, "bin", "n-ein-claude-dev")
+	if err := os.Chdir(project); err != nil {
+		return err
+	}
+	return syscall.Exec(launcher, []string{launcher, "--handoff", handoff}, os.Environ())
 }
