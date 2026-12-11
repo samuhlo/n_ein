@@ -9,38 +9,42 @@ import "fmt"
 // =============================================================================
 
 type words struct {
-	session                                     string
-	invite, busy                                string
-	keysIdle, keysWorking, keysGone, keysQuit   string
-	thinking, writing, running, stopping        string
-	closing                                     string
-	interrupted                                 string
-	stops                                       string
-	rejected                                    func(string) string
-	gone                                        string
-	decision, no, yes                           string
-	dontRun, dontRunNote, run, runNote          string
-	keysChoose, keysGuard, keysAnswer           string
-	keysEditor, expired                         string
-	position                                    func(int, int) string
-	keysFocus, tabHint                          string
-	retrying, compacting                        string
-	retry                                       func(int, int, string, string) string
-	exhausted, compactFailed                    func(string) string
-	compacted                                   func(string, string) string
-	compactAborted                              string
-	more                                        func(int) string
-	below                                       func(int) string
-	symbols, files, answers                     func(int) string
-	loaded, truncated, noIndex                  string
-	nextRequest, riskNext, manualKept, noChange string
-	noAnswer, handoffWhen, notReady             string
-	verbs                                       map[string]string
-	lines, results                              func(int) string
-	noOutput, noResults, failed, done           string
-	edited, notRun                              string
-	exitCode                                    func(string) string
-	seconds                                     func(int) string
+	session                                                              string
+	invite                                                               string
+	keysIdle, keysWorking, keysGone, keysQuit                            string
+	thinking, writing, running, stopping                                 string
+	closing                                                              string
+	interrupted                                                          string
+	stops                                                                string
+	rejected                                                             func(string) string
+	gone                                                                 string
+	decision, no, yes                                                    string
+	dontRun, dontRunNote, run, runNote                                   string
+	keysChoose, keysGuard, keysAnswer                                    string
+	keysEditor, expired                                                  string
+	position                                                             func(int, int) string
+	keysFocus, tabHint                                                   string
+	keysQueue, keysSlash, keysFile                                       string
+	redirect, queued                                                     string
+	cmdNew, cmdNewNote, cmdCompact, cmdCompactNote, cmdQuit, cmdQuitNote string
+	newRefused, busyFirst                                                string
+	retrying, compacting                                                 string
+	retry                                                                func(int, int, string, string) string
+	exhausted, compactFailed                                             func(string) string
+	compacted                                                            func(string, string) string
+	compactAborted                                                       string
+	more                                                                 func(int) string
+	below                                                                func(int) string
+	symbols, files, answers                                              func(int) string
+	loaded, truncated, noIndex                                           string
+	nextRequest, riskNext, manualKept, noChange                          string
+	noAnswer, handoffWhen, notReady                                      string
+	verbs                                                                map[string]string
+	lines, results                                                       func(int) string
+	noOutput, noResults, failed, done                                    string
+	edited, notRun                                                       string
+	exitCode                                                             func(string) string
+	seconds                                                              func(int) string
 }
 
 func plural(count int, one, many string) string {
@@ -51,8 +55,8 @@ func plural(count int, one, many string) string {
 }
 
 var spanish = words{
-	session: "sesión",
-	invite:  "cuéntame qué necesitas", busy: "ein está trabajando",
+	session:  "sesión",
+	invite:   "cuéntame qué necesitas",
 	keysIdle: "enter envía", keysQuit: "ctrl+c salir", keysWorking: "esc interrumpe", keysGone: "cualquier tecla sale",
 	thinking: "pensando", writing: "escribiendo", running: "ejecutando", stopping: "interrumpiendo",
 	closing:     "cerrando la sesión…",
@@ -68,6 +72,13 @@ var spanish = words{
 	expired:    "sin respuesta a tiempo",
 	position:   func(index, total int) string { return fmt.Sprintf("%d de %d", index, total) },
 	keysFocus:  "j/k recibo · enter despliega · tab vuelve", tabHint: "tab recibos",
+	keysQueue: "enter encola", keysSlash: "↑↓ elegir · tab completa · enter ejecuta · esc cierra",
+	keysFile: "↑↓ elegir · tab o enter completa · esc cierra",
+	redirect: "escribe para redirigir a ein · enter lo encola", queued: "en cola",
+	cmdNew: "nuevo", cmdNewNote: "empieza una conversación nueva",
+	cmdCompact: "compactar", cmdCompactNote: "resume la conversación para liberar contexto",
+	cmdQuit: "salir", cmdQuitNote: "cierra la sesión",
+	newRefused: "una extensión impidió empezar una sesión nueva", busyFirst: "ein está trabajando: interrumpe antes con esc",
 	retrying: "reintentando", compacting: "compactando el contexto",
 	retry: func(attempt, limit int, wait, reason string) string {
 		return fmt.Sprintf("reintento %d de %d en %s: %s", attempt, limit, wait, reason)
@@ -107,8 +118,8 @@ var spanish = words{
 }
 
 var english = words{
-	session: "session",
-	invite:  "tell me what you need", busy: "ein is working",
+	session:  "session",
+	invite:   "tell me what you need",
 	keysIdle: "enter sends", keysQuit: "ctrl+c quit", keysWorking: "esc interrupts", keysGone: "any key quits",
 	thinking: "thinking", writing: "writing", running: "running", stopping: "interrupting",
 	closing:     "closing the session…",
@@ -124,6 +135,13 @@ var english = words{
 	expired:    "no answer in time",
 	position:   func(index, total int) string { return fmt.Sprintf("%d of %d", index, total) },
 	keysFocus:  "j/k receipt · enter unfolds · tab back", tabHint: "tab receipts",
+	keysQueue: "enter queues", keysSlash: "↑↓ choose · tab completes · enter runs · esc closes",
+	keysFile: "↑↓ choose · tab or enter completes · esc closes",
+	redirect: "type to redirect ein · enter queues it", queued: "queued",
+	cmdNew: "new", cmdNewNote: "starts a new conversation",
+	cmdCompact: "compact", cmdCompactNote: "summarises the conversation to free context",
+	cmdQuit: "quit", cmdQuitNote: "closes the session",
+	newRefused: "an extension refused to start a new session", busyFirst: "ein is working: interrupt first with esc",
 	retrying: "retrying", compacting: "compacting the context",
 	retry: func(attempt, limit int, wait, reason string) string {
 		return fmt.Sprintf("retry %d of %d in %s: %s", attempt, limit, wait, reason)

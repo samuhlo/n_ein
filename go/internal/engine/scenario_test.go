@@ -56,6 +56,10 @@ func summary(events []Event) []string {
 	block := ""
 	for _, event := range events {
 		switch e := event.(type) {
+		case UserMessage:
+			lines = append(lines, "usuario: "+e.Text)
+		case Queue:
+			lines = append(lines, fmt.Sprintf("cola: %q %q", e.Steering, e.FollowUp))
 		case TextDelta:
 			lines, block = appendDelta(lines, block, fmt.Sprintf("texto %d", e.Block), e.Text)
 			continue
@@ -131,6 +135,7 @@ func answer(t *testing.T, e Engine, with Answer) func(Event) {
 
 func announced(id, command string) []string {
 	return []string{
+		"usuario: bash: " + command,
 		"razona 0: Toca ejecutar un comando.",
 		"texto 1: Voy a ejecutarlo.",
 		"mensaje toolUse: Toca ejecutar un comando. | Voy a ejecutarlo.",
@@ -195,16 +200,96 @@ func session(t *testing.T, e Engine, between func(step string, events []Event)) 
 	between("pregunta abierta", pending)
 
 	step("continuación", turn(t, e, "di algo", nil),
-		"texto 0: TUI_DONE sin herramienta.", "mensaje stop: TUI_DONE sin herramienta.", "asentado")
+		"usuario: di algo", "texto 0: TUI_DONE sin herramienta.", "mensaje stop: TUI_DONE sin herramienta.", "asentado")
 
 	// El proveedor falla una vez con un error transitorio: Pi lo reintenta solo.
 	step("reintento", turn(t, e, "falla una vez", nil),
+		"usuario: falla una vez",
 		"mensaje error:  (529 overloaded)",
 		"reintento 1 de 3 en 20ms: 529 overloaded",
 		"texto 0: TUI_DONE sin herramienta.",
 		"mensaje stop: TUI_DONE sin herramienta.",
 		"reintento conseguido",
 		"asentado")
+
+	// Lo que se escribe con el turno en marcha espera en la cola y entra cuando acaba la herramienta.
+	step("cola", turn(t, e, "bash: sleep 1", func(event Event) {
+		if _, running := event.(ToolStarted); running {
+			if disposition, err := e.Steer("y ahora di algo"); err != nil || disposition != Queued {
+				t.Errorf("encolar: %q, %v", disposition, err)
+			}
+		}
+	}), slices.Concat(announced("tui-6", "sleep 1"), []string{
+		`cola: ["y ahora di algo"] []`,
+		"acaba tui-6 bash: bien",
+		"cola: [] []",
+		"usuario: y ahora di algo",
+		"texto 0: TUI_DONE sin herramienta.",
+		"mensaje stop: TUI_DONE sin herramienta.",
+		"asentado",
+	})...)
+
+	// Con algo en la cola, interrumpir lo devuelve en vez de dejar que Pi lo entregue después.
+	var returned []string
+	step("cola vaciada", turn(t, e, "bash: sleep 30", func(event Event) {
+		if _, running := event.(ToolStarted); running {
+			if _, err := e.Steer("esto no debe llegar"); err != nil {
+				t.Errorf("encolar: %v", err)
+			}
+			var err error
+			if returned, err = e.Unqueue(); err != nil {
+				t.Errorf("vaciar la cola: %v", err)
+			}
+			if err := e.Abort(); err != nil {
+				t.Errorf("interrumpir: %v", err)
+			}
+		}
+	}), slices.Concat(announced("tui-7", "sleep 30"), []string{
+		`cola: ["esto no debe llegar"] []`,
+		"cola: [] []",
+		"acaba tui-7 bash: mal",
+		"mensaje aborted:  (This operation was aborted)",
+		"asentado tras interrumpir",
+	})...)
+	if !slices.Equal(returned, []string{"esto no debe llegar"}) {
+		t.Fatalf("lo devuelto por la cola: %q", returned)
+	}
+
+	commands, err := e.Commands()
+	if err != nil {
+		t.Fatalf("comandos: %v", err)
+	}
+	sources := map[string]string{}
+	for _, command := range commands {
+		sources[command.Name] = command.Source
+	}
+	if sources["nein:estado"] != "extension" || sources["skill:tdd"] != "skill" {
+		t.Fatalf("faltan comandos de n_ein entre los %d: %v", len(commands), sources)
+	}
+
+	// Una sesión tan corta no tiene qué resumir: Pi lo dice en la respuesta y en sus eventos.
+	if err := e.Compact(); err == nil || err.Error() != "Nothing to compact (session too small)" {
+		t.Fatalf("compactar una sesión corta: %v", err)
+	}
+	var compaction []Event
+	limit := time.After(turnLimit)
+	for done := false; !done; {
+		select {
+		case event := <-e.Events():
+			compaction = append(compaction, event)
+			_, done = event.(Compacted)
+		case <-limit:
+			t.Fatalf("la compactación no terminó: %v", summary(compaction))
+		}
+	}
+	step("compactación", compaction,
+		"compacta: manual", "compactado: 0 → 0 Compaction failed: Nothing to compact (session too small)")
+
+	if fresh, err := e.NewSession(); err != nil || !fresh {
+		t.Fatalf("sesión nueva: %v, %v", fresh, err)
+	}
+	step("sesión nueva", turn(t, e, "di algo", nil),
+		"usuario: di algo", "texto 0: TUI_DONE sin herramienta.", "mensaje stop: TUI_DONE sin herramienta.", "asentado")
 }
 
 // drain espera el cierre del canal y devuelve lo último que contó el motor.

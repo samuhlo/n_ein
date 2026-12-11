@@ -19,8 +19,6 @@ import (
 const (
 	textWidth = 100
 	minWidth  = 20
-	// footRows son las líneas fijas bajo la conversación: trabajo, regla, entrada y teclas con sus respiros.
-	footRows = 7
 	// outputLimit acota la salida desplegada de un recibo.
 	outputLimit = 40
 )
@@ -206,7 +204,7 @@ func (m Model) cursor() string {
 	return "█"
 }
 
-// field pinta una entrada de una línea: `▸`, lo escrito y el cursor, o su texto de ayuda.
+// field pinta la entrada de una línea de un panel: `▸`, lo escrito y el cursor, o su texto de ayuda.
 func (m Model) field(value, placeholder string, width int) string {
 	p := m.p
 	prompt := p.Fg(brand.Yellow, "▸") + " "
@@ -221,19 +219,27 @@ func (m Model) field(value, placeholder string, width int) string {
 	return prompt + p.Fg(brand.Concrete, value) + m.cursor()
 }
 
-func (m Model) inputLine(width int) string {
-	placeholder := ""
-	switch {
-	case m.working():
-		placeholder = m.w.busy
-	case len(m.entries) == 0:
-		placeholder = m.w.invite
+// foot compone lo que va bajo la conversación: la línea de trabajo, lo que espera en la cola,
+// la regla, el editor con su lista si la hay y las teclas. Devuelve también en qué línea
+// empieza el editor, para colocar el cursor.
+func (m Model) foot(total, height int) ([]string, int) {
+	p := m.p
+	lines := []string{m.workingLine()}
+	for _, queued := range m.queue {
+		lines = append(lines, p.Fg(brand.Faint, "· "+m.w.queued+"  ")+p.Fg(brand.Muted, ansi.Truncate(oneLine(queued), max(1, total-len(m.w.queued)-4), "…")))
 	}
-	if m.focus {
-		// Con el foco en los recibos, la entrada espera apagada.
-		return m.p.Fg(brand.Structure, "▸") + " " + m.p.Fg(brand.Faint, ansi.Truncate(m.input, max(1, width-3), "…"))
+	lines = append(lines, "", p.Fg(brand.Structure, strings.Repeat("─", total)))
+	offset := len(lines)
+	lines = append(lines, m.editorLines(total)...)
+	keys := m.keys()
+	if m.menu != nil && m.editing() {
+		lines = append(lines, m.menuLines(total, height-len(lines)-6)...)
+		keys = m.w.keysSlash
+		if m.menu.kind == fileMenu {
+			keys = m.w.keysFile
+		}
 	}
-	return m.field(m.input, placeholder, width)
+	return append(lines, "", p.Fg(brand.Faint, ansi.Truncate(keys, total, "…")), ""), offset
 }
 
 func (m Model) keys() string {
@@ -246,7 +252,7 @@ func (m Model) keys() string {
 	}
 	parts := []string{w.keysIdle}
 	if m.working() {
-		parts = []string{w.keysWorking}
+		parts = []string{w.keysQueue, w.keysWorking}
 	}
 	if len(m.tools) > 0 || len(m.receipts()) > 0 {
 		parts = append(parts, w.tabHint)
@@ -281,8 +287,8 @@ func (m Model) screen() string {
 		}
 	}
 
-	rule := p.Fg(brand.Structure, strings.Repeat("─", total))
-	foot := []string{m.workingLine(), "", rule, m.inputLine(total), "", p.Fg(brand.Faint, ansi.Truncate(m.keys(), total, "…")), ""}
+	foot, ruleAt := m.foot(total, height)
+	ruleAt--
 	// Una pregunta abierta ocupa el sitio de la entrada; al salir o con Pi caído ya no se contesta.
 	asking := len(m.asks) > 0 && !m.closing && m.gone == nil
 	if asking {
@@ -296,7 +302,7 @@ func (m Model) screen() string {
 	if scroll > 0 {
 		// Cuánto queda por debajo se dice en la regla, sin mover nada.
 		hint := " " + m.w.below(scroll)
-		foot[2] = p.Fg(brand.Structure, strings.Repeat("─", max(0, total-ansi.StringWidth(hint)))) + p.Fg(brand.Faint, hint)
+		foot[ruleAt] = p.Fg(brand.Structure, strings.Repeat("─", max(0, total-ansi.StringWidth(hint)))) + p.Fg(brand.Faint, hint)
 	}
 	top := max(0, len(body)-room-scroll)
 	window := body[top:min(len(body), top+room)]

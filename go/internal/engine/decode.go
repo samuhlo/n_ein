@@ -38,7 +38,7 @@ type decoded struct {
 // quiet son los registros conocidos que todavía no pinta nadie.
 var quiet = map[string]bool{
 	"agent_start": true, "agent_end": true, "turn_start": true, "turn_end": true,
-	"message_start": true, "tool_execution_update": true, "queue_update": true,
+	"message_start": true, "tool_execution_update": true,
 	"entry_appended": true, "session_info_changed": true, "thinking_level_changed": true,
 	"summarization_retry_scheduled": true, "summarization_retry_attempt_start": true,
 	"summarization_retry_finished": true, "bash_execution_update": true,
@@ -106,6 +106,13 @@ func decode(line []byte) decoded {
 		done.Output = termtext.Clean(output.String())
 		done.Details, _ = cleanValue(record.Result.Details).(map[string]any)
 		result.events = []Event{done}
+	case "queue_update":
+		var record struct {
+			Steering []string `json:"steering"`
+			FollowUp []string `json:"followUp"`
+		}
+		err = json.Unmarshal(line, &record)
+		result.events = []Event{Queue{Steering: cleanList(record.Steering), FollowUp: cleanList(record.FollowUp)}}
 	case "agent_settled":
 		var record struct {
 			Aborted bool `json:"aborted"`
@@ -205,14 +212,29 @@ func decodeMessage(line []byte) (decoded, error) {
 		return decoded{}, err
 	}
 	message := record.Message
-	if message.Role != "assistant" {
+	if message.Role != "assistant" && message.Role != "user" {
 		return decoded{}, nil
 	}
 	var blocks []content
-	if len(message.Content) > 0 {
+	if len(message.Content) > 0 && message.Content[0] == '"' {
+		var whole string
+		if err := json.Unmarshal(message.Content, &whole); err != nil {
+			return decoded{}, err
+		}
+		blocks = []content{{Type: "text", Text: whole}}
+	} else if len(message.Content) > 0 {
 		if err := json.Unmarshal(message.Content, &blocks); err != nil {
 			return decoded{}, err
 		}
+	}
+	if message.Role == "user" {
+		var text strings.Builder
+		for _, block := range blocks {
+			if block.Type == "text" {
+				text.WriteString(block.Text)
+			}
+		}
+		return decoded{events: []Event{UserMessage{Text: termtext.Clean(text.String())}}}, nil
 	}
 	done := MessageDone{Stop: message.Stop, Error: termtext.Clean(message.Error)}
 	for index, block := range blocks {
@@ -275,6 +297,13 @@ func decodeRequest(line []byte) decoded {
 	// BLINDAJE -> Un método nuevo puede ser un diálogo que espera respuesta: cancelarlo es lo
 	// seguro, y Pi ignora la respuesta si no esperaba ninguna.
 	return decoded{skipped: true, cancel: record.ID}
+}
+
+func cleanList(values []string) []string {
+	for index, value := range values {
+		values[index] = termtext.Clean(value)
+	}
+	return values
 }
 
 // cleanValue limpia todas las cadenas de un valor JSON ya decodificado.

@@ -96,13 +96,65 @@ func (p *Pi) Events() <-chan Event { return p.events }
 func (p *Pi) Skipped() int { return int(p.skipped.Load()) }
 
 func (p *Pi) Prompt(text string) (Disposition, error) {
+	return p.prompt(map[string]any{"message": text})
+}
+
+func (p *Pi) Steer(text string) (Disposition, error) {
+	// Es `prompt` y no `steer` para que un comando de extensión siga funcionando a mitad de turno.
+	return p.prompt(map[string]any{"message": text, "streamingBehavior": "steer"})
+}
+
+func (p *Pi) prompt(fields map[string]any) (Disposition, error) {
 	var data struct {
 		Disposition Disposition `json:"disposition"`
 	}
-	if err := p.call("prompt", map[string]any{"message": text}, &data); err != nil {
+	if err := p.call("prompt", fields, &data); err != nil {
 		return "", err
 	}
 	return data.Disposition, nil
+}
+
+func (p *Pi) Unqueue() ([]string, error) {
+	var data struct {
+		Steering []string `json:"steering"`
+		FollowUp []string `json:"followUp"`
+	}
+	if err := p.call("clear_queue", nil, &data); err != nil {
+		return nil, err
+	}
+	return cleanList(append(data.Steering, data.FollowUp...)), nil
+}
+
+func (p *Pi) Commands() ([]Command, error) {
+	var data struct {
+		Commands []struct {
+			Name        string `json:"name"`
+			Description string `json:"description"`
+			Source      string `json:"source"`
+		} `json:"commands"`
+	}
+	if err := p.call("get_commands", nil, &data); err != nil {
+		return nil, err
+	}
+	list := make([]Command, 0, len(data.Commands))
+	for _, c := range data.Commands {
+		list = append(list, Command{Name: termtext.Clean(c.Name), Description: termtext.Clean(c.Description), Source: c.Source})
+	}
+	return list, nil
+}
+
+func (p *Pi) NewSession() (bool, error) {
+	var data struct {
+		Cancelled bool `json:"cancelled"`
+	}
+	if err := p.call("new_session", nil, &data); err != nil {
+		return false, err
+	}
+	return !data.Cancelled, nil
+}
+
+func (p *Pi) Compact() error {
+	return p.call("compact", nil, nil)
 }
 
 func (p *Pi) Abort() error {

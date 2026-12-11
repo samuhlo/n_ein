@@ -15,13 +15,12 @@ import (
 	"path/filepath"
 	"strings"
 	"time"
-	"unicode/utf8"
 
+	"charm.land/bubbles/v2/textarea"
 	tea "charm.land/bubbletea/v2"
 
 	"n_ein/internal/brand"
 	"n_ein/internal/engine"
-	"n_ein/internal/termtext"
 )
 
 const inputLimit = 8000
@@ -95,7 +94,23 @@ type Model struct {
 	message int
 	tools   map[string]int
 	status  map[string]string
-	input   string
+	editor  textarea.Model
+	// history es lo ya enviado; recall, por dónde va quien lo recorre, y draft, lo que escribía.
+	history []string
+	recall  int
+	draft   string
+	// queue es lo que espera en Pi a entrar en el turno; sent, lo encolado desde aquí, tal
+	// como se escribió, y echo, cuántos encargos propios faltan por volver de Pi.
+	queue []string
+	sent  []string
+	echo  int
+	// menu es la lista que completa lo que se escribe; dismissed, el texto con el que se cerró.
+	commands  []engine.Command
+	menu      *menu
+	dismissed string
+	files     func() []string
+	fileList  []string
+	filesAt   time.Time
 	// asks son las preguntas abiertas; la primera es la que se ve.
 	asks []ask
 	// scroll son las líneas que quedan por debajo de lo que se ve: cero sigue el final.
@@ -121,6 +136,8 @@ func New(session engine.Engine, options Options, painter brand.Painter) Model {
 		engine: session, options: options, w: wordsFor(options.Lang), p: painter,
 		now: time.Now, tick: 80 * time.Millisecond, tools: map[string]int{}, status: map[string]string{},
 		painted: &painted{entries: map[int]paintedEntry{}},
+		editor:  newEditor(painter), dismissed: "\x00",
+		files: func() []string { return gitFiles(options.Project) },
 	}
 }
 
@@ -158,7 +175,7 @@ func (m Model) beat() tea.Cmd {
 	return tea.Tick(m.tick, func(at time.Time) tea.Msg { return tickMsg(at) })
 }
 
-func (m Model) Init() tea.Cmd { return m.wait() }
+func (m Model) Init() tea.Cmd { return tea.Batch(m.wait(), m.loadCommands()) }
 
 func (m Model) working() bool { return m.phase != idle }
 
@@ -217,12 +234,44 @@ func (m Model) update(message tea.Msg) (Model, tea.Cmd) {
 	case tickMsg:
 		return m.expire()
 	case promptedMsg:
+		// Un encargo rechazado o atendido por una extensión no abre turno ni vuelve como eco.
 		switch {
 		case msg.err != nil:
 			m.note("error", m.w.rejected(msg.err.Error()))
 			m.rest()
+			m.echo = max(0, m.echo-1)
 		case msg.disposition == engine.Handled:
 			m.rest()
+			m.echo = max(0, m.echo-1)
+		}
+		return m, nil
+	case commandsMsg:
+		if msg.err == nil {
+			m.commands = msg.list
+			m.refreshMenu()
+		}
+		return m, nil
+	case freshMsg:
+		switch {
+		case msg.err != nil:
+			m.note("error", msg.err.Error())
+		case !msg.fresh:
+			m.note("warning", m.w.newRefused)
+		default:
+			m.reset()
+		}
+		return m, nil
+	case unqueuedMsg:
+		if len(msg.texts) > 0 {
+			restored := strings.Join(msg.texts, "\n")
+			if rest := m.editor.Value(); rest != "" {
+				restored += "\n" + rest
+			}
+			m.editor.SetValue(restored)
+			m.sent = nil
+		}
+		if msg.err != nil && !m.closing && m.gone == nil {
+			m.note("error", msg.err.Error())
 		}
 		return m, nil
 	case orderMsg:
@@ -231,11 +280,12 @@ func (m Model) update(message tea.Msg) (Model, tea.Cmd) {
 		}
 		return m, nil
 	case tea.PasteMsg:
-		if len(m.asks) > 0 {
+		switch {
+		case len(m.asks) > 0:
 			m.askPaste(msg.Content)
-			return m, nil
+		case m.editing():
+			m.paste(msg.Content)
 		}
-		m.write(strings.ReplaceAll(msg.Content, "\n", " "))
 		return m, nil
 	case tea.KeyPressMsg:
 		next, cmd := m.key(msg)
@@ -244,20 +294,12 @@ func (m Model) update(message tea.Msg) (Model, tea.Cmd) {
 	return m, nil
 }
 
-func (m *Model) write(text string) {
-	text = m.input + termtext.Clean(text)
-	if utf8.RuneCountInString(text) > inputLimit {
-		text = string([]rune(text)[:inputLimit])
-	}
-	m.input = text
-}
-
 func (m Model) key(key tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 	value := key.String()
 	if m.gone != nil {
 		return m, tea.Quit
 	}
-	if value == "ctrl+c" || (value == "ctrl+d" && m.input == "") {
+	if value == "ctrl+c" || (value == "ctrl+d" && m.editor.Value() == "") {
 		return m.quit()
 	}
 	if m.closing {
@@ -280,6 +322,9 @@ func (m Model) key(key tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 		m.scroll = m.maxScroll()
 		return m, nil
 	case "tab":
+		if m.menu != nil && !m.focus {
+			break
+		}
 		if m.focus {
 			m.focus = false
 		} else if last := m.receipts(); len(last) > 0 {
@@ -291,40 +336,7 @@ func (m Model) key(key tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 	if m.focus {
 		return m.focusKey(value)
 	}
-	switch value {
-	case "esc":
-		if !m.working() || m.stopping {
-			return m, nil
-		}
-		m.stopping = true
-		session := m.engine
-		return m, func() tea.Msg { return orderMsg{session.Abort()} }
-	case "enter":
-		prompt := strings.TrimSpace(m.input)
-		if m.working() || prompt == "" {
-			return m, nil
-		}
-		m.input = ""
-		m.entries = append(m.entries, entry{kind: userEntry, text: prompt})
-		m.phase, m.since = thinking, m.now()
-		session := m.engine
-		return m, func() tea.Msg {
-			disposition, err := session.Prompt(prompt)
-			return promptedMsg{disposition, err}
-		}
-	case "backspace":
-		if m.input != "" {
-			_, size := utf8.DecodeLastRuneInString(m.input)
-			m.input = m.input[:len(m.input)-size]
-		}
-	case "ctrl+u":
-		m.input = ""
-	default:
-		if key.Text != "" {
-			m.write(key.Text)
-		}
-	}
-	return m, nil
+	return m.editorKey(key)
 }
 
 // receipts son las entradas que son recibos, en orden.
@@ -377,7 +389,8 @@ func (m Model) room() int {
 	if height <= 0 {
 		height = 24
 	}
-	return max(0, height-2-footRows)
+	foot, _ := m.foot(m.total(), height)
+	return max(0, height-2-len(foot))
 }
 
 func (m Model) maxScroll() int {
@@ -441,6 +454,19 @@ func (m *Model) piece(kind entryKind, block int) *entry {
 
 func (m Model) apply(event engine.Event) (Model, tea.Cmd) {
 	switch e := event.(type) {
+	case engine.UserMessage:
+		// El encargo propio ya está en pantalla; lo que llega de la cola entra ahora, tal como se escribió.
+		if m.echo > 0 {
+			m.echo--
+			break
+		}
+		text := e.Text
+		if len(m.sent) > 0 {
+			text, m.sent = m.sent[0], m.sent[1:]
+		}
+		m.entries = append(m.entries, entry{kind: userEntry, text: text})
+	case engine.Queue:
+		m.queue = append(append([]string{}, e.Steering...), e.FollowUp...)
 	case engine.TextDelta:
 		m.piece(textEntry, e.Block).text += e.Text
 		if m.working() {
@@ -532,9 +558,10 @@ func (m Model) apply(event engine.Event) (Model, tea.Cmd) {
 			m.note("info", m.w.interrupted)
 		}
 		m.rest()
+		m.echo = 0
 	case engine.Exited:
 		m.rest()
-		m.asks, m.compacting = nil, false
+		m.asks, m.compacting, m.queue = nil, false, nil
 		if e.Err != nil && !m.closing {
 			m.gone = e.Err
 		}
@@ -564,6 +591,20 @@ func (m Model) place() string {
 func (m Model) View() tea.View {
 	view := tea.NewView(m.screen())
 	view.AltScreen = true
+	// El cursor de la terminal se coloca donde lo deja el editor, dentro de la pantalla.
+	if cursor := m.editor.Cursor(); cursor != nil && m.editing() {
+		height := m.height
+		if height <= 0 {
+			height = 24
+		}
+		foot, offset := m.foot(m.total(), height)
+		editor := m.editor
+		editor.SetWidth(m.total())
+		cursor = editor.Cursor()
+		cursor.X += 2
+		cursor.Y += max(0, height-len(foot)) + offset
+		view.Cursor = cursor
+	}
 	if m.p.Color {
 		view.BackgroundColor = color.RGBA{R: 0x0B, G: 0x0B, B: 0x0B, A: 0xFF}
 	}

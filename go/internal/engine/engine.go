@@ -25,11 +25,23 @@ type Engine interface {
 	// Prompt envía un encargo. Un error significa que Pi no lo aceptó; lo que falle después
 	// llega por los eventos.
 	Prompt(text string) (Disposition, error)
+	// Steer envía un encargo con un turno en marcha: Pi lo guarda y lo entrega cuando el modelo
+	// termina sus herramientas, antes de volver a preguntarle. Un comando de extensión se
+	// ejecuta en el momento.
+	Steer(text string) (Disposition, error)
+	// Unqueue retira lo que esperaba en la cola y lo devuelve, para devolverlo al editor.
+	Unqueue() ([]string, error)
 	// Abort interrumpe el turno. Las preguntas abiertas, y las que lleguen mientras Pi se
 	// detiene, se dan por rechazadas.
 	Abort() error
 	// Answer contesta una pregunta abierta.
 	Answer(question string, answer Answer) error
+	// Commands lista lo que se puede invocar con `/nombre` en un encargo.
+	Commands() ([]Command, error)
+	// NewSession empieza una conversación nueva. Devuelve falso si una extensión lo impidió.
+	NewSession() (bool, error)
+	// Compact pide a Pi que resuma la conversación; el resultado llega como Compacted.
+	Compact() error
 	// Close cierra la sesión y espera a que no quede ningún proceso del motor.
 	Close() error
 }
@@ -49,8 +61,29 @@ const (
 	Handled Disposition = "handled"
 )
 
+// Command es algo invocable con `/Name`. Source es «extension», «prompt» o «skill».
+type Command struct {
+	Name        string
+	Description string
+	Source      string
+}
+
 // Event es algo que el motor cuenta a la interfaz.
 type Event interface{ event() }
+
+// UserMessage es un mensaje del usuario que entra en la conversación: el encargo que abre el
+// turno o uno de la cola en el momento en que Pi lo entrega. Text es lo que recibe el modelo,
+// con las skills y plantillas ya expandidas.
+type UserMessage struct {
+	Text string
+}
+
+// Queue es la cola entera cada vez que cambia: lo que espera a que el modelo termine sus
+// herramientas (Steering) y lo que espera al final del turno (FollowUp).
+type Queue struct {
+	Steering []string
+	FollowUp []string
+}
 
 // TextDelta añade texto de la respuesta al bloque Block del mensaje en curso.
 type TextDelta struct {
@@ -177,6 +210,8 @@ type Exited struct {
 	Err error
 }
 
+func (UserMessage) event()   {}
+func (Queue) event()         {}
 func (TextDelta) event()     {}
 func (ThinkingDelta) event() {}
 func (MessageDone) event()   {}

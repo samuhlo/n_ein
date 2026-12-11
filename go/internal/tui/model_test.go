@@ -22,6 +22,13 @@ type fakeEngine struct {
 	answers  map[string]engine.Answer
 	closed   int
 	rejected error
+	steered  []string
+	queue    []string
+	unqueued int
+	commands []engine.Command
+	fresh    int
+	keep     bool
+	compacts int
 }
 
 func newFake() *fakeEngine {
@@ -39,6 +46,19 @@ func (f *fakeEngine) Answer(question string, answer engine.Answer) error {
 	return nil
 }
 func (f *fakeEngine) Close() error { f.closed++; return nil }
+func (f *fakeEngine) Steer(text string) (engine.Disposition, error) {
+	f.steered = append(f.steered, text)
+	return engine.Queued, f.rejected
+}
+func (f *fakeEngine) Unqueue() ([]string, error) {
+	f.unqueued++
+	queued := f.queue
+	f.queue = nil
+	return queued, nil
+}
+func (f *fakeEngine) Commands() ([]engine.Command, error) { return f.commands, nil }
+func (f *fakeEngine) NewSession() (bool, error)           { f.fresh++; return !f.keep, nil }
+func (f *fakeEngine) Compact() error                      { f.compacts++; return nil }
 
 type harness struct {
 	t      *testing.T
@@ -169,9 +189,9 @@ func TestATurnOnScreen(t *testing.T) {
    u   ejecutando…  6 s · esc interrumpe
 
   ────────────────────────────────────────────────────────────────────
-  ▸ ein está trabajando
+  ▸ escribe para redirigir a ein · enter lo encola
 
-  esc interrumpe · tab recibos · ctrl+c salir
+  enter encola · esc interrumpe · tab recibos · ctrl+c salir
 `)
 
 	h.event(
@@ -201,7 +221,7 @@ func TestATurnOnScreen(t *testing.T) {
 
 
   ────────────────────────────────────────────────────────────────────
-  ▸ █
+  ▸
 
   enter envía · tab recibos · ctrl+c salir
 `)
@@ -242,17 +262,6 @@ func TestEscInterruptsOnlyWhileWorking(t *testing.T) {
 	screen := h.model.screen()
 	if !strings.Contains(screen, "interrumpido") || strings.Contains(screen, "interrumpiendo") || strings.Contains(screen, "This operation was aborted") {
 		t.Fatalf("pantalla tras interrumpir:\n%s", screen)
-	}
-}
-
-func TestEnterWhileWorkingSendsNothing(t *testing.T) {
-	h := open(t, 72, 24)
-	h.typeText("uno")
-	h.key(tea.KeyEnter, 0)
-	h.typeText("dos")
-	h.key(tea.KeyEnter, 0)
-	if len(h.engine.prompts) != 1 {
-		t.Fatalf("encargos enviados: %q", h.engine.prompts)
 	}
 }
 
@@ -437,8 +446,8 @@ func TestReceiptOutputUnfolds(t *testing.T) {
 	if !strings.Contains(screen, "▸ ✓ ejecuta   echo 1  · 2 líneas\n    │ salida 1\n    │ segunda línea\n") {
 		t.Fatalf("el primer recibo debía desplegarse y verse:\n%s", screen)
 	}
-	if h.model.input != "" || len(h.engine.prompts) != 1 {
-		t.Fatalf("las teclas del foco llegaron a la entrada: %q, %q", h.model.input, h.engine.prompts)
+	if h.input() != "" || len(h.engine.prompts) != 1 {
+		t.Fatalf("las teclas del foco llegaron a la entrada: %q, %q", h.input(), h.engine.prompts)
 	}
 	h.key(tea.KeyEnter, 0)
 	if strings.Contains(h.model.screen(), "│ salida 1") {
@@ -446,8 +455,8 @@ func TestReceiptOutputUnfolds(t *testing.T) {
 	}
 	h.key(tea.KeyTab, 0)
 	h.typeText("j")
-	if h.model.input != "j" {
-		t.Fatalf("tab debía devolver el foco a la entrada: %q", h.model.input)
+	if h.input() != "j" {
+		t.Fatalf("tab debía devolver el foco a la entrada: %q", h.input())
 	}
 }
 

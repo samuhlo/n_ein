@@ -87,7 +87,7 @@ func TestGuardAnswers(t *testing.T) {
 			t.Errorf("%s: interrumpió el turno en vez de responder", name)
 		}
 		screen := h.model.screen()
-		if strings.Contains(screen, "COMANDO DESTRUCTIVO") || !strings.Contains(screen, "ein está trabajando") {
+		if strings.Contains(screen, "COMANDO DESTRUCTIVO") || !strings.Contains(screen, "enter lo encola") {
 			t.Errorf("%s: el panel sigue en pantalla:\n%s", name, screen)
 		}
 		// Con la pregunta cerrada, las teclas vuelven a lo de siempre y no se responde dos veces.
@@ -103,8 +103,8 @@ func TestTypingDuringAConfirmationGoesNowhere(t *testing.T) {
 	h := asking(t, 72, 24)
 	h.typeText("y")
 	h.send(tea.PasteMsg{Content: "sí"})
-	if len(h.engine.answers) != 0 || h.model.input != "" {
-		t.Fatalf("respuestas %#v, entrada %q", h.engine.answers, h.model.input)
+	if len(h.engine.answers) != 0 || h.input() != "" {
+		t.Fatalf("respuestas %#v, entrada %q", h.engine.answers, h.input())
 	}
 }
 
@@ -176,8 +176,8 @@ func TestInputAnswersWithTheText(t *testing.T) {
 	if answer, _ := h.answered("i1"); answer != engine.Value("nein/auto") {
 		t.Fatalf("respuesta: %#v", answer)
 	}
-	if h.model.input != "" {
-		t.Fatalf("lo escrito en el panel pasó a la entrada: %q", h.model.input)
+	if h.input() != "" {
+		t.Fatalf("lo escrito en el panel pasó a la entrada: %q", h.input())
 	}
 }
 
