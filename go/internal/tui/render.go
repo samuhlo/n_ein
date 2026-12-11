@@ -259,7 +259,7 @@ func (m Model) footLines(total, height int) ([]string, int) {
 	if m.changes {
 		return []string{
 			m.workingLine(), "", p.Fg(brand.Structure, strings.Repeat("─", total)),
-			"  " + p.Fg(brand.Faint, ansi.Truncate(m.w.below2, max(1, total-2), "…")), "",
+			"  " + p.Fg(brand.Faint, ansi.Truncate(m.w.changesHint, max(1, total-2), "…")), "",
 			p.Fg(brand.Faint, ansi.Truncate(m.w.keysChanges, across, "…")), "",
 		}, 3
 	}

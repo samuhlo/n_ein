@@ -16,6 +16,7 @@ if [[ "${1:-}" == "--version" ]]; then printf '%s\n' "$N_EIN_TEST_PI_VERSION"; e
 printf 'claude\n%s\n' "$N_EIN_TEST_SUMMARY" > "$N_EIN_HANDOFF_SIGNAL"
 printf '019a-test\n%s\n' "$N_EIN_TEST_SUMMARY" > "$N_EIN_RESUME_FILE"
 printf 'pi finished\n' > "$N_EIN_TEST_DONE"
+printf '%s\n' "${N_EIN_HANDOFF_OUT:-sin heredar}" > "$N_EIN_TEST_DONE.out"
 FAKE_PI
 cat > "$test_dir/claude" <<'FAKE_CLAUDE'
 #!/usr/bin/env bash
@@ -131,6 +132,9 @@ if [[ -e "$N_EIN_TEST_ARGS" ]]; then
 fi
 test "$(sed -n '1p' "$test_dir/relevo")" = "claude"
 test "$(sed -n '2p' "$test_dir/relevo")" = "$N_EIN_TEST_SUMMARY"
+# La variable es para este lanzador: Pi y lo que Pi lance no la heredan, o un lanzador anidado
+# entregaría su relevo en el fichero de la interfaz de fuera.
+test "$(cat "$N_EIN_TEST_DONE.out")" = "sin heredar"
 
 # [FLOW] Al salir de Claude en una terminal, la pista de n_ein lleva su id si tiene transcripción.
 mkdir -p "$N_EIN_CLAUDE_DIR/projects/-proyecto"

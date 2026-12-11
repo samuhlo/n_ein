@@ -28,6 +28,10 @@ const guardTitle = "Comando destructivo"
 
 const headingLimit = 40
 
+// askGrace es el instante tras aparecer una pregunta de Pi en el que las teclas no cuentan:
+// quien venía escribiendo no la contesta con lo que ya tenía en los dedos.
+const askGrace = 600 * time.Millisecond
+
 var headingPrefix = regexp.MustCompile(`^//\s*\d+\s+`)
 
 // ask es una pregunta abierta y lo que el usuario lleva elegido o escrito en ella.
@@ -37,6 +41,8 @@ type ask struct {
 	text     string
 	// deadline es cuándo Pi la dará por cancelada; cero si espera sin plazo.
 	deadline time.Time
+	// since es cuándo pasó a ser la pregunta que se ve.
+	since time.Time
 	// local atiende un panel de la propia interfaz, que Pi no ha preguntado: recibe la
 	// opción elegida, o -1 si se cancela.
 	local func(m Model, chosen int) (Model, tea.Cmd)
@@ -77,6 +83,14 @@ func (m *Model) open(q engine.Question) {
 		next.deadline = m.now().Add(q.Timeout)
 	}
 	m.asks = append(m.asks, next)
+	m.front()
+}
+
+// front apunta cuándo empieza a verse la pregunta que queda delante.
+func (m *Model) front() {
+	if len(m.asks) > 0 && m.asks[0].since.IsZero() {
+		m.asks[0].since = m.now()
+	}
 }
 
 // reply cierra la pregunta en curso con una respuesta.
@@ -84,6 +98,7 @@ func (m Model) reply(answer engine.Answer) (Model, tea.Cmd) {
 	current := m.asks[0]
 	id := current.question.ID
 	m.asks = m.asks[1:]
+	m.front()
 	if current.local != nil {
 		chosen := -1
 		if answer != engine.Cancel() {
@@ -109,18 +124,28 @@ func (m Model) expire() (Model, tea.Cmd) {
 		cmds = append(cmds, func() tea.Msg { return orderMsg{session.Answer(id, engine.Cancel())} })
 	}
 	m.asks = kept
+	m.front()
 	return m, tea.Batch(cmds...)
 }
 
 func (m Model) askKey(key tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 	current := &m.asks[0]
 	value := key.String()
+	// esc es siempre la respuesta segura: no espera.
 	if value == "esc" {
 		return m.reply(engine.Cancel())
+	}
+	if current.local == nil && m.now().Sub(current.since) < askGrace {
+		return m, nil
 	}
 	switch current.question.Method {
 	case engine.AskConfirm, engine.AskSelect:
 		choices := m.choices(current.question)
+		// BLINDAJE -> En una confirmación solo mueven las flechas: una «j» de lo que se estaba
+		// escribiendo no puede dejar el cursor sobre «ejecutar».
+		if current.question.Method == engine.AskConfirm && (value == "j" || value == "k") {
+			return m, nil
+		}
 		switch value {
 		case "j", "down":
 			current.cursor = min(current.cursor+1, len(choices)-1)
@@ -223,8 +248,11 @@ func (m Model) panel(width, rows int) []string {
 			}
 			controls = append(controls, strings.TrimRight(line, " "))
 		}
-		if q.Title == guardTitle {
+		switch {
+		case q.Title == guardTitle:
 			keys = m.w.keysGuard
+		case q.Method == engine.AskConfirm:
+			keys = m.w.keysConfirm
 		}
 	case engine.AskInput:
 		keys = m.w.keysAnswer

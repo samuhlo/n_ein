@@ -20,7 +20,7 @@ type words struct {
 	gone                                                                 string
 	decision, no, yes                                                    string
 	dontRun, dontRunNote, run, runNote                                   string
-	keysChoose, keysGuard, keysAnswer                                    string
+	keysChoose, keysGuard, keysAnswer, keysConfirm                       string
 	keysEditor, expired                                                  string
 	position                                                             func(int, int) string
 	keysFocus, tabHint                                                   string
@@ -32,7 +32,7 @@ type words struct {
 	railModel, railBranch, railContext                                   string
 	railNoJob, railNoChanges, railKey                                    string
 	others                                                               func(int) string
-	changesTitle, keysChanges, below2                                    string
+	changesTitle, keysChanges, changesHint                               string
 	changed                                                              func(int) string
 	cmdModel, cmdModelNote, modelTitle, effortTitle, current             string
 	modelSet                                                             func(string, string) string
@@ -76,7 +76,7 @@ var spanish = words{
 	gone:        "Pi se cerró",
 	decision:    "DECISIÓN", no: "no", yes: "sí",
 	dontRun: "no ejecutar", dontRunNote: "ein busca otra forma", run: "ejecutar", runNote: "solo esta vez",
-	keysChoose: "j/k mover · enter elegir · esc cancelar", keysGuard: "j/k mover · enter elegir · esc no ejecutar",
+	keysChoose: "j/k mover · enter elegir · esc cancelar", keysGuard: "↑↓ mover · enter elegir · esc no ejecutar", keysConfirm: "↑↓ mover · enter elegir · esc cancelar",
 	keysAnswer: "enter responde · esc cancelar",
 	keysEditor: "ctrl+s guarda · enter salto de línea · esc cancelar",
 	expired:    "sin respuesta a tiempo",
@@ -94,9 +94,9 @@ var spanish = words{
 	railNoJob: "sin documento de trabajo", railNoChanges: "sin cambios", railKey: "ctrl+b carril",
 	others:       func(n int) string { return fmt.Sprintf("… %d más", n) },
 	changesTitle: "cambios", keysChanges: "j/k fichero · ↑↓ línea · enter abre en $EDITOR · c comenta la línea · esc conversación",
-	below2:   "la conversación sigue debajo · esc vuelve a ella",
-	changed:  func(n int) string { return plural(n, "cambio", "cambios") },
-	cmdModel: "modelo", cmdModelNote: "elige el modelo y su esfuerzo", modelTitle: "// 001 MODELO", effortTitle: "// 001 ESFUERZO", current: "actual",
+	changesHint: "la conversación sigue debajo · esc vuelve a ella",
+	changed:     func(n int) string { return plural(n, "cambio", "cambios") },
+	cmdModel:    "modelo", cmdModelNote: "elige el modelo y su esfuerzo", modelTitle: "// 001 MODELO", effortTitle: "// 001 ESFUERZO", current: "actual",
 	modelSet: func(model, level string) string {
 		if level == "" {
 			return "modelo: " + model
@@ -156,7 +156,7 @@ var english = words{
 	gone:        "Pi exited",
 	decision:    "DECISION", no: "no", yes: "yes",
 	dontRun: "do not run", dontRunNote: "ein finds another way", run: "run", runNote: "just this once",
-	keysChoose: "j/k move · enter choose · esc cancel", keysGuard: "j/k move · enter choose · esc do not run",
+	keysChoose: "j/k move · enter choose · esc cancel", keysGuard: "↑↓ move · enter choose · esc do not run", keysConfirm: "↑↓ move · enter choose · esc cancel",
 	keysAnswer: "enter answers · esc cancel",
 	keysEditor: "ctrl+s saves · enter new line · esc cancel",
 	expired:    "no answer in time",
@@ -174,9 +174,9 @@ var english = words{
 	railNoJob: "no work document", railNoChanges: "no changes", railKey: "ctrl+b rail",
 	others:       func(n int) string { return fmt.Sprintf("… %d more", n) },
 	changesTitle: "changes", keysChanges: "j/k file · ↑↓ line · enter opens $EDITOR · c comments the line · esc conversation",
-	below2:   "the conversation continues below · esc returns to it",
-	changed:  func(n int) string { return plural(n, "change", "changes") },
-	cmdModel: "model", cmdModelNote: "choose the model and its effort", modelTitle: "// 001 MODEL", effortTitle: "// 001 EFFORT", current: "current",
+	changesHint: "the conversation continues below · esc returns to it",
+	changed:     func(n int) string { return plural(n, "change", "changes") },
+	cmdModel:    "model", cmdModelNote: "choose the model and its effort", modelTitle: "// 001 MODEL", effortTitle: "// 001 EFFORT", current: "current",
 	modelSet: func(model, level string) string {
 		if level == "" {
 			return "model: " + model

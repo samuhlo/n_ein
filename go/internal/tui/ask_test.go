@@ -23,11 +23,44 @@ func asking(t *testing.T, width, height int) *harness {
 	h := open(t, width, height)
 	h.typeText("limpia la carpeta")
 	h.key(tea.KeyEnter, 0)
-	h.event(
-		engine.ToolStarted{ID: "t", Name: "bash", Args: map[string]any{"command": "rm -rf victima"}},
-		guardQuestion,
-	)
+	h.event(engine.ToolStarted{ID: "t", Name: "bash", Args: map[string]any{"command": "rm -rf victima"}})
+	h.ask(guardQuestion)
 	return h
+}
+
+// ask abre una pregunta de Pi y deja pasar el instante en el que las teclas no cuentan.
+func (h *harness) ask(questions ...engine.Question) {
+	h.t.Helper()
+	for _, question := range questions {
+		h.event(question)
+	}
+	h.now = h.now.Add(time.Second)
+}
+
+// Quien escribe mientras ein trabaja no puede confirmar sin querer: lo que venía tecleando
+// no cuenta al aparecer la pregunta, y las letras nunca mueven la elección de una confirmación.
+func TestStrayKeysCannotConfirm(t *testing.T) {
+	h := open(t, 72, 24)
+	h.typeText("limpia la carpeta")
+	h.key(tea.KeyEnter, 0)
+	h.event(engine.ToolStarted{ID: "t", Name: "bash", Args: map[string]any{"command": "rm -rf victima"}}, guardQuestion)
+	h.key(tea.KeyDown, 0)
+	h.key(tea.KeyEnter, 0)
+	if len(h.engine.answers) != 0 || !strings.Contains(h.model.screen(), "▸ no ejecutar") {
+		t.Fatalf("una tecla en vuelo contestó la pregunta: %#v\n%s", h.engine.answers, h.model.screen())
+	}
+	h.now = h.now.Add(time.Second)
+	h.typeText("mejor ejecuta eso jk")
+	if !strings.Contains(h.model.screen(), "▸ no ejecutar") {
+		t.Fatalf("las letras movieron la elección:\n%s", h.model.screen())
+	}
+	h.key(tea.KeyEnter, 0)
+	if answer, ok := h.answered("q1"); !ok || answer != engine.Confirm(false) {
+		t.Fatalf("respuesta: %#v (dada: %v)", answer, ok)
+	}
+	if h.input() != "" {
+		t.Fatalf("lo tecleado sobre el panel no debía llegar al editor: %q", h.input())
+	}
 }
 
 func (h *harness) answered(id string) (engine.Answer, bool) {
@@ -60,7 +93,7 @@ func TestGuardQuestionIsAPanel(t *testing.T) {
   ▸ no ejecutar       ein busca otra forma
     ejecutar          solo esta vez
 
-  j/k mover · enter elegir · esc no ejecutar
+  ↑↓ mover · enter elegir · esc no ejecutar
 `)
 	if len(h.engine.answers) != 0 {
 		t.Fatalf("respondió sin que nadie eligiera: %#v", h.engine.answers)
@@ -74,9 +107,14 @@ func TestGuardAnswers(t *testing.T) {
 	}{
 		"enter sobre lo seguro": {func(h *harness) { h.key(tea.KeyEnter, 0) }, engine.Confirm(false)},
 		"esc":                   {func(h *harness) { h.key(tea.KeyEscape, 0) }, engine.Cancel()},
-		"bajar y elegir":        {func(h *harness) { h.typeText("j"); h.key(tea.KeyEnter, 0) }, engine.Confirm(true)},
+		"bajar y elegir":        {func(h *harness) { h.key(tea.KeyDown, 0); h.key(tea.KeyEnter, 0) }, engine.Confirm(true)},
 		"bajar, subir y elegir": {func(h *harness) { h.key(tea.KeyDown, 0); h.key(tea.KeyUp, 0); h.key(tea.KeyEnter, 0) }, engine.Confirm(false)},
-		"no pasa del final":     {func(h *harness) { h.typeText("jjj"); h.key(tea.KeyEnter, 0) }, engine.Confirm(true)},
+		"no pasa del final": {func(h *harness) {
+			h.key(tea.KeyDown, 0)
+			h.key(tea.KeyDown, 0)
+			h.key(tea.KeyDown, 0)
+			h.key(tea.KeyEnter, 0)
+		}, engine.Confirm(true)},
 	} {
 		h := asking(t, 72, 24)
 		c.keys(h)
@@ -110,7 +148,7 @@ func TestTypingDuringAConfirmationGoesNowhere(t *testing.T) {
 
 func TestSelectReturnsTheWholeOption(t *testing.T) {
 	h := open(t, 72, 24)
-	h.event(engine.Question{ID: "s1", Method: engine.AskSelect, Title: "¿Parpadea también la línea de lo que trae?", Options: []string{
+	h.ask(engine.Question{ID: "s1", Method: engine.AskSelect, Title: "¿Parpadea también la línea de lo que trae?", Options: []string{
 		"no, queda fija (recomendada) — el menú no se mueve",
 		"sí, parpadea — llama más la atención",
 		"Otra respuesta",
@@ -149,7 +187,7 @@ func TestSelectReturnsTheWholeOption(t *testing.T) {
 
 func TestSelectWithAHeadingTitle(t *testing.T) {
 	h := open(t, 72, 24)
-	h.event(engine.Question{ID: "s2", Method: engine.AskSelect, Title: "// 004 PROCESOS", Options: []string{"servidor · activo", "tests · terminado"}})
+	h.ask(engine.Question{ID: "s2", Method: engine.AskSelect, Title: "// 004 PROCESOS", Options: []string{"servidor · activo", "tests · terminado"}})
 	screen := h.model.screen()
 	if !strings.Contains(screen, "// 001  PROCESOS\n\n  ▸ servidor · activo") {
 		t.Fatalf("pantalla:\n%s", screen)
@@ -162,7 +200,7 @@ func TestSelectWithAHeadingTitle(t *testing.T) {
 
 func TestInputAnswersWithTheText(t *testing.T) {
 	h := open(t, 72, 24)
-	h.event(engine.Question{ID: "i1", Method: engine.AskInput, Title: "Id proveedor/modelo", Placeholder: "openai-codex/gpt-6-sol"})
+	h.ask(engine.Question{ID: "i1", Method: engine.AskInput, Title: "Id proveedor/modelo", Placeholder: "openai-codex/gpt-6-sol"})
 	screen := h.model.screen()
 	if !strings.Contains(screen, "// 001  ID PROVEEDOR/MODELO\n\n  ▸ openai-codex/gpt-6-sol\n\n  enter responde · esc cancelar") {
 		t.Fatalf("pantalla:\n%s", screen)
@@ -183,7 +221,7 @@ func TestInputAnswersWithTheText(t *testing.T) {
 
 func TestEditorKeepsThePrefillAndSavesWithCtrlS(t *testing.T) {
 	h := open(t, 72, 24)
-	h.event(engine.Question{ID: "e1", Method: engine.AskEditor, Title: "T2 · consulta", Prefill: "línea uno\nlínea dos"})
+	h.ask(engine.Question{ID: "e1", Method: engine.AskEditor, Title: "T2 · consulta", Prefill: "línea uno\nlínea dos"})
 	h.key(tea.KeyEnter, 0)
 	h.typeText("tres")
 	screen := h.model.screen()
@@ -201,7 +239,7 @@ func TestTimedQuestionExpires(t *testing.T) {
 	h := open(t, 72, 24)
 	h.event(engine.Question{ID: "c9", Method: engine.AskConfirm, Title: "Borrar sesión", Message: "Se pierden los mensajes.", Timeout: 10 * time.Second})
 	h.now = h.now.Add(4 * time.Second)
-	if !strings.Contains(h.model.screen(), "  ▸ no\n    sí\n\n  j/k mover · enter elegir · esc cancelar · 6 s") {
+	if !strings.Contains(h.model.screen(), "  ▸ no\n    sí\n\n  ↑↓ mover · enter elegir · esc cancelar · 6 s") {
 		t.Fatalf("pantalla:\n%s", h.model.screen())
 	}
 	h.now = h.now.Add(7 * time.Second)
@@ -217,18 +255,24 @@ func TestTimedQuestionExpires(t *testing.T) {
 
 func TestQuestionsWaitInLine(t *testing.T) {
 	h := open(t, 72, 24)
-	h.event(
+	h.ask(
 		engine.Question{ID: "a", Method: engine.AskConfirm, Title: "Primera"},
 		engine.Question{ID: "b", Method: engine.AskConfirm, Title: "Segunda"},
 	)
 	if !strings.Contains(h.model.screen(), "// 001  PRIMERA  · 1 de 2") {
 		t.Fatalf("pantalla:\n%s", h.model.screen())
 	}
-	h.typeText("j")
+	h.key(tea.KeyDown, 0)
 	h.key(tea.KeyEnter, 0)
 	if !strings.Contains(h.model.screen(), "// 001  SEGUNDA") || strings.Contains(h.model.screen(), "de 2") {
 		t.Fatalf("pantalla:\n%s", h.model.screen())
 	}
+	// La siguiente pregunta también tiene su instante de gracia: el enter de la anterior no la contesta.
+	h.key(tea.KeyEnter, 0)
+	if _, answered := h.engine.answers["b"]; answered {
+		t.Fatal("el enter de la primera contestó la segunda")
+	}
+	h.now = h.now.Add(time.Second)
 	h.key(tea.KeyEnter, 0)
 	if h.engine.answers["a"] != engine.Confirm(true) || h.engine.answers["b"] != engine.Confirm(false) {
 		t.Fatalf("respuestas: %#v", h.engine.answers)
@@ -242,7 +286,7 @@ func TestLongListFollowsTheCursor(t *testing.T) {
 	for i := 1; i <= 40; i++ {
 		options = append(options, fmt.Sprintf("sesión %02d", i))
 	}
-	h.event(engine.Question{ID: "l", Method: engine.AskSelect, Title: "// 004 SESIONES", Options: options})
+	h.ask(engine.Question{ID: "l", Method: engine.AskSelect, Title: "// 004 SESIONES", Options: options})
 	if lines := h.screen(); len(lines) != 20 || !strings.Contains(strings.Join(lines, "\n"), "▸ sesión 01") {
 		t.Fatalf("pantalla de %d líneas:\n%s", len(lines), strings.Join(lines, "\n"))
 	}

@@ -163,7 +163,7 @@ func gitFiles(project string) []string {
 	if err != nil {
 		return nil
 	}
-	files := strings.Split(strings.TrimSpace(string(out)), "\n")
+	files := strings.Split(termtext.Clean(strings.TrimSpace(string(out))), "\n")
 	if len(files) > fileLimit {
 		files = files[:fileLimit]
 	}

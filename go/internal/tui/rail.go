@@ -22,6 +22,7 @@ import (
 
 	"n_ein/internal/brand"
 	"n_ein/internal/engine"
+	"n_ein/internal/termtext"
 	"n_ein/internal/workdoc"
 )
 
@@ -115,13 +116,18 @@ func gitChanges(project string) []change {
 	return list
 }
 
-// look mide el carril de verdad: documento de trabajo, Git y la sesión de Pi.
+// look mide el carril de verdad: documento de trabajo, Git y la sesión de Pi. Lo que sale del
+// disco es texto ajeno, como la salida de una herramienta: se limpia antes de pintarse.
 func (m Model) look() survey {
 	project := m.options.Project
-	found := survey{branch: workdoc.Branch(project), changes: gitChanges(project)}
+	found := survey{branch: termtext.Clean(workdoc.Branch(project)), changes: gitChanges(project)}
+	for index := range found.changes {
+		found.changes[index].path = termtext.Clean(found.changes[index].path)
+	}
 	if path := workdoc.Active(project); path != "" {
 		if data, err := os.ReadFile(path); err == nil {
-			found.doc, found.objective, found.tasks = true, workdoc.Objective(string(data)), workdoc.Tasks(string(data))
+			content := termtext.Clean(string(data))
+			found.doc, found.objective, found.tasks = true, workdoc.Objective(content), workdoc.Tasks(content)
 		}
 	}
 	if stats, err := m.engine.Stats(); err == nil {

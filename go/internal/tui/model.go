@@ -22,6 +22,7 @@ import (
 	"n_ein/internal/brand"
 	"n_ein/internal/difftext"
 	"n_ein/internal/engine"
+	"n_ein/internal/termtext"
 )
 
 const inputLimit = 8000
@@ -730,7 +731,7 @@ func (m Model) tooSmall() bool {
 
 // place es lo que la cabecera dice del sitio: el proyecto y, si la extensión la cuenta, la rama.
 func (m Model) place() string {
-	place := filepath.Base(m.options.Project)
+	place := termtext.Clean(filepath.Base(m.options.Project))
 	if branch := strings.TrimSpace(strings.TrimPrefix(m.status["nein-branch"], "rama ")); branch != "" {
 		place += " · " + branch
 	} else if m.options.Channel != "" {

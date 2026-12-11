@@ -223,7 +223,7 @@ func TestLookReadsGitAndTheWorkDocument(t *testing.T) {
 	}
 	git("init", "-q", "-b", "feat/carril")
 	write("a.txt", "uno\ndos\ntres\n")
-	write("docs/work/2026-12-11-carril.md", "# Carril\n\nEstado: activo · Rama: feat/carril\nObjetivo: ver el encargo sin preguntar.\n\n## Tareas\n\n- [x] T1 · Medir — hecho\n- [ ] T2 · Pintar — lo que entrega. Blocked by: T1.\n")
+	write("docs/work/2026-12-11-carril.md", "# Carril\n\nEstado: activo · Rama: feat/carril\nObjetivo: ver el encargo\x1b[2J sin preguntar.\n\n## Tareas\n\n- [x] T1 · Medir\x1b]52;c;aGk=\x07 — hecho\n- [ ] T2 · Pintar — lo que entrega. Blocked by: T1.\n")
 	git("add", "-A")
 	git("commit", "-qm", "base")
 	write("a.txt", "uno\nDOS\ntres\ncuatro\n")
@@ -234,6 +234,10 @@ func TestLookReadsGitAndTheWorkDocument(t *testing.T) {
 	found := h.model.look()
 	if !found.doc || found.objective != "ver el encargo sin preguntar." || len(found.tasks) != 2 || found.branch != "feat/carril" {
 		t.Fatalf("documento: %+v", found)
+	}
+	// El documento es texto del disco: sus secuencias de control no llegan a la pantalla.
+	if found.tasks[0].Text != "T1 · Medir — hecho" {
+		t.Fatalf("tarea sin limpiar: %q", found.tasks[0].Text)
 	}
 	want := []change{{path: "a.txt", added: 2, removed: 1}, {path: "nuevo.txt", added: 3}}
 	if len(found.changes) != 2 || found.changes[0] != want[0] || found.changes[1] != want[1] {
