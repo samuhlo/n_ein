@@ -146,7 +146,15 @@ func (m *Model) measure() tea.Cmd {
 		return nil
 	}
 	m.surveying = true
+	return m.survey()
+}
+
+// survey toma la medida con el motor que haya ahora: tras reabrir la sesión es otro.
+func (m Model) survey() tea.Cmd {
 	inspect := m.inspect
+	if inspect == nil {
+		inspect = m.look
+	}
 	return func() tea.Msg { return surveyMsg{inspect()} }
 }
 
@@ -338,13 +346,18 @@ func (m Model) railLines(rows int) ([]string, int) {
 		fixed++
 	}
 	spare := max(2, rows-fixed)
-	fileRoom := min(len(files), changeLimit, max(1, spare/3))
+	// Si todo cabe, se ve todo. Si no, los cambios ceden hasta tres filas y las tareas se quedan
+	// con el resto, alrededor de la que está en curso.
+	fileRoom := min(len(files), changeLimit)
+	if fileRoom+len(tasks) > spare {
+		fileRoom = min(fileRoom, max(min(fileRoom, 3), spare-len(tasks)), max(1, spare-1))
+	}
 	taskRoom := max(1, spare-fileRoom)
 	if len(tasks) > taskRoom {
-		start := min(max(0, current-taskRoom/2), len(tasks)-taskRoom)
-		hidden := len(tasks) - taskRoom + 1
-		kept := tasks[start : start+taskRoom-1]
-		tasks = append(append([]string{}, kept...), p.Fg(brand.Faint, w.others(hidden)))
+		size := taskRoom - 1
+		start := min(max(0, current-size/2), len(tasks)-size)
+		hidden := len(tasks) - size
+		tasks = append(append([]string{}, tasks[start:start+size]...), p.Fg(brand.Faint, w.others(hidden)))
 	}
 	chosen := -1
 	if m.changes && m.picked < len(data.changes) {
@@ -352,11 +365,12 @@ func (m Model) railLines(rows int) ([]string, int) {
 	}
 	if len(files) > fileRoom {
 		// La ventana de ficheros sigue al elegido.
-		start := min(max(0, chosen-(fileRoom-1)/2), len(files)-(fileRoom-1))
-		hidden := len(files) - fileRoom + 1
-		files = append(append([]string{}, files[start:start+fileRoom-1]...), p.Fg(brand.Faint, w.others(hidden)))
+		size := fileRoom - 1
+		start := min(max(0, chosen-size/2), len(files)-size)
+		hidden := len(files) - size
+		files = append(append([]string{}, files[start:start+size]...), p.Fg(brand.Faint, w.others(hidden)))
 		chosen -= start
-		if chosen >= fileRoom-1 {
+		if chosen < 0 || chosen >= size {
 			chosen = -1
 		}
 	}

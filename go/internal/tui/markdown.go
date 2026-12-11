@@ -16,11 +16,6 @@ import (
 	"n_ein/internal/brand"
 )
 
-type span struct {
-	text       string
-	bold, code bool
-}
-
 var (
 	headingLine = regexp.MustCompile(`^#{1,6}\s+(.*)$`)
 	itemLine    = regexp.MustCompile(`^(\s*)([-*+]|\d+[.)])\s+(.*)$`)
@@ -68,8 +63,19 @@ func (m Model) spans(text string) []span {
 	return out
 }
 
+type span struct {
+	text       string
+	bold, code bool
+	// dim apaga el trozo entero: es el tono del razonamiento.
+	dim bool
+}
+
 func (m Model) paint(s span, text string) string {
 	switch {
+	case s.dim && s.bold:
+		return m.p.Bold(m.p.Fg(brand.Faint, text))
+	case s.dim:
+		return m.p.Fg(brand.Faint, text)
 	case s.code:
 		return m.p.Fg(brand.Muted, text)
 	case s.bold:
@@ -80,6 +86,7 @@ func (m Model) paint(s span, text string) string {
 
 // flow reparte los trozos en líneas de ancho width; las siguientes a la primera llevan sangría.
 func (m Model) flow(spans []span, width int, first, rest string) []string {
+	dim := len(spans) > 0 && spans[0].dim
 	type word struct {
 		span
 		space bool
@@ -89,7 +96,7 @@ func (m Model) flow(spans []span, width int, first, rest string) []string {
 		for _, field := range strings.SplitAfter(s.text, " ") {
 			trimmed := strings.TrimRight(field, " ")
 			if trimmed != "" {
-				words = append(words, word{span: span{text: trimmed, bold: s.bold, code: s.code}})
+				words = append(words, word{span: span{text: trimmed, bold: s.bold, code: s.code, dim: s.dim}})
 			}
 			if trimmed != field {
 				words = append(words, word{span: s, space: true})
@@ -115,7 +122,7 @@ func (m Model) flow(spans []span, width int, first, rest string) []string {
 		for {
 			size := ansi.StringWidth(text)
 			if used+len(pending)+size <= room() {
-				line += m.paint(span{}, pending) + m.paint(w.span, text)
+				line += m.paint(span{dim: dim}, pending) + m.paint(w.span, text)
 				used += len(pending) + size
 				break
 			}
@@ -143,7 +150,18 @@ func (m Model) flow(spans []span, width int, first, rest string) []string {
 
 // markdown pinta el texto en líneas de ancho width.
 func (m Model) markdown(text string, width int) []string {
+	return m.rendered(text, width, false)
+}
+
+// rendered pinta markdown; con dim, todo en el tono apagado del razonamiento.
+func (m Model) rendered(text string, width int, dim bool) []string {
 	p := m.p
+	tone := func(spans []span) []span {
+		for index := range spans {
+			spans[index].dim = dim
+		}
+		return spans
+	}
 	var lines []string
 	var paragraph []string
 	first, rest := "", ""
@@ -151,7 +169,7 @@ func (m Model) markdown(text string, width int) []string {
 		if len(paragraph) == 0 {
 			return
 		}
-		lines = append(lines, m.flow(m.spans(strings.Join(paragraph, " ")), width, first, rest)...)
+		lines = append(lines, m.flow(tone(m.spans(strings.Join(paragraph, " "))), width, first, rest)...)
 		paragraph, first, rest = nil, "", ""
 	}
 	blank := func() {
@@ -181,7 +199,7 @@ func (m Model) markdown(text string, width int) []string {
 		case headingLine.MatchString(trimmed):
 			close()
 			title := headingLine.FindStringSubmatch(trimmed)[1]
-			lines = append(lines, m.flow([]span{{text: title, bold: true}}, width, "", "")...)
+			lines = append(lines, m.flow(tone([]span{{text: title, bold: true}}), width, "", "")...)
 		case strings.HasPrefix(trimmed, "|"):
 			close()
 			lines = append(lines, p.Fg(brand.Concrete, ansi.Truncate(trimmed, width, "…")))
@@ -189,7 +207,7 @@ func (m Model) markdown(text string, width int) []string {
 			close()
 			quote := strings.TrimSpace(strings.TrimPrefix(trimmed, ">"))
 			bar := p.Fg(brand.Structure, "▏") + " "
-			lines = append(lines, m.flow([]span{{text: quote, code: true}}, width, bar, bar)...)
+			lines = append(lines, m.flow(tone([]span{{text: quote, code: true}}), width, bar, bar)...)
 		case itemLine.MatchString(raw):
 			close()
 			parts := itemLine.FindStringSubmatch(raw)

@@ -98,3 +98,18 @@ func TestMarkdownColours(t *testing.T) {
 		}
 	}
 }
+
+// Los modelos titulan su razonamiento en negrita: se lee sin los asteriscos, y apagado entero.
+func TestThinkingIsDimMarkdown(t *testing.T) {
+	mono := New(newFake(), Options{Lang: "es"}, brand.Painter{})
+	got := strings.Join(mono.block(entry{kind: thinkingEntry, text: "**Inspecting the final diff**\n\nMiro `aviso.go` antes de editar."}, 60), "\n")
+	if got != "Inspecting the final diff\n\nMiro `aviso.go` antes de editar." {
+		t.Fatalf("razonamiento: %q", got)
+	}
+	colour := New(newFake(), Options{Lang: "es"}, brand.Painter{Color: true})
+	lines := colour.block(entry{kind: thinkingEntry, text: "**Título** y texto"}, 60)
+	p := colour.p
+	if len(lines) != 1 || !strings.Contains(lines[0], p.Bold(p.Fg(brand.Faint, "Título"))) || !strings.Contains(lines[0], p.Fg(brand.Faint, "texto")) || strings.Contains(lines[0], p.Fg(brand.Concrete, "texto")) {
+		t.Fatalf("razonamiento con color: %q", lines)
+	}
+}

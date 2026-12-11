@@ -244,3 +244,20 @@ func TestLookReadsGitAndTheWorkDocument(t *testing.T) {
 		t.Fatalf("cambios: %+v", found.changes)
 	}
 }
+
+// Con sitio de sobra no se esconde nada: todos los cambios y todas las tareas.
+func TestRailShowsEverythingThatFits(t *testing.T) {
+	data := surveyed
+	data.changes = []change{{path: "a.go", added: 1}, {path: "b.go", added: 2}, {path: "c.go", added: 3}, {path: "d.go", added: 4}, {path: "e.go", added: 5}}
+	h := wide(t, 120, 34, data)
+	screen := h.model.screen()
+	if strings.Contains(screen, "más") || !strings.Contains(screen, "│  e.go") || !strings.Contains(screen, "T4 notas de versión") {
+		t.Fatalf("pantalla:\n%s", screen)
+	}
+	// Con el alto justo, los cambios ceden hasta tres filas y la tarea en curso sigue a la vista.
+	h.send(tea.WindowSizeMsg{Width: 120, Height: 26})
+	screen = h.model.screen()
+	if !strings.Contains(screen, "▸ T3 partir el aviso") || !strings.Contains(screen, "… 3 más") || !strings.Contains(screen, "│  b.go") {
+		t.Fatalf("pantalla en 26 filas:\n%s", screen)
+	}
+}

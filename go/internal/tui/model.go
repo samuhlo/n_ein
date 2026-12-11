@@ -117,7 +117,8 @@ type Model struct {
 	files     func() []string
 	fileList  []string
 	filesAt   time.Time
-	// rail es la última medida del carril; inspect, quien la toma, y route, lo que eligió el enrutador.
+	// rail es la última medida del carril; inspect la toma en los tests (nil mide de verdad), y
+	// route es lo que eligió el enrutador.
 	rail       survey
 	inspect    func() survey
 	route      engine.Route
@@ -164,7 +165,6 @@ func New(session engine.Engine, options Options, painter brand.Painter) Model {
 		files: func() []string { return gitFiles(options.Project) },
 	}
 	m.rail.stats.ContextPercent = -1
-	m.inspect = m.look
 	m.diff = func(path string) []difftext.Row { return gitDiff(options.Project, path) }
 	return m
 }
@@ -205,8 +205,7 @@ func (m Model) beat() tea.Cmd {
 
 func (m Model) Init() tea.Cmd {
 	// Init no puede marcar la medida como en marcha: la primera se lanza tal cual.
-	inspect := m.inspect
-	return tea.Batch(m.wait(), m.loadCommands(), m.loadHistory(), func() tea.Msg { return surveyMsg{inspect()} })
+	return tea.Batch(m.wait(), m.loadCommands(), m.loadHistory(), m.survey())
 }
 
 func (m Model) working() bool { return m.phase != idle }

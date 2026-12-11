@@ -2,6 +2,7 @@ package tui
 
 import (
 	"errors"
+	"fmt"
 	"strings"
 	"testing"
 
@@ -169,6 +170,45 @@ func TestCrashOffersToReopen(t *testing.T) {
 	h.key(tea.KeyEnter, 0)
 	if len(second.prompts) != 1 || second.prompts[0] != "sigue" {
 		t.Fatalf("el encargo debía ir al motor nuevo: %q", second.prompts)
+	}
+}
+
+// Tras reabrir, el carril se mide con el motor nuevo, no con el que se cayó.
+func TestReopenedSessionMeasuresTheNewEngine(t *testing.T) {
+	h := open(t, 120, 30)
+	h.model.inspect = nil
+	h.model.options.Project = t.TempDir()
+	h.engine.stats = engine.Stats{Model: "viejo/motor", Thinking: "low", ContextPercent: 50}
+	second := newFake()
+	second.stats = engine.Stats{Model: "nein/auto", Thinking: "medium", ContextPercent: 12}
+	h.model.options.Reopen = func() (engine.Engine, error) { return second, nil }
+	h.send(eventMsg{engine.Exited{Err: errors.New("exit status 137")}})
+	h.send(closedMsg{})
+	h.engine = second
+	h.typeText("r")
+	if got := h.model.rail.stats; got.Model != "nein/auto" || got.ContextPercent != 12 {
+		t.Fatalf("medidas tras reabrir: %+v", got)
+	}
+}
+
+// Una caída puede dejar mucho escrito: se enseña cómo terminó y el final, con el aviso a la vista.
+func TestLongCrashCauseKeepsItsHeadAndTail(t *testing.T) {
+	h := open(t, 72, 20)
+	h.settle("hola")
+	var noise []string
+	for i := 1; i <= 40; i++ {
+		noise = append(noise, fmt.Sprintf("línea de ruido %d del lanzador", i))
+	}
+	h.send(eventMsg{engine.Exited{Err: errors.New("exit status 137 · " + strings.Join(noise, "\n") + "\n[WARN] :: PI_EXT_CHECK :: lo último")}})
+	h.send(closedMsg{})
+	screen := h.model.screen()
+	for _, want := range []string{"× Pi se cerró", "exit status 137", "[WARN] :: PI_EXT_CHECK :: lo último", "…"} {
+		if !strings.Contains(screen, want) {
+			t.Fatalf("falta %q:\n%s", want, screen)
+		}
+	}
+	if strings.Contains(screen, "ruido 20 ") {
+		t.Fatalf("el ruido intermedio no cabe ni hace falta:\n%s", screen)
 	}
 }
 

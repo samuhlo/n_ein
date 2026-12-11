@@ -24,6 +24,8 @@ const (
 	smallestWidth, smallestHeight = 40, 10
 	// outputLimit acota la salida desplegada de un recibo.
 	outputLimit = 40
+	// causeLines acota la causa de una caída, que puede traer la salida entera del lanzador.
+	causeLines = 6
 )
 
 // total es el ancho útil: el de la terminal menos el margen, con tope para que el texto no se estire.
@@ -93,9 +95,7 @@ func (m Model) block(e entry, width int) []string {
 		}
 	case thinkingEntry:
 		if strings.TrimSpace(e.text) != "" {
-			for _, line := range m.wrapped(strings.TrimSpace(e.text), width) {
-				lines = append(lines, p.Fg(brand.Faint, line))
-			}
+			lines = m.rendered(strings.TrimSpace(e.text), width, true)
 		}
 	case toolEntry:
 		lines = []string{m.receiptLine(e, width)}
@@ -342,7 +342,12 @@ func (m Model) screen() string {
 	}
 	if m.gone != nil {
 		body = append(append([]string{}, body...), "", p.Fg(brand.Removed, "× "+m.w.gone))
-		for _, line := range m.wrapped(m.gone.Error(), total-2) {
+		// De una causa larga se enseña cómo terminó y lo último que dejó dicho.
+		cause := m.wrapped(m.gone.Error(), total-2)
+		if len(cause) > causeLines {
+			cause = append([]string{cause[0], "…"}, cause[len(cause)-causeLines+2:]...)
+		}
+		for _, line := range cause {
 			body = append(body, "  "+p.Fg(brand.Muted, line))
 		}
 	}

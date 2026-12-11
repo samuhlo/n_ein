@@ -363,3 +363,20 @@ func TestPanelLeavesWhenItsToolEnds(t *testing.T) {
 		t.Fatalf("el selector del comando desapareció:\n%s", command.model.screen())
 	}
 }
+
+// Con la conversación llena, el panel no se pega a su última línea.
+func TestPanelKeepsABlankLineAboveItsRule(t *testing.T) {
+	h := long(t)
+	h.event(engine.ToolStarted{ID: "z", Name: "bash", Args: map[string]any{"command": "rm -rf victima"}})
+	h.ask(guardQuestion)
+	lines := h.screen()
+	for index, line := range lines {
+		if strings.HasPrefix(strings.TrimSpace(line), "──") {
+			if strings.TrimSpace(lines[index-1]) != "" || !strings.Contains(lines[index-2], "? ejecuta   rm -rf victima") {
+				t.Fatalf("sobre la regla: %q y %q", lines[index-2], lines[index-1])
+			}
+			return
+		}
+	}
+	t.Fatalf("pantalla sin regla:\n%s", strings.Join(lines, "\n"))
+}

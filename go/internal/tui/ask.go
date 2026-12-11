@@ -366,6 +366,7 @@ func (m Model) panel(width, rows int) []string {
 	// Regla, encabezado y teclas con sus respiros son fijos. Después mandan los controles: de
 	// una lista larga se ve la ventana que contiene la opción elegida, y de un editor, el final.
 	// El texto de la pregunta ocupa lo que quede.
+	// (Con sitio, una línea en blanco separa además la conversación de la regla.)
 	const frame = 7
 	if room := max(1, rows-frame-len(lead)); len(controls) > room {
 		start := len(controls) - room
@@ -386,7 +387,11 @@ func (m Model) panel(width, rows int) []string {
 		lines = append(lines, "")
 	}
 	lines = append(lines, controls...)
-	return append(lines, "", p.Fg(brand.Faint, ansi.Truncate(keys, width, "…")), "")
+	lines = append(lines, "", p.Fg(brand.Faint, ansi.Truncate(keys, width, "…")), "")
+	if len(lines) < rows {
+		lines = append([]string{""}, lines...)
+	}
+	return lines
 }
 
 func limitRunes(text string, limit int) string {
