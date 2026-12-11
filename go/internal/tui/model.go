@@ -677,8 +677,10 @@ func (m Model) apply(event engine.Event) (Model, tea.Cmd) {
 		if m.working() {
 			m.phase = thinking
 		}
-		// Una herramienta puede haber tocado el árbol o el documento de trabajo.
-		return m, m.measure()
+		// Una pregunta que era de esta herramienta ya no espera respuesta, y la herramienta puede
+		// haber tocado el árbol o el documento de trabajo.
+		next, closed := m.dismiss(e.ID)
+		return next, tea.Batch(closed, next.measure())
 	case engine.Question:
 		m.open(e)
 	case engine.Notice:

@@ -23,6 +23,7 @@ import (
 	"syscall"
 	"time"
 
+	"n_ein/internal/tail"
 	"n_ein/internal/termtext"
 )
 
@@ -31,7 +32,7 @@ type Pi struct {
 	cmd    *exec.Cmd
 	in     io.WriteCloser
 	out    io.ReadCloser
-	stderr *tailBuffer
+	stderr *tail.Buffer
 	tap    func(direction byte, line []byte)
 	events chan Event
 	exited chan struct{}
@@ -71,7 +72,7 @@ func start(cmd *exec.Cmd, tap func(direction byte, line []byte)) (*Pi, error) {
 		return nil, err
 	}
 	p := &Pi{
-		cmd: cmd, in: in, out: out, stderr: &tailBuffer{limit: 4096}, tap: tap,
+		cmd: cmd, in: in, out: out, stderr: &tail.Buffer{Limit: 4096}, tap: tap,
 		events: make(chan Event), exited: make(chan struct{}),
 		grace: 10 * time.Second, patience: 5 * time.Second,
 		waiting: map[string]chan response{}, questions: map[string]bool{},
@@ -489,27 +490,4 @@ func (p *Pi) deliver() {
 			p.events <- event
 		}
 	}
-}
-
-// tailBuffer guarda solo el final de stderr: basta para explicar una caída.
-type tailBuffer struct {
-	mu    sync.Mutex
-	data  bytes.Buffer
-	limit int
-}
-
-func (b *tailBuffer) Write(chunk []byte) (int, error) {
-	b.mu.Lock()
-	defer b.mu.Unlock()
-	b.data.Write(chunk)
-	if extra := b.data.Len() - b.limit; extra > 0 {
-		b.data.Next(extra)
-	}
-	return len(chunk), nil
-}
-
-func (b *tailBuffer) String() string {
-	b.mu.Lock()
-	defer b.mu.Unlock()
-	return b.data.String()
 }

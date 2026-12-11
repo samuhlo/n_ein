@@ -77,9 +77,9 @@ func TestModelPanelSetsModelAndEffort(t *testing.T) {
     openai-codex/gpt-6-sol         GPT-6 Sol
     claude-bridge/claude-opus-5-5  Claude Opus 5.5
 
-  j/k mover · enter elegir · esc cancelar
+  escribe para filtrar · ↑↓ mover · enter elegir · esc cancelar
 `)
-	h.typeText("j")
+	h.key(tea.KeyDown, 0)
 	h.key(tea.KeyEnter, 0)
 	if h.engine.model != (engine.ModelInfo{Provider: "openai-codex", ID: "gpt-6-sol", Name: "GPT-6 Sol"}) {
 		t.Fatalf("modelo fijado: %+v", h.engine.model)
@@ -89,7 +89,7 @@ func TestModelPanelSetsModelAndEffort(t *testing.T) {
 	if !strings.Contains(screen, "// 001  ESFUERZO") || !strings.Contains(screen, "    low\n  ▸ medium            actual\n    high") {
 		t.Fatalf("pantalla:\n%s", screen)
 	}
-	h.typeText("j")
+	h.key(tea.KeyDown, 0)
 	h.key(tea.KeyEnter, 0)
 	if h.engine.stats.Thinking != "high" {
 		t.Fatalf("esfuerzo fijado: %q", h.engine.stats.Thinking)
@@ -121,7 +121,8 @@ func TestModelWithoutEffortLevelsSkipsThatStep(t *testing.T) {
 	h.engine.levels = []string{"off"}
 	h.typeText("/modelo")
 	h.key(tea.KeyEnter, 0)
-	h.typeText("jj")
+	h.key(tea.KeyDown, 0)
+	h.key(tea.KeyDown, 0)
 	h.key(tea.KeyEnter, 0)
 	screen := h.model.screen()
 	if strings.Contains(screen, "ESFUERZO") || !strings.Contains(screen, "· modelo: claude-bridge/claude-opus-5-5") {
@@ -211,5 +212,31 @@ func TestHandoffLeavesWithItsSummary(t *testing.T) {
 	crashed.send(closedMsg{})
 	if crashed.quit || crashed.model.Handoff() != "" || !strings.Contains(crashed.model.screen(), "Pi se cerró") {
 		t.Fatalf("pantalla:\n%s", crashed.model.screen())
+	}
+}
+
+// Con muchos modelos, escribir estrecha la lista: lo elegido es lo que se ve, no su posición original.
+func TestModelPanelFiltersAsYouType(t *testing.T) {
+	h := modelling(t)
+	h.typeText("/modelo")
+	h.key(tea.KeyEnter, 0)
+	h.typeText("OPUS")
+	screen := h.model.screen()
+	if !strings.Contains(screen, "  ▸ OPUS█\n\n  ▸ claude-bridge/claude-opus-5-5  Claude Opus 5.5\n\n") || strings.Contains(screen, "gpt-6-sol") {
+		t.Fatalf("pantalla:\n%s", screen)
+	}
+	h.typeText("zz")
+	if !strings.Contains(h.model.screen(), "sin coincidencias") {
+		t.Fatalf("pantalla:\n%s", h.model.screen())
+	}
+	h.key(tea.KeyEnter, 0)
+	if h.engine.model != (engine.ModelInfo{}) || !strings.Contains(h.model.screen(), "MODELO") {
+		t.Fatalf("enter sin coincidencias no elige nada: %+v", h.engine.model)
+	}
+	h.key(tea.KeyBackspace, 0)
+	h.key(tea.KeyBackspace, 0)
+	h.key(tea.KeyEnter, 0)
+	if h.engine.model.ID != "claude-opus-5-5" {
+		t.Fatalf("modelo fijado: %+v", h.engine.model)
 	}
 }

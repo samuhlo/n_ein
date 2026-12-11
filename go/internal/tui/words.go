@@ -9,52 +9,52 @@ import "fmt"
 // =============================================================================
 
 type words struct {
-	session                                                              string
-	invite                                                               string
-	keysIdle, keysWorking, keysGone, keysQuit                            string
-	thinking, writing, running, stopping                                 string
-	closing                                                              string
-	interrupted                                                          string
-	stops                                                                string
-	rejected                                                             func(string) string
-	gone                                                                 string
-	decision, no, yes                                                    string
-	dontRun, dontRunNote, run, runNote                                   string
-	keysChoose, keysGuard, keysAnswer, keysConfirm                       string
-	keysEditor, expired                                                  string
-	position                                                             func(int, int) string
-	keysFocus, tabHint                                                   string
-	keysQueue, keysSlash, keysFile                                       string
-	redirect, queued                                                     string
-	cmdNew, cmdNewNote, cmdCompact, cmdCompactNote, cmdQuit, cmdQuitNote string
-	newRefused, busyFirst                                                string
-	railJob, railChanges, railSession                                    string
-	railModel, railBranch, railContext                                   string
-	railNoJob, railNoChanges, railKey                                    string
-	others                                                               func(int) string
-	changesTitle, keysChanges, changesHint                               string
-	changed                                                              func(int) string
-	cmdModel, cmdModelNote, modelTitle, effortTitle, current             string
-	modelSet                                                             func(string, string) string
-	logIn, keysReopen                                                    string
-	tooSmall                                                             string
-	retrying, compacting                                                 string
-	retry                                                                func(int, int, string, string) string
-	exhausted, compactFailed                                             func(string) string
-	compacted                                                            func(string, string) string
-	compactAborted                                                       string
-	more                                                                 func(int) string
-	below                                                                func(int) string
-	symbols, files, answers                                              func(int) string
-	loaded, truncated, noIndex                                           string
-	nextRequest, riskNext, manualKept, noChange                          string
-	noAnswer, handoffWhen, notReady                                      string
-	verbs                                                                map[string]string
-	lines, results                                                       func(int) string
-	noOutput, noResults, failed, done                                    string
-	edited, notRun                                                       string
-	exitCode                                                             func(string) string
-	seconds                                                              func(int) string
+	session                                                               string
+	invite                                                                string
+	keysIdle, keysWorking, keysGone, keysQuit                             string
+	thinking, writing, running, stopping                                  string
+	closing                                                               string
+	interrupted                                                           string
+	stops                                                                 string
+	rejected                                                              func(string) string
+	gone                                                                  string
+	decision, no, yes                                                     string
+	dontRun, dontRunNote, run, runNote                                    string
+	keysChoose, keysGuard, keysAnswer, keysConfirm, keysFilter, noMatches string
+	keysEditor, expired                                                   string
+	position                                                              func(int, int) string
+	keysFocus, tabHint                                                    string
+	keysQueue, keysSlash, keysFile                                        string
+	redirect, queued                                                      string
+	cmdNew, cmdNewNote, cmdCompact, cmdCompactNote, cmdQuit, cmdQuitNote  string
+	newRefused, busyFirst                                                 string
+	railJob, railChanges, railSession                                     string
+	railModel, railBranch, railContext                                    string
+	railNoJob, railNoChanges, railKey                                     string
+	others                                                                func(int) string
+	changesTitle, keysChanges, changesHint                                string
+	changed                                                               func(int) string
+	cmdModel, cmdModelNote, modelTitle, effortTitle, current              string
+	modelSet                                                              func(string, string) string
+	logIn, keysReopen                                                     string
+	tooSmall                                                              string
+	retrying, compacting                                                  string
+	retry                                                                 func(int, int, string, string) string
+	exhausted, compactFailed                                              func(string) string
+	compacted                                                             func(string, string) string
+	compactAborted                                                        string
+	more                                                                  func(int) string
+	below                                                                 func(int) string
+	symbols, files, answers                                               func(int) string
+	loaded, truncated, noIndex                                            string
+	nextRequest, riskNext, manualKept, noChange                           string
+	noAnswer, handoffWhen, notReady                                       string
+	verbs                                                                 map[string]string
+	lines, results                                                        func(int) string
+	noOutput, noResults, failed, done                                     string
+	edited, notRun                                                        string
+	exitCode                                                              func(string) string
+	seconds                                                               func(int) string
 }
 
 func plural(count int, one, many string) string {
@@ -77,6 +77,7 @@ var spanish = words{
 	decision:    "DECISIÓN", no: "no", yes: "sí",
 	dontRun: "no ejecutar", dontRunNote: "ein busca otra forma", run: "ejecutar", runNote: "solo esta vez",
 	keysChoose: "j/k mover · enter elegir · esc cancelar", keysGuard: "↑↓ mover · enter elegir · esc no ejecutar", keysConfirm: "↑↓ mover · enter elegir · esc cancelar",
+	keysFilter: "escribe para filtrar · ↑↓ mover · enter elegir · esc cancelar", noMatches: "sin coincidencias",
 	keysAnswer: "enter responde · esc cancelar",
 	keysEditor: "ctrl+s guarda · enter salto de línea · esc cancelar",
 	expired:    "sin respuesta a tiempo",
@@ -157,6 +158,7 @@ var english = words{
 	decision:    "DECISION", no: "no", yes: "yes",
 	dontRun: "do not run", dontRunNote: "ein finds another way", run: "run", runNote: "just this once",
 	keysChoose: "j/k move · enter choose · esc cancel", keysGuard: "↑↓ move · enter choose · esc do not run", keysConfirm: "↑↓ move · enter choose · esc cancel",
+	keysFilter: "type to filter · ↑↓ move · enter choose · esc cancel", noMatches: "no matches",
 	keysAnswer: "enter answers · esc cancel",
 	keysEditor: "ctrl+s saves · enter new line · esc cancel",
 	expired:    "no answer in time",

@@ -43,6 +43,9 @@ type ask struct {
 	deadline time.Time
 	// since es cuándo pasó a ser la pregunta que se ve.
 	since time.Time
+	// tool es la herramienta por la que Pi pregunta, cuando se sabe: al terminar ella, la
+	// pregunta ya no espera respuesta.
+	tool string
 	// local atiende un panel de la propia interfaz, que Pi no ha preguntado: recibe la
 	// opción elegida, o -1 si se cancela.
 	local func(m Model, chosen int) (Model, tea.Cmd)
@@ -51,6 +54,33 @@ type ask struct {
 type choice struct {
 	label, note string
 	answer      engine.Answer
+	// index es su posición entre todas las opciones, que es lo que recibe un panel propio.
+	index int
+}
+
+// filterable dice si la lista se estrecha escribiendo: las de la propia interfaz, que pueden
+// ser largas. En las de Pi las letras se quedan para moverse.
+func (a ask) filterable() bool {
+	return a.local != nil && a.question.Method == engine.AskSelect
+}
+
+// shown son las opciones que se ven: todas, o las que contienen lo escrito en una lista que filtra.
+func (m Model) shown(a ask) []choice {
+	all := m.choices(a.question)
+	for index := range all {
+		all[index].index = index
+	}
+	if !a.filterable() || a.text == "" {
+		return all
+	}
+	query := strings.ToLower(a.text)
+	var kept []choice
+	for _, c := range all {
+		if strings.Contains(strings.ToLower(c.label+" "+c.note), query) {
+			kept = append(kept, c)
+		}
+	}
+	return kept
 }
 
 func (m Model) choices(q engine.Question) []choice {
@@ -82,6 +112,16 @@ func (m *Model) open(q engine.Question) {
 	if q.Timeout > 0 {
 		next.deadline = m.now().Add(q.Timeout)
 	}
+	// La guarda pregunta por el comando en marcha y nein_ask es él mismo una herramienta: si es
+	// la única, la pregunta es suya y se irá con ella.
+	if len(m.tools) == 1 {
+		for id, index := range m.tools {
+			name := m.entries[index].tool
+			if name == "nein_ask" || (q.Title == guardTitle && (name == "bash" || name == "nein_job")) {
+				next.tool = id
+			}
+		}
+	}
 	m.asks = append(m.asks, next)
 	m.front()
 }
@@ -108,6 +148,24 @@ func (m Model) reply(answer engine.Answer) (Model, tea.Cmd) {
 	}
 	session := m.engine
 	return m, func() tea.Msg { return orderMsg{session.Answer(id, answer)} }
+}
+
+// dismiss retira las preguntas de una herramienta que ya terminó: Pi las dio por cerradas sin
+// avisar, y contestarlas ahora no haría nada.
+func (m Model) dismiss(tool string) (Model, tea.Cmd) {
+	var cmds []tea.Cmd
+	kept := m.asks[:0:0]
+	for _, a := range m.asks {
+		if a.tool != tool || a.local != nil {
+			kept = append(kept, a)
+			continue
+		}
+		session, id := m.engine, a.question.ID
+		cmds = append(cmds, func() tea.Msg { _ = session.Answer(id, engine.Cancel()); return nil })
+	}
+	m.asks = kept
+	m.front()
+	return m, tea.Batch(cmds...)
 }
 
 // expire retira las preguntas cuyo plazo venció: Pi ya las dio por canceladas.
@@ -140,22 +198,45 @@ func (m Model) askKey(key tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 	}
 	switch current.question.Method {
 	case engine.AskConfirm, engine.AskSelect:
-		choices := m.choices(current.question)
+		choices := m.shown(*current)
 		// BLINDAJE -> En una confirmación solo mueven las flechas: una «j» de lo que se estaba
 		// escribiendo no puede dejar el cursor sobre «ejecutar».
 		if current.question.Method == engine.AskConfirm && (value == "j" || value == "k") {
 			return m, nil
 		}
+		// En una lista que filtra, las letras son el filtro y solo mueven las flechas.
+		if current.filterable() {
+			switch {
+			case value == "backspace":
+				if current.text != "" {
+					_, size := utf8.DecodeLastRuneInString(current.text)
+					current.text, current.cursor = current.text[:len(current.text)-size], 0
+				}
+				return m, nil
+			case value == "ctrl+u":
+				current.text, current.cursor = "", 0
+				return m, nil
+			case key.Text != "":
+				current.text, current.cursor = limitRunes(current.text+termtext.Clean(key.Text), 80), 0
+				return m, nil
+			}
+		}
 		switch value {
 		case "j", "down":
-			current.cursor = min(current.cursor+1, len(choices)-1)
+			current.cursor = min(current.cursor+1, max(0, len(choices)-1))
 		case "k", "up":
 			current.cursor = max(current.cursor-1, 0)
 		case "enter":
-			if len(choices) == 0 {
+			switch {
+			case len(choices) == 0 && current.filterable():
+				return m, nil
+			case len(choices) == 0:
 				return m.reply(engine.Cancel())
 			}
-			return m.reply(choices[current.cursor].answer)
+			// Un panel propio recibe la posición de la opción entre todas, no entre las filtradas.
+			chosen := choices[current.cursor]
+			current.cursor = chosen.index
+			return m.reply(chosen.answer)
 		}
 	case engine.AskInput, engine.AskEditor:
 		multiline := current.question.Method == engine.AskEditor
@@ -220,11 +301,12 @@ func (m Model) panel(width, rows int) []string {
 		}
 	}
 
-	var controls []string
+	// lead son las líneas fijas sobre los controles: lo escrito en una lista que filtra.
+	var controls, lead []string
 	keys := m.w.keysChoose
 	switch q.Method {
 	case engine.AskConfirm, engine.AskSelect:
-		choices := m.choices(q)
+		choices := m.shown(current)
 		labels := 0
 		for _, c := range choices {
 			labels = max(labels, ansi.StringWidth(c.label))
@@ -253,6 +335,14 @@ func (m Model) panel(width, rows int) []string {
 			keys = m.w.keysGuard
 		case q.Method == engine.AskConfirm:
 			keys = m.w.keysConfirm
+		case current.filterable():
+			keys = m.w.keysFilter
+			if len(choices) == 0 {
+				controls = []string{p.Fg(brand.Faint, m.w.noMatches)}
+			}
+			if current.text != "" {
+				lead = []string{m.field(current.text, "", width), ""}
+			}
 		}
 	case engine.AskInput:
 		keys = m.w.keysAnswer
@@ -277,13 +367,14 @@ func (m Model) panel(width, rows int) []string {
 	// una lista larga se ve la ventana que contiene la opción elegida, y de un editor, el final.
 	// El texto de la pregunta ocupa lo que quede.
 	const frame = 7
-	if room := max(1, rows-frame); len(controls) > room {
+	if room := max(1, rows-frame-len(lead)); len(controls) > room {
 		start := len(controls) - room
 		if q.Method != engine.AskEditor {
 			start = min(max(0, current.cursor-room/2), start)
 		}
 		controls = controls[start : start+room]
 	}
+	controls = append(lead, controls...)
 	if room := rows - frame - len(controls) - 1; len(text) > max(0, room) {
 		text = text[:max(0, room)]
 	}

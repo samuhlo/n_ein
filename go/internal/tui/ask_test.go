@@ -331,3 +331,35 @@ func TestPanelFitsNarrowAndShortTerminals(t *testing.T) {
 		}
 	}
 }
+
+// Pi puede dar por cerrada una pregunta sin avisar (su herramienta se cortó): cuando esa
+// herramienta termina, el panel ya no tiene a quién contestar y se retira.
+func TestPanelLeavesWhenItsToolEnds(t *testing.T) {
+	h := asking(t, 72, 24)
+	h.event(engine.ToolFinished{ID: "t", Name: "bash", Output: "Command aborted", Failed: true})
+	screen := h.model.screen()
+	if strings.Contains(screen, "COMANDO DESTRUCTIVO") || !strings.Contains(screen, "enter lo encola") {
+		t.Fatalf("el panel sigue abierto sin nadie a quien contestar:\n%s", screen)
+	}
+
+	asked := open(t, 72, 24)
+	asked.typeText("pregunta")
+	asked.key(tea.KeyEnter, 0)
+	asked.event(engine.ToolStarted{ID: "a", Name: "nein_ask", Args: map[string]any{}})
+	asked.ask(engine.Question{ID: "s", Method: engine.AskSelect, Title: "¿Cuál?", Options: []string{"una", "otra"}})
+	asked.event(engine.ToolFinished{ID: "a", Name: "nein_ask", Ran: true})
+	if strings.Contains(asked.model.screen(), "DECISIÓN") {
+		t.Fatalf("la pregunta de nein_ask debía irse con su herramienta:\n%s", asked.model.screen())
+	}
+
+	// El selector de un comando no depende de ninguna herramienta: sigue ahí aunque acabe una.
+	command := open(t, 72, 24)
+	command.typeText("hazlo")
+	command.key(tea.KeyEnter, 0)
+	command.event(engine.ToolStarted{ID: "b", Name: "bash", Args: map[string]any{"command": "sleep 5"}})
+	command.ask(engine.Question{ID: "p", Method: engine.AskSelect, Title: "// 004 PROCESOS", Options: []string{"servidor"}})
+	command.event(engine.ToolFinished{ID: "b", Name: "bash", Ran: true})
+	if !strings.Contains(command.model.screen(), "// 001  PROCESOS") {
+		t.Fatalf("el selector del comando desapareció:\n%s", command.model.screen())
+	}
+}

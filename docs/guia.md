@@ -239,7 +239,7 @@ Claude conserva sus tareas en segundo plano y avisos nativos; la paleta expone `
 
 En la vista de cambios, `j/k` cambia de fichero, las flechas eligen línea, `enter` abre `$EDITOR` en ella y `c` la lleva al borrador para comentársela a ein. Una pregunta de una extensión (la guarda de comandos destructivos, `nein_ask`, un selector) ocupa el sitio de la entrada: flechas (también `j/k` en las listas), `enter` y `esc`, que siempre es la respuesta segura. En una confirmación solo mueven las flechas y las teclas no cuentan durante el primer instante, para que lo que venías escribiendo no la conteste. Si Pi se cae, se enseña la causa y `r` reabre la sesión guardada. El relevo a Claude funciona igual que desde Pi: la interfaz se cierra y Claude recibe la terminal. Iniciar sesión en un proveedor sigue siendo cosa de `nein-setup` o de la TUI de Pi.
 
-Los comandos de Pi que dependen de un panel de su TUI (`/nein:models`, `/nein:comandos`, `/nein:contexto`, `/todo`, `/nein:equipo`) no se ofrecen aquí: el modelo se elige con `/modelo`, y el encargo y el contexto están en el carril.
+Los comandos de Pi que dependen de un panel de su TUI (`/nein:models`, `/nein:comandos`, `/nein:contexto`, `/todo`, `/nein:equipo`) no se ofrecen aquí: el modelo se elige con `/modelo` (escribe para estrechar la lista), y el encargo y el contexto están en el carril.
 
 ## Comandos destructivos
 

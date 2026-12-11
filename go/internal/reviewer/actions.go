@@ -18,6 +18,8 @@ import (
 	"sync"
 	"syscall"
 	"time"
+
+	"n_ein/internal/tail"
 )
 
 // Notifier avisa fuera de la TUI cuando termina una revisión; Herdr lo hace en su barra.
@@ -150,7 +152,7 @@ func (m Model) copyText() string {
 // reviewJob es una revisión lanzada desde la TUI; Stop la cancela como ctrl+c en la terminal.
 type reviewJob struct {
 	cmd      *exec.Cmd
-	stderr   *tailBuffer
+	stderr   *tail.Buffer
 	finished chan struct{}
 	once     sync.Once
 	err      error
@@ -159,7 +161,7 @@ type reviewJob struct {
 func startReview(packageRoot, repo string) (*reviewJob, error) {
 	cmd := exec.Command(filepath.Join(packageRoot, "bin", "n-ein-previewer"), "review", "--no-open", "--json", "--project", repo)
 	cmd.Dir = repo
-	job := &reviewJob{cmd: cmd, stderr: &tailBuffer{limit: 2048}, finished: make(chan struct{})}
+	job := &reviewJob{cmd: cmd, stderr: &tail.Buffer{Limit: 2048}, finished: make(chan struct{})}
 	cmd.Stderr = job.stderr
 	if err := cmd.Start(); err != nil {
 		return nil, err
