@@ -13,12 +13,12 @@ import (
 	"github.com/charmbracelet/x/ansi"
 
 	"n_ein/internal/brand"
+	"n_ein/internal/engine"
 )
 
 const (
-	textWidth  = 100
-	minWidth   = 20
-	footerRows = 7
+	textWidth = 100
+	minWidth  = 20
 )
 
 // total es el ancho útil: el de la terminal menos el margen, con tope para que el texto no se estire.
@@ -34,9 +34,20 @@ func (m Model) wrapped(text string, width int) []string {
 	return strings.Split(ansi.Wrap(strings.TrimRight(text, "\n"), width, ""), "\n")
 }
 
+// awaiting dice si el recibo es el del comando por el que pregunta la guarda: el único en marcha.
+func (m Model) awaiting(e entry) bool {
+	if e.done || len(m.asks) == 0 || m.asks[0].question.Method != engine.AskConfirm {
+		return false
+	}
+	return len(m.tools) == 1
+}
+
 func (m Model) receiptLine(e entry, width int) string {
 	p := m.p
 	glyph, live := p.Fg(brand.Yellow, "▸"), true
+	if m.awaiting(e) {
+		glyph = p.Fg(brand.Yellow, "?")
+	}
 	meta := ""
 	if e.done {
 		glyph, live = p.Fg(brand.Added, "✓"), false
@@ -133,32 +144,37 @@ func (m Model) workingLine() string {
 	return flap + "  " + p.Fg(brand.Concrete, word+"…") + "  " + p.Fg(brand.Faint, rest)
 }
 
-func (m Model) inputLine(width int) string {
+func (m Model) cursor() string {
+	if m.p.Color {
+		return m.p.Bg(brand.Concrete, " ")
+	}
+	return "█"
+}
+
+// field pinta una entrada de una línea: `▸`, lo escrito y el cursor, o su texto de ayuda.
+func (m Model) field(value, placeholder string, width int) string {
 	p := m.p
 	prompt := p.Fg(brand.Yellow, "▸") + " "
 	room := max(1, width-3)
-	if m.input == "" {
-		placeholder := ""
-		switch {
-		case m.working():
-			placeholder = m.w.busy
-		case len(m.entries) == 0:
-			placeholder = m.w.invite
-		}
-		if placeholder != "" {
-			return prompt + p.Fg(brand.Faint, ansi.Truncate(placeholder, room, "…"))
-		}
+	if value == "" && placeholder != "" {
+		return prompt + p.Fg(brand.Faint, ansi.Truncate(placeholder, room, "…"))
 	}
 	// De un texto largo se ve el final, que es donde se escribe.
-	shown := m.input
-	if extra := ansi.StringWidth(shown) - room; extra > 0 {
-		shown = "…" + ansi.TruncateLeft(shown, extra+1, "")
+	if extra := ansi.StringWidth(value) - room; extra > 0 {
+		value = "…" + ansi.TruncateLeft(value, extra+1, "")
 	}
-	cursor := "█"
-	if p.Color {
-		cursor = p.Bg(brand.Concrete, " ")
+	return prompt + p.Fg(brand.Concrete, value) + m.cursor()
+}
+
+func (m Model) inputLine(width int) string {
+	placeholder := ""
+	switch {
+	case m.working():
+		placeholder = m.w.busy
+	case len(m.entries) == 0:
+		placeholder = m.w.invite
 	}
-	return prompt + p.Fg(brand.Concrete, shown) + cursor
+	return m.field(m.input, placeholder, width)
 }
 
 // screen compone la pantalla entera, con tantas líneas como alto tiene la terminal.
@@ -179,14 +195,6 @@ func (m Model) screen() string {
 			body = append(body, "  "+p.Fg(brand.Muted, line))
 		}
 	}
-	room := max(0, height-2-footerRows)
-	if len(body) > room {
-		body = body[len(body)-room:]
-	}
-	for len(body) < room {
-		body = append(body, "")
-	}
-
 	keys := m.w.keysIdle
 	switch {
 	case m.gone != nil:
@@ -194,13 +202,25 @@ func (m Model) screen() string {
 	case m.working():
 		keys = m.w.keysWorking
 	}
-	lines := append([]string{header, ""}, body...)
-	lines = append(lines,
+	foot := []string{
 		m.workingLine(), "",
 		p.Fg(brand.Structure, strings.Repeat("─", total)),
 		m.inputLine(total), "",
 		p.Fg(brand.Faint, ansi.Truncate(keys, total, "…")), "",
-	)
+	}
+	// Una pregunta abierta ocupa el sitio de la entrada; al salir o con Pi caído ya no se contesta.
+	if len(m.asks) > 0 && !m.closing && m.gone == nil {
+		foot = m.panel(total, max(0, height-2))
+	}
+	room := max(0, height-2-len(foot))
+	if len(body) > room {
+		body = body[len(body)-room:]
+	}
+	for len(body) < room {
+		body = append(body, "")
+	}
+	lines := append([]string{header, ""}, body...)
+	lines = append(lines, foot...)
 	if len(lines) > height {
 		lines = lines[len(lines)-height:]
 	}

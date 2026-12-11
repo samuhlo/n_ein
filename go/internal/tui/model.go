@@ -80,6 +80,8 @@ type Model struct {
 	tools   map[string]int
 	status  map[string]string
 	input   string
+	// asks son las preguntas abiertas; la primera es la que se ve.
+	asks []ask
 
 	phase    phase
 	since    time.Time
@@ -140,7 +142,33 @@ func (m Model) working() bool { return m.phase != idle }
 // ACTUALIZACIÓN
 // ----------------------------------------------------------------------------
 
+// animated dice si hay algo en pantalla que cambia solo: la pala, el cierre o una cuenta atrás.
+func (m Model) animated() bool {
+	if m.working() || (m.closing && !m.exited) {
+		return true
+	}
+	for _, a := range m.asks {
+		if !a.deadline.IsZero() {
+			return true
+		}
+	}
+	return false
+}
+
+// Update aplica el mensaje y mantiene un único reloj mientras haga falta.
 func (m Model) Update(message tea.Msg) (tea.Model, tea.Cmd) {
+	next, cmd := m.update(message)
+	if _, beat := message.(tickMsg); beat {
+		next.ticking = false
+	}
+	if !next.ticking && next.animated() {
+		next.ticking = true
+		cmd = tea.Batch(cmd, next.beat())
+	}
+	return next, cmd
+}
+
+func (m Model) update(message tea.Msg) (Model, tea.Cmd) {
 	switch msg := message.(type) {
 	case tea.WindowSizeMsg:
 		m.width, m.height = msg.Width, msg.Height
@@ -155,11 +183,7 @@ func (m Model) Update(message tea.Msg) (tea.Model, tea.Cmd) {
 		}
 		return m, nil
 	case tickMsg:
-		if m.working() || (m.closing && !m.exited) {
-			return m, m.beat()
-		}
-		m.ticking = false
-		return m, nil
+		return m.expire()
 	case promptedMsg:
 		switch {
 		case msg.err != nil:
@@ -175,10 +199,15 @@ func (m Model) Update(message tea.Msg) (tea.Model, tea.Cmd) {
 		}
 		return m, nil
 	case tea.PasteMsg:
+		if len(m.asks) > 0 {
+			m.askPaste(msg.Content)
+			return m, nil
+		}
 		m.write(strings.ReplaceAll(msg.Content, "\n", " "))
 		return m, nil
 	case tea.KeyPressMsg:
-		return m.key(msg)
+		next, cmd := m.key(msg)
+		return next.(Model), cmd
 	}
 	return m, nil
 }
@@ -202,6 +231,9 @@ func (m Model) key(key tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 	if m.closing {
 		return m, nil
 	}
+	if len(m.asks) > 0 {
+		return m.askKey(key)
+	}
 	switch value {
 	case "esc":
 		if !m.working() || m.stopping {
@@ -219,15 +251,10 @@ func (m Model) key(key tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 		m.entries = append(m.entries, entry{kind: userEntry, text: prompt})
 		m.phase, m.since = thinking, m.now()
 		session := m.engine
-		send := func() tea.Msg {
+		return m, func() tea.Msg {
 			disposition, err := session.Prompt(prompt)
 			return promptedMsg{disposition, err}
 		}
-		if m.ticking {
-			return m, send
-		}
-		m.ticking = true
-		return m, tea.Batch(send, m.beat())
 	case "backspace":
 		if m.input != "" {
 			_, size := utf8.DecodeLastRuneInString(m.input)
@@ -253,12 +280,7 @@ func (m Model) quit() (tea.Model, tea.Cmd) {
 	}
 	m.closing = true
 	session := m.engine
-	closeIt := func() tea.Msg { return orderMsg{session.Close()} }
-	if m.ticking {
-		return m, closeIt
-	}
-	m.ticking = true
-	return m, tea.Batch(closeIt, m.beat())
+	return m, func() tea.Msg { return orderMsg{session.Close()} }
 }
 
 func (m *Model) rest() {
@@ -335,10 +357,7 @@ func (m Model) apply(event engine.Event) (Model, tea.Cmd) {
 			m.phase = thinking
 		}
 	case engine.Question:
-		// Sin paneles todavía, lo seguro: se rechaza y se dice.
-		m.note("warning", m.w.declined(e.Title))
-		session, id := m.engine, e.ID
-		return m, func() tea.Msg { return orderMsg{session.Answer(id, engine.Cancel())} }
+		m.open(e)
 	case engine.Notice:
 		m.note(e.Level, e.Text)
 	case engine.Status:
@@ -354,6 +373,7 @@ func (m Model) apply(event engine.Event) (Model, tea.Cmd) {
 		m.rest()
 	case engine.Exited:
 		m.rest()
+		m.asks = nil
 		if e.Err != nil && !m.closing {
 			m.gone = e.Err
 		}

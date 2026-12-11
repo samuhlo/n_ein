@@ -276,23 +276,6 @@ func TestProviderErrorIsShown(t *testing.T) {
 	}
 }
 
-// Hasta que existan los paneles, una pregunta se rechaza y se dice: nunca queda esperando.
-func TestQuestionIsDeclinedAndSaid(t *testing.T) {
-	h := open(t, 72, 24)
-	h.typeText("bash: rm -rf victima")
-	h.key(tea.KeyEnter, 0)
-	h.send(eventMsg{engine.ToolStarted{ID: "t", Name: "bash", Args: map[string]any{"command": "rm -rf victima"}}})
-	h.send(eventMsg{engine.Question{ID: "q1", Method: engine.AskConfirm, Title: "Comando destructivo"}})
-	if answer, asked := h.engine.answers["q1"]; !asked || answer != engine.Cancel() {
-		t.Fatalf("respuestas: %#v", h.engine.answers)
-	}
-	h.event(engine.ToolFinished{ID: "t", Name: "bash", Output: "The user declined this command", Failed: true})
-	screen := h.model.screen()
-	if !strings.Contains(screen, "× ejecuta   rm -rf victima  · no ejecutado") || !strings.Contains(screen, "? Comando destructivo · rechazada") {
-		t.Fatalf("pantalla:\n%s", screen)
-	}
-}
-
 func TestQuitClosesTheEngineAndWaitsForIt(t *testing.T) {
 	h := open(t, 72, 24)
 	h.key('c', tea.ModCtrl)

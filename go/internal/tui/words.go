@@ -18,7 +18,11 @@ type words struct {
 	stops                                string
 	rejected                             func(string) string
 	gone                                 string
-	declined                             func(string) string
+	decision, no, yes                    string
+	dontRun, dontRunNote, run, runNote   string
+	keysChoose, keysGuard, keysAnswer    string
+	keysEditor, expired                  string
+	position                             func(int, int) string
 	verbs                                map[string]string
 	lines, results                       func(int) string
 	noOutput, noResults, failed, done    string
@@ -44,7 +48,13 @@ var spanish = words{
 	stops:       "esc interrumpe",
 	rejected:    func(reason string) string { return "Pi no aceptó el encargo: " + reason },
 	gone:        "Pi se cerró",
-	declined:    func(title string) string { return title + " · rechazada: esta versión aún no pregunta" },
+	decision:    "DECISIÓN", no: "no", yes: "sí",
+	dontRun: "no ejecutar", dontRunNote: "ein busca otra forma", run: "ejecutar", runNote: "solo esta vez",
+	keysChoose: "j/k mover · enter elegir · esc cancelar", keysGuard: "j/k mover · enter elegir · esc no ejecutar",
+	keysAnswer: "enter responde · esc cancelar",
+	keysEditor: "ctrl+s guarda · enter salto de línea · esc cancelar",
+	expired:    "sin respuesta a tiempo",
+	position:   func(index, total int) string { return fmt.Sprintf("%d de %d", index, total) },
 	verbs: map[string]string{
 		"read": "lee", "bash": "ejecuta", "edit": "edita", "write": "escribe", "grep": "busca",
 		"find": "localiza", "ls": "lista", "codegraph_explore": "explora",
@@ -72,7 +82,13 @@ var english = words{
 	stops:       "esc interrupts",
 	rejected:    func(reason string) string { return "Pi did not accept the request: " + reason },
 	gone:        "Pi exited",
-	declined:    func(title string) string { return title + " · declined: this version does not ask yet" },
+	decision:    "DECISION", no: "no", yes: "yes",
+	dontRun: "do not run", dontRunNote: "ein finds another way", run: "run", runNote: "just this once",
+	keysChoose: "j/k move · enter choose · esc cancel", keysGuard: "j/k move · enter choose · esc do not run",
+	keysAnswer: "enter answers · esc cancel",
+	keysEditor: "ctrl+s saves · enter new line · esc cancel",
+	expired:    "no answer in time",
+	position:   func(index, total int) string { return fmt.Sprintf("%d of %d", index, total) },
 	verbs: map[string]string{
 		"read": "reads", "bash": "runs", "edit": "edits", "write": "writes", "grep": "searches",
 		"find": "finds", "ls": "lists", "codegraph_explore": "explores",
