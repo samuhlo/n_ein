@@ -68,8 +68,9 @@ type harness struct {
 	engine *fakeEngine
 	now    time.Time
 	quit   bool
-	// surveys cuenta las veces que la interfaz mide el carril.
+	// surveys cuenta las veces que la interfaz mide el carril; diffs, los ficheros cuyo diff carga.
 	surveys int
+	diffs   []string
 }
 
 func open(t *testing.T, width, height int) *harness {

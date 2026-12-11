@@ -376,6 +376,7 @@ func (m *Model) reset() {
 	m.entries, m.message, m.tools = nil, 0, map[string]int{}
 	m.painted.entries = map[int]paintedEntry{}
 	m.scroll, m.focus, m.queue, m.sent, m.echo = 0, false, nil, nil, 0
+	m.changes = false
 	m.route = engine.Route{}
 }
 
@@ -467,7 +468,7 @@ func (m Model) editorLines(width int) []string {
 
 // editing dice si las teclas van a la entrada.
 func (m Model) editing() bool {
-	return len(m.asks) == 0 && !m.focus && !m.closing && m.gone == nil
+	return len(m.asks) == 0 && !m.focus && !m.changes && !m.closing && m.gone == nil
 }
 
 func (m Model) menuLines(width, rows int) []string {

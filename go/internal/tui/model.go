@@ -20,6 +20,7 @@ import (
 	tea "charm.land/bubbletea/v2"
 
 	"n_ein/internal/brand"
+	"n_ein/internal/difftext"
 	"n_ein/internal/engine"
 )
 
@@ -118,6 +119,14 @@ type Model struct {
 	railHidden bool
 	surveying  bool
 	stale      bool
+	// changes abre la vista de cambios sobre el fichero picked; line es la fila del cursor.
+	changes  bool
+	picked   int
+	diffPath string
+	diffRows []difftext.Row
+	diffTop  int
+	line     int
+	diff     func(path string) []difftext.Row
 	// asks son las preguntas abiertas; la primera es la que se ve.
 	asks []ask
 	// scroll son las líneas que quedan por debajo de lo que se ve: cero sigue el final.
@@ -148,6 +157,7 @@ func New(session engine.Engine, options Options, painter brand.Painter) Model {
 	}
 	m.rail.stats.ContextPercent = -1
 	m.inspect = m.look
+	m.diff = func(path string) []difftext.Row { return gitDiff(options.Project, path) }
 	return m
 }
 
@@ -261,11 +271,43 @@ func (m Model) update(message tea.Msg) (Model, tea.Cmd) {
 		return m, nil
 	case surveyMsg:
 		m.rail, m.surveying = msg.survey, false
+		var cmds []tea.Cmd
 		if m.stale {
 			m.stale = false
-			return m, m.measure()
+			cmds = append(cmds, m.measure())
+		}
+		if m.changes {
+			// La lista pudo cambiar: se sigue en el mismo fichero si sigue ahí, y su diff se recarga.
+			m.picked = min(m.picked, max(0, len(m.rail.changes)-1))
+			for index, c := range m.rail.changes {
+				if c.path == m.diffPath {
+					m.picked = index
+				}
+			}
+			if len(m.rail.changes) == 0 {
+				m.changes = false
+			} else {
+				cmds = append(cmds, m.loadDiff())
+			}
+		}
+		return m, tea.Batch(cmds...)
+	case diffMsg:
+		if m.changes && m.picked < len(m.rail.changes) && m.rail.changes[m.picked].path == msg.path {
+			fresh := m.diffPath != msg.path
+			m.diffPath, m.diffRows = msg.path, msg.rows
+			if fresh || m.line >= len(m.diffRows) {
+				m.line, m.diffTop = 0, 0
+				if first, ok := firstLine(m.diffRows, 0, 1); ok {
+					m.line = first
+				}
+			}
 		}
 		return m, nil
+	case editedMsg:
+		if msg.err != nil {
+			m.note("error", msg.err.Error())
+		}
+		return m, m.measure()
 	case commandsMsg:
 		if msg.err == nil {
 			m.commands = msg.list
@@ -352,16 +394,27 @@ func (m Model) key(key tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 		m.scroll = m.maxScroll()
 		return m, nil
 	case "tab":
-		if m.menu != nil && !m.focus {
+		if m.menu != nil && !m.focus && !m.changes {
 			break
 		}
-		if m.focus {
+		// El foco da la vuelta: editor, recibos, cambios y otra vez el editor.
+		switch last := m.receipts(); {
+		case m.changes:
+			m.changes = false
+		case m.focus && len(m.rail.changes) > 0:
+			return m.openChanges()
+		case m.focus:
 			m.focus = false
-		} else if last := m.receipts(); len(last) > 0 {
+		case len(last) > 0:
 			m.focus, m.selected = true, last[len(last)-1]
 			m.reveal()
+		case len(m.rail.changes) > 0:
+			return m.openChanges()
 		}
 		return m, nil
+	}
+	if m.changes {
+		return m.changesKey(value)
 	}
 	if m.focus {
 		return m.focusKey(value)

@@ -16,6 +16,7 @@ import (
 	"github.com/charmbracelet/x/ansi"
 
 	"n_ein/internal/brand"
+	"n_ein/internal/difftext"
 )
 
 const (
@@ -423,52 +424,11 @@ func (m Model) findingsPage(width int) page {
 // CAMBIOS
 // ----------------------------------------------------------------------------
 
-func number(value *int) string {
-	if value == nil {
-		return ""
-	}
-	return fmt.Sprint(*value)
-}
-
 func (m Model) fileOpen(index int) bool {
 	if open, ok := m.folds[index]; ok {
 		return open
 	}
 	return m.view.Files[index].Open
-}
-
-func (m Model) diffRow(row Row, width int) string {
-	p := m.p
-	if row.Kind == "hunk" {
-		return p.Fg(brand.Structure, ansi.Truncate("@@ "+row.Text, width, "…"))
-	}
-	cited := " "
-	if row.Cited {
-		cited = p.Fg(brand.Yellow, "▏")
-	}
-	sign, color := " ", brand.Muted
-	switch row.Kind {
-	case "added":
-		sign, color = "+", brand.Added
-	case "removed":
-		sign, color = "−", brand.Removed
-	}
-	var marks []string
-	for _, n := range row.Marks {
-		marks = append(marks, fmt.Sprintf("▸ %02d", n))
-	}
-	tail := ""
-	if len(marks) > 0 {
-		tail = "  " + strings.Join(marks, " ")
-	}
-	gutter := fmt.Sprintf("%5s %5s ", number(row.Before), number(row.After))
-	room := max(10, width-1-len(gutter)-2-ansi.StringWidth(tail))
-	text := ansi.Truncate(row.Text, room, "…")
-	line := cited + p.Fg(brand.Structure, gutter) + p.Fg(color, sign+" "+text)
-	if tail != "" {
-		line += strings.Repeat(" ", max(0, room-ansi.StringWidth(text))) + p.Bold(p.Fg(brand.Concrete, tail))
-	}
-	return line
 }
 
 func (m Model) changesPage(width int) page {
@@ -508,7 +468,7 @@ func (m Model) changesPage(width int) page {
 				it := newItem(fmt.Sprintf("row:%d:%d", index, r))
 				it.file, it.row = index, r
 				at := b.start(it)
-				b.add(m.diffRow(row, width-2))
+				b.add(difftext.Render(m.p, row, width-2))
 				b.end(at)
 			}
 		}

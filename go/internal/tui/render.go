@@ -227,6 +227,18 @@ func (m Model) field(value, placeholder string, width int) string {
 // empieza el editor, para colocar el cursor.
 func (m Model) foot(total, height int) ([]string, int) {
 	p := m.p
+	// Las teclas no comparten fila con el carril: tienen la pantalla entera.
+	across := total
+	if m.railShown() {
+		across += railGap + railWidth
+	}
+	if m.changes {
+		return []string{
+			m.workingLine(), "", p.Fg(brand.Structure, strings.Repeat("─", total)),
+			"  " + p.Fg(brand.Faint, ansi.Truncate(m.w.below2, max(1, total-2), "…")), "",
+			p.Fg(brand.Faint, ansi.Truncate(m.w.keysChanges, across, "…")), "",
+		}, 3
+	}
 	lines := []string{m.workingLine()}
 	for _, queued := range m.queue {
 		lines = append(lines, p.Fg(brand.Faint, "· "+m.w.queued+"  ")+p.Fg(brand.Muted, ansi.Truncate(oneLine(queued), max(1, total-len(m.w.queued)-4), "…")))
@@ -242,7 +254,7 @@ func (m Model) foot(total, height int) ([]string, int) {
 			keys = m.w.keysFile
 		}
 	}
-	return append(lines, "", p.Fg(brand.Faint, ansi.Truncate(keys, total, "…")), ""), offset
+	return append(lines, "", p.Fg(brand.Faint, ansi.Truncate(keys, across, "…")), ""), offset
 }
 
 func (m Model) keys() string {
@@ -278,7 +290,11 @@ func (m Model) screen() string {
 	if m.railShown() {
 		across += railGap + railWidth
 	}
-	left := p.Wordmark() + "   " + p.Fg(brand.Muted, m.w.session)
+	title := m.w.session
+	if m.changes {
+		title = m.w.changesTitle
+	}
+	left := p.Wordmark() + "   " + p.Fg(brand.Muted, title)
 	right := ansi.Truncate(m.place(), max(0, across-ansi.StringWidth(left)-2), "…")
 	header := left + strings.Repeat(" ", max(1, across-ansi.StringWidth(left)-ansi.StringWidth(right))) + p.Fg(brand.Faint, right)
 
@@ -306,8 +322,13 @@ func (m Model) screen() string {
 		foot = m.panel(total, max(0, height-2))
 	}
 	room := max(0, height-2-len(foot))
+	// La vista de cambios ocupa el sitio de la conversación mientras no haya que contestar nada.
+	viewing := m.changes && !asking && m.gone == nil
+	if viewing {
+		body, marked = m.changesBody(total, room)
+	}
 	scroll := 0
-	if !asking && m.gone == nil {
+	if !asking && !viewing && m.gone == nil {
 		scroll = min(m.scroll, max(0, len(body)-room))
 	}
 	if scroll > 0 {
@@ -316,6 +337,9 @@ func (m Model) screen() string {
 		foot[ruleAt] = p.Fg(brand.Structure, strings.Repeat("─", max(0, total-ansi.StringWidth(hint)))) + p.Fg(brand.Faint, hint)
 	}
 	top := max(0, len(body)-room-scroll)
+	if viewing {
+		top = 0
+	}
 	window := body[top:min(len(body), top+room)]
 	lines := []string{"  " + header, ""}
 	for offset, line := range window {
@@ -345,11 +369,18 @@ func (m Model) screen() string {
 	if m.railShown() {
 		// El carril ocupa desde la primera línea de la conversación hasta la última con contenido;
 		// las teclas quedan libres debajo.
-		rail := m.railLines(max(0, len(lines)-4))
+		rail, chosen := m.railLines(max(0, len(lines)-4))
 		edge := 2 + total + railGap/2
 		for index := 2; index < len(lines)-2; index++ {
 			line := lines[index] + strings.Repeat(" ", max(0, edge-ansi.StringWidth(lines[index]))) + p.Fg(brand.Structure, "│")
-			if at := index - 2; at < len(rail) && rail[at] != "" {
+			switch at := index - 2; {
+			case at == chosen && at < len(rail):
+				picked := p.Fg(brand.Yellow, "▸") + " " + rail[at]
+				if p.Color {
+					picked = p.Bg(brand.FocusBand, picked+strings.Repeat(" ", max(0, railWidth+2-ansi.StringWidth(picked))))
+				}
+				line += picked
+			case at < len(rail) && rail[at] != "":
 				line += "  " + rail[at]
 			}
 			lines[index] = line

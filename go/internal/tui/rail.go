@@ -169,8 +169,9 @@ func (m Model) meter(label string, percent int, note string) string {
 }
 
 // railLines pinta el carril en rows líneas como mucho. Si no cabe, ceden primero los
-// cambios y después las tareas lejanas a la que está en curso.
-func (m Model) railLines(rows int) []string {
+// cambios y después las tareas lejanas a la que está en curso. Devuelve también la línea del
+// fichero elegido en la vista de cambios, o -1.
+func (m Model) railLines(rows int) ([]string, int) {
 	p, w, data := m.p, m.w, m.rail
 
 	session := []string{p.Heading(3, w.railSession), ""}
@@ -268,19 +269,34 @@ func (m Model) railLines(rows int) []string {
 		kept := tasks[start : start+taskRoom-1]
 		tasks = append(append([]string{}, kept...), p.Fg(brand.Faint, w.others(hidden)))
 	}
+	chosen := -1
+	if m.changes && m.picked < len(data.changes) {
+		chosen = m.picked
+	}
 	if len(files) > fileRoom {
+		// La ventana de ficheros sigue al elegido.
+		start := min(max(0, chosen-(fileRoom-1)/2), len(files)-(fileRoom-1))
 		hidden := len(files) - fileRoom + 1
-		files = append(append([]string{}, files[:fileRoom-1]...), p.Fg(brand.Faint, w.others(hidden)))
+		files = append(append([]string{}, files[start:start+fileRoom-1]...), p.Fg(brand.Faint, w.others(hidden)))
+		chosen -= start
+		if chosen >= fileRoom-1 {
+			chosen = -1
+		}
 	}
 
 	lines := job
 	if len(tasks) > 0 {
 		lines = append(append(lines, ""), tasks...)
 	}
-	lines = append(append(append(lines, ""), changes...), files...)
+	lines = append(append(lines, ""), changes...)
+	marked := -1
+	if chosen >= 0 {
+		marked = len(lines) + chosen
+	}
+	lines = append(lines, files...)
 	lines = append(append(lines, ""), session...)
 	if len(lines) > rows {
 		lines = lines[:max(0, rows)]
 	}
-	return lines
+	return lines, marked
 }

@@ -2,6 +2,8 @@
 // `n-ein-previewer serve --stdio` prepares and sends back the user's decisions.
 package reviewer
 
+import "n_ein/internal/difftext"
+
 // =============================================================================
 // [DATA] VISTA QUE LLEGA DE TYPESCRIPT
 // Espejo de ViewModel (previewer/src/view-model.ts). TS decide el orden, las
@@ -187,15 +189,8 @@ type Finding struct {
 	History      []Event    `json:"history"`
 }
 
-// Row es una línea del diff; Marks son los números de los hallazgos cuya cita empieza aquí.
-type Row struct {
-	Kind   string `json:"kind"`
-	Text   string `json:"text"`
-	Before *int   `json:"before"`
-	After  *int   `json:"after"`
-	Cited  bool   `json:"cited"`
-	Marks  []int  `json:"marks"`
-}
+// Row es una línea del diff, la misma que pinta la interfaz de sesión.
+type Row = difftext.Row
 
 type File struct {
 	Path    string `json:"path"`
