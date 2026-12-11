@@ -149,6 +149,78 @@ func (m Model) railShown() bool {
 	return !m.railHidden && m.width >= railFrom
 }
 
+// modelLabel es el modelo que responde, sin su proveedor, y su esfuerzo: el que eligió el
+// enrutador o, si el usuario fijó uno, el de la sesión.
+func (m Model) modelLabel() (string, string) {
+	model, thinking := m.rail.stats.Model, m.rail.stats.Thinking
+	if m.route.Model != "" {
+		model, thinking = m.route.Model, m.route.Thinking
+	}
+	if at := strings.LastIndex(model, "/"); at >= 0 {
+		model = model[at+1:]
+	}
+	return model, thinking
+}
+
+// statusLine pliega el carril en una línea cuando no se ve: tareas, cambios, modelo y
+// contexto. Lo que no cabe se deja fuera por el final; sin nada que contar, no hay línea.
+func (m Model) statusLine(width int) string {
+	if m.railShown() {
+		return ""
+	}
+	p, w, data := m.p, m.w, m.rail
+	type segment struct{ plain, painted string }
+	var segments []segment
+	if data.doc {
+		total, done := 0, 0
+		for _, task := range data.tasks {
+			if task.State != workdoc.Dropped {
+				total++
+			}
+			if task.State == workdoc.Done {
+				done++
+			}
+		}
+		if total > 0 {
+			count := fmt.Sprintf("%d/%d", done, total)
+			plain, painted := count, p.Fg(brand.Muted, count)
+			if current, ok := workdoc.Current(data.tasks); ok {
+				key, title := workdoc.Parts(current.Text)
+				label := ansi.Truncate(strings.TrimSpace(key+" "+title), max(8, width-len(count)-3), "…")
+				plain += " ▸ " + label
+				painted += " " + p.Fg(brand.Yellow, "▸") + " " + p.Fg(brand.Muted, label)
+			}
+			segments = append(segments, segment{plain, painted})
+		}
+	}
+	faint := func(text string) { segments = append(segments, segment{text, p.Fg(brand.Faint, text)}) }
+	if count := len(data.changes); count > 0 {
+		faint(w.changed(count))
+	}
+	if model, thinking := m.modelLabel(); model != "" {
+		faint(strings.TrimSpace(model + " " + thinking))
+	}
+	if data.stats.ContextPercent >= 0 {
+		faint(fmt.Sprintf("ctx %d%%", int(data.stats.ContextPercent+0.5)))
+	}
+	line, used := "", 0
+	for index, s := range segments {
+		size := ansi.StringWidth(s.plain)
+		if index > 0 {
+			size += 5
+		}
+		if used+size > width {
+			break
+		}
+		if index > 0 {
+			line += p.Fg(brand.Faint, "  ·  ")
+		}
+		line += s.painted
+		used += size
+	}
+	return line
+}
+
 func (m Model) meter(label string, percent int, note string) string {
 	p := m.p
 	name := label + strings.Repeat(" ", max(0, 10-ansi.StringWidth(label)))
@@ -160,8 +232,13 @@ func (m Model) meter(label string, percent int, note string) string {
 		color = brand.Concrete
 	}
 	filled := min(meterCells, (percent*meterCells+50)/100)
+	// Con color, la barra es continua y lo vacío se apaga; sin él, lo vacío es más fino.
+	empty := "━"
+	if !p.Color {
+		empty = "─"
+	}
 	line := p.Fg(brand.Faint, name) + p.Fg(color, fmt.Sprintf("%3d%% ", percent)) +
-		p.Fg(color, strings.Repeat("━", filled)) + p.Fg(brand.Structure, strings.Repeat("━", meterCells-filled))
+		p.Fg(color, strings.Repeat("━", filled)) + p.Fg(brand.Structure, strings.Repeat(empty, meterCells-filled))
 	if note != "" {
 		line += " " + p.Fg(brand.Faint, note)
 	}
@@ -175,13 +252,7 @@ func (m Model) railLines(rows int) ([]string, int) {
 	p, w, data := m.p, m.w, m.rail
 
 	session := []string{p.Heading(3, w.railSession), ""}
-	model, thinking := data.stats.Model, data.stats.Thinking
-	if m.route.Model != "" {
-		model, thinking = m.route.Model, m.route.Thinking
-	}
-	if at := strings.LastIndex(model, "/"); at >= 0 {
-		model = model[at+1:]
-	}
+	model, thinking := m.modelLabel()
 	if model != "" && thinking != "" {
 		model += " · " + thinking
 	}

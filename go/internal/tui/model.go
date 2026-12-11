@@ -666,6 +666,11 @@ func thousands(count int) string {
 	return fmt.Sprintf("%dk", count/1000)
 }
 
+// tooSmall dice si la terminal no da para pintar la sesión.
+func (m Model) tooSmall() bool {
+	return m.width > 0 && (m.width < smallestWidth || (m.height > 0 && m.height < smallestHeight))
+}
+
 // place es lo que la cabecera dice del sitio: el proyecto y, si la extensión la cuenta, la rama.
 func (m Model) place() string {
 	place := filepath.Base(m.options.Project)
@@ -681,7 +686,7 @@ func (m Model) View() tea.View {
 	view := tea.NewView(m.screen())
 	view.AltScreen = true
 	// El cursor de la terminal se coloca donde lo deja el editor, dentro de la pantalla.
-	if cursor := m.editor.Cursor(); cursor != nil && m.editing() {
+	if cursor := m.editor.Cursor(); cursor != nil && m.editing() && !m.tooSmall() {
 		height := m.height
 		if height <= 0 {
 			height = 24

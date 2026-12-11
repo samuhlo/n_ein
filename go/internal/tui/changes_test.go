@@ -65,7 +65,7 @@ func TestChangesViewShowsTheDiffOfTheChosenFile(t *testing.T) {
                                                                                    │  modelo    auto · medium
                                                                                    │  rama      feat/aviso-80col
   ──────────────────────────────────────────────────────────────────────────────   │
-    la conversación sigue debajo · esc vuelve a ella                               │  contexto   38% ━━━━━━━━━━
+    la conversación sigue debajo · esc vuelve a ella                               │  contexto   38% ━━━━──────
                                                                                    │
   j/k fichero · ↑↓ línea · enter abre en $EDITOR · c comenta la línea · esc conversación
 `)

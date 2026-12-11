@@ -74,10 +74,10 @@ func TestRailShowsJobChangesAndSession(t *testing.T) {
                                                                                    │  modelo    gpt-6-sol · medium
                                                                                    │  rama      feat/aviso-80col
                                                                                    │
-                                                                                   │  contexto   38% ━━━━━━━━━━
-                                                                                   │  codex 5h   23% ━━━━━━━━━━
-                                                                                   │  codex sem  40% ━━━━━━━━━━
-                                                                                   │  claude 5h  82% ━━━━━━━━━━ 2h 0m
+                                                                                   │  contexto   38% ━━━━──────
+                                                                                   │  codex 5h   23% ━━────────
+                                                                                   │  codex sem  40% ━━━━──────
+                                                                                   │  claude 5h  82% ━━━━━━━━── 2h 0m
                                                                                    │
    u   ejecutando…  6 s · esc interrumpe                                           │
                                                                                    │
@@ -99,7 +99,13 @@ func TestRailHidesWithCtrlBAndInNarrowTerminals(t *testing.T) {
 		t.Fatalf("ctrl+b debía ocultar el carril:\n%s", screen)
 	}
 	// Sin carril, la conversación recupera el ancho.
-	if rule := h.screen()[29]; ansi.StringWidth(strings.TrimSpace(rule)) != 100 {
+	rule := ""
+	for _, line := range h.screen() {
+		if strings.HasPrefix(strings.TrimSpace(line), "──") {
+			rule = strings.TrimSpace(line)
+		}
+	}
+	if ansi.StringWidth(rule) != 100 {
 		t.Fatalf("regla sin carril: %q", rule)
 	}
 	h.key('b', tea.ModCtrl)

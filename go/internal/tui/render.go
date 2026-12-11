@@ -8,6 +8,7 @@ package tui
 // =============================================================================
 
 import (
+	"fmt"
 	"strings"
 
 	"github.com/charmbracelet/x/ansi"
@@ -19,6 +20,8 @@ import (
 const (
 	textWidth = 100
 	minWidth  = 20
+	// Por debajo de este tamaño no cabe ni la entrada con su regla: se dice y se espera.
+	smallestWidth, smallestHeight = 40, 10
 	// outputLimit acota la salida desplegada de un recibo.
 	outputLimit = 40
 )
@@ -226,11 +229,32 @@ func (m Model) field(value, placeholder string, width int) string {
 // la regla, el editor con su lista si la hay y las teclas. Devuelve también en qué línea
 // empieza el editor, para colocar el cursor.
 func (m Model) foot(total, height int) ([]string, int) {
+	lines, offset := m.footLines(total, height)
+	// Con el carril plegado, su resumen cierra la pantalla bajo las teclas.
+	if status := m.statusLine(total); status != "" && len(lines) > 0 {
+		lines = append(lines[:len(lines)-1:len(lines)-1], status, "")
+	}
+	return lines, offset
+}
+
+// asking dice si hay una pregunta que contestar en pantalla; al salir o con Pi caído ya no.
+func (m Model) asking() bool {
+	return len(m.asks) > 0 && !m.closing && m.gone == nil
+}
+
+func (m Model) footLines(total, height int) ([]string, int) {
 	p := m.p
 	// Las teclas no comparten fila con el carril: tienen la pantalla entera.
 	across := total
 	if m.railShown() {
 		across += railGap + railWidth
+	}
+	if m.asking() {
+		reserved := 2
+		if m.statusLine(total) != "" {
+			reserved++
+		}
+		return m.panel(total, max(0, height-reserved)), 0
 	}
 	if m.changes {
 		return []string{
@@ -285,6 +309,13 @@ func (m Model) screen() string {
 	if height <= 0 {
 		height = 24
 	}
+	if m.width > 0 && (m.width < smallestWidth || height < smallestHeight) {
+		lines := []string{"", "  " + ansi.Truncate(m.w.tooSmall, max(1, m.width-2), "…"), "  " + ansi.Truncate(fmt.Sprintf("%d×%d", smallestWidth, smallestHeight), max(1, m.width-2), "…")}
+		for len(lines) < height {
+			lines = append(lines, "")
+		}
+		return strings.Join(lines[:height], "\n")
+	}
 	// La cabecera cruza la pantalla entera, también sobre el carril.
 	across := total
 	if m.railShown() {
@@ -314,13 +345,10 @@ func (m Model) screen() string {
 		}
 	}
 
+	// Una pregunta abierta ocupa el sitio de la entrada.
 	foot, ruleAt := m.foot(total, height)
 	ruleAt--
-	// Una pregunta abierta ocupa el sitio de la entrada; al salir o con Pi caído ya no se contesta.
-	asking := len(m.asks) > 0 && !m.closing && m.gone == nil
-	if asking {
-		foot = m.panel(total, max(0, height-2))
-	}
+	asking := m.asking()
 	room := max(0, height-2-len(foot))
 	// La vista de cambios ocupa el sitio de la conversación mientras no haya que contestar nada.
 	viewing := m.changes && !asking && m.gone == nil

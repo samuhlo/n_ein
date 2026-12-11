@@ -33,6 +33,8 @@ type words struct {
 	railNoJob, railNoChanges, railKey                                    string
 	others                                                               func(int) string
 	changesTitle, keysChanges, below2                                    string
+	changed                                                              func(int) string
+	tooSmall                                                             string
 	retrying, compacting                                                 string
 	retry                                                                func(int, int, string, string) string
 	exhausted, compactFailed                                             func(string) string
@@ -90,6 +92,8 @@ var spanish = words{
 	others:       func(n int) string { return fmt.Sprintf("… %d más", n) },
 	changesTitle: "cambios", keysChanges: "j/k fichero · ↑↓ línea · enter abre en $EDITOR · c comenta la línea · esc conversación",
 	below2:   "la conversación sigue debajo · esc vuelve a ella",
+	changed:  func(n int) string { return plural(n, "cambio", "cambios") },
+	tooSmall: "terminal demasiado pequeña",
 	retrying: "reintentando", compacting: "compactando el contexto",
 	retry: func(attempt, limit int, wait, reason string) string {
 		return fmt.Sprintf("reintento %d de %d en %s: %s", attempt, limit, wait, reason)
@@ -159,6 +163,8 @@ var english = words{
 	others:       func(n int) string { return fmt.Sprintf("… %d more", n) },
 	changesTitle: "changes", keysChanges: "j/k file · ↑↓ line · enter opens $EDITOR · c comments the line · esc conversation",
 	below2:   "the conversation continues below · esc returns to it",
+	changed:  func(n int) string { return plural(n, "change", "changes") },
+	tooSmall: "terminal too small",
 	retrying: "retrying", compacting: "compacting the context",
 	retry: func(attempt, limit int, wait, reason string) string {
 		return fmt.Sprintf("retry %d of %d in %s: %s", attempt, limit, wait, reason)
