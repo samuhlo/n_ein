@@ -90,11 +90,14 @@ type Stats struct {
 	ContextWindow  int
 }
 
-// ModelInfo identifica un modelo: `Provider/ID`, con el nombre con el que se presenta.
+// ModelInfo identifica un modelo: `Provider/ID`, con el nombre con el que se presenta. Context
+// es su ventana en tokens y Levels, los niveles de razonamiento que admite, de menos a más.
 type ModelInfo struct {
 	Provider string
 	ID       string
 	Name     string
+	Context  int
+	Levels   []string
 }
 
 // Event es algo que el motor cuenta a la interfaz.

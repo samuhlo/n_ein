@@ -178,9 +178,12 @@ func (p *Pi) History() ([]Event, error) {
 func (p *Pi) Models() ([]ModelInfo, error) {
 	var data struct {
 		Models []struct {
-			Provider string `json:"provider"`
-			ID       string `json:"id"`
-			Name     string `json:"name"`
+			Provider  string                     `json:"provider"`
+			ID        string                     `json:"id"`
+			Name      string                     `json:"name"`
+			Context   int                        `json:"contextWindow"`
+			Reasoning bool                       `json:"reasoning"`
+			Levels    map[string]json.RawMessage `json:"thinkingLevelMap"`
 		} `json:"models"`
 	}
 	if err := p.call("get_available_models", nil, &data); err != nil {
@@ -188,9 +191,33 @@ func (p *Pi) Models() ([]ModelInfo, error) {
 	}
 	list := make([]ModelInfo, 0, len(data.Models))
 	for _, m := range data.Models {
-		list = append(list, ModelInfo{Provider: termtext.Clean(m.Provider), ID: termtext.Clean(m.ID), Name: termtext.Clean(m.Name)})
+		list = append(list, ModelInfo{
+			Provider: termtext.Clean(m.Provider), ID: termtext.Clean(m.ID), Name: termtext.Clean(m.Name),
+			Context: m.Context, Levels: thinkingLevels(m.Reasoning, m.Levels),
+		})
 	}
 	return list, nil
+}
+
+// thinkingLevels son los niveles que Pi acepta para un modelo, con su misma regla
+// (getSupportedThinkingLevels): un nivel anulado en la tabla del modelo no existe, y xhigh y max
+// solo existen si la tabla los declara.
+func thinkingLevels(reasoning bool, table map[string]json.RawMessage) []string {
+	if !reasoning {
+		return []string{"off"}
+	}
+	var levels []string
+	for _, level := range []string{"off", "minimal", "low", "medium", "high", "xhigh", "max"} {
+		mapped, declared := table[level]
+		if declared && string(mapped) == "null" {
+			continue
+		}
+		if (level == "xhigh" || level == "max") && !declared {
+			continue
+		}
+		levels = append(levels, level)
+	}
+	return levels
 }
 
 func (p *Pi) SetModel(model ModelInfo) error {

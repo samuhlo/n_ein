@@ -82,7 +82,7 @@ func TestModelPanelSetsModelAndEffort(t *testing.T) {
 `)
 	h.key(tea.KeyDown, 0)
 	h.key(tea.KeyEnter, 0)
-	if h.engine.model != (engine.ModelInfo{Provider: "openai-codex", ID: "gpt-6-sol", Name: "GPT-6 Sol"}) {
+	if h.engine.model != "openai-codex/gpt-6-sol" {
 		t.Fatalf("modelo fijado: %+v", h.engine.model)
 	}
 	screen := h.model.screen()
@@ -112,7 +112,7 @@ func TestModelPanelCancelChangesNothing(t *testing.T) {
 	h.typeText("/modelo")
 	h.key(tea.KeyEnter, 0)
 	h.key(tea.KeyEscape, 0)
-	if h.engine.model != (engine.ModelInfo{}) || strings.Contains(h.model.screen(), "MODELO") {
+	if h.engine.model != "" || strings.Contains(h.model.screen(), "MODELO") {
 		t.Fatalf("modelo %+v\n%s", h.engine.model, h.model.screen())
 	}
 }
@@ -270,13 +270,13 @@ func TestModelPanelFiltersAsYouType(t *testing.T) {
 		t.Fatalf("pantalla:\n%s", h.model.screen())
 	}
 	h.key(tea.KeyEnter, 0)
-	if h.engine.model != (engine.ModelInfo{}) || !strings.Contains(h.model.screen(), "MODELO") {
+	if h.engine.model != "" || !strings.Contains(h.model.screen(), "MODELO") {
 		t.Fatalf("enter sin coincidencias no elige nada: %+v", h.engine.model)
 	}
 	h.key(tea.KeyBackspace, 0)
 	h.key(tea.KeyBackspace, 0)
 	h.key(tea.KeyEnter, 0)
-	if h.engine.model.ID != "claude-opus-5-5" {
+	if h.engine.model != "claude-bridge/claude-opus-5-5" {
 		t.Fatalf("modelo fijado: %+v", h.engine.model)
 	}
 }

@@ -315,6 +315,14 @@ func session(t *testing.T, e Engine, between func(step string, events []Event)) 
 	if physical.ID == "" || auto.ID == "" {
 		t.Fatalf("faltan modelos entre %+v", models)
 	}
+	// El catálogo dice cuánto contexto cabe y qué niveles admite cada modelo, con la regla de Pi:
+	// el enrutador solo tiene uno, y un modelo sin tabla propia no llega a xhigh ni a max.
+	if auto.Context != 272_000 || !slices.Equal(auto.Levels, []string{"medium"}) {
+		t.Fatalf("enrutador: %+v", auto)
+	}
+	if physical.Context != 272_000 || !slices.Equal(physical.Levels, []string{"off", "minimal", "low", "medium", "high"}) {
+		t.Fatalf("modelo de prueba: %+v", physical)
+	}
 	if err := e.SetModel(physical); err != nil {
 		t.Fatalf("fijar modelo: %v", err)
 	}
