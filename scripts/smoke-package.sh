@@ -73,7 +73,7 @@ printf '%s\n' '{"name":"smoke","base":"main","steps":[{"head":"first"},{"head":"
 bun -e 'const p=await Bun.file(process.argv[1]).json(); if(p.stages.length!==3 || p.stages[2].kind!=="integration") throw new Error("missing installed chain integration");' "$test_dir/chain-plan.json"
 
 "$target/bin/n-ein" --project "$project" --view configuracion --once > "$test_dir/config-view"
-rg -q 'openai-codex/gpt-6-sol' "$test_dir/config-view"
+rg -Fq 'openai-codex/gpt-6.2-sol' "$test_dir/config-view"
 rg -q 'openai-codex/gpt-6-luna' "$test_dir/config-view"
 rg -q 'preview' "$test_dir/config-view"
 N_EIN_HOME="$test_dir" N_EIN_LINK_DIR="$test_dir/local-bin" \

@@ -20,6 +20,11 @@ try {
   const defaults = loadModels(root);
   assert.equal(defaults.principal.model, "nein/auto", "por defecto, un modelo por encargo");
   assert.deepEqual(defaults.routing.mecanico, { model: "openai-codex/gpt-6-luna", thinking: "high" }, "lo mecánico va a Luna high");
+  assert.deepEqual(
+    [defaults.routing.ordinario, defaults.routing.riesgo, defaults.routing.abierto],
+    [{ model: "openai-codex/gpt-6.2-sol", thinking: "medium" }, { model: "openai-codex/gpt-6.2-sol", thinking: "high" }, { model: "openai-codex/gpt-6.2-sol", thinking: "high" }],
+    "el resto va a Sol 6.2: medium en lo ordinario, high donde equivocarse cuesta caro",
+  );
   assert.equal(defaults.overridden.length, 0);
   assert.equal(defaults.claudeEffort, null, "Sin ajuste, el esfuerzo de Claude lo decide Claude Code");
 
@@ -60,7 +65,7 @@ try {
   assert.deepEqual(effective.principal, { model: "openai-codex/gpt-6-luna", thinking: "high" });
   assert.deepEqual(effective.routing.mecanico, { model: "openai-codex/gpt-6-luna", thinking: "xhigh" });
   assert.deepEqual(effective.routing.ordinario, { model: "openai-codex/gpt-6-sol", thinking: "medium" });
-  assert.deepEqual(effective.routing.riesgo, { model: "openai-codex/gpt-6-sol", thinking: "high" }, "la clase intacta conserva el valor del paquete");
+  assert.deepEqual(effective.routing.riesgo, { model: "openai-codex/gpt-6.2-sol", thinking: "high" }, "la clase intacta conserva el valor del paquete");
   assert.equal(effective.claudeEffort, "medium");
   assert.equal(statSync(modelsFile).mode & 0o777, 0o600);
   assert.ok(notices.some((item) => item.includes("reinicia Pi")) && notices.some((item) => item.includes("próximo encargo")) && notices.some((item) => item.includes("al abrir Claude")) && notices.some((item) => item.includes("mecánico")));

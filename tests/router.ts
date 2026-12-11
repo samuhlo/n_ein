@@ -105,10 +105,11 @@ assert.deepEqual(parseOverride("sin prefijo"), { rest: "sin prefijo" });
 
 // La tabla de runtime.json manda por clase.
 assert.deepEqual(loadRouting(root).riesgo, {
-  model: "openai-codex/gpt-6-sol",
+  model: "openai-codex/gpt-6.2-sol",
   thinking: "high",
 });
 assert.deepEqual(loadRouting(join(root, "no-existe")), DEFAULT_ROUTING);
+assert.deepEqual(loadRouting(root), DEFAULT_ROUTING, "la tabla de partida y la de runtime.json dicen lo mismo");
 
 // Pegajoso dentro del encargo, solo sube de clase, y el escalado y /nein:modo mandan sobre las reglas.
 const user = (text: string) => [{ role: "user", content: text }] as never;
@@ -430,7 +431,7 @@ const escalated = await virtual.route(
 );
 assert.deepEqual(
   [escalated.model.id, escalated.thinkingLevel, escalated.state.clase],
-  ["gpt-6-sol", "high", "riesgo"],
+  ["gpt-6.2-sol", "high", "riesgo"],
 );
 const compaction = await virtual.route(
   { reason: "direct", messages: [], thinkingLevel: "medium" },
@@ -483,7 +484,7 @@ const selectedCompaction = await virtual.route(
 );
 assert.equal(
   selectedCompaction.model.id,
-  "gpt-6-sol",
+  "gpt-6.2-sol",
   "auxiliary requests also respect an explicit model class",
 );
 
@@ -505,7 +506,7 @@ const restoredDirect = await virtual.route(
 );
 assert.equal(
   restoredDirect.model.id,
-  "gpt-6-sol",
+  "gpt-6.2-sol",
   "Pi direct requests omit state: recover the explicit choice from the native session after resume",
 );
 
@@ -555,7 +556,7 @@ const resumed = await virtual.route(
 );
 assert.equal(
   resumed.model.id,
-  "gpt-6-sol",
+  "gpt-6.2-sol",
   "una orden pendiente de otra sesión no altera el estado restaurado",
 );
 
@@ -598,7 +599,7 @@ const built = await virtual.route(
 );
 assert.deepEqual(
   [built.model.id, built.thinkingLevel, built.state.clase],
-  ["gpt-6-sol", "medium", "ordinario"],
+  ["gpt-6.2-sol", "medium", "ordinario"],
 );
 assert.equal(
   (
@@ -798,7 +799,7 @@ rmSync(taskRoot, { recursive: true, force: true });
   assert.deepEqual(thinking.sent[0]![1], { deliverAs: "followUp" });
   assert.match(thinking.sent[0]![0], /Hazlo/);
   const build = thinking.route({ reason: "user", state: opus.state, previous: bridge, messages: user(thinking.sent[0]![0]), thinkingLevel: "medium" }, withBridge);
-  assert.deepEqual([build.model.provider, build.model.id, build.thinkingLevel, build.state.clase], ["openai-codex", "gpt-6-sol", "medium", "ordinario"]);
+  assert.deepEqual([build.model.provider, build.model.id, build.thinkingLevel, build.state.clase], ["openai-codex", "gpt-6.2-sol", "medium", "ordinario"]);
 
   // Escalar mientras piensa Opus: sigue en el puente hasta que acaba la ejecución; después, riesgo en Sol high.
   const risky = thinkingRouter();
@@ -807,7 +808,7 @@ rmSync(taskRoot, { recursive: true, force: true });
   const stays = risky.route({ reason: "continuation", state: opus2.state, previous: bridge, messages: design, thinkingLevel: "medium" }, withBridge);
   assert.equal(stays.model.provider, "claude-bridge");
   const next = risky.route({ reason: "user", state: opus2.state, previous: bridge, messages: user("Sigue"), thinkingLevel: "medium" }, withBridge);
-  assert.deepEqual([next.model.id, next.thinkingLevel, next.state.clase], ["gpt-6-sol", "high", "riesgo"]);
+  assert.deepEqual([next.model.id, next.thinkingLevel, next.state.clase], ["gpt-6.2-sol", "high", "riesgo"]);
   assert.equal(risky.sent.length, 0, "escalar no inventa mensajes del usuario");
 
   // Un reintento tras un fallo del puente no se queda en él.

@@ -207,6 +207,16 @@ Samu preguntó el 10 de diciembre si merecía la pena un harness propio «totalm
 
 Detalle en la [guía](guia.md#sesión-propia), en [su encargo](work/closed/2026-12-11-tui-go.md) y en las [fotos de un encargo real](https://claude.ai/code/artifact/125a06e3-7ff5-4aa6-a813-54068e087801).
 
+### Sol 6.2 en `nein/auto` (11 de diciembre)
+
+Samu pidió actualizar el modelo de `nein/auto` («ya salio hasta 6.2 sol, creo que lo mejoraria»).
+
+- **Ordinario, riesgo y abierto pasan a `openai-codex/gpt-6.2-sol`**, con el mismo esfuerzo que tenían (medium, high, high). Es el sucesor de Sol al mismo precio y Pi 1.7.0 ya lo usa como modelo por defecto de Codex. Mecánico sigue en `gpt-6-luna`: el catálogo no trae una Luna posterior.
+- **Sin banco propio.** El reparto por clases sigue saliendo del [banco del 5 de octubre](../evals/results/2026-10-05-modelos-de-trabajo.md), medido con Sol 6; que Sol 6.2 rinda igual o mejor en esos encargos es una suposición, comprobada solo con un turno real que respondió.
+- **`nein/auto` sigue declarando 272K de contexto**, aunque Sol 6.2 admite 500K: Luna tiene 272K y por encima de esa cifra el precio de Sol se duplica.
+- El revisor conserva su modelo fijo (`gpt-6.1-sol`), que es con el que se calibró.
+- Los ajustes guardados en `models.json` siguen mandando sobre el paquete: una instalación que fijó sus clases no cambia sola.
+
 ## Recomendaciones de diseño, revisables
 
 El 7 de octubre Samu autorizó implementar y evaluar el reparto temprano y la investigación acotada con el mismo mecanismo de equipo, tras la [auditoría del piloto](../evals/results/2026-10-07-auditoria-paralelismo.md). La lectura puede delegarse sin preparar un encargo de escritura. Se mide por separado el ahorro de contexto y el avance paralelo, conservando checks e integración. Esto amplía el experimento; no demuestra ahorro ni activa por sí solo la preview personal. El estado de implementación y evaluación vive en WORK.md.

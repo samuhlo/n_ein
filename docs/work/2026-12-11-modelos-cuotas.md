@@ -3,7 +3,7 @@
 Estado: activo · Rama: feat/modelos-cuotas · Tests: ./scripts/check.sh (bun + go test)
 Autorización: implementación pedida el 11 de diciembre («El nein/auto deberia tener otro modelo, ya salio hasta 6.2 sol, creo que lo mejoraria. Soluciona lo de las cuotas, crea un mejor selector de modelos si este no va bien.»), con commits en esta rama, apilada sobre `feat/tui-go`. Push, PR, merge, versión e instalación personal no se han pedido.
 Objetivo: `nein/auto` enruta a GPT-6.2 Sol, la cuota de Codex vuelve a verse en Pi y en `nein tui`, y desde `nein tui` se elige el modelo de la sesión y el de cada clase de encargo.
-Siguiente: T2.
+Siguiente: T3.
 
 ## Pedidos
 
@@ -27,7 +27,7 @@ Costuras de test: `tests/usage.ts` (lectura pura), `tests/models.ts` (valores de
 ## Tareas
 
 - [x] T1 · Cuota de Codex por el flujo — `bun run tests/usage.ts` (evento real a ventanas, lo que no es lectura se ignora) y `tests/usage-pi.ts` (Pi real por RPC: un turno con cabeceras y otro con la cuota en el flujo dejan `Codex 5h 37%` y `Codex 5h 9% · sem 1%` en la línea de estado), los dos vistos en rojo antes.
-- [ ] T2 · `nein/auto` a GPT-6.2 Sol — tabla, `runtime.json`, tests, humos y documentación. Blocked by: none.
+- [x] T2 · `nein/auto` a GPT-6.2 Sol — `bun run tests/models.ts` (rojo antes: ordinario, riesgo y abierto del paquete son `gpt-6.2-sol`), `tests/router.ts` (la tabla de partida y `runtime.json` coinciden; un ajuste guardado sigue mandando), `tests/launcher.sh` y `go test ./cmd/...`. El turno real con `nein/auto` va en T6.
 - [ ] T3 · Ajustes de modelos en Go — paquete `internal/models` que lee y escribe `models.json`; el launcher lo usa. Blocked by: none.
 - [ ] T4 · Catálogo con contexto y niveles — `engine.ModelInfo` con la ventana y los niveles de razonamiento válidos. Blocked by: none.
 - [ ] T5 · Panel de modelos en `nein tui` — tabla, catálogo filtrable, guardar y aplicar a la sesión. Blocked by: T3, T4.
