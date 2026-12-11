@@ -59,7 +59,7 @@ El contexto de origen y el plan están en [docs/START_HERE.md](START_HERE.md). L
 
 ### Checks locales y evaluaciones
 
-`./scripts/check.sh` instala las dependencias de `bun.lock`, ejecuta los checks locales deterministas de shell, Bun y Go, compila los dos binarios y prueba un paquete instalado fuera del checkout; las evaluaciones con modelos reales se lanzan por separado. El [workflow de GitHub](../.github/workflows/check.yml) ejecuta ese mismo recorrido sin credenciales ni llamadas a modelos.
+`./scripts/check.sh` instala las dependencias de `bun.lock`, ejecuta los checks locales deterministas de shell, Bun y Go (incluida una sesión entera de `nein tui` contra el Pi fijado, con un proveedor de prueba y sin modelo), compila los dos binarios y prueba un paquete instalado fuera del checkout; las evaluaciones con modelos reales se lanzan por separado. El [workflow de GitHub](../.github/workflows/check.yml) ejecuta ese mismo recorrido sin credenciales ni llamadas a modelos.
 
 El [primer caso de regresión](../evals/results/2026-09-29-first-session.md) ya pasó con Sol high y, en una sesión directa separada, con Luna high.
 La [continuación SQLSTATE](../evals/results/2026-09-29-sqlstate.md) probó TDD ya elegido, delegación a Luna, regresión roja y verde, y un arreglo posterior en sesión nueva sin repetir la entrevista.
@@ -220,9 +220,30 @@ En Pi, pide «ejecuta el build en segundo plano» o abre `/nein:procesos` desde 
 
 Claude conserva sus tareas en segundo plano y avisos nativos; la paleta expone `/tasks` cuando está disponible. No se crean ejecutores paralelos al host.
 
+## Sesión propia
+
+`nein tui` (o `t` en la portada) abre la interfaz de sesión de n_ein: la misma sesión de Pi, con sus modelos, herramientas y extensiones, pintada por n_ein. `nein tui --continue` sigue la última sesión del proyecto y `nein tui --session ID` abre una concreta; lo que hagas aquí se continúa desde la TUI de Pi y al revés. Necesita una terminal de al menos 40×10. Es una entrada más: `nein` sigue abriendo Pi y Claude.
+
+| Tecla | Qué hace |
+|---|---|
+| `enter` | envía el encargo; con ein trabajando, lo encola para cuando acabe sus herramientas |
+| `alt+enter`, `shift+enter`, `ctrl+j` | salto de línea |
+| `↑` `↓` | recorren lo ya enviado |
+| `esc` | interrumpe el turno y devuelve al editor lo que esperaba en la cola |
+| `/` | lista lo que se puede ejecutar: `/nuevo`, `/modelo`, `/compactar`, `/salir` y los comandos, skills y plantillas de Pi |
+| `@` | completa un fichero del proyecto |
+| `tab` | da la vuelta al foco: editor, recibos (`j/k`, `enter` despliega la salida) y cambios |
+| `re pág` `av pág` `inicio` `fin` | desplazan la conversación |
+| `ctrl+b` | oculta o muestra el carril |
+| `ctrl+c` | sale y espera a que Pi termine |
+
+En la vista de cambios, `j/k` cambia de fichero, las flechas eligen línea, `enter` abre `$EDITOR` en ella y `c` la lleva al borrador para comentársela a ein. Una pregunta de una extensión (la guarda de comandos destructivos, `nein_ask`, un selector) ocupa el sitio de la entrada: `j/k`, `enter` y `esc`, que siempre es la respuesta segura. Si Pi se cae, se enseña la causa y `r` reabre la sesión guardada. El relevo a Claude funciona igual que desde Pi: la interfaz se cierra y Claude recibe la terminal. Iniciar sesión en un proveedor sigue siendo cosa de `nein-setup` o de la TUI de Pi.
+
+Los comandos de Pi que dependen de un panel de su TUI (`/nein:models`, `/nein:comandos`, `/nein:contexto`, `/todo`, `/nein:equipo`) no se ofrecen aquí: el modelo se elige con `/modelo`, y el encargo y el contexto están en el carril.
+
 ## Comandos destructivos
 
-Pi ejecuta los comandos sin preguntar, así que n_ein detiene en bash y en `nein_job` lo que no se deshace: push forzado o que borra ramas remotas, `reset --hard`, `clean -f`, borrar ramas, descartar cambios con `checkout`/`restore`, `stash drop`/`clear`, reescribir la historia, `rm` recursivo fuera del temporal y SQL o clientes que borran datos. Con interfaz te pide confirmar el comando exacto; sin ella (print, JSON), lo bloquea y el agente te lo devuelve. Pasan las carpetas regenerables del proyecto (`node_modules`, `dist`, `build`, `coverage`…) y el temporal fuera del proyecto. Reconoce formas directas: no interpreta scripts, variables ni `find -delete`. Claude conserva sus permisos nativos.
+Pi ejecuta los comandos sin preguntar, así que n_ein detiene en bash y en `nein_job` lo que no se deshace: push forzado o que borra ramas remotas, `reset --hard`, `clean -f`, borrar ramas, descartar cambios con `checkout`/`restore`, `stash drop`/`clear`, reescribir la historia, `rm` recursivo fuera del temporal y SQL o clientes que borran datos. Con interfaz te pide confirmar el comando exacto (en `nein tui`, con un panel que ofrece «no ejecutar» primero); sin ella (print, JSON), lo bloquea y el agente te lo devuelve. Pasan las carpetas regenerables del proyecto (`node_modules`, `dist`, `build`, `coverage`…) y el temporal fuera del proyecto. Reconoce formas directas: no interpreta scripts, variables ni `find -delete`. Claude conserva sus permisos nativos.
 
 ## Encontrar y retomar trabajo
 

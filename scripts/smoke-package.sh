@@ -48,6 +48,12 @@ rg -q '"error":"sesión desconocida"' "$test_dir/previewer-stdio"
 # `nein previewer` llega al revisor instalado; su diagnóstico es el que muestra doctor --runtime.
 "$target/bin/n-ein" --project "$project" previewer check > "$test_dir/previewer-check"
 rg -q '^// 003 REVISOR · .* · TUI lista$' "$test_dir/previewer-check"
+# `nein tui` existe en el launcher instalado y no se abre a ciegas sin una terminal delante.
+if "$target/bin/n-ein" --project "$project" tui < /dev/null > /dev/null 2> "$test_dir/tui-err"; then
+  printf 'nein tui debía negarse sin terminal.\n' >&2
+  exit 1
+fi
+rg -q 'nein tui necesita una terminal' "$test_dir/tui-err"
 
 # La ruta nueva también funciona desde el paquete, antes de crear sesiones o llamar al modelo.
 git init -q -b main "$project"

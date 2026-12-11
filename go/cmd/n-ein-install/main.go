@@ -264,7 +264,43 @@ func checkRuntime(root string, output io.Writer) error {
 		return err
 	}
 	checkClaudeBridge(root, output)
-	return checkPiExtensions(root, output)
+	if err := checkPiExtensions(root, output); err != nil {
+		return err
+	}
+	checkSession(root, output)
+	return nil
+}
+
+// checkSession informa sin exigir: la sesión propia (`nein tui`) habla con Pi por RPC. Si esta
+// versión de Pi no responde así, Pi y Claude se siguen abriendo con sus interfaces.
+func checkSession(root string, output io.Writer) {
+	launcher := filepath.Join(root, "bin", "n-ein-dev")
+	if !executable(launcher) {
+		return
+	}
+	area, err := os.MkdirTemp("", "n-ein-doctor-")
+	if err != nil {
+		return
+	}
+	defer os.RemoveAll(area)
+	ctx, cancel := context.WithTimeout(context.Background(), 60*time.Second)
+	defer cancel()
+	cmd := exec.CommandContext(ctx, launcher, "--mode", "rpc", "--no-session")
+	cmd.Dir = area
+	// Una orden y el final de la entrada: Pi contesta y se cierra, sin sesión ni modelo.
+	cmd.Stdin = strings.NewReader(`{"id":"doctor","type":"get_state"}` + "\n")
+	cmd.Env = append(os.Environ(),
+		"N_EIN_AGENT_DIR="+filepath.Join(area, "agent"), "N_EIN_CLAUDE_DIR="+filepath.Join(area, "claude"),
+		"N_EIN_MODELS_FILE="+filepath.Join(area, "models.json"), "N_EIN_LANG_FILE="+filepath.Join(area, "lang.json"),
+		"N_EIN_PREFERENCES_FILE="+filepath.Join(area, "preferences.md"),
+		"N_EIN_PI_EXTENSIONS_FILE="+filepath.Join(area, "pi-extensions"),
+		"N_EIN_SYSTEM_TMPDIR="+area, "PI_OFFLINE=1")
+	data, _ := cmd.Output()
+	if bytes.Contains(data, []byte(`"command":"get_state","success":true`)) {
+		say(output, "// 006 SESIÓN · Pi responde por RPC · nein tui lista\n")
+		return
+	}
+	say(output, "// 006 SESIÓN · Pi no responde por RPC: nein tui no disponible; Pi y Claude se abren igual\n")
 }
 
 // checkPiExtensions arranca el Pi instalado con las extensiones de n_ein y un proveedor local:

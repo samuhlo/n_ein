@@ -209,6 +209,10 @@ func TestRuntimeViewUsesConfiguredBinariesAndRejectsWrongPiVersion(t *testing.T)
 	if state.views[0].rows[0].action != "" || !strings.Contains(state.views[0].rows[0].value, "0.87.1") {
 		t.Fatalf("La portada ofreció Pi incompatible: %#v", state.views[0].rows[0])
 	}
+	// La sesión propia usa Pi como motor: sin un Pi compatible tampoco se ofrece, y dice por qué.
+	if row := state.views[0].rows[3]; row.label != "Sesión propia" || row.action != "" || !strings.Contains(row.value, "0.87.1") {
+		t.Fatalf("La portada ofreció la sesión propia sin Pi: %#v", row)
+	}
 	// El modelo se elige dentro de Pi y allí se ve: la portada no lo repite junto a Pi.
 	write(t, pi, "#!/bin/sh\nprintf '0.87.1\\n'\n")
 	if row := loadState(root, project).views[0].rows[0]; row.action != "pi" || row.value != "" {
@@ -216,6 +220,9 @@ func TestRuntimeViewUsesConfiguredBinariesAndRejectsWrongPiVersion(t *testing.T)
 	}
 	if state.views[0].rows[1].action != "claude" {
 		t.Fatalf("La portada ocultó Claude configurado: %#v", state.views[0].rows[1])
+	}
+	if row := loadState(root, project).views[0].rows[3]; row.action != "tui" || row.source != "t" {
+		t.Fatalf("La portada no ofrece la sesión propia con Pi disponible: %#v", row)
 	}
 	write(t, pi, "#!/bin/sh\nprintf '0.87.1\\n'\n")
 	state = loadState(root, project)

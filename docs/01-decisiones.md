@@ -191,6 +191,19 @@ Samu trabaja casi siempre por SSH en el Mac mini, dentro de Herdr, y la web del 
 
 Detalle en la [guía](guia.md) y en [su encargo](work/closed/2026-12-03-revisor-terminal.md).
 
+### Interfaz de sesión propia en Go, con Pi como motor (11 de diciembre)
+
+Samu preguntó el 10 de diciembre si merecía la pena un harness propio «totalmente controlado por mi», en Rust o Go. Tras la [investigación](investigacion/2026-12-10-pi-bajo-tui-go.md) eligió empezar por la interfaz: «lo hariamso con Go y bubble tea, y dejariamos una interfaz chula acorde con nein», con Pi por debajo «como primera aproximacion», sin quitar Pi ni Claude: «este seria como el main agent, y los otros estan ahi para quien los prefiera». De las [tres maquetas](design/tui-go/) eligió la B el 11 de diciembre. Decisiones:
+
+- **Go pinta y recoge teclas; Pi sigue siendo el motor.** `nein tui` arranca `pi --mode rpc` con el lanzador y el paquete de n_ein sin cambios: bucle, sesiones, modelos, herramientas y extensiones son los de Pi. Solo se usa su RPC público. Descartado por ahora: un motor propio, que es otro proyecto.
+- **El motor queda tras una interfaz de Go** (`go/internal/engine`): órdenes hacia dentro, eventos hacia fuera. Es la costura que dejaría cambiar de motor sin rehacer la interfaz. Lo que Pi emite y no se entiende se cuenta y se ignora, porque Pi publica una versión por semana.
+- **Sin canal de dominio propio.** El carril lee el documento de trabajo y Git del disco, y el modelo, el contexto y las cuotas del RPC estándar y de los estados que ya publican las extensiones. Un método propio se añadiría solo cuando un panel no pudiera vivir sin él.
+- **Lo seguro por defecto en cada pregunta.** Las preguntas de las extensiones son paneles propios; cancelar, el plazo vencido, un método desconocido, interrumpir o salir equivalen a «no». Nada se ejecuta sin que alguien lo elija.
+- **Entrada adicional, no la de por defecto.** `nein` sigue abriendo Pi y Claude; la sesión es la misma, así que se continúa indistintamente en una u otra interfaz. Cambiar la entrada por defecto es otra decisión, cuando esta se haya usado en encargos reales.
+- **Bubbles v2 solo para el editor** (`textarea`), aprobado el 11 de diciembre: grafemas, anchos dobles, pegado y cursor real son donde un editor hecho a mano acumula fallos. El resto se pinta a mano con el estilo de n_ein.
+
+Detalle en la [guía](guia.md#sesión-propia) y en [su encargo](work/2026-12-11-tui-go.md).
+
 ## Recomendaciones de diseño, revisables
 
 El 7 de octubre Samu autorizó implementar y evaluar el reparto temprano y la investigación acotada con el mismo mecanismo de equipo, tras la [auditoría del piloto](../evals/results/2026-10-07-auditoria-paralelismo.md). La lectura puede delegarse sin preparar un encargo de escritura. Se mide por separado el ahorro de contexto y el avance paralelo, conservando checks e integración. Esto amplía el experimento; no demuestra ahorro ni activa por sí solo la preview personal. El estado de implementación y evaluación vive en WORK.md.

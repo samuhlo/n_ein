@@ -173,6 +173,9 @@ func run(args []string) error {
 	if verb, ok := strings.CutPrefix(selected.launch, "work:"); ok {
 		return launchWork(packageRoot, absProject, []string{verb})
 	}
+	if selected.launch == "tui" {
+		return launchTUI(packageRoot, absProject, nil)
+	}
 	runtimeName := selected.launch
 	launchArgs := []string{}
 	if strings.HasPrefix(runtimeName, "resume-") {

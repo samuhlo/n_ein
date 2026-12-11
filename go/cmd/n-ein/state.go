@@ -456,10 +456,16 @@ func loadState(root, project string) appState {
 		sessionNote = fmt.Sprintf("%d recientes", count)
 	}
 	// Codex aparece para que se vea dónde irá; no se elige hasta que exista su adaptador.
+	// La sesión propia usa Pi como motor: se abre si Pi se puede abrir.
+	ownAction, ownNote := "", piNote
+	if piAction != "" {
+		ownAction, ownNote = "tui", "sobre Pi"
+	}
 	menu := []menuItem{
 		{"Pi", piNote, "p", piAction},
 		{"Claude Code", claudeNote, "c", claudeAction},
 		{"Codex", "sin adaptador", "", ""},
+		{"Sesión propia", ownNote, "t", ownAction},
 		previewerItem(readPreviewer(root, project)),
 		{"Elegir una sesión", sessionNote, "s", "view:3"},
 		{"Estado del proyecto", tasks, "e", "view:1"},
