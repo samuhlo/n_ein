@@ -30,6 +30,8 @@ type Options struct {
 	Project string
 	Channel string
 	Lang    string
+	// Reopen arranca otro motor sobre la sesión guardada, para cuando Pi se cae; nil si no se puede.
+	Reopen func() (engine.Engine, error)
 }
 
 type entryKind int
@@ -143,8 +145,9 @@ type Model struct {
 	ticking    bool
 	closing    bool
 	// gone guarda la causa cuando Pi termina sin que se le pida.
-	gone   error
-	exited bool
+	gone      error
+	exited    bool
+	reopening bool
 }
 
 func New(session engine.Engine, options Options, painter brand.Painter) Model {
@@ -198,7 +201,7 @@ func (m Model) beat() tea.Cmd {
 func (m Model) Init() tea.Cmd {
 	// Init no puede marcar la medida como en marcha: la primera se lanza tal cual.
 	inspect := m.inspect
-	return tea.Batch(m.wait(), m.loadCommands(), func() tea.Msg { return surveyMsg{inspect()} })
+	return tea.Batch(m.wait(), m.loadCommands(), m.loadHistory(), func() tea.Msg { return surveyMsg{inspect()} })
 }
 
 func (m Model) working() bool { return m.phase != idle }
@@ -308,6 +311,39 @@ func (m Model) update(message tea.Msg) (Model, tea.Cmd) {
 			m.note("error", msg.err.Error())
 		}
 		return m, m.measure()
+	case historyMsg:
+		if msg.err != nil || len(msg.events) == 0 {
+			return m, nil
+		}
+		return m.replay(msg.events)
+	case modelsMsg:
+		if msg.err != nil {
+			m.note("error", msg.err.Error())
+			return m, nil
+		}
+		return m.chooseModel(msg), nil
+	case levelsMsg:
+		if msg.err != nil {
+			m.note("error", msg.err.Error())
+			return m, m.measure()
+		}
+		return m.chooseLevel(msg)
+	case modelSetMsg:
+		if msg.err != nil {
+			m.note("error", msg.err.Error())
+		} else {
+			m.note("info", m.w.modelSet(msg.model, msg.level))
+		}
+		return m, m.measure()
+	case reopenedMsg:
+		if msg.err != nil {
+			m.gone = msg.err
+			return m, nil
+		}
+		// La sesión vuelve tal como la guarda Pi: se pinta de nuevo desde su historia.
+		m.engine, m.gone, m.exited, m.reopening = msg.engine, nil, false, false
+		m.reset()
+		return m, tea.Batch(m.wait(), m.loadCommands(), m.loadHistory(), m.measure())
 	case commandsMsg:
 		if msg.err == nil {
 			m.commands = msg.list
@@ -361,6 +397,10 @@ func (m Model) update(message tea.Msg) (Model, tea.Cmd) {
 func (m Model) key(key tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 	value := key.String()
 	if m.gone != nil {
+		if value == "r" && m.options.Reopen != nil && !m.reopening {
+			m.reopening = true
+			return m, m.reopen()
+		}
 		return m, tea.Quit
 	}
 	if value == "ctrl+c" || (value == "ctrl+d" && m.editor.Value() == "") {
@@ -577,6 +617,9 @@ func (m Model) apply(event engine.Event) (Model, tea.Cmd) {
 				reason = m.w.failed
 			}
 			m.note("error", reason)
+			if noCredentials.MatchString(reason) {
+				m.note("warning", m.w.logIn)
+			}
 		}
 		if m.working() {
 			m.phase = thinking

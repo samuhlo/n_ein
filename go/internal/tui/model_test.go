@@ -30,6 +30,10 @@ type fakeEngine struct {
 	keep     bool
 	compacts int
 	stats    engine.Stats
+	history  []engine.Event
+	models   []engine.ModelInfo
+	model    engine.ModelInfo
+	levels   []string
 }
 
 func newFake() *fakeEngine {
@@ -61,6 +65,18 @@ func (f *fakeEngine) Commands() ([]engine.Command, error) { return f.commands, n
 func (f *fakeEngine) NewSession() (bool, error)           { f.fresh++; return !f.keep, nil }
 func (f *fakeEngine) Compact() error                      { f.compacts++; return nil }
 func (f *fakeEngine) Stats() (engine.Stats, error)        { return f.stats, nil }
+func (f *fakeEngine) History() ([]engine.Event, error)    { return f.history, nil }
+func (f *fakeEngine) Models() ([]engine.ModelInfo, error) { return f.models, nil }
+func (f *fakeEngine) SetModel(model engine.ModelInfo) error {
+	f.model = model
+	f.stats.Model = model.Provider + "/" + model.ID
+	return f.rejected
+}
+func (f *fakeEngine) ThinkingLevels() ([]string, error) { return f.levels, nil }
+func (f *fakeEngine) SetThinking(level string) error {
+	f.stats.Thinking = level
+	return nil
+}
 
 type harness struct {
 	t      *testing.T

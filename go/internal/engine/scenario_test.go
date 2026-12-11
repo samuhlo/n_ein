@@ -277,6 +277,61 @@ func session(t *testing.T, e Engine, between func(step string, events []Event)) 
 		t.Fatalf("faltan comandos de n_ein entre los %d: %v", len(commands), sources)
 	}
 
+	// Lo guardado se puede volver a contar: es lo que pinta quien reanuda la sesión.
+	history, err := e.History()
+	if err != nil {
+		t.Fatalf("historia: %v", err)
+	}
+	told := summary(history)
+	wantStart := []string{
+		"usuario: bash: echo hola",
+		"mensaje toolUse: Toca ejecutar un comando. | Voy a ejecutarlo.",
+		"empieza tui-1 bash: echo hola",
+		"acaba tui-1 bash: bien",
+		"mensaje stop: TUI_DONE tras la herramienta.",
+		"usuario: bash: rm -rf victima",
+	}
+	if len(told) < len(wantStart) || !slices.Equal(told[:len(wantStart)], wantStart) {
+		t.Fatalf("historia:\n  %s", strings.Join(told, "\n  "))
+	}
+	if last := told[len(told)-1]; last != "mensaje aborted:  (This operation was aborted)" {
+		t.Fatalf("final de la historia: %q", last)
+	}
+
+	// Elegir modelo y esfuerzo a mano sustituye al enrutador hasta que se vuelva a él.
+	models, err := e.Models()
+	if err != nil {
+		t.Fatalf("modelos: %v", err)
+	}
+	var physical, auto ModelInfo
+	for _, model := range models {
+		switch model.Provider + "/" + model.ID {
+		case "tui-test/model":
+			physical = model
+		case "nein/auto":
+			auto = model
+		}
+	}
+	if physical.ID == "" || auto.ID == "" {
+		t.Fatalf("faltan modelos entre %+v", models)
+	}
+	if err := e.SetModel(physical); err != nil {
+		t.Fatalf("fijar modelo: %v", err)
+	}
+	levels, err := e.ThinkingLevels()
+	if err != nil || !slices.Contains(levels, "high") || !slices.Contains(levels, "off") {
+		t.Fatalf("niveles de razonamiento: %q, %v", levels, err)
+	}
+	if err := e.SetThinking("high"); err != nil {
+		t.Fatalf("fijar razonamiento: %v", err)
+	}
+	if stats, err := e.Stats(); err != nil || stats.Model != "tui-test/model" || stats.Thinking != "high" {
+		t.Fatalf("tras elegir modelo: %+v, %v", stats, err)
+	}
+	if err := e.SetModel(auto); err != nil {
+		t.Fatalf("volver al enrutador: %v", err)
+	}
+
 	// Una sesión tan corta no tiene qué resumir: Pi lo dice en la respuesta y en sus eventos.
 	if err := e.Compact(); err == nil || err.Error() != "Nothing to compact (session too small)" {
 		t.Fatalf("compactar una sesión corta: %v", err)

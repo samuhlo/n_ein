@@ -222,54 +222,107 @@ func decodeUpdate(line []byte) (decoded, error) {
 	}
 }
 
+// message es un mensaje de la conversación, tal como lo guarda y lo emite Pi.
+type message struct {
+	Role string `json:"role"`
+	// El contenido de un mensaje del usuario puede ser una cadena: no se decodifica hasta saber el rol.
+	Content  json.RawMessage `json:"content"`
+	Stop     string          `json:"stopReason"`
+	Error    string          `json:"errorMessage"`
+	ToolCall string          `json:"toolCallId"`
+	ToolName string          `json:"toolName"`
+	Failed   bool            `json:"isError"`
+	Duration *float64        `json:"durationMs"`
+	Details  any             `json:"details"`
+}
+
+type block struct {
+	Type      string `json:"type"`
+	Text      string `json:"text"`
+	Thinking  string `json:"thinking"`
+	ID        string `json:"id"`
+	Name      string `json:"name"`
+	Arguments any    `json:"arguments"`
+}
+
+func (m message) blocks() ([]block, error) {
+	if len(m.Content) == 0 {
+		return nil, nil
+	}
+	if m.Content[0] == '"' {
+		var whole string
+		if err := json.Unmarshal(m.Content, &whole); err != nil {
+			return nil, err
+		}
+		return []block{{Type: "text", Text: whole}}, nil
+	}
+	var blocks []block
+	err := json.Unmarshal(m.Content, &blocks)
+	return blocks, err
+}
+
+func joined(blocks []block) string {
+	var text strings.Builder
+	for _, b := range blocks {
+		if b.Type == "text" {
+			text.WriteString(b.Text)
+		}
+	}
+	return text.String()
+}
+
+// events convierte un mensaje en lo que el motor cuenta de él. En directo, las herramientas
+// llegan por sus propios registros; al leer una conversación guardada (replay) salen del
+// mensaje: la llamada, del asistente, y su resultado, del mensaje que lo trae.
+func (m message) events(replay bool) ([]Event, error) {
+	blocks, err := m.blocks()
+	if err != nil {
+		return nil, err
+	}
+	switch m.Role {
+	case "user":
+		return []Event{UserMessage{Text: termtext.Clean(joined(blocks))}}, nil
+	case "assistant":
+		done := MessageDone{Stop: m.Stop, Error: termtext.Clean(m.Error)}
+		var calls []Event
+		for index, b := range blocks {
+			switch b.Type {
+			case "text":
+				done.Blocks = append(done.Blocks, Block{Index: index, Text: termtext.Clean(b.Text)})
+			case "thinking":
+				done.Blocks = append(done.Blocks, Block{Index: index, Thinking: true, Text: termtext.Clean(b.Thinking)})
+			case "toolCall":
+				args, _ := cleanValue(b.Arguments).(map[string]any)
+				calls = append(calls, ToolStarted{ID: b.ID, Name: termtext.Clean(b.Name), Args: args})
+			}
+		}
+		if !replay {
+			calls = nil
+		}
+		return append([]Event{done}, calls...), nil
+	case "toolResult":
+		if !replay {
+			return nil, nil
+		}
+		result := ToolFinished{ID: m.ToolCall, Name: termtext.Clean(m.ToolName), Output: termtext.Clean(joined(blocks)), Failed: m.Failed, Ran: m.Duration != nil}
+		if m.Duration != nil {
+			result.Duration = time.Duration(*m.Duration * float64(time.Millisecond))
+		}
+		result.Details, _ = cleanValue(m.Details).(map[string]any)
+		return []Event{result}, nil
+	}
+	return nil, nil
+}
+
 func decodeMessage(line []byte) (decoded, error) {
 	var record struct {
-		Message struct {
-			Role string `json:"role"`
-			// El contenido de un mensaje del usuario puede ser una cadena: no se decodifica hasta saber el rol.
-			Content json.RawMessage `json:"content"`
-			Stop    string          `json:"stopReason"`
-			Error   string          `json:"errorMessage"`
-		} `json:"message"`
+		Message message `json:"message"`
 	}
 	if err := json.Unmarshal(line, &record); err != nil {
 		return decoded{}, err
 	}
-	message := record.Message
-	if message.Role != "assistant" && message.Role != "user" {
-		return decoded{}, nil
-	}
-	var blocks []content
-	if len(message.Content) > 0 && message.Content[0] == '"' {
-		var whole string
-		if err := json.Unmarshal(message.Content, &whole); err != nil {
-			return decoded{}, err
-		}
-		blocks = []content{{Type: "text", Text: whole}}
-	} else if len(message.Content) > 0 {
-		if err := json.Unmarshal(message.Content, &blocks); err != nil {
-			return decoded{}, err
-		}
-	}
-	if message.Role == "user" {
-		var text strings.Builder
-		for _, block := range blocks {
-			if block.Type == "text" {
-				text.WriteString(block.Text)
-			}
-		}
-		return decoded{events: []Event{UserMessage{Text: termtext.Clean(text.String())}}}, nil
-	}
-	done := MessageDone{Stop: message.Stop, Error: termtext.Clean(message.Error)}
-	for index, block := range blocks {
-		switch block.Type {
-		case "text":
-			done.Blocks = append(done.Blocks, Block{Index: index, Text: termtext.Clean(block.Text)})
-		case "thinking":
-			done.Blocks = append(done.Blocks, Block{Index: index, Thinking: true, Text: termtext.Clean(block.Thinking)})
-		}
-	}
-	return decoded{events: []Event{done}}, nil
+	events, err := record.Message.events(false)
+	return decoded{events: events}, err
 }
 
 func decodeRequest(line []byte) decoded {

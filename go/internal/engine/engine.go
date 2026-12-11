@@ -44,6 +44,15 @@ type Engine interface {
 	Compact() error
 	// Stats mide la sesión: el modelo elegido y cuánto contexto lleva usado.
 	Stats() (Stats, error)
+	// History devuelve la conversación ya guardada, como los eventos que la habrían contado:
+	// es lo que se pinta al reanudar una sesión.
+	History() ([]Event, error)
+	// Models lista los modelos entre los que se puede elegir, y SetModel fija uno.
+	Models() ([]ModelInfo, error)
+	SetModel(model ModelInfo) error
+	// ThinkingLevels lista los niveles de razonamiento del modelo elegido, y SetThinking fija uno.
+	ThinkingLevels() ([]string, error)
+	SetThinking(level string) error
 	// Close cierra la sesión y espera a que no quede ningún proceso del motor.
 	Close() error
 }
@@ -79,6 +88,13 @@ type Stats struct {
 	ContextPercent float64
 	ContextTokens  int
 	ContextWindow  int
+}
+
+// ModelInfo identifica un modelo: `Provider/ID`, con el nombre con el que se presenta.
+type ModelInfo struct {
+	Provider string
+	ID       string
+	Name     string
 }
 
 // Event es algo que el motor cuenta a la interfaz.

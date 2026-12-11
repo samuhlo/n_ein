@@ -157,6 +157,59 @@ func (p *Pi) Compact() error {
 	return p.call("compact", nil, nil)
 }
 
+func (p *Pi) History() ([]Event, error) {
+	var data struct {
+		Messages []message `json:"messages"`
+	}
+	if err := p.call("get_messages", nil, &data); err != nil {
+		return nil, err
+	}
+	var events []Event
+	for _, m := range data.Messages {
+		// Un mensaje que no se entiende no impide enseñar el resto.
+		if told, err := m.events(true); err == nil {
+			events = append(events, told...)
+		}
+	}
+	return events, nil
+}
+
+func (p *Pi) Models() ([]ModelInfo, error) {
+	var data struct {
+		Models []struct {
+			Provider string `json:"provider"`
+			ID       string `json:"id"`
+			Name     string `json:"name"`
+		} `json:"models"`
+	}
+	if err := p.call("get_available_models", nil, &data); err != nil {
+		return nil, err
+	}
+	list := make([]ModelInfo, 0, len(data.Models))
+	for _, m := range data.Models {
+		list = append(list, ModelInfo{Provider: termtext.Clean(m.Provider), ID: termtext.Clean(m.ID), Name: termtext.Clean(m.Name)})
+	}
+	return list, nil
+}
+
+func (p *Pi) SetModel(model ModelInfo) error {
+	return p.call("set_model", map[string]any{"provider": model.Provider, "modelId": model.ID}, nil)
+}
+
+func (p *Pi) ThinkingLevels() ([]string, error) {
+	var data struct {
+		Levels []string `json:"levels"`
+	}
+	if err := p.call("get_available_thinking_levels", nil, &data); err != nil {
+		return nil, err
+	}
+	return cleanList(data.Levels), nil
+}
+
+func (p *Pi) SetThinking(level string) error {
+	return p.call("set_thinking_level", map[string]any{"level": level}, nil)
+}
+
 func (p *Pi) Stats() (Stats, error) {
 	var state struct {
 		Model *struct {
@@ -357,11 +410,15 @@ func (p *Pi) read(out *bufio.Reader) {
 	p.gone = true
 	var cause error
 	if !p.closing {
+		// Cómo terminó y lo último que dejó dicho: una señal no escribe nada, y un aviso
+		// antiguo en la salida de errores no explica por sí solo la caída.
 		detail := strings.TrimSpace(p.stderr.String())
-		if detail == "" && failure != nil {
+		switch {
+		case failure != nil && detail != "":
+			detail = failure.Error() + " · " + detail
+		case failure != nil:
 			detail = failure.Error()
-		}
-		if detail == "" {
+		case detail == "":
 			detail = "terminó sin avisar"
 		}
 		cause = errors.New(termtext.Clean(detail))

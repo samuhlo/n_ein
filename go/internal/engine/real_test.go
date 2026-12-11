@@ -17,6 +17,7 @@ import (
 	"os/exec"
 	"path/filepath"
 	"runtime"
+	"slices"
 	"strings"
 	"sync"
 	"syscall"
@@ -77,13 +78,19 @@ type realPi struct {
 // tests/ordinary-pi.ts: el lanzador real, el Pi real y el enrutador hacia el proveedor de prueba.
 func startReal(t *testing.T, tap func(direction byte, line []byte)) realPi {
 	t.Helper()
-	repo := repoRoot(t)
-	binary := piBinary(t, repo)
 	// Pi trabaja con rutas reales: en macOS el temporal es un enlace.
 	area, err := filepath.EvalSymlinks(t.TempDir())
 	if err != nil {
 		t.Fatal(err)
 	}
+	return startIn(t, area, tap)
+}
+
+// launcher prepara en area lo que el lanzador necesita y devuelve su orden con los argumentos dados.
+func launcher(t *testing.T, area string, args ...string) *exec.Cmd {
+	t.Helper()
+	repo := repoRoot(t)
+	binary := piBinary(t, repo)
 	project := filepath.Join(area, "project")
 	for _, dir := range []string{"victima", "permitida"} {
 		if err := os.MkdirAll(filepath.Join(project, dir), 0o755); err != nil {
@@ -116,7 +123,7 @@ func startReal(t *testing.T, tap func(direction byte, line []byte)) realPi {
 		t.Fatal(err)
 	}
 	write("home/settings.json", `{"retry":{"baseDelayMs":20}}`+"\n", 0o644)
-	cmd := exec.Command(filepath.Join(repo, "bin/n-ein-dev"), "--mode", "rpc", "--session-dir", filepath.Join(area, "sessions"))
+	cmd := exec.Command(filepath.Join(repo, "bin/n-ein-dev"), append([]string{"--session-dir", filepath.Join(area, "sessions")}, args...)...)
 	cmd.Dir = project
 	for _, entry := range os.Environ() {
 		if !strings.HasPrefix(entry, "N_EIN_TEAM=") {
@@ -132,7 +139,15 @@ func startReal(t *testing.T, tap func(direction byte, line []byte)) realPi {
 		"N_EIN_CODEGRAPH_BIN="+index,
 		"PI_SKIP_VERSION_CHECK=1",
 	)
-	pi, err := start(cmd, tap)
+	return cmd
+}
+
+// startIn abre una sesión por RPC en un área ya preparada o por preparar; los argumentos de
+// más son los del lanzador, como `--continue`.
+func startIn(t *testing.T, area string, tap func(direction byte, line []byte), args ...string) realPi {
+	t.Helper()
+	project := filepath.Join(area, "project")
+	pi, err := start(launcher(t, area, append([]string{"--mode", "rpc"}, args...)...), tap)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -366,5 +381,60 @@ func TestLivePiTurn(t *testing.T) {
 	}
 	if skipped := pi.Skipped(); skipped != 0 {
 		t.Fatalf("Pi emitió %d registros que el motor no entiende", skipped)
+	}
+}
+
+// P5: lo que se hace en la interfaz propia se reanuda después, y una sesión creada por Pi sin
+// ella se abre aquí. Son dos procesos de Pi sobre el mismo almacén de sesiones.
+func TestRealPiResumesAcrossInterfaces(t *testing.T) {
+	area, err := filepath.EvalSymlinks(t.TempDir())
+	if err != nil {
+		t.Fatal(err)
+	}
+	// Una sesión creada por Pi en modo de una pasada, como la dejaría su TUI.
+	if out, err := launcher(t, area, "--mode", "json", "--print", "di algo desde pi").CombinedOutput(); err != nil {
+		t.Fatalf("Pi de una pasada: %v\n%s", err, out)
+	}
+	first := startIn(t, area, nil, "--continue")
+	told, err := first.History()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if lines := summary(told); !slices.Equal(lines, []string{"usuario: di algo desde pi", "mensaje stop: TUI_DONE sin herramienta."}) {
+		t.Fatalf("la sesión de Pi abierta aquí: %q", lines)
+	}
+	turn(t, first, "bash: echo desde la tui", nil)
+	if err := first.Close(); err != nil {
+		t.Fatal(err)
+	}
+	drain(t, first)
+
+	// Otro proceso continúa donde quedó, con lo de los dos.
+	second := startIn(t, area, nil, "--continue")
+	told, err = second.History()
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := []string{
+		"usuario: di algo desde pi", "mensaje stop: TUI_DONE sin herramienta.",
+		"usuario: bash: echo desde la tui",
+		"mensaje toolUse: Toca ejecutar un comando. | Voy a ejecutarlo.",
+		"empieza tui-1 bash: echo desde la tui", "acaba tui-1 bash: bien",
+		"mensaje stop: TUI_DONE tras la herramienta.",
+	}
+	if lines := summary(told); !slices.Equal(lines, want) {
+		t.Fatalf("la sesión reanudada:\n  %s", strings.Join(lines, "\n  "))
+	}
+	// Y Pi, sin esta interfaz, ve lo que se hizo en ella.
+	out, err := launcher(t, area, "--mode", "json", "--print", "--continue", "di algo").Output()
+	if err != nil {
+		t.Fatalf("Pi de una pasada tras la interfaz: %v", err)
+	}
+	if !strings.Contains(string(out), "TUI_DONE sin herramienta.") {
+		t.Fatalf("Pi no continuó la sesión: %s", out)
+	}
+	sessions, _ := filepath.Glob(filepath.Join(area, "sessions", "*.jsonl"))
+	if len(sessions) != 1 {
+		t.Fatalf("debía ser una sola sesión compartida y hay %d", len(sessions))
 	}
 }

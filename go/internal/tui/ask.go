@@ -37,6 +37,9 @@ type ask struct {
 	text     string
 	// deadline es cuándo Pi la dará por cancelada; cero si espera sin plazo.
 	deadline time.Time
+	// local atiende un panel de la propia interfaz, que Pi no ha preguntado: recibe la
+	// opción elegida, o -1 si se cancela.
+	local func(m Model, chosen int) (Model, tea.Cmd)
 }
 
 type choice struct {
@@ -78,8 +81,16 @@ func (m *Model) open(q engine.Question) {
 
 // reply cierra la pregunta en curso con una respuesta.
 func (m Model) reply(answer engine.Answer) (Model, tea.Cmd) {
-	id := m.asks[0].question.ID
+	current := m.asks[0]
+	id := current.question.ID
 	m.asks = m.asks[1:]
+	if current.local != nil {
+		chosen := -1
+		if answer != engine.Cancel() {
+			chosen = current.cursor
+		}
+		return current.local(m, chosen)
+	}
 	session := m.engine
 	return m, func() tea.Msg { return orderMsg{session.Answer(id, answer)} }
 }

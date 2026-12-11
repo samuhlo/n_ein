@@ -21,9 +21,25 @@ func packageChannel(root string) string {
 	return "dev"
 }
 
+const tuiUsage = "uso: nein tui [--continue | --session ID]"
+
+// tuiSession lee qué conversación abrir: ninguna opción empieza una nueva.
+func tuiSession(args []string) ([]string, error) {
+	switch {
+	case len(args) == 0:
+		return nil, nil
+	case len(args) == 1 && (args[0] == "--continue" || args[0] == "-c"):
+		return []string{"--continue"}, nil
+	case len(args) == 2 && args[0] == "--session" && args[1] != "" && !strings.HasPrefix(args[1], "-"):
+		return []string{"--session", args[1]}, nil
+	}
+	return nil, fmt.Errorf(tuiUsage)
+}
+
 func launchTUI(packageRoot, project string, args []string) error {
-	if len(args) != 0 {
-		return fmt.Errorf("uso: nein tui")
+	session, err := tuiSession(args)
+	if err != nil {
+		return err
 	}
 	if !isTerminal(os.Stdin) || !isTerminal(os.Stdout) || os.Getenv("TERM") == "dumb" {
 		return fmt.Errorf("nein tui necesita una terminal; sin ella, usa bin/n-ein-dev --print")
@@ -31,5 +47,5 @@ func launchTUI(packageRoot, project string, args []string) error {
 	channel := packageChannel(packageRoot)
 	// Un lang.json ilegible no impide abrir: readLang devuelve entonces el idioma por defecto.
 	lang, _, _ := readLang(channel)
-	return tui.Open(packageRoot, tui.Options{Project: project, Channel: channel, Lang: lang.Chat})
+	return tui.Open(packageRoot, tui.Options{Project: project, Channel: channel, Lang: lang.Chat}, session)
 }

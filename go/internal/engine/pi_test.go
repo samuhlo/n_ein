@@ -248,7 +248,7 @@ func TestCrashReportsItsCause(t *testing.T) {
 		t.Fatalf("la orden pendiente debía fallar con el motor cerrado: %v", err)
 	}
 	last := exit(t, pi)
-	if last.Err == nil || last.Err.Error() != "[ERR] :: PI_VERSION :: expected: 1.7.0 | actual: 1.6.0" {
+	if last.Err == nil || last.Err.Error() != "exit status 69 · [ERR] :: PI_VERSION :: expected: 1.7.0 | actual: 1.6.0" {
 		t.Fatalf("causa: %v", last.Err)
 	}
 	if _, err := pi.Prompt("otra vez"); !errors.Is(err, ErrClosed) {

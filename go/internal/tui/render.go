@@ -284,6 +284,8 @@ func (m Model) footLines(total, height int) ([]string, int) {
 func (m Model) keys() string {
 	w := m.w
 	switch {
+	case m.gone != nil && m.options.Reopen != nil:
+		return w.keysReopen
 	case m.gone != nil:
 		return w.keysGone
 	case m.focus:
