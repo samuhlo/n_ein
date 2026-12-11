@@ -1,6 +1,7 @@
 // Proveedor determinista de la TUI: emite por trozos y cediendo el turno entre ellos, como un
 // proveedor real, para que el cliente reciba deltas. Un encargo «bash: <comando>» piensa, anuncia y
 // pide ese comando; con su resultado, o ante cualquier otro encargo, responde un texto y cierra.
+// «falla una vez» devuelve primero un error de los que Pi reintenta.
 import { createAssistantMessageEventStream } from "@earendil-works/pi-ai";
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 
@@ -21,6 +22,7 @@ function lastText(message: { content?: unknown } | undefined): string {
 
 export default function (pi: ExtensionAPI) {
   let calls = 0;
+  let failed = false;
   pi.registerProvider("tui-test", {
     api: "tui-test",
     apiKey: "fixture",
@@ -65,6 +67,13 @@ export default function (pi: ExtensionAPI) {
         stream.push({ type: "text_end", contentIndex, content: value, partial });
       };
       void (async () => {
+        if (asked.startsWith("falla una vez") && !failed) {
+          failed = true;
+          const error = { ...partial, stopReason: "error", errorMessage: "529 overloaded" };
+          stream.push({ type: "error", reason: "error", error });
+          stream.end();
+          return;
+        }
         stream.push({ type: "start", partial });
         await pause();
         if (command) {

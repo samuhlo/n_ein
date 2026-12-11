@@ -9,26 +9,38 @@ import "fmt"
 // =============================================================================
 
 type words struct {
-	session                              string
-	invite, busy                         string
-	keysIdle, keysWorking, keysGone      string
-	thinking, writing, running, stopping string
-	closing                              string
-	interrupted                          string
-	stops                                string
-	rejected                             func(string) string
-	gone                                 string
-	decision, no, yes                    string
-	dontRun, dontRunNote, run, runNote   string
-	keysChoose, keysGuard, keysAnswer    string
-	keysEditor, expired                  string
-	position                             func(int, int) string
-	verbs                                map[string]string
-	lines, results                       func(int) string
-	noOutput, noResults, failed, done    string
-	edited, notRun                       string
-	exitCode                             func(string) string
-	seconds                              func(int) string
+	session                                     string
+	invite, busy                                string
+	keysIdle, keysWorking, keysGone, keysQuit   string
+	thinking, writing, running, stopping        string
+	closing                                     string
+	interrupted                                 string
+	stops                                       string
+	rejected                                    func(string) string
+	gone                                        string
+	decision, no, yes                           string
+	dontRun, dontRunNote, run, runNote          string
+	keysChoose, keysGuard, keysAnswer           string
+	keysEditor, expired                         string
+	position                                    func(int, int) string
+	keysFocus, tabHint                          string
+	retrying, compacting                        string
+	retry                                       func(int, int, string, string) string
+	exhausted, compactFailed                    func(string) string
+	compacted                                   func(string, string) string
+	compactAborted                              string
+	more                                        func(int) string
+	below                                       func(int) string
+	symbols, files, answers                     func(int) string
+	loaded, truncated, noIndex                  string
+	nextRequest, riskNext, manualKept, noChange string
+	noAnswer, handoffWhen, notReady             string
+	verbs                                       map[string]string
+	lines, results                              func(int) string
+	noOutput, noResults, failed, done           string
+	edited, notRun                              string
+	exitCode                                    func(string) string
+	seconds                                     func(int) string
 }
 
 func plural(count int, one, many string) string {
@@ -41,7 +53,7 @@ func plural(count int, one, many string) string {
 var spanish = words{
 	session: "sesión",
 	invite:  "cuéntame qué necesitas", busy: "ein está trabajando",
-	keysIdle: "enter envía · ctrl+c salir", keysWorking: "esc interrumpe · ctrl+c salir", keysGone: "cualquier tecla sale",
+	keysIdle: "enter envía", keysQuit: "ctrl+c salir", keysWorking: "esc interrumpe", keysGone: "cualquier tecla sale",
 	thinking: "pensando", writing: "escribiendo", running: "ejecutando", stopping: "interrumpiendo",
 	closing:     "cerrando la sesión…",
 	interrupted: "interrumpido",
@@ -55,9 +67,31 @@ var spanish = words{
 	keysEditor: "ctrl+s guarda · enter salto de línea · esc cancelar",
 	expired:    "sin respuesta a tiempo",
 	position:   func(index, total int) string { return fmt.Sprintf("%d de %d", index, total) },
+	keysFocus:  "j/k recibo · enter despliega · tab vuelve", tabHint: "tab recibos",
+	retrying: "reintentando", compacting: "compactando el contexto",
+	retry: func(attempt, limit int, wait, reason string) string {
+		return fmt.Sprintf("reintento %d de %d en %s: %s", attempt, limit, wait, reason)
+	},
+	exhausted:     func(reason string) string { return "reintentos agotados: " + reason },
+	compactFailed: func(reason string) string { return "no se pudo compactar: " + reason },
+	compacted: func(before, after string) string {
+		return "contexto compactado: " + before + " → " + after + " tokens"
+	},
+	compactAborted: "compactación cancelada",
+	more:           func(n int) string { return "… " + plural(n, "línea más", "líneas más") },
+	below:          func(n int) string { return fmt.Sprintf("↓ %d", n) },
+	symbols:        func(n int) string { return plural(n, "símbolo", "símbolos") },
+	files:          func(n int) string { return plural(n, "archivo", "archivos") },
+	answers:        func(n int) string { return plural(n, "respuesta", "respuestas") },
+	loaded:         "cargada", truncated: "recortado", noIndex: "índice no disponible",
+	nextRequest: "desde la próxima petición", riskNext: "riesgo desde la próxima petición",
+	manualKept: "modelo manual: se mantiene", noChange: "sin cambio",
+	noAnswer: "sin respuesta", handoffWhen: "al terminar esta respuesta", notReady: "no preparado",
 	verbs: map[string]string{
 		"read": "lee", "bash": "ejecuta", "edit": "edita", "write": "escribe", "grep": "busca",
 		"find": "localiza", "ls": "lista", "codegraph_explore": "explora",
+		"nein_set_task": "encargo", "nein_escalate": "escala", "nein_ask": "pregunta", "nein_handoff": "relevo",
+		"nein_job": "proceso", "nein_work": "trabajo", "nein_team": "equipo",
 	},
 	lines:    func(n int) string { return plural(n, "línea", "líneas") },
 	results:  func(n int) string { return plural(n, "resultado", "resultados") },
@@ -75,7 +109,7 @@ var spanish = words{
 var english = words{
 	session: "session",
 	invite:  "tell me what you need", busy: "ein is working",
-	keysIdle: "enter sends · ctrl+c quit", keysWorking: "esc interrupts · ctrl+c quit", keysGone: "any key quits",
+	keysIdle: "enter sends", keysQuit: "ctrl+c quit", keysWorking: "esc interrupts", keysGone: "any key quits",
 	thinking: "thinking", writing: "writing", running: "running", stopping: "interrupting",
 	closing:     "closing the session…",
 	interrupted: "interrupted",
@@ -89,9 +123,29 @@ var english = words{
 	keysEditor: "ctrl+s saves · enter new line · esc cancel",
 	expired:    "no answer in time",
 	position:   func(index, total int) string { return fmt.Sprintf("%d of %d", index, total) },
+	keysFocus:  "j/k receipt · enter unfolds · tab back", tabHint: "tab receipts",
+	retrying: "retrying", compacting: "compacting the context",
+	retry: func(attempt, limit int, wait, reason string) string {
+		return fmt.Sprintf("retry %d of %d in %s: %s", attempt, limit, wait, reason)
+	},
+	exhausted:      func(reason string) string { return "retries exhausted: " + reason },
+	compactFailed:  func(reason string) string { return "could not compact: " + reason },
+	compacted:      func(before, after string) string { return "context compacted: " + before + " → " + after + " tokens" },
+	compactAborted: "compaction cancelled",
+	more:           func(n int) string { return "… " + plural(n, "more line", "more lines") },
+	below:          func(n int) string { return fmt.Sprintf("↓ %d", n) },
+	symbols:        func(n int) string { return plural(n, "symbol", "symbols") },
+	files:          func(n int) string { return plural(n, "file", "files") },
+	answers:        func(n int) string { return plural(n, "answer", "answers") },
+	loaded:         "loaded", truncated: "truncated", noIndex: "index unavailable",
+	nextRequest: "from the next request", riskNext: "risk from the next request",
+	manualKept: "manual model: kept", noChange: "no change",
+	noAnswer: "no answer", handoffWhen: "when this reply ends", notReady: "not prepared",
 	verbs: map[string]string{
 		"read": "reads", "bash": "runs", "edit": "edits", "write": "writes", "grep": "searches",
 		"find": "finds", "ls": "lists", "codegraph_explore": "explores",
+		"nein_set_task": "task", "nein_escalate": "escalates", "nein_ask": "asks", "nein_handoff": "handoff",
+		"nein_job": "job", "nein_work": "work", "nein_team": "team",
 	},
 	lines:    func(n int) string { return plural(n, "line", "lines") },
 	results:  func(n int) string { return plural(n, "result", "results") },

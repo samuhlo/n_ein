@@ -2,6 +2,7 @@ package tui
 
 import (
 	"errors"
+	"fmt"
 	"strings"
 	"testing"
 	"time"
@@ -170,7 +171,7 @@ func TestATurnOnScreen(t *testing.T) {
   ────────────────────────────────────────────────────────────────────
   ▸ ein está trabajando
 
-  esc interrumpe · ctrl+c salir
+  esc interrumpe · tab recibos · ctrl+c salir
 `)
 
 	h.event(
@@ -202,7 +203,7 @@ func TestATurnOnScreen(t *testing.T) {
   ────────────────────────────────────────────────────────────────────
   ▸ █
 
-  enter envía · ctrl+c salir
+  enter envía · tab recibos · ctrl+c salir
 `)
 }
 
@@ -341,7 +342,137 @@ func TestEnglishWords(t *testing.T) {
 	next, _ := model.Update(tea.WindowSizeMsg{Width: 72, Height: 24})
 	next, _ = next.(Model).Update(eventMsg{engine.ToolStarted{ID: "a", Name: "bash", Args: map[string]any{"command": "ls"}}})
 	screen := next.(Model).screen()
-	if !strings.Contains(screen, "▸ runs      ls") || !strings.Contains(screen, "enter sends · ctrl+c quit") {
+	if !strings.Contains(screen, "▸ runs      ls") || !strings.Contains(screen, "enter sends · tab receipts · ctrl+c quit") {
 		t.Fatalf("pantalla:\n%s", screen)
+	}
+}
+
+func TestRetriesAndCompactionAreSaid(t *testing.T) {
+	h := open(t, 72, 24)
+	h.typeText("hola")
+	h.key(tea.KeyEnter, 0)
+	h.event(
+		engine.MessageDone{Stop: "error", Error: "529 overloaded"},
+		engine.Retrying{Attempt: 1, Max: 3, Delay: 2 * time.Second, Error: "529 overloaded"},
+	)
+	screen := h.model.screen()
+	// El fallo que se reintenta no se cuenta dos veces.
+	if !strings.Contains(screen, "· reintento 1 de 3 en 2 s: 529 overloaded") || strings.Contains(screen, "× 529 overloaded") || !strings.Contains(screen, "reintentando…") {
+		t.Fatalf("pantalla:\n%s", screen)
+	}
+	h.event(engine.Retried{Success: false, Error: "529 overloaded"}, engine.Settled{})
+	if !strings.Contains(h.model.screen(), "× reintentos agotados: 529 overloaded") {
+		t.Fatalf("pantalla:\n%s", h.model.screen())
+	}
+
+	h.event(engine.Compacting{Reason: "threshold"})
+	if !strings.Contains(h.model.screen(), "compactando el contexto…") {
+		t.Fatalf("pantalla:\n%s", h.model.screen())
+	}
+	h.event(engine.Compacted{Reason: "threshold", Before: 150000, After: 32400})
+	screen = h.model.screen()
+	if !strings.Contains(screen, "· contexto compactado: 150k → 32k tokens") || strings.Contains(screen, "compactando") {
+		t.Fatalf("pantalla:\n%s", screen)
+	}
+	h.event(engine.Compacting{Reason: "manual"}, engine.Compacted{Reason: "manual", Error: "sin modelo"})
+	if !strings.Contains(h.model.screen(), "× no se pudo compactar: sin modelo") {
+		t.Fatalf("pantalla:\n%s", h.model.screen())
+	}
+}
+
+// long deja una conversación más alta que la pantalla, con tres recibos.
+func long(t *testing.T) *harness {
+	t.Helper()
+	h := open(t, 72, 20)
+	h.typeText("hazlo")
+	h.key(tea.KeyEnter, 0)
+	for i := 1; i <= 3; i++ {
+		id := fmt.Sprintf("t%d", i)
+		h.event(
+			engine.TextDelta{Block: 0, Text: fmt.Sprintf("Paso %d.", i)},
+			engine.MessageDone{Stop: "toolUse", Blocks: []engine.Block{{Text: fmt.Sprintf("Paso %d.", i)}}},
+			engine.ToolStarted{ID: id, Name: "bash", Args: map[string]any{"command": fmt.Sprintf("echo %d", i)}},
+			engine.ToolFinished{ID: id, Name: "bash", Output: fmt.Sprintf("salida %d\nsegunda línea\n", i), Ran: true},
+		)
+	}
+	h.event(engine.TextDelta{Text: "Terminado."}, engine.MessageDone{Stop: "stop", Blocks: []engine.Block{{Text: "Terminado."}}}, engine.Settled{})
+	return h
+}
+
+func TestHistoryScrollsAndFollowsTheEnd(t *testing.T) {
+	h := long(t)
+	screen := h.model.screen()
+	if strings.Contains(screen, "▏ hazlo") || !strings.Contains(screen, "Terminado.") {
+		t.Fatalf("al final debía verse lo último:\n%s", screen)
+	}
+	h.key(tea.KeyPgUp, 0)
+	h.key(tea.KeyPgUp, 0)
+	screen = h.model.screen()
+	if !strings.Contains(screen, "▏ hazlo") || strings.Contains(screen, "Terminado.") || !strings.Contains(screen, "↓ ") {
+		t.Fatalf("tras subir debía verse el principio y cuánto queda abajo:\n%s", screen)
+	}
+	// Lo nuevo no mueve lo que se está leyendo.
+	before := h.screen()[2]
+	h.event(engine.Notice{Level: "info", Text: "algo nuevo"})
+	if after := h.screen()[2]; after != before {
+		t.Fatalf("la lectura se movió: %q → %q", before, after)
+	}
+	h.key(tea.KeyEnd, 0)
+	screen = h.model.screen()
+	if !strings.Contains(screen, "algo nuevo") || strings.Contains(screen, "↓ ") {
+		t.Fatalf("fin debía volver al final:\n%s", screen)
+	}
+}
+
+func TestReceiptOutputUnfolds(t *testing.T) {
+	h := long(t)
+	h.key(tea.KeyTab, 0)
+	screen := h.model.screen()
+	if !strings.Contains(screen, "▸ ✓ ejecuta   echo 3") || !strings.Contains(screen, "j/k recibo · enter despliega · tab vuelve") {
+		t.Fatalf("tab debía llevar el foco al último recibo:\n%s", screen)
+	}
+	h.typeText("kk")
+	h.key(tea.KeyEnter, 0)
+	screen = h.model.screen()
+	if !strings.Contains(screen, "▸ ✓ ejecuta   echo 1  · 2 líneas\n    │ salida 1\n    │ segunda línea\n") {
+		t.Fatalf("el primer recibo debía desplegarse y verse:\n%s", screen)
+	}
+	if h.model.input != "" || len(h.engine.prompts) != 1 {
+		t.Fatalf("las teclas del foco llegaron a la entrada: %q, %q", h.model.input, h.engine.prompts)
+	}
+	h.key(tea.KeyEnter, 0)
+	if strings.Contains(h.model.screen(), "│ salida 1") {
+		t.Fatalf("enter debía plegarlo de nuevo:\n%s", h.model.screen())
+	}
+	h.key(tea.KeyTab, 0)
+	h.typeText("j")
+	if h.model.input != "j" {
+		t.Fatalf("tab debía devolver el foco a la entrada: %q", h.model.input)
+	}
+}
+
+func TestHugeOutputIsCut(t *testing.T) {
+	h := open(t, 72, 30)
+	h.event(
+		engine.ToolStarted{ID: "t", Name: "bash", Args: map[string]any{"command": "seq 500"}},
+		engine.ToolFinished{ID: "t", Name: "bash", Output: strings.Repeat("línea\n", 500), Ran: true},
+	)
+	h.key(tea.KeyTab, 0)
+	h.key(tea.KeyEnter, 0)
+	// Desplegado no cabe: se ve desde el recibo, y el final dice cuánto se ha dejado fuera.
+	if !strings.Contains(h.model.screen(), "▸ ✓ ejecuta   seq 500  · 500 líneas\n    │ línea") {
+		t.Fatalf("pantalla:\n%s", h.model.screen())
+	}
+	h.key(tea.KeyEnd, 0)
+	if !strings.Contains(h.model.screen(), "… 460 líneas más") {
+		t.Fatalf("pantalla:\n%s", h.model.screen())
+	}
+}
+
+func TestAnswerIsMarkdown(t *testing.T) {
+	h := open(t, 72, 24)
+	h.event(engine.TextDelta{Text: "Hay **dos** pasos:\n\n- uno\n- dos\n\n```\ngo test\n```"})
+	if !strings.Contains(h.model.screen(), "  Hay dos pasos:\n\n  · uno\n  · dos\n\n  │ go test\n") {
+		t.Fatalf("pantalla:\n%s", h.model.screen())
 	}
 }

@@ -88,11 +88,13 @@ type ToolStarted struct {
 }
 
 // ToolFinished cierra una herramienta. Ran es falso cuando no llegó a ejecutarse, por ejemplo
-// porque la guarda la detuvo.
+// porque la guarda la detuvo. Details son los datos propios de cada herramienta (el diff de
+// una edición, las respuestas de una pregunta), tal como los deja Pi.
 type ToolFinished struct {
 	ID       string
 	Name     string
 	Output   string
+	Details  map[string]any
 	Failed   bool
 	Ran      bool
 	Duration time.Duration
@@ -133,6 +135,37 @@ type Status struct {
 	Text string
 }
 
+// Retrying avisa de que el proveedor falló con un error transitorio y Pi volverá a intentarlo
+// tras Delay.
+type Retrying struct {
+	Attempt int
+	Max     int
+	Delay   time.Duration
+	Error   string
+}
+
+// Retried cierra los reintentos: con Success falso, Error es el fallo definitivo.
+type Retried struct {
+	Success bool
+	Error   string
+}
+
+// Compacting avisa de que Pi resume la conversación para liberar contexto. Reason es
+// «manual», «threshold» u «overflow».
+type Compacting struct {
+	Reason string
+}
+
+// Compacted cierra una compactación. Si no se canceló (Aborted) ni falló (Error), Before y
+// After son los tokens de contexto antes y después.
+type Compacted struct {
+	Reason  string
+	Aborted bool
+	Error   string
+	Before  int
+	After   int
+}
+
 // Settled cierra un turno: Pi no seguirá solo.
 type Settled struct {
 	Aborted bool
@@ -152,6 +185,10 @@ func (ToolFinished) event()  {}
 func (Question) event()      {}
 func (Notice) event()        {}
 func (Status) event()        {}
+func (Retrying) event()      {}
+func (Retried) event()       {}
+func (Compacting) event()    {}
+func (Compacted) event()     {}
 func (Settled) event()       {}
 func (Exited) event()        {}
 

@@ -85,6 +85,14 @@ func summary(events []Event) []string {
 			lines = append(lines, fmt.Sprintf("acaba %s %s: %s", e.ID, e.Name, outcome))
 		case Question:
 			lines = append(lines, fmt.Sprintf("pregunta %s: %s", e.Method, e.Title))
+		case Retrying:
+			lines = append(lines, fmt.Sprintf("reintento %d de %d en %s: %s", e.Attempt, e.Max, e.Delay, e.Error))
+		case Retried:
+			lines = append(lines, map[bool]string{true: "reintento conseguido", false: "reintento agotado: " + e.Error}[e.Success])
+		case Compacting:
+			lines = append(lines, "compacta: "+e.Reason)
+		case Compacted:
+			lines = append(lines, fmt.Sprintf("compactado: %d → %d %s", e.Before, e.After, e.Error))
 		case Settled:
 			lines = append(lines, map[bool]string{false: "asentado", true: "asentado tras interrumpir"}[e.Aborted])
 		case Exited:
@@ -188,6 +196,15 @@ func session(t *testing.T, e Engine, between func(step string, events []Event)) 
 
 	step("continuación", turn(t, e, "di algo", nil),
 		"texto 0: TUI_DONE sin herramienta.", "mensaje stop: TUI_DONE sin herramienta.", "asentado")
+
+	// El proveedor falla una vez con un error transitorio: Pi lo reintenta solo.
+	step("reintento", turn(t, e, "falla una vez", nil),
+		"mensaje error:  (529 overloaded)",
+		"reintento 1 de 3 en 20ms: 529 overloaded",
+		"texto 0: TUI_DONE sin herramienta.",
+		"mensaje stop: TUI_DONE sin herramienta.",
+		"reintento conseguido",
+		"asentado")
 }
 
 // drain espera el cierre del canal y devuelve lo último que contó el motor.

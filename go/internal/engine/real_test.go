@@ -111,6 +111,11 @@ func startReal(t *testing.T, tap func(direction byte, line []byte)) realPi {
 	if err != nil {
 		t.Fatal(err)
 	}
+	// Los reintentos de Pi esperan 2 s por defecto: aquí, lo justo para verlos.
+	if err := os.MkdirAll(filepath.Join(area, "home"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	write("home/settings.json", `{"retry":{"baseDelayMs":20}}`+"\n", 0o644)
 	cmd := exec.Command(filepath.Join(repo, "bin/n-ein-dev"), "--mode", "rpc", "--session-dir", filepath.Join(area, "sessions"))
 	cmd.Dir = project
 	for _, entry := range os.Environ() {

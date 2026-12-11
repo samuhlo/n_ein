@@ -40,7 +40,6 @@ var quiet = map[string]bool{
 	"agent_start": true, "agent_end": true, "turn_start": true, "turn_end": true,
 	"message_start": true, "tool_execution_update": true, "queue_update": true,
 	"entry_appended": true, "session_info_changed": true, "thinking_level_changed": true,
-	"compaction_start": true, "compaction_end": true, "auto_retry_start": true, "auto_retry_end": true,
 	"summarization_retry_scheduled": true, "summarization_retry_attempt_start": true,
 	"summarization_retry_finished": true, "bash_execution_update": true,
 }
@@ -90,6 +89,7 @@ func decode(line []byte) decoded {
 			Name   string `json:"toolName"`
 			Result struct {
 				Content []content `json:"content"`
+				Details any       `json:"details"`
 			} `json:"result"`
 			Failed   bool     `json:"isError"`
 			Duration *float64 `json:"durationMs"`
@@ -104,6 +104,7 @@ func decode(line []byte) decoded {
 			output.WriteString(block.Text)
 		}
 		done.Output = termtext.Clean(output.String())
+		done.Details, _ = cleanValue(record.Result.Details).(map[string]any)
 		result.events = []Event{done}
 	case "agent_settled":
 		var record struct {
@@ -111,6 +112,46 @@ func decode(line []byte) decoded {
 		}
 		err = json.Unmarshal(line, &record)
 		result.events = []Event{Settled{Aborted: record.Aborted}}
+	case "auto_retry_start":
+		var record struct {
+			Attempt int     `json:"attempt"`
+			Max     int     `json:"maxAttempts"`
+			Delay   float64 `json:"delayMs"`
+			Error   string  `json:"errorMessage"`
+		}
+		err = json.Unmarshal(line, &record)
+		result.events = []Event{Retrying{
+			Attempt: record.Attempt, Max: record.Max,
+			Delay: time.Duration(record.Delay * float64(time.Millisecond)), Error: termtext.Clean(record.Error),
+		}}
+	case "auto_retry_end":
+		var record struct {
+			Success bool   `json:"success"`
+			Error   string `json:"finalError"`
+		}
+		err = json.Unmarshal(line, &record)
+		result.events = []Event{Retried{Success: record.Success, Error: termtext.Clean(record.Error)}}
+	case "compaction_start":
+		var record struct {
+			Reason string `json:"reason"`
+		}
+		err = json.Unmarshal(line, &record)
+		result.events = []Event{Compacting{Reason: termtext.Clean(record.Reason)}}
+	case "compaction_end":
+		var record struct {
+			Reason  string `json:"reason"`
+			Aborted bool   `json:"aborted"`
+			Error   string `json:"errorMessage"`
+			Result  struct {
+				Before int `json:"tokensBefore"`
+				After  int `json:"estimatedTokensAfter"`
+			} `json:"result"`
+		}
+		err = json.Unmarshal(line, &record)
+		result.events = []Event{Compacted{
+			Reason: termtext.Clean(record.Reason), Aborted: record.Aborted, Error: termtext.Clean(record.Error),
+			Before: record.Result.Before, After: record.Result.After,
+		}}
 	case "extension_error":
 		var record struct {
 			Path  string `json:"extensionPath"`

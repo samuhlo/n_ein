@@ -73,6 +73,18 @@ func TestFakePi(t *testing.T) {
 		fmt.Println(`{"type":"extension_error","extensionPath":"/ruta/a/guard.ts","event":"tool_call","error":"se rompió"}`)
 		fmt.Println(`{"type":"agent_settled","aborted":false}`)
 		next()
+	case "compaction":
+		// Los ejemplos de docs/json.md de Pi, más los detalles de una edición.
+		next()
+		fmt.Println(`{"id":"1","type":"response","command":"prompt","success":true,"data":{"disposition":"started"}}`)
+		fmt.Println(`{"type":"compaction_start","reason":"threshold"}`)
+		fmt.Println(`{"type":"compaction_end","reason":"threshold","result":{"summary":"Resumen","firstKeptEntryId":"abc","tokensBefore":150000,"estimatedTokensAfter":32000,"details":{}},"aborted":false,"willRetry":false}`)
+		fmt.Println(`{"type":"compaction_end","reason":"manual","aborted":true,"willRetry":false}`)
+		fmt.Println(`{"type":"compaction_end","reason":"overflow","aborted":false,"willRetry":false,"errorMessage":"sin modelo"}`)
+		fmt.Println(`{"type":"auto_retry_end","success":false,"attempt":3,"finalError":"529 overloaded"}`)
+		fmt.Println(`{"type":"tool_execution_end","toolCallId":"e1","toolName":"edit","result":{"content":[{"type":"text","text":"ok"}],"details":{"diff":"+a\u001b[2J\n-b"}},"isError":false,"durationMs":3}`)
+		fmt.Println(`{"type":"agent_settled","aborted":false}`)
+		next()
 	case "reject":
 		next()
 		fmt.Println(`{"id":"1","type":"response","command":"prompt","success":false,"error":"Agent is already streaming"}`)
@@ -175,6 +187,28 @@ func TestUnknownRecordsAreCountedAndTheSessionGoesOn(t *testing.T) {
 	}
 	if skipped := pi.Skipped(); skipped != 5 {
 		t.Fatalf("registros sin entender: %d, esperados 5", skipped)
+	}
+}
+
+func TestCompactionRetriesAndToolDetails(t *testing.T) {
+	pi := fakePi(t, "compaction")
+	events := turn(t, pi, "hola", nil)
+	expect(t, "compactación", events,
+		"compacta: threshold",
+		"compactado: 150000 → 32000 ",
+		"compactado: 0 → 0 ",
+		"compactado: 0 → 0 sin modelo",
+		"reintento agotado: 529 overloaded",
+		"acaba e1 edit: bien",
+		"asentado")
+	if aborted, ok := events[2].(Compacted); !ok || !aborted.Aborted || aborted.Reason != "manual" {
+		t.Fatalf("compactación cancelada: %#v", events[2])
+	}
+	if edit, ok := events[5].(ToolFinished); !ok || edit.Details["diff"] != "+a\n-b" || edit.Duration != 3*time.Millisecond {
+		t.Fatalf("detalles de la edición: %#v", events[5])
+	}
+	if skipped := pi.Skipped(); skipped != 0 {
+		t.Fatalf("registros sin entender: %d", skipped)
 	}
 }
 
