@@ -28,6 +28,15 @@ try {
   assert.equal(defaults.overridden.length, 0);
   assert.equal(defaults.claudeEffort, null, "Sin ajuste, el esfuerzo de Claude lo decide Claude Code");
 
+  // El mismo fichero lo leen y lo reproducen los tests de Go (go/internal/models): es el formato compartido.
+  process.env.N_EIN_MODELS_FILE = join(root, "tests/fixtures/models-settings.json");
+  const shared = loadModels(root);
+  assert.deepEqual(
+    [shared.principal, shared.routing.riesgo, shared.claudeEffort, shared.overridden],
+    [{ model: "openai-codex/gpt-6-luna", thinking: "high" }, { model: "claude-bridge/claude-opus-5-5", thinking: "xhigh" }, "max", ["principal", "riesgo"]],
+  );
+  process.env.N_EIN_MODELS_FILE = modelsFile;
+
   let registered: string | undefined;
   registerModels({ registerCommand(name: string) { registered = name; } } as any);
   assert.equal(registered, "nein:models", "el selector vive en /nein:models");

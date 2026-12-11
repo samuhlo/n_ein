@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "agents": {
+    "principal": {
+      "model": "openai-codex/gpt-6-luna",
+      "thinking": "high"
+    },
+    "riesgo": {
+      "model": "claude-bridge/claude-opus-5-5",
+      "thinking": "xhigh"
+    }
+  },
+  "claude": {
+    "effort": "max"
+  }
+}
