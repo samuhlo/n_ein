@@ -9,52 +9,62 @@ import "fmt"
 // =============================================================================
 
 type words struct {
-	session                                                               string
-	invite                                                                string
-	keysIdle, keysWorking, keysGone, keysQuit                             string
-	thinking, writing, running, stopping                                  string
-	closing                                                               string
-	interrupted                                                           string
-	stops                                                                 string
-	rejected                                                              func(string) string
-	gone                                                                  string
-	decision, no, yes                                                     string
-	dontRun, dontRunNote, run, runNote                                    string
-	keysChoose, keysGuard, keysAnswer, keysConfirm, keysFilter, noMatches string
-	keysEditor, expired                                                   string
-	position                                                              func(int, int) string
-	keysFocus, tabHint                                                    string
-	keysQueue, keysSlash, keysFile                                        string
-	redirect, queued                                                      string
-	cmdNew, cmdNewNote, cmdCompact, cmdCompactNote, cmdQuit, cmdQuitNote  string
-	newRefused, busyFirst                                                 string
-	railJob, railChanges, railSession                                     string
-	railModel, railBranch, railContext                                    string
-	railNoJob, railNoChanges, railKey                                     string
-	others                                                                func(int) string
-	changesTitle, keysChanges, changesHint                                string
-	changed                                                               func(int) string
-	cmdModel, cmdModelNote, modelTitle, effortTitle, current              string
-	modelSet                                                              func(string, string) string
-	logIn, keysReopen                                                     string
-	tooSmall                                                              string
-	retrying, compacting                                                  string
-	retry                                                                 func(int, int, string, string) string
-	exhausted, compactFailed                                              func(string) string
-	compacted                                                             func(string, string) string
-	compactAborted                                                        string
-	more                                                                  func(int) string
-	below                                                                 func(int) string
-	symbols, files, answers                                               func(int) string
-	loaded, truncated, noIndex                                            string
-	nextRequest, riskNext, manualKept, noChange                           string
-	noAnswer, handoffWhen, notReady                                       string
-	verbs                                                                 map[string]string
-	lines, results                                                        func(int) string
-	noOutput, noResults, failed, done                                     string
-	edited, notRun                                                        string
-	exitCode                                                              func(string) string
-	seconds                                                               func(int) string
+	session                                                              string
+	invite                                                               string
+	keysIdle, keysWorking, keysGone, keysQuit                            string
+	thinking, writing, running, stopping                                 string
+	closing                                                              string
+	interrupted                                                          string
+	stops                                                                string
+	rejected                                                             func(string) string
+	gone                                                                 string
+	decision, no, yes                                                    string
+	dontRun, dontRunNote, run, runNote                                   string
+	keysChoose, keysGuard, keysAnswer, keysConfirm, noMatches            string
+	keysEditor, expired                                                  string
+	position                                                             func(int, int) string
+	keysFocus, tabHint                                                   string
+	keysQueue, keysSlash, keysFile                                       string
+	redirect, queued                                                     string
+	cmdNew, cmdNewNote, cmdCompact, cmdCompactNote, cmdQuit, cmdQuitNote string
+	newRefused, busyFirst                                                string
+	railJob, railChanges, railSession                                    string
+	railModel, railBranch, railContext                                   string
+	railNoJob, railNoChanges, railKey                                    string
+	others                                                               func(int) string
+	changesTitle, keysChanges, changesHint                               string
+	changed                                                              func(int) string
+	cmdModel, cmdModelNote, current                                      string
+	modelsTitle, modelsHeading, pickHeading                              string
+	colUse, colModel, colEffort, colOrigin                               string
+	originNow, originPackage, originSaved, originClaude                  string
+	claudeModel, effortDefault, effortShort                              string
+	claudeDefault, packageValue                                          string
+	keysModels, keysPick, filterHint, unsaved, sessionShort              string
+	// modelRows y modelHints van por fila del panel; modelWhen, por cuándo vale lo guardado.
+	modelRows, modelHints, modelWhen            map[string]string
+	pickFor, customModel, modelsBroken          func(string) string
+	modelSaved, answering                       func(string, string, string) string
+	modelSet                                    func(string, string) string
+	logIn, keysReopen                           string
+	tooSmall                                    string
+	retrying, compacting                        string
+	retry                                       func(int, int, string, string) string
+	exhausted, compactFailed                    func(string) string
+	compacted                                   func(string, string) string
+	compactAborted                              string
+	more                                        func(int) string
+	below                                       func(int) string
+	symbols, files, answers                     func(int) string
+	loaded, truncated, noIndex                  string
+	nextRequest, riskNext, manualKept, noChange string
+	noAnswer, handoffWhen, notReady             string
+	verbs                                       map[string]string
+	lines, results                              func(int) string
+	noOutput, noResults, failed, done           string
+	edited, notRun                              string
+	exitCode                                    func(string) string
+	seconds                                     func(int) string
 }
 
 func plural(count int, one, many string) string {
@@ -77,7 +87,7 @@ var spanish = words{
 	decision:    "DECISIÓN", no: "no", yes: "sí",
 	dontRun: "no ejecutar", dontRunNote: "ein busca otra forma", run: "ejecutar", runNote: "solo esta vez",
 	keysChoose: "j/k mover · enter elegir · esc cancelar", keysGuard: "↑↓ mover · enter elegir · esc no ejecutar", keysConfirm: "↑↓ mover · enter elegir · esc cancelar",
-	keysFilter: "escribe para filtrar · ↑↓ mover · enter elegir · esc cancelar", noMatches: "sin coincidencias",
+	noMatches:  "sin coincidencias",
 	keysAnswer: "enter responde · esc cancelar",
 	keysEditor: "ctrl+s guarda · enter salto de línea · esc cancelar",
 	expired:    "sin respuesta a tiempo",
@@ -97,7 +107,43 @@ var spanish = words{
 	changesTitle: "cambios", keysChanges: "j/k fichero · ↑↓ línea · enter abre en $EDITOR · c comenta la línea · esc conversación",
 	changesHint: "la conversación sigue debajo · esc vuelve a ella",
 	changed:     func(n int) string { return plural(n, "cambio", "cambios") },
-	cmdModel:    "modelo", cmdModelNote: "elige el modelo y su esfuerzo", modelTitle: "// 001 MODELO", effortTitle: "// 001 ESFUERZO", current: "actual",
+	cmdModel:    "modelo", cmdModelNote: "modelos de la sesión y de cada clase", current: "actual",
+	modelsTitle: "modelos", modelsHeading: "MODELOS", pickHeading: "MODELO",
+	colUse: "uso", colModel: "modelo", colEffort: "esfuerzo", colOrigin: "origen",
+	originNow: "ahora", originPackage: "paquete", originSaved: "ajuste", originClaude: "claude code",
+	claudeModel: "el de Claude Code", effortDefault: "por defecto", effortShort: "defecto",
+	claudeDefault: "esfuerzo por defecto", packageValue: "valor del paquete",
+	keysModels: "↑↓ mover · enter modelo · e esfuerzo · r restablece · s guarda · esc cierra",
+	keysPick:   "↑↓ mover · enter elige · esc vuelve", filterHint: "escribe para filtrar",
+	unsaved: "cambios sin guardar · s guarda · esc otra vez los descarta", sessionShort: "cambia al guardar, solo aquí",
+	modelRows: map[string]string{
+		rowSession: "sesión", "principal": "principal", "mecanico": "mecánico", "ordinario": "ordinario",
+		"riesgo": "riesgo", "abierto": "abierto", rowClaude: "claude",
+	},
+	modelHints: map[string]string{
+		rowSession:  "el modelo de esta conversación · cambia al guardar y no se guarda para otras",
+		"principal": "el modelo con el que se abre una sesión · vale al abrir la siguiente",
+		"mecanico":  "documentación, textos y estilos, sin lógica · vale desde el próximo encargo",
+		"ordinario": "comportamiento acotado, el encargo normal · vale desde el próximo encargo",
+		"riesgo":    "datos, permisos, contratos y despliegue · vale desde el próximo encargo",
+		"abierto":   "diseño y decisiones sin cerrar · vale desde el próximo encargo",
+		rowClaude:   "solo esfuerzo: el modelo es el de Claude Code · vale al abrir Claude",
+	},
+	modelWhen:    map[string]string{"principal": "al abrir la próxima sesión", "clase": "desde el próximo encargo", rowClaude: "al abrir Claude"},
+	pickFor:      func(use string) string { return "para " + use },
+	customModel:  func(id string) string { return "usar " + id + " tal cual" },
+	modelsBroken: func(reason string) string { return "los ajustes guardados no se pueden editar aquí: " + reason },
+	modelSaved:   func(use, value, when string) string { return use + ": " + value + " · " + when },
+	answering: func(model, level, class string) string {
+		text := "ahora responde " + model
+		if level != "" {
+			text += " · " + level
+		}
+		if class != "" {
+			text += " (" + class + ")"
+		}
+		return text
+	},
 	modelSet: func(model, level string) string {
 		if level == "" {
 			return "modelo: " + model
@@ -158,7 +204,7 @@ var english = words{
 	decision:    "DECISION", no: "no", yes: "yes",
 	dontRun: "do not run", dontRunNote: "ein finds another way", run: "run", runNote: "just this once",
 	keysChoose: "j/k move · enter choose · esc cancel", keysGuard: "↑↓ move · enter choose · esc do not run", keysConfirm: "↑↓ move · enter choose · esc cancel",
-	keysFilter: "type to filter · ↑↓ move · enter choose · esc cancel", noMatches: "no matches",
+	noMatches:  "no matches",
 	keysAnswer: "enter answers · esc cancel",
 	keysEditor: "ctrl+s saves · enter new line · esc cancel",
 	expired:    "no answer in time",
@@ -178,7 +224,43 @@ var english = words{
 	changesTitle: "changes", keysChanges: "j/k file · ↑↓ line · enter opens $EDITOR · c comments the line · esc conversation",
 	changesHint: "the conversation continues below · esc returns to it",
 	changed:     func(n int) string { return plural(n, "change", "changes") },
-	cmdModel:    "model", cmdModelNote: "choose the model and its effort", modelTitle: "// 001 MODEL", effortTitle: "// 001 EFFORT", current: "current",
+	cmdModel:    "model", cmdModelNote: "models for this session and each job class", current: "current",
+	modelsTitle: "models", modelsHeading: "MODELS", pickHeading: "MODEL",
+	colUse: "use", colModel: "model", colEffort: "effort", colOrigin: "source",
+	originNow: "now", originPackage: "package", originSaved: "setting", originClaude: "claude code",
+	claudeModel: "Claude Code's own", effortDefault: "default", effortShort: "default",
+	claudeDefault: "default effort", packageValue: "package value",
+	keysModels: "↑↓ move · enter model · e effort · r reset · s save · esc close",
+	keysPick:   "↑↓ move · enter choose · esc back", filterHint: "type to filter",
+	unsaved: "unsaved changes · s saves · esc again discards them", sessionShort: "changes on save, here only",
+	modelRows: map[string]string{
+		rowSession: "session", "principal": "main", "mecanico": "mechanical", "ordinario": "ordinary",
+		"riesgo": "risk", "abierto": "open", rowClaude: "claude",
+	},
+	modelHints: map[string]string{
+		rowSession:  "the model for this conversation · changes on save, not kept for others",
+		"principal": "the model a session opens with · applies when the next one opens",
+		"mecanico":  "docs, copy and styles, no logic · applies from the next job",
+		"ordinario": "bounded behaviour, the normal job · applies from the next job",
+		"riesgo":    "data, permissions, contracts and deployment · applies from the next job",
+		"abierto":   "design and open decisions · applies from the next job",
+		rowClaude:   "effort only: the model is Claude Code's own · applies when Claude opens",
+	},
+	modelWhen:    map[string]string{"principal": "when the next session opens", "clase": "from the next job", rowClaude: "when Claude opens"},
+	pickFor:      func(use string) string { return "for " + use },
+	customModel:  func(id string) string { return "use " + id + " as typed" },
+	modelsBroken: func(reason string) string { return "the saved settings cannot be edited here: " + reason },
+	modelSaved:   func(use, value, when string) string { return use + ": " + value + " · " + when },
+	answering: func(model, level, class string) string {
+		text := "now answering: " + model
+		if level != "" {
+			text += " · " + level
+		}
+		if class != "" {
+			text += " (" + class + ")"
+		}
+		return text
+	},
 	modelSet: func(model, level string) string {
 		if level == "" {
 			return "model: " + model

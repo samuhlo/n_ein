@@ -3,7 +3,7 @@
 Estado: activo · Rama: feat/modelos-cuotas · Tests: ./scripts/check.sh (bun + go test)
 Autorización: implementación pedida el 11 de diciembre («El nein/auto deberia tener otro modelo, ya salio hasta 6.2 sol, creo que lo mejoraria. Soluciona lo de las cuotas, crea un mejor selector de modelos si este no va bien.»), con commits en esta rama, apilada sobre `feat/tui-go`. Push, PR, merge, versión e instalación personal no se han pedido.
 Objetivo: `nein/auto` enruta a GPT-6.2 Sol, la cuota de Codex vuelve a verse en Pi y en `nein tui`, y desde `nein tui` se elige el modelo de la sesión y el de cada clase de encargo.
-Siguiente: T5.
+Siguiente: T6.
 
 ## Pedidos
 
@@ -30,7 +30,7 @@ Costuras de test: `tests/usage.ts` (lectura pura), `tests/models.ts` (valores de
 - [x] T2 · `nein/auto` a GPT-6.2 Sol — `bun run tests/models.ts` (rojo antes: ordinario, riesgo y abierto del paquete son `gpt-6.2-sol`), `tests/router.ts` (la tabla de partida y `runtime.json` coinciden; un ajuste guardado sigue mandando), `tests/launcher.sh` y `go test ./cmd/...`. El turno real con `nein/auto` va en T6.
 - [x] T3 · Ajustes de modelos en Go — `go test ./internal/models ./cmd/n-ein` y `bun run tests/models.ts`: Go lee el fichero de ejemplo que también lee Pi y escribe uno equivalente; conserva usos y claves que no conoce, no pisa un fichero inválido, no guarda una elección inválida y no crea el fichero para no decir nada. Seis mutaciones, cada una con su test en rojo.
 - [x] T4 · Catálogo con contexto y niveles — `go test ./internal/engine`: contra Pi real y contra la transcripción grabada el enrutador da 272K y solo `medium`, y el modelo de prueba, de `off` a `high`; la regla de niveles, con ocho tablas del catálogo real.
-- [ ] T5 · Panel de modelos en `nein tui` — tabla, catálogo filtrable, guardar y aplicar a la sesión. Blocked by: T3, T4.
+- [x] T5 · Panel de modelos en `nein tui` — `go test ./internal/tui`: pantalla exacta de la tabla y del catálogo, guardar una clase (fichero del canal, sin tocar la sesión), fila de la sesión (modelo y esfuerzo al motor, sin escribir), descartar con aviso, volver al paquete conservando lo ajeno, esfuerzo de Claude, niveles según el modelo, id fuera del catálogo, fichero inválido al abrir y al guardar, modelo rechazado por Pi, `/nein:models` como alias, una pregunta de Pi por delante y de 40×12 a 200×50 sin desbordar. En vivo: catálogo real de 28 modelos.
 - [ ] T6 · Prueba en vivo, fotos, revisión y cierre. Blocked by: T1, T2, T5.
 
 ## Registro

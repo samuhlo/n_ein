@@ -32,6 +32,7 @@ func Open(packageRoot string, options Options, session []string) (string, error)
 	}
 	signal.Close()
 	defer os.Remove(signal.Name())
+	options.Package = packageRoot
 	options.Handoff = func() (string, bool) {
 		data, err := os.ReadFile(signal.Name())
 		fields := strings.Split(strings.TrimSpace(string(data)), "\n")

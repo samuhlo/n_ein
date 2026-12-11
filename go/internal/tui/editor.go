@@ -330,6 +330,10 @@ func (m Model) submit() (Model, tea.Cmd) {
 			return m.runOwn(own.own)
 		}
 	}
+	// El panel de modelos de Pi no cruza por RPC: quien lo pide por su nombre llega al de aquí.
+	if prompt == "/nein:models" {
+		return m.runOwn("model")
+	}
 	if last := len(m.history) - 1; last < 0 || m.history[last] != prompt {
 		m.history = append(m.history, prompt)
 	}
@@ -378,7 +382,7 @@ func (m *Model) reset() {
 	m.entries, m.message, m.tools = nil, 0, map[string]int{}
 	m.painted.entries = map[int]paintedEntry{}
 	m.scroll, m.focus, m.queue, m.sent, m.echo = 0, false, nil, nil, 0
-	m.changes = false
+	m.changes, m.models = false, nil
 	m.route = engine.Route{}
 }
 
@@ -470,7 +474,7 @@ func (m Model) editorLines(width int) []string {
 
 // editing dice si las teclas van a la entrada.
 func (m Model) editing() bool {
-	return len(m.asks) == 0 && !m.focus && !m.changes && !m.closing && m.gone == nil
+	return len(m.asks) == 0 && !m.focus && !m.changes && m.models == nil && !m.closing && m.gone == nil
 }
 
 func (m Model) menuLines(width, rows int) []string {

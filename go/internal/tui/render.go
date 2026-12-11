@@ -256,6 +256,9 @@ func (m Model) footLines(total, height int) ([]string, int) {
 		}
 		return m.panel(total, max(0, height-reserved)), 0
 	}
+	if m.models != nil {
+		return m.modelsFoot(total, across)
+	}
 	if m.changes {
 		return []string{
 			m.workingLine(), "", p.Fg(brand.Structure, strings.Repeat("─", total)),
@@ -324,7 +327,10 @@ func (m Model) screen() string {
 		across += railGap + railWidth
 	}
 	title := m.w.session
-	if m.changes {
+	switch {
+	case m.models != nil:
+		title = m.w.modelsTitle
+	case m.changes:
 		title = m.w.changesTitle
 	}
 	left := p.Wordmark() + "   " + p.Fg(brand.Muted, title)
@@ -358,8 +364,11 @@ func (m Model) screen() string {
 	asking := m.asking()
 	room := max(0, height-2-len(foot))
 	// La vista de cambios ocupa el sitio de la conversación mientras no haya que contestar nada.
-	viewing := m.changes && !asking && m.gone == nil
-	if viewing {
+	viewing := (m.changes || m.models != nil) && !asking && m.gone == nil
+	switch {
+	case viewing && m.models != nil:
+		body, marked = m.modelsBody(total, room)
+	case viewing:
 		body, marked = m.changesBody(total, room)
 	}
 	scroll := 0

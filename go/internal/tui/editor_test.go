@@ -157,7 +157,7 @@ func TestSlashListsWhatCanRun(t *testing.T) {
 	want := strings.Join([]string{
 		"  ▸ /",
 		"  ▸ /nuevo        empieza una conversación nueva",
-		"    /modelo       elige el modelo y su esfuerzo",
+		"    /modelo       modelos de la sesión y de cada clase",
 		"    /compactar    resume la conversación para liberar contexto",
 		"    /salir        cierra la sesión",
 		"    /nein:estado  Ver objetivo, tareas, criterios y siguiente paso",

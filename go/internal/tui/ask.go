@@ -46,41 +46,11 @@ type ask struct {
 	// tool es la herramienta por la que Pi pregunta, cuando se sabe: al terminar ella, la
 	// pregunta ya no espera respuesta.
 	tool string
-	// local atiende un panel de la propia interfaz, que Pi no ha preguntado: recibe la
-	// opción elegida, o -1 si se cancela.
-	local func(m Model, chosen int) (Model, tea.Cmd)
 }
 
 type choice struct {
 	label, note string
 	answer      engine.Answer
-	// index es su posición entre todas las opciones, que es lo que recibe un panel propio.
-	index int
-}
-
-// filterable dice si la lista se estrecha escribiendo: las de la propia interfaz, que pueden
-// ser largas. En las de Pi las letras se quedan para moverse.
-func (a ask) filterable() bool {
-	return a.local != nil && a.question.Method == engine.AskSelect
-}
-
-// shown son las opciones que se ven: todas, o las que contienen lo escrito en una lista que filtra.
-func (m Model) shown(a ask) []choice {
-	all := m.choices(a.question)
-	for index := range all {
-		all[index].index = index
-	}
-	if !a.filterable() || a.text == "" {
-		return all
-	}
-	query := strings.ToLower(a.text)
-	var kept []choice
-	for _, c := range all {
-		if strings.Contains(strings.ToLower(c.label+" "+c.note), query) {
-			kept = append(kept, c)
-		}
-	}
-	return kept
 }
 
 func (m Model) choices(q engine.Question) []choice {
@@ -139,13 +109,6 @@ func (m Model) reply(answer engine.Answer) (Model, tea.Cmd) {
 	id := current.question.ID
 	m.asks = m.asks[1:]
 	m.front()
-	if current.local != nil {
-		chosen := -1
-		if answer != engine.Cancel() {
-			chosen = current.cursor
-		}
-		return current.local(m, chosen)
-	}
 	session := m.engine
 	return m, func() tea.Msg { return orderMsg{session.Answer(id, answer)} }
 }
@@ -156,7 +119,7 @@ func (m Model) dismiss(tool string) (Model, tea.Cmd) {
 	var cmds []tea.Cmd
 	kept := m.asks[:0:0]
 	for _, a := range m.asks {
-		if a.tool != tool || a.local != nil {
+		if a.tool != tool {
 			kept = append(kept, a)
 			continue
 		}
@@ -193,33 +156,16 @@ func (m Model) askKey(key tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 	if value == "esc" {
 		return m.reply(engine.Cancel())
 	}
-	if current.local == nil && m.now().Sub(current.since) < askGrace {
+	if m.now().Sub(current.since) < askGrace {
 		return m, nil
 	}
 	switch current.question.Method {
 	case engine.AskConfirm, engine.AskSelect:
-		choices := m.shown(*current)
+		choices := m.choices(current.question)
 		// BLINDAJE -> En una confirmación solo mueven las flechas: una «j» de lo que se estaba
 		// escribiendo no puede dejar el cursor sobre «ejecutar».
 		if current.question.Method == engine.AskConfirm && (value == "j" || value == "k") {
 			return m, nil
-		}
-		// En una lista que filtra, las letras son el filtro y solo mueven las flechas.
-		if current.filterable() {
-			switch {
-			case value == "backspace":
-				if current.text != "" {
-					_, size := utf8.DecodeLastRuneInString(current.text)
-					current.text, current.cursor = current.text[:len(current.text)-size], 0
-				}
-				return m, nil
-			case value == "ctrl+u":
-				current.text, current.cursor = "", 0
-				return m, nil
-			case key.Text != "":
-				current.text, current.cursor = limitRunes(current.text+termtext.Clean(key.Text), 80), 0
-				return m, nil
-			}
 		}
 		switch value {
 		case "j", "down":
@@ -227,16 +173,10 @@ func (m Model) askKey(key tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 		case "k", "up":
 			current.cursor = max(current.cursor-1, 0)
 		case "enter":
-			switch {
-			case len(choices) == 0 && current.filterable():
-				return m, nil
-			case len(choices) == 0:
+			if len(choices) == 0 {
 				return m.reply(engine.Cancel())
 			}
-			// Un panel propio recibe la posición de la opción entre todas, no entre las filtradas.
-			chosen := choices[current.cursor]
-			current.cursor = chosen.index
-			return m.reply(chosen.answer)
+			return m.reply(choices[current.cursor].answer)
 		}
 	case engine.AskInput, engine.AskEditor:
 		multiline := current.question.Method == engine.AskEditor
@@ -301,12 +241,11 @@ func (m Model) panel(width, rows int) []string {
 		}
 	}
 
-	// lead son las líneas fijas sobre los controles: lo escrito en una lista que filtra.
-	var controls, lead []string
+	var controls []string
 	keys := m.w.keysChoose
 	switch q.Method {
 	case engine.AskConfirm, engine.AskSelect:
-		choices := m.shown(current)
+		choices := m.choices(q)
 		labels := 0
 		for _, c := range choices {
 			labels = max(labels, ansi.StringWidth(c.label))
@@ -335,14 +274,6 @@ func (m Model) panel(width, rows int) []string {
 			keys = m.w.keysGuard
 		case q.Method == engine.AskConfirm:
 			keys = m.w.keysConfirm
-		case current.filterable():
-			keys = m.w.keysFilter
-			if len(choices) == 0 {
-				controls = []string{p.Fg(brand.Faint, m.w.noMatches)}
-			}
-			if current.text != "" {
-				lead = []string{m.field(current.text, "", width), ""}
-			}
 		}
 	case engine.AskInput:
 		keys = m.w.keysAnswer
@@ -368,14 +299,13 @@ func (m Model) panel(width, rows int) []string {
 	// El texto de la pregunta ocupa lo que quede.
 	// (Con sitio, una línea en blanco separa además la conversación de la regla.)
 	const frame = 7
-	if room := max(1, rows-frame-len(lead)); len(controls) > room {
+	if room := max(1, rows-frame); len(controls) > room {
 		start := len(controls) - room
 		if q.Method != engine.AskEditor {
 			start = min(max(0, current.cursor-room/2), start)
 		}
 		controls = controls[start : start+room]
 	}
-	controls = append(lead, controls...)
 	if room := rows - frame - len(controls) - 1; len(text) > max(0, room) {
 		text = text[:max(0, room)]
 	}

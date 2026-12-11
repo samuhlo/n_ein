@@ -29,6 +29,9 @@ const inputLimit = 8000
 
 type Options struct {
 	Project string
+	// Package es la raíz del paquete de n_ein: de su runtime.json salen los modelos de partida.
+	// Vacío, el panel de modelos solo ofrece el de la sesión.
+	Package string
 	Channel string
 	Lang    string
 	// Reopen arranca otro motor sobre la sesión guardada, para cuando Pi se cae; nil si no se puede.
@@ -125,6 +128,8 @@ type Model struct {
 	railHidden bool
 	surveying  bool
 	stale      bool
+	// models es el panel de modelos mientras está abierto.
+	models *modelsView
 	// changes abre la vista de cambios sobre el fichero picked; line es la fila del cursor.
 	changes  bool
 	picked   int
@@ -325,17 +330,13 @@ func (m Model) update(message tea.Msg) (Model, tea.Cmd) {
 			m.note("error", msg.err.Error())
 			return m, nil
 		}
-		return m.chooseModel(msg), nil
-	case levelsMsg:
-		if msg.err != nil {
-			m.note("error", msg.err.Error())
-			return m, m.measure()
-		}
-		return m.chooseLevel(msg)
+		return m.openModels(msg), nil
 	case modelSetMsg:
 		if msg.err != nil {
 			m.note("error", msg.err.Error())
 		} else {
+			// Un modelo puesto a mano sustituye al enrutador: su última elección ya no es la que responde.
+			m.route = engine.Route{}
 			m.note("info", m.w.modelSet(msg.model, msg.level))
 		}
 		return m, m.measure()
@@ -387,6 +388,8 @@ func (m Model) update(message tea.Msg) (Model, tea.Cmd) {
 		switch {
 		case len(m.asks) > 0:
 			m.askPaste(msg.Content)
+		case m.models != nil:
+			m.modelsPaste(msg.Content)
 		case m.editing():
 			m.paste(msg.Content)
 		}
@@ -415,6 +418,9 @@ func (m Model) key(key tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 	}
 	if len(m.asks) > 0 {
 		return m.askKey(key)
+	}
+	if m.models != nil {
+		return m.modelsKey(key)
 	}
 	switch value {
 	case "ctrl+b":
