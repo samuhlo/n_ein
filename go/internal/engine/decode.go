@@ -1,0 +1,254 @@
+package engine
+
+// =============================================================================
+// [DATA] REGISTROS DE PI
+// Cada línea de la salida de Pi es un registro JSON: la respuesta a una orden,
+// un evento de la sesión o una petición de una extensión. Se decodifica con
+// tolerancia: lo que no se entiende se ignora y se cuenta, sin romper la
+// sesión, porque Pi publica una versión por semana.
+// =============================================================================
+
+import (
+	"encoding/json"
+	"path/filepath"
+	"strings"
+	"time"
+
+	"n_ein/internal/termtext"
+)
+
+type response struct {
+	ID      string          `json:"id"`
+	Command string          `json:"command"`
+	Success bool            `json:"success"`
+	Error   string          `json:"error"`
+	Data    json.RawMessage `json:"data"`
+}
+
+// decoded es lo que sale de un registro.
+type decoded struct {
+	response *response
+	events   []Event
+	// cancel es el id de una petición de interfaz que no se entiende.
+	cancel string
+	// skipped marca un registro que el motor no conoce.
+	skipped bool
+}
+
+// quiet son los registros conocidos que todavía no pinta nadie.
+var quiet = map[string]bool{
+	"agent_start": true, "agent_end": true, "turn_start": true, "turn_end": true,
+	"message_start": true, "tool_execution_update": true, "queue_update": true,
+	"entry_appended": true, "session_info_changed": true, "thinking_level_changed": true,
+	"compaction_start": true, "compaction_end": true, "auto_retry_start": true, "auto_retry_end": true,
+	"summarization_retry_scheduled": true, "summarization_retry_attempt_start": true,
+	"summarization_retry_finished": true, "bash_execution_update": true,
+}
+
+var quietUpdates = map[string]bool{
+	"start": true, "text_start": true, "text_end": true, "thinking_start": true, "thinking_end": true,
+	"toolcall_start": true, "toolcall_delta": true, "toolcall_end": true, "done": true, "error": true,
+}
+
+var quietMethods = map[string]bool{"setWidget": true, "setTitle": true, "set_editor_text": true}
+
+type content struct {
+	Type     string `json:"type"`
+	Text     string `json:"text"`
+	Thinking string `json:"thinking"`
+}
+
+func decode(line []byte) decoded {
+	var head struct {
+		Type string `json:"type"`
+	}
+	if json.Unmarshal(line, &head) != nil {
+		return decoded{skipped: true}
+	}
+	var result decoded
+	var err error
+	switch head.Type {
+	case "response":
+		result.response = &response{}
+		err = json.Unmarshal(line, result.response)
+	case "message_update":
+		result, err = decodeUpdate(line)
+	case "message_end":
+		result, err = decodeMessage(line)
+	case "tool_execution_start":
+		var record struct {
+			ID   string `json:"toolCallId"`
+			Name string `json:"toolName"`
+			Args any    `json:"args"`
+		}
+		err = json.Unmarshal(line, &record)
+		args, _ := cleanValue(record.Args).(map[string]any)
+		result.events = []Event{ToolStarted{ID: record.ID, Name: termtext.Clean(record.Name), Args: args}}
+	case "tool_execution_end":
+		var record struct {
+			ID     string `json:"toolCallId"`
+			Name   string `json:"toolName"`
+			Result struct {
+				Content []content `json:"content"`
+			} `json:"result"`
+			Failed   bool     `json:"isError"`
+			Duration *float64 `json:"durationMs"`
+		}
+		err = json.Unmarshal(line, &record)
+		done := ToolFinished{ID: record.ID, Name: termtext.Clean(record.Name), Failed: record.Failed, Ran: record.Duration != nil}
+		if record.Duration != nil {
+			done.Duration = time.Duration(*record.Duration * float64(time.Millisecond))
+		}
+		var output strings.Builder
+		for _, block := range record.Result.Content {
+			output.WriteString(block.Text)
+		}
+		done.Output = termtext.Clean(output.String())
+		result.events = []Event{done}
+	case "agent_settled":
+		var record struct {
+			Aborted bool `json:"aborted"`
+		}
+		err = json.Unmarshal(line, &record)
+		result.events = []Event{Settled{Aborted: record.Aborted}}
+	case "extension_error":
+		var record struct {
+			Path  string `json:"extensionPath"`
+			Error string `json:"error"`
+		}
+		err = json.Unmarshal(line, &record)
+		result.events = []Event{Notice{Level: "error", Text: termtext.Clean(filepath.Base(record.Path) + ": " + record.Error)}}
+	case "extension_ui_request":
+		return decodeRequest(line)
+	default:
+		return decoded{skipped: !quiet[head.Type]}
+	}
+	if err != nil {
+		return decoded{skipped: true}
+	}
+	return result
+}
+
+func decodeUpdate(line []byte) (decoded, error) {
+	var record struct {
+		Update struct {
+			Type  string `json:"type"`
+			Index int    `json:"contentIndex"`
+			Delta string `json:"delta"`
+		} `json:"assistantMessageEvent"`
+	}
+	if err := json.Unmarshal(line, &record); err != nil {
+		return decoded{}, err
+	}
+	switch update := record.Update; update.Type {
+	case "text_delta":
+		return decoded{events: []Event{TextDelta{Block: update.Index, Text: termtext.Clean(update.Delta)}}}, nil
+	case "thinking_delta":
+		return decoded{events: []Event{ThinkingDelta{Block: update.Index, Text: termtext.Clean(update.Delta)}}}, nil
+	default:
+		return decoded{skipped: !quietUpdates[update.Type]}, nil
+	}
+}
+
+func decodeMessage(line []byte) (decoded, error) {
+	var record struct {
+		Message struct {
+			Role string `json:"role"`
+			// El contenido de un mensaje del usuario puede ser una cadena: no se decodifica hasta saber el rol.
+			Content json.RawMessage `json:"content"`
+			Stop    string          `json:"stopReason"`
+			Error   string          `json:"errorMessage"`
+		} `json:"message"`
+	}
+	if err := json.Unmarshal(line, &record); err != nil {
+		return decoded{}, err
+	}
+	message := record.Message
+	if message.Role != "assistant" {
+		return decoded{}, nil
+	}
+	var blocks []content
+	if len(message.Content) > 0 {
+		if err := json.Unmarshal(message.Content, &blocks); err != nil {
+			return decoded{}, err
+		}
+	}
+	done := MessageDone{Stop: message.Stop, Error: termtext.Clean(message.Error)}
+	for index, block := range blocks {
+		switch block.Type {
+		case "text":
+			done.Blocks = append(done.Blocks, Block{Index: index, Text: termtext.Clean(block.Text)})
+		case "thinking":
+			done.Blocks = append(done.Blocks, Block{Index: index, Thinking: true, Text: termtext.Clean(block.Thinking)})
+		}
+	}
+	return decoded{events: []Event{done}}, nil
+}
+
+func decodeRequest(line []byte) decoded {
+	var record struct {
+		ID          string   `json:"id"`
+		Method      string   `json:"method"`
+		Title       string   `json:"title"`
+		Message     string   `json:"message"`
+		Options     []string `json:"options"`
+		Placeholder string   `json:"placeholder"`
+		Prefill     string   `json:"prefill"`
+		Timeout     float64  `json:"timeout"`
+		Level       string   `json:"notifyType"`
+		Key         string   `json:"statusKey"`
+		Status      string   `json:"statusText"`
+	}
+	if err := json.Unmarshal(line, &record); err != nil {
+		// BLINDAJE -> Una pregunta ilegible no puede quedarse esperando: si trae id, se cancela.
+		var bare struct {
+			ID string `json:"id"`
+		}
+		_ = json.Unmarshal(line, &bare)
+		return decoded{skipped: true, cancel: bare.ID}
+	}
+	switch method := Method(record.Method); method {
+	case AskConfirm, AskSelect, AskInput, AskEditor:
+		question := Question{
+			ID: record.ID, Method: method,
+			Title: termtext.Clean(record.Title), Message: termtext.Clean(record.Message),
+			Placeholder: termtext.Clean(record.Placeholder), Prefill: termtext.Clean(record.Prefill),
+			Timeout: time.Duration(record.Timeout * float64(time.Millisecond)),
+		}
+		for _, option := range record.Options {
+			question.Options = append(question.Options, termtext.Clean(option))
+		}
+		return decoded{events: []Event{question}}
+	case "notify":
+		level := record.Level
+		if level != "warning" && level != "error" {
+			level = "info"
+		}
+		return decoded{events: []Event{Notice{Level: level, Text: termtext.Clean(record.Message)}}}
+	case "setStatus":
+		return decoded{events: []Event{Status{Key: record.Key, Text: termtext.Clean(record.Status)}}}
+	}
+	if quietMethods[record.Method] {
+		return decoded{}
+	}
+	// BLINDAJE -> Un método nuevo puede ser un diálogo que espera respuesta: cancelarlo es lo
+	// seguro, y Pi ignora la respuesta si no esperaba ninguna.
+	return decoded{skipped: true, cancel: record.ID}
+}
+
+// cleanValue limpia todas las cadenas de un valor JSON ya decodificado.
+func cleanValue(value any) any {
+	switch v := value.(type) {
+	case string:
+		return termtext.Clean(v)
+	case map[string]any:
+		for key, child := range v {
+			v[key] = cleanValue(child)
+		}
+	case []any:
+		for index, child := range v {
+			v[index] = cleanValue(child)
+		}
+	}
+	return value
+}

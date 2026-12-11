@@ -1,0 +1,185 @@
+// Package engine es el motor de una sesión de n_ein visto desde su interfaz.
+package engine
+
+// =============================================================================
+// [CORE] MOTOR DE LA SESIÓN
+// La interfaz pinta y recoge teclas; el motor lleva el bucle, las sesiones, los
+// modelos y las herramientas. Entre ambos solo cruzan órdenes hacia dentro y
+// eventos hacia fuera. Hoy el motor es Pi por RPC (pi.go); la interfaz no
+// conoce su protocolo, así que otro motor serviría sin rehacerla.
+// =============================================================================
+
+import (
+	"errors"
+	"time"
+)
+
+// Engine es una sesión abierta.
+//
+// Events se lee hasta que se cierra: su último evento es Exited. Las órdenes pueden esperar a
+// Pi (Abort responde cuando la sesión queda quieta; un comando de extensión, cuando termina),
+// así que se llaman fuera del bucle que pinta. Todo el texto de los eventos llega ya limpio de
+// secuencias de control.
+type Engine interface {
+	Events() <-chan Event
+	// Prompt envía un encargo. Un error significa que Pi no lo aceptó; lo que falle después
+	// llega por los eventos.
+	Prompt(text string) (Disposition, error)
+	// Abort interrumpe el turno. Las preguntas abiertas, y las que lleguen mientras Pi se
+	// detiene, se dan por rechazadas.
+	Abort() error
+	// Answer contesta una pregunta abierta.
+	Answer(question string, answer Answer) error
+	// Close cierra la sesión y espera a que no quede ningún proceso del motor.
+	Close() error
+}
+
+// ErrClosed es el error de una orden enviada a un motor que ya terminó.
+var ErrClosed = errors.New("el motor está cerrado")
+
+// Disposition dice qué hizo Pi con un encargo aceptado.
+type Disposition string
+
+const (
+	// Started abre un turno: acabará con Settled.
+	Started Disposition = "started"
+	// Queued lo deja en cola del turno en marcha.
+	Queued Disposition = "queued"
+	// Handled lo consumió un comando de extensión: no hay turno que esperar.
+	Handled Disposition = "handled"
+)
+
+// Event es algo que el motor cuenta a la interfaz.
+type Event interface{ event() }
+
+// TextDelta añade texto de la respuesta al bloque Block del mensaje en curso.
+type TextDelta struct {
+	Block int
+	Text  string
+}
+
+// ThinkingDelta añade razonamiento al bloque Block del mensaje en curso.
+type ThinkingDelta struct {
+	Block int
+	Text  string
+}
+
+// Block es un bloque de texto o de razonamiento de un mensaje terminado.
+type Block struct {
+	Index    int
+	Thinking bool
+	Text     string
+}
+
+// MessageDone cierra un mensaje del asistente. Blocks es el contenido definitivo y sustituye a
+// lo acumulado con los deltas: un proveedor puede no emitir ninguno. Stop es el motivo de
+// parada de Pi («stop», «toolUse», «aborted», «error»…) y Error, su detalle cuando falla.
+type MessageDone struct {
+	Blocks []Block
+	Stop   string
+	Error  string
+}
+
+// ToolStarted anuncia una herramienta. Llega antes de que la guarda pregunte por ella.
+type ToolStarted struct {
+	ID   string
+	Name string
+	Args map[string]any
+}
+
+// ToolFinished cierra una herramienta. Ran es falso cuando no llegó a ejecutarse, por ejemplo
+// porque la guarda la detuvo.
+type ToolFinished struct {
+	ID       string
+	Name     string
+	Output   string
+	Failed   bool
+	Ran      bool
+	Duration time.Duration
+}
+
+// Method es la forma de una pregunta de una extensión.
+type Method string
+
+const (
+	AskConfirm Method = "confirm"
+	AskSelect  Method = "select"
+	AskInput   Method = "input"
+	AskEditor  Method = "editor"
+)
+
+// Question es una pregunta de una extensión: la sesión espera hasta que se conteste con Answer.
+// Con Timeout distinto de cero, Pi la da por cancelada al pasar ese tiempo.
+type Question struct {
+	ID          string
+	Method      Method
+	Title       string
+	Message     string
+	Options     []string
+	Placeholder string
+	Prefill     string
+	Timeout     time.Duration
+}
+
+// Notice es un aviso de una extensión. Level es «info», «warning» o «error».
+type Notice struct {
+	Level string
+	Text  string
+}
+
+// Status es una entrada de la barra de estado de una extensión; con Text vacío se retira.
+type Status struct {
+	Key  string
+	Text string
+}
+
+// Settled cierra un turno: Pi no seguirá solo.
+type Settled struct {
+	Aborted bool
+}
+
+// Exited es el último evento: el motor terminó. Err es nil cuando lo cerró Close; si no,
+// lleva la causa que Pi dejó en su salida de errores.
+type Exited struct {
+	Err error
+}
+
+func (TextDelta) event()     {}
+func (ThinkingDelta) event() {}
+func (MessageDone) event()   {}
+func (ToolStarted) event()   {}
+func (ToolFinished) event()  {}
+func (Question) event()      {}
+func (Notice) event()        {}
+func (Status) event()        {}
+func (Settled) event()       {}
+func (Exited) event()        {}
+
+// Answer es la respuesta a una Question. Su valor cero cancela: es lo seguro.
+type Answer struct {
+	kind  answerKind
+	value string
+}
+
+type answerKind int
+
+const (
+	cancelled answerKind = iota
+	confirmed
+	declined
+	valued
+)
+
+// Cancel cierra la pregunta sin contestarla: para una confirmación equivale a «no».
+func Cancel() Answer { return Answer{} }
+
+// Confirm contesta una confirmación.
+func Confirm(yes bool) Answer {
+	if yes {
+		return Answer{kind: confirmed}
+	}
+	return Answer{kind: declined}
+}
+
+// Value contesta una selección, una entrada o un editor.
+func Value(text string) Answer { return Answer{kind: valued, value: text} }

@@ -17,6 +17,8 @@ import (
 	"os/exec"
 	"strings"
 	"sync"
+
+	"n_ein/internal/termtext"
 )
 
 // Client es lo que la TUI necesita del revisor; los tests lo sustituyen por un doble.
@@ -139,7 +141,7 @@ func (p *Process) Find(project, chain string) (Found, error) {
 	}
 	var found Found
 	err := p.call("find", fields, &found)
-	found.Name = cleanText(found.Name)
+	found.Name = termtext.Clean(found.Name)
 	return found, err
 }
 
@@ -171,7 +173,7 @@ func (p *Process) Progress(run string) (Progress, error) {
 	var progress Progress
 	err := p.call("progress", map[string]any{"run": run}, &progress)
 	if progress.Activity != nil {
-		*progress.Activity = cleanText(*progress.Activity)
+		*progress.Activity = termtext.Clean(*progress.Activity)
 	}
 	return progress, err
 }
