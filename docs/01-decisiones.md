@@ -223,6 +223,16 @@ Samu pidió actualizar el modelo de `nein/auto` («ya salio hasta 6.2 sol, creo 
 
 Detalle en la [guía](guia.md#sesión-propia) y en [su encargo](work/closed/2026-12-11-modelos-cuotas.md).
 
+### Intent salta solo y pregunta con opciones (14 de diciembre)
+
+Samu, tras usar la 0.11.0-alpha.1: «todo lo de intent (que deberia saltar mas a la hora de montar cosas y antes de hacer algo, para aclarar cosas que no tenga tan seguras o si ve que tengo dudas yo), deberia hacerlas en formato de seleccion, no que tenga que ponerlas yo a mano».
+
+- **Arranca por iniciativa del agente.** Antes de construir, si queda abierta una decisión que cambia el resultado o Samu deja ver dudas sobre lo que quiere, el agente entra en `intent` sin ofrecerlo y esperar. Sustituye a lo acordado el 6 de octubre («se activa cuando Samu lo pide o acepta la propuesta»).
+- **A la medida de la duda.** Una decisión abierta es una pregunta; varias, una ronda. Una petición clara y pequeña va directa, y los hechos y las elecciones técnicas reversibles siguen siendo del agente.
+- **Siempre como selección.** Opciones concretas con la recomendada primero, por `nein_ask` en Pi (panel propio en `nein tui`) y `AskUserQuestion` en Claude. Una pregunta abierta se convierte en respuestas candidatas; siempre se puede escribir otra. El formato de texto queda para cuando no hay interfaz interactiva.
+- **Dentro de un encargo ya autorizado** pregunta solo lo que bloquea la primera escritura y sigue con las respuestas, sin pedir otro permiso.
+- Comprobado con el modelo real en `nein tui`, no con un banco: si pregunta de más o de menos en encargos reales, se ajusta el texto de `flow.md` y de la skill.
+
 ## Recomendaciones de diseño, revisables
 
 El 7 de octubre Samu autorizó implementar y evaluar el reparto temprano y la investigación acotada con el mismo mecanismo de equipo, tras la [auditoría del piloto](../evals/results/2026-10-07-auditoria-paralelismo.md). La lectura puede delegarse sin preparar un encargo de escritura. Se mide por separado el ahorro de contexto y el avance paralelo, conservando checks e integración. Esto amplía el experimento; no demuestra ahorro ni activa por sí solo la preview personal. El estado de implementación y evaluación vive en WORK.md.

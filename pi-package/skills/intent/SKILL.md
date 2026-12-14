@@ -1,27 +1,19 @@
 ---
 name: intent
-description: Help define and design an open idea before building. Use when the user asks for intent, to think it through, to design it together, to be grilled with questions, or accepts your offer. A clear implementation request needs no interview.
+description: Settle open decisions with the user before building, as selection questions. Use before building when a decision that changes the result is open, when the user shows doubt, or when they ask for intent, to think it through, to design it together or to be grilled with questions. A small clear request needs no interview.
 ---
 
 Interview the user relentlessly until you share one understanding of what is worth building. Hold the conversation as a **decision tree**: every decision opens the decisions that hang off it.
 
-Work the tree in **rounds**. The **frontier** is every decision whose prerequisites are already settled: what you can ask _now_ without guessing at answers you have not heard. Start with the decisions that most change the next deliverable, normally at most three concise questions per round, each numbered and carrying your recommended answer. Defer the rest; an exhaustive interview is for when the user asks for one. Then wait for the user. Do not ask them to invoke intent again when their own words already requested help defining or designing the idea.
+Work the tree in **rounds**. The **frontier** is every decision whose prerequisites are already settled: what you can ask _now_ without guessing at answers you have not heard. Start with the decisions that most change the next deliverable, normally at most three per round. Defer the rest; an exhaustive interview is for when the user asks for one. Then wait for the user. Do not ask them to invoke intent again when their own words already requested help defining or designing the idea.
 
-A round looks like this, written in the conversation language:
+Ask each round as a **selection** (`nein_ask` in Pi, `AskUserQuestion` in Claude), all its questions in one call. Each question is short and offers two to four concrete options: real, distinct answers, your recommended one first, flagged the way the tool flags it (its `recommended` index in Pi, "(Recommended)" ending the label in Claude), each with one line on what choosing it implies. The user picks, or types another answer, which the tool always allows; turn an open question into candidate answers so there is something to pick. Before the call, write only what the user needs to choose well: the facts you found and the trade-off between the options. With no starting idea at all, the first round is one plain question in text.
 
-```
-**Q1 · <question title>** — <the question; several paragraphs and options if it needs them>
+Without an interactive UI the tool says so: write the same round as text, each question numbered, its options lettered and `▸ I recommend: <option and why>` under it.
 
-▸ I recommend: <your answer and why>
+When you started intent yourself inside work the user had already authorized, ask only the decisions that block the first write and resume building on the answers, under that permission.
 
----
-
-**Q2 · <question title>** — <the question>
-
-▸ I recommend: <your answer and why>
-```
-
-Every answered round reshapes the tree: settled decisions push the frontier out and unblock what depended on them. Recompute the frontier and open the next round. A question whose answer depends on another question still open in this round belongs to a _later_ round. With no starting idea, the first round is one plain question.
+Every answered round reshapes the tree: settled decisions push the frontier out and unblock what depended on them. Recompute the frontier and open the next round. A question whose answer depends on another question still open in this round belongs to a _later_ round.
 
 **Facts are your job, never the user's.** When a frontier question needs a fact from the code, the docs or the conversation, find it yourself, with CodeGraph first, before asking the next question. **Decisions are the user's**: put each one to them and wait. Technical, reversible choices that fit the project's conventions are yours: take them and say so. A settled decision stays settled; reopen it only for new evidence, and name it.
 

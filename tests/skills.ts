@@ -80,6 +80,31 @@ for (const path of shipped) {
   }
 }
 
+// Desde el 14 de diciembre intent arranca solo ante una duda que cambia el resultado y pregunta con
+// opciones para elegir: el flujo y la skill nombran la herramienta de cada runtime, y nada de lo
+// que lee el modelo manda ya las preguntas a texto libre.
+const intent = readFileSync(join(skillsDir, "intent", "SKILL.md"), "utf8");
+const piOnly = readFileSync(join(root, "pi-package/pi-only.md"), "utf8");
+const ask = readFileSync(join(root, "pi-package/extensions/ask.ts"), "utf8");
+for (const [text, rule, why] of [
+  [flow, /Start `intent` yourself, without offering it first/, "flow.md: intent arranca sin ofrecerse"],
+  [flow, /a decision that changes the result is still open/, "flow.md: ante una decisión abierta que cambia el resultado"],
+  [flow, /the user's words show doubt/, "flow.md: ante la duda del usuario"],
+  [flow, /`nein_ask` in Pi, `AskUserQuestion` in Claude/, "flow.md: nombra la herramienta de selección de cada runtime"],
+  [flow, /A small clear change needs no design ceremony and goes straight to work/, "flow.md: lo pequeño y claro no se entrevista"],
+  [intent, /^description: .*before building.*shows doubt/m, "intent: su descripción dice cuándo arranca solo"],
+  [intent, /`nein_ask` in Pi, `AskUserQuestion` in Claude/, "intent: las rondas van por la herramienta de selección"],
+  [intent, /your recommended one first/, "intent: la recomendación va la primera"],
+  [intent, /candidate answers/, "intent: una pregunta abierta se convierte en opciones"],
+  [intent, /resume building on the answers/, "intent: dentro de un encargo autorizado no pide otro permiso"],
+] as const) assert.match(text, rule, why);
+for (const [text, rule, why] of [
+  [flow, /offer it and say which uncertainty/, "flow.md ya no ofrece intent y espera"],
+  [piOnly, /open questions and the reasoning around them in text/, "pi-only.md ya no manda las preguntas abiertas a texto"],
+  [ask, /Ask open questions and explanations in text/, "nein_ask ya no manda las preguntas abiertas a texto"],
+  [intent, /or accepts your offer/, "intent ya no espera a que se acepte una oferta"],
+] as const) assert.doesNotMatch(text, rule, why);
+
 // Desde el 5 de octubre el recorrido no delega: nada de lo que lee el modelo nombra los roles.
 for (const path of shipped.filter((p) => p.endsWith(".md") && !p.endsWith("NOTICE.md"))) {
   assert.doesNotMatch(readFileSync(path, "utf8"), /\bnein[-_](scout|worker|reviewer)\b/, `${relative(root, path)} nombra un rol retirado del recorrido`);
