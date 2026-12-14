@@ -15,7 +15,7 @@ El experimento de equipo se conserva desactivado: `N_EIN_TEAM=1` lo habilita exp
 ## Estado y continuidad
 
 - Rama del proyecto: consultar Git y el documento de trabajo de la rama en `docs/work/`; la conversación actual prevalece sobre propuestas anteriores.
-- Versión del checkout: consultar `VERSION`. Entrega actual: `0.11.0-alpha.3`, canal preview. [Notas de versión](releases/0.11.0-alpha.3.md). La versión personal instalada se comprueba en su `install.json`; publicar no la actualiza por sí solo.
+- Versión del checkout: consultar `VERSION`. Entrega actual: `0.11.0-alpha.4`, canal preview. [Notas de versión](releases/0.11.0-alpha.4.md). La versión personal instalada se comprueba en su `install.json`; publicar no la actualiza por sí solo.
 - Pi, Claude Code, el puente de Claude y CodeGraph se fijan en `runtime.json`, con sus lockfiles; el vigía de runtimes los sube cuando la matriz pasa. No asumir que los binarios globales coinciden.
 - Preferencias y ajustes personales viven fuera del paquete, en `~/.n_ein`. Mantener credenciales en su hogar nativo; no copiarlas desde el banco.
 - Cada encargo que no se puede retomar desde el diff tiene su documento en `docs/work/`, única guía de ese encargo; al cerrarse pasa a `docs/work/closed/`. Decisiones duraderas, glosario e instrucciones del proyecto aportan memoria selectiva.
@@ -27,6 +27,8 @@ El experimento de equipo se conserva desactivado: `N_EIN_TEAM=1` lo habilita exp
 El TODO legible con el modo de actividad y la rama, un documento por encargo, la calidad de vida en Pi y las publicaciones de 0.8.0-alpha.1 y 0.9.0-alpha.1 se siguieron cada uno en su documento, ya cerrado en [docs/work/closed](work/closed/). Los runtimes al día y 0.7.0-alpha.1 se siguieron en el `WORK.md` de entonces (en Git); «Opus piensa, GPT ejecuta» y 0.6.0-alpha.1 están en [su encargo archivado](archive/work/2026-11-03-opus-gentle.md), y los anteriores en [archive/work](archive/work/).
 
 ## Entrega actual
+
+`0.11.0-alpha.4` hace que la salida de `nein tui` se lea como en Pi (colores del tema, tablas alineadas, `ctrl+o` y `ctrl+t`) y que cualquier decisión pendiente se pregunte por el selector, también al final de una investigación. La publicación se sigue en su documento de `docs/work/`.
 
 `0.11.0-alpha.3` hace que «Elegir una sesión» reabra cada sesión donde se usó, en `nein tui` o en Pi, y añade «comprobar ahora» a la fila de actualizaciones de Sistema. Publicación verificada (adjuntos, attestation y Pages) en su documento de `docs/work/closed/`.
 
