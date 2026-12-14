@@ -32,6 +32,13 @@ const (
 	// Added y Removed tiñen el diff del revisor; duplican green y red del tema ein de Pi.
 	Added   = "#A3B86C"
 	Removed = "#D96C5F"
+	// Los siguientes duplican también el tema ein de Pi (pi-package/themes/ein.json), para que la
+	// respuesta y el código se lean con los mismos colores en nein tui: enlaces y números, y los
+	// comentarios, tipos y signos del resaltado de código.
+	YellowDim     = "#D9B15C"
+	SyntaxComment = "#6E6860"
+	SyntaxType    = "#C9B98F"
+	SyntaxPunct   = "#8E8788"
 )
 
 // IntroSeconds es la apertura completa del Panel; después, la marca es estática.

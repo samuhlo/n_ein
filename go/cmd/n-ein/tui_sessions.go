@@ -1,10 +1,11 @@
 package main
 
 // =============================================================================
-// [DATA] SESIONES USADAS EN nein tui
+// [DATA] LO QUE EL LAUNCHER GUARDA DE nein tui
 // Pi y la sesión propia comparten las mismas sesiones, así que el fichero de
 // una sesión no dice con qué interfaz se usó. nein tui apunta aquí las que
 // abre, y «Elegir una sesión» reabre cada una donde se usó por última vez.
+// Al final van las preferencias de la interfaz que se conservan entre sesiones.
 // =============================================================================
 
 import (
@@ -94,5 +95,44 @@ func forgetTUISession(channel, id string) {
 	ids := readTUISessions(channel)
 	if kept := slices.DeleteFunc(slices.Clone(ids), func(known string) bool { return known == id }); len(kept) != len(ids) {
 		writeTUISessions(channel, kept)
+	}
+}
+
+// ----------------------------------------------------------------------------
+// PREFERENCIAS DE LA INTERFAZ
+// ----------------------------------------------------------------------------
+
+type tuiPreferences struct {
+	Schema       int  `json:"schema"`
+	HideThinking bool `json:"hideThinking"`
+}
+
+func tuiPreferencesPath(channel string) string {
+	root, err := layout.Root()
+	if err != nil {
+		return ""
+	}
+	return filepath.Join(root, channel, "tui.json")
+}
+
+// hideThinking dice si la última vez se dejó oculto el razonamiento en nein tui.
+func hideThinking(channel string) bool {
+	var stored tuiPreferences
+	data, err := os.ReadFile(tuiPreferencesPath(channel))
+	return err == nil && json.Unmarshal(data, &stored) == nil && stored.Schema == 1 && stored.HideThinking
+}
+
+// saveHideThinking devuelve lo que nein tui llama cada vez que ctrl+t cambia la preferencia.
+func saveHideThinking(channel string) func(bool) {
+	return func(hide bool) {
+		path := tuiPreferencesPath(channel)
+		data, err := json.Marshal(tuiPreferences{Schema: 1, HideThinking: hide})
+		if path == "" || err != nil || os.MkdirAll(filepath.Dir(path), 0o700) != nil {
+			return
+		}
+		temporary := path + ".tmp"
+		if os.WriteFile(temporary, append(data, '\n'), 0o600) != nil || os.Rename(temporary, path) != nil {
+			os.Remove(temporary)
+		}
 	}
 }

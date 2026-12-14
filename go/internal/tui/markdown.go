@@ -3,8 +3,10 @@ package tui
 // =============================================================================
 // [UI] MARKDOWN DE LA RESPUESTA
 // Lo justo para leer lo que escribe el modelo con el estilo de n_ein: párrafos,
-// títulos, listas, código, citas y énfasis. Se pinta mientras llega, así que un
-// énfasis o un bloque sin cerrar se enseña tal cual, sin perder texto.
+// títulos, listas, tablas, código, citas y énfasis, con los colores del tema
+// ein de Pi. Se pinta mientras llega, así que un énfasis o un bloque sin cerrar
+// se enseña tal cual, sin perder texto. El razonamiento va todo en su tono
+// apagado, sin colores.
 // =============================================================================
 
 import (
@@ -47,10 +49,9 @@ func (m Model) spans(text string) []span {
 			out = append(out, span{text: token[2 : len(token)-2], bold: true})
 		case token[0] == '[':
 			parts := link.FindStringSubmatch(token)
-			if parts[1] == parts[2] {
-				out = append(out, span{text: parts[1]})
-			} else {
-				out = append(out, span{text: parts[1] + " (" + parts[2] + ")"})
+			out = append(out, span{text: parts[1], link: true})
+			if parts[1] != parts[2] {
+				out = append(out, span{text: " (" + parts[2] + ")", url: true})
 			}
 		default:
 			out = append(out, span{text: token[1 : len(token)-1]})
@@ -66,6 +67,8 @@ func (m Model) spans(text string) []span {
 type span struct {
 	text       string
 	bold, code bool
+	// head es un título; link, el texto de un enlace y url, su dirección; quote, una cita.
+	head, link, url, quote bool
 	// dim apaga el trozo entero: es el tono del razonamiento.
 	dim bool
 }
@@ -76,7 +79,15 @@ func (m Model) paint(s span, text string) string {
 		return m.p.Bold(m.p.Fg(brand.Faint, text))
 	case s.dim:
 		return m.p.Fg(brand.Faint, text)
+	case s.head:
+		return m.p.Bold(m.p.Fg(brand.Yellow, text))
 	case s.code:
+		return m.p.Fg(brand.Yellow, text)
+	case s.link:
+		return m.p.Fg(brand.YellowDim, text)
+	case s.url:
+		return m.p.Fg(brand.Faint, text)
+	case s.quote:
 		return m.p.Fg(brand.Muted, text)
 	case s.bold:
 		return m.p.Bold(m.p.Fg(brand.Concrete, text))
@@ -96,7 +107,9 @@ func (m Model) flow(spans []span, width int, first, rest string) []string {
 		for _, field := range strings.SplitAfter(s.text, " ") {
 			trimmed := strings.TrimRight(field, " ")
 			if trimmed != "" {
-				words = append(words, word{span: span{text: trimmed, bold: s.bold, code: s.code, dim: s.dim}})
+				piece := s
+				piece.text = trimmed
+				words = append(words, word{span: piece})
 			}
 			if trimmed != field {
 				words = append(words, word{span: s, space: true})
@@ -177,18 +190,45 @@ func (m Model) rendered(text string, width int, dim bool) []string {
 			lines = append(lines, "")
 		}
 	}
-	fenced := false
+	fenced, comment := false, false
+	var lang *syntax
+	patch := false
+	var table []string
+	closeTable := func() {
+		if len(table) > 0 {
+			lines = append(lines, m.table(table, width, dim)...)
+			table = nil
+		}
+	}
 	for _, raw := range strings.Split(text, "\n") {
 		trimmed := strings.TrimSpace(raw)
 		if strings.HasPrefix(trimmed, "```") {
 			close()
-			fenced = !fenced
+			closeTable()
+			fenced, comment = !fenced, false
+			tag := strings.ToLower(strings.TrimSpace(strings.TrimLeft(trimmed, "`")))
+			lang, patch = languageOf(tag), tag == "diff" || tag == "patch"
 			continue
 		}
 		if fenced {
-			lines = append(lines, p.Fg(brand.Structure, "│")+" "+p.Fg(brand.Muted, ansi.Truncate(strings.ReplaceAll(raw, "\t", "    "), max(1, width-2), "…")))
+			code := strings.ReplaceAll(raw, "\t", "    ")
+			switch {
+			case dim:
+				code = p.Fg(brand.Faint, code)
+			case patch:
+				code = m.diffLine(code)
+			default:
+				code = m.highlight(lang, code, &comment)
+			}
+			lines = append(lines, p.Fg(brand.Structure, "│")+" "+ansi.Truncate(code, max(1, width-2), "…"))
 			continue
 		}
+		if strings.HasPrefix(trimmed, "|") {
+			close()
+			table = append(table, trimmed)
+			continue
+		}
+		closeTable()
 		switch {
 		case trimmed == "":
 			close()
@@ -199,15 +239,16 @@ func (m Model) rendered(text string, width int, dim bool) []string {
 		case headingLine.MatchString(trimmed):
 			close()
 			title := headingLine.FindStringSubmatch(trimmed)[1]
-			lines = append(lines, m.flow(tone([]span{{text: title, bold: true}}), width, "", "")...)
-		case strings.HasPrefix(trimmed, "|"):
-			close()
-			lines = append(lines, p.Fg(brand.Concrete, ansi.Truncate(trimmed, width, "…")))
+			lines = append(lines, m.flow(tone([]span{{text: title, bold: true, head: true}}), width, "", "")...)
 		case strings.HasPrefix(trimmed, ">"):
 			close()
 			quote := strings.TrimSpace(strings.TrimPrefix(trimmed, ">"))
-			bar := p.Fg(brand.Structure, "▏") + " "
-			lines = append(lines, m.flow(tone([]span{{text: quote, code: true}}), width, bar, bar)...)
+			edge := brand.Yellow
+			if dim {
+				edge = brand.Structure
+			}
+			bar := p.Fg(edge, "▏") + " "
+			lines = append(lines, m.flow(tone([]span{{text: quote, quote: true}}), width, bar, bar)...)
 		case itemLine.MatchString(raw):
 			close()
 			parts := itemLine.FindStringSubmatch(raw)
@@ -216,7 +257,11 @@ func (m Model) rendered(text string, width int, dim bool) []string {
 			if len(marker) == 1 {
 				marker = "·"
 			}
-			first = indent + p.Fg(brand.Muted, marker) + " "
+			bullet := brand.Yellow
+			if dim {
+				bullet = brand.Faint
+			}
+			first = indent + p.Fg(bullet, marker) + " "
 			rest = indent + strings.Repeat(" ", ansi.StringWidth(marker)+1)
 			paragraph = []string{parts[3]}
 		default:
@@ -224,8 +269,124 @@ func (m Model) rendered(text string, width int, dim bool) []string {
 		}
 	}
 	close()
+	closeTable()
 	for len(lines) > 0 && lines[len(lines)-1] == "" {
 		lines = lines[:len(lines)-1]
+	}
+	return lines
+}
+
+// ----------------------------------------------------------------------------
+// TABLAS
+// ----------------------------------------------------------------------------
+
+var tableRule = regexp.MustCompile(`^\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?$`)
+
+// cells parte una fila `| a | b |` en sus celdas.
+func cells(row string) []string {
+	row = strings.TrimSuffix(strings.TrimPrefix(strings.TrimSpace(row), "|"), "|")
+	parts := strings.Split(strings.ReplaceAll(row, `\|`, "\x00"), "|")
+	for index := range parts {
+		parts[index] = strings.TrimSpace(strings.ReplaceAll(parts[index], "\x00", "|"))
+	}
+	return parts
+}
+
+// table pinta una tabla con sus columnas alineadas. Cada columna ocupa lo que pide su celda más
+// ancha; si la tabla no cabe, las columnas anchas ceden y sus celdas se parten en líneas.
+func (m Model) table(rows []string, width int, dim bool) []string {
+	p := m.p
+	var grid [][][]span
+	header := false
+	columns := 0
+	for index, row := range rows {
+		if tableRule.MatchString(row) {
+			header = header || index == 1
+			continue
+		}
+		var parsed [][]span
+		for _, cell := range cells(row) {
+			spans := m.spans(cell)
+			for at := range spans {
+				spans[at].dim = dim
+				spans[at].bold = spans[at].bold || (len(grid) == 0 && index == 0)
+			}
+			parsed = append(parsed, spans)
+		}
+		columns = max(columns, len(parsed))
+		grid = append(grid, parsed)
+	}
+	const gap = 3
+	room := width - gap*(columns-1)
+	// Con demasiadas columnas para el ancho, la tabla se deja como llegó: partirla no la aclara.
+	if columns == 0 || room < columns*4 {
+		var raw []string
+		for _, row := range rows {
+			raw = append(raw, p.Fg(brand.Concrete, ansi.Truncate(row, width, "…")))
+		}
+		return raw
+	}
+	widths := make([]int, columns)
+	for _, row := range grid {
+		for column, cell := range row {
+			size := 0
+			for _, s := range cell {
+				size += ansi.StringWidth(s.text)
+			}
+			widths[column] = max(widths[column], size, 1)
+		}
+	}
+	// La columna más ancha cede de uno en uno hasta que la tabla cabe.
+	for total := 0; ; {
+		total = 0
+		widest := 0
+		for column, size := range widths {
+			total += size
+			if size > widths[widest] {
+				widest = column
+			}
+		}
+		if total <= room || widths[widest] <= 4 {
+			break
+		}
+		widths[widest]--
+	}
+	edge := brand.Structure
+	bar := " " + p.Fg(edge, "│") + " "
+	var lines []string
+	wrapped := false
+	for index, row := range grid {
+		var block [][]string
+		height := 1
+		for column := range widths {
+			var cell []span
+			if column < len(row) {
+				cell = row[column]
+			}
+			flowed := m.flow(cell, widths[column], "", "")
+			block = append(block, flowed)
+			height = max(height, len(flowed))
+		}
+		wrapped = wrapped || height > 1
+		for line := range height {
+			var parts []string
+			for column, flowed := range block {
+				text := ""
+				if line < len(flowed) {
+					text = flowed[line]
+				}
+				parts = append(parts, text+strings.Repeat(" ", max(0, widths[column]-ansi.StringWidth(text))))
+			}
+			lines = append(lines, strings.TrimRight(strings.Join(parts, bar), " "))
+		}
+		// Bajo la cabecera, y entre filas cuando alguna ocupa varias líneas, va una regla.
+		if index < len(grid)-1 && ((index == 0 && header) || wrapped) {
+			var parts []string
+			for _, size := range widths {
+				parts = append(parts, strings.Repeat("─", size))
+			}
+			lines = append(lines, p.Fg(edge, strings.Join(parts, "─┼─")))
+		}
 	}
 	return lines
 }

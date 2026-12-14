@@ -55,7 +55,7 @@ type words struct {
 	compactAborted                              string
 	more                                        func(int) string
 	below                                       func(int) string
-	above, aboveKeys                            string
+	above, aboveKeys, thinkingHidden            string
 	symbols, files, answers                     func(int) string
 	loaded, truncated, noIndex                  string
 	nextRequest, riskNext, manualKept, noChange string
@@ -166,7 +166,7 @@ var spanish = words{
 	compactAborted: "compactación cancelada",
 	more:           func(n int) string { return "… " + plural(n, "línea más", "líneas más") },
 	below:          func(n int) string { return fmt.Sprintf("↓ %d", n) },
-	above:          "↑ rueda o re pág", aboveKeys: "↑ re pág",
+	above:          "↑ rueda o re pág", aboveKeys: "↑ re pág", thinkingHidden: "razonamiento oculto · ctrl+t lo muestra",
 	symbols: func(n int) string { return plural(n, "símbolo", "símbolos") },
 	files:   func(n int) string { return plural(n, "archivo", "archivos") },
 	answers: func(n int) string { return plural(n, "respuesta", "respuestas") },
@@ -282,7 +282,7 @@ var english = words{
 	compactAborted: "compaction cancelled",
 	more:           func(n int) string { return "… " + plural(n, "more line", "more lines") },
 	below:          func(n int) string { return fmt.Sprintf("↓ %d", n) },
-	above:          "↑ wheel or pgup", aboveKeys: "↑ pgup",
+	above:          "↑ wheel or pgup", aboveKeys: "↑ pgup", thinkingHidden: "thinking hidden · ctrl+t shows it",
 	symbols: func(n int) string { return plural(n, "symbol", "symbols") },
 	files:   func(n int) string { return plural(n, "file", "files") },
 	answers: func(n int) string { return plural(n, "answer", "answers") },

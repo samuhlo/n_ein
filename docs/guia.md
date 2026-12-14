@@ -235,8 +235,12 @@ Claude conserva sus tareas en segundo plano y avisos nativos; la paleta expone `
 | `tab` | da la vuelta al foco: editor, recibos (`j/k`, `enter` despliega la salida) y cambios |
 | rueda del ratón, `mayús+↑` `mayús+↓` | desplazan la conversación tres líneas; `alt+↑` `alt+↓` hacen lo mismo |
 | `re pág` `av pág` `inicio` `fin` | la desplazan media pantalla, o al principio y al final |
+| `ctrl+o` | despliega la salida de todos los recibos, o la pliega |
+| `ctrl+t` | oculta el razonamiento, o lo enseña; se conserva entre sesiones |
 | `ctrl+b` | oculta o muestra el carril |
 | `ctrl+c` | sale y espera a que Pi termine |
+
+La respuesta se lee con los colores del tema de Pi: títulos, código en línea y viñetas en amarillo, bloques de código resaltados según su lenguaje y tablas con las columnas alineadas, que parten sus celdas cuando no caben. Desplegado, un recibo enseña lo que hizo la herramienta: el diff de una edición en verde y rojo, o el fichero leído con su resaltado. `ctrl+o` y `ctrl+t` son las mismas teclas que en Pi.
 
 La interfaz ocupa la pantalla entera, así que la terminal no guarda su propio historial: lo anterior se lee desplazando la conversación. Cuando hay más arriba, la regla sobre la entrada lo dice (`↑ rueda o re pág`), y al subir enseña cuántas líneas quedan debajo. Lo que llega mientras lees más arriba no mueve la lectura. Como la rueda la recibe la interfaz, para seleccionar texto con el ratón hay que mantener `mayús` (`option` en algunas terminales de macOS); `N_EIN_TUI_MOUSE=0` devuelve el ratón a la terminal y deja el desplazamiento a las teclas. En la vista de cambios la rueda mueve la línea elegida y en el panel de modelos, la fila.
 

@@ -17,7 +17,7 @@ Every answered round reshapes the tree: settled decisions push the frontier out 
 
 **Facts are your job, never the user's.** When a frontier question needs a fact from the code, the docs or the conversation, find it yourself, with CodeGraph first, before asking the next question. **Decisions are the user's**: put each one to them and wait. Technical, reversible choices that fit the project's conventions are yours: take them and say so. A settled decision stays settled; reopen it only for new evidence, and name it.
 
-The session ends when the next stretch of work has a clear goal, scope, material decisions with reasons and observable criteria, and what can wait is named as deferred. Summarize a short guide: what changes for the user, the limits, the chosen approach and how success will be checked. Ask once for confirmation if the agreement has not already been confirmed. "That works, go ahead / vale, hazlo" is confirmation and permission for that scope; do not ask it again. Until confirmation, this is conversation only.
+The session ends when the next stretch of work has a clear goal, scope, material decisions with reasons and observable criteria, and what can wait is named as deferred. Summarize a short guide: what changes for the user, the limits, the chosen approach and how success will be checked. Ask once for confirmation through the selection tool if the agreement has not already been confirmed. "That works, go ahead / vale, hazlo" is confirmation and permission for that scope; do not ask it again. Until confirmation, this is conversation only.
 
 ## Corrections and continuity
 

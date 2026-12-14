@@ -25,6 +25,7 @@ La skill (`pi-package/skills/intent/SKILL.md`) sigue la redacción de `grilling`
 | Petición clara y pequeña | Trabajar con el alcance autorizado, sin activar entrevista. |
 | Va a construir algo y queda abierta una decisión que cambia el resultado | Arrancar `intent` sin ofrecerlo antes, a la medida de la duda: una decisión es una pregunta; varias, una ronda. |
 | Samu deja ver dudas sobre lo que quiere (un titubeo, alternativas sin elegir) | Lo mismo: preguntar con opciones antes de construir. |
+| Al acabar una investigación o una propuesta quedan cosas por decidir | Preguntarlas en ese mismo turno por el selector, no listarlas en texto. |
 | Samu pide `intent`, ayuda para pensar/diseñar o una sesión equivalente | Entrar en la conversación de definición, aunque el agente crea entender ya el encargo. |
 
 No activarlo por una palabra clave, número de archivos o fase, ni convertirlo en preflight obligatorio: lo que lo arranca es una duda que cambia el resultado, del agente o de Samu. Hasta el 14 de diciembre el agente lo proponía y esperaba a que se aceptase; Samu pidió que saltase más («debería saltar más a la hora de montar cosas y antes de hacer algo, para aclarar cosas que no tenga tan seguras o si ve que tengo dudas yo»). Los hechos que el agente puede averiguar y las elecciones técnicas reversibles siguen sin preguntarse.
