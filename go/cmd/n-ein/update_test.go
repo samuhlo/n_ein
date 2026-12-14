@@ -4,10 +4,13 @@ import (
 	"fmt"
 	"net/http"
 	"net/http/httptest"
+	"path/filepath"
 	"runtime"
 	"strings"
 	"testing"
 	"time"
+
+	tea "charm.land/bubbletea/v2"
 
 	"n_ein/internal/brand"
 )
@@ -234,5 +237,121 @@ func TestHomeShowsInstalledVersion(t *testing.T) {
 	state := appState{home: homeContext{name: "demo", channel: "preview", version: "0.3.0-alpha.5"}}
 	if drawn := renderHome(state, 0, brand.Painter{}, screen{elapsed: brand.IntroSeconds}); !strings.Contains(drawn, "n_ein 0.3.0-alpha.5 · preview") {
 		t.Fatalf("la portada no dice qué versión está instalada:\n%s", drawn)
+	}
+}
+
+// Comprobar ahora no espera a que caduque lo guardado: una versión publicada hace un rato aparece.
+func TestCheckNowIgnoresTheCache(t *testing.T) {
+	platform := runtime.GOOS + "-" + runtime.GOARCH
+	latest, calls, failing := "0.11.0-alpha.1", 0, false
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path != "/releases" {
+			fmt.Fprint(w, `[]`)
+			return
+		}
+		calls++
+		if failing {
+			w.WriteHeader(http.StatusBadGateway)
+			return
+		}
+		name := "n-ein-" + latest + "-" + platform + ".tar.gz"
+		fmt.Fprintf(w, `[{"tag_name":"v%s","prerelease":true,"assets":[{"name":%q,"browser_download_url":"https://example.org/a"},{"name":%q,"browser_download_url":"https://example.org/b"}]}]`, latest, name, name+".sha256")
+	}))
+	defer server.Close()
+	t.Setenv("N_EIN_RELEASE_API", server.URL)
+	t.Setenv("N_EIN_RELEASE_RAW", server.URL)
+	t.Setenv("N_EIN_HOME", t.TempDir())
+	now := time.Now()
+	if found := newerRelease("preview", "0.11.0-alpha.1", now); found.version != "" || calls != 1 {
+		t.Fatalf("al día: %+v, %d consultas", found, calls)
+	}
+	// Sale una versión una hora después de la última comprobación.
+	latest = "0.11.0-alpha.2"
+	if found := newerRelease("preview", "0.11.0-alpha.1", now.Add(time.Hour)); found.version != "" || calls != 1 {
+		t.Fatalf("dentro del plazo se sigue a lo guardado: %+v, %d consultas", found, calls)
+	}
+	found, reached := lookForRelease("preview", "0.11.0-alpha.1", now.Add(time.Hour), true)
+	if !reached || found.version != "0.11.0-alpha.2" || calls != 2 {
+		t.Fatalf("comprobar ahora: %+v, alcanzado %v, %d consultas", found, reached, calls)
+	}
+	// Lo comprobado queda guardado: la siguiente apertura ya lo sabe sin preguntar.
+	if found := newerRelease("preview", "0.11.0-alpha.1", now.Add(time.Hour+time.Minute)); found.version != "0.11.0-alpha.2" || calls != 2 {
+		t.Fatalf("tras comprobar: %+v, %d consultas", found, calls)
+	}
+	// Sin respuesta se dice, y lo guardado no se pierde.
+	failing = true
+	if found, reached := lookForRelease("preview", "0.11.0-alpha.1", now.Add(2*time.Hour), true); reached || found.version != "" {
+		t.Fatalf("sin respuesta: %+v, alcanzado %v", found, reached)
+	}
+	if found := newerRelease("preview", "0.11.0-alpha.1", now.Add(2*time.Hour)); found.version != "0.11.0-alpha.2" {
+		t.Fatalf("lo guardado se perdió: %+v", found)
+	}
+	// Estar al día también es una respuesta.
+	failing = false
+	if found, reached := lookForRelease("preview", "0.11.0-alpha.2", now.Add(2*time.Hour), true); !reached || found.version != "" {
+		t.Fatalf("al día: %+v, alcanzado %v", found, reached)
+	}
+	if _, reached := lookForRelease("dev", "checkout de desarrollo", now, true); reached {
+		t.Fatal("el checkout de desarrollo no tiene releases que comprobar")
+	}
+}
+
+func TestSystemChecksForUpdatesOnDemand(t *testing.T) {
+	state := appState{
+		menu: []menuItem{{"Pi", "", "p", "pi"}},
+		home: homeContext{channel: "preview", version: "0.11.0-alpha.1"},
+		views: []panel{
+			{0, "INICIO", []row{{"Pi", "", "p", "pi"}}},
+			{4, "SISTEMA", []row{{"paquete", "0.11.0-alpha.1", "install.json", ""}, {"actualizaciones", "enter comprueba ahora", "releases preview", "check-update"}}},
+		},
+	}
+	value := func(m uiModel) row { return m.state.views[1].rows[1] }
+	m := uiModel{state: state, view: 1, row: 1}
+	updated, cmd := m.Update(key(tea.KeyEnter, ""))
+	m = updated.(uiModel)
+	if cmd == nil || m.launch != "" || value(m).value != "comprobando…" {
+		t.Fatalf("enter debía comprobar sin salir: %+v, launch %q", value(m), m.launch)
+	}
+	updated, _ = m.Update(updateChecked{reached: false})
+	m = updated.(uiModel)
+	if got := value(m); !strings.Contains(got.value, "sin respuesta de GitHub") || got.action != "check-update" {
+		t.Fatalf("sin respuesta: %+v", got)
+	}
+	updated, _ = m.Update(updateChecked{reached: true})
+	m = updated.(uiModel)
+	if got := value(m); got.value != "al día · 0.11.0-alpha.1 es la última" || got.action != "check-update" || m.update != "" {
+		t.Fatalf("al día: %+v", got)
+	}
+	updated, _ = m.Update(updateChecked{reached: true, found: updateFound{version: "0.11.0-alpha.2", versions: []string{"0.11.0-alpha.2"}}})
+	m = updated.(uiModel)
+	if got := m.state.views[1].rows[1]; m.update != "0.11.0-alpha.2" || got.action != "update" || !strings.Contains(got.value, "0.11.0-alpha.2 disponible") {
+		t.Fatalf("versión nueva: %+v, aviso %q", got, m.update)
+	}
+	if m.state.menu[0].action != "update" {
+		t.Fatalf("la portada no ofrece actualizar: %+v", m.state.menu)
+	}
+}
+
+// La fila solo ofrece comprobar donde hay releases que mirar: una instalación de un canal.
+func TestSystemOffersTheCheckOnlyToAnInstalledChannel(t *testing.T) {
+	root, project := sessionsHome(t)
+	find := func(state appState) row {
+		for _, panel := range state.views {
+			for _, item := range panel.rows {
+				if item.label == "actualizaciones" {
+					return item
+				}
+			}
+		}
+		t.Fatal("sin fila de actualizaciones")
+		return row{}
+	}
+	if got := find(loadState(root, project)); got.action != "" {
+		t.Fatalf("un checkout no comprueba releases: %+v", got)
+	}
+	write(t, filepath.Join(root, ".n-ein-channel"), "preview\n")
+	write(t, filepath.Join(root, "install.json"), `{"version":"0.11.0-alpha.1","channel":"preview","files":[]}`)
+	if got := find(loadState(root, project)); got.action != "check-update" || got.value != "enter comprueba ahora" || got.source != "releases preview" {
+		t.Fatalf("instalada en preview: %+v", got)
 	}
 }

@@ -109,6 +109,11 @@ func (m uiModel) choose(action string) (uiModel, tea.Cmd) {
 		}
 		return m, nil
 	}
+	// Comprobar ahora pregunta a GitHub sin esperar al plazo de la comprobación automática.
+	if action == "check-update" {
+		m.setUpdateRow("comprobando…")
+		return m, checkUpdateNow(m.state.home.channel, m.state.home.version)
+	}
 	var target int
 	if _, err := fmt.Sscanf(action, "view:%d", &target); err == nil && target >= 0 && target < len(m.state.views) {
 		m.view, m.row, m.filter, m.intro = target, 0, "", false
@@ -133,6 +138,19 @@ func (m uiModel) Update(message tea.Msg) (tea.Model, tea.Cmd) {
 			return m, tick()
 		}
 		return m, nil
+	case updateChecked:
+		switch {
+		case !msg.reached:
+			m.setUpdateRow("sin respuesta de GitHub · enter reintenta")
+			return m, nil
+		case msg.found.version == "" || m.update != "":
+			m.setUpdateRow("al día · " + m.state.home.version + " es la última")
+			if len(msg.found.pending) > 0 {
+				m.state = withPending(m.state, msg.found.pending)
+			}
+			return m, nil
+		}
+		return m.Update(msg.found)
 	case updateFound:
 		if len(msg.pending) > 0 {
 			m.state = withPending(m.state, msg.pending)
@@ -218,8 +236,41 @@ func (m uiModel) Update(message tea.Msg) (tea.Model, tea.Cmd) {
 		if m.row < len(rows) {
 			return m.choose(rows[m.row].action)
 		}
+	case "t", "p":
+		// Una sesión de Pi se puede seguir en Pi o en nein tui, se usase donde se usase.
+		rows := m.visibleRows()
+		if m.view != homeView && m.row < len(rows) {
+			if id, ok := sharedSession(rows[m.row].action); ok {
+				return m.choose(map[string]string{"t": "resume-tui:", "p": "resume-pi:"}[value] + id)
+			}
+		}
 	}
 	return m, nil
+}
+
+// sharedSession es el id de la sesión de una fila que se puede abrir tanto en Pi como en nein tui.
+func sharedSession(action string) (string, bool) {
+	for _, prefix := range []string{"resume-pi:", "resume-tui:"} {
+		if id, ok := strings.CutPrefix(action, prefix); ok && id != "" {
+			return id, true
+		}
+	}
+	return "", false
+}
+
+// setUpdateRow cambia lo que dice la fila de actualizaciones mientras siga ofreciendo comprobar.
+func (m *uiModel) setUpdateRow(value string) {
+	views := append([]panel(nil), m.state.views...)
+	for i, panel := range views {
+		rows := append([]row(nil), panel.rows...)
+		for j, item := range rows {
+			if item.label == "actualizaciones" && item.action == "check-update" {
+				rows[j].value = value
+			}
+		}
+		views[i].rows = rows
+	}
+	m.state.views = views
 }
 
 // showNotice arranca el parpadeo la primera vez que el aviso puede verse: con la portada asentada.
@@ -469,6 +520,13 @@ func renderPanel(state appState, panel panel, selected int, filter string, searc
 	} else if filter != "" {
 		fmt.Fprintf(&b, "\n  %s\n", p.Fg(brand.Muted, "filtro: "+filter))
 	}
-	b.WriteString("\n  " + p.Fg(brand.Faint, "tab vistas · j/k mover · g/G extremos · f buscar · enter abrir · q salir") + "\n")
+	keys := "tab vistas · j/k mover · g/G extremos · f buscar · enter abrir · q salir"
+	for _, item := range rows {
+		if _, ok := sharedSession(item.action); ok {
+			keys = "tab vistas · j/k mover · f buscar · enter abrir · t en nein tui · p en Pi · q salir"
+			break
+		}
+	}
+	b.WriteString("\n  " + p.Fg(brand.Faint, keys) + "\n")
 	return b.String()
 }

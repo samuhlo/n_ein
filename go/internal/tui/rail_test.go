@@ -261,3 +261,22 @@ func TestRailShowsEverythingThatFits(t *testing.T) {
 		t.Fatalf("pantalla en 26 filas:\n%s", screen)
 	}
 }
+
+// Al medir el carril la interfaz dice qué sesión tiene abierta, para que el launcher sepa después
+// que se usó aquí. Sin sesión todavía, o sin quien lo apunte, no pasa nada.
+func TestSurveyReportsTheSessionInUse(t *testing.T) {
+	h := open(t, 120, 30)
+	var seen []string
+	h.model.options.Remember = func(id string) { seen = append(seen, id) }
+	h.model.look()
+	if len(seen) != 0 {
+		t.Fatalf("sin sesión no hay nada que apuntar: %q", seen)
+	}
+	h.engine.stats.Session = "01a27406-8026-7120-9106-a82129ff49c3"
+	h.model.look()
+	if len(seen) != 1 || seen[0] != "01a27406-8026-7120-9106-a82129ff49c3" {
+		t.Fatalf("apuntado: %q", seen)
+	}
+	h.model.options.Remember = nil
+	h.model.look()
+}

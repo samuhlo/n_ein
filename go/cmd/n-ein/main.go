@@ -176,21 +176,35 @@ func run(args []string) error {
 	if selected.launch == "tui" {
 		return launchTUI(packageRoot, absProject, nil)
 	}
-	runtimeName := selected.launch
-	launchArgs := []string{}
-	if strings.HasPrefix(runtimeName, "resume-") {
-		parts := strings.SplitN(strings.TrimPrefix(runtimeName, "resume-"), ":", 2)
-		if len(parts) != 2 {
-			return fmt.Errorf("sesión inválida")
-		}
-		runtimeName = parts[0]
-		if runtimeName == "pi" {
-			launchArgs = []string{"--session", parts[1]}
-		} else {
-			launchArgs = []string{"--resume", parts[1]}
-		}
+	runtimeName, launchArgs, err := resumeTarget(selected.launch)
+	if err != nil {
+		return err
+	}
+	if runtimeName == "tui" {
+		return launchTUI(packageRoot, absProject, launchArgs)
+	}
+	// Abrir con Pi una sesión elegida es decir dónde se quiere seguir.
+	if runtimeName == "pi" && len(launchArgs) == 2 {
+		forgetTUISession(packageChannel(packageRoot), launchArgs[1])
 	}
 	return launchRuntime(packageRoot, absProject, runtimeName, launchArgs)
+}
+
+// resumeTarget traduce la acción de una fila en qué abrir y con qué argumentos: un runtime tal
+// cual, o `resume-<interfaz>:<id>` para seguir una sesión en Pi, en nein tui o en Claude.
+func resumeTarget(action string) (string, []string, error) {
+	rest, resuming := strings.CutPrefix(action, "resume-")
+	if !resuming {
+		return action, nil, nil
+	}
+	name, id, ok := strings.Cut(rest, ":")
+	if !ok || name == "" || id == "" {
+		return "", nil, fmt.Errorf("sesión inválida")
+	}
+	if name == "claude" {
+		return name, []string{"--resume", id}, nil
+	}
+	return name, []string{"--session", id}, nil
 }
 
 func findPackageRoot(explicit string) (string, error) {
