@@ -28,7 +28,7 @@ El TODO legible con el modo de actividad y la rama, un documento por encargo, la
 
 ## Entrega actual
 
-`0.11.0-alpha.4` hace que la salida de `nein tui` se lea como en Pi (colores del tema, tablas alineadas, `ctrl+o` y `ctrl+t`) y que cualquier decisión pendiente se pregunte por el selector, también al final de una investigación. La publicación se sigue en su documento de `docs/work/`.
+`0.11.0-alpha.4` hace que la salida de `nein tui` se lea como en Pi (colores del tema, tablas alineadas, `ctrl+o` y `ctrl+t`) y que cualquier decisión pendiente se pregunte por el selector, también al final de una investigación. Publicación verificada (adjuntos, attestation y Pages) en su documento de `docs/work/closed/`.
 
 `0.11.0-alpha.3` hace que «Elegir una sesión» reabra cada sesión donde se usó, en `nein tui` o en Pi, y añade «comprobar ahora» a la fila de actualizaciones de Sistema. Publicación verificada (adjuntos, attestation y Pages) en su documento de `docs/work/closed/`.
 
