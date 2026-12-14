@@ -1,9 +1,9 @@
 # Lectura de la salida en `nein tui` y decisiones siempre por selector
 
-Estado: activo · Rama: fix/salida-y-decisiones · Tests: ./scripts/check.sh (bun + go test)
+Estado: cerrado · Rama: fix/salida-y-decisiones · Tests: ./scripts/check.sh (bun + go test)
 Autorización: implementación pedida el 14 de diciembre («Ve reperando eso de momento», y después «Tambien, no pinta bien las tablas… Y sigue sin sacar las preguntas de intent»), con commits en esta rama. Publicar no se ha pedido todavía.
 Objetivo: en `nein tui` la respuesta y lo que hacen las herramientas se leen con color como en Pi, el razonamiento se puede ocultar, las tablas se pintan alineadas, y el agente pregunta por el selector cualquier decisión que le quede pendiente, también al final de una investigación.
-Siguiente: T6.
+Siguiente: nada dentro de este encargo. Publicarlo está por decidir.
 
 ## Pedidos
 
@@ -29,10 +29,12 @@ Costuras de test: `go test ./internal/tui` (render con y sin color), `bun run te
 - [x] T3 · Tablas — `go test ./internal/tui -run MarkdownTables`: columnas alineadas con cabecera en negrita y regla, celdas que se parten a 44 columnas con regla entre filas, formato dentro de las celdas, tabla rodeada de texto, tabla a medio llegar y demasiadas columnas.
 - [x] T4 · Salida de las herramientas — `go test ./internal/tui -run "Unfolded|CtrlO"`: diff de una edición, fichero leído y escrito con resaltado, búsqueda con su ubicación, lo demás en el tono de siempre, sin color con su signo, salida larga cortada, y `ctrl+o` que despliega y pliega todos respetando el abierto a mano.
 - [x] T5 · Razonamiento — `go test ./internal/tui -run CtrlT` y `./cmd/n-ein -run HideThinking`: cada bloque en una línea pegada a los recibos, también el que llega estando oculto, y la preferencia guardada por canal.
-- [ ] T6 · Prueba en vivo, fotos y cierre. Blocked by: T1–T5.
+- [x] T6 · Prueba en vivo, fotos y cierre — un turno real con `gpt-6.2-sol` en `nein tui`: tabla alineada con celdas partidas, bloque de Go resaltado, `ctrl+o` con el fichero leído resaltado y `ctrl+t` con el razonamiento en una línea. Fotos en https://claude.ai/code/artifact/125a06e3-7ff5-4aa6-a813-54068e087801 (primera sección). `./scripts/check.sh` sobre `9defa37`: «checks locales: OK».
 
 ## Registro
 
-- 14 dic · petición: «Cosas con el uso que ya habian quedado mejor en Pi : ocultar y ver el pensamiento. Los outputs vienen todos en color plano, pi ya los sacaba mucho mejor con sus colores y mas faciles de leer gracias a esto. Ve reperando eso de momento»
-- 14 dic · añadido: «Tambien, no pinta bien las tablas cuando las saca. Y sigue sin sacar las preguntas de intent, por ejemplo en la ultima sesion me quedan cosas por decidir, y no las pregunto con un sistema de preguntas .»
-- 14 dic · visto en su sesión de `homelab`: la petición se clasificó como riesgo por «sesiones del gimnasio» (la regla lee «sesiones» como autenticación). Fuera de este encargo; avisar.
+- Peticiones del 14 de diciembre: «Cosas con el uso que ya habian quedado mejor en Pi : ocultar y ver el pensamiento. Los outputs vienen todos en color plano, pi ya los sacaba mucho mejor con sus colores y mas faciles de leer gracias a esto. Ve reperando eso de momento» y «Tambien, no pinta bien las tablas cuando las saca. Y sigue sin sacar las preguntas de intent, por ejemplo en la ultima sesion me quedan cosas por decidir, y no las pregunto con un sistema de preguntas .»
+- Resultado: los cuatro pedidos hechos. Commits: T1 `7a53d11`, T2 y T3 `42c1d01`, T4 y T5 `9defa37`.
+- Comprobación final: `./scripts/check.sh` sobre `9defa37`, «checks locales: OK».
+- Sin probar: las decisiones por selector con un modelo de Claude por el puente, que es la combinación que falló en la sesión de Samu; el login de Claude del canal de desarrollo ha caducado.
+- Pendiente fuera del encargo: la regla de riesgo del enrutador lee «sesiones» y «tabla» como autenticación y base de datos («sesiones del gimnasio», «en una tabla»), y manda esas peticiones a la clase de riesgo. Publicar esta rama está por decidir.
