@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "title": "TUI en Go",
+  "brief": "Cómo se vería una interfaz propia de n_ein en Go y Bubble Tea con Pi como motor por RPC, y cuánto se puede personalizar, antes de decidir construirla",
+  "artboards": [
+    {
+      "file": "01-columna.html",
+      "title": "A · Columna",
+      "tradeoff": "La más barata y la más parecida a Pi; el encargo y la sesión quedan en una línea y el resto detrás de una tecla"
+    },
+    {
+      "file": "02-puesto.html",
+      "title": "B · Puesto",
+      "tradeoff": "Encargo, cambios y sesión siempre a la vista; quita 40 columnas a la conversación y hay que mantener el carril al día"
+    },
+    {
+      "file": "03-tablero.html",
+      "title": "C · Tablero",
+      "tradeoff": "La más propia, con lista y detalle como el revisor; deja de parecer un chat y es la más cara de construir"
+    }
+  ],
+  "slug": "tui-go",
+  "acceptanceCurrent": false,
+  "chosen": "02-puesto.html",
+  "implementation": {
+    "file": "02-puesto.html",
+    "status": "implemented",
+    "note": "Implementada como nein tui en go/internal/tui sobre go/internal/engine (Pi por RPC). Es una interfaz de terminal: no tiene URL de vista previa."
+  },
+  "acceptance": {
+    "file": "02-puesto.html",
+    "note": "Observados por el agente el 11 de diciembre de 2026 en una terminal de tmux con color de 24 bits, durante un encargo real con nein/auto (gpt-6-sol) sobre un proyecto de prueba: TRABAJANDO a 120×34 (recibos, pala con tiempo, carril con encargo, cambios y sesión), CAMBIOS a 120×34 (diff real, fichero marcado en el carril, línea elegida) y ESTRECHO · COMANDO DESTRUCTIVO a 80×28 (carril plegado en una línea, panel de la guarda con «no ejecutar» primero). También: inicio, editor de varias líneas, lista de comandos, panel de modelos filtrado, @fichero, cola, rechazo, caída y reapertura, 36×12 y sin color. Diferencias con la maqueta: en una confirmación mueven las flechas, no j/k; las cuotas no aparecen porque Pi 1.7.0 no las entrega para Codex por WebSocket. No se ha mirado dentro de Herdr ni por SSH. Fotos: https://claude.ai/code/artifact/125a06e3-7ff5-4aa6-a813-54068e087801",
+    "recordedAt": "2026-12-11T09:39:55.596Z",
+    "code": null,
+    "artboard": "74f8ec3c492f5becffe64fd9c72db09d7f52858f53c64b7a741f9d4785b0e213",
+    "screenshot": "images/ab2e4a30-aca0-4348-a9de-6cdddb7123f3.png"
+  }
+}

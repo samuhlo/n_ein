@@ -15,7 +15,7 @@ El experimento de equipo se conserva desactivado: `N_EIN_TEAM=1` lo habilita exp
 ## Estado y continuidad
 
 - Rama del proyecto: consultar Git y el documento de trabajo de la rama en `docs/work/`; la conversación actual prevalece sobre propuestas anteriores.
-- Versión del checkout: consultar `VERSION`. Entrega actual: `0.10.0-alpha.1`, canal preview. [Notas de versión](releases/0.10.0-alpha.1.md). La versión personal instalada se comprueba en su `install.json`; publicar no la actualiza por sí solo.
+- Versión del checkout: consultar `VERSION`. Entrega actual: `0.11.0-alpha.1`, canal preview. [Notas de versión](releases/0.11.0-alpha.1.md). La versión personal instalada se comprueba en su `install.json`; publicar no la actualiza por sí solo.
 - Pi, Claude Code, el puente de Claude y CodeGraph se fijan en `runtime.json`, con sus lockfiles; el vigía de runtimes los sube cuando la matriz pasa. No asumir que los binarios globales coinciden.
 - Preferencias y ajustes personales viven fuera del paquete, en `~/.n_ein`. Mantener credenciales en su hogar nativo; no copiarlas desde el banco.
 - Cada encargo que no se puede retomar desde el diff tiene su documento en `docs/work/`, única guía de ese encargo; al cerrarse pasa a `docs/work/closed/`. Decisiones duraderas, glosario e instrucciones del proyecto aportan memoria selectiva.
@@ -28,7 +28,9 @@ El TODO legible con el modo de actividad y la rama, un documento por encargo, la
 
 ## Entrega actual
 
-`0.10.0-alpha.1` lleva p_reviewer a la terminal. Es una TUI en Go con las teclas del launcher, que habla con TypeScript por `n-ein-previewer serve --stdio` y se abre en una pestaña de Herdr. Con `a` escribe «aplica la revisión» en el panel del agente de origen, solo tras confirmar y con guardas. La web se retira ([decisión](01-decisiones.md#p_reviewer-en-la-terminal-3-de-diciembre)). El aviso de versión nueva dice qué programas cambian, de qué versión a cuál, y `n` enseña las novedades. Lleva los programas base de 0.9.0-alpha.7, que publicó el vigía. Publicación verificada (adjuntos, attestation y Pages) en su documento de `docs/work/closed/`.
+`0.11.0-alpha.1` trae la sesión propia, `nein tui`: una interfaz en Go y Bubble Tea que usa Pi sin interfaz como motor ([decisión](01-decisiones.md#interfaz-de-sesión-propia-en-go-con-pi-como-motor-11-de-diciembre)). Es una entrada adicional; `nein` sigue abriendo Pi y Claude, y la sesión es la misma en las tres. Su `/modelo` es el panel de modelos entero, `nein/auto` enruta a Sol 6.2 y la cuota de Codex vuelve a verse ([decisión](01-decisiones.md#sol-62-en-neinauto-y-panel-de-modelos-en-nein-tui-11-de-diciembre)). Lleva los programas base de 0.10.0-alpha.5, que publicó el vigía (Pi 1.9.0), y la licencia MIT. La publicación se sigue en su documento de `docs/work/`.
+
+`0.10.0-alpha.1` llevó p_reviewer a la terminal, con las teclas del launcher y en una pestaña de Herdr, y el aviso de versión nueva con las novedades de cada programa.
 
 `0.9.0-alpha.1` trajo a Pi las extensiones de Herdr y Moshi, el comando para volver a la sesión, `nein_ask` y una carpeta temporal por sesión, y en Claude apagó los conectores de claude.ai salvo Context7.
 

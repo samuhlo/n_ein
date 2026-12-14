@@ -139,7 +139,7 @@ Samu pidió el equilibrio que ve en Gentle Shell: Opus 5.5 high como cabeza pens
 - **Por fase, no por delegación.** Opus entra como modelo de la clase `abierto` (intent, diseño, decisiones) y la transición `start_implementation` ya existente lleva la obra entera a Sol o Luna en la misma sesión. Sin subagentes ni orquestador: el banco del 5 de octubre y el de Gentle (T24, 4 oct: 3,12 frente a 1,59 USD; Luna hizo 3 de 5 soluciones defectuosas) dan pérdida al delegar la obra en un modelo más barato.
 - **Opción, no valor por defecto**, hasta que el ensayo y 2-3 encargos reales lo confirmen.
 - **Proveedor `pi-claude-bridge`** (MIT), como hace Gentle: lanza el Claude Code oficial con el Agent SDK y gasta la cuota de la suscripción. Si no supera el ensayo, la alternativa sin dependencia es pensar en `nein claude` y relevar con `to-pi`.
-- **Entran también** medidores de cuota de las dos suscripciones en Pi, guarda de comandos destructivos y la regla de preservar el comportamiento que comparte el código tocado. Quedan fuera el aviso de tamaño de rama, los perfiles con pin por repositorio y la delegación por ratio de precio.
+- **Entran también** medidores de cuota de las dos suscripciones en Pi, guarda de comandos destructivos y la regla de preservar el comportamiento que comparte el código tocado. Quedan fuera el aviso de tamaño de rama, los perfiles con pin por repositorio y la delegación por ratio de precio. Desde el 11 de diciembre la de Codex se lee también del evento `codex.rate_limits` del flujo: con Pi 1.7.0 Codex responde por WebSocket y esa respuesta no trae cabeceras (comprobado con un turno real).
 - Un fallo o una cuota agotada del modelo pensante se informa con la salida (`[sol high]`, `/nein:models`); nunca se cambia de modelo en silencio.
 
 Tras la aceptación en vivo con el puente instalado, Samu declinó el revisor y pidió «saca nueva versión»: autoriza preparar 0.6.0-alpha.1, integrarla en main con su PR, crear el tag y publicar la preview. La instalación personal sigue fuera de alcance.
@@ -190,6 +190,37 @@ Samu trabaja casi siempre por SSH en el Mac mini, dentro de Herdr, y la web del 
 - **`a` devuelve la selección al agente** que pidió abrir el revisor: tras confirmar, escribe «aplica la revisión» en su panel, solo si sigue habiendo un agente, libre y en el mismo repositorio. Si no, lo explica y copia la frase.
 
 Detalle en la [guía](guia.md) y en [su encargo](work/closed/2026-12-03-revisor-terminal.md).
+
+### Interfaz de sesión propia en Go, con Pi como motor (11 de diciembre)
+
+Samu preguntó el 10 de diciembre si merecía la pena un harness propio «totalmente controlado por mi», en Rust o Go. Tras la [investigación](investigacion/2026-12-10-pi-bajo-tui-go.md) eligió empezar por la interfaz: «lo hariamso con Go y bubble tea, y dejariamos una interfaz chula acorde con nein», con Pi por debajo «como primera aproximacion», sin quitar Pi ni Claude: «este seria como el main agent, y los otros estan ahi para quien los prefiera». De las [tres maquetas](design/tui-go/) eligió la B el 11 de diciembre. Decisiones:
+
+- **Go pinta y recoge teclas; Pi sigue siendo el motor.** `nein tui` arranca `pi --mode rpc` con el lanzador y el paquete de n_ein sin cambios: bucle, sesiones, modelos, herramientas y extensiones son los de Pi. Solo se usa su RPC público. Descartado por ahora: un motor propio, que es otro proyecto.
+- **El motor queda tras una interfaz de Go** (`go/internal/engine`): órdenes hacia dentro, eventos hacia fuera. Es la costura que dejaría cambiar de motor sin rehacer la interfaz. Lo que Pi emite y no se entiende se cuenta y se ignora, porque Pi publica una versión por semana.
+- **Sin canal de dominio propio.** El carril lee el documento de trabajo y Git del disco, y el modelo, el contexto y las cuotas del RPC estándar y de los estados que ya publican las extensiones. Un método propio se añadiría solo cuando un panel no pudiera vivir sin él.
+- **Lo seguro por defecto en cada pregunta.** Las preguntas de las extensiones son paneles propios; cancelar, el plazo vencido, un método desconocido, interrumpir o salir equivalen a «no». Nada se ejecuta sin que alguien lo elija.
+- **Entrada adicional, no la de por defecto.** `nein` sigue abriendo Pi y Claude; la sesión es la misma, así que se continúa indistintamente en una u otra interfaz. Cambiar la entrada por defecto es otra decisión, cuando esta se haya usado en encargos reales.
+- **Bubbles v2 solo para el editor** (`textarea`), aprobado el 11 de diciembre: grafemas, anchos dobles, pegado y cursor real son donde un editor hecho a mano acumula fallos. El resto se pinta a mano con el estilo de n_ein.
+- **Una confirmación no se contesta con lo que se venía escribiendo.** Como el editor admite escribir mientras ein trabaja, una pregunta de Pi ignora las teclas de sus primeros 0,6 s y, si es una confirmación, solo la mueven las flechas (la maqueta decía `j/k`): una «j» y un `enter` en vuelo no pueden elegir «ejecutar». `esc` responde lo seguro al momento.
+- **El relevo a Claude lo abre quien tiene la terminal.** `bin/n-ein-dev`, con `N_EIN_HANDOFF_OUT` definido, entrega destino y resumen en ese fichero y termina sin abrir Claude; la variable no pasa a Pi ni a lo que Pi lance. La interfaz sale y el launcher ejecuta `bin/n-ein-claude-dev --handoff`. Sin la variable, el lanzador se comporta como antes.
+- **El contrato con Pi es una sesión grabada.** `go/internal/engine/testdata/session.rpc` sale de Pi real con un proveedor de prueba y fija también lo que envía el cliente; se vuelve a grabar al subir Pi (`go test ./internal/engine -run RealPiRuns -update`).
+
+Detalle en la [guía](guia.md#sesión-propia), en [su encargo](work/closed/2026-12-11-tui-go.md) y en las [fotos de un encargo real](https://claude.ai/code/artifact/125a06e3-7ff5-4aa6-a813-54068e087801).
+
+### Sol 6.2 en `nein/auto` y panel de modelos en `nein tui` (11 de diciembre)
+
+Samu pidió actualizar el modelo de `nein/auto` («ya salio hasta 6.2 sol, creo que lo mejoraria») y «un mejor selector de modelos si este no va bien».
+
+- **Ordinario, riesgo y abierto pasan a `openai-codex/gpt-6.2-sol`**, con el mismo esfuerzo que tenían (medium, high, high). Es el sucesor de Sol al mismo precio y Pi 1.7.0 ya lo usa como modelo por defecto de Codex. Mecánico sigue en `gpt-6-luna`: el catálogo no trae una Luna posterior.
+- **Sin banco propio.** El reparto por clases sigue saliendo del [banco del 5 de octubre](../evals/results/2026-10-05-modelos-de-trabajo.md), medido con Sol 6; que Sol 6.2 rinda igual o mejor en esos encargos es una suposición, comprobada solo con un turno real que respondió.
+- **`nein/auto` sigue declarando 272K de contexto**, aunque Sol 6.2 admite 500K: Luna tiene 272K y por encima de esa cifra el precio de Sol se duplica.
+- El revisor conserva su modelo fijo (`gpt-6.1-sol`), que es con el que se calibró.
+- Los ajustes guardados en `models.json` siguen mandando sobre el paquete: una instalación que fijó sus clases no cambia sola.
+- **El `/modelo` de `nein tui` pasa a ser el panel de modelos entero.** El anterior eran dos listas que solo cambiaban el modelo de la sesión; la tabla de `nein/auto` no se podía tocar sin salir a la TUI de Pi, porque su panel no cruza por RPC. Ahora es la misma tabla que `/nein:models` más la fila de la sesión, y nada se aplica ni se escribe hasta guardar.
+- **Go escribe `models.json` directamente**, con las reglas de `pi-package/models.ts`, en vez de pedírselo a Pi con un comando. El launcher ya lo leía en Go; así guardar no depende de que el motor siga vivo ni hay que esperar un aviso para saber si se guardó. El precio son dos escritores del mismo fichero: un ejemplo compartido por los tests de los dos lados (`tests/fixtures/models-settings.json`) fija el formato, y Go conserva los usos y las claves que no conoce.
+- **El esfuerzo solo recorre los niveles que el modelo admite**, con la regla de Pi. Un nivel que Pi recortaría al usarlo no se ofrece.
+
+Detalle en la [guía](guia.md#sesión-propia) y en [su encargo](work/closed/2026-12-11-modelos-cuotas.md).
 
 ## Recomendaciones de diseño, revisables
 

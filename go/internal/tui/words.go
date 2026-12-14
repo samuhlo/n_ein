@@ -1,0 +1,314 @@
+package tui
+
+import "fmt"
+
+// =============================================================================
+// [UI] PALABRAS DE LA SESIÓN
+// Español e inglés según lang.json, como el revisor. Los verbos de los recibos
+// son los de pi-package/extensions/receipts.ts.
+// =============================================================================
+
+type words struct {
+	session                                                              string
+	invite                                                               string
+	keysIdle, keysWorking, keysGone, keysQuit                            string
+	thinking, writing, running, stopping                                 string
+	closing                                                              string
+	interrupted                                                          string
+	stops                                                                string
+	rejected                                                             func(string) string
+	gone                                                                 string
+	decision, no, yes                                                    string
+	dontRun, dontRunNote, run, runNote                                   string
+	keysChoose, keysGuard, keysAnswer, keysConfirm, noMatches            string
+	keysEditor, expired                                                  string
+	position                                                             func(int, int) string
+	keysFocus, tabHint                                                   string
+	keysQueue, keysSlash, keysFile                                       string
+	redirect, queued                                                     string
+	cmdNew, cmdNewNote, cmdCompact, cmdCompactNote, cmdQuit, cmdQuitNote string
+	newRefused, busyFirst                                                string
+	railJob, railChanges, railSession                                    string
+	railModel, railBranch, railContext                                   string
+	railNoJob, railNoChanges, railKey                                    string
+	others                                                               func(int) string
+	changesTitle, keysChanges, changesHint                               string
+	changed                                                              func(int) string
+	cmdModel, cmdModelNote, current                                      string
+	modelsTitle, modelsHeading, pickHeading                              string
+	colUse, colModel, colEffort, colOrigin                               string
+	originNow, originPackage, originSaved, originClaude                  string
+	claudeModel, effortDefault, effortShort                              string
+	claudeDefault, packageValue                                          string
+	keysModels, keysPick, filterHint, unsaved, sessionShort              string
+	// modelRows y modelHints van por fila del panel; modelWhen, por cuándo vale lo guardado.
+	modelRows, modelHints, modelWhen            map[string]string
+	pickFor, customModel, modelsBroken          func(string) string
+	modelSaved, answering                       func(string, string, string) string
+	modelSet                                    func(string, string) string
+	logIn, keysReopen                           string
+	tooSmall                                    string
+	retrying, compacting                        string
+	retry                                       func(int, int, string, string) string
+	exhausted, compactFailed                    func(string) string
+	compacted                                   func(string, string) string
+	compactAborted                              string
+	more                                        func(int) string
+	below                                       func(int) string
+	symbols, files, answers                     func(int) string
+	loaded, truncated, noIndex                  string
+	nextRequest, riskNext, manualKept, noChange string
+	noAnswer, handoffWhen, notReady             string
+	verbs                                       map[string]string
+	lines, results                              func(int) string
+	noOutput, noResults, failed, done           string
+	edited, notRun                              string
+	exitCode                                    func(string) string
+	seconds                                     func(int) string
+}
+
+func plural(count int, one, many string) string {
+	if count == 1 {
+		return fmt.Sprintf("%d %s", count, one)
+	}
+	return fmt.Sprintf("%d %s", count, many)
+}
+
+var spanish = words{
+	session:  "sesión",
+	invite:   "cuéntame qué necesitas",
+	keysIdle: "enter envía", keysQuit: "ctrl+c salir", keysWorking: "esc interrumpe", keysGone: "cualquier tecla sale",
+	thinking: "pensando", writing: "escribiendo", running: "ejecutando", stopping: "interrumpiendo",
+	closing:     "cerrando la sesión…",
+	interrupted: "interrumpido",
+	stops:       "esc interrumpe",
+	rejected:    func(reason string) string { return "Pi no aceptó el encargo: " + reason },
+	gone:        "Pi se cerró",
+	decision:    "DECISIÓN", no: "no", yes: "sí",
+	dontRun: "no ejecutar", dontRunNote: "ein busca otra forma", run: "ejecutar", runNote: "solo esta vez",
+	keysChoose: "j/k mover · enter elegir · esc cancelar", keysGuard: "↑↓ mover · enter elegir · esc no ejecutar", keysConfirm: "↑↓ mover · enter elegir · esc cancelar",
+	noMatches:  "sin coincidencias",
+	keysAnswer: "enter responde · esc cancelar",
+	keysEditor: "ctrl+s guarda · enter salto de línea · esc cancelar",
+	expired:    "sin respuesta a tiempo",
+	position:   func(index, total int) string { return fmt.Sprintf("%d de %d", index, total) },
+	keysFocus:  "j/k recibo · enter despliega · tab vuelve", tabHint: "tab recibos",
+	keysQueue: "enter encola", keysSlash: "↑↓ elegir · tab completa · enter ejecuta · esc cierra",
+	keysFile: "↑↓ elegir · tab o enter completa · esc cierra",
+	redirect: "escribe para redirigir a ein · enter lo encola", queued: "en cola",
+	cmdNew: "nuevo", cmdNewNote: "empieza una conversación nueva",
+	cmdCompact: "compactar", cmdCompactNote: "resume la conversación para liberar contexto",
+	cmdQuit: "salir", cmdQuitNote: "cierra la sesión",
+	newRefused: "una extensión impidió empezar una sesión nueva", busyFirst: "ein está trabajando: interrumpe antes con esc",
+	railJob: "ENCARGO", railChanges: "CAMBIOS", railSession: "SESIÓN",
+	railModel: "modelo", railBranch: "rama", railContext: "contexto",
+	railNoJob: "sin documento de trabajo", railNoChanges: "sin cambios", railKey: "ctrl+b carril",
+	others:       func(n int) string { return fmt.Sprintf("… %d más", n) },
+	changesTitle: "cambios", keysChanges: "j/k fichero · ↑↓ línea · enter abre en $EDITOR · c comenta la línea · esc conversación",
+	changesHint: "la conversación sigue debajo · esc vuelve a ella",
+	changed:     func(n int) string { return plural(n, "cambio", "cambios") },
+	cmdModel:    "modelo", cmdModelNote: "modelos de la sesión y de cada clase", current: "actual",
+	modelsTitle: "modelos", modelsHeading: "MODELOS", pickHeading: "MODELO",
+	colUse: "uso", colModel: "modelo", colEffort: "esfuerzo", colOrigin: "origen",
+	originNow: "ahora", originPackage: "paquete", originSaved: "ajuste", originClaude: "claude",
+	claudeModel: "el de Claude Code", effortDefault: "por defecto", effortShort: "defecto",
+	claudeDefault: "esfuerzo por defecto", packageValue: "valor del paquete",
+	keysModels: "↑↓ mover · enter modelo · e esfuerzo · r restablece · s guarda · esc cierra",
+	keysPick:   "↑↓ mover · enter elige · esc vuelve", filterHint: "escribe para filtrar",
+	unsaved: "cambios sin guardar · s guarda · esc otra vez los descarta", sessionShort: "cambia al guardar, solo aquí",
+	modelRows: map[string]string{
+		rowSession: "sesión", "principal": "principal", "mecanico": "mecánico", "ordinario": "ordinario",
+		"riesgo": "riesgo", "abierto": "abierto", rowClaude: "claude",
+	},
+	modelHints: map[string]string{
+		rowSession:  "el modelo de esta conversación · cambia al guardar y no se guarda para otras",
+		"principal": "el modelo con el que se abre una sesión · vale al abrir la siguiente",
+		"mecanico":  "documentación, textos y estilos, sin lógica · vale desde el próximo encargo",
+		"ordinario": "comportamiento acotado, el encargo normal · vale desde el próximo encargo",
+		"riesgo":    "datos, permisos, contratos y despliegue · vale desde el próximo encargo",
+		"abierto":   "diseño y decisiones sin cerrar · vale desde el próximo encargo",
+		rowClaude:   "solo esfuerzo: el modelo es el de Claude Code · vale al abrir Claude",
+	},
+	modelWhen:    map[string]string{"principal": "al abrir la próxima sesión", "clase": "desde el próximo encargo", rowClaude: "al abrir Claude"},
+	pickFor:      func(use string) string { return "para " + use },
+	customModel:  func(id string) string { return "usar " + id + " tal cual" },
+	modelsBroken: func(reason string) string { return "los ajustes guardados no se pueden editar aquí: " + reason },
+	modelSaved:   func(use, value, when string) string { return use + ": " + value + " · " + when },
+	answering: func(model, level, class string) string {
+		text := "ahora responde " + model
+		if level != "" {
+			text += " · " + level
+		}
+		if class != "" {
+			text += " (" + class + ")"
+		}
+		return text
+	},
+	modelSet: func(model, level string) string {
+		if level == "" {
+			return "modelo: " + model
+		}
+		return "modelo: " + model + " · " + level
+	},
+	logIn:      "sin credenciales: inicia sesión con nein-setup o desde la TUI de Pi",
+	keysReopen: "r reabre la sesión · otra tecla sale",
+	tooSmall:   "terminal demasiado pequeña",
+	retrying:   "reintentando", compacting: "compactando el contexto",
+	retry: func(attempt, limit int, wait, reason string) string {
+		return fmt.Sprintf("reintento %d de %d en %s: %s", attempt, limit, wait, reason)
+	},
+	exhausted:     func(reason string) string { return "reintentos agotados: " + reason },
+	compactFailed: func(reason string) string { return "no se pudo compactar: " + reason },
+	compacted: func(before, after string) string {
+		return "contexto compactado: " + before + " → " + after + " tokens"
+	},
+	compactAborted: "compactación cancelada",
+	more:           func(n int) string { return "… " + plural(n, "línea más", "líneas más") },
+	below:          func(n int) string { return fmt.Sprintf("↓ %d", n) },
+	symbols:        func(n int) string { return plural(n, "símbolo", "símbolos") },
+	files:          func(n int) string { return plural(n, "archivo", "archivos") },
+	answers:        func(n int) string { return plural(n, "respuesta", "respuestas") },
+	loaded:         "cargada", truncated: "recortado", noIndex: "índice no disponible",
+	nextRequest: "desde la próxima petición", riskNext: "riesgo desde la próxima petición",
+	manualKept: "modelo manual: se mantiene", noChange: "sin cambio",
+	noAnswer: "sin respuesta", handoffWhen: "al terminar esta respuesta", notReady: "no preparado",
+	verbs: map[string]string{
+		"read": "lee", "bash": "ejecuta", "edit": "edita", "write": "escribe", "grep": "busca",
+		"find": "localiza", "ls": "lista", "codegraph_explore": "explora",
+		"nein_set_task": "encargo", "nein_escalate": "escala", "nein_ask": "pregunta", "nein_handoff": "relevo",
+		"nein_job": "proceso", "nein_work": "trabajo", "nein_team": "equipo",
+	},
+	lines:    func(n int) string { return plural(n, "línea", "líneas") },
+	results:  func(n int) string { return plural(n, "resultado", "resultados") },
+	noOutput: "sin salida", noResults: "sin resultados", failed: "falló", done: "hecho",
+	edited: "editado", notRun: "no ejecutado",
+	exitCode: func(code string) string { return "salió con código " + code },
+	seconds: func(total int) string {
+		if total < 60 {
+			return fmt.Sprintf("%d s", total)
+		}
+		return fmt.Sprintf("%d min %d s", total/60, total%60)
+	},
+}
+
+var english = words{
+	session:  "session",
+	invite:   "tell me what you need",
+	keysIdle: "enter sends", keysQuit: "ctrl+c quit", keysWorking: "esc interrupts", keysGone: "any key quits",
+	thinking: "thinking", writing: "writing", running: "running", stopping: "interrupting",
+	closing:     "closing the session…",
+	interrupted: "interrupted",
+	stops:       "esc interrupts",
+	rejected:    func(reason string) string { return "Pi did not accept the request: " + reason },
+	gone:        "Pi exited",
+	decision:    "DECISION", no: "no", yes: "yes",
+	dontRun: "do not run", dontRunNote: "ein finds another way", run: "run", runNote: "just this once",
+	keysChoose: "j/k move · enter choose · esc cancel", keysGuard: "↑↓ move · enter choose · esc do not run", keysConfirm: "↑↓ move · enter choose · esc cancel",
+	noMatches:  "no matches",
+	keysAnswer: "enter answers · esc cancel",
+	keysEditor: "ctrl+s saves · enter new line · esc cancel",
+	expired:    "no answer in time",
+	position:   func(index, total int) string { return fmt.Sprintf("%d of %d", index, total) },
+	keysFocus:  "j/k receipt · enter unfolds · tab back", tabHint: "tab receipts",
+	keysQueue: "enter queues", keysSlash: "↑↓ choose · tab completes · enter runs · esc closes",
+	keysFile: "↑↓ choose · tab or enter completes · esc closes",
+	redirect: "type to redirect ein · enter queues it", queued: "queued",
+	cmdNew: "new", cmdNewNote: "starts a new conversation",
+	cmdCompact: "compact", cmdCompactNote: "summarises the conversation to free context",
+	cmdQuit: "quit", cmdQuitNote: "closes the session",
+	newRefused: "an extension refused to start a new session", busyFirst: "ein is working: interrupt first with esc",
+	railJob: "JOB", railChanges: "CHANGES", railSession: "SESSION",
+	railModel: "model", railBranch: "branch", railContext: "context",
+	railNoJob: "no work document", railNoChanges: "no changes", railKey: "ctrl+b rail",
+	others:       func(n int) string { return fmt.Sprintf("… %d more", n) },
+	changesTitle: "changes", keysChanges: "j/k file · ↑↓ line · enter opens $EDITOR · c comments the line · esc conversation",
+	changesHint: "the conversation continues below · esc returns to it",
+	changed:     func(n int) string { return plural(n, "change", "changes") },
+	cmdModel:    "model", cmdModelNote: "models for this session and each job class", current: "current",
+	modelsTitle: "models", modelsHeading: "MODELS", pickHeading: "MODEL",
+	colUse: "use", colModel: "model", colEffort: "effort", colOrigin: "source",
+	originNow: "now", originPackage: "package", originSaved: "setting", originClaude: "claude",
+	claudeModel: "Claude Code's own", effortDefault: "default", effortShort: "default",
+	claudeDefault: "default effort", packageValue: "package value",
+	keysModels: "↑↓ move · enter model · e effort · r reset · s save · esc close",
+	keysPick:   "↑↓ move · enter choose · esc back", filterHint: "type to filter",
+	unsaved: "unsaved changes · s saves · esc again discards them", sessionShort: "changes on save, here only",
+	modelRows: map[string]string{
+		rowSession: "session", "principal": "main", "mecanico": "mechanical", "ordinario": "ordinary",
+		"riesgo": "risk", "abierto": "open", rowClaude: "claude",
+	},
+	modelHints: map[string]string{
+		rowSession:  "the model for this conversation · changes on save, not kept for others",
+		"principal": "the model a session opens with · applies when the next one opens",
+		"mecanico":  "docs, copy and styles, no logic · applies from the next job",
+		"ordinario": "bounded behaviour, the normal job · applies from the next job",
+		"riesgo":    "data, permissions, contracts and deployment · applies from the next job",
+		"abierto":   "design and open decisions · applies from the next job",
+		rowClaude:   "effort only: the model is Claude Code's own · applies when Claude opens",
+	},
+	modelWhen:    map[string]string{"principal": "when the next session opens", "clase": "from the next job", rowClaude: "when Claude opens"},
+	pickFor:      func(use string) string { return "for " + use },
+	customModel:  func(id string) string { return "use " + id + " as typed" },
+	modelsBroken: func(reason string) string { return "the saved settings cannot be edited here: " + reason },
+	modelSaved:   func(use, value, when string) string { return use + ": " + value + " · " + when },
+	answering: func(model, level, class string) string {
+		text := "now answering: " + model
+		if level != "" {
+			text += " · " + level
+		}
+		if class != "" {
+			text += " (" + class + ")"
+		}
+		return text
+	},
+	modelSet: func(model, level string) string {
+		if level == "" {
+			return "model: " + model
+		}
+		return "model: " + model + " · " + level
+	},
+	logIn:      "no credentials: log in with nein-setup or from Pi's own TUI",
+	keysReopen: "r reopens the session · any other key quits",
+	tooSmall:   "terminal too small",
+	retrying:   "retrying", compacting: "compacting the context",
+	retry: func(attempt, limit int, wait, reason string) string {
+		return fmt.Sprintf("retry %d of %d in %s: %s", attempt, limit, wait, reason)
+	},
+	exhausted:      func(reason string) string { return "retries exhausted: " + reason },
+	compactFailed:  func(reason string) string { return "could not compact: " + reason },
+	compacted:      func(before, after string) string { return "context compacted: " + before + " → " + after + " tokens" },
+	compactAborted: "compaction cancelled",
+	more:           func(n int) string { return "… " + plural(n, "more line", "more lines") },
+	below:          func(n int) string { return fmt.Sprintf("↓ %d", n) },
+	symbols:        func(n int) string { return plural(n, "symbol", "symbols") },
+	files:          func(n int) string { return plural(n, "file", "files") },
+	answers:        func(n int) string { return plural(n, "answer", "answers") },
+	loaded:         "loaded", truncated: "truncated", noIndex: "index unavailable",
+	nextRequest: "from the next request", riskNext: "risk from the next request",
+	manualKept: "manual model: kept", noChange: "no change",
+	noAnswer: "no answer", handoffWhen: "when this reply ends", notReady: "not prepared",
+	verbs: map[string]string{
+		"read": "reads", "bash": "runs", "edit": "edits", "write": "writes", "grep": "searches",
+		"find": "finds", "ls": "lists", "codegraph_explore": "explores",
+		"nein_set_task": "task", "nein_escalate": "escalates", "nein_ask": "asks", "nein_handoff": "handoff",
+		"nein_job": "job", "nein_work": "work", "nein_team": "team",
+	},
+	lines:    func(n int) string { return plural(n, "line", "lines") },
+	results:  func(n int) string { return plural(n, "result", "results") },
+	noOutput: "no output", noResults: "no results", failed: "failed", done: "done",
+	edited: "edited", notRun: "not run",
+	exitCode: func(code string) string { return "exited with code " + code },
+	seconds: func(total int) string {
+		if total < 60 {
+			return fmt.Sprintf("%d s", total)
+		}
+		return fmt.Sprintf("%d min %d s", total/60, total%60)
+	},
+}
+
+func wordsFor(lang string) words {
+	if lang == "en" {
+		return english
+	}
+	return spanish
+}

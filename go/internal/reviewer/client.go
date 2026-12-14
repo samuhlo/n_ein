@@ -9,7 +9,6 @@ package reviewer
 
 import (
 	"bufio"
-	"bytes"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -17,6 +16,9 @@ import (
 	"os/exec"
 	"strings"
 	"sync"
+
+	"n_ein/internal/tail"
+	"n_ein/internal/termtext"
 )
 
 // Client es lo que la TUI necesita del revisor; los tests lo sustituyen por un doble.
@@ -35,7 +37,7 @@ type Process struct {
 	cmd    *exec.Cmd
 	in     io.WriteCloser
 	out    *bufio.Reader
-	stderr *tailBuffer
+	stderr *tail.Buffer
 	mu     sync.Mutex
 	next   int
 	broken error
@@ -51,7 +53,7 @@ func Start(cmd *exec.Cmd) (*Process, error) {
 	if err != nil {
 		return nil, err
 	}
-	stderr := &tailBuffer{limit: 4096}
+	stderr := &tail.Buffer{Limit: 4096}
 	cmd.Stderr = stderr
 	if err := cmd.Start(); err != nil {
 		return nil, err
@@ -139,7 +141,7 @@ func (p *Process) Find(project, chain string) (Found, error) {
 	}
 	var found Found
 	err := p.call("find", fields, &found)
-	found.Name = cleanText(found.Name)
+	found.Name = termtext.Clean(found.Name)
 	return found, err
 }
 
@@ -171,7 +173,7 @@ func (p *Process) Progress(run string) (Progress, error) {
 	var progress Progress
 	err := p.call("progress", map[string]any{"run": run}, &progress)
 	if progress.Activity != nil {
-		*progress.Activity = cleanText(*progress.Activity)
+		*progress.Activity = termtext.Clean(*progress.Activity)
 	}
 	return progress, err
 }
@@ -186,27 +188,4 @@ func (p *Process) Close() error {
 	p.broken = errors.New("el revisor ya está cerrado")
 	_ = p.in.Close()
 	return p.cmd.Wait()
-}
-
-// tailBuffer guarda solo el final de stderr: basta para explicar una caída.
-type tailBuffer struct {
-	mu    sync.Mutex
-	data  bytes.Buffer
-	limit int
-}
-
-func (b *tailBuffer) Write(chunk []byte) (int, error) {
-	b.mu.Lock()
-	defer b.mu.Unlock()
-	b.data.Write(chunk)
-	if extra := b.data.Len() - b.limit; extra > 0 {
-		b.data.Next(extra)
-	}
-	return len(chunk), nil
-}
-
-func (b *tailBuffer) String() string {
-	b.mu.Lock()
-	defer b.mu.Unlock()
-	return b.data.String()
 }

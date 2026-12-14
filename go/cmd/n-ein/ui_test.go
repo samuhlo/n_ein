@@ -84,6 +84,7 @@ func homeState() appState {
 		{"Pi", "", "p", "pi"},
 		{"Claude Code", "", "c", "claude"},
 		{"Codex", "sin adaptador", "", ""},
+		{"Sesión propia", "sobre Pi", "t", "tui"},
 		{"Elegir una sesión", "2 recientes", "s", "view:2"},
 	}
 	rows := make([]row, len(menu))
@@ -100,6 +101,10 @@ func TestHomeOffersRuntimesAndShortcuts(t *testing.T) {
 	updated, _ := m.Update(key('c', "c"))
 	if got := updated.(uiModel).launch; got != "claude" {
 		t.Fatalf("c no lanza Claude: %q", got)
+	}
+	updated, _ = m.Update(key('t', "t"))
+	if got := updated.(uiModel).launch; got != "tui" {
+		t.Fatalf("t no lanza la sesión propia: %q", got)
 	}
 	updated, _ = m.Update(key('s', "s"))
 	if got := updated.(uiModel); got.view != 2 || got.launch != "" {

@@ -18,6 +18,7 @@ import (
 	tea "charm.land/bubbletea/v2"
 
 	"n_ein/internal/brand"
+	"n_ein/internal/termtext"
 )
 
 const (
@@ -534,7 +535,7 @@ func (m Model) Update(message tea.Msg) (tea.Model, tea.Cmd) {
 		return m, nil
 	case tea.PasteMsg:
 		if m.input != nil {
-			m.input.text = limitRunes(m.input.text+strings.ReplaceAll(cleanText(msg.Content), "\n", " "), reasonLimit)
+			m.input.text = limitRunes(m.input.text+strings.ReplaceAll(termtext.Clean(msg.Content), "\n", " "), reasonLimit)
 		}
 		return m, nil
 	case tea.KeyPressMsg:
@@ -612,7 +613,7 @@ func (m Model) key(key tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 			m.filter = dropLast(m.filter)
 		default:
 			if key.Text != "" {
-				m.filter += cleanText(key.Text)
+				m.filter += termtext.Clean(key.Text)
 			}
 		}
 		m.cursor[m.tab] = 0
@@ -907,7 +908,7 @@ func (m Model) editReason(key tea.KeyPressMsg, value string) (tea.Model, tea.Cmd
 		m.input.text = ""
 	default:
 		if key.Text != "" {
-			m.input.text = limitRunes(m.input.text+cleanText(key.Text), reasonLimit)
+			m.input.text = limitRunes(m.input.text+termtext.Clean(key.Text), reasonLimit)
 		}
 	}
 	return m, nil

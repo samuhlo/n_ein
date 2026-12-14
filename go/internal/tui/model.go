@@ -1,0 +1,771 @@
+// Package tui es la interfaz de sesión de n_ein: pinta una conversación con Pi como motor.
+package tui
+
+// =============================================================================
+// [UI] MODELO DE LA SESIÓN
+// La conversación es una lista de entradas (lo que escribe el usuario, texto y
+// razonamiento del modelo, recibos de herramientas y avisos) que crece con los
+// eventos del motor. El modelo no habla con Pi: da órdenes al motor fuera del
+// bucle que pinta y recibe sus eventos de uno en uno.
+// =============================================================================
+
+import (
+	"fmt"
+	"image/color"
+	"path/filepath"
+	"strings"
+	"time"
+
+	"charm.land/bubbles/v2/textarea"
+	tea "charm.land/bubbletea/v2"
+
+	"n_ein/internal/brand"
+	"n_ein/internal/difftext"
+	"n_ein/internal/engine"
+	"n_ein/internal/termtext"
+)
+
+const inputLimit = 8000
+
+type Options struct {
+	Project string
+	// Package es la raíz del paquete de n_ein: de su runtime.json salen los modelos de partida.
+	// Vacío, el panel de modelos solo ofrece el de la sesión.
+	Package string
+	Channel string
+	Lang    string
+	// Reopen arranca otro motor sobre la sesión guardada, para cuando Pi se cae; nil si no se puede.
+	Reopen func() (engine.Engine, error)
+	// Handoff dice si Pi se cerró para relevar a Claude y con qué resumen; nil si no hay relevo.
+	Handoff func() (string, bool)
+}
+
+type entryKind int
+
+const (
+	userEntry entryKind = iota
+	textEntry
+	thinkingEntry
+	toolEntry
+	noteEntry
+)
+
+// entry es una pieza de la conversación.
+type entry struct {
+	kind entryKind
+	text string
+	// Texto y razonamiento: a qué mensaje y bloque pertenecen, para completarlos por trozos.
+	message, block int
+	// Recibo. open lo enseña desplegado, con su salida debajo.
+	id, tool          string
+	args, details     map[string]any
+	done, failed, ran bool
+	output            string
+	open              bool
+	// rev cambia con cada modificación: es lo que invalida las líneas ya pintadas.
+	rev int
+	// Aviso: «info», «warning» o «error».
+	level string
+}
+
+type phase int
+
+const (
+	idle phase = iota
+	thinking
+	writing
+	running
+	retrying
+)
+
+// painted guarda las líneas ya compuestas de cada entrada, para no recomponer toda la
+// conversación en cada fotograma.
+type painted struct {
+	entries map[int]paintedEntry
+}
+
+type paintedEntry struct {
+	rev, width int
+	lines      []string
+}
+
+type Model struct {
+	engine  engine.Engine
+	options Options
+	w       words
+	p       brand.Painter
+	now     func() time.Time
+	tick    time.Duration
+	width   int
+	height  int
+
+	entries []entry
+	message int
+	tools   map[string]int
+	status  map[string]string
+	editor  textarea.Model
+	// history es lo ya enviado; recall, por dónde va quien lo recorre, y draft, lo que escribía.
+	history []string
+	recall  int
+	draft   string
+	// queue es lo que espera en Pi a entrar en el turno; sent, lo encolado desde aquí, tal
+	// como se escribió, y echo, cuántos encargos propios faltan por volver de Pi.
+	queue []string
+	sent  []string
+	echo  int
+	// menu es la lista que completa lo que se escribe; dismissed, el texto con el que se cerró.
+	commands  []engine.Command
+	menu      *menu
+	dismissed string
+	files     func() []string
+	fileList  []string
+	filesAt   time.Time
+	// rail es la última medida del carril; inspect la toma en los tests (nil mide de verdad), y
+	// route es lo que eligió el enrutador.
+	rail       survey
+	inspect    func() survey
+	route      engine.Route
+	railHidden bool
+	surveying  bool
+	stale      bool
+	// models es el panel de modelos mientras está abierto.
+	models *modelsView
+	// changes abre la vista de cambios sobre el fichero picked; line es la fila del cursor.
+	changes  bool
+	picked   int
+	diffPath string
+	diffRows []difftext.Row
+	diffTop  int
+	line     int
+	diff     func(path string) []difftext.Row
+	// asks son las preguntas abiertas; la primera es la que se ve.
+	asks []ask
+	// scroll son las líneas que quedan por debajo de lo que se ve: cero sigue el final.
+	scroll int
+	// focus lleva las teclas a los recibos; selected es la entrada del elegido.
+	focus    bool
+	selected int
+	painted  *painted
+
+	phase      phase
+	since      time.Time
+	stopping   bool
+	compacting bool
+	ticking    bool
+	closing    bool
+	// gone guarda la causa cuando Pi termina sin que se le pida.
+	gone      error
+	exited    bool
+	reopening bool
+	// handoff es el resumen con el que Pi pidió el relevo a Claude al cerrarse.
+	handoff string
+}
+
+func New(session engine.Engine, options Options, painter brand.Painter) Model {
+	m := Model{
+		engine: session, options: options, w: wordsFor(options.Lang), p: painter,
+		now: time.Now, tick: 80 * time.Millisecond, tools: map[string]int{}, status: map[string]string{},
+		painted: &painted{entries: map[int]paintedEntry{}},
+		editor:  newEditor(painter), dismissed: "\x00",
+		files: func() []string { return gitFiles(options.Project) },
+	}
+	m.rail.stats.ContextPercent = -1
+	m.diff = func(path string) []difftext.Row { return gitDiff(options.Project, path) }
+	return m
+}
+
+// ----------------------------------------------------------------------------
+// MENSAJES Y ÓRDENES
+// ----------------------------------------------------------------------------
+
+type eventMsg struct{ event engine.Event }
+
+// closedMsg llega cuando el motor ya no contará nada más.
+type closedMsg struct{}
+
+type tickMsg time.Time
+
+type promptedMsg struct {
+	disposition engine.Disposition
+	err         error
+}
+
+// orderMsg es el resultado de una orden que no devuelve más que su error.
+type orderMsg struct{ err error }
+
+func (m Model) wait() tea.Cmd {
+	events := m.engine.Events()
+	return func() tea.Msg {
+		event, open := <-events
+		if !open {
+			return closedMsg{}
+		}
+		return eventMsg{event}
+	}
+}
+
+func (m Model) beat() tea.Cmd {
+	return tea.Tick(m.tick, func(at time.Time) tea.Msg { return tickMsg(at) })
+}
+
+func (m Model) Init() tea.Cmd {
+	// Init no puede marcar la medida como en marcha: la primera se lanza tal cual.
+	return tea.Batch(m.wait(), m.loadCommands(), m.loadHistory(), m.survey())
+}
+
+func (m Model) working() bool { return m.phase != idle }
+
+// ----------------------------------------------------------------------------
+// ACTUALIZACIÓN
+// ----------------------------------------------------------------------------
+
+// animated dice si hay algo en pantalla que cambia solo: la pala, el cierre o una cuenta atrás.
+func (m Model) animated() bool {
+	if m.working() || m.compacting || (m.closing && !m.exited) {
+		return true
+	}
+	for _, a := range m.asks {
+		if !a.deadline.IsZero() {
+			return true
+		}
+	}
+	return false
+}
+
+// Update aplica el mensaje y mantiene un único reloj mientras haga falta.
+func (m Model) Update(message tea.Msg) (tea.Model, tea.Cmd) {
+	next, cmd := m.update(message)
+	if _, beat := message.(tickMsg); beat {
+		next.ticking = false
+	}
+	if !next.ticking && next.animated() {
+		next.ticking = true
+		cmd = tea.Batch(cmd, next.beat())
+	}
+	return next, cmd
+}
+
+func (m Model) update(message tea.Msg) (Model, tea.Cmd) {
+	switch msg := message.(type) {
+	case tea.WindowSizeMsg:
+		m.width, m.height = msg.Width, msg.Height
+		return m, nil
+	case eventMsg:
+		// Quien lee más arriba no se mueve cuando llega algo nuevo.
+		before := 0
+		if m.scroll > 0 {
+			before = len(m.body(m.total()).lines)
+		}
+		next, cmd := m.apply(msg.event)
+		if next.scroll > 0 {
+			next.scroll = max(0, next.scroll+len(next.body(next.total()).lines)-before)
+		}
+		return next, tea.Batch(cmd, next.wait())
+	case closedMsg:
+		m.exited = true
+		if m.closing {
+			return m, tea.Quit
+		}
+		return m, nil
+	case tickMsg:
+		return m.expire()
+	case promptedMsg:
+		// Un encargo rechazado o atendido por una extensión no abre turno ni vuelve como eco.
+		switch {
+		case msg.err != nil:
+			m.note("error", m.w.rejected(msg.err.Error()))
+			m.rest()
+			m.echo = max(0, m.echo-1)
+		case msg.disposition == engine.Handled:
+			m.rest()
+			m.echo = max(0, m.echo-1)
+		}
+		return m, nil
+	case surveyMsg:
+		m.rail, m.surveying = msg.survey, false
+		var cmds []tea.Cmd
+		if m.stale {
+			m.stale = false
+			cmds = append(cmds, m.measure())
+		}
+		if m.changes {
+			// La lista pudo cambiar: se sigue en el mismo fichero si sigue ahí, y su diff se recarga.
+			m.picked = min(m.picked, max(0, len(m.rail.changes)-1))
+			for index, c := range m.rail.changes {
+				if c.path == m.diffPath {
+					m.picked = index
+				}
+			}
+			if len(m.rail.changes) == 0 {
+				m.changes = false
+			} else {
+				cmds = append(cmds, m.loadDiff())
+			}
+		}
+		return m, tea.Batch(cmds...)
+	case diffMsg:
+		if m.changes && m.picked < len(m.rail.changes) && m.rail.changes[m.picked].path == msg.path {
+			fresh := m.diffPath != msg.path
+			m.diffPath, m.diffRows = msg.path, msg.rows
+			if fresh || m.line >= len(m.diffRows) {
+				m.line, m.diffTop = 0, 0
+				if first, ok := firstLine(m.diffRows, 0, 1); ok {
+					m.line = first
+				}
+			}
+		}
+		return m, nil
+	case editedMsg:
+		if msg.err != nil {
+			m.note("error", msg.err.Error())
+		}
+		return m, m.measure()
+	case historyMsg:
+		if msg.err != nil || len(msg.events) == 0 {
+			return m, nil
+		}
+		return m.replay(msg.events)
+	case modelsMsg:
+		if msg.err != nil {
+			m.note("error", msg.err.Error())
+			return m, nil
+		}
+		return m.openModels(msg), nil
+	case modelSetMsg:
+		if msg.err != nil {
+			m.note("error", msg.err.Error())
+		} else {
+			// Un modelo puesto a mano sustituye al enrutador: su última elección ya no es la que responde.
+			m.route = engine.Route{}
+			m.note("info", m.w.modelSet(msg.model, msg.level))
+		}
+		return m, m.measure()
+	case reopenedMsg:
+		if msg.err != nil {
+			m.gone = msg.err
+			return m, nil
+		}
+		// La sesión vuelve tal como la guarda Pi: se pinta de nuevo desde su historia.
+		m.engine, m.gone, m.exited, m.reopening = msg.engine, nil, false, false
+		m.reset()
+		return m, tea.Batch(m.wait(), m.loadCommands(), m.loadHistory(), m.measure())
+	case commandsMsg:
+		if msg.err == nil {
+			m.commands = msg.list
+			m.refreshMenu()
+		}
+		return m, nil
+	case freshMsg:
+		switch {
+		case msg.err != nil:
+			m.note("error", msg.err.Error())
+		case !msg.fresh:
+			m.note("warning", m.w.newRefused)
+		default:
+			m.reset()
+			return m, m.measure()
+		}
+		return m, nil
+	case unqueuedMsg:
+		if len(msg.texts) > 0 {
+			restored := strings.Join(msg.texts, "\n")
+			if rest := m.editor.Value(); rest != "" {
+				restored += "\n" + rest
+			}
+			m.editor.SetValue(restored)
+			m.sent = nil
+		}
+		if msg.err != nil && !m.closing && m.gone == nil {
+			m.note("error", msg.err.Error())
+		}
+		return m, nil
+	case orderMsg:
+		if msg.err != nil && !m.closing && m.gone == nil {
+			m.note("error", msg.err.Error())
+		}
+		return m, nil
+	case tea.PasteMsg:
+		switch {
+		case len(m.asks) > 0:
+			m.askPaste(msg.Content)
+		case m.models != nil:
+			m.modelsPaste(msg.Content)
+		case m.editing():
+			m.paste(msg.Content)
+		}
+		return m, nil
+	case tea.KeyPressMsg:
+		next, cmd := m.key(msg)
+		return next.(Model), cmd
+	}
+	return m, nil
+}
+
+func (m Model) key(key tea.KeyPressMsg) (tea.Model, tea.Cmd) {
+	value := key.String()
+	if m.gone != nil {
+		if value == "r" && m.options.Reopen != nil && !m.reopening {
+			m.reopening = true
+			return m, m.reopen()
+		}
+		return m, tea.Quit
+	}
+	if value == "ctrl+c" || (value == "ctrl+d" && m.editor.Value() == "") {
+		return m.quit()
+	}
+	if m.closing {
+		return m, nil
+	}
+	if len(m.asks) > 0 {
+		return m.askKey(key)
+	}
+	if m.models != nil {
+		return m.modelsKey(key)
+	}
+	switch value {
+	case "ctrl+b":
+		if m.width >= railFrom {
+			m.railHidden = !m.railHidden
+			if !m.railHidden {
+				return m, m.measure()
+			}
+		}
+		return m, nil
+	case "pgup":
+		m.scroll = min(m.scroll+max(1, m.room()/2), m.maxScroll())
+		return m, nil
+	case "pgdown":
+		m.scroll = max(0, m.scroll-max(1, m.room()/2))
+		return m, nil
+	case "end":
+		m.scroll = 0
+		return m, nil
+	case "home":
+		m.scroll = m.maxScroll()
+		return m, nil
+	case "tab":
+		if m.menu != nil && !m.focus && !m.changes {
+			break
+		}
+		// El foco da la vuelta: editor, recibos, cambios y otra vez el editor.
+		switch last := m.receipts(); {
+		case m.changes:
+			m.changes = false
+		case m.focus && len(m.rail.changes) > 0:
+			return m.openChanges()
+		case m.focus:
+			m.focus = false
+		case len(last) > 0:
+			m.focus, m.selected = true, last[len(last)-1]
+			m.reveal()
+		case len(m.rail.changes) > 0:
+			return m.openChanges()
+		}
+		return m, nil
+	}
+	if m.changes {
+		return m.changesKey(value)
+	}
+	if m.focus {
+		return m.focusKey(value)
+	}
+	return m.editorKey(key)
+}
+
+// receipts son las entradas que son recibos, en orden.
+func (m Model) receipts() []int {
+	var list []int
+	for index, e := range m.entries {
+		if e.kind == toolEntry {
+			list = append(list, index)
+		}
+	}
+	return list
+}
+
+// focusKey mueve el foco entre recibos y despliega el elegido.
+func (m Model) focusKey(value string) (tea.Model, tea.Cmd) {
+	list := m.receipts()
+	at := 0
+	for position, index := range list {
+		if index == m.selected {
+			at = position
+		}
+	}
+	switch value {
+	case "esc":
+		m.focus = false
+		return m, nil
+	case "j", "down":
+		at = min(at+1, len(list)-1)
+	case "k", "up":
+		at = max(at-1, 0)
+	case "g":
+		at = 0
+	case "G":
+		at = len(list) - 1
+	case "enter":
+		chosen := &m.entries[m.selected]
+		chosen.open = !chosen.open
+		chosen.rev++
+	default:
+		return m, nil
+	}
+	m.selected = list[at]
+	m.reveal()
+	return m, nil
+}
+
+// room es el alto que le queda a la conversación con la entrada debajo.
+func (m Model) room() int {
+	height := m.height
+	if height <= 0 {
+		height = 24
+	}
+	foot, _ := m.foot(m.total(), height)
+	return max(0, height-2-len(foot))
+}
+
+func (m Model) maxScroll() int {
+	return max(0, len(m.body(m.total()).lines)-m.room())
+}
+
+// reveal mueve la vista lo justo para que el recibo elegido se vea entero, si cabe.
+func (m *Model) reveal() {
+	body := m.body(m.total())
+	start, size := body.starts[m.selected], body.sizes[m.selected]
+	room := m.room()
+	top := len(body.lines) - room - m.scroll
+	switch {
+	case start < top:
+		top = start
+	case start+size > top+room:
+		top = min(start, start+size-room)
+	default:
+		return
+	}
+	m.scroll = min(max(0, len(body.lines)-room-top), m.maxScroll())
+}
+
+// quit cierra el motor y espera su salida: la interfaz no se va dejando a Pi detrás.
+func (m Model) quit() (tea.Model, tea.Cmd) {
+	if m.exited {
+		return m, tea.Quit
+	}
+	if m.closing {
+		return m, nil
+	}
+	m.closing = true
+	session := m.engine
+	return m, func() tea.Msg { return orderMsg{session.Close()} }
+}
+
+func (m *Model) rest() {
+	m.phase, m.stopping = idle, false
+}
+
+func (m *Model) note(level, text string) {
+	m.entries = append(m.entries, entry{kind: noteEntry, level: level, text: text})
+}
+
+// piece devuelve la entrada del bloque en curso, creándola si es el primer trozo.
+func (m *Model) piece(kind entryKind, block int) *entry {
+	for i := len(m.entries) - 1; i >= 0; i-- {
+		e := &m.entries[i]
+		if e.kind == userEntry {
+			break
+		}
+		if (e.kind == textEntry || e.kind == thinkingEntry) && e.message == m.message && e.block == block {
+			e.kind = kind
+			e.rev++
+			return e
+		}
+	}
+	m.entries = append(m.entries, entry{kind: kind, message: m.message, block: block})
+	return &m.entries[len(m.entries)-1]
+}
+
+func (m Model) apply(event engine.Event) (Model, tea.Cmd) {
+	switch e := event.(type) {
+	case engine.UserMessage:
+		// El encargo propio ya está en pantalla; lo que llega de la cola entra ahora, tal como se escribió.
+		if m.echo > 0 {
+			m.echo--
+			break
+		}
+		text := e.Text
+		if len(m.sent) > 0 {
+			text, m.sent = m.sent[0], m.sent[1:]
+		}
+		m.entries = append(m.entries, entry{kind: userEntry, text: text})
+	case engine.Route:
+		m.route = e
+	case engine.Queue:
+		m.queue = append(append([]string{}, e.Steering...), e.FollowUp...)
+	case engine.TextDelta:
+		m.piece(textEntry, e.Block).text += e.Text
+		if m.working() {
+			m.phase = writing
+		}
+	case engine.ThinkingDelta:
+		m.piece(thinkingEntry, e.Block).text += e.Text
+	case engine.MessageDone:
+		// El contenido definitivo manda sobre lo acumulado; un bloque vacío no deja hueco.
+		for _, block := range e.Blocks {
+			kind := textEntry
+			if block.Thinking {
+				kind = thinkingEntry
+			}
+			if strings.TrimSpace(block.Text) != "" {
+				m.piece(kind, block.Index).text = block.Text
+			}
+		}
+		m.message++
+		if e.Stop == "error" {
+			reason := e.Error
+			if reason == "" {
+				reason = m.w.failed
+			}
+			m.note("error", reason)
+			if noCredentials.MatchString(reason) {
+				m.note("warning", m.w.logIn)
+			}
+		}
+		if m.working() {
+			m.phase = thinking
+		}
+	case engine.Retrying:
+		// El fallo que se reintenta ya está dicho: su aviso de error cede el sitio.
+		said := m.w.retry(e.Attempt, e.Max, m.w.seconds(int(e.Delay.Seconds()+0.5)), e.Error)
+		if last := len(m.entries) - 1; last >= 0 && m.entries[last].kind == noteEntry && m.entries[last].level == "error" && m.entries[last].text == e.Error {
+			m.entries[last].level, m.entries[last].text = "info", said
+			m.entries[last].rev++
+		} else {
+			m.note("info", said)
+		}
+		if m.working() {
+			m.phase = retrying
+		}
+	case engine.Retried:
+		if !e.Success {
+			m.note("error", m.w.exhausted(e.Error))
+		}
+	case engine.Compacting:
+		m.compacting = true
+	case engine.Compacted:
+		m.compacting = false
+		switch {
+		case e.Error != "":
+			m.note("error", m.w.compactFailed(e.Error))
+		case e.Aborted:
+			m.note("info", m.w.compactAborted)
+		default:
+			m.note("info", m.w.compacted(thousands(e.Before), thousands(e.After)))
+		}
+		return m, m.measure()
+	case engine.ToolStarted:
+		m.tools[e.ID] = len(m.entries)
+		m.entries = append(m.entries, entry{kind: toolEntry, id: e.ID, tool: e.Name, args: e.Args})
+		if m.working() {
+			m.phase = running
+		}
+	case engine.ToolFinished:
+		index, known := m.tools[e.ID]
+		if !known {
+			index = len(m.entries)
+			m.entries = append(m.entries, entry{kind: toolEntry, id: e.ID, tool: e.Name})
+		}
+		delete(m.tools, e.ID)
+		receipt := &m.entries[index]
+		receipt.done, receipt.failed, receipt.ran, receipt.output, receipt.details = true, e.Failed, e.Ran, e.Output, e.Details
+		receipt.rev++
+		if m.working() {
+			m.phase = thinking
+		}
+		// Una pregunta que era de esta herramienta ya no espera respuesta, y la herramienta puede
+		// haber tocado el árbol o el documento de trabajo.
+		next, closed := m.dismiss(e.ID)
+		return next, tea.Batch(closed, next.measure())
+	case engine.Question:
+		m.open(e)
+	case engine.Notice:
+		m.note(e.Level, e.Text)
+	case engine.Status:
+		if e.Text == "" {
+			delete(m.status, e.Key)
+		} else {
+			m.status[e.Key] = e.Text
+		}
+	case engine.Settled:
+		if e.Aborted {
+			m.note("info", m.w.interrupted)
+		}
+		m.rest()
+		m.echo = 0
+		return m, m.measure()
+	case engine.Exited:
+		m.rest()
+		m.asks, m.compacting, m.queue = nil, false, nil
+		// Pi se cierra solo para relevar a Claude: no es una caída, la interfaz cede la terminal.
+		if m.options.Handoff != nil && !m.closing {
+			if summary, ok := m.options.Handoff(); ok {
+				m.handoff, m.closing = summary, true
+				break
+			}
+		}
+		if e.Err != nil && !m.closing {
+			m.gone = e.Err
+		}
+	}
+	return m, nil
+}
+
+// thousands abrevia una cuenta de tokens: 150000 es «150k».
+func thousands(count int) string {
+	if count < 1000 {
+		return fmt.Sprint(count)
+	}
+	return fmt.Sprintf("%dk", count/1000)
+}
+
+// Handoff devuelve el resumen del relevo a Claude con el que terminó la sesión, o nada.
+func (m Model) Handoff() string { return m.handoff }
+
+// tooSmall dice si la terminal no da para pintar la sesión.
+func (m Model) tooSmall() bool {
+	return m.width > 0 && (m.width < smallestWidth || (m.height > 0 && m.height < smallestHeight))
+}
+
+// place es lo que la cabecera dice del sitio: el proyecto y, si la extensión la cuenta, la rama.
+func (m Model) place() string {
+	place := termtext.Clean(filepath.Base(m.options.Project))
+	if branch := strings.TrimSpace(strings.TrimPrefix(m.status["nein-branch"], "rama ")); branch != "" {
+		place += " · " + branch
+	} else if m.options.Channel != "" {
+		place += " · " + m.options.Channel
+	}
+	return place
+}
+
+func (m Model) View() tea.View {
+	view := tea.NewView(m.screen())
+	view.AltScreen = true
+	// El cursor de la terminal se coloca donde lo deja el editor, dentro de la pantalla.
+	if cursor := m.editor.Cursor(); cursor != nil && m.editing() && !m.tooSmall() {
+		height := m.height
+		if height <= 0 {
+			height = 24
+		}
+		foot, offset := m.foot(m.total(), height)
+		editor := m.editor
+		editor.SetWidth(m.total())
+		cursor = editor.Cursor()
+		cursor.X += 2
+		cursor.Y += max(0, height-len(foot)) + offset
+		view.Cursor = cursor
+	}
+	if m.p.Color {
+		view.BackgroundColor = color.RGBA{R: 0x0B, G: 0x0B, B: 0x0B, A: 0xFF}
+	}
+	return view
+}

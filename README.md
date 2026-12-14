@@ -41,7 +41,7 @@ nein
   <img src="docs/assets/nein-setup.png" alt="Plan de nein-setup --dry-run" width="720" />
 </div>
 
-macOS arm64 y Linux amd64 (Ubuntu, Arch). Requisitos: Bash, curl, Git y ripgrep. El instalador verifica SHA-256 antes de ejecutar nada e instala como usuario, sin sudo, dentro de `~/.n_ein`: Node, Bun, Pi, Claude Code, el puente de Claude para Pi y CodeGraph fijados, sin tocar el `pi` ni el `claude` globales ni Ein legado. El primer arranque pide `/login` en el hogar aislado; ninguna credencial se copia. Mientras no haya release estable se instala la alpha del canal preview; [notas de 0.10.0-alpha.1](docs/releases/0.10.0-alpha.1.md).
+macOS arm64 y Linux amd64 (Ubuntu, Arch). Requisitos: Bash, curl, Git y ripgrep. El instalador verifica SHA-256 antes de ejecutar nada e instala como usuario, sin sudo, dentro de `~/.n_ein`: Node, Bun, Pi, Claude Code, el puente de Claude para Pi y CodeGraph fijados, sin tocar el `pi` ni el `claude` globales ni Ein legado. El primer arranque pide `/login` en el hogar aislado; ninguna credencial se copia. Mientras no haya release estable se instala la alpha del canal preview; [notas de 0.11.0-alpha.1](docs/releases/0.11.0-alpha.1.md).
 
 > _note: `curl -fsSL https://samuhlo.github.io/n_ein/install.sh | bash -s -- --dry-run` enseña el plan sin escribir. Sobre una preview anterior se actualiza con backup y `n-ein-install restore --channel preview` vuelve atrás. Desde el launcher, `u` actualiza cuando hay versión nueva (también las que solo suben Pi, Claude Code, el puente o CodeGraph, comprobadas antes en CI) y Sistema → «versión anterior» vuelve atrás._
 
@@ -77,11 +77,11 @@ Abre `nein`, entra en Pi y cuenta qué necesitas. El agente elige las skills y n
 | CLASE | CUÁNDO | MODELO |
 | :--- | :--- | :--- |
 | **mecánico** | Textos, estilos, interfaz sin lógica | `gpt-6-luna` · high |
-| **ordinario** | Comportamiento acotado | `gpt-6-sol` · medium |
-| **riesgo** | Datos, permisos, contratos, concurrencia, despliegue | `gpt-6-sol` · high |
-| **abierto** | Diseño sin cerrar | `gpt-6-sol` · high |
+| **ordinario** | Comportamiento acotado | `gpt-6.2-sol` · medium |
+| **riesgo** | Datos, permisos, contratos, concurrencia, despliegue | `gpt-6.2-sol` · high |
+| **abierto** | Diseño sin cerrar | `gpt-6.2-sol` · high |
 
-Un prefijo (`[luna]`, `[sol high]`) o `/nein:modo` lo fija a mano; `/nein:models` abre el panel de la tabla. La elección sale del [banco del 5 de octubre](evals/results/2026-10-05-modelos-de-trabajo.md). Opcional: **abierto** puede ir a Opus 5.5 high con tu suscripción de Claude (`claude-bridge/claude-opus-5-5` en el panel); Opus diseña y decide, y tras «hazlo» la obra sigue en Sol o Luna. La línea de estado de Pi enseña la cuota de Codex y de Claude. [Guía](docs/guia.md#modelos-por-encargo).
+Un prefijo (`[luna]`, `[sol high]`) o `/nein:modo` lo fija a mano; `/nein:models` abre el panel de la tabla. El reparto sale del [banco del 5 de octubre](evals/results/2026-10-05-modelos-de-trabajo.md), medido con Sol 6; Sol 6.2 entró el 11 de diciembre sin banco propio. Opcional: **abierto** puede ir a Opus 5.5 high con tu suscripción de Claude (`claude-bridge/claude-opus-5-5` en el panel); Opus diseña y decide, y tras «hazlo» la obra sigue en Sol o Luna. La línea de estado de Pi enseña la cuota de Codex y de Claude. [Guía](docs/guia.md#modelos-por-encargo).
 
 ---
 
@@ -101,6 +101,7 @@ El paquete de Pi lleva el catálogo de skills, la voz y el TODO del documento de
 ```bash
 nein                                  # portada: estado del proyecto, sesiones y sistema
 nein --project . --runtime pi         # abre directamente, con el bloqueo del árbol
+nein tui [--continue | --session ID]  # interfaz de sesión propia, con Pi como motor
 nein work open                       # encargo, evidencia, sesiones y diseños
 nein work sessions --query texto     # recuperar trabajo publicado sin modelo
 nein previewer [review]               # abre (o hace) la revisión de la rama actual
@@ -185,7 +186,7 @@ n_ein/
 
 ## // 09_ ESTADO
 
-Preview. La versión de esta entrega es [0.10.0-alpha.1](https://github.com/samuhlo/n_ein/releases/tag/v0.10.0-alpha.1); las notas de cada versión están en [docs/releases](docs/releases/). Pendientes: promoción a estable y aceptación gráfica de Omarchy. El modelo local sigue descartado.
+Preview. La versión de esta entrega es [0.11.0-alpha.1](https://github.com/samuhlo/n_ein/releases/tag/v0.11.0-alpha.1); las notas de cada versión están en [docs/releases](docs/releases/). Pendientes: promoción a estable y aceptación gráfica de Omarchy. El modelo local sigue descartado.
 
 ---
 

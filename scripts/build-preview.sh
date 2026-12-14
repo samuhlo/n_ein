@@ -93,7 +93,7 @@ mkdir -p "$smoke_dir/project"
 "$smoke_dir/preview/bin/n-ein-install" doctor --target "$smoke_dir/preview" --runtime > /dev/null
 "$smoke_dir/preview/bin/n-ein" --project "$smoke_dir/project" --view configuracion --once > "$smoke_dir/launcher"
 rg -Fq "$release_version" "$smoke_dir/preview/install.json"
-rg -q 'openai-codex/gpt-6-sol' "$smoke_dir/launcher"
+rg -Fq 'openai-codex/gpt-6.2-sol' "$smoke_dir/launcher"
 
 COPYFILE_DISABLE=1 tar -czf "$archive" -C "$output_dir" "$(basename "$candidate")"
 mkdir -p "$smoke_dir/extracted"

@@ -1,8 +1,9 @@
 // =============================================================================
 // [DATA] CUOTA DE LAS SUSCRIPCIONES
 // Codex y Claude informan del consumo en las cabeceras de cada respuesta; el
-// puente de Claude reenvía las suyas con los mismos nombres. Solo se muestra
-// lo que el proveedor midió: sin duración o sin porcentaje no hay ventana.
+// puente de Claude reenvía las suyas con los mismos nombres. Codex, cuando
+// responde por WebSocket, lo manda como un evento más del flujo. Solo se
+// muestra lo que el proveedor midió: sin duración o sin porcentaje no hay ventana.
 // =============================================================================
 
 import { until } from "../claude-plugin/hooks/meter-core.ts";
@@ -54,6 +55,27 @@ export function readingFrom(raw: Record<string, string>): Reading | undefined {
   const reached = headers[`${CLAUDE}status`] === "rejected";
   const overage = reached && /^allowed/.test(headers[`${CLAUDE}overage-status`] ?? "");
   return { provider: "Claude", windows: claude, reached, overage };
+}
+
+const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === "object" && value !== null && !Array.isArray(value);
+
+function streamedWindow(value: unknown): UsageWindow | undefined {
+  if (!isRecord(value)) return undefined;
+  const { used_percent: percent, window_minutes: minutes, reset_at: reset } = value;
+  if (typeof percent !== "number" || typeof minutes !== "number" || !Number.isFinite(percent) || !Number.isFinite(minutes) || minutes <= 0) return undefined;
+  return { label: labelFor(minutes), percent, resetsAt: typeof reset === "number" && reset > 0 ? reset * 1000 : undefined };
+}
+
+/**
+ * La lectura que Codex manda dentro del flujo (`codex.rate_limits`), o nada si el evento es otro.
+ * Por WebSocket, que es como Pi habla con Codex por defecto, la respuesta no trae cabeceras.
+ */
+export function readingFromEvent(data: unknown): Reading | undefined {
+  if (!isRecord(data) || data.type !== "codex.rate_limits" || !isRecord(data.rate_limits)) return undefined;
+  const limits = data.rate_limits;
+  const windows = [streamedWindow(limits.primary), streamedWindow(limits.secondary)].filter((w): w is UsageWindow => w !== undefined);
+  if (windows.length === 0) return undefined;
+  return { provider: "Codex", windows, reached: limits.limit_reached === true || windows.some((w) => w.percent >= 100), overage: false };
 }
 
 function windowText(window: UsageWindow, now: number): string {

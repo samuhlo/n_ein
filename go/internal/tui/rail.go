@@ -1,0 +1,393 @@
+package tui
+
+// =============================================================================
+// [UI] CARRIL
+// A la derecha de la conversación, siempre a la vista en una terminal ancha:
+// el encargo y por dónde van sus tareas, lo que ha cambiado en el árbol y la
+// sesión (modelo, rama, contexto y cuotas). Sale del disco, de Git y del RPC
+// estándar de Pi, y se vuelve a medir tras cada herramienta y cada turno.
+// =============================================================================
+
+import (
+	"fmt"
+	"os"
+	"os/exec"
+	"path/filepath"
+	"regexp"
+	"strconv"
+	"strings"
+
+	tea "charm.land/bubbletea/v2"
+	"github.com/charmbracelet/x/ansi"
+
+	"n_ein/internal/brand"
+	"n_ein/internal/engine"
+	"n_ein/internal/termtext"
+	"n_ein/internal/workdoc"
+)
+
+const (
+	railWidth = 32
+	// railGap separa la conversación del carril: aire, la línea vertical y más aire.
+	railGap = 6
+	// railFrom es el ancho de terminal desde el que cabe sin ahogar la conversación.
+	railFrom    = 110
+	meterCells  = 10
+	changeLimit = 8
+	// untrackedLimit acota lo que se lee de un fichero nuevo para contar sus líneas.
+	untrackedLimit = 1 << 20
+)
+
+type change struct {
+	path           string
+	added, removed int
+}
+
+// survey es lo que el carril enseña y no llega por eventos.
+type survey struct {
+	doc       bool
+	objective string
+	tasks     []workdoc.Task
+	changes   []change
+	branch    string
+	stats     engine.Stats
+}
+
+type surveyMsg struct{ survey }
+
+type quota struct {
+	label   string
+	percent int
+	note    string
+}
+
+var quotaWindow = regexp.MustCompile(`^(\S+) (\d+)%(?: \((.+)\))?$`)
+
+// quotas lee el estado de la extensión de cuotas: «Codex 5h 23% · sem 40% │ Claude 5h 82% (2h 0m)».
+// Es el formato de statusText en pi-package/extensions/usage-core.ts.
+func quotas(status string) []quota {
+	var list []quota
+	for _, reading := range strings.Split(status, "│") {
+		provider, windows, found := strings.Cut(strings.TrimSpace(reading), " ")
+		if !found {
+			continue
+		}
+		for _, window := range strings.Split(windows, " · ") {
+			match := quotaWindow.FindStringSubmatch(strings.TrimSpace(window))
+			if match == nil {
+				continue
+			}
+			percent, _ := strconv.Atoi(match[2])
+			list = append(list, quota{label: strings.ToLower(provider) + " " + match[1], percent: percent, note: match[3]})
+		}
+	}
+	return list
+}
+
+// gitChanges cuenta lo que el árbol lleva sin confirmar: lo modificado frente a HEAD y lo nuevo.
+func gitChanges(project string) []change {
+	var list []change
+	run := func(args ...string) string {
+		out, _ := exec.Command("git", append([]string{"-C", project}, args...)...).Output()
+		return strings.TrimRight(string(out), "\n")
+	}
+	for _, line := range strings.Split(run("diff", "--numstat", "HEAD"), "\n") {
+		fields := strings.SplitN(line, "\t", 3)
+		if len(fields) != 3 {
+			continue
+		}
+		// Un binario cuenta como cambiado, sin líneas.
+		added, _ := strconv.Atoi(fields[0])
+		removed, _ := strconv.Atoi(fields[1])
+		list = append(list, change{path: fields[2], added: added, removed: removed})
+	}
+	for _, path := range strings.Split(run("ls-files", "-o", "--exclude-standard"), "\n") {
+		if path == "" {
+			continue
+		}
+		lines := 0
+		if info, err := os.Stat(filepath.Join(project, path)); err == nil && info.Size() <= untrackedLimit {
+			if data, err := os.ReadFile(filepath.Join(project, path)); err == nil {
+				lines = lineCount(string(data))
+			}
+		}
+		list = append(list, change{path: path, added: lines})
+	}
+	return list
+}
+
+// look mide el carril de verdad: documento de trabajo, Git y la sesión de Pi. Lo que sale del
+// disco es texto ajeno, como la salida de una herramienta: se limpia antes de pintarse.
+func (m Model) look() survey {
+	project := m.options.Project
+	found := survey{branch: termtext.Clean(workdoc.Branch(project)), changes: gitChanges(project)}
+	for index := range found.changes {
+		found.changes[index].path = termtext.Clean(found.changes[index].path)
+	}
+	if path := workdoc.Active(project); path != "" {
+		if data, err := os.ReadFile(path); err == nil {
+			content := termtext.Clean(string(data))
+			found.doc, found.objective, found.tasks = true, workdoc.Objective(content), workdoc.Tasks(content)
+		}
+	}
+	if stats, err := m.engine.Stats(); err == nil {
+		found.stats = stats
+	} else {
+		found.stats.ContextPercent = -1
+	}
+	return found
+}
+
+// measure vuelve a medir el carril fuera del bucle que pinta; si ya hay una medida en
+// marcha, se repite al terminar para no perder lo último.
+func (m *Model) measure() tea.Cmd {
+	if m.surveying {
+		m.stale = true
+		return nil
+	}
+	m.surveying = true
+	return m.survey()
+}
+
+// survey toma la medida con el motor que haya ahora: tras reabrir la sesión es otro.
+func (m Model) survey() tea.Cmd {
+	inspect := m.inspect
+	if inspect == nil {
+		inspect = m.look
+	}
+	return func() tea.Msg { return surveyMsg{inspect()} }
+}
+
+// railShown dice si el carril se pinta: cabe y no se ha ocultado.
+func (m Model) railShown() bool {
+	return !m.railHidden && m.width >= railFrom
+}
+
+// modelLabel es el modelo que responde, sin su proveedor, y su esfuerzo: el que eligió el
+// enrutador o, si el usuario fijó uno, el de la sesión.
+func (m Model) modelLabel() (string, string) {
+	model, thinking := m.rail.stats.Model, m.rail.stats.Thinking
+	if m.route.Model != "" {
+		model, thinking = m.route.Model, m.route.Thinking
+	}
+	if at := strings.LastIndex(model, "/"); at >= 0 {
+		model = model[at+1:]
+	}
+	return model, thinking
+}
+
+// statusLine pliega el carril en una línea cuando no se ve: tareas, cambios, modelo y
+// contexto. Lo que no cabe se deja fuera por el final; sin nada que contar, no hay línea.
+func (m Model) statusLine(width int) string {
+	if m.railShown() {
+		return ""
+	}
+	p, w, data := m.p, m.w, m.rail
+	type segment struct{ plain, painted string }
+	var segments []segment
+	if data.doc {
+		total, done := 0, 0
+		for _, task := range data.tasks {
+			if task.State != workdoc.Dropped {
+				total++
+			}
+			if task.State == workdoc.Done {
+				done++
+			}
+		}
+		if total > 0 {
+			count := fmt.Sprintf("%d/%d", done, total)
+			plain, painted := count, p.Fg(brand.Muted, count)
+			if current, ok := workdoc.Current(data.tasks); ok {
+				key, title := workdoc.Parts(current.Text)
+				label := ansi.Truncate(strings.TrimSpace(key+" "+title), max(8, width-len(count)-3), "…")
+				plain += " ▸ " + label
+				painted += " " + p.Fg(brand.Yellow, "▸") + " " + p.Fg(brand.Muted, label)
+			}
+			segments = append(segments, segment{plain, painted})
+		}
+	}
+	faint := func(text string) { segments = append(segments, segment{text, p.Fg(brand.Faint, text)}) }
+	if count := len(data.changes); count > 0 {
+		faint(w.changed(count))
+	}
+	if model, thinking := m.modelLabel(); model != "" {
+		faint(strings.TrimSpace(model + " " + thinking))
+	}
+	if data.stats.ContextPercent >= 0 {
+		faint(fmt.Sprintf("ctx %d%%", int(data.stats.ContextPercent+0.5)))
+	}
+	line, used := "", 0
+	for index, s := range segments {
+		size := ansi.StringWidth(s.plain)
+		if index > 0 {
+			size += 5
+		}
+		if used+size > width {
+			break
+		}
+		if index > 0 {
+			line += p.Fg(brand.Faint, "  ·  ")
+		}
+		line += s.painted
+		used += size
+	}
+	return line
+}
+
+func (m Model) meter(label string, percent int, note string) string {
+	p := m.p
+	name := label + strings.Repeat(" ", max(0, 10-ansi.StringWidth(label)))
+	if percent < 0 {
+		return p.Fg(brand.Faint, name) + p.Fg(brand.Muted, "   –")
+	}
+	color := brand.Muted
+	if percent >= 75 {
+		color = brand.Concrete
+	}
+	filled := min(meterCells, (percent*meterCells+50)/100)
+	// Con color, la barra es continua y lo vacío se apaga; sin él, lo vacío es más fino.
+	empty := "━"
+	if !p.Color {
+		empty = "─"
+	}
+	line := p.Fg(brand.Faint, name) + p.Fg(color, fmt.Sprintf("%3d%% ", percent)) +
+		p.Fg(color, strings.Repeat("━", filled)) + p.Fg(brand.Structure, strings.Repeat(empty, meterCells-filled))
+	if note != "" {
+		line += " " + p.Fg(brand.Faint, note)
+	}
+	return line
+}
+
+// railLines pinta el carril en rows líneas como mucho. Si no cabe, ceden primero los
+// cambios y después las tareas lejanas a la que está en curso. Devuelve también la línea del
+// fichero elegido en la vista de cambios, o -1.
+func (m Model) railLines(rows int) ([]string, int) {
+	p, w, data := m.p, m.w, m.rail
+
+	session := []string{p.Heading(3, w.railSession), ""}
+	model, thinking := m.modelLabel()
+	if model != "" && thinking != "" {
+		model += " · " + thinking
+	}
+	branch := strings.TrimSpace(strings.TrimPrefix(m.status["nein-branch"], "rama "))
+	if branch == "" {
+		branch = data.branch
+	}
+	row := func(key, value string) string {
+		return p.Fg(brand.Faint, key+strings.Repeat(" ", max(1, 10-ansi.StringWidth(key)))) + p.Fg(brand.Muted, ansi.Truncate(value, railWidth-10, "…"))
+	}
+	session = append(session, row(w.railModel, model), row(w.railBranch, branch), "")
+	context := -1
+	if data.stats.ContextPercent >= 0 {
+		context = int(data.stats.ContextPercent + 0.5)
+	}
+	session = append(session, m.meter(w.railContext, context, ""))
+	for _, q := range quotas(m.status["nein-usage"]) {
+		session = append(session, m.meter(q.label, q.percent, q.note))
+	}
+
+	job := []string{p.Heading(1, w.railJob), ""}
+	var tasks []string
+	current := -1
+	if !data.doc {
+		job = append(job, p.Fg(brand.Faint, ansi.Truncate(w.railNoJob, railWidth, "…")))
+	} else {
+		for _, line := range m.wrapped(data.objective, railWidth) {
+			job = append(job, p.Fg(brand.Muted, line))
+		}
+		focus, has := workdoc.Current(data.tasks)
+		for _, task := range data.tasks {
+			if task.State == workdoc.Dropped {
+				continue
+			}
+			key, title := workdoc.Parts(task.Text)
+			label := ansi.Truncate(strings.TrimSpace(key+" "+title), railWidth-2, "…")
+			switch {
+			case task.State == workdoc.Done:
+				tasks = append(tasks, p.Fg(brand.Structure, "✓ "+label))
+			case has && task == focus && current < 0:
+				current = len(tasks)
+				tasks = append(tasks, p.Fg(brand.Yellow, "▸")+" "+p.Fg(brand.Concrete, label))
+			case task.State == workdoc.Waiting:
+				tasks = append(tasks, p.Fg(brand.Faint, "  "+label))
+			default:
+				tasks = append(tasks, p.Fg(brand.Muted, "  "+label))
+			}
+		}
+	}
+
+	changes := []string{p.Heading(2, w.railChanges), ""}
+	var files []string
+	for _, c := range data.changes {
+		path := c.path
+		// Columnas: la ruta, cuatro celdas para lo añadido y cinco para lo quitado.
+		if room := railWidth - 9; ansi.StringWidth(path) > room {
+			// De una ruta larga importa el final.
+			path = "…" + ansi.TruncateLeft(path, ansi.StringWidth(path)-room+1, "")
+		}
+		added, removed := "", ""
+		if c.added > 0 {
+			added = fmt.Sprintf("+%d", c.added)
+		}
+		if c.removed > 0 {
+			removed = fmt.Sprintf("−%d", c.removed)
+		}
+		files = append(files, strings.TrimRight(p.Fg(brand.Muted, path+strings.Repeat(" ", railWidth-9-ansi.StringWidth(path)))+
+			p.Fg(brand.Added, fmt.Sprintf("%4s", added))+p.Fg(brand.Removed, strings.Repeat(" ", max(0, 5-ansi.StringWidth(removed)))+removed), " "))
+	}
+	if len(files) == 0 {
+		files = []string{p.Fg(brand.Faint, w.railNoChanges)}
+	}
+
+	// Reparto del alto: la sesión entera, las cabeceras, y lo que quede entre tareas y cambios.
+	fixed := len(job) + len(changes) + len(session) + 2
+	if len(tasks) > 0 {
+		fixed++
+	}
+	spare := max(2, rows-fixed)
+	// Si todo cabe, se ve todo. Si no, los cambios ceden hasta tres filas y las tareas se quedan
+	// con el resto, alrededor de la que está en curso.
+	fileRoom := min(len(files), changeLimit)
+	if fileRoom+len(tasks) > spare {
+		fileRoom = min(fileRoom, max(min(fileRoom, 3), spare-len(tasks)), max(1, spare-1))
+	}
+	taskRoom := max(1, spare-fileRoom)
+	if len(tasks) > taskRoom {
+		size := taskRoom - 1
+		start := min(max(0, current-size/2), len(tasks)-size)
+		hidden := len(tasks) - size
+		tasks = append(append([]string{}, tasks[start:start+size]...), p.Fg(brand.Faint, w.others(hidden)))
+	}
+	chosen := -1
+	if m.changes && m.picked < len(data.changes) {
+		chosen = m.picked
+	}
+	if len(files) > fileRoom {
+		// La ventana de ficheros sigue al elegido.
+		size := fileRoom - 1
+		start := min(max(0, chosen-size/2), len(files)-size)
+		hidden := len(files) - size
+		files = append(append([]string{}, files[start:start+size]...), p.Fg(brand.Faint, w.others(hidden)))
+		chosen -= start
+		if chosen < 0 || chosen >= size {
+			chosen = -1
+		}
+	}
+
+	lines := job
+	if len(tasks) > 0 {
+		lines = append(append(lines, ""), tasks...)
+	}
+	lines = append(append(lines, ""), changes...)
+	marked := -1
+	if chosen >= 0 {
+		marked = len(lines) + chosen
+	}
+	lines = append(lines, files...)
+	lines = append(append(lines, ""), session...)
+	if len(lines) > rows {
+		lines = lines[:max(0, rows)]
+	}
+	return lines, marked
+}

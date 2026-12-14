@@ -20,6 +20,7 @@ Intent y ejecución por conversación, nuevo encargo, memoria selectiva, recuper
 - Canal estable, distribución remota y actualización automática: decisiones y verificación de entrega propias.
 - Licencia propia del proyecto: pendiente de decisión antes de ampliar su distribución.
 - Modelo local: descartado por Samu el 5 de octubre.
+- `nein tui` como entrada por defecto: sigue siendo adicional hasta haberla usado en encargos reales ([decisión](01-decisiones.md#interfaz-de-sesión-propia-en-go-con-pi-como-motor-11-de-diciembre)).
 
 ## Riesgos a vigilar
 

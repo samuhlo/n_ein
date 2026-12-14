@@ -1,0 +1,434 @@
+package tui
+
+// =============================================================================
+// [UI] PINTURA DE LA SESIÓN
+// Funciones puras: del modelo y el tamaño sale la pantalla. Arriba la cabecera,
+// en medio la conversación (su final, o el tramo que se esté leyendo) y abajo
+// la línea de trabajo, la entrada y las teclas, siempre en el mismo sitio.
+// =============================================================================
+
+import (
+	"fmt"
+	"strings"
+
+	"github.com/charmbracelet/x/ansi"
+
+	"n_ein/internal/brand"
+	"n_ein/internal/engine"
+)
+
+const (
+	textWidth = 100
+	minWidth  = 20
+	// Por debajo de este tamaño no cabe ni la entrada con su regla: se dice y se espera.
+	smallestWidth, smallestHeight = 40, 10
+	// outputLimit acota la salida desplegada de un recibo.
+	outputLimit = 40
+	// causeLines acota la causa de una caída, que puede traer la salida entera del lanzador.
+	causeLines = 6
+)
+
+// total es el ancho útil: el de la terminal menos el margen, con tope para que el texto no se estire.
+func (m Model) total() int {
+	width := m.width
+	if width <= 0 {
+		width = 80
+	}
+	if m.railShown() {
+		width -= railWidth + railGap
+	}
+	return max(minWidth, min(width-4, textWidth))
+}
+
+func (m Model) wrapped(text string, width int) []string {
+	return strings.Split(ansi.Wrap(strings.TrimRight(text, "\n"), width, ""), "\n")
+}
+
+// awaiting dice si el recibo es el del comando por el que pregunta la guarda: el único en marcha.
+func (m Model) awaiting(e entry) bool {
+	if e.done || len(m.asks) == 0 || m.asks[0].question.Method != engine.AskConfirm {
+		return false
+	}
+	return len(m.tools) == 1
+}
+
+func (m Model) receiptLine(e entry, width int) string {
+	p := m.p
+	glyph, live := p.Fg(brand.Yellow, "▸"), true
+	if m.awaiting(e) {
+		glyph = p.Fg(brand.Yellow, "?")
+	}
+	meta := ""
+	if e.done {
+		glyph, live = p.Fg(brand.Added, "✓"), false
+		if m.bad(e) {
+			glyph = p.Fg(brand.Removed, "×")
+		}
+		meta = "  · " + oneLine(m.outcome(e))
+	}
+	label, target := m.receipt(e.tool, e.args)
+	label = ansi.Truncate(label, labelWidth-1, "…")
+	label += strings.Repeat(" ", labelWidth-ansi.StringWidth(label))
+	fixed := 2 + labelWidth + 1
+	// El objeto es lo que se recorta: el verbo y el resultado se leen de un vistazo.
+	meta = ansi.Truncate(meta, max(0, min(ansi.StringWidth(meta), width-fixed-12)), "…")
+	target = ansi.Truncate(target, max(0, width-fixed-ansi.StringWidth(meta)), "…")
+	color := brand.Muted
+	if live {
+		color = brand.Concrete
+	}
+	return glyph + " " + p.Fg(brand.Muted, label) + " " + p.Fg(color, target) + p.Fg(brand.Faint, meta)
+}
+
+// block pinta una entrada en líneas de ancho width.
+func (m Model) block(e entry, width int) []string {
+	p := m.p
+	var lines []string
+	switch e.kind {
+	case userEntry:
+		for _, line := range m.wrapped(e.text, width-2) {
+			lines = append(lines, p.Fg(brand.Structure, "▏")+" "+p.Fg(brand.Muted, line))
+		}
+	case textEntry:
+		if strings.TrimSpace(e.text) != "" {
+			lines = m.markdown(e.text, width)
+		}
+	case thinkingEntry:
+		if strings.TrimSpace(e.text) != "" {
+			lines = m.rendered(strings.TrimSpace(e.text), width, true)
+		}
+	case toolEntry:
+		lines = []string{m.receiptLine(e, width)}
+		if e.open {
+			output := strings.Split(strings.TrimRight(e.output, "\n"), "\n")
+			hidden := len(output) - outputLimit
+			if hidden > 0 {
+				output = output[:outputLimit]
+			}
+			for _, line := range output {
+				lines = append(lines, "  "+p.Fg(brand.Structure, "│")+" "+p.Fg(brand.Muted, ansi.Truncate(line, max(1, width-4), "…")))
+			}
+			if hidden > 0 {
+				lines = append(lines, "  "+p.Fg(brand.Faint, m.w.more(hidden)))
+			}
+		}
+	case noteEntry:
+		glyph, color := "·", brand.Faint
+		switch e.level {
+		case "warning":
+			glyph, color = "?", brand.Yellow
+		case "error":
+			glyph, color = "×", brand.Removed
+		}
+		for i, line := range m.wrapped(e.text, width-2) {
+			prefix := "  "
+			if i == 0 {
+				prefix = glyph + " "
+			}
+			lines = append(lines, p.Fg(color, prefix+line))
+		}
+	}
+	return lines
+}
+
+// page es la conversación ya compuesta: sus líneas y dónde cae cada entrada.
+type page struct {
+	lines  []string
+	starts map[int]int
+	sizes  map[int]int
+}
+
+// body compone la conversación entera en líneas de ancho width. Una entrada que no ha
+// cambiado reutiliza sus líneas; un recibo en marcha se pinta siempre, porque su glifo
+// depende de si se pregunta por él.
+func (m Model) body(width int) page {
+	out := page{starts: map[int]int{}, sizes: map[int]int{}}
+	previous := entryKind(-1)
+	for index, e := range m.entries {
+		var block []string
+		settled := e.kind != toolEntry || e.done
+		if kept, ok := m.painted.entries[index]; ok && settled && kept.rev == e.rev && kept.width == width {
+			block = kept.lines
+		} else {
+			block = m.block(e, width)
+			if settled {
+				m.painted.entries[index] = paintedEntry{rev: e.rev, width: width, lines: block}
+			}
+		}
+		if len(block) == 0 {
+			continue
+		}
+		// Los recibos y los avisos seguidos van juntos; lo demás respira.
+		tight := (e.kind == toolEntry || e.kind == noteEntry) && (previous == toolEntry || previous == noteEntry)
+		if len(out.lines) > 0 && !tight {
+			out.lines = append(out.lines, "")
+		}
+		out.starts[index], out.sizes[index] = len(out.lines), len(block)
+		out.lines = append(out.lines, block...)
+		previous = e.kind
+	}
+	return out
+}
+
+func (m Model) workingLine() string {
+	p := m.p
+	if m.closing {
+		return p.Fg(brand.Muted, m.w.closing)
+	}
+	if !m.working() && !m.compacting {
+		return ""
+	}
+	elapsed := m.now().Sub(m.since).Seconds()
+	word := map[phase]string{thinking: m.w.thinking, writing: m.w.writing, running: m.w.running, retrying: m.w.retrying}[m.phase]
+	rest := m.w.seconds(int(elapsed)) + " · " + m.w.stops
+	switch {
+	case m.stopping:
+		word, rest = m.w.stopping, m.w.seconds(int(elapsed))
+	case m.compacting:
+		word = m.w.compacting
+		if !m.working() {
+			elapsed, rest = float64(m.now().UnixMilli()%60000)/1000, ""
+		}
+	}
+	flap := p.Flap(elapsed)
+	if p.Color {
+		flap = p.Bg(brand.TileCard, " ") + flap + p.Bg(brand.TileCard, " ")
+	} else {
+		flap = " " + flap + " "
+	}
+	line := flap + "  " + p.Fg(brand.Concrete, word+"…")
+	if rest != "" {
+		line += "  " + p.Fg(brand.Faint, rest)
+	}
+	return line
+}
+
+func (m Model) cursor() string {
+	if m.p.Color {
+		return m.p.Bg(brand.Concrete, " ")
+	}
+	return "█"
+}
+
+// field pinta la entrada de una línea de un panel: `▸`, lo escrito y el cursor, o su texto de ayuda.
+func (m Model) field(value, placeholder string, width int) string {
+	p := m.p
+	prompt := p.Fg(brand.Yellow, "▸") + " "
+	room := max(1, width-3)
+	if value == "" && placeholder != "" {
+		return prompt + p.Fg(brand.Faint, ansi.Truncate(placeholder, room, "…"))
+	}
+	// De un texto largo se ve el final, que es donde se escribe.
+	if extra := ansi.StringWidth(value) - room; extra > 0 {
+		value = "…" + ansi.TruncateLeft(value, extra+1, "")
+	}
+	return prompt + p.Fg(brand.Concrete, value) + m.cursor()
+}
+
+// foot compone lo que va bajo la conversación: la línea de trabajo, lo que espera en la cola,
+// la regla, el editor con su lista si la hay y las teclas. Devuelve también en qué línea
+// empieza el editor, para colocar el cursor.
+func (m Model) foot(total, height int) ([]string, int) {
+	lines, offset := m.footLines(total, height)
+	// Con el carril plegado, su resumen cierra la pantalla bajo las teclas.
+	if status := m.statusLine(total); status != "" && len(lines) > 0 {
+		lines = append(lines[:len(lines)-1:len(lines)-1], status, "")
+	}
+	return lines, offset
+}
+
+// asking dice si hay una pregunta que contestar en pantalla; al salir o con Pi caído ya no.
+func (m Model) asking() bool {
+	return len(m.asks) > 0 && !m.closing && m.gone == nil
+}
+
+func (m Model) footLines(total, height int) ([]string, int) {
+	p := m.p
+	// Las teclas no comparten fila con el carril: tienen la pantalla entera.
+	across := total
+	if m.railShown() {
+		across += railGap + railWidth
+	}
+	if m.asking() {
+		reserved := 2
+		if m.statusLine(total) != "" {
+			reserved++
+		}
+		return m.panel(total, max(0, height-reserved)), 0
+	}
+	if m.models != nil {
+		return m.modelsFoot(total, across)
+	}
+	if m.changes {
+		return []string{
+			m.workingLine(), "", p.Fg(brand.Structure, strings.Repeat("─", total)),
+			"  " + p.Fg(brand.Faint, ansi.Truncate(m.w.changesHint, max(1, total-2), "…")), "",
+			p.Fg(brand.Faint, ansi.Truncate(m.w.keysChanges, across, "…")), "",
+		}, 3
+	}
+	lines := []string{m.workingLine()}
+	for _, queued := range m.queue {
+		lines = append(lines, p.Fg(brand.Faint, "· "+m.w.queued+"  ")+p.Fg(brand.Muted, ansi.Truncate(oneLine(queued), max(1, total-len(m.w.queued)-4), "…")))
+	}
+	lines = append(lines, "", p.Fg(brand.Structure, strings.Repeat("─", total)))
+	offset := len(lines)
+	lines = append(lines, m.editorLines(total)...)
+	keys := m.keys()
+	if m.menu != nil && m.editing() {
+		lines = append(lines, m.menuLines(total, height-len(lines)-6)...)
+		keys = m.w.keysSlash
+		if m.menu.kind == fileMenu {
+			keys = m.w.keysFile
+		}
+	}
+	return append(lines, "", p.Fg(brand.Faint, ansi.Truncate(keys, across, "…")), ""), offset
+}
+
+func (m Model) keys() string {
+	w := m.w
+	switch {
+	case m.gone != nil && m.options.Reopen != nil:
+		return w.keysReopen
+	case m.gone != nil:
+		return w.keysGone
+	case m.focus:
+		return w.keysFocus + " · " + w.keysQuit
+	}
+	parts := []string{w.keysIdle}
+	if m.working() {
+		parts = []string{w.keysQueue, w.keysWorking}
+	}
+	if len(m.tools) > 0 || len(m.receipts()) > 0 {
+		parts = append(parts, w.tabHint)
+	}
+	if m.width >= railFrom {
+		parts = append(parts, w.railKey)
+	}
+	return strings.Join(append(parts, w.keysQuit), " · ")
+}
+
+// screen compone la pantalla entera, con tantas líneas como alto tiene la terminal.
+func (m Model) screen() string {
+	p, total := m.p, m.total()
+	height := m.height
+	if height <= 0 {
+		height = 24
+	}
+	if m.width > 0 && (m.width < smallestWidth || height < smallestHeight) {
+		lines := []string{"", "  " + ansi.Truncate(m.w.tooSmall, max(1, m.width-2), "…"), "  " + ansi.Truncate(fmt.Sprintf("%d×%d", smallestWidth, smallestHeight), max(1, m.width-2), "…")}
+		for len(lines) < height {
+			lines = append(lines, "")
+		}
+		return strings.Join(lines[:height], "\n")
+	}
+	// La cabecera cruza la pantalla entera, también sobre el carril.
+	across := total
+	if m.railShown() {
+		across += railGap + railWidth
+	}
+	title := m.w.session
+	switch {
+	case m.models != nil:
+		title = m.w.modelsTitle
+	case m.changes:
+		title = m.w.changesTitle
+	}
+	left := p.Wordmark() + "   " + p.Fg(brand.Muted, title)
+	right := ansi.Truncate(m.place(), max(0, across-ansi.StringWidth(left)-2), "…")
+	header := left + strings.Repeat(" ", max(1, across-ansi.StringWidth(left)-ansi.StringWidth(right))) + p.Fg(brand.Faint, right)
+
+	content := m.body(total)
+	body := content.lines
+	// El recibo elegido se marca en el margen, que es donde el revisor pone su cursor.
+	marked := -1
+	if m.focus {
+		if start, ok := content.starts[m.selected]; ok {
+			marked = start
+		}
+	}
+	if m.gone != nil {
+		body = append(append([]string{}, body...), "", p.Fg(brand.Removed, "× "+m.w.gone))
+		// De una causa larga se enseña cómo terminó y lo último que dejó dicho.
+		cause := m.wrapped(m.gone.Error(), total-2)
+		if len(cause) > causeLines {
+			cause = append([]string{cause[0], "…"}, cause[len(cause)-causeLines+2:]...)
+		}
+		for _, line := range cause {
+			body = append(body, "  "+p.Fg(brand.Muted, line))
+		}
+	}
+
+	// Una pregunta abierta ocupa el sitio de la entrada.
+	foot, ruleAt := m.foot(total, height)
+	ruleAt--
+	asking := m.asking()
+	room := max(0, height-2-len(foot))
+	// La vista de cambios ocupa el sitio de la conversación mientras no haya que contestar nada.
+	viewing := (m.changes || m.models != nil) && !asking && m.gone == nil
+	switch {
+	case viewing && m.models != nil:
+		body, marked = m.modelsBody(total, room)
+	case viewing:
+		body, marked = m.changesBody(total, room)
+	}
+	scroll := 0
+	if !asking && !viewing && m.gone == nil {
+		scroll = min(m.scroll, max(0, len(body)-room))
+	}
+	if scroll > 0 {
+		// Cuánto queda por debajo se dice en la regla, sin mover nada.
+		hint := " " + m.w.below(scroll)
+		foot[ruleAt] = p.Fg(brand.Structure, strings.Repeat("─", max(0, total-ansi.StringWidth(hint)))) + p.Fg(brand.Faint, hint)
+	}
+	top := max(0, len(body)-room-scroll)
+	if viewing {
+		top = 0
+	}
+	window := body[top:min(len(body), top+room)]
+	lines := []string{"  " + header, ""}
+	for offset, line := range window {
+		switch {
+		case top+offset == marked:
+			line = p.Fg(brand.Yellow, "▸") + " " + line
+			if p.Color {
+				line = p.Bg(brand.FocusBand, line+strings.Repeat(" ", max(0, total+2-ansi.StringWidth(line))))
+			}
+		case line != "":
+			line = "  " + line
+		}
+		lines = append(lines, line)
+	}
+	for len(lines) < 2+room {
+		lines = append(lines, "")
+	}
+	for _, line := range foot {
+		if line != "" {
+			line = "  " + line
+		}
+		lines = append(lines, line)
+	}
+	if len(lines) > height {
+		lines = lines[len(lines)-height:]
+	}
+	if m.railShown() {
+		// El carril ocupa desde la primera línea de la conversación hasta la última con contenido;
+		// las teclas quedan libres debajo.
+		rail, chosen := m.railLines(max(0, len(lines)-4))
+		edge := 2 + total + railGap/2
+		for index := 2; index < len(lines)-2; index++ {
+			line := lines[index] + strings.Repeat(" ", max(0, edge-ansi.StringWidth(lines[index]))) + p.Fg(brand.Structure, "│")
+			switch at := index - 2; {
+			case at == chosen && at < len(rail):
+				picked := p.Fg(brand.Yellow, "▸") + " " + rail[at]
+				if p.Color {
+					picked = p.Bg(brand.FocusBand, picked+strings.Repeat(" ", max(0, railWidth+2-ansi.StringWidth(picked))))
+				}
+				line += picked
+			case at < len(rail) && rail[at] != "":
+				line += "  " + rail[at]
+			}
+			lines[index] = line
+		}
+	}
+	return strings.Join(lines, "\n")
+}

@@ -1,0 +1,263 @@
+package tui
+
+import (
+	"os"
+	"os/exec"
+	"path/filepath"
+	"strings"
+	"testing"
+	"time"
+
+	tea "charm.land/bubbletea/v2"
+	"github.com/charmbracelet/x/ansi"
+
+	"n_ein/internal/engine"
+	"n_ein/internal/workdoc"
+)
+
+var surveyed = survey{
+	doc:       true,
+	objective: "el aviso de versión nueva cabe en 80 columnas sin mover el menú",
+	tasks: []workdoc.Task{
+		{State: workdoc.Done, Text: "T1 · reproducir en 80 columnas — test rojo"},
+		{State: workdoc.Done, Text: "T2 · test del recorte — verde"},
+		{State: workdoc.Open, Text: "T3 · partir el aviso — lo que entrega. Blocked by: T2."},
+		{State: workdoc.Open, Text: "T4 · notas de versión — texto. Blocked by: T3."},
+		{State: workdoc.Dropped, Text: "T5 · otra cosa — descartada: no hace falta"},
+	},
+	changes: []change{{path: "go/cmd/n-ein/ui.go", added: 9, removed: 3}, {path: "go/cmd/n-ein/ui_test.go", added: 14}},
+	branch:  "feat/aviso-80col",
+	stats:   engine.Stats{Model: "nein/auto", Thinking: "medium", ContextPercent: 38.2, ContextWindow: 272000},
+}
+
+// wide abre una sesión ancha con el carril ya informado.
+func wide(t *testing.T, width, height int, data survey) *harness {
+	t.Helper()
+	h := open(t, width, height)
+	h.model.inspect = func() survey { h.surveys++; return data }
+	h.send(surveyMsg{data})
+	return h
+}
+
+func TestRailShowsJobChangesAndSession(t *testing.T) {
+	h := wide(t, 120, 34, surveyed)
+	h.typeText("que parta en dos líneas sin mover el menú")
+	h.key(tea.KeyEnter, 0)
+	h.event(
+		engine.Route{Model: "openai-codex/gpt-6-sol", Thinking: "medium", Class: "ordinario"},
+		engine.Status{Key: "nein-usage", Text: "Codex 5h 23% · sem 40% │ Claude 5h 82% (2h 0m)"},
+		engine.TextDelta{Text: "El aviso se compone en renderHome como una sola fila centrada."},
+		engine.MessageDone{Stop: "toolUse", Blocks: []engine.Block{{Text: "El aviso se compone en renderHome como una sola fila centrada."}}},
+		engine.ToolStarted{ID: "a", Name: "bash", Args: map[string]any{"command": "go test ./cmd/n-ein/ -run TestHome"}},
+	)
+	h.now = h.now.Add(6 * time.Second)
+	h.expectScreen(`
+  n_ein   sesión                                                                                    proyecto · preview
+
+  ▏ que parta en dos líneas sin mover el menú                                      │  // 001  ENCARGO
+                                                                                   │
+  El aviso se compone en renderHome como una sola fila centrada.                   │  el aviso de versión nueva cabe
+                                                                                   │  en 80 columnas sin mover el menú
+  ▸ ejecuta   go test ./cmd/n-ein/ -run TestHome                                   │
+                                                                                   │  ✓ T1 reproducir en 80 columnas
+                                                                                   │  ✓ T2 test del recorte
+                                                                                   │  ▸ T3 partir el aviso
+                                                                                   │    T4 notas de versión
+                                                                                   │
+                                                                                   │  // 002  CAMBIOS
+                                                                                   │
+                                                                                   │  go/cmd/n-ein/ui.go       +9   −3
+                                                                                   │  go/cmd/n-ein/ui_test.go +14
+                                                                                   │
+                                                                                   │  // 003  SESIÓN
+                                                                                   │
+                                                                                   │  modelo    gpt-6-sol · medium
+                                                                                   │  rama      feat/aviso-80col
+                                                                                   │
+                                                                                   │  contexto   38% ━━━━──────
+                                                                                   │  codex 5h   23% ━━────────
+                                                                                   │  codex sem  40% ━━━━──────
+                                                                                   │  claude 5h  82% ━━━━━━━━── 2h 0m
+                                                                                   │
+   u   ejecutando…  6 s · esc interrumpe                                           │
+                                                                                   │
+  ──────────────────────────────────────────────────────────────────────────────   │
+  ▸ escribe para redirigir a ein · enter lo encola                                 │
+                                                                                   │
+  enter encola · esc interrumpe · tab recibos · ctrl+b carril · ctrl+c salir
+`)
+}
+
+func TestRailHidesWithCtrlBAndInNarrowTerminals(t *testing.T) {
+	h := wide(t, 120, 34, surveyed)
+	if !strings.Contains(h.model.screen(), "// 001  ENCARGO") {
+		t.Fatalf("pantalla:\n%s", h.model.screen())
+	}
+	h.key('b', tea.ModCtrl)
+	screen := h.model.screen()
+	if strings.Contains(screen, "ENCARGO") || strings.Contains(screen, "│") {
+		t.Fatalf("ctrl+b debía ocultar el carril:\n%s", screen)
+	}
+	// Sin carril, la conversación recupera el ancho.
+	rule := ""
+	for _, line := range h.screen() {
+		if strings.HasPrefix(strings.TrimSpace(line), "──") {
+			rule = strings.TrimSpace(line)
+		}
+	}
+	if ansi.StringWidth(rule) != 100 {
+		t.Fatalf("regla sin carril: %q", rule)
+	}
+	h.key('b', tea.ModCtrl)
+	if !strings.Contains(h.model.screen(), "// 001  ENCARGO") {
+		t.Fatal("ctrl+b debía volver a mostrarlo")
+	}
+	h.send(tea.WindowSizeMsg{Width: 100, Height: 30})
+	screen = h.model.screen()
+	if strings.Contains(screen, "ENCARGO") || strings.Contains(screen, "ctrl+b") {
+		t.Fatalf("en 100 columnas no cabe el carril ni se ofrece:\n%s", screen)
+	}
+}
+
+func TestRailWithoutWorkDocumentOrChanges(t *testing.T) {
+	h := wide(t, 120, 30, survey{branch: "main", stats: engine.Stats{Model: "openai-codex/gpt-6-luna", Thinking: "high", ContextPercent: -1}})
+	screen := h.model.screen()
+	for _, want := range []string{
+		"│  // 001  ENCARGO\n", "│  sin documento de trabajo\n", "│  sin cambios\n",
+		"│  modelo    gpt-6-luna · high\n", "│  rama      main\n", "│  contexto     –\n",
+	} {
+		if !strings.Contains(screen, want) {
+			t.Fatalf("falta %q:\n%s", want, screen)
+		}
+	}
+}
+
+func TestRailIsSurveyedAfterEachToolAndTurn(t *testing.T) {
+	h := wide(t, 120, 34, surveyed)
+	h.typeText("hola")
+	h.key(tea.KeyEnter, 0)
+	before := h.surveys
+	h.send(eventMsg{engine.ToolStarted{ID: "a", Name: "edit", Args: map[string]any{"path": "a.go"}}})
+	if h.surveys != before {
+		t.Fatal("empezar una herramienta no cambia nada que medir")
+	}
+	h.send(eventMsg{engine.ToolFinished{ID: "a", Name: "edit", Ran: true}})
+	if h.surveys != before+1 {
+		t.Fatalf("tras la herramienta: %d medidas", h.surveys-before)
+	}
+	h.send(eventMsg{engine.Settled{}})
+	if h.surveys != before+2 {
+		t.Fatalf("tras el turno: %d medidas", h.surveys-before)
+	}
+}
+
+func TestRailFitsWhenTheJobIsLong(t *testing.T) {
+	long := surveyed
+	long.tasks = nil
+	for i := 1; i <= 30; i++ {
+		state := workdoc.Open
+		if i < 18 {
+			state = workdoc.Done
+		}
+		long.tasks = append(long.tasks, workdoc.Task{State: state, Text: "T" + strings.Repeat("1", i%3+1) + " · tarea número " + strings.Repeat("x", i)})
+	}
+	for i := 0; i < 40; i++ {
+		long.changes = append(long.changes, change{path: "src/" + strings.Repeat("dir/", i%5) + "fichero.go", added: i})
+	}
+	for _, size := range [][2]int{{120, 24}, {140, 34}, {220, 60}} {
+		h := wide(t, size[0], size[1], long)
+		lines := h.screen()
+		if len(lines) != size[1] {
+			t.Fatalf("%v: %d líneas", size, len(lines))
+		}
+		for _, line := range lines {
+			if got := ansi.StringWidth(line); got > size[0] {
+				t.Fatalf("%v: línea de %d: %q", size, got, line)
+			}
+		}
+		screen := strings.Join(lines, "\n")
+		// Por largo que sea, se ve la tarea en curso y las tres secciones.
+		for _, want := range []string{"▸ T", "// 002  CAMBIOS", "// 003  SESIÓN", "contexto"} {
+			if !strings.Contains(screen, want) {
+				t.Fatalf("%v: falta %q:\n%s", size, want, screen)
+			}
+		}
+	}
+}
+
+func TestQuotaStatusBecomesMeters(t *testing.T) {
+	got := quotas("Codex 5h 23% · sem 40% │ Claude 5h 82% (2h 0m) · uso extra")
+	want := []quota{{"codex 5h", 23, ""}, {"codex sem", 40, ""}, {"claude 5h", 82, "2h 0m"}}
+	if len(got) != len(want) {
+		t.Fatalf("cuotas: %+v", got)
+	}
+	for i := range want {
+		if got[i] != want[i] {
+			t.Fatalf("cuota %d: %+v, esperada %+v", i, got[i], want[i])
+		}
+	}
+	if len(quotas("texto que no es de cuotas")) != 0 || len(quotas("")) != 0 {
+		t.Fatal("un estado ilegible no produce medidores")
+	}
+}
+
+// La medida real: lo modificado frente a HEAD, lo nuevo y el documento de la rama.
+func TestLookReadsGitAndTheWorkDocument(t *testing.T) {
+	project := t.TempDir()
+	git := func(args ...string) {
+		t.Helper()
+		cmd := exec.Command("git", append([]string{"-C", project, "-c", "user.name=t", "-c", "user.email=t@t", "-c", "commit.gpgsign=false"}, args...)...)
+		if out, err := cmd.CombinedOutput(); err != nil {
+			t.Fatalf("git %v: %v\n%s", args, err, out)
+		}
+	}
+	write := func(path, content string) {
+		t.Helper()
+		full := filepath.Join(project, path)
+		if err := os.MkdirAll(filepath.Dir(full), 0o755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(full, []byte(content), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	git("init", "-q", "-b", "feat/carril")
+	write("a.txt", "uno\ndos\ntres\n")
+	write("docs/work/2026-12-11-carril.md", "# Carril\n\nEstado: activo · Rama: feat/carril\nObjetivo: ver el encargo\x1b[2J sin preguntar.\n\n## Tareas\n\n- [x] T1 · Medir\x1b]52;c;aGk=\x07 — hecho\n- [ ] T2 · Pintar — lo que entrega. Blocked by: T1.\n")
+	git("add", "-A")
+	git("commit", "-qm", "base")
+	write("a.txt", "uno\nDOS\ntres\ncuatro\n")
+	write("nuevo.txt", "x\ny\nz\n")
+
+	h := open(t, 120, 34)
+	h.model.options.Project = project
+	found := h.model.look()
+	if !found.doc || found.objective != "ver el encargo sin preguntar." || len(found.tasks) != 2 || found.branch != "feat/carril" {
+		t.Fatalf("documento: %+v", found)
+	}
+	// El documento es texto del disco: sus secuencias de control no llegan a la pantalla.
+	if found.tasks[0].Text != "T1 · Medir — hecho" {
+		t.Fatalf("tarea sin limpiar: %q", found.tasks[0].Text)
+	}
+	want := []change{{path: "a.txt", added: 2, removed: 1}, {path: "nuevo.txt", added: 3}}
+	if len(found.changes) != 2 || found.changes[0] != want[0] || found.changes[1] != want[1] {
+		t.Fatalf("cambios: %+v", found.changes)
+	}
+}
+
+// Con sitio de sobra no se esconde nada: todos los cambios y todas las tareas.
+func TestRailShowsEverythingThatFits(t *testing.T) {
+	data := surveyed
+	data.changes = []change{{path: "a.go", added: 1}, {path: "b.go", added: 2}, {path: "c.go", added: 3}, {path: "d.go", added: 4}, {path: "e.go", added: 5}}
+	h := wide(t, 120, 34, data)
+	screen := h.model.screen()
+	if strings.Contains(screen, "más") || !strings.Contains(screen, "│  e.go") || !strings.Contains(screen, "T4 notas de versión") {
+		t.Fatalf("pantalla:\n%s", screen)
+	}
+	// Con el alto justo, los cambios ceden hasta tres filas y la tarea en curso sigue a la vista.
+	h.send(tea.WindowSizeMsg{Width: 120, Height: 26})
+	screen = h.model.screen()
+	if !strings.Contains(screen, "▸ T3 partir el aviso") || !strings.Contains(screen, "… 3 más") || !strings.Contains(screen, "│  b.go") {
+		t.Fatalf("pantalla en 26 filas:\n%s", screen)
+	}
+}

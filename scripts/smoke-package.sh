@@ -48,6 +48,12 @@ rg -q '"error":"sesión desconocida"' "$test_dir/previewer-stdio"
 # `nein previewer` llega al revisor instalado; su diagnóstico es el que muestra doctor --runtime.
 "$target/bin/n-ein" --project "$project" previewer check > "$test_dir/previewer-check"
 rg -q '^// 003 REVISOR · .* · TUI lista$' "$test_dir/previewer-check"
+# `nein tui` existe en el launcher instalado y no se abre a ciegas sin una terminal delante.
+if "$target/bin/n-ein" --project "$project" tui < /dev/null > /dev/null 2> "$test_dir/tui-err"; then
+  printf 'nein tui debía negarse sin terminal.\n' >&2
+  exit 1
+fi
+rg -q 'nein tui necesita una terminal' "$test_dir/tui-err"
 
 # La ruta nueva también funciona desde el paquete, antes de crear sesiones o llamar al modelo.
 git init -q -b main "$project"
@@ -67,7 +73,7 @@ printf '%s\n' '{"name":"smoke","base":"main","steps":[{"head":"first"},{"head":"
 bun -e 'const p=await Bun.file(process.argv[1]).json(); if(p.stages.length!==3 || p.stages[2].kind!=="integration") throw new Error("missing installed chain integration");' "$test_dir/chain-plan.json"
 
 "$target/bin/n-ein" --project "$project" --view configuracion --once > "$test_dir/config-view"
-rg -q 'openai-codex/gpt-6-sol' "$test_dir/config-view"
+rg -Fq 'openai-codex/gpt-6.2-sol' "$test_dir/config-view"
 rg -q 'openai-codex/gpt-6-luna' "$test_dir/config-view"
 rg -q 'preview' "$test_dir/config-view"
 N_EIN_HOME="$test_dir" N_EIN_LINK_DIR="$test_dir/local-bin" \

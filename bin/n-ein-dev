@@ -4,6 +4,11 @@ set -euo pipefail
 # El relevo vuelve al proyecto del coordinador aunque una herramienta cambie de cwd.
 export N_EIN_COORDINATOR_ROOT="$(git rev-parse --show-toplevel 2>/dev/null || pwd -P)"
 
+# BLINDAJE -> El fichero donde una interfaz propia espera el relevo es para este lanzador: Pi y lo
+# que Pi lance no lo heredan, o un lanzador anidado entregaría el suyo en el de fuera.
+handoff_out="${N_EIN_HANDOFF_OUT:-}"
+unset N_EIN_HANDOFF_OUT
+
 # [FLOW] ARRANQUE AISLADO
 # Pi conserva su configuración, autenticación y sesiones dentro de este hogar.
 repo_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)"
@@ -185,6 +190,12 @@ if [[ -s "$handoff_signal" ]]; then
   if [[ "$destination" != "claude" || ! -f "$summary_path" ]]; then
     printf '[ERR] :: HANDOFF_BAD :: target: %s\n' "$destination" >&2
     exit 69
+  fi
+  # La interfaz propia (`nein tui`) habla con Pi por tuberías y es ella quien tiene la terminal:
+  # recibe el relevo en el fichero que indicó y abre Claude cuando la ha soltado.
+  if [[ -n "$handoff_out" ]]; then
+    printf '%s\n%s\n' "$destination" "$summary_path" > "$handoff_out"
+    exit 0
   fi
   # Claude tiene su propia carpeta temporal: recibe el temporal original.
   TMPDIR="$system_tmp" "$repo_dir/bin/n-ein-claude-dev" --handoff "$summary_path"
