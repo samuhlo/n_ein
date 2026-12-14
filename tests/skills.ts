@@ -97,6 +97,13 @@ for (const [text, rule, why] of [
   [intent, /your recommended one first/, "intent: la recomendación va la primera"],
   [intent, /candidate answers/, "intent: una pregunta abierta se convierte en opciones"],
   [intent, /resume building on the answers/, "intent: dentro de un encargo autorizado no pide otro permiso"],
+  // Las decisiones pendientes van por el selector en cualquier momento, no solo antes de construir.
+  [flow, /\*\*Decisions reach the user as a selection\.\*\*/, "flow.md: regla general de decisiones por selector"],
+  [flow, /at the end of an investigation or a proposal/, "flow.md: también al cerrar una investigación o una propuesta"],
+  [flow, /in that same turn/, "flow.md: en el mismo turno, sin dejarlas para después"],
+  [flow, /the reply ends on the selection/, "flow.md: la respuesta termina en el selector"],
+  [intent, /confirmation through the selection tool/, "intent: la confirmación también se elige"],
+  [ask, /would otherwise end listing decisions or questions/, "nein_ask: dice cuándo usarla"],
 ] as const) assert.match(text, rule, why);
 for (const [text, rule, why] of [
   [flow, /offer it and say which uncertainty/, "flow.md ya no ofrece intent y espera"],

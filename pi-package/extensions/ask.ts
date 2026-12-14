@@ -16,7 +16,7 @@ const question = Type.Object({
 export const ASK_TOOL = {
   name: "nein_ask",
   description:
-    "Ask the user 1-4 decisions that are genuinely theirs, each with 2-4 closed options and your recommendation when you have one; they can always type another answer. Turn an open question into candidate answers; keep explanations in text. Returns each answer, or that the user dismissed it.",
+    "Ask the user 1-4 decisions that are genuinely theirs, each with 2-4 closed options and your recommendation when you have one; they can always type another answer. Use it whenever a reply would otherwise end listing decisions or questions for the user. Turn an open question into candidate answers; keep explanations in text. Returns each answer, or that the user dismissed it.",
   parameters: Type.Object({ questions: Type.Array(question, { minItems: 1, maxItems: 4 }) }),
 };
 
