@@ -79,12 +79,15 @@ func (m Model) openChanges() (Model, tea.Cmd) {
 	return m, m.loadDiff()
 }
 
-func (m Model) changesKey(value string) (tea.Model, tea.Cmd) {
-	move := func(step int) {
-		if next, ok := firstLine(m.diffRows, m.line+step, step); ok {
-			m.line = next
-		}
+// moveLine lleva el cursor del diff a la línea siguiente o anterior, saltando las cabeceras de bloque.
+func (m *Model) moveLine(step int) {
+	if next, ok := firstLine(m.diffRows, m.line+step, step); ok {
+		m.line = next
 	}
+}
+
+func (m Model) changesKey(value string) (tea.Model, tea.Cmd) {
+	move := m.moveLine
 	switch value {
 	case "esc":
 		m.changes = false

@@ -242,6 +242,8 @@ func (m Model) panel(width, rows int) []string {
 	}
 
 	var controls []string
+	// at y size son las líneas de la opción elegida dentro de los controles.
+	at, size := m.asks[0].cursor, 1
 	keys := m.w.keysChoose
 	switch q.Method {
 	case engine.AskConfirm, engine.AskSelect:
@@ -252,22 +254,41 @@ func (m Model) panel(width, rows int) []string {
 		}
 		// Las etiquetas cortas comparten columna con sitio, como en la maqueta.
 		labels = min(max(labels, 16), max(8, width/2))
+		// Si alguna explicación no cabe junto a su opción, todas van debajo, enteras: quien elige
+		// tiene que poder leerlas.
+		stacked := false
+		for _, c := range choices {
+			stacked = stacked || ansi.StringWidth(c.note) > width-2-labels-2
+		}
 		for index, c := range choices {
-			label := ansi.Truncate(c.label, labels, "…")
-			label += strings.Repeat(" ", labels-ansi.StringWidth(label))
-			note := ""
-			if c.note != "" {
-				note = ansi.Truncate(c.note, max(0, width-2-labels-2), "…")
+			focus := index == current.cursor
+			if focus {
+				at = len(controls)
 			}
-			if index != current.cursor {
-				controls = append(controls, strings.TrimRight("  "+p.Fg(brand.Muted, label)+"  "+p.Fg(brand.Faint, note), " "))
-				continue
+			label, note := ansi.Truncate(c.label, labels, "…"), ""
+			switch {
+			case stacked:
+				label = ansi.Truncate(c.label, max(1, width-2), "…")
+			case c.note != "":
+				label += strings.Repeat(" ", labels-ansi.StringWidth(label))
+				note = "  " + p.Fg(brand.Faint, ansi.Truncate(c.note, max(0, width-2-labels-2), "…"))
 			}
-			line := p.Fg(brand.Yellow, "▸") + " " + p.Bold(p.Fg(brand.Concrete, label)) + "  " + p.Fg(brand.Faint, note)
-			if p.Color {
-				line = p.Bg(brand.FocusBand, line+strings.Repeat(" ", max(0, width-ansi.StringWidth(line))))
+			line := "  " + p.Fg(brand.Muted, label) + note
+			if focus {
+				line = p.Fg(brand.Yellow, "▸") + " " + p.Bold(p.Fg(brand.Concrete, label)) + note
+				if p.Color {
+					line = p.Bg(brand.FocusBand, line+strings.Repeat(" ", max(0, width-ansi.StringWidth(line))))
+				}
 			}
 			controls = append(controls, strings.TrimRight(line, " "))
+			if stacked && c.note != "" {
+				for _, wrapped := range m.wrapped(c.note, max(1, width-4)) {
+					controls = append(controls, "    "+p.Fg(brand.Faint, wrapped))
+				}
+			}
+			if focus {
+				size = len(controls) - at
+			}
 		}
 		switch {
 		case q.Title == guardTitle:
@@ -302,7 +323,8 @@ func (m Model) panel(width, rows int) []string {
 	if room := max(1, rows-frame); len(controls) > room {
 		start := len(controls) - room
 		if q.Method != engine.AskEditor {
-			start = min(max(0, current.cursor-room/2), start)
+			// La opción elegida se ve entera si cabe, centrada cuando sobra sitio.
+			start = min(max(0, at-max(0, room-size)/2), start)
 		}
 		controls = controls[start : start+room]
 	}

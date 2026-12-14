@@ -8,14 +8,14 @@ Herramienta de programación sobre Pi y Claude: calidad, poca fricción, continu
 
 **Un agente y un modelo por encargo.** Samu confirmó el 7 de octubre cerrar el experimento de paralelismo y consolidar el recorrido directo. El modelo se elige según el encargo, se conserva al continuar y puede elevarse si aparece riesgo; la elección manual se respeta. Ahorrar no justifica omitir consumidores, mensajes, documentación o comprobaciones.
 
-La conversación es la entrada normal: ayudar a diseñar cuando se pide o acepta `intent`, ejecutar un encargo claro, aplicar «hazlo» al acuerdo, incorporar correcciones y retomar sin repetir entrevistas. Un acuerdo de diseño no autoriza construir por sí solo. Los comandos son atajos.
+La conversación es la entrada normal: ayudar a diseñar con `intent` cuando se pide o cuando queda una duda que cambia el resultado, con preguntas de selección, ejecutar un encargo claro, aplicar «hazlo» al acuerdo, incorporar correcciones y retomar sin repetir entrevistas. Un acuerdo de diseño no autoriza construir por sí solo. Los comandos son atajos.
 
 El experimento de equipo se conserva desactivado: `N_EIN_TEAM=1` lo habilita expresamente para pruebas. No volver a delegación económica, roles fijos ni fases SDD. Su evaluación no demostró rentabilidad general y detectó que un directo con tests verdes podía explicar mal un rechazo en UI. Se reforzó la revisión del recorrido completo.
 
 ## Estado y continuidad
 
 - Rama del proyecto: consultar Git y el documento de trabajo de la rama en `docs/work/`; la conversación actual prevalece sobre propuestas anteriores.
-- Versión del checkout: consultar `VERSION`. Entrega actual: `0.11.0-alpha.1`, canal preview. [Notas de versión](releases/0.11.0-alpha.1.md). La versión personal instalada se comprueba en su `install.json`; publicar no la actualiza por sí solo.
+- Versión del checkout: consultar `VERSION`. Entrega actual: `0.11.0-alpha.2`, canal preview. [Notas de versión](releases/0.11.0-alpha.2.md). La versión personal instalada se comprueba en su `install.json`; publicar no la actualiza por sí solo.
 - Pi, Claude Code, el puente de Claude y CodeGraph se fijan en `runtime.json`, con sus lockfiles; el vigía de runtimes los sube cuando la matriz pasa. No asumir que los binarios globales coinciden.
 - Preferencias y ajustes personales viven fuera del paquete, en `~/.n_ein`. Mantener credenciales en su hogar nativo; no copiarlas desde el banco.
 - Cada encargo que no se puede retomar desde el diff tiene su documento en `docs/work/`, única guía de ese encargo; al cerrarse pasa a `docs/work/closed/`. Decisiones duraderas, glosario e instrucciones del proyecto aportan memoria selectiva.
@@ -27,6 +27,8 @@ El experimento de equipo se conserva desactivado: `N_EIN_TEAM=1` lo habilita exp
 El TODO legible con el modo de actividad y la rama, un documento por encargo, la calidad de vida en Pi y las publicaciones de 0.8.0-alpha.1 y 0.9.0-alpha.1 se siguieron cada uno en su documento, ya cerrado en [docs/work/closed](work/closed/). Los runtimes al día y 0.7.0-alpha.1 se siguieron en el `WORK.md` de entonces (en Git); «Opus piensa, GPT ejecuta» y 0.6.0-alpha.1 están en [su encargo archivado](archive/work/2026-11-03-opus-gentle.md), y los anteriores en [archive/work](archive/work/).
 
 ## Entrega actual
+
+`0.11.0-alpha.2` corrige lo primero que salió al usar `nein tui`: la conversación se desplaza con la rueda y con `mayús+↑/↓`. Además `intent` arranca por iniciativa del agente ante una duda que cambia el resultado y pregunta con opciones para elegir ([decisión](01-decisiones.md#intent-salta-solo-y-pregunta-con-opciones-14-de-diciembre)). La publicación se sigue en su documento de `docs/work/`.
 
 `0.11.0-alpha.1` trae la sesión propia, `nein tui`: una interfaz en Go y Bubble Tea que usa Pi sin interfaz como motor ([decisión](01-decisiones.md#interfaz-de-sesión-propia-en-go-con-pi-como-motor-11-de-diciembre)). Es una entrada adicional; `nein` sigue abriendo Pi y Claude, y la sesión es la misma en las tres. Su `/modelo` es el panel de modelos entero, `nein/auto` enruta a Sol 6.2 y la cuota de Codex vuelve a verse ([decisión](01-decisiones.md#sol-62-en-neinauto-y-panel-de-modelos-en-nein-tui-11-de-diciembre)). Lleva los programas base de 0.10.0-alpha.5, que publicó el vigía (Pi 1.9.0), y la licencia MIT. Publicación verificada (adjuntos, attestation y Pages) en su documento de `docs/work/closed/`.
 

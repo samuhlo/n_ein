@@ -16,22 +16,22 @@ El agente investiga, implementa y revisa en la propia sesión. El enrutador usa 
 
 Capacidad central desde la primera versión, basada en [grill-me](sources/matt-skills/skills/productivity/grill-me/SKILL.md), [grilling](sources/matt-skills/skills/productivity/grilling/SKILL.md) y el [intent-channel de Ein](archive/ein-workspace/runtime/skills/local/intent-channel/SKILL.md). Su propósito es entender y concretar qué merece construirse antes de gastar en una solución equivocada. Se implementa inicialmente como skill/instrucción invocable del runtime, sin un motor de entrevistas nuevo. El nombre exacto del comando puede adaptarse al host; el usuario lo reconoce como `intent`.
 
-La skill (`pi-package/skills/intent/SKILL.md`) sigue la redacción de `grilling`: sus palabras guía (*implacable*, *árbol de decisiones*, *frontera*, *rondas*) y su formato de ronda, con la pregunta numerada y debajo `▸ Recomiendo:`. Matt usa emoji en ese formato; aquí se cambian por la gramática de STYLE. Lo que n_ein añade va al final y en positivo: el permiso de implementar es aparte y el acuerdo se guarda en `WORK.md`.
+La skill (`pi-package/skills/intent/SKILL.md`) sigue la redacción de `grilling`: sus palabras guía (*implacable*, *árbol de decisiones*, *frontera*, *rondas*). Desde el 14 de diciembre cada ronda es una selección: opciones concretas con la recomendada primero, por `nein_ask` en Pi y `AskUserQuestion` en Claude. El formato de texto de `grilling` (pregunta numerada y `▸ Recomiendo:`) queda para cuando no hay interfaz interactiva. Lo que n_ein añade va al final y en positivo: el permiso de implementar es aparte y el acuerdo se guarda en `WORK.md`.
 
 ### Cuándo se utiliza
 
 | Situación | Comportamiento |
 |---|---|
 | Petición clara y pequeña | Trabajar con el alcance autorizado, sin activar entrevista. |
-| Una duda material concreta | Preguntar esa duda y continuar cuando se resuelva. |
-| Idea abierta o decisión importante | Proponer `intent`, explicando qué incertidumbre ayudaría a resolver; esperar aceptación. |
+| Va a construir algo y queda abierta una decisión que cambia el resultado | Arrancar `intent` sin ofrecerlo antes, a la medida de la duda: una decisión es una pregunta; varias, una ronda. |
+| Samu deja ver dudas sobre lo que quiere (un titubeo, alternativas sin elegir) | Lo mismo: preguntar con opciones antes de construir. |
 | Samu pide `intent`, ayuda para pensar/diseñar o una sesión equivalente | Entrar en la conversación de definición, aunque el agente crea entender ya el encargo. |
 
-No activarlo por una palabra clave, número de archivos o fase. Tampoco convertirlo en preflight obligatorio. La capacidad está siempre disponible; no se ejecuta en todas las peticiones.
+No activarlo por una palabra clave, número de archivos o fase, ni convertirlo en preflight obligatorio: lo que lo arranca es una duda que cambia el resultado, del agente o de Samu. Hasta el 14 de diciembre el agente lo proponía y esperaba a que se aceptase; Samu pidió que saltase más («debería saltar más a la hora de montar cosas y antes de hacer algo, para aclarar cosas que no tenga tan seguras o si ve que tengo dudas yo»). Los hechos que el agente puede averiguar y las elecciones técnicas reversibles siguen sin preguntarse.
 
 ### Cómo se conversa
 
-Modelar las decisiones y sus dependencias. En cada ronda, formular solo preguntas que puedan contestarse con lo ya conocido; usar preguntas numeradas, recomendaciones y opciones concretas que Samu pueda aceptar, matizar o rechazar. Elegir primero las decisiones que más cambian la siguiente entrega, normalmente hasta tres preguntas por ronda, con recomendación; esperar las respuestas antes de resolver sus dependientes. No exigir activar una skill cuando el usuario ya pidió esa ayuda. Si no hay ninguna idea de partida, comenzar con una pregunta llana, no un formulario. En Pi, una decisión con opciones cerradas puede ir por [`nein_ask`](#interfaz); el razonamiento y las preguntas abiertas siguen en texto.
+Modelar las decisiones y sus dependencias. En cada ronda, formular solo preguntas que puedan contestarse con lo ya conocido; usar opciones concretas con la recomendada primero, que Samu elige en un selector en vez de escribir la respuesta («debería hacerlas en formato de selección, no que tenga que ponerlas yo a mano»); siempre puede escribir otra. Elegir primero las decisiones que más cambian la siguiente entrega, normalmente hasta tres preguntas por ronda, con recomendación; esperar las respuestas antes de resolver sus dependientes. No exigir activar una skill cuando el usuario ya pidió esa ayuda. Si no hay ninguna idea de partida, comenzar con una pregunta llana, no un formulario. Una pregunta abierta se convierte en respuestas candidatas para que haya algo que elegir; en texto va solo lo que hace falta para elegir bien: los hechos averiguados y el compromiso entre opciones. En Pi el selector es [`nein_ask`](#interfaz), que en `nein tui` es un panel propio.
 
 Los hechos los averigua el agente: reutiliza conversación y evidencia del proyecto, consulta directamente el código y las fuentes pertinentes. Una investigación pendiente solo demora las preguntas que dependen de ella. No obligar a usar Scout ni preguntar a Samu lo que el código ya contesta. Distinguir hechos verificados, propuestas y supuestos abiertos.
 

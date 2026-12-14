@@ -203,6 +203,7 @@ Samu preguntó el 10 de diciembre si merecía la pena un harness propio «totalm
 - **Bubbles v2 solo para el editor** (`textarea`), aprobado el 11 de diciembre: grafemas, anchos dobles, pegado y cursor real son donde un editor hecho a mano acumula fallos. El resto se pinta a mano con el estilo de n_ein.
 - **Una confirmación no se contesta con lo que se venía escribiendo.** Como el editor admite escribir mientras ein trabaja, una pregunta de Pi ignora las teclas de sus primeros 0,6 s y, si es una confirmación, solo la mueven las flechas (la maqueta decía `j/k`): una «j» y un `enter` en vuelo no pueden elegir «ejecutar». `esc` responde lo seguro al momento.
 - **El relevo a Claude lo abre quien tiene la terminal.** `bin/n-ein-dev`, con `N_EIN_HANDOFF_OUT` definido, entrega destino y resumen en ese fichero y termina sin abrir Claude; la variable no pasa a Pi ni a lo que Pi lance. La interfaz sale y el launcher ejecuta `bin/n-ein-claude-dev --handoff`. Sin la variable, el lanzador se comporta como antes.
+- **La rueda desplaza (14 de diciembre).** El plan dejó fuera el ratón, y al usarla Samu no pudo leer lo anterior («no me deja hacer scroll»): en pantalla alterna la terminal no tiene historial y `re pág` no existe en todos los teclados. La interfaz pide los eventos de rueda y añade `mayús+↑/↓`. El precio es que seleccionar texto con el ratón pide `mayús`; `N_EIN_TUI_MOUSE=0` lo devuelve a la terminal.
 - **El contrato con Pi es una sesión grabada.** `go/internal/engine/testdata/session.rpc` sale de Pi real con un proveedor de prueba y fija también lo que envía el cliente; se vuelve a grabar al subir Pi (`go test ./internal/engine -run RealPiRuns -update`).
 
 Detalle en la [guía](guia.md#sesión-propia), en [su encargo](work/closed/2026-12-11-tui-go.md) y en las [fotos de un encargo real](https://claude.ai/code/artifact/125a06e3-7ff5-4aa6-a813-54068e087801).
@@ -221,6 +222,16 @@ Samu pidió actualizar el modelo de `nein/auto` («ya salio hasta 6.2 sol, creo 
 - **El esfuerzo solo recorre los niveles que el modelo admite**, con la regla de Pi. Un nivel que Pi recortaría al usarlo no se ofrece.
 
 Detalle en la [guía](guia.md#sesión-propia) y en [su encargo](work/closed/2026-12-11-modelos-cuotas.md).
+
+### Intent salta solo y pregunta con opciones (14 de diciembre)
+
+Samu, tras usar la 0.11.0-alpha.1: «todo lo de intent (que deberia saltar mas a la hora de montar cosas y antes de hacer algo, para aclarar cosas que no tenga tan seguras o si ve que tengo dudas yo), deberia hacerlas en formato de seleccion, no que tenga que ponerlas yo a mano».
+
+- **Arranca por iniciativa del agente.** Antes de construir, si queda abierta una decisión que cambia el resultado o Samu deja ver dudas sobre lo que quiere, el agente entra en `intent` sin ofrecerlo y esperar. Sustituye a lo acordado el 6 de octubre («se activa cuando Samu lo pide o acepta la propuesta»).
+- **A la medida de la duda.** Una decisión abierta es una pregunta; varias, una ronda. Una petición clara y pequeña va directa, y los hechos y las elecciones técnicas reversibles siguen siendo del agente.
+- **Siempre como selección.** Opciones concretas con la recomendada primero, por `nein_ask` en Pi (panel propio en `nein tui`) y `AskUserQuestion` en Claude. Una pregunta abierta se convierte en respuestas candidatas; siempre se puede escribir otra. El formato de texto queda para cuando no hay interfaz interactiva.
+- **Dentro de un encargo ya autorizado** pregunta solo lo que bloquea la primera escritura y sigue con las respuestas, sin pedir otro permiso.
+- Comprobado con el modelo real en `nein tui`, no con un banco: si pregunta de más o de menos en encargos reales, se ajusta el texto de `flow.md` y de la skill.
 
 ## Recomendaciones de diseño, revisables
 

@@ -55,6 +55,7 @@ type words struct {
 	compactAborted                              string
 	more                                        func(int) string
 	below                                       func(int) string
+	above, aboveKeys                            string
 	symbols, files, answers                     func(int) string
 	loaded, truncated, noIndex                  string
 	nextRequest, riskNext, manualKept, noChange string
@@ -165,10 +166,11 @@ var spanish = words{
 	compactAborted: "compactación cancelada",
 	more:           func(n int) string { return "… " + plural(n, "línea más", "líneas más") },
 	below:          func(n int) string { return fmt.Sprintf("↓ %d", n) },
-	symbols:        func(n int) string { return plural(n, "símbolo", "símbolos") },
-	files:          func(n int) string { return plural(n, "archivo", "archivos") },
-	answers:        func(n int) string { return plural(n, "respuesta", "respuestas") },
-	loaded:         "cargada", truncated: "recortado", noIndex: "índice no disponible",
+	above:          "↑ rueda o re pág", aboveKeys: "↑ re pág",
+	symbols: func(n int) string { return plural(n, "símbolo", "símbolos") },
+	files:   func(n int) string { return plural(n, "archivo", "archivos") },
+	answers: func(n int) string { return plural(n, "respuesta", "respuestas") },
+	loaded:  "cargada", truncated: "recortado", noIndex: "índice no disponible",
 	nextRequest: "desde la próxima petición", riskNext: "riesgo desde la próxima petición",
 	manualKept: "modelo manual: se mantiene", noChange: "sin cambio",
 	noAnswer: "sin respuesta", handoffWhen: "al terminar esta respuesta", notReady: "no preparado",
@@ -280,10 +282,11 @@ var english = words{
 	compactAborted: "compaction cancelled",
 	more:           func(n int) string { return "… " + plural(n, "more line", "more lines") },
 	below:          func(n int) string { return fmt.Sprintf("↓ %d", n) },
-	symbols:        func(n int) string { return plural(n, "symbol", "symbols") },
-	files:          func(n int) string { return plural(n, "file", "files") },
-	answers:        func(n int) string { return plural(n, "answer", "answers") },
-	loaded:         "loaded", truncated: "truncated", noIndex: "index unavailable",
+	above:          "↑ wheel or pgup", aboveKeys: "↑ pgup",
+	symbols: func(n int) string { return plural(n, "symbol", "symbols") },
+	files:   func(n int) string { return plural(n, "file", "files") },
+	answers: func(n int) string { return plural(n, "answer", "answers") },
+	loaded:  "loaded", truncated: "truncated", noIndex: "index unavailable",
 	nextRequest: "from the next request", riskNext: "risk from the next request",
 	manualKept: "manual model: kept", noChange: "no change",
 	noAnswer: "no answer", handoffWhen: "when this reply ends", notReady: "not prepared",

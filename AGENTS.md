@@ -6,7 +6,7 @@ Antes de trabajar, lee `docs/START_HERE.md` y `docs/01-decisiones.md`. Para impl
 
 El objetivo es una herramienta personal de Samu: ejecutar trabajo de programación con calidad, poca fricción y coste total razonable. Desde el rumbo aprobado el 5 de octubre, el agente trabaja directamente, sin subagentes en el recorrido ordinario, y elige un modelo para el encargo completo. Ahorrar no justifica omitir partes del encargo ni perder calidad o facilidad de revisión.
 
-`intent`, basado en `grill-me`/`grilling` y el canal de Ein, es una capacidad central desde la primera versión. Se activa cuando Samu lo pide o acepta la propuesta de usarlo; una petición clara o una duda puntual no requieren entrevista. El contrato vive en `docs/02-diseno.md`, sección «Intent: definir juntos el encargo». Acordar qué se quiere no autoriza por sí solo implementarlo.
+`intent`, basado en `grill-me`/`grilling` y el canal de Ein, es una capacidad central desde la primera versión. Arranca cuando Samu lo pide y, desde el 14 de diciembre, también por iniciativa del agente antes de construir, si queda abierta una decisión que cambia el resultado o Samu deja ver dudas; pregunta con opciones para elegir. Una petición clara y pequeña no requiere entrevista. El contrato vive en `docs/02-diseno.md`, sección «Intent: definir juntos el encargo». Acordar qué se quiere no autoriza por sí solo implementarlo.
 
 La conversación actual del usuario prevalece sobre estos documentos. Las propuestas marcadas como pendientes no son decisiones ya aprobadas. La entrega de esta documentación no autoriza por sí sola publicar, migrar instalaciones ni alterar el proyecto legado.
 

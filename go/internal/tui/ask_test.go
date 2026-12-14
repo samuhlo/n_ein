@@ -185,6 +185,65 @@ func TestSelectReturnsTheWholeOption(t *testing.T) {
 	}
 }
 
+// Una explicación que no cabe junto a su opción va debajo, entera: quien elige tiene que poder leerla.
+func TestSelectShowsLongExplanationsInFull(t *testing.T) {
+	h := open(t, 72, 28)
+	h.ask(engine.Question{ID: "s2", Method: engine.AskSelect, Title: "¿Cómo prefieres desactivar el aviso de nueva versión?", Options: []string{
+		"Variable de entorno (recomendada) — Puedes configurarla una vez en tu shell y el aviso queda desactivado en todas las ejecuciones",
+		"Opción del comando — Solo afecta a la ejecución en la que la pasas",
+		"Otra respuesta",
+	}})
+	h.expectScreen(`
+  n_ein   sesión                                    proyecto · preview
+
+
+
+
+
+
+
+
+
+
+
+
+  ────────────────────────────────────────────────────────────────────
+
+  // 001  DECISIÓN
+
+  ¿Cómo prefieres desactivar el aviso de nueva versión?
+
+  ▸ Variable de entorno (recomendada)
+      Puedes configurarla una vez en tu shell y el aviso queda
+      desactivado en todas las ejecuciones
+    Opción del comando
+      Solo afecta a la ejecución en la que la pasas
+    Otra respuesta
+
+  j/k mover · enter elegir · esc cancelar
+`)
+	h.typeText("j")
+	if screen := h.model.screen(); !strings.Contains(screen, "    Variable de entorno (recomendada)\n") || !strings.Contains(screen, "  ▸ Opción del comando\n") {
+		t.Fatalf("pantalla:\n%s", screen)
+	}
+	h.key(tea.KeyEnter, 0)
+	if answer, _ := h.answered("s2"); answer != engine.Value("Opción del comando — Solo afecta a la ejecución en la que la pasas") {
+		t.Fatalf("respuesta: %v", answer)
+	}
+	// En una pantalla baja se ve entera la opción elegida, con su explicación, y las teclas.
+	short := open(t, 72, 14)
+	short.ask(engine.Question{ID: "s3", Method: engine.AskSelect, Title: "¿Cuál?", Options: []string{
+		"Primera — " + strings.Repeat("explicación larga ", 8),
+		"Segunda — " + strings.Repeat("otra explicación larga ", 8),
+		"Tercera — corta",
+	}})
+	short.typeText("j")
+	screen := short.model.screen()
+	if !strings.Contains(screen, "▸ Segunda\n") || !strings.Contains(screen, "otra explicación larga") || !strings.Contains(screen, "enter elegir") || len(short.screen()) != 14 {
+		t.Fatalf("pantalla:\n%s", screen)
+	}
+}
+
 func TestSelectWithAHeadingTitle(t *testing.T) {
 	h := open(t, 72, 24)
 	h.ask(engine.Question{ID: "s2", Method: engine.AskSelect, Title: "// 004 PROCESOS", Options: []string{"servidor · activo", "tests · terminado"}})
