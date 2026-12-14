@@ -165,3 +165,28 @@ func TestResumeActionsNameTheInterface(t *testing.T) {
 		}
 	}
 }
+
+// Ocultar el razonamiento es una preferencia que se conserva entre sesiones, por canal.
+func TestHideThinkingIsRemembered(t *testing.T) {
+	t.Setenv("N_EIN_HOME", t.TempDir())
+	if hideThinking("dev") {
+		t.Fatal("sin preferencia guardada, el razonamiento se ve")
+	}
+	saveHideThinking("dev")(true)
+	if !hideThinking("dev") || hideThinking("preview") {
+		t.Fatalf("dev %v, preview %v", hideThinking("dev"), hideThinking("preview"))
+	}
+	path := filepath.Join(os.Getenv("N_EIN_HOME"), "dev", "tui.json")
+	if info, err := os.Stat(path); err != nil || info.Mode().Perm() != 0o600 {
+		t.Fatalf("permisos: %v %v", info, err)
+	}
+	saveHideThinking("dev")(false)
+	if hideThinking("dev") {
+		t.Fatal("volver a enseñarlo también se guarda")
+	}
+	// Un fichero que no se entiende equivale a no tener preferencia.
+	os.WriteFile(path, []byte("{roto"), 0o600)
+	if hideThinking("dev") {
+		t.Fatal("con el fichero roto se enseña")
+	}
+}

@@ -39,6 +39,10 @@ type Options struct {
 	// Remember recibe el id de la sesión abierta cada vez que se mide el carril, para que quien
 	// abre la interfaz sepa después qué sesiones se usaron en ella; nil si nadie lo apunta.
 	Remember func(session string)
+	// HideThinking abre la sesión con el razonamiento oculto, y SaveHideThinking recibe la
+	// preferencia cada vez que ctrl+t la cambia; nil si nadie la guarda.
+	HideThinking     bool
+	SaveHideThinking func(hide bool)
 	// NoMouse deja el ratón a la terminal: la rueda no desplaza, pero se selecciona texto sin más.
 	NoMouse bool
 	// Handoff dice si Pi se cerró para relevar a Claude y con qué resumen; nil si no hay relevo.
@@ -90,8 +94,10 @@ type painted struct {
 }
 
 type paintedEntry struct {
-	rev, width int
-	lines      []string
+	// style es la forma de ver vigente cuando se pintó: cambia al ocultar el razonamiento o al
+	// desplegar todos los recibos.
+	rev, width, style int
+	lines             []string
 }
 
 type Model struct {
@@ -133,6 +139,11 @@ type Model struct {
 	railHidden bool
 	surveying  bool
 	stale      bool
+	// hideThinking deja cada bloque de razonamiento en una línea; unfolded despliega la salida de
+	// todos los recibos. style cuenta los cambios de una y otra, para repintar lo ya pintado.
+	hideThinking bool
+	unfolded     bool
+	style        int
 	// models es el panel de modelos mientras está abierto.
 	models *modelsView
 	// changes abre la vista de cambios sobre el fichero picked; line es la fila del cursor.
@@ -175,6 +186,7 @@ func New(session engine.Engine, options Options, painter brand.Painter) Model {
 		files: func() []string { return gitFiles(options.Project) },
 	}
 	m.rail.stats.ContextPercent = -1
+	m.hideThinking = options.HideThinking
 	m.diff = func(path string) []difftext.Row { return gitDiff(options.Project, path) }
 	return m
 }
@@ -449,6 +461,18 @@ func (m Model) key(key tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 		return m, nil
 	case "pgdown":
 		m.scrollBy(-max(1, m.room()/2))
+		return m, nil
+	// Las dos teclas de Pi para lo mismo: ver u ocultar el razonamiento y la salida de las herramientas.
+	case "ctrl+t":
+		m.hideThinking, m.style = !m.hideThinking, m.style+1
+		m.scroll = min(m.scroll, m.maxScroll())
+		if save, hide := m.options.SaveHideThinking, m.hideThinking; save != nil {
+			return m, func() tea.Msg { save(hide); return nil }
+		}
+		return m, nil
+	case "ctrl+o":
+		m.unfolded, m.style = !m.unfolded, m.style+1
+		m.scroll = min(m.scroll, m.maxScroll())
 		return m, nil
 	// Para teclados sin re pág: las flechas solas son del editor.
 	case "shift+up", "alt+up":

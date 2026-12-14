@@ -9,6 +9,7 @@ package tui
 
 import (
 	"fmt"
+	"regexp"
 	"strings"
 
 	"github.com/charmbracelet/x/ansi"
@@ -96,19 +97,23 @@ func (m Model) block(e entry, width int) []string {
 			lines = m.markdown(e.text, width)
 		}
 	case thinkingEntry:
-		if strings.TrimSpace(e.text) != "" {
+		switch {
+		case strings.TrimSpace(e.text) == "":
+		case m.hideThinking:
+			lines = []string{p.Fg(brand.Faint, ansi.Truncate("· "+m.w.thinkingHidden, width, "…"))}
+		default:
 			lines = m.rendered(strings.TrimSpace(e.text), width, true)
 		}
 	case toolEntry:
 		lines = []string{m.receiptLine(e, width)}
-		if e.open {
-			output := strings.Split(strings.TrimRight(e.output, "\n"), "\n")
+		if e.open || m.unfolded {
+			output := m.toolOutput(e)
 			hidden := len(output) - outputLimit
 			if hidden > 0 {
 				output = output[:outputLimit]
 			}
 			for _, line := range output {
-				lines = append(lines, "  "+p.Fg(brand.Structure, "│")+" "+p.Fg(brand.Muted, ansi.Truncate(line, max(1, width-4), "…")))
+				lines = append(lines, "  "+p.Fg(brand.Structure, "│")+" "+ansi.Truncate(line, max(1, width-4), "…"))
 			}
 			if hidden > 0 {
 				lines = append(lines, "  "+p.Fg(brand.Faint, m.w.more(hidden)))
@@ -133,6 +138,55 @@ func (m Model) block(e entry, width int) []string {
 	return lines
 }
 
+var grepHit = regexp.MustCompile(`^([^:\s][^:]*:\d+:)(.*)$`)
+
+// toolOutput son las líneas, ya pintadas, de lo que hizo una herramienta: el diff de una edición,
+// el fichero leído o escrito con su resaltado, dónde encontró algo una búsqueda. De lo demás, su
+// salida tal cual.
+func (m Model) toolOutput(e entry) []string {
+	p := m.p
+	split := func(text string) []string {
+		return strings.Split(strings.ReplaceAll(strings.TrimRight(text, "\n"), "\t", "    "), "\n")
+	}
+	code := func(content string) []string {
+		lang, comment := languageOf(rawPath(e.args)), false
+		var lines []string
+		for _, line := range split(content) {
+			// Un fichero que no es código conocido va en el tono de cualquier salida.
+			if lang == nil {
+				lines = append(lines, p.Fg(brand.Muted, line))
+				continue
+			}
+			lines = append(lines, m.highlight(lang, line, &comment))
+		}
+		return lines
+	}
+	var lines []string
+	switch diff := text(e.details["diff"]); {
+	case e.tool == "edit" && strings.TrimSpace(diff) != "":
+		for _, line := range split(diff) {
+			lines = append(lines, m.diffLine(line))
+		}
+	case e.tool == "read" && !e.failed:
+		lines = code(e.output)
+	case e.tool == "write" && !e.failed && text(e.args["content"]) != "":
+		lines = code(text(e.args["content"]))
+	case e.tool == "grep":
+		for _, line := range split(e.output) {
+			if hit := grepHit.FindStringSubmatch(line); hit != nil {
+				lines = append(lines, p.Fg(brand.Faint, hit[1])+p.Fg(brand.Concrete, hit[2]))
+				continue
+			}
+			lines = append(lines, p.Fg(brand.Muted, line))
+		}
+	default:
+		for _, line := range split(e.output) {
+			lines = append(lines, p.Fg(brand.Muted, line))
+		}
+	}
+	return lines
+}
+
 // page es la conversación ya compuesta: sus líneas y dónde cae cada entrada.
 type page struct {
 	lines  []string
@@ -149,25 +203,30 @@ func (m Model) body(width int) page {
 	for index, e := range m.entries {
 		var block []string
 		settled := e.kind != toolEntry || e.done
-		if kept, ok := m.painted.entries[index]; ok && settled && kept.rev == e.rev && kept.width == width {
+		if kept, ok := m.painted.entries[index]; ok && settled && kept.rev == e.rev && kept.width == width && kept.style == m.style {
 			block = kept.lines
 		} else {
 			block = m.block(e, width)
 			if settled {
-				m.painted.entries[index] = paintedEntry{rev: e.rev, width: width, lines: block}
+				m.painted.entries[index] = paintedEntry{rev: e.rev, width: width, style: m.style, lines: block}
 			}
 		}
 		if len(block) == 0 {
 			continue
 		}
 		// Los recibos y los avisos seguidos van juntos; lo demás respira.
-		tight := (e.kind == toolEntry || e.kind == noteEntry) && (previous == toolEntry || previous == noteEntry)
+		// El razonamiento oculto es una línea más entre ellos.
+		kind := e.kind
+		if kind == thinkingEntry && m.hideThinking {
+			kind = noteEntry
+		}
+		tight := (kind == toolEntry || kind == noteEntry) && (previous == toolEntry || previous == noteEntry)
 		if len(out.lines) > 0 && !tight {
 			out.lines = append(out.lines, "")
 		}
 		out.starts[index], out.sizes[index] = len(out.lines), len(block)
 		out.lines = append(out.lines, block...)
-		previous = e.kind
+		previous = kind
 	}
 	return out
 }
