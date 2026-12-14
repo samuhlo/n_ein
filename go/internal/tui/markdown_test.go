@@ -58,8 +58,7 @@ func TestMarkdownBlocks(t *testing.T) {
 		"▏ una cita",
 		"",
 		"────────────────────────────────────────",
-		"| a | b |",
-		"|---|---|",
+		"a │ b",
 	}, "\n")
 	if got != want {
 		t.Fatalf("visto:\n%s\n\nesperado:\n%s", got, want)
@@ -84,18 +83,81 @@ func TestMarkdownHalfWritten(t *testing.T) {
 	}
 }
 
+// Con color, la respuesta lleva los tonos del tema ein de Pi: se lee igual en las dos interfaces.
 func TestMarkdownColours(t *testing.T) {
-	m := New(newFake(), Options{Lang: "es"}, brand.Painter{Color: true})
-	lines := m.markdown("usa **wrapParts** y `total`", 60)
-	p := m.p
-	if len(lines) != 1 || ansi.Strip(lines[0]) != "usa wrapParts y total" {
-		t.Fatalf("texto: %q", lines)
-	}
-	// La negrita y el código llevan su tono; con color, el código pierde las comillas.
-	for _, piece := range []string{p.Bold(p.Fg(brand.Concrete, "wrapParts")), p.Fg(brand.Muted, "total"), p.Fg(brand.Concrete, "usa")} {
-		if !strings.Contains(lines[0], piece) {
-			t.Fatalf("falta %q en %q", piece, lines[0])
+	m := colored(t)
+	see := func(text string) string { return tagged(strings.Join(m.markdown(text, 60), "\n")) }
+	for text, want := range map[string]string{
+		// La negrita va en su tono y el código, en amarillo y sin comillas.
+		"usa **wrapParts** y `total`":  "[texto:usa][texto: ]<b>[texto:wrapParts]</b>[texto: ][texto:y][texto: ][clave:total]",
+		"## Qué cambia":                "<b>[clave:Qué]</b>[texto: ]<b>[clave:cambia]</b>",
+		"- uno\n- dos":                 "[clave:·] [texto:uno]\n[clave:·] [texto:dos]",
+		"1. primero":                   "[clave:1.] [texto:primero]",
+		"> una cita":                   "[clave:▏] [gris:una][texto: ][gris:cita]",
+		"[guía](https://x.dev/g)":      "[numero:guía][texto: ][tenue:(https://x.dev/g)]",
+		"---":                          "[regla:" + strings.Repeat("─", 60) + "]",
+		"```go\nfunc f() {} // x\n```": "[regla:│] [clave:func] [texto:f][signo:(][signo:)] [signo:{][signo:}] [coment:// x]",
+		"```diff\n+a\n-b\n c\n```":     "[regla:│] [verde:+a]\n[regla:│] [rojo:-b]\n[regla:│] [gris: c]",
+		// Un bloque sin lenguaje no se adivina.
+		"```\nit's raw # 3\n```": "[regla:│] [texto:it's raw # 3]",
+	} {
+		if got := see(text); got != want {
+			t.Errorf("%q:\n  visto:    %s\n  esperado: %s", text, got, want)
 		}
+	}
+	// Un bloque largo se recorta al ancho sin romper los colores.
+	for _, line := range m.markdown("```go\n"+strings.Repeat(`x := "muy largo" + `, 8)+"\n```", 40) {
+		if ansi.StringWidth(line) > 40 || !strings.HasSuffix(ansi.Strip(line), "…") {
+			t.Fatalf("línea: %q", ansi.Strip(line))
+		}
+	}
+}
+
+// Una tabla sale con sus columnas alineadas; si no cabe, las celdas anchas se parten.
+func TestMarkdownTables(t *testing.T) {
+	table := strings.Join([]string{
+		"| Si quieres… | Lo montaría así |",
+		"|---|:---:|",
+		"| **Un correo** | Probaría primero la suscripción de GitHub |",
+		"| Un mensaje de `Telegram` | Añadiría un envío |",
+	}, "\n")
+	if got, want := plain(t, table, 70), strings.Join([]string{
+		"Si quieres…              │ Lo montaría así",
+		"─────────────────────────┼──────────────────────────────────────────",
+		"Un correo                │ Probaría primero la suscripción de GitHub",
+		"Un mensaje de `Telegram` │ Añadiría un envío",
+	}, "\n"); got != want {
+		t.Fatalf("visto:\n%s\n\nesperado:\n%s", got, want)
+	}
+	// Estrecha, la columna ancha cede y su celda ocupa varias líneas; una regla separa las filas.
+	if got, want := plain(t, table, 44), strings.Join([]string{
+		"Si quieres…          │ Lo montaría así",
+		"─────────────────────┼──────────────────────",
+		"Un correo            │ Probaría primero la",
+		"                     │ suscripción de GitHub",
+		"─────────────────────┼──────────────────────",
+		"Un mensaje de        │ Añadiría un envío",
+		"`Telegram`           │",
+	}, "\n"); got != want {
+		t.Fatalf("estrecha, visto:\n%s\n\nesperado:\n%s", got, want)
+	}
+	// La cabecera va en negrita y el formato de las celdas se respeta.
+	m := colored(t)
+	head := tagged(m.markdown(table, 70)[0])
+	if !strings.HasPrefix(head, "<b>[texto:Si]</b>") || !strings.Contains(tagged(strings.Join(m.markdown(table, 70), "\n")), "[clave:Telegram]") {
+		t.Fatalf("cabecera: %s", head)
+	}
+	// Texto antes y después: la tabla no se come lo que la rodea, ni una tabla a medio llegar se pierde.
+	if got := plain(t, "antes\n\n| a | b |\n|---|---|\n| 1 | 2 |\n\ndespués", 30); got != "antes\n\na │ b\n──┼──\n1 │ 2\n\ndespués" {
+		t.Fatalf("rodeada: %q", got)
+	}
+	if got := plain(t, "| a | b |\n|--", 30); !strings.Contains(got, "a │ b") {
+		t.Fatalf("a medias: %q", got)
+	}
+	// Con más columnas de las que caben, se deja como llegó.
+	wide := "| " + strings.Repeat("col | ", 12)
+	if got := plain(t, wide, 30); !strings.HasPrefix(got, "| col | col") {
+		t.Fatalf("demasiadas columnas: %q", got)
 	}
 }
 

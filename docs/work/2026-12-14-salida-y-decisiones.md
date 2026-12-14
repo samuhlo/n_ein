@@ -3,7 +3,7 @@
 Estado: activo · Rama: fix/salida-y-decisiones · Tests: ./scripts/check.sh (bun + go test)
 Autorización: implementación pedida el 14 de diciembre («Ve reperando eso de momento», y después «Tambien, no pinta bien las tablas… Y sigue sin sacar las preguntas de intent»), con commits en esta rama. Publicar no se ha pedido todavía.
 Objetivo: en `nein tui` la respuesta y lo que hacen las herramientas se leen con color como en Pi, el razonamiento se puede ocultar, las tablas se pintan alineadas, y el agente pregunta por el selector cualquier decisión que le quede pendiente, también al final de una investigación.
-Siguiente: T2.
+Siguiente: T4.
 
 ## Pedidos
 
@@ -25,8 +25,8 @@ Costuras de test: `go test ./internal/tui` (render con y sin color), `bun run te
 ## Tareas
 
 - [x] T1 · Decisiones siempre por selector — `bun run tests/skills.ts` (rojo antes) y `tests/ask.ts` (la descripción sigue cabiendo). Con `gpt-6.2-sol` real en `nein tui`: «no sé cómo quiero enterarme… ¿Podrías mirar cómo está hecho y decirme cómo lo montarías? No toques nada todavía» investigó, propuso y terminó en el selector con la recomendada marcada. Con Claude por el puente no se pudo probar: el login de Claude del canal de desarrollo ha caducado.
-- [ ] T2 · Color en la respuesta — markdown con los colores del tema y resaltado de bloques de código. Blocked by: none.
-- [ ] T3 · Tablas — columnas alineadas y celdas que se parten. Blocked by: T2.
+- [x] T2 · Color en la respuesta — `go test ./internal/tui`: títulos, código en línea, viñetas, enlaces, citas y reglas con los tonos del tema; bloques ```go, python, bash, sql y json resaltados (comentarios, cadenas, números, palabras clave, tipos), ```diff en verde y rojo, un bloque sin lenguaje sin tocar, y sin color el texto de siempre.
+- [x] T3 · Tablas — `go test ./internal/tui -run MarkdownTables`: columnas alineadas con cabecera en negrita y regla, celdas que se parten a 44 columnas con regla entre filas, formato dentro de las celdas, tabla rodeada de texto, tabla a medio llegar y demasiadas columnas.
 - [ ] T4 · Salida de las herramientas — diff de las ediciones, ficheros con resaltado y `ctrl+o`. Blocked by: T2.
 - [ ] T5 · Razonamiento — `ctrl+t` y preferencia guardada. Blocked by: none.
 - [ ] T6 · Prueba en vivo, fotos y cierre. Blocked by: T1–T5.
