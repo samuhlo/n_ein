@@ -245,6 +245,7 @@ func (p *Pi) Stats() (Stats, error) {
 			ID       string `json:"id"`
 		} `json:"model"`
 		Thinking string `json:"thinkingLevel"`
+		Session  string `json:"sessionId"`
 	}
 	if err := p.call("get_state", nil, &state); err != nil {
 		return Stats{}, err
@@ -259,7 +260,7 @@ func (p *Pi) Stats() (Stats, error) {
 	if err := p.call("get_session_stats", nil, &usage); err != nil {
 		return Stats{}, err
 	}
-	stats := Stats{Thinking: termtext.Clean(state.Thinking), ContextPercent: -1}
+	stats := Stats{Session: termtext.Clean(state.Session), Thinking: termtext.Clean(state.Thinking), ContextPercent: -1}
 	if state.Model != nil {
 		stats.Model = termtext.Clean(state.Model.Provider + "/" + state.Model.ID)
 	}

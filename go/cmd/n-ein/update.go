@@ -143,21 +143,29 @@ func releaseCode(notes string) string {
 // newerRelease devuelve la última versión del canal y sus runtimes si supera a la instalada (versión "" si no),
 // y lo que el vigía dejó pendiente.
 func newerRelease(channel, installed string, now time.Time) updateFound {
+	found, _ := lookForRelease(channel, installed, now, false)
+	return found
+}
+
+// lookForRelease es newerRelease con la opción de no fiarse de lo guardado: force pregunta a GitHub
+// aunque la última comprobación sea reciente. reached dice si se supo la respuesta; sin red no se
+// sabe, y lo guardado se conserva.
+func lookForRelease(channel, installed string, now time.Time, force bool) (updateFound, bool) {
 	current, err := release.Parse(installed)
 	if err != nil || (channel != "preview" && channel != "stable") {
-		return updateFound{}
+		return updateFound{}, false
 	}
 	cachePath := ""
 	if root, err := layout.Root(); err == nil {
 		cachePath = filepath.Join(root, "cache", "update-"+channel+".json")
 	}
 	var cached updateCache
-	if data, err := os.ReadFile(cachePath); err != nil || json.Unmarshal(data, &cached) != nil || now.Sub(cached.Checked) >= updateCacheTTL {
+	if data, err := os.ReadFile(cachePath); force || err != nil || json.Unmarshal(data, &cached) != nil || now.Sub(cached.Checked) >= updateCacheTTL {
 		client := release.Client{API: os.Getenv("N_EIN_RELEASE_API"), HTTP: &http.Client{Timeout: 4 * time.Second}}
 		published, err := client.Candidates(channel, runtime.GOOS+"-"+runtime.GOARCH)
 		if err != nil || len(published) == 0 {
 			// Sin red o sin release no hay aviso; tampoco se guarda, para reintentar en la próxima apertura.
-			return updateFound{}
+			return updateFound{}, false
 		}
 		cached = updateCache{Checked: now, Latest: published[0].Version}
 		for _, item := range published[:min(len(published), maxNotes)] {
@@ -193,7 +201,20 @@ func newerRelease(channel, installed string, now time.Time) updateFound {
 			}
 		}
 	}
-	return found
+	return found, true
+}
+
+// updateChecked es el resultado de comprobar a petición: también cuando no hay versión nueva.
+type updateChecked struct {
+	found   updateFound
+	reached bool
+}
+
+func checkUpdateNow(channel, installed string) tea.Cmd {
+	return func() tea.Msg {
+		found, reached := lookForRelease(channel, installed, time.Now(), true)
+		return updateChecked{found, reached}
+	}
 }
 
 // maxNotes: las novedades enseñan como mucho las notas de estas versiones, empezando por la más nueva.

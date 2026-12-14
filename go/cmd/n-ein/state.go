@@ -13,6 +13,7 @@ import (
 	"time"
 
 	"n_ein/internal/layout"
+	"n_ein/internal/release"
 	"n_ein/internal/workdoc"
 )
 
@@ -382,6 +383,7 @@ func loadState(root, project string) appState {
 	}
 	pub := publishedSessions(root, project)
 	sessionRows := []row{}
+	usedInTUI := tuiSessions(channel)
 	for _, item := range recentSessions(channel, project) {
 		text := []rune(strings.ReplaceAll(item.last, "\n", " "))
 		if len(text) > 65 {
@@ -397,7 +399,12 @@ func loadState(root, project string) appState {
 				break
 			}
 		}
-		sessionRows = append(sessionRows, row{item.runtime + " " + item.when.Format("02/01 15:04"), string(text), "sesión", action})
+		name, source := item.runtime, "sesión"
+		// Una sesión de Pi que se usó en nein tui se reabre ahí.
+		if item.runtime == "Pi" && usedInTUI[item.id] {
+			name, source, action = "tui", "nein tui", "resume-tui:"+item.id
+		}
+		sessionRows = append(sessionRows, row{name + " " + item.when.Format("02/01 15:04"), string(text), source, action})
 	}
 	if len(sessionRows) == 0 {
 		sessionRows = []row{{"recientes", "sin sesiones", "sesiones", ""}}
@@ -413,6 +420,10 @@ func loadState(root, project string) appState {
 		{"Claude", claudeVersion, claudeSource, ""}, {"CodeGraph", codegraphVersion, codegraphSource, ""},
 		{"puente", known(pins["claudeBridge"]), "runtime.json", ""}, doctor,
 		{"actualizaciones", "desconocido", "sin remoto", ""},
+	}
+	// Una instalación de un canal puede preguntar a GitHub sin esperar a la comprobación automática.
+	if _, err := release.Parse(installVersion); err == nil && (channel == "preview" || channel == "stable") {
+		system[len(system)-1] = row{"actualizaciones", "enter comprueba ahora", "releases " + channel, "check-update"}
 	}
 	// La vuelta atrás restaura el backup que dejó la última actualización, con sus runtimes.
 	if previous := previousInstall(root); previous != "" {

@@ -333,8 +333,13 @@ func session(t *testing.T, e Engine, between func(step string, events []Event)) 
 	if err := e.SetThinking("high"); err != nil {
 		t.Fatalf("fijar razonamiento: %v", err)
 	}
-	if stats, err := e.Stats(); err != nil || stats.Model != "tui-test/model" || stats.Thinking != "high" {
-		t.Fatalf("tras elegir modelo: %+v, %v", stats, err)
+	chosen, err := e.Stats()
+	if err != nil || chosen.Model != "tui-test/model" || chosen.Thinking != "high" {
+		t.Fatalf("tras elegir modelo: %+v, %v", chosen, err)
+	}
+	// El id de la sesión es el que lleva su fichero: con él se reanuda desde el launcher.
+	if len(chosen.Session) != 36 || strings.Count(chosen.Session, "-") != 4 {
+		t.Fatalf("id de sesión: %q", chosen.Session)
 	}
 	if err := e.SetModel(auto); err != nil {
 		t.Fatalf("volver al enrutador: %v", err)

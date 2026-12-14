@@ -48,7 +48,7 @@ func launchTUI(packageRoot, project string, args []string) error {
 	channel := packageChannel(packageRoot)
 	// Un lang.json ilegible no impide abrir: readLang devuelve entonces el idioma por defecto.
 	lang, _, _ := readLang(channel)
-	handoff, err := tui.Open(packageRoot, tui.Options{Project: project, Channel: channel, Lang: lang.Chat}, session)
+	handoff, err := tui.Open(packageRoot, tui.Options{Project: project, Channel: channel, Lang: lang.Chat, Remember: rememberTUISession(channel)}, session)
 	if err != nil || handoff == "" {
 		return err
 	}

@@ -132,6 +132,9 @@ func (m Model) look() survey {
 	}
 	if stats, err := m.engine.Stats(); err == nil {
 		found.stats = stats
+		if stats.Session != "" && m.options.Remember != nil {
+			m.options.Remember(stats.Session)
+		}
 	} else {
 		found.stats.ContextPercent = -1
 	}

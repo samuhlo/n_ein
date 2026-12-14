@@ -36,6 +36,9 @@ type Options struct {
 	Lang    string
 	// Reopen arranca otro motor sobre la sesión guardada, para cuando Pi se cae; nil si no se puede.
 	Reopen func() (engine.Engine, error)
+	// Remember recibe el id de la sesión abierta cada vez que se mide el carril, para que quien
+	// abre la interfaz sepa después qué sesiones se usaron en ella; nil si nadie lo apunta.
+	Remember func(session string)
 	// NoMouse deja el ratón a la terminal: la rueda no desplaza, pero se selecciona texto sin más.
 	NoMouse bool
 	// Handoff dice si Pi se cerró para relevar a Claude y con qué resumen; nil si no hay relevo.

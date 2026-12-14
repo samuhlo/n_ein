@@ -83,6 +83,8 @@ type Command struct {
 // que de verdad responde llega en el evento Route. ContextPercent es negativo cuando Pi aún no
 // lo sabe, como justo después de compactar.
 type Stats struct {
+	// Session es el id de la sesión abierta, el mismo que lleva su fichero.
+	Session        string
 	Model          string
 	Thinking       string
 	ContextPercent float64
