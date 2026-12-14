@@ -28,7 +28,7 @@ El TODO legible con el modo de actividad y la rama, un documento por encargo, la
 
 ## Entrega actual
 
-`0.11.0-alpha.3` hace que «Elegir una sesión» reabra cada sesión donde se usó, en `nein tui` o en Pi, y añade «comprobar ahora» a la fila de actualizaciones de Sistema. La publicación se sigue en su documento de `docs/work/`.
+`0.11.0-alpha.3` hace que «Elegir una sesión» reabra cada sesión donde se usó, en `nein tui` o en Pi, y añade «comprobar ahora» a la fila de actualizaciones de Sistema. Publicación verificada (adjuntos, attestation y Pages) en su documento de `docs/work/closed/`.
 
 `0.11.0-alpha.2` corrige lo primero que salió al usar `nein tui`: la conversación se desplaza con la rueda y con `mayús+↑/↓`. Además `intent` arranca por iniciativa del agente ante una duda que cambia el resultado y pregunta con opciones para elegir ([decisión](01-decisiones.md#intent-salta-solo-y-pregunta-con-opciones-14-de-diciembre)). Publicación verificada (adjuntos, attestation y Pages) en su documento de `docs/work/closed/`.
 
