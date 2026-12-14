@@ -28,7 +28,7 @@ El TODO legible con el modo de actividad y la rama, un documento por encargo, la
 
 ## Entrega actual
 
-`0.11.0-alpha.1` trae la sesión propia, `nein tui`: una interfaz en Go y Bubble Tea que usa Pi sin interfaz como motor ([decisión](01-decisiones.md#interfaz-de-sesión-propia-en-go-con-pi-como-motor-11-de-diciembre)). Es una entrada adicional; `nein` sigue abriendo Pi y Claude, y la sesión es la misma en las tres. Su `/modelo` es el panel de modelos entero, `nein/auto` enruta a Sol 6.2 y la cuota de Codex vuelve a verse ([decisión](01-decisiones.md#sol-62-en-neinauto-y-panel-de-modelos-en-nein-tui-11-de-diciembre)). Lleva los programas base de 0.10.0-alpha.5, que publicó el vigía (Pi 1.9.0), y la licencia MIT. La publicación se sigue en su documento de `docs/work/`.
+`0.11.0-alpha.1` trae la sesión propia, `nein tui`: una interfaz en Go y Bubble Tea que usa Pi sin interfaz como motor ([decisión](01-decisiones.md#interfaz-de-sesión-propia-en-go-con-pi-como-motor-11-de-diciembre)). Es una entrada adicional; `nein` sigue abriendo Pi y Claude, y la sesión es la misma en las tres. Su `/modelo` es el panel de modelos entero, `nein/auto` enruta a Sol 6.2 y la cuota de Codex vuelve a verse ([decisión](01-decisiones.md#sol-62-en-neinauto-y-panel-de-modelos-en-nein-tui-11-de-diciembre)). Lleva los programas base de 0.10.0-alpha.5, que publicó el vigía (Pi 1.9.0), y la licencia MIT. Publicación verificada (adjuntos, attestation y Pages) en su documento de `docs/work/closed/`.
 
 `0.10.0-alpha.1` llevó p_reviewer a la terminal, con las teclas del launcher y en una pestaña de Herdr, y el aviso de versión nueva con las novedades de cada programa.
 
