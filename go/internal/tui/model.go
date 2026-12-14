@@ -36,6 +36,8 @@ type Options struct {
 	Lang    string
 	// Reopen arranca otro motor sobre la sesión guardada, para cuando Pi se cae; nil si no se puede.
 	Reopen func() (engine.Engine, error)
+	// NoMouse deja el ratón a la terminal: la rueda no desplaza, pero se selecciona texto sin más.
+	NoMouse bool
 	// Handoff dice si Pi se cerró para relevar a Claude y con qué resumen; nil si no hay relevo.
 	Handoff func() (string, bool)
 }
@@ -384,6 +386,14 @@ func (m Model) update(message tea.Msg) (Model, tea.Cmd) {
 			m.note("error", msg.err.Error())
 		}
 		return m, nil
+	case tea.MouseWheelMsg:
+		switch msg.Button {
+		case tea.MouseWheelUp:
+			return m.wheel(-1)
+		case tea.MouseWheelDown:
+			return m.wheel(1)
+		}
+		return m, nil
 	case tea.PasteMsg:
 		switch {
 		case len(m.asks) > 0:
@@ -432,10 +442,17 @@ func (m Model) key(key tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 		}
 		return m, nil
 	case "pgup":
-		m.scroll = min(m.scroll+max(1, m.room()/2), m.maxScroll())
+		m.scrollBy(max(1, m.room()/2))
 		return m, nil
 	case "pgdown":
-		m.scroll = max(0, m.scroll-max(1, m.room()/2))
+		m.scrollBy(-max(1, m.room()/2))
+		return m, nil
+	// Para teclados sin re pág: las flechas solas son del editor.
+	case "shift+up", "alt+up":
+		m.scrollBy(wheelLines)
+		return m, nil
+	case "shift+down", "alt+down":
+		m.scrollBy(-wheelLines)
 		return m, nil
 	case "end":
 		m.scroll = 0
@@ -524,6 +541,37 @@ func (m Model) room() int {
 	}
 	foot, _ := m.foot(m.total(), height)
 	return max(0, height-2-len(foot))
+}
+
+// scrollBy sube (o baja, en negativo) la conversación esas líneas, sin pasar de sus extremos.
+func (m *Model) scrollBy(lines int) {
+	m.scroll = max(0, min(m.scroll+lines, m.maxScroll()))
+}
+
+// wheel atiende un paso de rueda, hacia arriba (-1) o hacia abajo (1), en lo que haya a la vista:
+// la conversación, el diff o el panel de modelos. Una pregunta abierta no se toca.
+func (m Model) wheel(step int) (Model, tea.Cmd) {
+	switch {
+	case m.gone != nil, m.closing, len(m.asks) > 0:
+	case m.models != nil:
+		key := tea.KeyPressMsg{Code: tea.KeyDown}
+		if step < 0 {
+			key.Code = tea.KeyUp
+		}
+		next, cmd := m.modelsKey(key)
+		return next.(Model), cmd
+	case m.changes:
+		for range wheelLines {
+			if step < 0 {
+				m.moveLine(-1)
+			} else {
+				m.moveLine(1)
+			}
+		}
+	default:
+		m.scrollBy(-step * wheelLines)
+	}
+	return m, nil
 }
 
 func (m Model) maxScroll() int {
@@ -750,6 +798,10 @@ func (m Model) place() string {
 func (m Model) View() tea.View {
 	view := tea.NewView(m.screen())
 	view.AltScreen = true
+	// En pantalla alterna la terminal no desplaza nada por sí misma: la rueda llega como evento.
+	if !m.options.NoMouse {
+		view.MouseMode = tea.MouseModeCellMotion
+	}
 	// El cursor de la terminal se coloca donde lo deja el editor, dentro de la pantalla.
 	if cursor := m.editor.Cursor(); cursor != nil && m.editing() && !m.tooSmall() {
 		height := m.height

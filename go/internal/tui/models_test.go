@@ -595,6 +595,27 @@ func TestModelsPanelYieldsToAQuestion(t *testing.T) {
 	}
 }
 
+// La rueda recorre las filas de la tabla y los modelos del catálogo; no cambia nada por sí sola.
+func TestWheelMovesThroughTheModelsPanel(t *testing.T) {
+	h := modelling(t, 104, 24)
+	h.openModels()
+	h.send(tea.MouseWheelMsg{Button: tea.MouseWheelDown})
+	h.send(tea.MouseWheelMsg{Button: tea.MouseWheelDown})
+	if !strings.Contains(h.model.screen(), "▸ mecánico ") {
+		t.Fatalf("pantalla:\n%s", h.model.screen())
+	}
+	h.key(tea.KeyEnter, 0)
+	h.send(tea.MouseWheelMsg{Button: tea.MouseWheelDown})
+	if screen := h.model.screen(); !strings.Contains(screen, "▸ openai-codex/gpt-6.2-sol ") || !strings.Contains(screen, "2 de 4") {
+		t.Fatalf("pantalla:\n%s", screen)
+	}
+	h.send(tea.MouseWheelMsg{Button: tea.MouseWheelUp})
+	h.key(tea.KeyEscape, 0)
+	if h.model.models.dirty() || h.model.scroll != 0 {
+		t.Fatalf("la rueda cambió algo:\n%s", h.model.screen())
+	}
+}
+
 // En cualquier tamaño que la interfaz admite, la tabla y el catálogo caben en su ancho.
 func TestModelsPanelFitsNarrowScreens(t *testing.T) {
 	for _, size := range [][2]int{{40, 12}, {58, 16}, {80, 24}, {120, 34}, {200, 50}} {

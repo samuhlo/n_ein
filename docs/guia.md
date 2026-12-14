@@ -233,9 +233,12 @@ Claude conserva sus tareas en segundo plano y avisos nativos; la paleta expone `
 | `/` | lista lo que se puede ejecutar: `/nuevo`, `/modelo`, `/compactar`, `/salir` y los comandos, skills y plantillas de Pi |
 | `@` | completa un fichero del proyecto |
 | `tab` | da la vuelta al foco: editor, recibos (`j/k`, `enter` despliega la salida) y cambios |
-| `re pág` `av pág` `inicio` `fin` | desplazan la conversación |
+| rueda del ratón, `mayús+↑` `mayús+↓` | desplazan la conversación tres líneas; `alt+↑` `alt+↓` hacen lo mismo |
+| `re pág` `av pág` `inicio` `fin` | la desplazan media pantalla, o al principio y al final |
 | `ctrl+b` | oculta o muestra el carril |
 | `ctrl+c` | sale y espera a que Pi termine |
+
+La interfaz ocupa la pantalla entera, así que la terminal no guarda su propio historial: lo anterior se lee desplazando la conversación. Cuando hay más arriba, la regla sobre la entrada lo dice (`↑ rueda o re pág`), y al subir enseña cuántas líneas quedan debajo. Lo que llega mientras lees más arriba no mueve la lectura. Como la rueda la recibe la interfaz, para seleccionar texto con el ratón hay que mantener `mayús` (`option` en algunas terminales de macOS); `N_EIN_TUI_MOUSE=0` devuelve el ratón a la terminal y deja el desplazamiento a las teclas. En la vista de cambios la rueda mueve la línea elegida y en el panel de modelos, la fila.
 
 En la vista de cambios, `j/k` cambia de fichero, las flechas eligen línea, `enter` abre `$EDITOR` en ella y `c` la lleva al borrador para comentársela a ein. Una pregunta de una extensión (la guarda de comandos destructivos, `nein_ask`, un selector) ocupa el sitio de la entrada: flechas (también `j/k` en las listas), `enter` y `esc`, que siempre es la respuesta segura. En una confirmación solo mueven las flechas y las teclas no cuentan durante el primer instante, para que lo que venías escribiendo no la conteste. Si Pi se cae, se enseña la causa y `r` reabre la sesión guardada. El relevo a Claude funciona igual que desde Pi: la interfaz se cierra y Claude recibe la terminal. Iniciar sesión en un proveedor sigue siendo cosa de `nein-setup` o de la TUI de Pi.
 

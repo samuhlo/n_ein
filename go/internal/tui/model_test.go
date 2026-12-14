@@ -456,6 +456,100 @@ func TestHistoryScrollsAndFollowsTheEnd(t *testing.T) {
 	}
 }
 
+// La rueda (o el gesto de desplazar) mueve la conversación: en pantalla alterna la terminal no
+// guarda historial propio, y no todos los teclados tienen re pág.
+func TestWheelScrollsTheConversation(t *testing.T) {
+	h := long(t)
+	// Al final, la regla dice que hay más arriba y cómo llegar.
+	if screen := h.model.screen(); !strings.Contains(screen, "─ ↑ rueda o re pág\n") || strings.Contains(screen, "↓ ") {
+		t.Fatalf("pantalla:\n%s", screen)
+	}
+	h.send(tea.MouseWheelMsg{Button: tea.MouseWheelUp})
+	if screen := h.model.screen(); !strings.Contains(screen, "─ ↓ 3\n") || strings.Contains(screen, "Terminado.") {
+		t.Fatalf("un paso de rueda son tres líneas:\n%s", screen)
+	}
+	for range 50 {
+		h.send(tea.MouseWheelMsg{Button: tea.MouseWheelUp})
+	}
+	top := h.model.screen()
+	if !strings.Contains(top, "▏ hazlo") || h.model.scroll != h.model.maxScroll() {
+		t.Fatalf("no pasa del principio:\n%s", top)
+	}
+	h.send(tea.MouseWheelMsg{Button: tea.MouseWheelDown})
+	if h.model.scroll != h.model.maxScroll()-3 {
+		t.Fatalf("scroll = %d de %d", h.model.scroll, h.model.maxScroll())
+	}
+	for range 50 {
+		h.send(tea.MouseWheelMsg{Button: tea.MouseWheelDown})
+	}
+	if screen := h.model.screen(); h.model.scroll != 0 || !strings.Contains(screen, "Terminado.") {
+		t.Fatalf("no pasa del final:\n%s", screen)
+	}
+	// Una rueda horizontal no mueve nada.
+	h.send(tea.MouseWheelMsg{Button: tea.MouseWheelLeft})
+	if h.model.scroll != 0 {
+		t.Fatalf("scroll = %d", h.model.scroll)
+	}
+	// Una conversación que cabe entera no anuncia nada.
+	short := open(t, 72, 24)
+	short.settle("hola")
+	if strings.Contains(short.model.screen(), "rueda") {
+		t.Fatalf("pantalla:\n%s", short.model.screen())
+	}
+}
+
+// Con mayúsculas, las flechas desplazan sin tocar lo escrito ni recorrer lo ya enviado.
+func TestShiftArrowsScrollAndLeaveTheEditorAlone(t *testing.T) {
+	h := long(t)
+	h.typeText("a medias")
+	h.key(tea.KeyUp, tea.ModShift)
+	if h.model.scroll != 3 || h.model.editor.Value() != "a medias" {
+		t.Fatalf("scroll = %d, editor = %q", h.model.scroll, h.model.editor.Value())
+	}
+	if screen := h.model.screen(); !strings.Contains(screen, "─ ↓ 3\n") || !strings.Contains(screen, "▸ a medias") {
+		t.Fatalf("pantalla:\n%s", screen)
+	}
+	h.key(tea.KeyDown, tea.ModShift)
+	h.key(tea.KeyUp, tea.ModAlt)
+	if h.model.scroll != 3 || h.model.editor.Value() != "a medias" {
+		t.Fatalf("scroll = %d, editor = %q", h.model.scroll, h.model.editor.Value())
+	}
+	h.key(tea.KeyDown, tea.ModAlt)
+	h.key(tea.KeyDown, tea.ModAlt)
+	if h.model.scroll != 0 || h.model.editor.Value() != "a medias" {
+		t.Fatalf("scroll = %d, editor = %q", h.model.scroll, h.model.editor.Value())
+	}
+	// Sin mayúsculas, la flecha sigue siendo del editor: recorre lo ya enviado.
+	h.key(tea.KeyUp, 0)
+	if h.model.scroll != 0 || h.model.editor.Value() != "hazlo" {
+		t.Fatalf("scroll = %d, editor = %q", h.model.scroll, h.model.editor.Value())
+	}
+}
+
+// Una pregunta abierta no se contesta ni se pierde por mover la rueda.
+func TestWheelDoesNotTouchAQuestion(t *testing.T) {
+	h := long(t)
+	h.ask(engine.Question{ID: "q1", Method: engine.AskConfirm, Title: "Comando destructivo", Message: "rm -rf victima"})
+	before := h.model.screen()
+	h.send(tea.MouseWheelMsg{Button: tea.MouseWheelDown})
+	h.send(tea.MouseWheelMsg{Button: tea.MouseWheelUp})
+	if h.model.screen() != before || len(h.engine.answers) != 0 || len(h.model.asks) != 1 {
+		t.Fatalf("respuestas %v\n%s", h.engine.answers, h.model.screen())
+	}
+}
+
+func TestViewAsksTheTerminalForTheWheel(t *testing.T) {
+	h := open(t, 72, 24)
+	if mode := h.model.View().MouseMode; mode != tea.MouseModeCellMotion {
+		t.Fatalf("modo de ratón: %v", mode)
+	}
+	// Quien prefiere seleccionar texto sin mayúsculas puede dejar el ratón a la terminal.
+	h.model.options.NoMouse = true
+	if mode := h.model.View().MouseMode; mode != tea.MouseModeNone {
+		t.Fatalf("modo de ratón: %v", mode)
+	}
+}
+
 func TestReceiptOutputUnfolds(t *testing.T) {
 	h := long(t)
 	h.key(tea.KeyTab, 0)

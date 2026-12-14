@@ -22,6 +22,8 @@ const (
 	minWidth  = 20
 	// Por debajo de este tamaño no cabe ni la entrada con su regla: se dice y se espera.
 	smallestWidth, smallestHeight = 40, 10
+	// wheelLines es lo que desplaza un paso de rueda o una flecha con mayúsculas.
+	wheelLines = 3
 	// outputLimit acota la salida desplegada de un recibo.
 	outputLimit = 40
 	// causeLines acota la causa de una caída, que puede traer la salida entera del lanzador.
@@ -375,10 +377,19 @@ func (m Model) screen() string {
 	if !asking && !viewing && m.gone == nil {
 		scroll = min(m.scroll, max(0, len(body)-room))
 	}
-	if scroll > 0 {
-		// Cuánto queda por debajo se dice en la regla, sin mover nada.
-		hint := " " + m.w.below(scroll)
-		foot[ruleAt] = p.Fg(brand.Structure, strings.Repeat("─", max(0, total-ansi.StringWidth(hint)))) + p.Fg(brand.Faint, hint)
+	// La regla dice cuánto queda por debajo o, estando al final, que hay más arriba y cómo
+	// llegar: en pantalla alterna la terminal no lo enseña con su propio historial.
+	hint := ""
+	switch {
+	case scroll > 0:
+		hint = " " + m.w.below(scroll)
+	case !asking && !viewing && m.gone == nil && len(body) > room && !m.options.NoMouse:
+		hint = " " + m.w.above
+	case !asking && !viewing && m.gone == nil && len(body) > room:
+		hint = " " + m.w.aboveKeys
+	}
+	if hint != "" && ansi.StringWidth(hint) < total {
+		foot[ruleAt] = p.Fg(brand.Structure, strings.Repeat("─", total-ansi.StringWidth(hint))) + p.Fg(brand.Faint, hint)
 	}
 	top := max(0, len(body)-room-scroll)
 	if viewing {

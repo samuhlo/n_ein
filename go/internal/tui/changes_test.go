@@ -97,6 +97,21 @@ func TestChangesViewMovesBetweenFilesAndLines(t *testing.T) {
 	}
 }
 
+// En la vista de cambios la rueda mueve la línea elegida, que es lo que desplaza el diff.
+func TestWheelMovesTheDiffLine(t *testing.T) {
+	h := changing(t, 120, 26)
+	start := h.model.line
+	h.send(tea.MouseWheelMsg{Button: tea.MouseWheelDown})
+	if h.model.line != start+3 || h.model.scroll != 0 || !h.model.changes {
+		t.Fatalf("línea %d → %d, scroll %d", start, h.model.line, h.model.scroll)
+	}
+	h.send(tea.MouseWheelMsg{Button: tea.MouseWheelUp})
+	h.send(tea.MouseWheelMsg{Button: tea.MouseWheelUp})
+	if h.model.line != start {
+		t.Fatalf("línea %d, quería %d", h.model.line, start)
+	}
+}
+
 func TestCommentTakesTheLineToTheDraft(t *testing.T) {
 	h := changing(t, 120, 24)
 	h.key(tea.KeyDown, 0)
