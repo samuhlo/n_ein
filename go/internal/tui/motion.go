@@ -61,16 +61,25 @@ const (
 type toast struct {
 	level, text string
 	at          time.Time
+	lasts       time.Duration
 }
 
 // say deja un aviso pasajero; el anterior, si seguía a la vista, cede el sitio.
-func (m *Model) say(level, text string) {
-	m.toast = toast{level: level, text: text, at: m.now()}
+func (m *Model) say(level, text string) { m.sayFor(level, text, toastFor) }
+
+// sayFor deja un aviso pasajero que dura lo que se le pida.
+func (m *Model) sayFor(level, text string, lasts time.Duration) {
+	m.toast = toast{level: level, text: text, at: m.now(), lasts: lasts}
+}
+
+// toasting dice si hay un aviso pasajero a la vista.
+func (m Model) toasting() bool {
+	return m.toast.text != "" && m.now().Sub(m.toast.at) < m.toast.lasts
 }
 
 // toastLine pinta el aviso pasajero mientras dura, o nada.
 func (m Model) toastLine() string {
-	if m.toast.text == "" || m.now().Sub(m.toast.at) >= toastFor {
+	if !m.toasting() {
 		return ""
 	}
 	glyph, color := "·", brand.Muted
@@ -79,7 +88,7 @@ func (m Model) toastLine() string {
 	}
 	line := glyph + " " + ansi.Truncate(m.toast.text, toastLimit-2, "…")
 	// Antes de irse se apaga por la escala de grises, si es corto.
-	if left := toastFor - m.now().Sub(m.toast.at); m.motion == MotionFull && ansi.StringWidth(line) <= fadeLimit {
+	if left := m.toast.lasts - m.now().Sub(m.toast.at); m.motion == MotionFull && ansi.StringWidth(line) <= fadeLimit {
 		switch {
 		case left < fadeFor/2:
 			color = brand.Structure

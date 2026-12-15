@@ -362,6 +362,11 @@ func TestLongListFollowsTheCursor(t *testing.T) {
 
 func TestQuittingWithAQuestionOpenAnswersNothing(t *testing.T) {
 	h := asking(t, 72, 24)
+	// Salir pide dos ctrl+c; con una pregunta abierta, el primero tampoco la contesta.
+	h.key('c', tea.ModCtrl)
+	if h.engine.closed != 0 || len(h.engine.answers) != 0 {
+		t.Fatalf("tras el primero: cierres %d, respuestas %#v", h.engine.closed, h.engine.answers)
+	}
 	h.key('c', tea.ModCtrl)
 	if h.engine.closed != 1 || len(h.engine.answers) != 0 {
 		t.Fatalf("cierres %d, respuestas %#v", h.engine.closed, h.engine.answers)

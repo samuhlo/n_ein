@@ -401,6 +401,7 @@ func TestProviderErrorIsShown(t *testing.T) {
 func TestQuitClosesTheEngineAndWaitsForIt(t *testing.T) {
 	h := open(t, 72, 24)
 	h.key('c', tea.ModCtrl)
+	h.key('c', tea.ModCtrl)
 	if h.engine.closed != 1 {
 		t.Fatalf("cierres: %d", h.engine.closed)
 	}

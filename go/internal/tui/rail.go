@@ -270,6 +270,13 @@ func (m Model) meter(label string, percent int, note string) string {
 // cambios y después las tareas lejanas a la que está en curso. Devuelve también la línea del
 // fichero elegido en la vista de cambios, o -1.
 func (m Model) railLines(rows int) ([]string, int) {
+	lines, marked, _ := m.railRows(rows)
+	return lines, marked
+}
+
+// railRows es railLines más qué fichero lleva cada línea: el índice del cambio, o -1 en las
+// que no son un fichero. Es lo que deja abrir uno con un clic.
+func (m Model) railRows(rows int) ([]string, int, []int) {
 	p, w, data := m.p, m.w, m.rail
 
 	session := []string{p.Heading(3, w.railSession), ""}
@@ -373,10 +380,13 @@ func (m Model) railLines(rows int) ([]string, int) {
 	if m.changes && m.picked < len(data.changes) {
 		chosen = m.picked
 	}
+	// first es el cambio de la primera fila de ficheros, y shown, cuántas filas son ficheros.
+	first, shown := 0, len(data.changes)
 	if len(files) > fileRoom {
 		// La ventana de ficheros sigue al elegido.
 		size := fileRoom - 1
 		start := min(max(0, chosen-size/2), len(files)-size)
+		first, shown = start, size
 		hidden := len(files) - size
 		files = append(append([]string{}, files[start:start+size]...), p.Fg(brand.Faint, w.others(hidden)))
 		chosen -= start
@@ -394,10 +404,18 @@ func (m Model) railLines(rows int) ([]string, int) {
 	if chosen >= 0 {
 		marked = len(lines) + chosen
 	}
+	filesAt := len(lines)
 	lines = append(lines, files...)
 	lines = append(append(lines, ""), session...)
 	if len(lines) > rows {
 		lines = lines[:max(0, rows)]
 	}
-	return lines, marked
+	which := make([]int, len(lines))
+	for index := range which {
+		which[index] = -1
+		if at := index - filesAt; at >= 0 && at < shown {
+			which[index] = first + at
+		}
+	}
+	return lines, marked, which
 }

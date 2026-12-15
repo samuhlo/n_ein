@@ -45,3 +45,44 @@ func (m Model) alert(what string) tea.Cmd {
 	}
 	return m.notify(m.name() + ": " + what)
 }
+
+// click atiende un clic del botón izquierdo: en un recibo hace lo que enter con el foco en él, y
+// en un fichero del carril abre su diff. Con una pregunta abierta los clics no cuentan: lo que
+// hay que hacer es contestarla.
+func (m Model) click(x, y int) (Model, tea.Cmd) {
+	if m.gone != nil || m.closing || len(m.asks) > 0 || m.tooSmall() {
+		return m, nil
+	}
+	total, height := m.total(), m.height
+	if height <= 0 {
+		height = 24
+	}
+	row := y - 2
+	if m.railShown() && x > 2+total+railGap/2 {
+		_, _, files := m.railRows(max(0, height-4))
+		if row < 0 || row >= len(files) || files[row] < 0 {
+			return m, nil
+		}
+		m.picked = files[row]
+		return m.openChanges()
+	}
+	if m.view() != nil || row < 0 || row >= m.room() {
+		return m, nil
+	}
+	body := m.body(total)
+	room := m.room()
+	line := max(0, len(body.lines)-room-min(m.scroll, max(0, len(body.lines)-room))) + row
+	for index, start := range body.starts {
+		if line < start || line >= start+body.sizes[index] || m.entries[index].kind != toolEntry {
+			continue
+		}
+		// Una racha plegada se abre; un recibo suelto enseña o guarda su salida.
+		if !m.spreadRun(index) {
+			m.entries[index].open = !m.entries[index].open
+			m.entries[index].rev++
+		}
+		m.scroll = min(m.scroll, m.maxScroll())
+		return m, nil
+	}
+	return m, nil
+}

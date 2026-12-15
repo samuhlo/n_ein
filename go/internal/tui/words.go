@@ -73,6 +73,7 @@ type words struct {
 	motionSet                                   func(string) string
 	motionLevels                                map[Motion]string
 	alertDone                                   string
+	draftKept, leaveAgain                       string
 	nothingToCopy, noCode                       string
 	copied                                      func(int) string
 	copiedTo                                    func(string, int) string
@@ -226,6 +227,7 @@ var spanish = words{
 	copiedTo: func(path string, lines int) string {
 		return "copiado en " + path + " · " + plural(lines, "línea", "líneas")
 	},
+	draftKept: "borrador guardado · ↑ lo recupera", leaveAgain: "ctrl+c otra vez para salir",
 	alertDone:    "ein ha terminado",
 	alertAsks:    func(title string) string { return "ein pregunta · " + title },
 	demoNotified: "n_ein · demo terminada",
@@ -364,6 +366,7 @@ var english = words{
 	copiedTo: func(path string, lines int) string {
 		return "copied to " + path + " · " + plural(lines, "line", "lines")
 	},
+	draftKept: "draft kept · ↑ brings it back", leaveAgain: "ctrl+c again to quit",
 	alertDone:    "ein is done",
 	alertAsks:    func(title string) string { return "ein asks · " + title },
 	demoNotified: "n_ein · demo finished",

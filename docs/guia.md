@@ -238,7 +238,8 @@ Claude conserva sus tareas en segundo plano y avisos nativos; la paleta expone `
 | `ctrl+o` | despliega la salida de todos los recibos, o la pliega |
 | `ctrl+t` | oculta el razonamiento, o lo enseña; se conserva entre sesiones |
 | `ctrl+b` | oculta o muestra el carril |
-| `ctrl+c` | sale y espera a que Pi termine |
+| `ctrl+c` | dos veces, sale y espera a que Pi termine. La primera, con algo escrito, lo guarda en el historial (`↑` lo recupera) y vacía la entrada; sin nada escrito, avisa, y la segunda sale si llega antes de dos segundos. `/salir`, y `ctrl+d` con la entrada vacía, salen a la primera |
+| clic | en un recibo, enseña su salida o abre su racha, como `enter` con el foco en él; en un fichero del carril, abre su diff |
 
 La respuesta se lee con los colores del tema de Pi: títulos, código en línea y viñetas en amarillo, bloques de código resaltados según su lenguaje, que dicen en la línea que los abre (`┌─ go`), y tablas con las columnas alineadas, que parten sus celdas cuando no caben. Desplegado, un recibo enseña lo que hizo la herramienta: el diff de una edición en verde y rojo, o el fichero leído con su resaltado. `ctrl+o` y `ctrl+t` son las mismas teclas que en Pi.
 

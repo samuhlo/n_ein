@@ -26,7 +26,11 @@ import (
 	"n_ein/internal/termtext"
 )
 
-const inputLimit = 8000
+const (
+	inputLimit = 8000
+	// leaveWithin es lo que vale el aviso de ctrl+c: pasado ese tiempo hay que volver a empezar.
+	leaveWithin = 2 * time.Second
+)
 
 type Options struct {
 	Project string
@@ -217,6 +221,8 @@ type Model struct {
 	notify    func(text string) tea.Cmd
 	// copy lleva un texto al portapapeles de quien mira.
 	copy func(text string) tea.Cmd
+	// armed es cuándo se pulsó el ctrl+c que avisa: otro antes de que caduque sale.
+	armed time.Time
 	// until es hasta cuándo hay alguna transición en marcha: mientras, late el reloj.
 	until time.Time
 	// meterFrom y meterAt son de dónde y desde cuándo avanza el medidor de contexto; flipped y
@@ -315,7 +321,7 @@ func (m Model) animated() bool {
 		return true
 	}
 	// Un aviso pasajero necesita el reloj para irse.
-	if m.toast.text != "" && m.now().Sub(m.toast.at) < toastFor {
+	if m.toasting() {
 		return true
 	}
 	for _, a := range m.asks {
@@ -501,6 +507,11 @@ func (m Model) update(message tea.Msg) (Model, tea.Cmd) {
 	case tea.FocusMsg:
 		m.unfocused, m.attention = false, false
 		return m, nil
+	case tea.MouseClickMsg:
+		if msg.Button != tea.MouseLeft {
+			return m, nil
+		}
+		return m.click(msg.X, msg.Y)
 	case tea.MouseWheelMsg:
 		switch msg.Button {
 		case tea.MouseWheelUp:
@@ -532,7 +543,10 @@ func (m Model) key(key tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 		}
 		return m, tea.Quit
 	}
-	if value == "ctrl+c" || (value == "ctrl+d" && m.editor.Value() == "") {
+	if value == "ctrl+c" {
+		return m.leave()
+	}
+	if value == "ctrl+d" && m.editor.Value() == "" {
 		return m.quit()
 	}
 	if m.closing {
@@ -747,6 +761,30 @@ func (m *Model) reveal() {
 		return
 	}
 	m.scroll = min(max(0, len(body.lines)-room-top), m.maxScroll())
+}
+
+// leave atiende ctrl+c, que no sale a la primera: con algo escrito lo guarda en el historial y
+// vacía la entrada; sin nada, avisa, y solo otro ctrl+c antes de que caduque el aviso sale.
+func (m Model) leave() (tea.Model, tea.Cmd) {
+	if m.closing || m.exited {
+		return m.quit()
+	}
+	if draft := strings.TrimSpace(m.editor.Value()); draft != "" {
+		if last := len(m.history) - 1; last < 0 || m.history[last] != draft {
+			m.history = append(m.history, draft)
+		}
+		m.recall, m.draft = len(m.history), ""
+		m.editor.Reset()
+		m.menu, m.dismissed = nil, "\x00"
+		m.say("info", m.w.draftKept)
+		return m, nil
+	}
+	if !m.armed.IsZero() && m.now().Sub(m.armed) < leaveWithin {
+		return m.quit()
+	}
+	m.armed = m.now()
+	m.sayFor("warning", m.w.leaveAgain, leaveWithin)
+	return m, nil
 }
 
 // quit cierra el motor y espera su salida: la interfaz no se va dejando a Pi detrás.
