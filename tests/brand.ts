@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { COLORS, INTRO_SECONDS, LARGE_HEIGHT, panelLarge, painter, sectionHeading, withSectionHeadings } from "../pi-package/extensions/brand.ts";
 import { smallRuns } from "../pi-package/claude-plugin/hooks/brand-core.ts";
+import registerHeadings from "../pi-package/extensions/headings.ts";
 
 const root = resolve(import.meta.dir, "..");
 const mono = painter(false);
@@ -40,5 +41,16 @@ assert.equal(
 // Mientras llega la respuesta, un bloque aún sin cerrar sigue siendo código.
 assert.equal(withSectionHeadings("```\n// 001 a medias"), "```\n// 001 a medias");
 assert.equal(withSectionHeadings("sin títulos\n"), "sin títulos\n");
+
+// La extensión pide a Pi que pinte como título los títulos de sección sin marca, y solo en las
+// respuestas: lo que escribe el usuario y el razonamiento se quedan como llegaron.
+const transformers: Array<{ run: (markdown: string, context: unknown) => string; options: unknown }> = [];
+registerHeadings({
+  on() {},
+  registerMarkdownTransformer(run: (markdown: string, context: unknown) => string, options: unknown) { transformers.push({ run, options }); },
+} as never);
+assert.equal(transformers.length, 1);
+assert.deepEqual(transformers[0]!.options, { messageTypes: ["assistant"] });
+assert.equal(transformers[0]!.run("Hecho.\n\n// 001 Qué cambia\n\nTexto.", { messageType: "assistant", isStreaming: false }), "Hecho.\n\n## // 001 Qué cambia\n\nTexto.");
 
 console.log("brand: el Panel de Pi coincide con el de Go; títulos de sección reconocidos");
