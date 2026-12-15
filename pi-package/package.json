@@ -5,6 +5,7 @@
   "pi": {
     "extensions": [
       "./extensions/banner.ts",
+      "./extensions/headings.ts",
       "./extensions/actions.ts",
       "./extensions/jobs.ts",
       "./extensions/workspace.ts",

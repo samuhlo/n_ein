@@ -1,0 +1,25 @@
+{
+  "nota": "Líneas de una respuesta y el título de sección que son, o null si no lo son. Lo leen go/internal/tui y tests/brand.ts: las dos interfaces reconocen lo mismo.",
+  "casos": [
+    { "linea": "// 001 Qué cambia", "titulo": "// 001 Qué cambia" },
+    { "linea": "// 01 Punto de partida", "titulo": "// 01 Punto de partida" },
+    { "linea": "// 000 · LO URGENTE", "titulo": "// 000 · LO URGENTE" },
+    { "linea": "//002 Sin espacio", "titulo": "//002 Sin espacio" },
+    { "linea": "// 003", "titulo": "// 003" },
+    { "linea": "  // 004 Con sangría corta  ", "titulo": "// 004 Con sangría corta" },
+    { "linea": "**// 005 En negrita**", "titulo": "// 005 En negrita" },
+    { "linea": "**// 006** Negrita a medias", "titulo": "// 006 Negrita a medias" },
+    { "linea": "__// 007 Con guiones__", "titulo": "// 007 Con guiones" },
+    { "linea": "## // 008 Ya es un título", "titulo": null },
+    { "linea": "// un comentario cualquiera", "titulo": null },
+    { "linea": "// 5 cosas por hacer", "titulo": null },
+    { "linea": "// 2026 fue el año", "titulo": null },
+    { "linea": "// 001abc", "titulo": null },
+    { "linea": "    // 009 Sangrado como código", "titulo": null },
+    { "linea": "\t// 010 Con tabulador", "titulo": null },
+    { "linea": "- // 011 En una lista", "titulo": null },
+    { "linea": "> // 012 En una cita", "titulo": null },
+    { "linea": "Mira // 013 en mitad de la línea", "titulo": null },
+    { "linea": "https://ejemplo.dev // 014", "titulo": null }
+  ]
+}

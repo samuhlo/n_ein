@@ -61,6 +61,42 @@ export function heading(p: Painter, number: number, title: string): string {
   return `${p.fg(COLORS.yellow, "//")} ${p.fg(COLORS.structure, String(number).padStart(3, "0"))}  ${p.fg(COLORS.concrete, title)}`;
 }
 
+// Un título de sección de n_ein: dos barras y dos o tres cifras.
+const SECTION = /^\/\/\s?\d{2,3}(?:\W|$)/;
+
+/**
+ * Reconoce un título de sección escrito sin su marca de Markdown («// 001 Qué cambia») y lo
+ * devuelve limpio: el modelo no siempre pone los «##», y a veces lo deja en negrita. Port de
+ * sectionHeading en go/internal/tui; tests/fixtures/section-headings.json obliga a que coincidan.
+ */
+export function sectionHeading(raw: string): string | undefined {
+  const indent = raw.length - raw.replace(/^ +/, "").length;
+  // Con cuatro espacios o un tabulador es código.
+  if (indent > 3) return undefined;
+  let line = raw.slice(indent).replace(/[ \t]+$/, "");
+  for (const mark of ["**", "__"]) {
+    if (line.startsWith(mark)) line = line.slice(mark.length).replace(mark, "").trim();
+  }
+  return SECTION.test(line) ? line : undefined;
+}
+
+/** Devuelve el Markdown con esos títulos marcados, para que Pi los pinte con el color de título. */
+export function withSectionHeadings(markdown: string): string {
+  if (!markdown.includes("//")) return markdown;
+  let fence = "";
+  return markdown.split("\n").map((line) => {
+    const mark = line.trimStart().match(/^(```|~~~)/)?.[1];
+    if (mark) {
+      if (!fence) fence = mark;
+      else if (mark === fence) fence = "";
+      return line;
+    }
+    if (fence) return line;
+    const title = sectionHeading(line);
+    return title === undefined ? line : `## ${title}`;
+  }).join("\n");
+}
+
 export function wordmark(p: Painter): string {
   return p.fg(COLORS.concrete, "n") + p.fg(COLORS.yellow, "_") + p.fg(COLORS.concrete, "ein");
 }
