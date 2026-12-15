@@ -259,7 +259,7 @@ Samu pidió un análisis de diseño y de ingeniería de la interfaz propia («qu
 - **Sin dependencias nuevas.** Todo sale de Bubble Tea 2.0.10 y del RPC público de Pi.
 - Fuera: desplazamiento suave, fundidos, temas, imágenes pegadas, sonido, bifurcar sesiones y hacer de `nein tui` la entrada por defecto.
 
-Detalle y tareas en [su encargo](work/2026-12-15-tui-pulido.md).
+Detalle y tareas en [su encargo](work/closed/2026-12-15-tui-pulido.md).
 
 ## Recomendaciones de diseño, revisables
 
