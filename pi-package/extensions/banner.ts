@@ -13,7 +13,7 @@ import { promisify } from "node:util";
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 import { VERSION } from "@earendil-works/pi-coding-agent";
 import { truncateToWidth } from "@earendil-works/pi-tui";
-import { painter } from "./brand.ts";
+import { painter, withSectionHeadings } from "./brand.ts";
 import { bannerSeconds, renderBanner, type BannerData } from "./banner-view.ts";
 import { focusOf, taskLabel } from "../claude-plugin/hooks/work-core.ts";
 import { readWorkDoc, resolveWorkDoc } from "./work-doc.ts";
@@ -72,6 +72,9 @@ function initialData(cwd: string): BannerData {
 }
 
 export default function (pi: ExtensionAPI) {
+  // Un título de sección sin sus «##» se pinta como título. Solo cambia lo que se ve: la sesión y
+  // lo que lee el modelo quedan como llegaron.
+  pi.registerMarkdownTransformer((markdown) => withSectionHeadings(markdown), { messageTypes: ["assistant"] });
 
   pi.on("session_start", (_event, ctx) => {
     if (!ctx.hasUI || ctx.mode !== "tui") return;

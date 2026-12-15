@@ -20,12 +20,32 @@ import (
 
 var (
 	headingLine = regexp.MustCompile(`^#{1,6}\s+(.*)$`)
+	// sectionLine es un título de sección de n_ein: dos barras y dos o tres cifras.
+	sectionLine = regexp.MustCompile(`^//\s?\d{2,3}(?:\W|$)`)
 	itemLine    = regexp.MustCompile(`^(\s*)([-*+]|\d+[.)])\s+(.*)$`)
 	ruleLine    = regexp.MustCompile(`^\s*(-{3,}|\*{3,}|_{3,})\s*$`)
 	// Énfasis cerrado y pegado a su texto; un `*` suelto o un `_` dentro de un nombre no lo son.
 	inline = regexp.MustCompile("`[^`]+`|\\*\\*[^\\s*](?:[^*]*[^\\s*])?\\*\\*|__[^\\s_](?:[^_]*[^\\s_])?__|\\*[^\\s*](?:[^*]*[^\\s*])?\\*|\\b_[^\\s_](?:[^_]*[^\\s_])?_\\b|\\[[^\\]]+\\]\\([^)\\s]+\\)")
 	link   = regexp.MustCompile(`^\[([^\]]+)\]\(([^)\s]+)\)$`)
 )
+
+// sectionHeading reconoce un título de sección escrito sin su marca de Markdown («// 001 Qué
+// cambia») y lo devuelve limpio: el modelo no siempre pone los «##», y a veces lo deja en negrita.
+// Los casos, compartidos con Pi, están en tests/fixtures/section-headings.json.
+func sectionHeading(raw string) (string, bool) {
+	indent := len(raw) - len(strings.TrimLeft(raw, " "))
+	// Con cuatro espacios o un tabulador es código.
+	if indent > 3 {
+		return "", false
+	}
+	line := strings.TrimRight(raw[indent:], " \t")
+	for _, mark := range []string{"**", "__"} {
+		if strings.HasPrefix(line, mark) {
+			line = strings.TrimSpace(strings.Replace(line[len(mark):], mark, "", 1))
+		}
+	}
+	return line, sectionLine.MatchString(line)
+}
 
 func (m Model) spans(text string) []span {
 	var out []span
@@ -229,6 +249,7 @@ func (m Model) rendered(text string, width int, dim bool) []string {
 			continue
 		}
 		closeTable()
+		section, isSection := sectionHeading(raw)
 		switch {
 		case trimmed == "":
 			close()
@@ -236,9 +257,12 @@ func (m Model) rendered(text string, width int, dim bool) []string {
 		case ruleLine.MatchString(raw):
 			close()
 			lines = append(lines, p.Fg(brand.Structure, strings.Repeat("─", width)))
-		case headingLine.MatchString(trimmed):
+		case headingLine.MatchString(trimmed), isSection:
 			close()
-			title := headingLine.FindStringSubmatch(trimmed)[1]
+			title := section
+			if !isSection {
+				title = headingLine.FindStringSubmatch(trimmed)[1]
+			}
 			lines = append(lines, m.flow(tone([]span{{text: title, bold: true, head: true}}), width, "", "")...)
 		case strings.HasPrefix(trimmed, ">"):
 			close()

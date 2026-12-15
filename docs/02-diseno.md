@@ -250,6 +250,7 @@ El contrato visual es [STYLE.md de Ein](archive/ein-workspace/runtime/docs/STYLE
 - Un solo acento por pantalla; la jerarquía la hacen el aire y el apagado, no los recuadros.
 - `// NNN  TÍTULO`, `▏`, `▸`, `·`, `✓`; minúsculas en el texto corrido; `NO_COLOR` y salida sin TTY monocromas.
 - Markdown publicado con `## // NNN.`; commits en Conventional Commits sin atribución a IA.
+- En las respuestas, un título de sección sin sus `##` (`// 001 Qué cambia`) se pinta igual que con ellos, en Pi y en `nein tui`.
 - README como portada, con la gramática de los README del usuario (cabecera `./NOMBRE.sh`, chips amarillo sobre negro, `## // 00_ SECCIÓN`, pie firmado): la recoge la skill `readme`, y el detalle va a `docs/`.
 
 El contrato pide diseño plano, una sola aparición animada y nada de animaciones en bucle. Si se quieren más «virguerías» en la TUI, se revisa el contrato explícitamente; si no, van en maquetación adaptable, transiciones y la marca.

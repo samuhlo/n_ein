@@ -1,6 +1,8 @@
 package tui
 
 import (
+	"encoding/json"
+	"os"
 	"strings"
 	"testing"
 
@@ -110,6 +112,47 @@ func TestMarkdownColours(t *testing.T) {
 		if ansi.StringWidth(line) > 40 || !strings.HasSuffix(ansi.Strip(line), "…") {
 			t.Fatalf("línea: %q", ansi.Strip(line))
 		}
+	}
+}
+
+// Un título de sección escrito sin su marca de Markdown («// 001 Qué cambia») se pinta como título:
+// el modelo no siempre pone los «##», y sin ellos las barras salían del color del texto.
+func TestSectionHeadingsAreHeadingsWithoutTheirMark(t *testing.T) {
+	data, err := os.ReadFile("../../../tests/fixtures/section-headings.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var shared struct {
+		Casos []struct {
+			Linea  string  `json:"linea"`
+			Titulo *string `json:"titulo"`
+		} `json:"casos"`
+	}
+	if err := json.Unmarshal(data, &shared); err != nil || len(shared.Casos) == 0 {
+		t.Fatalf("casos compartidos: %v", err)
+	}
+	for _, c := range shared.Casos {
+		title, ok := sectionHeading(c.Linea)
+		if want := c.Titulo; ok != (want != nil) || (want != nil && title != *want) {
+			t.Errorf("%q: visto %q (%v), esperado %v", c.Linea, title, ok, want)
+		}
+	}
+	m := colored(t)
+	see := func(text string) string { return tagged(strings.Join(m.markdown(text, 60), "\n")) }
+	marked := see("## // 001 Qué cambia")
+	if got := see("// 001 Qué cambia"); got != marked || !strings.HasPrefix(got, "<b>[clave://]</b>") {
+		t.Fatalf("sin marca:  %s\ncon marca: %s", got, marked)
+	}
+	if got := see("**// 001 Qué cambia**"); got != marked {
+		t.Fatalf("en negrita: %s\ncon marca:  %s", got, marked)
+	}
+	// Pegado a un párrafo sigue siendo un título, y el párrafo no se lo come.
+	if got := plain(t, "Antes.\n// 002 Después\nTexto.", 40); got != "Antes.\n// 002 Después\nTexto." {
+		t.Fatalf("pegado: %q", got)
+	}
+	// Dentro de un bloque de código es un comentario, no un título.
+	if got := see("```go\n// 001 un comentario\n```"); !strings.Contains(got, "[coment:// 001 un comentario]") {
+		t.Fatalf("en código: %s", got)
 	}
 }
 

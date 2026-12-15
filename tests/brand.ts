@@ -1,7 +1,7 @@
 import { strict as assert } from "node:assert";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { COLORS, INTRO_SECONDS, LARGE_HEIGHT, panelLarge, painter } from "../pi-package/extensions/brand.ts";
+import { COLORS, INTRO_SECONDS, LARGE_HEIGHT, panelLarge, painter, sectionHeading, withSectionHeadings } from "../pi-package/extensions/brand.ts";
 import { smallRuns } from "../pi-package/claude-plugin/hooks/brand-core.ts";
 
 const root = resolve(import.meta.dir, "..");
@@ -24,4 +24,21 @@ assert.equal(smallText(0).join(""), "", "en t=0 la marca pequeña no tiene palas
 assert.equal(smallText(INTRO_SECONDS)[1], " n   _   e   i   n", "la marca pequeña se asienta en n_ein");
 assert.equal(smallRuns(INTRO_SECONDS)[0]!.filter((run) => run.bg).length, 5, "cinco palas con fondo");
 
-console.log("brand: el Panel de Pi coincide con el de Go");
+// Los títulos de sección sin su marca de Markdown: los mismos casos que lee go/internal/tui.
+const shared = JSON.parse(readFileSync(resolve(root, "tests/fixtures/section-headings.json"), "utf8")).casos as { linea: string; titulo: string | null }[];
+assert.ok(shared.length > 0);
+for (const { linea, titulo } of shared) assert.equal(sectionHeading(linea) ?? null, titulo, linea);
+assert.equal(
+  withSectionHeadings("Antes.\n// 001 Qué cambia\nTexto.\n\n**// 002 Cómo**\n\n## // 003 Ya marcado\n- // 004 en lista"),
+  "Antes.\n## // 001 Qué cambia\nTexto.\n\n## // 002 Cómo\n\n## // 003 Ya marcado\n- // 004 en lista",
+);
+// Dentro de un bloque de código es un comentario; al cerrarse el bloque vuelve a contar.
+assert.equal(
+  withSectionHeadings("```go\n// 001 comentario\n```\n// 002 Título\n~~~\n// 003 comentario\n~~~"),
+  "```go\n// 001 comentario\n```\n## // 002 Título\n~~~\n// 003 comentario\n~~~",
+);
+// Mientras llega la respuesta, un bloque aún sin cerrar sigue siendo código.
+assert.equal(withSectionHeadings("```\n// 001 a medias"), "```\n// 001 a medias");
+assert.equal(withSectionHeadings("sin títulos\n"), "sin títulos\n");
+
+console.log("brand: el Panel de Pi coincide con el de Go; títulos de sección reconocidos");

@@ -1,6 +1,7 @@
 import { strict as assert } from "node:assert";
 import { painter } from "../pi-package/extensions/brand.ts";
 import { bannerSeconds, renderBanner, type BannerData } from "../pi-package/extensions/banner-view.ts";
+import registerBanner from "../pi-package/extensions/banner.ts";
 
 const p = painter(false);
 const data: BannerData = {
@@ -36,5 +37,16 @@ assert.ok(short.length < renderBanner(p, data, 10, 100, 50).length - 8, "en comp
 
 const narrow = renderBanner(p, data, 10, 30);
 assert.ok(narrow.some((line) => line.trim() === "n_ein"), "en estrecho el Panel cede al wordmark");
+
+// La extensión pide a Pi que pinte como título los títulos de sección sin marca, y solo en las
+// respuestas: lo que escribe el usuario y el razonamiento se quedan como llegaron.
+const transformers: Array<{ run: (markdown: string, context: unknown) => string; options: unknown }> = [];
+registerBanner({
+  on() {},
+  registerMarkdownTransformer(run: (markdown: string, context: unknown) => string, options: unknown) { transformers.push({ run, options }); },
+} as never);
+assert.equal(transformers.length, 1);
+assert.deepEqual(transformers[0]!.options, { messageTypes: ["assistant"] });
+assert.equal(transformers[0]!.run("Hecho.\n\n// 001 Qué cambia\n\nTexto.", { messageType: "assistant", isStreaming: false }), "Hecho.\n\n## // 001 Qué cambia\n\nTexto.");
 
 console.log("banner: Panel, lema, versiones y estado en cascada");
