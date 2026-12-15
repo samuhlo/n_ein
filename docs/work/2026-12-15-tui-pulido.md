@@ -1,0 +1,81 @@
+# Pulido de `nein tui`: lectura, movimiento, terminal y navegación
+
+Estado: activo · Rama: feat/tui-lectura · Tests: ./scripts/check.sh (bun + go test)
+Autorización: plan acordado por rondas de selección el 15 de diciembre y «Registrar y empezar»: rama del tramo 1, este documento y construir base y lectura con un commit por tarea. Los tramos 2, 3 y 4 están planificados y se construyen cuando Samu dé paso a cada uno. Push, PR, merge, versión e instalación personal quedan fuera hasta que se pidan.
+Objetivo: `nein tui` se lee mejor, se mueve con motivo, usa lo que la terminal ya ofrece y se navega sin salir de ella, sin perder el estilo de n_ein ni añadir dependencias. Se entrega en cuatro tramos, cada uno con su rama y su PR.
+Siguiente: T2, markdown incremental.
+
+Referencias: contrato visual en `docs/02-diseno.md`, sección «Estilo»; decisión de la interfaz propia en `docs/01-decisiones.md` (11 de diciembre); Gentle Shell `main` del 15 de diciembre (`lib/animation-policy.ts`, `odd/tasks/animation-modes.md`, `skills/tui-design/references/terminal-craft.md`, `docs/render-cache-performance.md`), leído como fuente, sin adoptar su código.
+
+## Pedidos
+
+- P1 «que se podria mejorar para un uso mas fluido y mas bonito, sin perder el estilo» → la conversación y el carril de `nein tui` (tramo 1). Sonda, en pantallas exactas por ancho y sin color: el encargo va en una banda y el turno cierra con `✓ 42 s · 6 herramientas · ctx 38%`; al cerrar el turno una racha de tres o más recibos queda en una fila (`✓ 5 herramientas   2 lee · 2 edita · 1 ejecuta  · 14 s`) con los fallidos a la vista y `enter` la despliega; un bloque de código dice su lenguaje; el pie enseña solo las teclas del contexto; al desplazarse se ve la posición; la sesión vacía enseña la marca. Sigue valiendo: `NO_COLOR` legible, ningún ancho de 40 a 200 se desborda, `ctrl+o` y `ctrl+t` como hoy.
+- P2 «animacioens que no cuesten mucho en rendimiento, que lo hagan mas vistoso» → tramo 2. Sonda: una demo en terminal, sin inferencia, que Samu mira por SSH y en Herdr antes de integrar; un test cuenta las celdas que cambian por fotograma (40 como mucho, 12 fotogramas por segundo) y que con el movimiento apagado no queda más reloj que el del tiempo.
+- P3 «que cosas podrian mejorar su funcionamiento y mejorar la experiencia» → la base (tramo 1), la terminal (tramo 3) y la navegación (tramo 4). Sondas: un trozo de texto que llega a una respuesta de 20 KB cuesta menos de 1 ms de componer (hoy 4 ms); copiar con `y` emite OSC 52 con el bloque elegido; el título de la pestaña dice el estado; sin foco, el fin de un turno o una pregunta envía OSC 9; el segundo `ctrl+c` sale y el primero no; `/sesiones` cambia de sesión con Pi real sin reiniciarlo; `?` enseña las teclas; la paleta, la búsqueda y el salto entre turnos responden con un motor falso.
+- P4 «mirar el repo de Gentleman Shell, que tiene muchas cosas que podriamos adoptar, sin pasarnos» → de allí salen tres cosas y ninguna más: los niveles de movimiento, medir el pintado antes de animar y el clic en lo que se puede abrir.
+- P5 «hagamos un plan elaborado para mejorar nein» → este documento.
+
+Costuras de test, las que ya tiene la interfaz: pintura pura por ancho (`screen`, `block`), `Update` con el motor falso y el reloj a mano, y el motor contra Pi real y contra la transcripción grabada. Lo que no cubren, el aspecto en una terminal real, se acepta mirando por SSH y en Herdr.
+
+## Decisiones
+
+- Movimiento «con motivo» (elegido frente a «más vistoso» y «contrato actual»): se anima lo que cambia de estado y el trabajo en curso; todo dura menos de medio segundo salvo el indicador de trabajo. Sustituye a «una sola aparición animada y nada de animaciones en bucle» del contrato, que se reescribe en el tramo 2.
+- Presupuesto de movimiento: 40 celdas por fotograma y 12 fotogramas por segundo. Motivo: componer un fotograma cuesta 0,22 ms con 260 líneas y 0,57 ms con 13 000 (medido el 15 de diciembre), así que por SSH lo que cuenta son los bytes, unos 25 por celda.
+- Tres niveles de movimiento, completo, calmado y apagado, guardados con las preferencias de la interfaz; completo por defecto, también por SSH. Calmado quita el brillo y hace instantáneas las transiciones; apagado deja solo el contador de segundos. Motivo: Gentle Shell los añadió porque un pulso de 80 ms degradaba las terminales remotas, y el de `nein tui` es de 80 ms.
+- Descartado: desplazamiento suave, fundidos de pantalla y degradados. Repintan la pantalla entera.
+- El encargo va en una banda del tono de las palas (elegida frente a «regla con hora» y «solo contraste»). Es un fondo, y el contrato dice «sin fondos de tarjeta»: se registra como excepción, igual que las palas del Panel.
+- El indicador de trabajo conserva su línea: pala, modo de actividad con brillo, tiempo y tokens del turno (elegido frente a llevarlo a la marca de la cabecera). El modo de actividad se deduce en Go con la tabla de `activity-core.ts` y un fichero de casos común; Pi no lo entrega por RPC.
+- Las rachas de recibos se pliegan al cerrar el turno, no en vivo (elegido frente a plegar también en vivo y a no plegar). Una racha son tres o más recibos seguidos sin fallo; el fallido queda fuera y a la vista.
+- Los tokens del turno salen de `get_session_stats` por diferencia entre medidas. Sin canal de dominio nuevo.
+- Un único acento por pantalla, como pide el contrato: el amarillo queda para lo que está vivo o elegido.
+- Aviso sin foco: título de pestaña y notificación OSC 9, sin campana (elegido frente a añadir campana y a solo el título).
+- Salir pide dos `ctrl+c`: el primero vacía el borrador, que queda en el historial, o avisa durante dos segundos; `/salir` y `ctrl+d` con el editor vacío salen a la primera.
+- Copiar: el foco de `tab` recorre respuestas, bloques de código y recibos, y `y` copia el elegido por OSC 52. Motivo: por SSH es el único portapapeles.
+- Selector de sesiones: listar y reanudar con `switch_session`; sin árbol ni bifurcación.
+- `?` solo con el editor vacío; la paleta en `alt+k`, como en Pi.
+- Preguntas, modelos y cambios pasan a una interfaz común de capa antes de añadir ayuda, paleta y sesiones. Motivo: hoy son 44 comprobaciones repartidas por teclas, pie y pantalla.
+- Sin dependencias nuevas: todo sale de Bubble Tea 2.0.10 y del RPC público de Pi.
+- Cuatro tramos, cada uno con su rama y su PR, en este orden: base y lectura, movimiento, terminal, navegación. Este documento viaja en la rama de cada tramo y su cabecera dice cuál es.
+- Fuera: temas, imágenes pegadas, sonido, efectos al pasar el ratón, bifurcar sesiones y hacer de `nein tui` la entrada por defecto.
+- Sin comprobar: que OSC 52 y OSC 9 crucen Herdr por SSH. Se prueba con la demo del tramo 2, antes del tramo 3; si no cruzan, copiar cae a un fichero temporal y el aviso se queda en el título.
+
+## Tareas
+
+Tramo 1 · base y lectura (`feat/tui-lectura`)
+
+- [x] T1 · Medida del pintado — `go test ./internal/tui -run '^$' -bench .`: fotograma 0,25 ms (260 y 2 600 líneas) y 0,58 ms (13 000); trozo que llega 0,60 ms con 2 KB y 4,1 ms con 20 KB; tecla 0,32 ms.
+- [ ] T2 · Markdown incremental — un trozo que llega recompone solo el final de la respuesta, con la misma pantalla que hoy. Pedidos: P3. Blocked by: T1.
+- [ ] T3 · Turno con ancla y cierre — encargo en banda y línea de cierre con tiempo, herramientas y contexto. Pedidos: P1. Blocked by: none.
+- [ ] T4 · Rachas de recibos — plegadas al cerrar el turno, fallidos a la vista, `enter` despliega. Pedidos: P1. Blocked by: T3.
+- [ ] T5 · Un acento y código legible — el amarillo solo en lo vivo o elegido, bloque de código con lenguaje y fondo, medidores con aviso al 75 % y al 90 %. Pedidos: P1. Blocked by: none.
+- [ ] T6 · Pie y posición — teclas del contexto en el pie y barra de posición en la regla del carril. Pedidos: P1. Blocked by: none.
+- [ ] T7 · Sesión vacía — la marca y el estado del proyecto antes del primer encargo. Pedidos: P1. Blocked by: none.
+- [ ] T8 · Capas — preguntas, modelos y cambios tras una interfaz común, sin cambiar lo que hacen. Pedidos: P3. Blocked by: T6.
+- [ ] T9 · Cierre del tramo 1 — guía, diseño y decisiones al día y `./scripts/check.sh` en verde. Pedidos: P1, P3. Blocked by: T2, T4, T5, T7, T8.
+
+Tramo 2 · movimiento (`feat/tui-movimiento`)
+
+- [ ] T10 · Contrato y niveles — regla del contrato reescrita, tres niveles guardados y `/movimiento`. Pedidos: P2, P4. Blocked by: T9.
+- [ ] T11 · Demo en terminal — una sesión guionizada con las animaciones, sin inferencia. Pedidos: P2. Blocked by: T10. — espera: que Samu la mire por SSH y en Herdr
+- [ ] T12 · Apertura y trabajo — el Panel se asienta mientras arranca Pi; modo de actividad con brillo, tiempo y tokens. Pedidos: P2. Blocked by: T11.
+- [ ] T13 · Lo que se asienta — recibo que termina, cursor y ritmo del texto, medidor y tarea del carril, apertura de paneles y avisos pasajeros. Pedidos: P2. Blocked by: T11.
+- [ ] T14 · Cierre del tramo 2 — presupuesto de celdas probado, documentación y `./scripts/check.sh`. Pedidos: P2. Blocked by: T12, T13.
+
+Tramo 3 · terminal (`feat/tui-terminal`)
+
+- [ ] T15 · Título y aviso — estado en el título de la pestaña y OSC 9 sin foco. Pedidos: P3. Blocked by: T14.
+- [ ] T16 · Copiar — foco por bloques y `y` por OSC 52. Pedidos: P3. Blocked by: T14.
+- [ ] T17 · Clic y salida — clic en recibos y en ficheros del carril; dos `ctrl+c` para salir. Pedidos: P3, P4. Blocked by: T14.
+- [ ] T18 · Cierre del tramo 3 — probado dentro de Herdr por SSH, documentación y `./scripts/check.sh`. Pedidos: P3. Blocked by: T15, T16, T17.
+
+Tramo 4 · navegación (`feat/tui-navegacion`)
+
+- [ ] T19 · Ayuda y paleta — `?` y `alt+k` como capas. Pedidos: P3. Blocked by: T18.
+- [ ] T20 · Sesiones — `/sesiones` lista y reanuda con Pi real. Pedidos: P3. Blocked by: T18.
+- [ ] T21 · Buscar y saltar — búsqueda en la conversación y salto entre turnos. Pedidos: P3. Blocked by: T18.
+- [ ] T22 · Cierre — revisión, documentación y `./scripts/check.sh`. Pedidos: P3. Blocked by: T19, T20, T21.
+
+## Registro
+
+- Petición original, 15 de diciembre: «Estamos integrando la tui propia de Go. Quiero que hagas un analisis como experto en diseño grafico, y me digas que se podria mejorar para un uso mas fluido y mas bonito, sin perder el estilo. Propongas animacioens que no cuesten mucho en rendimiento, que lo hagan mas vistoso. Y como arquitecto y ingeniero de software, que cosas podrian mejorar su funcionamiento y mejorar la experiencia. Puedes basarte en OpenCode, en Claude Code y Pi. Tambien mirar el repo de Gentleman Shell, que tiene muchas cosas que podriamos adoptar, sin pasarnos. Hazme unas cuantas rondas de intent si no ves claro algo, y hagamos un plan elaborado para mejorar nein.»
+- 15 de diciembre, tras tres rondas de selección: «Registrar y empezar (Recomendado)».
