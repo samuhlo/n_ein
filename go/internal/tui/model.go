@@ -18,6 +18,7 @@ import (
 
 	"charm.land/bubbles/v2/textarea"
 	tea "charm.land/bubbletea/v2"
+	"github.com/charmbracelet/x/ansi"
 
 	"n_ein/internal/brand"
 	"n_ein/internal/difftext"
@@ -49,6 +50,8 @@ type Options struct {
 	SaveMotion func(level Motion)
 	// Resumed dice que la sesión se abrió sobre una ya guardada: su historia llega enseguida.
 	Resumed bool
+	// NoNotify calla los avisos de la terminal cuando la interfaz no tiene el foco.
+	NoNotify bool
 	// NoMouse deja el ratón a la terminal: la rueda no desplaza, pero se selecciona texto sin más.
 	NoMouse bool
 	// Handoff dice si Pi se cerró para relevar a Claude y con qué resumen; nil si no hay relevo.
@@ -204,6 +207,11 @@ type Model struct {
 	activity   string
 	// opened es cuándo se abrió la interfaz: desde ahí se asienta la marca.
 	opened time.Time
+	// unfocused dice que la terminal avisó de que perdió el foco; attention, que algo terminó
+	// mientras tanto y aún no se ha mirado. notify envía un aviso a la terminal.
+	unfocused bool
+	attention bool
+	notify    func(text string) tea.Cmd
 	// until es hasta cuándo hay alguna transición en marcha: mientras, late el reloj.
 	until time.Time
 	// meterFrom y meterAt son de dónde y desde cuándo avanza el medidor de contexto; flipped y
@@ -240,6 +248,7 @@ func New(session engine.Engine, options Options, painter brand.Painter) Model {
 		files: func() []string { return gitFiles(options.Project) },
 	}
 	m.painted.clear()
+	m.notify = func(text string) tea.Cmd { return tea.Raw(ansi.Notify(text)) }
 	m.rail.stats.ContextPercent = -1
 	m.hideThinking, m.motion = options.HideThinking, options.Motion
 	m.diff = func(path string) []difftext.Row { return gitDiff(options.Project, path) }
@@ -479,6 +488,12 @@ func (m Model) update(message tea.Msg) (Model, tea.Cmd) {
 		if msg.err != nil && !m.closing && m.gone == nil {
 			m.note("error", msg.err.Error())
 		}
+		return m, nil
+	case tea.BlurMsg:
+		m.unfocused = true
+		return m, nil
+	case tea.FocusMsg:
+		m.unfocused, m.attention = false, false
 		return m, nil
 	case tea.MouseWheelMsg:
 		switch msg.Button {
@@ -894,6 +909,7 @@ func (m Model) apply(event engine.Event) (Model, tea.Cmd) {
 		return next, tea.Batch(closed, next.measure())
 	case engine.Question:
 		m.open(e)
+		return m, m.alert(m.w.alertAsks(oneLine(e.Title)))
 	case engine.Notice:
 		m.note(e.Level, e.Text)
 	case engine.Status:
@@ -911,7 +927,13 @@ func (m Model) apply(event engine.Event) (Model, tea.Cmd) {
 		}
 		m.rest()
 		m.echo = 0
-		return m, m.measure()
+		// Quien interrumpe está mirando: no hay de qué avisarle.
+		var told tea.Cmd
+		if !e.Aborted && m.unfocused {
+			m.attention = true
+			told = m.alert(m.w.alertDone)
+		}
+		return m, tea.Batch(told, m.measure())
 	case engine.Exited:
 		m.rest()
 		m.asks, m.compacting, m.queue = nil, false, nil
@@ -959,6 +981,8 @@ func (m Model) place() string {
 func (m Model) View() tea.View {
 	view := tea.NewView(m.screen())
 	view.AltScreen = true
+	// La pestaña dice el estado, y la terminal avisa de si la interfaz tiene el foco.
+	view.WindowTitle, view.ReportFocus = m.title(), true
 	// En pantalla alterna la terminal no desplaza nada por sí misma: la rueda llega como evento.
 	if !m.options.NoMouse {
 		view.MouseMode = tea.MouseModeCellMotion

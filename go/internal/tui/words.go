@@ -72,6 +72,8 @@ type words struct {
 	cmdMotion, cmdMotionNote, motionUnknown     string
 	motionSet                                   func(string) string
 	motionLevels                                map[Motion]string
+	alertDone                                   string
+	alertAsks                                   func(string) string
 	demoNotified                                string
 	demoProbe                                   func(string) string
 	// welcome son las teclas de la sesión vacía: cada una con lo que hace.
@@ -216,6 +218,8 @@ var spanish = words{
 		return fmt.Sprintf("%d min %d s", total/60, total%60)
 	},
 	tools:        func(n int) string { return plural(n, "herramienta", "herramientas") },
+	alertDone:    "ein ha terminado",
+	alertAsks:    func(title string) string { return "ein pregunta · " + title },
 	demoNotified: "n_ein · demo terminada",
 	demoProbe: func(copied string) string {
 		return "sonda de la terminal: he enviado «" + copied + "» al portapapeles (OSC 52) y una notificación (OSC 9).\n" +
@@ -347,6 +351,8 @@ var english = words{
 		return fmt.Sprintf("%d min %d s", total/60, total%60)
 	},
 	tools:        func(n int) string { return plural(n, "tool", "tools") },
+	alertDone:    "ein is done",
+	alertAsks:    func(title string) string { return "ein asks · " + title },
 	demoNotified: "n_ein · demo finished",
 	demoProbe: func(copied string) string {
 		return "terminal probe: I sent \"" + copied + "\" to the clipboard (OSC 52) and a notification (OSC 9).\n" +
