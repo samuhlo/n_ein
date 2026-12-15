@@ -3,7 +3,7 @@
 Estado: activo · Rama: feat/tui-movimiento · Tests: ./scripts/check.sh (bun + go test)
 Autorización: plan acordado por rondas de selección el 15 de diciembre y «Registrar y empezar»: rama del tramo 1, este documento y construir base y lectura con un commit por tarea. Tramo 2 y siguientes, el 15 de diciembre tras ver el resumen del tramo 1: «Venga, continua, que me fio»; la rama de cada tramo se apila sobre la anterior mientras no se haya fusionado. Push, PR, merge, versión e instalación personal quedan fuera hasta que se pidan.
 Objetivo: `nein tui` se lee mejor, se mueve con motivo, usa lo que la terminal ya ofrece y se navega sin salir de ella, sin perder el estilo de n_ein ni añadir dependencias. Se entrega en cuatro tramos, cada uno con su rama y su PR.
-Siguiente: T11, demo en terminal.
+Siguiente: T12, apertura y trabajo.
 
 Referencias: contrato visual en `docs/02-diseno.md`, sección «Estilo»; decisión de la interfaz propia en `docs/01-decisiones.md` (11 de diciembre); Gentle Shell `main` del 15 de diciembre (`lib/animation-policy.ts`, `odd/tasks/animation-modes.md`, `skills/tui-design/references/terminal-craft.md`, `docs/render-cache-performance.md`), leído como fuente, sin adoptar su código.
 
@@ -57,7 +57,7 @@ Tramo 1 · base y lectura (`feat/tui-lectura`)
 Tramo 2 · movimiento (`feat/tui-movimiento`)
 
 - [x] T10 · Contrato y niveles — `go test ./internal/tui -run 'Motion|Clock'` y `./cmd/n-ein -run 'Motion|HideThinking'`: `/movimiento` da la vuelta, va a un nivel nombrado, rechaza uno desconocido y guarda sin pisar la otra preferencia; el reloj late a 80, 480 y 960 ms y no late en reposo; apagado, la pala se queda en `_`. Regla reescrita en `docs/02-diseno.md`. Los avisos pasajeros entran aquí porque el comando los necesita.
-- [ ] T11 · Demo en terminal — una sesión guionizada con las animaciones, sin inferencia. Pedidos: P2. Blocked by: T10.
+- [x] T11 · Demo en terminal — `go test ./internal/tui -run Demo -race` (un turno entero con el modelo real de la interfaz hasta asentarse con sus cinco herramientas plegadas, y la interrupción a medio guion) y `./cmd/n-ein -run TUI` (`--demo` pide terminal y no admite más argumentos). `nein tui --demo`; al salir sondea OSC 52 y OSC 9.
 - [ ] T12 · Apertura y trabajo — el Panel se asienta mientras arranca Pi; modo de actividad con brillo, tiempo y tokens. Pedidos: P2. Blocked by: T11.
 - [ ] T13 · Lo que se asienta — recibo que termina, cursor y ritmo del texto, medidor y tarea del carril, apertura de paneles y avisos pasajeros. Pedidos: P2. Blocked by: T11.
 - [ ] T14 · Cierre del tramo 2 — presupuesto de celdas probado, documentación y `./scripts/check.sh`. Pedidos: P2. Blocked by: T12, T13.

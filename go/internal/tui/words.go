@@ -69,6 +69,8 @@ type words struct {
 	cmdMotion, cmdMotionNote, motionUnknown     string
 	motionSet                                   func(string) string
 	motionLevels                                map[Motion]string
+	demoNotified                                string
+	demoProbe                                   func(string) string
 	// welcome son las teclas de la sesión vacía: cada una con lo que hace.
 	welcome [][2]string
 }
@@ -196,7 +198,12 @@ var spanish = words{
 		}
 		return fmt.Sprintf("%d min %d s", total/60, total%60)
 	},
-	tools:     func(n int) string { return plural(n, "herramienta", "herramientas") },
+	tools:        func(n int) string { return plural(n, "herramienta", "herramientas") },
+	demoNotified: "n_ein · demo terminada",
+	demoProbe: func(copied string) string {
+		return "sonda de la terminal: he enviado «" + copied + "» al portapapeles (OSC 52) y una notificación (OSC 9).\n" +
+			"pega en otra ventana: si sale ese texto, copiar funcionará aquí; si viste el aviso, también las notificaciones."
+	},
 	cmdMotion: "movimiento", cmdMotionNote: "completo, calmado o apagado",
 	motionUnknown: "niveles: completo, calmado o apagado",
 	motionSet:     func(level string) string { return "movimiento " + level },
@@ -321,7 +328,12 @@ var english = words{
 		}
 		return fmt.Sprintf("%d min %d s", total/60, total%60)
 	},
-	tools:     func(n int) string { return plural(n, "tool", "tools") },
+	tools:        func(n int) string { return plural(n, "tool", "tools") },
+	demoNotified: "n_ein · demo finished",
+	demoProbe: func(copied string) string {
+		return "terminal probe: I sent \"" + copied + "\" to the clipboard (OSC 52) and a notification (OSC 9).\n" +
+			"paste in another window: if that text comes out, copying will work here; if you saw the notice, so will notifications."
+	},
 	cmdMotion: "motion", cmdMotionNote: "full, calm or off",
 	motionUnknown: "levels: full, calm or off",
 	motionSet:     func(level string) string { return "motion " + level },

@@ -22,7 +22,7 @@ func packageChannel(root string) string {
 	return "dev"
 }
 
-const tuiUsage = "uso: nein tui [--continue | --session ID]"
+const tuiUsage = "uso: nein tui [--continue | --session ID | --demo]"
 
 // tuiSession lee qué conversación abrir: ninguna opción empieza una nueva.
 func tuiSession(args []string) ([]string, error) {
@@ -38,9 +38,14 @@ func tuiSession(args []string) ([]string, error) {
 }
 
 func launchTUI(packageRoot, project string, args []string) error {
-	session, err := tuiSession(args)
-	if err != nil {
-		return err
+	demo := len(args) == 1 && args[0] == "--demo"
+	var session []string
+	if !demo {
+		chosen, err := tuiSession(args)
+		if err != nil {
+			return err
+		}
+		session = chosen
 	}
 	if !isTerminal(os.Stdin) || !isTerminal(os.Stdout) || os.Getenv("TERM") == "dumb" {
 		return fmt.Errorf("nein tui necesita una terminal; sin ella, usa bin/n-ein-dev --print")
@@ -48,6 +53,10 @@ func launchTUI(packageRoot, project string, args []string) error {
 	channel := packageChannel(packageRoot)
 	// Un lang.json ilegible no impide abrir: readLang devuelve entonces el idioma por defecto.
 	lang, _, _ := readLang(channel)
+	// La demo es la misma interfaz con un guion por motor: no arranca Pi ni apunta sesiones.
+	if demo {
+		return tui.Demo(tui.Options{Project: project, Channel: channel, Lang: lang.Chat, Motion: motion(channel), SaveMotion: saveMotion(channel)})
+	}
 	handoff, err := tui.Open(packageRoot, tui.Options{
 		Project: project, Channel: channel, Lang: lang.Chat, Remember: rememberTUISession(channel),
 		HideThinking: hideThinking(channel), SaveHideThinking: saveHideThinking(channel),
