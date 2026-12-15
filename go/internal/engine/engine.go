@@ -40,6 +40,9 @@ type Engine interface {
 	Commands() ([]Command, error)
 	// NewSession empieza una conversación nueva. Devuelve falso si una extensión lo impidió.
 	NewSession() (bool, error)
+	// SwitchSession pasa a la conversación guardada en ese fichero, sin reiniciar el motor.
+	// Devuelve falso si una extensión lo impidió.
+	SwitchSession(path string) (bool, error)
 	// Compact pide a Pi que resuma la conversación; el resultado llega como Compacted.
 	Compact() error
 	// Stats mide la sesión: el modelo elegido y cuánto contexto lleva usado.

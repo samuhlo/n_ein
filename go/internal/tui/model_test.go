@@ -28,6 +28,8 @@ type fakeEngine struct {
 	commands []engine.Command
 	fresh    int
 	keep     bool
+	// switched son los ficheros de sesión a los que se pidió cambiar.
+	switched []string
 	compacts int
 	stats    engine.Stats
 	history  []engine.Event
@@ -64,6 +66,10 @@ func (f *fakeEngine) Unqueue() ([]string, error) {
 }
 func (f *fakeEngine) Commands() ([]engine.Command, error) { return f.commands, nil }
 func (f *fakeEngine) NewSession() (bool, error)           { f.fresh++; return !f.keep, nil }
+func (f *fakeEngine) SwitchSession(path string) (bool, error) {
+	f.switched = append(f.switched, path)
+	return !f.keep, f.rejected
+}
 func (f *fakeEngine) Compact() error                      { f.compacts++; return nil }
 func (f *fakeEngine) Stats() (engine.Stats, error)        { return f.stats, nil }
 func (f *fakeEngine) History() ([]engine.Event, error)    { return f.history, nil }

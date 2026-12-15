@@ -148,6 +148,7 @@ func (m Model) ownCommands() []menuItem {
 		{label: "/" + m.w.cmdModel, note: m.w.cmdModelNote, own: "model"},
 		{label: "/" + m.w.cmdCompact, note: m.w.cmdCompactNote, own: "compact"},
 		{label: "/" + m.w.cmdMotion, note: m.w.cmdMotionNote, own: "motion"},
+		{label: "/" + m.w.cmdSessions, note: m.w.cmdSessionsNote, own: "sessions"},
 		{label: "/" + m.w.cmdQuit, note: m.w.cmdQuitNote, own: "quit"},
 	}
 }
@@ -380,6 +381,12 @@ func (m Model) runOwn(name string) (Model, tea.Cmd) {
 		return m, m.askModel()
 	case "motion":
 		return m.setMotion("")
+	case "sessions":
+		if m.working() {
+			m.say("warning", m.w.busyFirst)
+			return m, nil
+		}
+		return m, m.loadSessions()
 	case "compact":
 		// El resultado, también si falla, llega como evento de compactación.
 		return m, func() tea.Msg { _ = session.Compact(); return nil }

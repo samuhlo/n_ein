@@ -160,10 +160,11 @@ func TestSlashListsWhatCanRun(t *testing.T) {
 		"    /modelo       modelos de la sesión y de cada clase",
 		"    /compactar    resume la conversación para liberar contexto",
 		"    /movimiento   completo, calmado o apagado",
+		"    /sesiones     otra sesión guardada de este proyecto",
 		"    /salir        cierra la sesión",
 		"    /nein:estado  Ver objetivo, tareas, criterios y siguiente paso",
 		"    /handoff      Prepara el relevo a Claude",
-		"    /skill:tdd    Test-first development",
+		// La lista enseña ocho filas: /skill:tdd queda debajo, a una flecha.
 		"",
 		"  ↑↓ elegir · tab completa · enter ejecuta · esc cierra",
 	}, "\n")

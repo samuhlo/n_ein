@@ -99,6 +99,18 @@ func forgetTUISession(channel, id string) {
 	}
 }
 
+// piSessions son las sesiones de Pi guardadas para el proyecto, la más reciente primero: las
+// que `/sesiones` deja abrir sin salir de nein tui. Las de Claude no son suyas.
+func piSessions(channel, project string) []tui.SessionInfo {
+	var list []tui.SessionInfo
+	for _, saved := range recentSessions(channel, project) {
+		if saved.runtime == "Pi" {
+			list = append(list, tui.SessionInfo{ID: saved.id, Path: saved.path, Last: saved.last, When: saved.when})
+		}
+	}
+	return list
+}
+
 // ----------------------------------------------------------------------------
 // PREFERENCIAS DE LA INTERFAZ
 // ----------------------------------------------------------------------------

@@ -163,8 +163,51 @@ func (m Model) choose(item pick) (tea.Model, tea.Cmd) {
 	case "pi":
 		m.editor.SetValue(item.value + " ")
 		m.menu, m.dismissed = nil, m.editor.Value()
+	case "session":
+		session, path := m.engine, item.value
+		return m, func() tea.Msg {
+			switched, err := session.SwitchSession(path)
+			return switchedMsg{switched, err}
+		}
 	}
 	return m, nil
+}
+
+// ----------------------------------------------------------------------------
+// SESIONES
+// ----------------------------------------------------------------------------
+
+type sessionsMsg struct{ list []SessionInfo }
+
+type switchedMsg struct {
+	switched bool
+	err      error
+}
+
+// loadSessions pide la lista de sesiones guardadas: leerlas del disco no es cosa del bucle que pinta.
+func (m Model) loadSessions() tea.Cmd {
+	list := m.options.Sessions
+	return func() tea.Msg {
+		if list == nil {
+			return sessionsMsg{}
+		}
+		return sessionsMsg{list()}
+	}
+}
+
+// openSessions abre la lista de sesiones del proyecto. La abierta se dice y elegirla no hace nada.
+func (m Model) openSessions(list []SessionInfo) Model {
+	v := &picker{title: m.w.sessionsTitle, heading: m.w.sessionsHeading, empty: m.w.noSessions}
+	for _, saved := range list {
+		item := pick{label: saved.When.Format("02/01 15:04"), note: saved.Last, kind: "session", value: saved.Path}
+		if saved.ID != "" && saved.ID == m.rail.stats.Session {
+			item.kind, item.note = "current", strings.TrimSpace(item.note+" · "+m.w.sessionOpen)
+		}
+		v.items = append(v.items, item)
+	}
+	v.filter()
+	m.picker = v
+	return m
 }
 
 type pickerLayer struct{}
@@ -221,7 +264,12 @@ func (pickerLayer) body(m Model, total, rows int) ([]string, int) {
 	}
 	head := []string{ansi.Truncate(title, total, "…"), ""}
 	if len(v.shown) == 0 {
-		return append(head, p.Fg(brand.Faint, v.empty)), -1
+		// Una lista vacía dice por qué; una que el filtro dejó sin filas, que nada coincide.
+		empty := v.empty
+		if len(v.items) > 0 {
+			empty = m.w.noMatches
+		}
+		return append(head, p.Fg(brand.Faint, empty)), -1
 	}
 	labels := 0
 	for _, index := range v.shown {

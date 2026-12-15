@@ -243,6 +243,7 @@ func (d *demoEngine) Steer(string) (engine.Disposition, error) { return engine.Q
 func (d *demoEngine) Unqueue() ([]string, error)               { return nil, nil }
 func (d *demoEngine) Commands() ([]engine.Command, error)      { return nil, nil }
 func (d *demoEngine) NewSession() (bool, error)                { return true, nil }
+func (d *demoEngine) SwitchSession(string) (bool, error)       { return true, nil }
 func (d *demoEngine) Compact() error                           { return nil }
 func (d *demoEngine) History() ([]engine.Event, error)         { return nil, nil }
 func (d *demoEngine) Models() ([]engine.ModelInfo, error)      { return nil, nil }

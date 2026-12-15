@@ -3,7 +3,7 @@
 Estado: activo · Rama: feat/tui-navegacion · Tests: ./scripts/check.sh (bun + go test)
 Autorización: plan acordado por rondas de selección el 15 de diciembre y «Registrar y empezar»: rama del tramo 1, este documento y construir base y lectura con un commit por tarea. Tramo 2 y siguientes, el 15 de diciembre tras ver el resumen del tramo 1: «Venga, continua, que me fio»; la rama de cada tramo se apila sobre la anterior mientras no se haya fusionado. Push, PR, merge, versión e instalación personal quedan fuera hasta que se pidan.
 Objetivo: `nein tui` se lee mejor, se mueve con motivo, usa lo que la terminal ya ofrece y se navega sin salir de ella, sin perder el estilo de n_ein ni añadir dependencias. Se entrega en cuatro tramos, cada uno con su rama y su PR.
-Siguiente: T20, sesiones.
+Siguiente: T21, buscar y saltar.
 
 Referencias: contrato visual en `docs/02-diseno.md`, sección «Estilo»; decisión de la interfaz propia en `docs/01-decisiones.md` (11 de diciembre); Gentle Shell `main` del 15 de diciembre (`lib/animation-policy.ts`, `odd/tasks/animation-modes.md`, `skills/tui-design/references/terminal-craft.md`, `docs/render-cache-performance.md`), leído como fuente, sin adoptar su código.
 
@@ -72,7 +72,7 @@ Tramo 3 · terminal (`feat/tui-terminal`)
 Tramo 4 · navegación (`feat/tui-navegacion`)
 
 - [x] T19 · Ayuda y paleta — `go test ./internal/tui -run 'QuestionMark|HelpScrolls|Palette|FootKeys'`: `?` con la entrada vacía abre la ayuda y con algo escrito es una letra, se desplaza en 16 filas; `alt+k` lista, filtra, ejecuta una acción propia y la de una tecla, prepara un comando de Pi sin enviarlo y dice cuando nada coincide; el pie queda en `enter envía · tab bloques · ? ayuda · ctrl+c salir`.
-- [ ] T20 · Sesiones — `/sesiones` lista y reanuda con Pi real. Pedidos: P3. Blocked by: T18.
+- [x] T20 · Sesiones — `go test ./internal/engine -run 'SwitchSession|SwitchesBetween'` (Pi 1.10.0 real: dos sesiones, cambio a la primera con su historia, el turno siguiente se guarda en ella; y el rechazo de una extensión con el Pi falso), `./internal/tui -run Sessions` (lista con la abierta marcada, filtro, cambio que repinta la conversación y mide el carril, sin cambio trabajando, impedido o sobre la abierta) y `./cmd/n-ein -run SessionsUse` (solo las de Pi).
 - [ ] T21 · Buscar y saltar — búsqueda en la conversación y salto entre turnos. Pedidos: P3. Blocked by: T18.
 - [ ] T22 · Cierre — revisión, documentación y `./scripts/check.sh`. Pedidos: P3. Blocked by: T19, T20, T21.
 

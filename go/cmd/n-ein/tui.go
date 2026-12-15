@@ -61,6 +61,7 @@ func launchTUI(packageRoot, project string, args []string) error {
 		Project: project, Channel: channel, Lang: lang.Chat, Remember: rememberTUISession(channel),
 		HideThinking: hideThinking(channel), SaveHideThinking: saveHideThinking(channel),
 		Motion: motion(channel), SaveMotion: saveMotion(channel),
+		Sessions: func() []tui.SessionInfo { return piSessions(channel, project) },
 	}, session)
 	if err != nil || handoff == "" {
 		return err

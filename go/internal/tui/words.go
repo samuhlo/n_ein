@@ -45,45 +45,47 @@ type words struct {
 	claudeDefault, packageValue                                          string
 	keysModels, keysPick, filterHint, unsaved, sessionShort              string
 	// modelRows y modelHints van por fila del panel; modelWhen, por cuándo vale lo guardado.
-	modelRows, modelHints, modelWhen                    map[string]string
-	pickFor, customModel, modelsBroken                  func(string) string
-	modelSaved, answering                               func(string, string, string) string
-	modelSet                                            func(string, string) string
-	logIn, keysReopen                                   string
-	tooSmall                                            string
-	retrying, compacting                                string
-	retry                                               func(int, int, string, string) string
-	exhausted, compactFailed                            func(string) string
-	compacted                                           func(string, string) string
-	compactAborted                                      string
-	more                                                func(int) string
-	below                                               func(int) string
-	above, aboveKeys, thinkingHidden                    string
-	symbols, files, answers                             func(int) string
-	loaded, truncated, noIndex                          string
-	nextRequest, riskNext, manualKept, noChange         string
-	noAnswer, handoffWhen, notReady                     string
-	verbs                                               map[string]string
-	lines, results                                      func(int) string
-	noOutput, noResults, failed, done                   string
-	edited, notRun                                      string
-	exitCode                                            func(string) string
-	seconds, tools, tokens                              func(int) string
-	cmdMotion, cmdMotionNote, motionUnknown             string
-	motionSet                                           func(string) string
-	motionLevels                                        map[Motion]string
-	alertDone                                           string
-	helpTitle, helpHeading, helpHint, helpKey, keysHelp string
-	help                                                []helpGroup
-	paletteTitle, paletteHeading                        string
-	paletteKeys                                         [][2]string
-	draftKept, leaveAgain                               string
-	nothingToCopy, noCode                               string
-	copied                                              func(int) string
-	copiedTo                                            func(string, int) string
-	alertAsks                                           func(string) string
-	demoNotified                                        string
-	demoProbe                                           func(string) string
+	modelRows, modelHints, modelWhen                             map[string]string
+	pickFor, customModel, modelsBroken                           func(string) string
+	modelSaved, answering                                        func(string, string, string) string
+	modelSet                                                     func(string, string) string
+	logIn, keysReopen                                            string
+	tooSmall                                                     string
+	retrying, compacting                                         string
+	retry                                                        func(int, int, string, string) string
+	exhausted, compactFailed                                     func(string) string
+	compacted                                                    func(string, string) string
+	compactAborted                                               string
+	more                                                         func(int) string
+	below                                                        func(int) string
+	above, aboveKeys, thinkingHidden                             string
+	symbols, files, answers                                      func(int) string
+	loaded, truncated, noIndex                                   string
+	nextRequest, riskNext, manualKept, noChange                  string
+	noAnswer, handoffWhen, notReady                              string
+	verbs                                                        map[string]string
+	lines, results                                               func(int) string
+	noOutput, noResults, failed, done                            string
+	edited, notRun                                               string
+	exitCode                                                     func(string) string
+	seconds, tools, tokens                                       func(int) string
+	cmdMotion, cmdMotionNote, motionUnknown                      string
+	motionSet                                                    func(string) string
+	motionLevels                                                 map[Motion]string
+	alertDone                                                    string
+	cmdSessions, cmdSessionsNote, sessionsTitle, sessionsHeading string
+	noSessions, sessionOpen, switchRefused                       string
+	helpTitle, helpHeading, helpHint, helpKey, keysHelp          string
+	help                                                         []helpGroup
+	paletteTitle, paletteHeading                                 string
+	paletteKeys                                                  [][2]string
+	draftKept, leaveAgain                                        string
+	nothingToCopy, noCode                                        string
+	copied                                                       func(int) string
+	copiedTo                                                     func(string, int) string
+	alertAsks                                                    func(string) string
+	demoNotified                                                 string
+	demoProbe                                                    func(string) string
 	// welcome son las teclas de la sesión vacía: cada una con lo que hace.
 	welcome [][2]string
 }
@@ -266,6 +268,7 @@ var spanish = words{
 			{"ctrl+b", "oculta o muestra el carril"},
 			{"/modelo · /movimiento", "modelos · cuánto se mueve la interfaz"},
 			{"/nuevo · /compactar", "otra conversación · libera contexto"},
+			{"/sesiones", "otra sesión guardada de este proyecto"},
 			{"ctrl+c dos veces · /salir", "sale"},
 		}},
 	},
@@ -274,6 +277,9 @@ var spanish = words{
 		{"ctrl+b", "ocultar o mostrar el carril"}, {"ctrl+t", "ocultar o mostrar el razonamiento"},
 		{"ctrl+o", "desplegar o plegar la salida de las herramientas"}, {"?", "todas las teclas"},
 	},
+	cmdSessions: "sesiones", cmdSessionsNote: "otra sesión guardada de este proyecto",
+	sessionsTitle: "sesiones", sessionsHeading: "SESIONES", sessionOpen: "abierta",
+	noSessions: "sin sesiones guardadas de este proyecto", switchRefused: "una extensión impidió cambiar de sesión",
 	alertDone:    "ein ha terminado",
 	alertAsks:    func(title string) string { return "ein pregunta · " + title },
 	demoNotified: "n_ein · demo terminada",
@@ -441,6 +447,7 @@ var english = words{
 			{"ctrl+b", "hides or shows the rail"},
 			{"/model · /motion", "models · how much the interface moves"},
 			{"/new · /compact", "another conversation · frees context"},
+			{"/sessions", "another saved session of this project"},
 			{"ctrl+c twice · /quit", "quits"},
 		}},
 	},
@@ -449,6 +456,9 @@ var english = words{
 		{"ctrl+b", "hide or show the rail"}, {"ctrl+t", "hide or show the thinking"},
 		{"ctrl+o", "unfold or fold the output of the tools"}, {"?", "every key"},
 	},
+	cmdSessions: "sessions", cmdSessionsNote: "another saved session of this project",
+	sessionsTitle: "sessions", sessionsHeading: "SESSIONS", sessionOpen: "open",
+	noSessions: "no saved sessions for this project", switchRefused: "an extension refused to switch sessions",
 	alertDone:    "ein is done",
 	alertAsks:    func(title string) string { return "ein asks · " + title },
 	demoNotified: "n_ein · demo finished",

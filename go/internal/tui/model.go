@@ -54,6 +54,9 @@ type Options struct {
 	SaveMotion func(level Motion)
 	// Resumed dice que la sesión se abrió sobre una ya guardada: su historia llega enseguida.
 	Resumed bool
+	// Sessions lista las sesiones guardadas del proyecto, la más reciente primero; nil si nadie
+	// las conoce. Se llama fuera del bucle que pinta.
+	Sessions func() []SessionInfo
 	// CopyTo es el fichero al que va lo copiado cuando la terminal no deja pasar su portapapeles;
 	// vacío, se copia por la terminal.
 	CopyTo string
@@ -63,6 +66,13 @@ type Options struct {
 	NoMouse bool
 	// Handoff dice si Pi se cerró para relevar a Claude y con qué resumen; nil si no hay relevo.
 	Handoff func() (string, bool)
+}
+
+// SessionInfo es una sesión guardada: su fichero, cuándo se usó por última vez y lo último que
+// se pidió en ella.
+type SessionInfo struct {
+	ID, Path, Last string
+	When           time.Time
 }
 
 type entryKind int
@@ -462,6 +472,21 @@ func (m Model) update(message tea.Msg) (Model, tea.Cmd) {
 			m.say("info", m.w.modelSet(msg.model, msg.level))
 		}
 		return m, m.measure()
+	case sessionsMsg:
+		return m.openSessions(msg.list), nil
+	case switchedMsg:
+		switch {
+		case msg.err != nil:
+			m.note("error", msg.err.Error())
+		case !msg.switched:
+			m.say("warning", m.w.switchRefused)
+		default:
+			// La conversación pasa a ser la de la otra sesión: se pinta desde su historia.
+			m.reset()
+			m.loaded, m.options.Resumed = false, true
+			return m, tea.Batch(m.loadCommands(), m.loadHistory(), m.measure())
+		}
+		return m, nil
 	case reopenedMsg:
 		if msg.err != nil {
 			m.gone = msg.err

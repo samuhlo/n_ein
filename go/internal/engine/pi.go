@@ -154,6 +154,16 @@ func (p *Pi) NewSession() (bool, error) {
 	return !data.Cancelled, nil
 }
 
+func (p *Pi) SwitchSession(path string) (bool, error) {
+	var data struct {
+		Cancelled bool `json:"cancelled"`
+	}
+	if err := p.call("switch_session", map[string]any{"sessionPath": path}, &data); err != nil {
+		return false, err
+	}
+	return !data.Cancelled, nil
+}
+
 func (p *Pi) Compact() error {
 	return p.call("compact", nil, nil)
 }
