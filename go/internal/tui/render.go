@@ -189,6 +189,23 @@ func (m Model) toolOutput(e entry) []string {
 	return lines
 }
 
+// blockAt pinta la entrada que ocupa el sitio index. El texto del mensaje en curso sigue
+// llegando: de él se compone solo el final.
+func (m Model) blockAt(index int, e entry, width int) []string {
+	live := (e.kind == textEntry || e.kind == thinkingEntry) && e.message == m.message
+	if !live {
+		delete(m.painted.streams, index)
+		return m.block(e, width)
+	}
+	switch text := strings.TrimSpace(e.text); {
+	case text == "", e.kind == thinkingEntry && m.hideThinking:
+		return m.block(e, width)
+	case e.kind == thinkingEntry:
+		return m.streamed(index, text, width, true)
+	}
+	return m.streamed(index, e.text, width, false)
+}
+
 // page es la conversación ya compuesta: sus líneas y dónde cae cada entrada.
 type page struct {
 	lines  []string
@@ -208,7 +225,7 @@ func (m Model) body(width int) page {
 		if kept, ok := m.painted.entries[index]; ok && settled && kept.rev == e.rev && kept.width == width && kept.style == m.style {
 			block = kept.lines
 		} else {
-			block = m.block(e, width)
+			block = m.blockAt(index, e, width)
 			if settled {
 				m.painted.entries[index] = paintedEntry{rev: e.rev, width: width, style: m.style, lines: block}
 			}

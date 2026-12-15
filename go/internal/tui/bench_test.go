@@ -61,7 +61,8 @@ func BenchmarkTickFrame(b *testing.B) {
 
 // Cada trozo que llega alarga la respuesta en curso de una sesión de cien turnos.
 func BenchmarkStreamDelta(b *testing.B) {
-	line := "palabra `code` **negrita** y más texto que llega.\n"
+	// Párrafos de tres líneas: una respuesta real tiene huecos, y tras cada uno no cambia nada.
+	line := strings.Repeat("palabra `code` **negrita** y más texto que llega.\n", 3) + "\n"
 	for _, size := range []int{2000, 20000} {
 		m := longSession(100)
 		answer := strings.Repeat(line, size/len(line))
@@ -81,7 +82,7 @@ func BenchmarkStreamDelta(b *testing.B) {
 func BenchmarkStreamDeltaWhileReadingAbove(b *testing.B) {
 	m := longSession(100)
 	m.scroll = 40
-	m.piece(textEntry, 0).text = strings.Repeat("palabra y más texto que llega.\n", 100)
+	m.piece(textEntry, 0).text = strings.Repeat("palabra y más texto que llega.\n\n", 100)
 	b.ReportAllocs()
 	for b.Loop() {
 		next, _ := m.update(eventMsg{engine.TextDelta{Text: "x"}})

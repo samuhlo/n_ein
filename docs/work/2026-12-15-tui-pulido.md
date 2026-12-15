@@ -3,7 +3,7 @@
 Estado: activo · Rama: feat/tui-lectura · Tests: ./scripts/check.sh (bun + go test)
 Autorización: plan acordado por rondas de selección el 15 de diciembre y «Registrar y empezar»: rama del tramo 1, este documento y construir base y lectura con un commit por tarea. Los tramos 2, 3 y 4 están planificados y se construyen cuando Samu dé paso a cada uno. Push, PR, merge, versión e instalación personal quedan fuera hasta que se pidan.
 Objetivo: `nein tui` se lee mejor, se mueve con motivo, usa lo que la terminal ya ofrece y se navega sin salir de ella, sin perder el estilo de n_ein ni añadir dependencias. Se entrega en cuatro tramos, cada uno con su rama y su PR.
-Siguiente: T2, markdown incremental.
+Siguiente: T3, turno con ancla y cierre.
 
 Referencias: contrato visual en `docs/02-diseno.md`, sección «Estilo»; decisión de la interfaz propia en `docs/01-decisiones.md` (11 de diciembre); Gentle Shell `main` del 15 de diciembre (`lib/animation-policy.ts`, `odd/tasks/animation-modes.md`, `skills/tui-design/references/terminal-craft.md`, `docs/render-cache-performance.md`), leído como fuente, sin adoptar su código.
 
@@ -44,7 +44,7 @@ Costuras de test, las que ya tiene la interfaz: pintura pura por ancho (`screen`
 Tramo 1 · base y lectura (`feat/tui-lectura`)
 
 - [x] T1 · Medida del pintado — `go test ./internal/tui -run '^$' -bench .`: fotograma 0,25 ms (260 y 2 600 líneas) y 0,58 ms (13 000); trozo que llega 0,60 ms con 2 KB y 4,1 ms con 20 KB; tecla 0,32 ms.
-- [ ] T2 · Markdown incremental — un trozo que llega recompone solo el final de la respuesta, con la misma pantalla que hoy. Pedidos: P3. Blocked by: T1.
+- [x] T2 · Markdown incremental — `go test ./internal/tui -run Streamed` (misma pantalla letra a letra en respuesta y razonamiento, otro ancho y texto definitivo distinto) y `-bench Stream`: un trozo sobre 20 KB pasa de 3,5 ms a 0,26 ms.
 - [ ] T3 · Turno con ancla y cierre — encargo en banda y línea de cierre con tiempo, herramientas y contexto. Pedidos: P1. Blocked by: none.
 - [ ] T4 · Rachas de recibos — plegadas al cerrar el turno, fallidos a la vista, `enter` despliega. Pedidos: P1. Blocked by: T3.
 - [ ] T5 · Un acento y código legible — el amarillo solo en lo vivo o elegido, bloque de código con lenguaje y fondo, medidores con aviso al 75 % y al 90 %. Pedidos: P1. Blocked by: none.

@@ -91,6 +91,12 @@ const (
 // conversación en cada fotograma.
 type painted struct {
 	entries map[int]paintedEntry
+	// streams guarda el principio ya compuesto de las respuestas que siguen llegando.
+	streams map[int]*stream
+}
+
+func (p *painted) clear() {
+	p.entries, p.streams = map[int]paintedEntry{}, map[int]*stream{}
 }
 
 type paintedEntry struct {
@@ -181,10 +187,11 @@ func New(session engine.Engine, options Options, painter brand.Painter) Model {
 	m := Model{
 		engine: session, options: options, w: wordsFor(options.Lang), p: painter,
 		now: time.Now, tick: 80 * time.Millisecond, tools: map[string]int{}, status: map[string]string{},
-		painted: &painted{entries: map[int]paintedEntry{}},
+		painted: &painted{},
 		editor:  newEditor(painter), dismissed: "\x00",
 		files: func() []string { return gitFiles(options.Project) },
 	}
+	m.painted.clear()
 	m.rail.stats.ContextPercent = -1
 	m.hideThinking = options.HideThinking
 	m.diff = func(path string) []difftext.Row { return gitDiff(options.Project, path) }
