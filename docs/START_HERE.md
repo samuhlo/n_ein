@@ -15,7 +15,7 @@ El experimento de equipo se conserva desactivado: `N_EIN_TEAM=1` lo habilita exp
 ## Estado y continuidad
 
 - Rama del proyecto: consultar Git y el documento de trabajo de la rama en `docs/work/`; la conversación actual prevalece sobre propuestas anteriores.
-- Versión del checkout: consultar `VERSION`. Entrega actual: `0.11.0-alpha.5`, canal preview. [Notas de versión](releases/0.11.0-alpha.5.md). La versión personal instalada se comprueba en su `install.json`; publicar no la actualiza por sí solo.
+- Versión del checkout: consultar `VERSION`. Entrega actual: `0.11.0-alpha.6`, canal preview. [Notas de versión](releases/0.11.0-alpha.6.md). La versión personal instalada se comprueba en su `install.json`; publicar no la actualiza por sí solo.
 - Pi, Claude Code, el puente de Claude y CodeGraph se fijan en `runtime.json`, con sus lockfiles; el vigía de runtimes los sube cuando la matriz pasa. No asumir que los binarios globales coinciden.
 - Preferencias y ajustes personales viven fuera del paquete, en `~/.n_ein`. Mantener credenciales en su hogar nativo; no copiarlas desde el banco.
 - Cada encargo que no se puede retomar desde el diff tiene su documento en `docs/work/`, única guía de ese encargo; al cerrarse pasa a `docs/work/closed/`. Decisiones duraderas, glosario e instrucciones del proyecto aportan memoria selectiva.
@@ -28,7 +28,9 @@ El TODO legible con el modo de actividad y la rama, un documento por encargo, la
 
 ## Entrega actual
 
-`0.11.0-alpha.5` deja leer lo anterior con una pregunta abierta en `nein tui`: la rueda y las teclas desplazan la conversación y la pregunta cede hasta media pantalla mientras se lee. En la vista de cambios, `re pág` y `av pág` recorren el diff. La publicación se sigue en su documento de `docs/work/`.
+`0.11.0-alpha.6` deja leer lo anterior con una pregunta abierta en `nein tui`: la rueda y las teclas desplazan la conversación y la pregunta cede hasta media pantalla mientras se lee. En la vista de cambios, `re pág` y `av pág` recorren el diff. La publicación se sigue en su documento de `docs/work/`.
+
+`0.11.0-alpha.5` es una versión de mantenimiento que el vigía de runtimes publicó el 14 de diciembre: Pi 1.10.0 y Claude Code 2.1.345, sin cambios en el código de n_ein.
 
 `0.11.0-alpha.4` hace que la salida de `nein tui` se lea como en Pi (colores del tema, tablas alineadas, `ctrl+o` y `ctrl+t`) y que cualquier decisión pendiente se pregunte por el selector, también al final de una investigación. Publicación verificada (adjuntos, attestation y Pages) en su documento de `docs/work/closed/`.
 
