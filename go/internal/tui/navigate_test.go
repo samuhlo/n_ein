@@ -5,8 +5,6 @@ import (
 	"testing"
 
 	tea "charm.land/bubbletea/v2"
-
-	"n_ein/internal/engine"
 )
 
 // `?` con la entrada vacía enseña todas las teclas en el sitio de la conversación; con algo
@@ -103,5 +101,4 @@ func TestThePaletteRunsOrPreparesActions(t *testing.T) {
 	if h.model.picker != nil || h.input() != "" {
 		t.Fatalf("esc cierra: entrada %q", h.input())
 	}
-	_ = engine.Started
 }

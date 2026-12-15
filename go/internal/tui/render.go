@@ -160,6 +160,9 @@ func (m Model) block(e entry, width int) []string {
 	return lines
 }
 
+// ownBand reconoce el fondo que una línea trae puesto: dónde empieza y dónde acaba.
+var ownBand = regexp.MustCompile(`\x1b\[4(?:8;2;\d+;\d+;\d+|9)m`)
+
 var grepHit = regexp.MustCompile(`^([^:\s][^:]*:\d+:)(.*)$`)
 
 // toolOutput son las líneas, ya pintadas, de lo que hizo una herramienta: el diff de una edición,
@@ -504,7 +507,7 @@ func (m Model) screen() string {
 	// El recibo elegido se marca en el margen, que es donde el revisor pone su cursor.
 	marked := -1
 	if m.focus {
-		if start, ok := content.starts[m.selected]; ok {
+		if start, ok := content.starts[m.anchored()]; ok {
 			marked = start
 		}
 	}
@@ -568,7 +571,8 @@ func (m Model) screen() string {
 	for offset, line := range window {
 		switch {
 		case top+offset == marked:
-			line = p.Fg(brand.Yellow, "▸") + " " + line
+			// La línea con el foco lleva una sola banda: si traía la suya, como un encargo, la cede.
+			line = p.Fg(brand.Yellow, "▸") + " " + ownBand.ReplaceAllString(line, "")
 			if p.Color {
 				line = p.Bg(brand.FocusBand, line+strings.Repeat(" ", max(0, total+2-ansi.StringWidth(line))))
 			}

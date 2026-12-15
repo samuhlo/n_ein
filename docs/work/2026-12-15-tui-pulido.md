@@ -3,7 +3,7 @@
 Estado: activo · Rama: feat/tui-navegacion · Tests: ./scripts/check.sh (bun + go test)
 Autorización: plan acordado por rondas de selección el 15 de diciembre y «Registrar y empezar»: rama del tramo 1, este documento y construir base y lectura con un commit por tarea. Tramo 2 y siguientes, el 15 de diciembre tras ver el resumen del tramo 1: «Venga, continua, que me fio»; la rama de cada tramo se apila sobre la anterior mientras no se haya fusionado. Push, PR, merge, versión e instalación personal quedan fuera hasta que se pidan.
 Objetivo: `nein tui` se lee mejor, se mueve con motivo, usa lo que la terminal ya ofrece y se navega sin salir de ella, sin perder el estilo de n_ein ni añadir dependencias. Se entrega en cuatro tramos, cada uno con su rama y su PR.
-Siguiente: T22, cierre.
+Siguiente: T22, cierre: comprobación completa tras la revisión.
 
 Referencias: contrato visual en `docs/02-diseno.md`, sección «Estilo»; decisión de la interfaz propia en `docs/01-decisiones.md` (11 de diciembre); Gentle Shell `main` del 15 de diciembre (`lib/animation-policy.ts`, `odd/tasks/animation-modes.md`, `skills/tui-design/references/terminal-craft.md`, `docs/render-cache-performance.md`), leído como fuente, sin adoptar su código.
 

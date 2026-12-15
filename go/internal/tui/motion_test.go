@@ -105,7 +105,6 @@ func TestNoClockWithoutSomethingToShow(t *testing.T) {
 			t.Errorf("%v: sigue latiendo en reposo", level)
 		}
 	}
-	_ = brand.IntroSeconds
 }
 
 // La línea de trabajo dice qué hace ein con las palabras de Pi y de Claude: thinking, writing y,

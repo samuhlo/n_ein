@@ -33,7 +33,7 @@ type words struct {
 	newRefused, busyFirst                                                string
 	railJob, railChanges, railSession                                    string
 	railModel, railBranch, railContext                                   string
-	railNoJob, railNoChanges, railKey                                    string
+	railNoJob, railNoChanges                                             string
 	others                                                               func(int) string
 	changesTitle, keysChanges, changesHint                               string
 	changed                                                              func(int) string
@@ -146,7 +146,7 @@ var spanish = words{
 	newRefused: "una extensión impidió empezar una sesión nueva", busyFirst: "ein está trabajando: interrumpe antes con esc",
 	railJob: "ENCARGO", railChanges: "CAMBIOS", railSession: "SESIÓN",
 	railModel: "modelo", railBranch: "rama", railContext: "contexto",
-	railNoJob: "sin documento de trabajo", railNoChanges: "sin cambios", railKey: "ctrl+b carril",
+	railNoJob: "sin documento de trabajo", railNoChanges: "sin cambios",
 	others:       func(n int) string { return fmt.Sprintf("… %d más", n) },
 	changesTitle: "cambios", keysChanges: "j/k fichero · ↑↓ línea · enter abre en $EDITOR · c comenta la línea · esc conversación",
 	changesHint: "la conversación sigue debajo · esc vuelve a ella",
@@ -330,7 +330,7 @@ var english = words{
 	newRefused: "an extension refused to start a new session", busyFirst: "ein is working: interrupt first with esc",
 	railJob: "JOB", railChanges: "CHANGES", railSession: "SESSION",
 	railModel: "model", railBranch: "branch", railContext: "context",
-	railNoJob: "no work document", railNoChanges: "no changes", railKey: "ctrl+b rail",
+	railNoJob: "no work document", railNoChanges: "no changes",
 	others:       func(n int) string { return fmt.Sprintf("… %d more", n) },
 	changesTitle: "changes", keysChanges: "j/k file · ↑↓ line · enter opens $EDITOR · c comments the line · esc conversation",
 	changesHint: "the conversation continues below · esc returns to it",

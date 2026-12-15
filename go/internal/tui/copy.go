@@ -63,7 +63,8 @@ func (m Model) copyable(index int) string {
 	if e.kind == textEntry {
 		return strings.TrimSpace(e.text)
 	}
-	if output := strings.TrimRight(e.output, "\n"); output != "" {
+	// De una racha plegada lo que hay es su fila: la salida de su primer recibo no es la suya.
+	if output := strings.TrimRight(e.output, "\n"); output != "" && !m.foldedAt(index) {
 		return output
 	}
 	body := m.body(m.total())

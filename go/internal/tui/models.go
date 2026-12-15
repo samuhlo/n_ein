@@ -656,7 +656,7 @@ func (m Model) catalogBody(width, rows int) ([]string, int) {
 // modelsFoot es lo que va bajo el panel: para qué sirve la fila, o el filtro del catálogo.
 func (m Model) modelsFoot(total, across int) ([]string, int) {
 	v, p := m.models, m.p
-	lines := []string{m.workingLine(), "", p.Fg(brand.Structure, strings.Repeat("─", total))}
+	lines := []string{ansi.Truncate(m.workingLine(), total, "…"), "", p.Fg(brand.Structure, strings.Repeat("─", total))}
 	if v.picking {
 		return append(lines, m.field(v.query, m.w.filterHint, total), "", p.Fg(brand.Faint, fitKeys(m.w.keysPick, across)), ""), 3
 	}

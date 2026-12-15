@@ -108,7 +108,8 @@ func (m *Model) advance() {
 	}
 }
 
-// ease lleva el medidor de contexto desde donde estaba hasta su valor nuevo, frenando al llegar.
+// contextShown es el contexto que enseña el medidor: va desde donde estaba hasta su valor nuevo,
+// frenando al llegar.
 func (m *Model) contextShown() float64 {
 	to := m.rail.stats.ContextPercent
 	if m.motion != MotionFull || m.meterAt.IsZero() || to < 0 {

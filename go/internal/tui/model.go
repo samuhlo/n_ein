@@ -674,9 +674,27 @@ func (m Model) stops() []int {
 	return list
 }
 
+// anchored es el bloque que lleva el foco de verdad: el elegido o, si quedó dentro de una racha
+// que se plegó, el primer recibo de esa racha, que es lo que se ve de ella.
+func (m Model) anchored() int {
+	chosen := m.selected
+	for position, index := range m.stops() {
+		if index > m.selected && position > 0 {
+			break
+		}
+		chosen = index
+	}
+	return chosen
+}
+
 // focusKey mueve el foco entre bloques, copia el elegido y despliega un recibo.
 func (m Model) focusKey(value string) (tea.Model, tea.Cmd) {
 	list := m.stops()
+	if len(list) == 0 {
+		m.focus = false
+		return m, nil
+	}
+	m.selected = m.anchored()
 	at := 0
 	for position, index := range list {
 		if index == m.selected {

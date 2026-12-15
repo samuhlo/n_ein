@@ -105,15 +105,21 @@ func (m Model) foldLine(start, end, count, width int) string {
 		p.Fg(brand.Faint, ansi.Truncate(strings.Join(verbs, " · "), room, "…")) + p.Fg(brand.Faint, meta)
 }
 
+// foldedAt dice si en index se ve una racha plegada: es su primer recibo y los demás van dentro.
+// Un recibo de una racha abierta no lo es, aunque detrás de él queden tres o más.
+func (m *Model) foldedAt(index int) bool {
+	folded := false
+	m.walk(func(at, _, count int) {
+		folded = folded || (at == index && count > 0)
+	})
+	return folded
+}
+
 // spreadRun abre la racha plegada que empieza en index; dice si lo era.
 func (m *Model) spreadRun(index int) bool {
-	if m.unfolded || m.entries[index].kind != toolEntry || m.entries[index].spread {
+	if !m.foldedAt(index) {
 		return false
 	}
-	if _, count := m.runAt(index, m.settledUntil()); count < runSize {
-		return false
-	}
-	// Solo se abre desde su primer recibo: los demás no se ven mientras está plegada.
 	m.entries[index].spread = true
 	m.entries[index].rev++
 	return true

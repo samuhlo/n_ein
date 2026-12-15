@@ -155,7 +155,7 @@ func (changesLayer) wheel(m Model, step int) (Model, tea.Cmd) {
 func (changesLayer) foot(m Model, total, across, _ int) ([]string, int) {
 	p := m.p
 	return []string{
-		m.workingLine(), "", p.Fg(brand.Structure, strings.Repeat("─", total)),
+		ansi.Truncate(m.workingLine(), total, "…"), "", p.Fg(brand.Structure, strings.Repeat("─", total)),
 		"  " + p.Fg(brand.Faint, ansi.Truncate(m.w.changesHint, max(1, total-2), "…")), "",
 		p.Fg(brand.Faint, fitKeys(m.w.keysChanges, across)), "",
 	}, 3
