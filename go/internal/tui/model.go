@@ -43,6 +43,10 @@ type Options struct {
 	// preferencia cada vez que ctrl+t la cambia; nil si nadie la guarda.
 	HideThinking     bool
 	SaveHideThinking func(hide bool)
+	// Motion es el nivel de movimiento con el que se abre, y SaveMotion recibe el que se elija
+	// con /movimiento; nil si nadie lo guarda.
+	Motion     Motion
+	SaveMotion func(level Motion)
 	// Resumed dice que la sesión se abrió sobre una ya guardada: su historia llega enseguida.
 	Resumed bool
 	// NoMouse deja el ratón a la terminal: la rueda no desplaza, pero se selecciona texto sin más.
@@ -197,6 +201,9 @@ type Model struct {
 	gone      error
 	exited    bool
 	reopening bool
+	// motion es cuánto se mueve la interfaz y toast, el aviso pasajero que haya a la vista.
+	motion Motion
+	toast  toast
 	// loaded dice que ya llegó la historia de la sesión, la tuviera o no.
 	loaded bool
 	// handoff es el resumen con el que Pi pidió el relevo a Claude al cerrarse.
@@ -213,7 +220,7 @@ func New(session engine.Engine, options Options, painter brand.Painter) Model {
 	}
 	m.painted.clear()
 	m.rail.stats.ContextPercent = -1
-	m.hideThinking = options.HideThinking
+	m.hideThinking, m.motion = options.HideThinking, options.Motion
 	m.diff = func(path string) []difftext.Row { return gitDiff(options.Project, path) }
 	return m
 }
@@ -249,7 +256,7 @@ func (m Model) wait() tea.Cmd {
 }
 
 func (m Model) beat() tea.Cmd {
-	return tea.Tick(m.tick, func(at time.Time) tea.Msg { return tickMsg(at) })
+	return tea.Tick(m.pace(), func(at time.Time) tea.Msg { return tickMsg(at) })
 }
 
 func (m Model) Init() tea.Cmd {
@@ -266,6 +273,10 @@ func (m Model) working() bool { return m.phase != idle }
 // animated dice si hay algo en pantalla que cambia solo: la pala, el cierre o una cuenta atrás.
 func (m Model) animated() bool {
 	if m.working() || m.compacting || (m.closing && !m.exited) {
+		return true
+	}
+	// Un aviso pasajero necesita el reloj para irse.
+	if m.toast.text != "" && m.now().Sub(m.toast.at) < toastFor {
 		return true
 	}
 	for _, a := range m.asks {
@@ -384,7 +395,7 @@ func (m Model) update(message tea.Msg) (Model, tea.Cmd) {
 		} else {
 			// Un modelo puesto a mano sustituye al enrutador: su última elección ya no es la que responde.
 			m.route = engine.Route{}
-			m.note("info", m.w.modelSet(msg.model, msg.level))
+			m.say("info", m.w.modelSet(msg.model, msg.level))
 		}
 		return m, m.measure()
 	case reopenedMsg:
@@ -407,7 +418,7 @@ func (m Model) update(message tea.Msg) (Model, tea.Cmd) {
 		case msg.err != nil:
 			m.note("error", msg.err.Error())
 		case !msg.fresh:
-			m.note("warning", m.w.newRefused)
+			m.say("warning", m.w.newRefused)
 		default:
 			m.reset()
 			return m, m.measure()

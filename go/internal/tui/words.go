@@ -66,6 +66,9 @@ type words struct {
 	edited, notRun                              string
 	exitCode                                    func(string) string
 	seconds, tools                              func(int) string
+	cmdMotion, cmdMotionNote, motionUnknown     string
+	motionSet                                   func(string) string
+	motionLevels                                map[Motion]string
 	// welcome son las teclas de la sesión vacía: cada una con lo que hace.
 	welcome [][2]string
 }
@@ -193,7 +196,11 @@ var spanish = words{
 		}
 		return fmt.Sprintf("%d min %d s", total/60, total%60)
 	},
-	tools: func(n int) string { return plural(n, "herramienta", "herramientas") },
+	tools:     func(n int) string { return plural(n, "herramienta", "herramientas") },
+	cmdMotion: "movimiento", cmdMotionNote: "completo, calmado o apagado",
+	motionUnknown: "niveles: completo, calmado o apagado",
+	motionSet:     func(level string) string { return "movimiento " + level },
+	motionLevels:  map[Motion]string{MotionFull: "completo", MotionCalm: "calmado", MotionOff: "apagado"},
 	welcome: [][2]string{
 		{"/", "comandos, skills y plantillas"}, {"@", "un fichero del proyecto"},
 		{"ctrl+t", "ver u ocultar el razonamiento"}, {"ctrl+o", "desplegar la salida de las herramientas"},
@@ -314,7 +321,11 @@ var english = words{
 		}
 		return fmt.Sprintf("%d min %d s", total/60, total%60)
 	},
-	tools: func(n int) string { return plural(n, "tool", "tools") },
+	tools:     func(n int) string { return plural(n, "tool", "tools") },
+	cmdMotion: "motion", cmdMotionNote: "full, calm or off",
+	motionUnknown: "levels: full, calm or off",
+	motionSet:     func(level string) string { return "motion " + level },
+	motionLevels:  map[Motion]string{MotionFull: "full", MotionCalm: "calm", MotionOff: "off"},
 	welcome: [][2]string{
 		{"/", "commands, skills and templates"}, {"@", "a file of the project"},
 		{"ctrl+t", "show or hide the thinking"}, {"ctrl+o", "unfold the output of the tools"},

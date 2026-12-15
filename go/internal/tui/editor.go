@@ -147,6 +147,7 @@ func (m Model) ownCommands() []menuItem {
 		{label: "/" + m.w.cmdNew, note: m.w.cmdNewNote, own: "new"},
 		{label: "/" + m.w.cmdModel, note: m.w.cmdModelNote, own: "model"},
 		{label: "/" + m.w.cmdCompact, note: m.w.cmdCompactNote, own: "compact"},
+		{label: "/" + m.w.cmdMotion, note: m.w.cmdMotionNote, own: "motion"},
 		{label: "/" + m.w.cmdQuit, note: m.w.cmdQuitNote, own: "quit"},
 	}
 }
@@ -339,6 +340,10 @@ func (m Model) submit() (Model, tea.Cmd) {
 			return m.runOwn(own.own)
 		}
 	}
+	// /movimiento admite el nivel al que ir.
+	if level, ok := strings.CutPrefix(prompt, "/"+m.w.cmdMotion+" "); ok {
+		return m.setMotion(strings.TrimSpace(level))
+	}
 	// El panel de modelos de Pi no cruza por RPC: quien lo pide por su nombre llega al de aquí.
 	if prompt == "/nein:models" {
 		return m.runOwn("model")
@@ -373,12 +378,14 @@ func (m Model) runOwn(name string) (Model, tea.Cmd) {
 		return next.(Model), cmd
 	case "model":
 		return m, m.askModel()
+	case "motion":
+		return m.setMotion("")
 	case "compact":
 		// El resultado, también si falla, llega como evento de compactación.
 		return m, func() tea.Msg { _ = session.Compact(); return nil }
 	}
 	if m.working() {
-		m.note("warning", m.w.busyFirst)
+		m.say("warning", m.w.busyFirst)
 		return m, nil
 	}
 	return m, func() tea.Msg {

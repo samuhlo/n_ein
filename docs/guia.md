@@ -230,7 +230,7 @@ Claude conserva sus tareas en segundo plano y avisos nativos; la paleta expone `
 | `alt+enter`, `shift+enter`, `ctrl+j` | salto de línea |
 | `↑` `↓` | recorren lo ya enviado |
 | `esc` | interrumpe el turno y devuelve al editor lo que esperaba en la cola |
-| `/` | lista lo que se puede ejecutar: `/nuevo`, `/modelo`, `/compactar`, `/salir` y los comandos, skills y plantillas de Pi |
+| `/` | lista lo que se puede ejecutar: `/nuevo`, `/modelo`, `/compactar`, `/movimiento`, `/salir` y los comandos, skills y plantillas de Pi |
 | `@` | completa un fichero del proyecto |
 | `tab` | da la vuelta al foco: editor, recibos (`j/k`, `enter` despliega la salida o abre una racha plegada, `←` la vuelve a plegar) y cambios |
 | rueda del ratón, `mayús+↑` `mayús+↓` | desplazan la conversación tres líneas; `alt+↑` `alt+↓` hacen lo mismo |
@@ -247,6 +247,8 @@ Antes del primer encargo, la sesión enseña la marca y las teclas que no se adi
 Cada turno se encuentra de un vistazo: tu encargo va sobre una banda que cruza la conversación y, cuando ein termina, una línea lo cierra con lo que tardó, las herramientas que usó y el contexto que lleva la sesión (`✓ 42 s · 6 herramientas · ctx 38%`). Un turno interrumpido o que acaba en error no lleva ese cierre: ya dice cómo terminó.
 
 El amarillo sigue a lo que está vivo: en reposo lo lleva la marca de la entrada y, con ein trabajando, el recibo en marcha y la pala. En el carril, los medidores de contexto y de cuota avisan con su color: amarillo desde el 75 % y rojo desde el 90 %.
+
+`/movimiento` elige cuánto se mueve la interfaz y lo recuerda: **completo**, **calmado** (la pala gira despacio y nada más se anima) o **apagado** (solo corre el contador de segundos). Sin nombre pasa al siguiente; `/movimiento apagado` va directo. Lo que confirma algo que acabas de hacer (el modelo fijado, el nivel de movimiento) sale un momento sobre la entrada y se va, sin quedarse en la conversación.
 
 Mientras ein trabaja se ve cada recibo. Al cerrarse el turno, tres o más recibos seguidos que salieron bien quedan en una fila (`✓ 5 herramientas   2 lee · 2 edita · 1 ejecuta  · 14 s`); el que falló sigue a la vista. Con el razonamiento oculto, sus líneas no parten la racha. Una sesión reanudada llega ya plegada, sin tiempos. `ctrl+o` lo despliega todo.
 

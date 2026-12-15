@@ -269,7 +269,20 @@ func (m Model) body(width int) page {
 	return out
 }
 
+// workingLine es la fila sobre la entrada: qué hace ein mientras trabaja y, a su lado o sola,
+// el aviso pasajero que haya.
 func (m Model) workingLine() string {
+	line, said := m.workLine(), m.toastLine()
+	switch {
+	case line == "":
+		return said
+	case said == "":
+		return line
+	}
+	return line + "   " + said
+}
+
+func (m Model) workLine() string {
 	p := m.p
 	if m.closing {
 		return p.Fg(brand.Muted, m.w.closing)
@@ -290,6 +303,13 @@ func (m Model) workingLine() string {
 		}
 	}
 	flap := p.Flap(elapsed)
+	// Sin movimiento la pala se queda en la marca: se reconoce el estado y no gira nada.
+	if m.motion == MotionOff {
+		flap = p.Fg(brand.Yellow, "_")
+		if p.Color {
+			flap = p.Bg(brand.TileCard, flap)
+		}
+	}
 	if p.Color {
 		flap = p.Bg(brand.TileCard, " ") + flap + p.Bg(brand.TileCard, " ")
 	} else {
@@ -355,7 +375,7 @@ func (m Model) footLines(total, height int) ([]string, int) {
 	if open := m.view(); open != nil {
 		return open.foot(m, total, across, height)
 	}
-	lines := []string{m.workingLine()}
+	lines := []string{ansi.Truncate(m.workingLine(), total, "…")}
 	for _, queued := range m.queue {
 		lines = append(lines, p.Fg(brand.Faint, "· "+m.w.queued+"  ")+p.Fg(brand.Muted, ansi.Truncate(oneLine(queued), max(1, total-len(m.w.queued)-4), "…")))
 	}

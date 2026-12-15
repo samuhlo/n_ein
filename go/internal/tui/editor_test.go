@@ -159,6 +159,7 @@ func TestSlashListsWhatCanRun(t *testing.T) {
 		"  ▸ /nuevo        empieza una conversación nueva",
 		"    /modelo       modelos de la sesión y de cada clase",
 		"    /compactar    resume la conversación para liberar contexto",
+		"    /movimiento   completo, calmado o apagado",
 		"    /salir        cierra la sesión",
 		"    /nein:estado  Ver objetivo, tareas, criterios y siguiente paso",
 		"    /handoff      Prepara el relevo a Claude",

@@ -253,7 +253,12 @@ El contrato visual es [STYLE.md de Ein](archive/ein-workspace/runtime/docs/STYLE
 - En las respuestas, un título de sección sin sus `##` (`// 001 Qué cambia`) se pinta igual que con ellos, en Pi y en `nein tui`.
 - README como portada, con la gramática de los README del usuario (cabecera `./NOMBRE.sh`, chips amarillo sobre negro, `## // 00_ SECCIÓN`, pie firmado): la recoge la skill `readme`, y el detalle va a `docs/`.
 
-El contrato pide diseño plano, una sola aparición animada y nada de animaciones en bucle. Si se quieren más «virguerías» en la TUI, se revisa el contrato explícitamente; si no, van en maquetación adaptable, transiciones y la marca.
+El contrato pide diseño plano y **movimiento con motivo**: se anima lo que cambia de estado y el trabajo en curso, nunca por adorno. Revisado el 15 de diciembre para `nein tui` ([decisión](01-decisiones.md#pulido-de-nein-tui-por-tramos-15-de-diciembre)); antes pedía una sola aparición animada y ningún bucle, y eso sigue valiendo para el launcher, el instalador y el banner de Pi. Las reglas:
+
+- Una transición dura menos de medio segundo y ocurre una vez: la marca que se asienta al abrir, un recibo que termina, un medidor que avanza. Lo único que se mueve mientras dura es el indicador de trabajo.
+- Presupuesto: 40 celdas por fotograma como mucho y 12 fotogramas por segundo. Por SSH no cuesta componer el fotograma (0,22 ms) sino las celdas que cambian. La apertura de la marca es la excepción medida: dura 2,2 s y se ve una vez por sesión.
+- Sin desplazamiento suave, fundidos de pantalla ni degradados: repintan la pantalla entera.
+- Tres niveles, que elige `/movimiento` y se guardan por canal en `tui.json`: **completo** (por defecto), **calmado** (la pala gira despacio y lo demás es instantáneo) y **apagado** (solo corre el contador de segundos). En cualquiera de ellos el estado se lee igual: el movimiento nunca es lo único que lo dice.
 
 **Banda del encargo** (15 de diciembre): en `nein tui`, lo que escribe el usuario va sobre el tono de las palas (`#161616`). Es la segunda excepción a «sin fondos de tarjeta» y la única fuera de la marca: señala dónde empieza cada turno, y ningún otro bloque lleva fondo para que siga siendo reconocible.
 

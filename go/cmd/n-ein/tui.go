@@ -51,6 +51,7 @@ func launchTUI(packageRoot, project string, args []string) error {
 	handoff, err := tui.Open(packageRoot, tui.Options{
 		Project: project, Channel: channel, Lang: lang.Chat, Remember: rememberTUISession(channel),
 		HideThinking: hideThinking(channel), SaveHideThinking: saveHideThinking(channel),
+		Motion: motion(channel), SaveMotion: saveMotion(channel),
 	}, session)
 	if err != nil || handoff == "" {
 		return err
