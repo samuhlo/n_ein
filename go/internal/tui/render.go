@@ -348,32 +348,12 @@ func (m Model) footLines(total, height int) ([]string, int) {
 	if m.railShown() {
 		across += railGap + railWidth
 	}
+	// Una pregunta abierta ocupa el sitio de la entrada; si no, lo ocupa la vista que haya.
 	if m.asking() {
-		reserved := 2
-		if m.statusLine(total) != "" {
-			reserved++
-		}
-		rows := max(0, height-reserved)
-		// Quien sube a leer se queda con media pantalla: la pregunta se encoge hasta ahí, sigue
-		// enseñando la opción elegida y no se pega a lo que se lee.
-		if limit := max(askSmallest+1, height/2); m.scroll > 0 && rows > limit {
-			lines, rule := m.panel(total, limit-1)
-			if rule == 1 {
-				return append([]string{""}, lines...), 2
-			}
-			return lines, rule
-		}
-		return m.panel(total, rows)
+		return askLayer{}.foot(m, total, across, height)
 	}
-	if m.models != nil {
-		return m.modelsFoot(total, across)
-	}
-	if m.changes {
-		return []string{
-			m.workingLine(), "", p.Fg(brand.Structure, strings.Repeat("─", total)),
-			"  " + p.Fg(brand.Faint, ansi.Truncate(m.w.changesHint, max(1, total-2), "…")), "",
-			p.Fg(brand.Faint, fitKeys(m.w.keysChanges, across)), "",
-		}, 3
+	if open := m.view(); open != nil {
+		return open.foot(m, total, across, height)
 	}
 	lines := []string{m.workingLine()}
 	for _, queued := range m.queue {
@@ -463,12 +443,9 @@ func (m Model) screen() string {
 	if m.railShown() {
 		across += railGap + railWidth
 	}
-	title := m.w.session
-	switch {
-	case m.models != nil:
-		title = m.w.modelsTitle
-	case m.changes:
-		title = m.w.changesTitle
+	title, open := m.w.session, m.view()
+	if open != nil {
+		title = open.title(m)
 	}
 	left := p.Wordmark() + "   " + p.Fg(brand.Muted, title)
 	right := ansi.Truncate(m.place(), max(0, across-ansi.StringWidth(left)-2), "…")
@@ -500,13 +477,10 @@ func (m Model) screen() string {
 	ruleAt--
 	asking := m.asking()
 	room := max(0, height-2-len(foot))
-	// La vista de cambios ocupa el sitio de la conversación mientras no haya que contestar nada.
-	viewing := (m.changes || m.models != nil) && !asking && m.gone == nil
-	switch {
-	case viewing && m.models != nil:
-		body, marked = m.modelsBody(total, room)
-	case viewing:
-		body, marked = m.changesBody(total, room)
+	// Una vista ocupa el sitio de la conversación mientras no haya que contestar nada.
+	viewing := open != nil && !asking && m.gone == nil
+	if viewing {
+		body, marked = open.body(m, total, room)
 	}
 	if !viewing && m.welcoming() {
 		body = m.welcome(total, room)

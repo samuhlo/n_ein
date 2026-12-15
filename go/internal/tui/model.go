@@ -440,12 +440,9 @@ func (m Model) update(message tea.Msg) (Model, tea.Cmd) {
 		}
 		return m, nil
 	case tea.PasteMsg:
-		switch {
-		case len(m.asks) > 0:
-			m.askPaste(msg.Content)
-		case m.models != nil:
-			m.modelsPaste(msg.Content)
-		case m.editing():
+		if over := m.top(); over != nil {
+			over.paste(&m, msg.Content)
+		} else if m.editing() {
 			m.paste(msg.Content)
 		}
 		return m, nil
@@ -471,64 +468,70 @@ func (m Model) key(key tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 	if m.closing {
 		return m, nil
 	}
-	if len(m.asks) > 0 {
-		return m.askKey(key)
+	// La capa de arriba se queda con las teclas; sin capas son de la sesión.
+	if over := m.top(); over != nil {
+		return over.key(m, key)
 	}
-	if m.models != nil {
-		return m.modelsKey(key)
-	}
-	// En la vista de cambios esas teclas son del diff: la conversación no se ve.
-	if !m.changes && m.scrollKey(value) {
+	if m.scrollKey(value) {
 		return m, nil
 	}
+	if next, cmd, handled := m.sessionKey(value); handled {
+		return next, cmd
+	}
+	if m.focus {
+		return m.focusKey(value)
+	}
+	return m.editorKey(key)
+}
+
+// sessionKey atiende las teclas que valen en toda la sesión: el carril, el razonamiento, la
+// salida de las herramientas y la vuelta del foco. Dice si la tecla era una de ellas.
+func (m Model) sessionKey(value string) (Model, tea.Cmd, bool) {
 	switch value {
 	case "ctrl+b":
 		if m.width >= railFrom {
 			m.railHidden = !m.railHidden
 			if !m.railHidden {
-				return m, m.measure()
+				return m, m.measure(), true
 			}
 		}
-		return m, nil
+		return m, nil, true
 	// Las dos teclas de Pi para lo mismo: ver u ocultar el razonamiento y la salida de las herramientas.
 	case "ctrl+t":
 		m.hideThinking, m.style = !m.hideThinking, m.style+1
 		m.scroll = min(m.scroll, m.maxScroll())
 		if save, hide := m.options.SaveHideThinking, m.hideThinking; save != nil {
-			return m, func() tea.Msg { save(hide); return nil }
+			return m, func() tea.Msg { save(hide); return nil }, true
 		}
-		return m, nil
+		return m, nil, true
 	case "ctrl+o":
 		m.unfolded, m.style = !m.unfolded, m.style+1
 		m.scroll = min(m.scroll, m.maxScroll())
-		return m, nil
+		return m, nil, true
 	case "tab":
+		// Con una lista abierta bajo el editor, tab es suyo: completa lo elegido.
 		if m.menu != nil && !m.focus && !m.changes {
-			break
+			return m, nil, false
 		}
 		// El foco da la vuelta: editor, recibos, cambios y otra vez el editor.
 		switch last := m.receipts(); {
 		case m.changes:
 			m.changes = false
 		case m.focus && len(m.rail.changes) > 0:
-			return m.openChanges()
+			next, cmd := m.openChanges()
+			return next, cmd, true
 		case m.focus:
 			m.focus = false
 		case len(last) > 0:
 			m.focus, m.selected = true, last[len(last)-1]
 			m.reveal()
 		case len(m.rail.changes) > 0:
-			return m.openChanges()
+			next, cmd := m.openChanges()
+			return next, cmd, true
 		}
-		return m, nil
+		return m, nil, true
 	}
-	if m.changes {
-		return m.changesKey(value)
-	}
-	if m.focus {
-		return m.focusKey(value)
-	}
-	return m.editorKey(key)
+	return m, nil, false
 }
 
 // receipts son los recibos que se ven, en orden: de una racha plegada, solo el primero.
@@ -626,30 +629,15 @@ func (m *Model) scrollBy(lines int) {
 }
 
 // wheel atiende un paso de rueda, hacia arriba (-1) o hacia abajo (1), en lo que haya a la vista:
-// la conversación, el diff o el panel de modelos. Con una pregunta abierta lo que se ve es la
-// conversación: se desplaza ella, y la pregunta no se toca.
+// la capa de arriba o, sin capas, la conversación.
 func (m Model) wheel(step int) (Model, tea.Cmd) {
-	asking := len(m.asks) > 0
-	switch {
-	case m.gone != nil, m.closing:
-	case m.models != nil && !asking:
-		key := tea.KeyPressMsg{Code: tea.KeyDown}
-		if step < 0 {
-			key.Code = tea.KeyUp
-		}
-		next, cmd := m.modelsKey(key)
-		return next.(Model), cmd
-	case m.changes && !asking:
-		for range wheelLines {
-			if step < 0 {
-				m.moveLine(-1)
-			} else {
-				m.moveLine(1)
-			}
-		}
-	default:
-		m.scrollBy(-step * wheelLines)
+	if m.gone != nil || m.closing {
+		return m, nil
 	}
+	if over := m.top(); over != nil {
+		return over.wheel(m, step)
+	}
+	m.scrollBy(-step * wheelLines)
 	return m, nil
 }
 

@@ -485,7 +485,7 @@ func (m Model) editorLines(width int) []string {
 
 // editing dice si las teclas van a la entrada.
 func (m Model) editing() bool {
-	return len(m.asks) == 0 && !m.focus && !m.changes && m.models == nil && !m.closing && m.gone == nil
+	return m.top() == nil && !m.focus && !m.closing && m.gone == nil
 }
 
 func (m Model) menuLines(width, rows int) []string {

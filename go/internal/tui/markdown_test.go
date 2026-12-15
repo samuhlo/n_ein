@@ -228,7 +228,7 @@ func TestCodeBlockNamesItsLanguage(t *testing.T) {
 		"```\nsin lenguaje\n```":        "│ sin lenguaje",
 		"```TypeScript title=x\n1\n```": "┌─ typescript\n│ 1",
 		// Mientras llega, la etiqueta no espera al cierre del bloque.
-		"antes\n\n```go\nfunc":          "antes\n\n┌─ go\n│ func",
+		"antes\n\n```go\nfunc": "antes\n\n┌─ go\n│ func",
 	} {
 		if got := plain(t, text, 40); got != want {
 			t.Errorf("%q:\n%s\n--- esperado\n%s", text, got, want)

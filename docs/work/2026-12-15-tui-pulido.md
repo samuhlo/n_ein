@@ -3,7 +3,7 @@
 Estado: activo · Rama: feat/tui-lectura · Tests: ./scripts/check.sh (bun + go test)
 Autorización: plan acordado por rondas de selección el 15 de diciembre y «Registrar y empezar»: rama del tramo 1, este documento y construir base y lectura con un commit por tarea. Los tramos 2, 3 y 4 están planificados y se construyen cuando Samu dé paso a cada uno. Push, PR, merge, versión e instalación personal quedan fuera hasta que se pidan.
 Objetivo: `nein tui` se lee mejor, se mueve con motivo, usa lo que la terminal ya ofrece y se navega sin salir de ella, sin perder el estilo de n_ein ni añadir dependencias. Se entrega en cuatro tramos, cada uno con su rama y su PR.
-Siguiente: T8, capas.
+Siguiente: T9, cierre del tramo 1.
 
 Referencias: contrato visual en `docs/02-diseno.md`, sección «Estilo»; decisión de la interfaz propia en `docs/01-decisiones.md` (11 de diciembre); Gentle Shell `main` del 15 de diciembre (`lib/animation-policy.ts`, `odd/tasks/animation-modes.md`, `skills/tui-design/references/terminal-craft.md`, `docs/render-cache-performance.md`), leído como fuente, sin adoptar su código.
 
@@ -51,7 +51,7 @@ Tramo 1 · base y lectura (`feat/tui-lectura`)
 - [x] T5 · Un acento y código legible — `go test ./internal/tui -run 'Markdown|CodeBlock|Meters|PromptMark'`: `┌─ go` abre el bloque (sin lenguaje, ninguna línea de más; también mientras llega), medidores gris, amarillo desde 75 y rojo desde 90, y la marca de la entrada cede el amarillo con ein trabajando.
 - [x] T6 · Pie y posición — `go test ./internal/tui -run 'RailRule|WithoutTheRail|FootKeys'`: tramo `┃` al final, al principio y a medio camino en la regla del carril, en la última columna sin carril y ausente en cambios o si todo cabe; las teclas ceden enteras a 64, 60, 50 y 40 columnas. Dejar el pie en tres o cuatro teclas espera a la ayuda de T19: sin `?` no hay dónde ver las demás.
 - [x] T7 · Sesión vacía — `go test ./internal/tui -run 'EmptySession|WelcomeYields|FlashTheWelcome'`: pantalla exacta con la marca asentada y cuatro teclas, se va con el primer encargo y vuelve con `/nuevo`, cede en 72×16, 72×11 y 42×24, no asoma al reanudar ni con una pregunta abierta. El estado del proyecto no se repite: ya está en el carril o en su línea plegada.
-- [ ] T8 · Capas — preguntas, modelos y cambios tras una interfaz común, sin cambiar lo que hacen. Pedidos: P3. Blocked by: T6.
+- [x] T8 · Capas — `go test ./internal/tui` sin tocar un solo test: teclas, pegado, rueda, pie, cuerpo y título de preguntas, modelos y cambios pasan por `layer` y `view`; las comprobaciones repartidas por la sesión bajan de 44 a 9, que son estado propio de cada capa. Fotograma igual (0,22 ms).
 - [ ] T9 · Cierre del tramo 1 — guía, diseño y decisiones al día y `./scripts/check.sh` en verde. Pedidos: P1, P3. Blocked by: T2, T4, T5, T7, T8.
 
 Tramo 2 · movimiento (`feat/tui-movimiento`)
