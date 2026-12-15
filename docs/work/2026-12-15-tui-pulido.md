@@ -60,7 +60,7 @@ Tramo 2 · movimiento (`feat/tui-movimiento`)
 - [x] T11 · Demo en terminal — `go test ./internal/tui -run Demo -race` (un turno entero con el modelo real de la interfaz hasta asentarse con sus cinco herramientas plegadas, y la interrupción a medio guion) y `./cmd/n-ein -run TUI` (`--demo` pide terminal y no admite más argumentos). `nein tui --demo`; al salir sondea OSC 52 y OSC 9.
 - [x] T12 · Apertura y trabajo — `go test ./internal/tui -run 'Activity|WorkingLine|Shimmer|TokenCounts|BrandSettles'`, `./internal/engine -run StatsCount` y `bun run tests/activity.ts`: los 49 casos comunes dan lo mismo en Go y en TypeScript; la línea dice thinking, writing o el modo de la herramienta; el brillo ocupa tres celdas, avanza y descansa; `↓ 1,2k` por diferencia entre medidas; la marca vacía, a medias y asentada a los 2,2 s, sin reloj después.
 - [x] T13 · Lo que se asienta — `go test ./internal/tui -run 'Settles|Resumed|Rhythm|ReadingAbove|RailEases|ToastFades'`: recibo `▸ ▪ ✓` con sus tonos y sin girar al reanudar; ráfaga de 320 letras enseñada entera en menos de un segundo con `▍`, sin mover a quien lee arriba; medidor de 38 a 78 pasando por el medio y tarea que gira; título `// NNN` que se asienta; aviso que pasa por tenue y regla antes de irse. En calma, todo de golpe. La apertura de un panel no crece: mover la conversación repintaría la pantalla, así que solo gira su número.
-- [ ] T14 · Cierre del tramo 2 — presupuesto de celdas probado, documentación y `./scripts/check.sh`. Pedidos: P2. Blocked by: T12, T13.
+- [ ] T14 · Cierre del tramo 2 — presupuesto de celdas probado, documentación y `./scripts/check.sh`. Pedidos: P2. Blocked by: T12, T13. PENDIENTE-CHECK
 
 Tramo 3 · terminal (`feat/tui-terminal`)
 
