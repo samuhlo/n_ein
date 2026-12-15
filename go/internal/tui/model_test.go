@@ -769,7 +769,7 @@ func TestReceiptOutputUnfolds(t *testing.T) {
 	}
 	h.typeText("kk")
 	h.key(tea.KeyEnter, 0)
-	screen = h.model.screen()
+	screen = unbarred(h.model.screen())
 	if !strings.Contains(screen, "▸ ✓ ejecuta   echo 1  · 2 líneas\n    │ salida 1\n    │ segunda línea\n") {
 		t.Fatalf("el primer recibo debía desplegarse y verse:\n%s", screen)
 	}
@@ -796,7 +796,7 @@ func TestHugeOutputIsCut(t *testing.T) {
 	h.key(tea.KeyTab, 0)
 	h.key(tea.KeyEnter, 0)
 	// Desplegado no cabe: se ve desde el recibo, y el final dice cuánto se ha dejado fuera.
-	if !strings.Contains(h.model.screen(), "▸ ✓ ejecuta   seq 500  · 500 líneas\n    │ línea") {
+	if !strings.Contains(unbarred(h.model.screen()), "▸ ✓ ejecuta   seq 500  · 500 líneas\n    │ línea") {
 		t.Fatalf("pantalla:\n%s", h.model.screen())
 	}
 	h.key(tea.KeyEnd, 0)

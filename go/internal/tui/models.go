@@ -658,7 +658,7 @@ func (m Model) modelsFoot(total, across int) ([]string, int) {
 	v, p := m.models, m.p
 	lines := []string{m.workingLine(), "", p.Fg(brand.Structure, strings.Repeat("─", total))}
 	if v.picking {
-		return append(lines, m.field(v.query, m.w.filterHint, total), "", p.Fg(brand.Faint, ansi.Truncate(m.w.keysPick, across, "…")), ""), 3
+		return append(lines, m.field(v.query, m.w.filterHint, total), "", p.Fg(brand.Faint, fitKeys(m.w.keysPick, across)), ""), 3
 	}
 	row := v.rows[v.cursor]
 	hint := p.Fg(brand.Faint, ansi.Truncate(m.modelHint(row), max(1, total-2), "…"))
@@ -668,7 +668,7 @@ func (m Model) modelsFoot(total, across int) ([]string, int) {
 	case v.warned:
 		hint = p.Fg(brand.Concrete, ansi.Truncate(m.w.unsaved, max(1, total-2), "…"))
 	}
-	return append(lines, "  "+hint, "", p.Fg(brand.Faint, ansi.Truncate(m.w.keysModels, across, "…")), ""), 3
+	return append(lines, "  "+hint, "", p.Fg(brand.Faint, fitKeys(m.w.keysModels, across)), ""), 3
 }
 
 func (m Model) modelHint(row string) string {

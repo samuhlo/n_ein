@@ -3,7 +3,7 @@
 Estado: activo · Rama: feat/tui-lectura · Tests: ./scripts/check.sh (bun + go test)
 Autorización: plan acordado por rondas de selección el 15 de diciembre y «Registrar y empezar»: rama del tramo 1, este documento y construir base y lectura con un commit por tarea. Los tramos 2, 3 y 4 están planificados y se construyen cuando Samu dé paso a cada uno. Push, PR, merge, versión e instalación personal quedan fuera hasta que se pidan.
 Objetivo: `nein tui` se lee mejor, se mueve con motivo, usa lo que la terminal ya ofrece y se navega sin salir de ella, sin perder el estilo de n_ein ni añadir dependencias. Se entrega en cuatro tramos, cada uno con su rama y su PR.
-Siguiente: T6, pie y posición.
+Siguiente: T7, sesión vacía.
 
 Referencias: contrato visual en `docs/02-diseno.md`, sección «Estilo»; decisión de la interfaz propia en `docs/01-decisiones.md` (11 de diciembre); Gentle Shell `main` del 15 de diciembre (`lib/animation-policy.ts`, `odd/tasks/animation-modes.md`, `skills/tui-design/references/terminal-craft.md`, `docs/render-cache-performance.md`), leído como fuente, sin adoptar su código.
 
@@ -49,7 +49,7 @@ Tramo 1 · base y lectura (`feat/tui-lectura`)
 - [x] T3 · Turno con ancla y cierre — `go test ./internal/tui -run 'ATurn|OnlyAFinished|ThePrompt'`: pantalla exacta del turno con su cierre, contexto al llegar la medida, segundo turno que cuenta lo suyo, sin cierre al interrumpir, fallar o rechazarse, y banda con texto claro que sin color queda en la barra.
 - [x] T4 · Rachas de recibos — `go test ./internal/tui -run 'Run|Fold|Resumed'`: conversación exacta en marcha y cerrada, dos recibos o un texto en medio no pliegan, el razonamiento oculto no parte la racha, `enter` abre y `←` pliega con el foco, sesión reanudada plegada; fotograma sin subir (0,23 ms con 100 turnos).
 - [x] T5 · Un acento y código legible — `go test ./internal/tui -run 'Markdown|CodeBlock|Meters|PromptMark'`: `┌─ go` abre el bloque (sin lenguaje, ninguna línea de más; también mientras llega), medidores gris, amarillo desde 75 y rojo desde 90, y la marca de la entrada cede el amarillo con ein trabajando.
-- [ ] T6 · Pie y posición — teclas del contexto en el pie y barra de posición en la regla del carril. Pedidos: P1. Blocked by: none.
+- [x] T6 · Pie y posición — `go test ./internal/tui -run 'RailRule|WithoutTheRail|FootKeys'`: tramo `┃` al final, al principio y a medio camino en la regla del carril, en la última columna sin carril y ausente en cambios o si todo cabe; las teclas ceden enteras a 64, 60, 50 y 40 columnas. Dejar el pie en tres o cuatro teclas espera a la ayuda de T19: sin `?` no hay dónde ver las demás.
 - [ ] T7 · Sesión vacía — la marca y el estado del proyecto antes del primer encargo. Pedidos: P1. Blocked by: none.
 - [ ] T8 · Capas — preguntas, modelos y cambios tras una interfaz común, sin cambiar lo que hacen. Pedidos: P3. Blocked by: T6.
 - [ ] T9 · Cierre del tramo 1 — guía, diseño y decisiones al día y `./scripts/check.sh` en verde. Pedidos: P1, P3. Blocked by: T2, T4, T5, T7, T8.
@@ -71,7 +71,7 @@ Tramo 3 · terminal (`feat/tui-terminal`)
 
 Tramo 4 · navegación (`feat/tui-navegacion`)
 
-- [ ] T19 · Ayuda y paleta — `?` y `alt+k` como capas. Pedidos: P3. Blocked by: T18.
+- [ ] T19 · Ayuda y paleta — `?` y `alt+k` como capas; con la ayuda, el pie queda en las tres o cuatro teclas del contexto. Pedidos: P1, P3. Blocked by: T18.
 - [ ] T20 · Sesiones — `/sesiones` lista y reanuda con Pi real. Pedidos: P3. Blocked by: T18.
 - [ ] T21 · Buscar y saltar — búsqueda en la conversación y salto entre turnos. Pedidos: P3. Blocked by: T18.
 - [ ] T22 · Cierre — revisión, documentación y `./scripts/check.sh`. Pedidos: P3. Blocked by: T19, T20, T21.

@@ -343,7 +343,7 @@ func (m Model) panel(width, rows int) ([]string, int) {
 		lines = append(lines, "")
 	}
 	lines = append(lines, controls...)
-	lines = append(lines, "", p.Fg(brand.Faint, ansi.Truncate(keys, width, "…")), "")
+	lines = append(lines, "", p.Fg(brand.Faint, fitKeys(keys, width)), "")
 	if len(lines) < rows {
 		return append([]string{""}, lines...), 2
 	}

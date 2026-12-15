@@ -372,7 +372,7 @@ func (m Model) footLines(total, height int) ([]string, int) {
 		return []string{
 			m.workingLine(), "", p.Fg(brand.Structure, strings.Repeat("─", total)),
 			"  " + p.Fg(brand.Faint, ansi.Truncate(m.w.changesHint, max(1, total-2), "…")), "",
-			p.Fg(brand.Faint, ansi.Truncate(m.w.keysChanges, across, "…")), "",
+			p.Fg(brand.Faint, fitKeys(m.w.keysChanges, across)), "",
 		}, 3
 	}
 	lines := []string{m.workingLine()}
@@ -390,7 +390,35 @@ func (m Model) footLines(total, height int) ([]string, int) {
 			keys = m.w.keysFile
 		}
 	}
-	return append(lines, "", p.Fg(brand.Faint, ansi.Truncate(keys, across, "…")), ""), offset
+	return append(lines, "", p.Fg(brand.Faint, fitKeys(keys, across)), ""), offset
+}
+
+// fitKeys deja las teclas que caben en width. Van de más a menos necesaria y ceden enteras por
+// el final: una tecla a medias no dice nada. Si no cabe ni la primera, esa se recorta.
+func fitKeys(keys string, width int) string {
+	if ansi.StringWidth(keys) <= width {
+		return keys
+	}
+	parts := strings.Split(keys, " · ")
+	for len(parts) > 1 {
+		parts = parts[:len(parts)-1]
+		if kept := strings.Join(parts, " · "); ansi.StringWidth(kept) <= width {
+			return kept
+		}
+	}
+	return ansi.Truncate(parts[0], max(0, width), "…")
+}
+
+// thumbRows dice qué filas de la conversación ocupa lo que se ve, de first a last, cuando hay
+// más de lo que cabe: room filas a la vista de total, la primera de ellas en top. Con todo a la
+// vista no hay tramo y last es menor que first.
+func thumbRows(top, room, total int) (first, last int) {
+	if room <= 0 || total <= room {
+		return 0, -1
+	}
+	size := max(1, room*room/total)
+	first = top * (room - size) / (total - room)
+	return first, first + size - 1
 }
 
 func (m Model) keys() string {
@@ -503,6 +531,11 @@ func (m Model) screen() string {
 		top = 0
 	}
 	window := body[top:min(len(body), top+room)]
+	// La barra de posición solo acompaña a la conversación: los paneles llevan su propio cursor.
+	thumbFirst, thumbLast := 0, -1
+	if !viewing && m.gone == nil {
+		thumbFirst, thumbLast = thumbRows(top, room, len(body))
+	}
 	lines := []string{"  " + header, ""}
 	for offset, line := range window {
 		switch {
@@ -534,7 +567,11 @@ func (m Model) screen() string {
 		rail, chosen := m.railLines(max(0, len(lines)-4))
 		edge := 2 + total + railGap/2
 		for index := 2; index < len(lines)-2; index++ {
-			line := lines[index] + strings.Repeat(" ", max(0, edge-ansi.StringWidth(lines[index]))) + p.Fg(brand.Structure, "│")
+			rule := p.Fg(brand.Structure, "│")
+			if at := index - 2; at >= thumbFirst && at <= thumbLast {
+				rule = p.Fg(brand.Muted, "┃")
+			}
+			line := lines[index] + strings.Repeat(" ", max(0, edge-ansi.StringWidth(lines[index]))) + rule
 			switch at := index - 2; {
 			case at == chosen && at < len(rail):
 				picked := p.Fg(brand.Yellow, "▸") + " " + rail[at]
@@ -546,6 +583,12 @@ func (m Model) screen() string {
 				line += "  " + rail[at]
 			}
 			lines[index] = line
+		}
+	} else if edge := 2 + total + 1; thumbLast >= thumbFirst && edge < max(m.width, 80) {
+		// Sin carril no hay regla que engordar: el tramo va solo, en la última columna.
+		for at := thumbFirst; at <= thumbLast && 2+at < len(lines); at++ {
+			line := lines[2+at]
+			lines[2+at] = line + strings.Repeat(" ", max(0, edge-ansi.StringWidth(line))) + p.Fg(brand.Muted, "┃")
 		}
 	}
 	return strings.Join(lines, "\n")
