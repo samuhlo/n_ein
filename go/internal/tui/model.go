@@ -447,6 +447,9 @@ func (m Model) key(key tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 	if m.models != nil {
 		return m.modelsKey(key)
 	}
+	if m.scrollKey(value) {
+		return m, nil
+	}
 	switch value {
 	case "ctrl+b":
 		if m.width >= railFrom {
@@ -455,12 +458,6 @@ func (m Model) key(key tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 				return m, m.measure()
 			}
 		}
-		return m, nil
-	case "pgup":
-		m.scrollBy(max(1, m.room()/2))
-		return m, nil
-	case "pgdown":
-		m.scrollBy(-max(1, m.room()/2))
 		return m, nil
 	// Las dos teclas de Pi para lo mismo: ver u ocultar el razonamiento y la salida de las herramientas.
 	case "ctrl+t":
@@ -473,19 +470,6 @@ func (m Model) key(key tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 	case "ctrl+o":
 		m.unfolded, m.style = !m.unfolded, m.style+1
 		m.scroll = min(m.scroll, m.maxScroll())
-		return m, nil
-	// Para teclados sin re pág: las flechas solas son del editor.
-	case "shift+up", "alt+up":
-		m.scrollBy(wheelLines)
-		return m, nil
-	case "shift+down", "alt+down":
-		m.scrollBy(-wheelLines)
-		return m, nil
-	case "end":
-		m.scroll = 0
-		return m, nil
-	case "home":
-		m.scroll = m.maxScroll()
 		return m, nil
 	case "tab":
 		if m.menu != nil && !m.focus && !m.changes {
@@ -570,24 +554,48 @@ func (m Model) room() int {
 	return max(0, height-2-len(foot))
 }
 
+// scrollKey atiende las teclas que desplazan la conversación y dice si la tecla era una de ellas.
+func (m *Model) scrollKey(value string) bool {
+	switch value {
+	case "pgup":
+		m.scrollBy(max(1, m.room()/2))
+	case "pgdown":
+		m.scrollBy(-max(1, m.room()/2))
+	// Para teclados sin re pág: las flechas solas son del editor.
+	case "shift+up", "alt+up":
+		m.scrollBy(wheelLines)
+	case "shift+down", "alt+down":
+		m.scrollBy(-wheelLines)
+	case "end":
+		m.scroll = 0
+	case "home":
+		m.scroll = m.maxScroll()
+	default:
+		return false
+	}
+	return true
+}
+
 // scrollBy sube (o baja, en negativo) la conversación esas líneas, sin pasar de sus extremos.
 func (m *Model) scrollBy(lines int) {
 	m.scroll = max(0, min(m.scroll+lines, m.maxScroll()))
 }
 
 // wheel atiende un paso de rueda, hacia arriba (-1) o hacia abajo (1), en lo que haya a la vista:
-// la conversación, el diff o el panel de modelos. Una pregunta abierta no se toca.
+// la conversación, el diff o el panel de modelos. Con una pregunta abierta lo que se ve es la
+// conversación: se desplaza ella, y la pregunta no se toca.
 func (m Model) wheel(step int) (Model, tea.Cmd) {
+	asking := len(m.asks) > 0
 	switch {
-	case m.gone != nil, m.closing, len(m.asks) > 0:
-	case m.models != nil:
+	case m.gone != nil, m.closing:
+	case m.models != nil && !asking:
 		key := tea.KeyPressMsg{Code: tea.KeyDown}
 		if step < 0 {
 			key.Code = tea.KeyUp
 		}
 		next, cmd := m.modelsKey(key)
 		return next.(Model), cmd
-	case m.changes:
+	case m.changes && !asking:
 		for range wheelLines {
 			if step < 0 {
 				m.moveLine(-1)
@@ -602,7 +610,15 @@ func (m Model) wheel(step int) (Model, tea.Cmd) {
 }
 
 func (m Model) maxScroll() int {
-	return max(0, len(m.body(m.total()).lines)-m.room())
+	lines := len(m.body(m.total()).lines)
+	// Una pregunta cede sitio a quien sube a leer: el tope se mide con ese sitio.
+	m.scroll = 1
+	most := max(0, lines-m.room())
+	// Si con eso ya cabe todo, un paso basta para enseñar lo que la pregunta tapaba.
+	if m.scroll = 0; most == 0 && lines > m.room() {
+		return 1
+	}
+	return most
 }
 
 // reveal mueve la vista lo justo para que el recibo elegido se vea entero, si cabe.

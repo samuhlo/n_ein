@@ -526,15 +526,135 @@ func TestShiftArrowsScrollAndLeaveTheEditorAlone(t *testing.T) {
 	}
 }
 
-// Una pregunta abierta no se contesta ni se pierde por mover la rueda.
-func TestWheelDoesNotTouchAQuestion(t *testing.T) {
+// Con una pregunta abierta se sigue leyendo lo anterior: la rueda y las teclas desplazan la
+// conversación, y la pregunta ni se contesta ni se pierde por ello.
+func TestQuestionLeavesTheConversationScrollable(t *testing.T) {
 	h := long(t)
-	h.ask(engine.Question{ID: "q1", Method: engine.AskConfirm, Title: "Comando destructivo", Message: "rm -rf victima"})
+	h.ask(engine.Question{ID: "s1", Method: engine.AskSelect, Title: "¿Qué hago ahora?", Options: []string{"seguir", "parar", "revisar"}})
 	before := h.model.screen()
+	// La regla del panel dice que hay más arriba, igual que la de la entrada.
+	if !strings.Contains(before, "─ ↑ rueda o re pág\n") || strings.Contains(before, "▏ hazlo") {
+		t.Fatalf("pantalla:\n%s", before)
+	}
 	h.send(tea.MouseWheelMsg{Button: tea.MouseWheelDown})
+	if h.model.screen() != before {
+		t.Fatalf("al final, bajar no mueve nada:\n%s", h.model.screen())
+	}
 	h.send(tea.MouseWheelMsg{Button: tea.MouseWheelUp})
-	if h.model.screen() != before || len(h.engine.answers) != 0 || len(h.model.asks) != 1 {
-		t.Fatalf("respuestas %v\n%s", h.engine.answers, h.model.screen())
+	if screen := h.model.screen(); !strings.Contains(screen, "─ ↓ 3\n") || !strings.Contains(screen, "▸ seguir") || !strings.Contains(screen, "enter elegir") {
+		t.Fatalf("un paso de rueda son tres líneas, con la pregunta a la vista:\n%s", screen)
+	}
+	for range 50 {
+		h.send(tea.MouseWheelMsg{Button: tea.MouseWheelUp})
+	}
+	if screen := h.model.screen(); !strings.Contains(screen, "▏ hazlo") || !strings.Contains(screen, "▸ seguir") || h.model.scroll != h.model.maxScroll() {
+		t.Fatalf("debía verse el principio:\n%s", screen)
+	}
+	// Las teclas de la conversación valen también aquí.
+	top := h.model.scroll
+	h.key(tea.KeyDown, tea.ModShift)
+	if h.model.scroll != top-3 {
+		t.Fatalf("mayús+↓: scroll = %d de %d", h.model.scroll, top)
+	}
+	h.key(tea.KeyUp, tea.ModAlt)
+	h.key(tea.KeyPgDown, 0)
+	if h.model.scroll >= top || h.model.scroll == 0 {
+		t.Fatalf("av pág: scroll = %d de %d", h.model.scroll, top)
+	}
+	h.key(tea.KeyPgUp, 0)
+	h.key(tea.KeyHome, 0)
+	if h.model.scroll != top {
+		t.Fatalf("inicio: scroll = %d de %d", h.model.scroll, top)
+	}
+	if len(h.engine.answers) != 0 || len(h.model.asks) != 1 {
+		t.Fatalf("respuestas %v", h.engine.answers)
+	}
+	// Elegir sigue funcionando mientras se lee más arriba.
+	h.key(tea.KeyDown, 0)
+	if screen := h.model.screen(); !strings.Contains(screen, "▸ parar") || !strings.Contains(screen, "▏ hazlo") {
+		t.Fatalf("pantalla:\n%s", screen)
+	}
+	h.key(tea.KeyEnd, 0)
+	if screen := h.model.screen(); h.model.scroll != 0 || strings.Contains(screen, "▏ hazlo") || !strings.Contains(screen, "▸ parar") {
+		t.Fatalf("fin debía volver al final:\n%s", screen)
+	}
+	// Contestar no mueve la lectura: la siguiente pregunta de la ronda puede pedir el mismo texto.
+	h.key(tea.KeyHome, 0)
+	h.key(tea.KeyEnter, 0)
+	if answer, ok := h.answered("s1"); !ok || answer != engine.Value("parar") {
+		t.Fatalf("respuesta: %#v (dada: %v)", answer, ok)
+	}
+	if screen := h.model.screen(); !strings.Contains(screen, "▏ hazlo") || !strings.Contains(screen, "↓ ") || strings.Contains(screen, "DECISIÓN") {
+		t.Fatalf("tras contestar:\n%s", screen)
+	}
+}
+
+// Una pregunta que llena la pantalla cede sitio a quien sube a leer: la conversación se queda con
+// media pantalla y la opción elegida sigue a la vista.
+func TestQuestionYieldsRoomToTheReader(t *testing.T) {
+	h := long(t)
+	var options []string
+	for _, name := range []string{"uno", "dos", "tres", "cuatro"} {
+		options = append(options, name+" — "+strings.Repeat("explicación larga ", 8))
+	}
+	h.ask(engine.Question{ID: "s1", Method: engine.AskSelect, Title: "¿Cuál de las cuatro?", Options: options})
+	full := h.screen()
+	conversation := func(lines []string) int {
+		for index, line := range lines {
+			if strings.HasPrefix(strings.TrimSpace(line), "──") {
+				return index
+			}
+		}
+		t.Fatalf("pantalla sin regla:\n%s", strings.Join(lines, "\n"))
+		return 0
+	}
+	if rule := conversation(full); rule > 6 {
+		t.Fatalf("la pregunta debía llenar la pantalla; su regla está en la línea %d:\n%s", rule, strings.Join(full, "\n"))
+	}
+	h.key(tea.KeyDown, 0)
+	h.key(tea.KeyDown, 0)
+	h.send(tea.MouseWheelMsg{Button: tea.MouseWheelUp})
+	reading := h.screen()
+	// Media pantalla para la pregunta, con su línea en blanco sobre la regla.
+	if rule := conversation(reading); rule != 11 || len(reading) != 20 || strings.TrimSpace(reading[rule-1]) != "" {
+		t.Fatalf("leyendo, la conversación debía tener media pantalla; la regla está en la línea %d de %d:\n%s", rule, len(reading), strings.Join(reading, "\n"))
+	}
+	if screen := strings.Join(reading, "\n"); !strings.Contains(screen, "▸ tres") || !strings.Contains(screen, "enter elegir") {
+		t.Fatalf("la opción elegida y las teclas debían seguir a la vista:\n%s", screen)
+	}
+	// Todo lo anterior se alcanza, y al volver al final la pregunta recupera su sitio.
+	h.key(tea.KeyHome, 0)
+	if screen := h.model.screen(); !strings.Contains(screen, "▏ hazlo") {
+		t.Fatalf("pantalla:\n%s", screen)
+	}
+	h.key(tea.KeyEnd, 0)
+	h.key(tea.KeyUp, 0)
+	h.key(tea.KeyUp, 0)
+	if got := strings.Join(h.screen(), "\n"); got != strings.Join(full, "\n") {
+		t.Fatalf("al volver:\n%s\n\nantes:\n%s", got, strings.Join(full, "\n"))
+	}
+}
+
+// Si lo anterior solo queda tapado por una pregunta alta, un paso de rueda basta para verlo entero.
+func TestQuestionHidingAShortConversationStillScrolls(t *testing.T) {
+	h := open(t, 72, 20)
+	h.settle("hola")
+	h.event(engine.TextDelta{Text: "Uno.\n\nDos.\n\nTres."}, engine.MessageDone{Stop: "stop", Blocks: []engine.Block{{Text: "Uno.\n\nDos.\n\nTres."}}}, engine.Settled{})
+	var options []string
+	for _, name := range []string{"uno", "dos", "tres", "cuatro"} {
+		options = append(options, name+" — "+strings.Repeat("explicación larga ", 8))
+	}
+	h.ask(engine.Question{ID: "s1", Method: engine.AskSelect, Title: "¿Cuál de las cuatro?", Options: options})
+	if screen := h.model.screen(); strings.Contains(screen, "▏ hola") || !strings.Contains(screen, "─ ↑ rueda o re pág\n") {
+		t.Fatalf("la pregunta debía tapar el principio y decir cómo verlo:\n%s", screen)
+	}
+	h.send(tea.MouseWheelMsg{Button: tea.MouseWheelUp})
+	if screen := h.model.screen(); !strings.Contains(screen, "▏ hola") || !strings.Contains(screen, "Tres.") || strings.Contains(screen, "↓ ") || !strings.Contains(screen, "▸ uno") {
+		t.Fatalf("un paso debía enseñarlo entero:\n%s", screen)
+	}
+	h.send(tea.MouseWheelMsg{Button: tea.MouseWheelDown})
+	if screen := h.model.screen(); h.model.scroll != 0 || strings.Contains(screen, "▏ hola") {
+		t.Fatalf("bajar devuelve su sitio a la pregunta:\n%s", screen)
 	}
 }
 

@@ -586,6 +586,9 @@ func TestModelsPanelYieldsToAQuestion(t *testing.T) {
 	if screen := h.model.screen(); !strings.Contains(screen, "COMANDO DESTRUCTIVO") || strings.Contains(screen, "MODELOS") {
 		t.Fatalf("pantalla:\n%s", screen)
 	}
+	// La rueda, con la pregunta abierta, es de la conversación: no recorre la tabla que hay debajo.
+	h.send(tea.MouseWheelMsg{Button: tea.MouseWheelDown})
+	h.send(tea.MouseWheelMsg{Button: tea.MouseWheelDown})
 	h.key(tea.KeyEnter, 0)
 	if screen := h.model.screen(); !strings.Contains(screen, "▸ mecánico     openai-codex/gpt-6-luna                                  ▰▰▰▰▰▰▱ xhigh        ajuste  •") {
 		t.Fatalf("pantalla:\n%s", screen)
