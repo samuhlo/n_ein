@@ -28,7 +28,7 @@ El TODO legible con el modo de actividad y la rama, un documento por encargo, la
 
 ## Entrega actual
 
-`0.11.0-alpha.7` pinta como título los títulos de sección `// NNN` que llegan sin su marca de Markdown, en Pi y en `nein tui`. La publicación se sigue en su documento de `docs/work/`.
+`0.11.0-alpha.7` pinta como título los títulos de sección `// NNN` que llegan sin su marca de Markdown, en Pi y en `nein tui`. Publicación verificada (adjuntos, attestation y Pages) en su documento de `docs/work/closed/`.
 
 `0.11.0-alpha.6` deja leer lo anterior con una pregunta abierta en `nein tui`: la rueda y las teclas desplazan la conversación y la pregunta cede hasta media pantalla mientras se lee. En la vista de cambios, `re pág` y `av pág` recorren el diff. Publicación verificada (adjuntos, attestation y Pages) en su documento de `docs/work/closed/`.
 
