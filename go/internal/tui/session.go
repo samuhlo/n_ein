@@ -38,9 +38,12 @@ func (m Model) loadHistory() tea.Cmd {
 
 // replay pinta la conversación guardada con los mismos eventos que la habrían contado.
 func (m Model) replay(events []engine.Event) (Model, tea.Cmd) {
+	// La historia se pinta ya asentada: nada de lo que trae acaba de ocurrir.
+	m.replaying = true
 	for _, event := range events {
 		m, _ = m.apply(event)
 	}
+	m.replaying = false
 	m.rest()
 	// Las medidas que pidió cada herramienta repetida se sustituyen por una sola.
 	m.echo, m.sent, m.scroll, m.surveying, m.stale = 0, nil, 0, false, false

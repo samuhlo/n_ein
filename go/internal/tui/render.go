@@ -65,11 +65,17 @@ func (m Model) receiptLine(e entry, width int) string {
 	}
 	meta := ""
 	if e.done {
-		glyph, live = p.Fg(brand.Added, "✓"), false
+		mark := "✓"
+		glyph, live = p.Fg(brand.Added, mark), false
 		if m.bad(e) {
-			glyph = p.Fg(brand.Removed, "×")
+			mark = "×"
+			glyph = p.Fg(brand.Removed, mark)
 		}
 		meta = "  · " + oneLine(m.outcome(e))
+		// Recién terminado, su marca gira hasta el visto y sigue con el tono de lo vivo.
+		if m.settleStep(e.ended) >= 0 {
+			glyph, live = m.settling(e.ended, mark, glyph), true
+		}
 	}
 	label, target := m.receipt(e.tool, e.args)
 	label = ansi.Truncate(label, labelWidth-1, "…")
@@ -211,13 +217,27 @@ func (m Model) blockAt(index int, e entry, width int) []string {
 		delete(m.painted.streams, index)
 		return m.block(e, width)
 	}
-	switch text := strings.TrimSpace(e.text); {
-	case text == "", e.kind == thinkingEntry && m.hideThinking:
+	// Con todo el movimiento, de lo que llegó a ráfagas se ve solo lo ya enseñado.
+	source, paced := e.text, m.pacing(&e)
+	if paced {
+		source = source[:min(e.seen, len(source))]
+	}
+	switch text := strings.TrimSpace(source); {
+	case e.kind == thinkingEntry && m.hideThinking:
 		return m.block(e, width)
+	case text == "":
+		return nil
 	case e.kind == thinkingEntry:
 		return m.streamed(index, text, width, true)
 	}
-	return m.streamed(index, e.text, width, false)
+	lines := m.streamed(index, source, width, false)
+	if !paced || ansi.StringWidth(lines[len(lines)-1]) >= width {
+		return lines
+	}
+	// Una marca dice dónde se escribe. Las líneas son de lo ya compuesto: se copian antes de tocarlas.
+	lines = append([]string{}, lines...)
+	lines[len(lines)-1] += m.p.Fg(brand.Muted, "▍")
+	return lines
 }
 
 // page es la conversación ya compuesta: sus líneas y dónde cae cada entrada.
@@ -236,7 +256,8 @@ func (m Model) body(width int) page {
 	m.walk(func(index, end, count int) {
 		e := m.entries[index]
 		var block []string
-		settled := e.kind != toolEntry || e.done
+		// Lo que se asienta o se enseña a ritmo cambia solo con el tiempo: no se guarda.
+		settled := (e.kind != toolEntry || e.done) && m.settleStep(e.ended) < 0 && !m.pacing(&e)
 		if kept, ok := m.painted.entries[index]; ok && settled && kept.rev == e.rev && kept.width == width && kept.style == m.style && kept.fold == count {
 			block = kept.lines
 		} else {

@@ -84,6 +84,11 @@ type entry struct {
 	began  time.Time
 	lasted time.Duration
 	spread bool
+	// ended es cuándo terminó la herramienta en esta sesión: desde ahí se asienta su marca. Un
+	// recibo reanudado no lo lleva.
+	ended time.Time
+	// seen es cuánto texto del mensaje que llega se ha enseñado ya, en bytes.
+	seen int
 	// rev cambia con cada modificación: es lo que invalida las líneas ya pintadas.
 	rev int
 	// Aviso: «info», «warning» o «error».
@@ -198,7 +203,17 @@ type Model struct {
 	turnOutput int
 	activity   string
 	// opened es cuándo se abrió la interfaz: desde ahí se asienta la marca.
-	opened     time.Time
+	opened time.Time
+	// until es hasta cuándo hay alguna transición en marcha: mientras, late el reloj.
+	until time.Time
+	// meterFrom y meterAt son de dónde y desde cuándo avanza el medidor de contexto; flipped y
+	// flippedAt, la tarea del carril que se acaba de cerrar. replaying apaga las transiciones
+	// mientras se pinta la historia de una sesión reanudada.
+	meterFrom  float64
+	meterAt    time.Time
+	flipped    string
+	flippedAt  time.Time
+	replaying  bool
 	stopping   bool
 	compacting bool
 	ticking    bool
@@ -281,7 +296,7 @@ func (m Model) animated() bool {
 	if m.working() || m.compacting || (m.closing && !m.exited) {
 		return true
 	}
-	if m.opening() {
+	if m.opening() || (m.motion == MotionFull && m.now().Before(m.until)) {
 		return true
 	}
 	// Un aviso pasajero necesita el reloj para irse.
@@ -335,6 +350,15 @@ func (m Model) update(message tea.Msg) (Model, tea.Cmd) {
 		}
 		return m, nil
 	case tickMsg:
+		// Quien lee más arriba tampoco se mueve cuando el texto que llega ocupa otra línea.
+		before := 0
+		if m.scroll > 0 {
+			before = len(m.body(m.total()).lines)
+		}
+		m.advance()
+		if m.scroll > 0 {
+			m.scroll = max(0, m.scroll+len(m.body(m.total()).lines)-before)
+		}
 		return m.expire()
 	case promptedMsg:
 		// Un encargo rechazado o atendido por una extensión no abre turno ni vuelve como eco.
@@ -349,7 +373,9 @@ func (m Model) update(message tea.Msg) (Model, tea.Cmd) {
 		}
 		return m, nil
 	case surveyMsg:
+		old := m.rail
 		m.rail, m.surveying = msg.survey, false
+		m.easeRail(old)
 		var cmds []tea.Cmd
 		if m.stale {
 			m.stale = false
@@ -853,6 +879,10 @@ func (m Model) apply(event engine.Event) (Model, tea.Cmd) {
 		receipt.done, receipt.failed, receipt.ran, receipt.output, receipt.details = true, e.Failed, e.Ran, e.Output, e.Details
 		if !receipt.began.IsZero() {
 			receipt.lasted = m.now().Sub(receipt.began)
+		}
+		if !m.replaying {
+			receipt.ended = m.now()
+			m.animate(settleFor)
 		}
 		receipt.rev++
 		if m.working() {

@@ -286,8 +286,8 @@ func (m Model) railLines(rows int) ([]string, int) {
 	}
 	session = append(session, row(w.railModel, model), row(w.railBranch, branch), "")
 	context := -1
-	if data.stats.ContextPercent >= 0 {
-		context = int(data.stats.ContextPercent + 0.5)
+	if shown := m.contextShown(); shown >= 0 {
+		context = int(shown + 0.5)
 	}
 	session = append(session, m.meter(w.railContext, context, ""))
 	for _, q := range quotas(m.status["nein-usage"]) {
@@ -311,6 +311,9 @@ func (m Model) railLines(rows int) ([]string, int) {
 			key, title := workdoc.Parts(task.Text)
 			label := ansi.Truncate(strings.TrimSpace(key+" "+title), railWidth-2, "…")
 			switch {
+			case task.State == workdoc.Done && taskKey(task) == m.flipped && m.settleStep(m.flippedAt) >= 0:
+				// Recién cerrada, su marca gira al visto como la de un recibo.
+				tasks = append(tasks, m.settling(m.flippedAt, "✓", "")+" "+p.Fg(brand.Concrete, label))
 			case task.State == workdoc.Done:
 				tasks = append(tasks, p.Fg(brand.Structure, "✓ "+label))
 			case has && task == focus && current < 0:

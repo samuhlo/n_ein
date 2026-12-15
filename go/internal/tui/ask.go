@@ -100,6 +100,7 @@ func (m *Model) open(q engine.Question) {
 func (m *Model) front() {
 	if len(m.asks) > 0 && m.asks[0].since.IsZero() {
 		m.asks[0].since = m.now()
+		m.animate(spinFor)
 	}
 }
 
@@ -231,7 +232,7 @@ func (m Model) panel(width, rows int) ([]string, int) {
 	p, current := m.p, m.asks[0]
 	q := current.question
 	head, question := m.heading(q.Title)
-	title := p.Heading(1, head)
+	title := p.Heading(m.spin(current.since, 1), head)
 	if len(m.asks) > 1 {
 		title += p.Fg(brand.Faint, "  · "+m.w.position(1, len(m.asks)))
 	}

@@ -77,7 +77,17 @@ func (m Model) toastLine() string {
 	if m.toast.level == "warning" {
 		glyph, color = "?", brand.Yellow
 	}
-	return m.p.Fg(color, glyph+" "+ansi.Truncate(m.toast.text, toastLimit-2, "…"))
+	line := glyph + " " + ansi.Truncate(m.toast.text, toastLimit-2, "…")
+	// Antes de irse se apaga por la escala de grises, si es corto.
+	if left := toastFor - m.now().Sub(m.toast.at); m.motion == MotionFull && ansi.StringWidth(line) <= fadeLimit {
+		switch {
+		case left < fadeFor/2:
+			color = brand.Structure
+		case left < fadeFor:
+			color = brand.Faint
+		}
+	}
+	return m.p.Fg(color, line)
 }
 
 const (
