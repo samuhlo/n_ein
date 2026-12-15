@@ -65,7 +65,7 @@ type words struct {
 	noOutput, noResults, failed, done           string
 	edited, notRun                              string
 	exitCode                                    func(string) string
-	seconds                                     func(int) string
+	seconds, tools                              func(int) string
 }
 
 func plural(count int, one, many string) string {
@@ -191,6 +191,7 @@ var spanish = words{
 		}
 		return fmt.Sprintf("%d min %d s", total/60, total%60)
 	},
+	tools: func(n int) string { return plural(n, "herramienta", "herramientas") },
 }
 
 var english = words{
@@ -307,6 +308,7 @@ var english = words{
 		}
 		return fmt.Sprintf("%d min %d s", total/60, total%60)
 	},
+	tools: func(n int) string { return plural(n, "tool", "tools") },
 }
 
 func wordsFor(lang string) words {

@@ -57,6 +57,8 @@ const (
 	thinkingEntry
 	toolEntry
 	noteEntry
+	// closeEntry cierra un turno que terminó bien: cuánto tardó y qué usó.
+	closeEntry
 )
 
 // entry es una pieza de la conversación.
@@ -75,6 +77,10 @@ type entry struct {
 	rev int
 	// Aviso: «info», «warning» o «error».
 	level string
+	// Cierre de turno: los segundos que duró, las herramientas que usó y el contexto de la sesión
+	// en tanto por ciento, que llega con la medida siguiente (pending) y es negativo si no se sabe.
+	took, used, context int
+	pending             bool
 }
 
 type phase int
@@ -169,8 +175,11 @@ type Model struct {
 	selected int
 	painted  *painted
 
-	phase      phase
-	since      time.Time
+	phase phase
+	since time.Time
+	// turnAt es la entrada que abrió el turno en marcha; turnFailed, si su último mensaje fue un error.
+	turnAt     int
+	turnFailed bool
 	stopping   bool
 	compacting bool
 	ticking    bool
@@ -311,6 +320,8 @@ func (m Model) update(message tea.Msg) (Model, tea.Cmd) {
 		if m.stale {
 			m.stale = false
 			cmds = append(cmds, m.measure())
+		} else {
+			m.closeWith(msg.survey.stats.ContextPercent)
 		}
 		if m.changes {
 			// La lista pudo cambiar: se sigue en el mismo fichero si sigue ahí, y su diff se recarga.
@@ -667,6 +678,32 @@ func (m *Model) note(level, text string) {
 	m.entries = append(m.entries, entry{kind: noteEntry, level: level, text: text})
 }
 
+// closeTurn deja la línea que cierra el turno en marcha. El contexto llega con la medida que
+// se pide al asentarse.
+func (m *Model) closeTurn() {
+	used := 0
+	for _, e := range m.entries[min(m.turnAt, len(m.entries)):] {
+		if e.kind == toolEntry {
+			used++
+		}
+	}
+	m.entries = append(m.entries, entry{kind: closeEntry, took: int(m.now().Sub(m.since).Seconds()), used: used, context: -1, pending: true})
+}
+
+// closeWith anota en el cierre del último turno el contexto recién medido.
+func (m *Model) closeWith(percent float64) {
+	last := len(m.entries) - 1
+	if last < 0 || m.entries[last].kind != closeEntry || !m.entries[last].pending {
+		return
+	}
+	closed := &m.entries[last]
+	closed.pending = false
+	if percent >= 0 {
+		closed.context = int(percent + 0.5)
+	}
+	closed.rev++
+}
+
 // piece devuelve la entrada del bloque en curso, creándola si es el primer trozo.
 func (m *Model) piece(kind entryKind, block int) *entry {
 	for i := len(m.entries) - 1; i >= 0; i-- {
@@ -720,6 +757,7 @@ func (m Model) apply(event engine.Event) (Model, tea.Cmd) {
 			}
 		}
 		m.message++
+		m.turnFailed = e.Stop == "error"
 		if e.Stop == "error" {
 			reason := e.Error
 			if reason == "" {
@@ -796,8 +834,11 @@ func (m Model) apply(event engine.Event) (Model, tea.Cmd) {
 			m.status[e.Key] = e.Text
 		}
 	case engine.Settled:
-		if e.Aborted {
+		switch {
+		case e.Aborted:
 			m.note("info", m.w.interrupted)
+		case m.working() && !m.turnFailed:
+			m.closeTurn()
 		}
 		m.rest()
 		m.echo = 0

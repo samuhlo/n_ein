@@ -346,6 +346,7 @@ func (m Model) submit() (Model, tea.Cmd) {
 			return orderMsg{err}
 		}
 	}
+	m.turnAt, m.turnFailed = len(m.entries), false
 	m.entries = append(m.entries, entry{kind: userEntry, text: prompt})
 	m.echo++
 	m.phase, m.since = thinking, m.now()
@@ -379,7 +380,7 @@ func (m Model) runOwn(name string) (Model, tea.Cmd) {
 
 // reset deja la interfaz como recién abierta: es otra conversación.
 func (m *Model) reset() {
-	m.entries, m.message, m.tools = nil, 0, map[string]int{}
+	m.entries, m.message, m.tools, m.turnAt = nil, 0, map[string]int{}, 0
 	m.painted.clear()
 	m.scroll, m.focus, m.queue, m.sent, m.echo = 0, false, nil, nil, 0
 	m.changes, m.models = false, nil

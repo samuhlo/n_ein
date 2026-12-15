@@ -91,9 +91,23 @@ func (m Model) block(e entry, width int) []string {
 	var lines []string
 	switch e.kind {
 	case userEntry:
+		// El encargo es el ancla del turno: una banda del tono de las palas que cruza la conversación.
 		for _, line := range m.wrapped(e.text, width-2) {
-			lines = append(lines, p.Fg(brand.Structure, "▏")+" "+p.Fg(brand.Muted, line))
+			row := p.Fg(brand.Faint, "▏") + " " + p.Fg(brand.Concrete, line)
+			if p.Color {
+				row = p.Bg(brand.TileCard, row+strings.Repeat(" ", max(0, width-ansi.StringWidth(row))))
+			}
+			lines = append(lines, row)
 		}
+	case closeEntry:
+		parts := []string{m.w.seconds(e.took)}
+		if e.used > 0 {
+			parts = append(parts, m.w.tools(e.used))
+		}
+		if e.context >= 0 {
+			parts = append(parts, fmt.Sprintf("ctx %d%%", e.context))
+		}
+		lines = []string{p.Fg(brand.Structure, "✓") + " " + p.Fg(brand.Faint, ansi.Truncate(strings.Join(parts, " · "), max(1, width-2), "…"))}
 	case textEntry:
 		if strings.TrimSpace(e.text) != "" {
 			lines = m.markdown(e.text, width)
