@@ -112,6 +112,26 @@ func TestWheelMovesTheDiffLine(t *testing.T) {
 	}
 }
 
+// re pág y av pág recorren el diff que se está viendo, no la conversación que queda debajo.
+func TestPagingMovesTheDiffLine(t *testing.T) {
+	h := changing(t, 120, 26)
+	start := h.model.line
+	h.key(tea.KeyPgDown, 0)
+	if h.model.line <= start || h.model.scroll != 0 || !h.model.changes {
+		t.Fatalf("av pág: línea %d → %d, scroll %d", start, h.model.line, h.model.scroll)
+	}
+	h.key(tea.KeyPgUp, 0)
+	if h.model.line != start {
+		t.Fatalf("re pág: línea %d, quería %d", h.model.line, start)
+	}
+	// Las teclas que desplazan la conversación no la mueven mientras no se ve.
+	h.key(tea.KeyHome, 0)
+	h.key(tea.KeyUp, tea.ModShift)
+	if h.model.scroll != 0 || h.model.line != start {
+		t.Fatalf("scroll %d, línea %d", h.model.scroll, h.model.line)
+	}
+}
+
 func TestCommentTakesTheLineToTheDraft(t *testing.T) {
 	h := changing(t, 120, 24)
 	h.key(tea.KeyDown, 0)

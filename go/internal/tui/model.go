@@ -447,7 +447,8 @@ func (m Model) key(key tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 	if m.models != nil {
 		return m.modelsKey(key)
 	}
-	if m.scrollKey(value) {
+	// En la vista de cambios esas teclas son del diff: la conversación no se ve.
+	if !m.changes && m.scrollKey(value) {
 		return m, nil
 	}
 	switch value {
