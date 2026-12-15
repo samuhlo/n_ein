@@ -64,6 +64,14 @@ func newEditor(painter brand.Painter) textarea.Model {
 	keys.CharacterForward = key.NewBinding(key.WithKeys("right"))
 	editor.KeyMap = keys
 
+	editor.SetStyles(editorStyles(painter, true))
+	editor.Focus()
+	return editor
+}
+
+// editorStyles viste la entrada. accent dice si su marca lleva el acento: con ein trabajando
+// lo cede, porque lo vivo es el recibo en marcha y la pala.
+func editorStyles(painter brand.Painter, accent bool) textarea.Styles {
 	plain := lipgloss.NewStyle()
 	state := textarea.StyleState{
 		Base: plain, Text: plain, CursorLine: plain, Placeholder: plain, Prompt: plain,
@@ -76,14 +84,15 @@ func newEditor(painter brand.Painter) textarea.Model {
 		styles.Focused.Text, styles.Focused.CursorLine = text, text
 		styles.Focused.Placeholder = faint
 		styles.Focused.Prompt = plain.Foreground(lipgloss.Color(brand.Yellow))
+		if !accent {
+			styles.Focused.Prompt = text
+		}
 		styles.Blurred.Text, styles.Blurred.CursorLine, styles.Blurred.Placeholder = faint, faint, faint
 		styles.Blurred.Prompt = plain.Foreground(lipgloss.Color(brand.Structure))
 		styles.Cursor.Color = lipgloss.Color(brand.Concrete)
 	}
 	styles.Cursor.Shape = tea.CursorBlock
-	editor.SetStyles(styles)
-	editor.Focus()
-	return editor
+	return styles
 }
 
 // ----------------------------------------------------------------------------
@@ -459,6 +468,7 @@ func (m Model) editorLines(width int) []string {
 	editor.SetWidth(width)
 	switch {
 	case m.working():
+		editor.SetStyles(editorStyles(m.p, false))
 		editor.Placeholder = m.w.redirect
 	case len(m.entries) == 0:
 		editor.Placeholder = m.w.invite

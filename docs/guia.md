@@ -240,9 +240,11 @@ Claude conserva sus tareas en segundo plano y avisos nativos; la paleta expone `
 | `ctrl+b` | oculta o muestra el carril |
 | `ctrl+c` | sale y espera a que Pi termine |
 
-La respuesta se lee con los colores del tema de Pi: títulos, código en línea y viñetas en amarillo, bloques de código resaltados según su lenguaje y tablas con las columnas alineadas, que parten sus celdas cuando no caben. Desplegado, un recibo enseña lo que hizo la herramienta: el diff de una edición en verde y rojo, o el fichero leído con su resaltado. `ctrl+o` y `ctrl+t` son las mismas teclas que en Pi.
+La respuesta se lee con los colores del tema de Pi: títulos, código en línea y viñetas en amarillo, bloques de código resaltados según su lenguaje, que dicen en la línea que los abre (`┌─ go`), y tablas con las columnas alineadas, que parten sus celdas cuando no caben. Desplegado, un recibo enseña lo que hizo la herramienta: el diff de una edición en verde y rojo, o el fichero leído con su resaltado. `ctrl+o` y `ctrl+t` son las mismas teclas que en Pi.
 
 Cada turno se encuentra de un vistazo: tu encargo va sobre una banda que cruza la conversación y, cuando ein termina, una línea lo cierra con lo que tardó, las herramientas que usó y el contexto que lleva la sesión (`✓ 42 s · 6 herramientas · ctx 38%`). Un turno interrumpido o que acaba en error no lleva ese cierre: ya dice cómo terminó.
+
+El amarillo sigue a lo que está vivo: en reposo lo lleva la marca de la entrada y, con ein trabajando, el recibo en marcha y la pala. En el carril, los medidores de contexto y de cuota avisan con su color: amarillo desde el 75 % y rojo desde el 90 %.
 
 Mientras ein trabaja se ve cada recibo. Al cerrarse el turno, tres o más recibos seguidos que salieron bien quedan en una fila (`✓ 5 herramientas   2 lee · 2 edita · 1 ejecuta  · 14 s`); el que falló sigue a la vista. Con el razonamiento oculto, sus líneas no parten la racha. Una sesión reanudada llega ya plegada, sin tiempos. `ctrl+o` lo despliega todo.
 

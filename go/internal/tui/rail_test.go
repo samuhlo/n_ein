@@ -1,6 +1,7 @@
 package tui
 
 import (
+	"fmt"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -279,4 +280,29 @@ func TestSurveyReportsTheSessionInUse(t *testing.T) {
 	}
 	h.model.options.Remember = nil
 	h.model.look()
+}
+
+// Un medidor avisa con su color cuando queda poco: amarillo desde el 75 % y rojo desde el 90 %,
+// los mismos umbrales que la barra de estado de Claude.
+func TestMetersWarnAsTheyFill(t *testing.T) {
+	m := colored(t)
+	for percent, want := range map[int]string{38: "gris", 74: "gris", 75: "clave", 89: "clave", 90: "rojo", 100: "rojo"} {
+		if got := tagged(m.meter("contexto", percent, "")); !strings.Contains(got, fmt.Sprintf("[%s:%3d%% ]", want, percent)) {
+			t.Errorf("%d %%: %s", percent, got)
+		}
+	}
+}
+
+// El acento sigue a lo que está vivo: con ein trabajando lo llevan el recibo y la pala, y la
+// marca de la entrada lo cede hasta que vuelve a ser el turno de escribir.
+func TestThePromptMarkYieldsTheAccentWhileWorking(t *testing.T) {
+	m := colored(t)
+	accent, clear := "38;2;255;202;64m▸", "38;2;250;243;240m▸"
+	if got := m.editorLines(40)[0]; !strings.Contains(got, accent) {
+		t.Errorf("en reposo: %q", got)
+	}
+	m.phase = thinking
+	if got := m.editorLines(40)[0]; strings.Contains(got, accent) || !strings.Contains(got, clear) {
+		t.Errorf("trabajando: %q", got)
+	}
 }

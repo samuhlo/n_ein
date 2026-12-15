@@ -244,9 +244,13 @@ func (m Model) meter(label string, percent int, note string) string {
 	if percent < 0 {
 		return p.Fg(brand.Faint, name) + p.Fg(brand.Muted, "   –")
 	}
+	// Los umbrales de la barra de estado de Claude: aviso desde el 75 % y error desde el 90 %.
 	color := brand.Muted
-	if percent >= 75 {
-		color = brand.Concrete
+	switch {
+	case percent >= 90:
+		color = brand.Removed
+	case percent >= 75:
+		color = brand.Yellow
 	}
 	filled := min(meterCells, (percent*meterCells+50)/100)
 	// Con color, la barra es continua y lo vacío se apaga; sin él, lo vacío es más fino.
