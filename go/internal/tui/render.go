@@ -233,19 +233,24 @@ type page struct {
 func (m Model) body(width int) page {
 	out := page{starts: map[int]int{}, sizes: map[int]int{}}
 	previous := entryKind(-1)
-	for index, e := range m.entries {
+	m.walk(func(index, end, count int) {
+		e := m.entries[index]
 		var block []string
 		settled := e.kind != toolEntry || e.done
-		if kept, ok := m.painted.entries[index]; ok && settled && kept.rev == e.rev && kept.width == width && kept.style == m.style {
+		if kept, ok := m.painted.entries[index]; ok && settled && kept.rev == e.rev && kept.width == width && kept.style == m.style && kept.fold == count {
 			block = kept.lines
 		} else {
-			block = m.blockAt(index, e, width)
+			if count > 0 {
+				block = []string{m.foldLine(index, end, count, width)}
+			} else {
+				block = m.blockAt(index, e, width)
+			}
 			if settled {
-				m.painted.entries[index] = paintedEntry{rev: e.rev, width: width, style: m.style, lines: block}
+				m.painted.entries[index] = paintedEntry{rev: e.rev, width: width, style: m.style, fold: count, lines: block}
 			}
 		}
 		if len(block) == 0 {
-			continue
+			return
 		}
 		// Los recibos y los avisos seguidos van juntos; lo demás respira.
 		// El razonamiento oculto es una línea más entre ellos.
@@ -260,7 +265,7 @@ func (m Model) body(width int) page {
 		out.starts[index], out.sizes[index] = len(out.lines), len(block)
 		out.lines = append(out.lines, block...)
 		previous = kind
-	}
+	})
 	return out
 }
 

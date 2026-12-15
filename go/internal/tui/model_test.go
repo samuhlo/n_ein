@@ -764,7 +764,7 @@ func TestReceiptOutputUnfolds(t *testing.T) {
 	h := long(t)
 	h.key(tea.KeyTab, 0)
 	screen := h.model.screen()
-	if !strings.Contains(screen, "▸ ✓ ejecuta   echo 3") || !strings.Contains(screen, "j/k recibo · enter despliega · tab vuelve") {
+	if !strings.Contains(screen, "▸ ✓ ejecuta   echo 3") || !strings.Contains(screen, "j/k recibo · enter despliega · ← pliega la racha · tab vuelve") {
 		t.Fatalf("tab debía llevar el foco al último recibo:\n%s", screen)
 	}
 	h.typeText("kk")

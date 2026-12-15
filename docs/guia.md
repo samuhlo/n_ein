@@ -232,7 +232,7 @@ Claude conserva sus tareas en segundo plano y avisos nativos; la paleta expone `
 | `esc` | interrumpe el turno y devuelve al editor lo que esperaba en la cola |
 | `/` | lista lo que se puede ejecutar: `/nuevo`, `/modelo`, `/compactar`, `/salir` y los comandos, skills y plantillas de Pi |
 | `@` | completa un fichero del proyecto |
-| `tab` | da la vuelta al foco: editor, recibos (`j/k`, `enter` despliega la salida) y cambios |
+| `tab` | da la vuelta al foco: editor, recibos (`j/k`, `enter` despliega la salida o abre una racha plegada, `←` la vuelve a plegar) y cambios |
 | rueda del ratón, `mayús+↑` `mayús+↓` | desplazan la conversación tres líneas; `alt+↑` `alt+↓` hacen lo mismo |
 | `re pág` `av pág` `inicio` `fin` | la desplazan media pantalla, o al principio y al final |
 | `ctrl+o` | despliega la salida de todos los recibos, o la pliega |
@@ -243,6 +243,8 @@ Claude conserva sus tareas en segundo plano y avisos nativos; la paleta expone `
 La respuesta se lee con los colores del tema de Pi: títulos, código en línea y viñetas en amarillo, bloques de código resaltados según su lenguaje y tablas con las columnas alineadas, que parten sus celdas cuando no caben. Desplegado, un recibo enseña lo que hizo la herramienta: el diff de una edición en verde y rojo, o el fichero leído con su resaltado. `ctrl+o` y `ctrl+t` son las mismas teclas que en Pi.
 
 Cada turno se encuentra de un vistazo: tu encargo va sobre una banda que cruza la conversación y, cuando ein termina, una línea lo cierra con lo que tardó, las herramientas que usó y el contexto que lleva la sesión (`✓ 42 s · 6 herramientas · ctx 38%`). Un turno interrumpido o que acaba en error no lleva ese cierre: ya dice cómo terminó.
+
+Mientras ein trabaja se ve cada recibo. Al cerrarse el turno, tres o más recibos seguidos que salieron bien quedan en una fila (`✓ 5 herramientas   2 lee · 2 edita · 1 ejecuta  · 14 s`); el que falló sigue a la vista. Con el razonamiento oculto, sus líneas no parten la racha. Una sesión reanudada llega ya plegada, sin tiempos. `ctrl+o` lo despliega todo.
 
 La interfaz ocupa la pantalla entera, así que la terminal no guarda su propio historial: lo anterior se lee desplazando la conversación. Cuando hay más arriba, la regla sobre la entrada lo dice (`↑ rueda o re pág`), y al subir enseña cuántas líneas quedan debajo. Lo que llega mientras lees más arriba no mueve la lectura. Como la rueda la recibe la interfaz, para seleccionar texto con el ratón hay que mantener `mayús` (`option` en algunas terminales de macOS); `N_EIN_TUI_MOUSE=0` devuelve el ratón a la terminal y deja el desplazamiento a las teclas. En la vista de cambios la rueda mueve la línea elegida y en el panel de modelos, la fila.
 

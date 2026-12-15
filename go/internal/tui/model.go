@@ -73,6 +73,11 @@ type entry struct {
 	done, failed, ran bool
 	output            string
 	open              bool
+	// began es cuándo arrancó la herramienta y lasted, lo que tardó; spread abre la racha de
+	// recibos que este encabeza.
+	began  time.Time
+	lasted time.Duration
+	spread bool
 	// rev cambia con cada modificación: es lo que invalida las líneas ya pintadas.
 	rev int
 	// Aviso: «info», «warning» o «error».
@@ -109,7 +114,9 @@ type paintedEntry struct {
 	// style es la forma de ver vigente cuando se pintó: cambia al ocultar el razonamiento o al
 	// desplegar todos los recibos.
 	rev, width, style int
-	lines             []string
+	// fold es cuántos recibos resumía la entrada cuando se pintó como racha plegada.
+	fold  int
+	lines []string
 }
 
 type Model struct {
@@ -519,14 +526,14 @@ func (m Model) key(key tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 	return m.editorKey(key)
 }
 
-// receipts son las entradas que son recibos, en orden.
+// receipts son los recibos que se ven, en orden: de una racha plegada, solo el primero.
 func (m Model) receipts() []int {
 	var list []int
-	for index, e := range m.entries {
-		if e.kind == toolEntry {
+	m.walk(func(index, _, _ int) {
+		if m.entries[index].kind == toolEntry {
 			list = append(list, index)
 		}
-	}
+	})
 	return list
 }
 
@@ -552,9 +559,22 @@ func (m Model) focusKey(value string) (tea.Model, tea.Cmd) {
 	case "G":
 		at = len(list) - 1
 	case "enter":
-		chosen := &m.entries[m.selected]
-		chosen.open = !chosen.open
-		chosen.rev++
+		// Una racha plegada se abre; un recibo suelto enseña o guarda su salida.
+		if !m.spreadRun(m.selected) {
+			chosen := &m.entries[m.selected]
+			chosen.open = !chosen.open
+			chosen.rev++
+		}
+		m.reveal()
+		return m, nil
+	case "left", "h":
+		head, folded := m.foldRun(m.selected)
+		if !folded {
+			return m, nil
+		}
+		m.selected = head
+		m.reveal()
+		return m, nil
 	default:
 		return m, nil
 	}
@@ -802,7 +822,7 @@ func (m Model) apply(event engine.Event) (Model, tea.Cmd) {
 		return m, m.measure()
 	case engine.ToolStarted:
 		m.tools[e.ID] = len(m.entries)
-		m.entries = append(m.entries, entry{kind: toolEntry, id: e.ID, tool: e.Name, args: e.Args})
+		m.entries = append(m.entries, entry{kind: toolEntry, id: e.ID, tool: e.Name, args: e.Args, began: m.now()})
 		if m.working() {
 			m.phase = running
 		}
@@ -815,6 +835,9 @@ func (m Model) apply(event engine.Event) (Model, tea.Cmd) {
 		delete(m.tools, e.ID)
 		receipt := &m.entries[index]
 		receipt.done, receipt.failed, receipt.ran, receipt.output, receipt.details = true, e.Failed, e.Ran, e.Output, e.Details
+		if !receipt.began.IsZero() {
+			receipt.lasted = m.now().Sub(receipt.began)
+		}
 		receipt.rev++
 		if m.working() {
 			m.phase = thinking

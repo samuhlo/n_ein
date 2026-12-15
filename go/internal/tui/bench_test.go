@@ -41,7 +41,8 @@ func longSession(turns int) Model {
 			"\n\n- uno\n- dos\n\n```go\nfunc x() int { return 1 }\n```\n\n| a | b |\n|---|---|\n| 1 | 2 |\n"})
 	}
 	m.message = turns
-	m.phase, m.since = thinking, m.now()
+	// Lo anterior son turnos cerrados; el que está en marcha empieza aquí.
+	m.phase, m.since, m.turnAt = thinking, m.now(), len(m.entries)
 	m.screen()
 	return m
 }
