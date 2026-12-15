@@ -60,6 +60,9 @@ func (m Model) top() layer {
 	if len(m.asks) > 0 {
 		return askLayer{}
 	}
+	if m.search != nil {
+		return searchLayer{}
+	}
 	if open := m.view(); open != nil {
 		return open
 	}

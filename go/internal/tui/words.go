@@ -73,6 +73,7 @@ type words struct {
 	motionSet                                                    func(string) string
 	motionLevels                                                 map[Motion]string
 	alertDone                                                    string
+	searchHint, keysSearch                                       string
 	cmdSessions, cmdSessionsNote, sessionsTitle, sessionsHeading string
 	noSessions, sessionOpen, switchRefused                       string
 	helpTitle, helpHeading, helpHint, helpKey, keysHelp          string
@@ -254,12 +255,14 @@ var spanish = words{
 		{"conversación", [][2]string{
 			{"rueda · mayús+↑ ↓", "desplaza tres líneas"},
 			{"re pág · av pág · inicio · fin", "media pantalla, principio y final"},
+			{"ctrl+↑ · ctrl+↓", "encargo anterior y siguiente"},
+			{"ctrl+f", "busca en la conversación"},
 			{"ctrl+t", "oculta o muestra el razonamiento"},
 			{"ctrl+o", "despliega o pliega la salida de las herramientas"},
 		}},
 		{"bloques", [][2]string{
 			{"tab", "lleva el foco a los bloques, a los cambios y de vuelta"},
-			{"j k", "bloque siguiente y anterior"},
+			{"j k · [ ]", "bloque siguiente y anterior · encargo anterior y siguiente"},
 			{"y · c", "copia el bloque · solo su código"},
 			{"enter · ←", "despliega un recibo o abre una racha · la pliega"},
 		}},
@@ -280,6 +283,7 @@ var spanish = words{
 	cmdSessions: "sesiones", cmdSessionsNote: "otra sesión guardada de este proyecto",
 	sessionsTitle: "sesiones", sessionsHeading: "SESIONES", sessionOpen: "abierta",
 	noSessions: "sin sesiones guardadas de este proyecto", switchRefused: "una extensión impidió cambiar de sesión",
+	searchHint: "buscar en la conversación", keysSearch: "enter anterior · ↑↓ recorre · esc cierra",
 	alertDone:    "ein ha terminado",
 	alertAsks:    func(title string) string { return "ein pregunta · " + title },
 	demoNotified: "n_ein · demo terminada",
@@ -433,12 +437,14 @@ var english = words{
 		{"conversation", [][2]string{
 			{"wheel · shift+↑ ↓", "scrolls three lines"},
 			{"pgup · pgdn · home · end", "half a screen, start and end"},
+			{"ctrl+↑ · ctrl+↓", "previous and next request"},
+			{"ctrl+f", "searches the conversation"},
 			{"ctrl+t", "hides or shows the thinking"},
 			{"ctrl+o", "unfolds or folds the output of the tools"},
 		}},
 		{"blocks", [][2]string{
 			{"tab", "moves the focus to the blocks, the changes and back"},
-			{"j k", "next and previous block"},
+			{"j k · [ ]", "next and previous block · previous and next request"},
 			{"y · c", "copies the block · only its code"},
 			{"enter · ←", "unfolds a receipt or opens a run · folds it"},
 		}},
@@ -459,6 +465,7 @@ var english = words{
 	cmdSessions: "sessions", cmdSessionsNote: "another saved session of this project",
 	sessionsTitle: "sessions", sessionsHeading: "SESSIONS", sessionOpen: "open",
 	noSessions: "no saved sessions for this project", switchRefused: "an extension refused to switch sessions",
+	searchHint: "search the conversation", keysSearch: "enter older · ↑↓ move · esc close",
 	alertDone:    "ein is done",
 	alertAsks:    func(title string) string { return "ein asks · " + title },
 	demoNotified: "n_ein · demo finished",

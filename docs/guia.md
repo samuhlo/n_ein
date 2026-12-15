@@ -235,6 +235,8 @@ Claude conserva sus tareas en segundo plano y avisos nativos; la paleta expone `
 | `tab` | da la vuelta al foco: editor, bloques y cambios. En los bloques, `j/k` recorre respuestas y recibos empezando por lo último, `y` copia el elegido, `c` copia solo su código, `enter` despliega la salida de un recibo o abre una racha plegada y `←` la vuelve a plegar |
 | rueda del ratón, `mayús+↑` `mayús+↓` | desplazan la conversación tres líneas; `alt+↑` `alt+↓` hacen lo mismo |
 | `re pág` `av pág` `inicio` `fin` | la desplazan media pantalla, o al principio y al final |
+| `ctrl+↑` `ctrl+↓` | saltan al encargo anterior o al siguiente, que queda arriba del todo; con el foco en los bloques, `[` y `]` |
+| `ctrl+f` | busca un texto en lo que se ve de la conversación, de lo más reciente a lo más antiguo: marca la línea y dice cuántas hay; `enter` pasa a la anterior, `↑` `↓` las recorren y `esc` cierra dejando la lectura donde quedó. Lo plegado no se busca: `ctrl+o` lo despliega antes |
 | `ctrl+o` | despliega la salida de todos los recibos, o la pliega |
 | `ctrl+t` | oculta el razonamiento, o lo enseña; se conserva entre sesiones |
 | `ctrl+b` | oculta o muestra el carril |

@@ -394,9 +394,12 @@ func (m Model) footLines(total, height int) ([]string, int) {
 	if m.railShown() {
 		across += railGap + railWidth
 	}
-	// Una pregunta abierta ocupa el sitio de la entrada; si no, lo ocupa la vista que haya.
+	// Una pregunta abierta ocupa el sitio de la entrada; si no, la búsqueda o la vista que haya.
 	if m.asking() {
 		return askLayer{}.foot(m, total, across, height)
+	}
+	if m.search != nil {
+		return searchLayer{}.foot(m, total, across, height)
 	}
 	if open := m.view(); open != nil {
 		return open.foot(m, total, across, height)
@@ -526,6 +529,9 @@ func (m Model) screen() string {
 	viewing := open != nil && !asking && m.gone == nil
 	if viewing {
 		body, marked = open.body(m, total, room)
+	} else if m.search != nil && len(m.search.hits) > 0 && !asking && m.gone == nil {
+		// La coincidencia en curso lleva la marca del foco.
+		marked = m.search.hits[m.search.at]
 	}
 	if !viewing && m.welcoming() {
 		body = m.welcome(total, room)

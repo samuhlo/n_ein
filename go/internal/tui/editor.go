@@ -406,7 +406,7 @@ func (m *Model) reset() {
 	m.entries, m.message, m.tools, m.turnAt = nil, 0, map[string]int{}, 0
 	m.painted.clear()
 	m.scroll, m.focus, m.queue, m.sent, m.echo = 0, false, nil, nil, 0
-	m.changes, m.models, m.picker, m.help = false, nil, nil, false
+	m.changes, m.models, m.picker, m.help, m.search = false, nil, nil, false, nil
 	m.route = engine.Route{}
 }
 

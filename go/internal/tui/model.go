@@ -236,6 +236,8 @@ type Model struct {
 	help    bool
 	helpTop int
 	picker  *picker
+	// search es la búsqueda abierta sobre la conversación.
+	search *search
 	// armed es cuándo se pulsó el ctrl+c que avisa: otro antes de que caduque sale.
 	armed time.Time
 	// until es hasta cuándo hay alguna transición en marcha: mientras, late el reloj.
@@ -604,6 +606,12 @@ func (m Model) sessionKey(value string) (Model, tea.Cmd, bool) {
 	switch value {
 	case "alt+k":
 		return m.openPalette(), nil, true
+	case "ctrl+f":
+		// Se busca en la conversación: con una vista delante no hay conversación que marcar.
+		if m.view() == nil {
+			m.search, m.focus = &search{}, false
+		}
+		return m, nil, true
 	case "f1":
 		m.help, m.helpTop = true, 0
 		return m, nil, true
@@ -690,6 +698,12 @@ func (m Model) focusKey(value string) (tea.Model, tea.Cmd) {
 	case "?":
 		m.help, m.helpTop = true, 0
 		return m, nil
+	case "[":
+		m.jumpTurn(-1)
+		return m, nil
+	case "]":
+		m.jumpTurn(1)
+		return m, nil
 	case "y":
 		return m.yank(m.copyable(m.selected), m.w.nothingToCopy)
 	case "c":
@@ -748,6 +762,10 @@ func (m *Model) scrollKey(value string) bool {
 		m.scroll = 0
 	case "home":
 		m.scroll = m.maxScroll()
+	case "ctrl+up":
+		m.jumpTurn(-1)
+	case "ctrl+down":
+		m.jumpTurn(1)
 	default:
 		return false
 	}
