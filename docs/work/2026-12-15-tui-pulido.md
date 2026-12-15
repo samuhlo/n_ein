@@ -3,7 +3,7 @@
 Estado: activo · Rama: feat/tui-lectura · Tests: ./scripts/check.sh (bun + go test)
 Autorización: plan acordado por rondas de selección el 15 de diciembre y «Registrar y empezar»: rama del tramo 1, este documento y construir base y lectura con un commit por tarea. Los tramos 2, 3 y 4 están planificados y se construyen cuando Samu dé paso a cada uno. Push, PR, merge, versión e instalación personal quedan fuera hasta que se pidan.
 Objetivo: `nein tui` se lee mejor, se mueve con motivo, usa lo que la terminal ya ofrece y se navega sin salir de ella, sin perder el estilo de n_ein ni añadir dependencias. Se entrega en cuatro tramos, cada uno con su rama y su PR.
-Siguiente: T9, cierre del tramo 1.
+Siguiente: Samu mira el tramo 1 por SSH (`nein tui` desde este checkout) y decide push y PR de `feat/tui-lectura`; con su paso, T10 abre el tramo 2 en `feat/tui-movimiento`.
 
 Referencias: contrato visual en `docs/02-diseno.md`, sección «Estilo»; decisión de la interfaz propia en `docs/01-decisiones.md` (11 de diciembre); Gentle Shell `main` del 15 de diciembre (`lib/animation-policy.ts`, `odd/tasks/animation-modes.md`, `skills/tui-design/references/terminal-craft.md`, `docs/render-cache-performance.md`), leído como fuente, sin adoptar su código.
 
@@ -52,11 +52,11 @@ Tramo 1 · base y lectura (`feat/tui-lectura`)
 - [x] T6 · Pie y posición — `go test ./internal/tui -run 'RailRule|WithoutTheRail|FootKeys'`: tramo `┃` al final, al principio y a medio camino en la regla del carril, en la última columna sin carril y ausente en cambios o si todo cabe; las teclas ceden enteras a 64, 60, 50 y 40 columnas. Dejar el pie en tres o cuatro teclas espera a la ayuda de T19: sin `?` no hay dónde ver las demás.
 - [x] T7 · Sesión vacía — `go test ./internal/tui -run 'EmptySession|WelcomeYields|FlashTheWelcome'`: pantalla exacta con la marca asentada y cuatro teclas, se va con el primer encargo y vuelve con `/nuevo`, cede en 72×16, 72×11 y 42×24, no asoma al reanudar ni con una pregunta abierta. El estado del proyecto no se repite: ya está en el carril o en su línea plegada.
 - [x] T8 · Capas — `go test ./internal/tui` sin tocar un solo test: teclas, pegado, rueda, pie, cuerpo y título de preguntas, modelos y cambios pasan por `layer` y `view`; las comprobaciones repartidas por la sesión bajan de 44 a 9, que son estado propio de cada capa. Fotograma igual (0,22 ms).
-- [ ] T9 · Cierre del tramo 1 — guía, diseño y decisiones al día y `./scripts/check.sh` en verde. Pedidos: P1, P3. Blocked by: T2, T4, T5, T7, T8.
+- [x] T9 · Cierre del tramo 1 — `./scripts/check.sh`: «checks locales: OK» sobre `8f5aafc`, el último commit de código; sesión en vivo en tmux a 124×36 contra Pi 1.10.0 con el proveedor determinista (sesión vacía, dos turnos con banda y cierre, contexto medido, salida sin procesos); decisiones en `docs/01-decisiones.md`, excepción de la banda y capas en `docs/02-diseno.md`, uso en `docs/guia.md`.
 
 Tramo 2 · movimiento (`feat/tui-movimiento`)
 
-- [ ] T10 · Contrato y niveles — regla del contrato reescrita, tres niveles guardados y `/movimiento`. Pedidos: P2, P4. Blocked by: T9.
+- [ ] T10 · Contrato y niveles — regla del contrato reescrita, tres niveles guardados y `/movimiento`. Pedidos: P2, P4. Blocked by: T9. — espera: que Samu mire el tramo 1 y dé paso al tramo 2
 - [ ] T11 · Demo en terminal — una sesión guionizada con las animaciones, sin inferencia. Pedidos: P2. Blocked by: T10. — espera: que Samu la mire por SSH y en Herdr
 - [ ] T12 · Apertura y trabajo — el Panel se asienta mientras arranca Pi; modo de actividad con brillo, tiempo y tokens. Pedidos: P2. Blocked by: T11.
 - [ ] T13 · Lo que se asienta — recibo que termina, cursor y ritmo del texto, medidor y tarea del carril, apertura de paneles y avisos pasajeros. Pedidos: P2. Blocked by: T11.
@@ -80,3 +80,5 @@ Tramo 4 · navegación (`feat/tui-navegacion`)
 
 - Petición original, 15 de diciembre: «Estamos integrando la tui propia de Go. Quiero que hagas un analisis como experto en diseño grafico, y me digas que se podria mejorar para un uso mas fluido y mas bonito, sin perder el estilo. Propongas animacioens que no cuesten mucho en rendimiento, que lo hagan mas vistoso. Y como arquitecto y ingeniero de software, que cosas podrian mejorar su funcionamiento y mejorar la experiencia. Puedes basarte en OpenCode, en Claude Code y Pi. Tambien mirar el repo de Gentleman Shell, que tiene muchas cosas que podriamos adoptar, sin pasarnos. Hazme unas cuantas rondas de intent si no ves claro algo, y hagamos un plan elaborado para mejorar nein.»
 - 15 de diciembre, tras tres rondas de selección: «Registrar y empezar (Recomendado)».
+- 15 de diciembre, tramo 1 construido. Dos cosas del análisis inicial no se hicieron como se anunciaron y quedan dichas en Decisiones: el «único acento» se quedó en que la marca de la entrada cede el amarillo, y el bloque de código no lleva fondo. El pie de tres o cuatro teclas pasó a T19, con la ayuda. La sesión vacía enseña teclas en vez del estado del proyecto, que ya está en el carril.
+- Sin mirar todavía: el aspecto con color real por SSH y dentro de Herdr (la sesión en vivo fue en un tmux local de 256 colores).

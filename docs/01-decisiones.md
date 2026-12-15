@@ -238,6 +238,20 @@ Samu, tras usar la 0.11.0-alpha.1: «todo lo de intent (que deberia saltar mas a
 - Comprobado con el modelo real en `nein tui`, no con un banco: si pregunta de más o de menos en encargos reales, se ajusta el texto de `flow.md` y de la skill.
 - **Ajuste del mismo día: cualquier decisión pendiente va por el selector.** En la primera sesión real con la 0.11.0-alpha.3 (un modelo de Claude por el puente), el agente investigó, dio su plan y cerró con «Lo que necesito que decidas» como cinco puntos en texto («sigue sin sacar las preguntas de intent»). El texto solo pedía el selector antes de construir. Ahora es una regla general de `flow.md`: lo que el usuario tenga que elegir o contestar para seguir, también al final de una investigación o de una propuesta, se pregunta en ese mismo turno por el selector, y la descripción de `nein_ask` lo repite.
 
+### Pulido de `nein tui` por tramos (15 de diciembre)
+
+Samu pidió un análisis de diseño y de ingeniería de la interfaz propia («que se podria mejorar para un uso mas fluido y mas bonito, sin perder el estilo», «animacioens que no cuesten mucho en rendimiento»), con OpenCode, Claude Code, Pi y Gentle Shell como referencias «sin pasarnos». Eligió por rondas de selección y autorizó el primer tramo con «Registrar y empezar». Cuatro tramos, cada uno con su rama y su PR: base y lectura, movimiento, terminal y navegación.
+
+- **Movimiento con motivo, pendiente de construir.** Se animará lo que cambia de estado y el trabajo en curso, con un presupuesto de 40 celdas por fotograma y 12 fotogramas por segundo, y tres niveles (completo, calmado, apagado). Sustituirá a «una sola aparición animada y nada de animaciones en bucle» del contrato cuando se construya el tramo 2; hasta entonces el contrato sigue como está. El presupuesto sale de medir: componer un fotograma cuesta 0,22 ms, así que por SSH lo que cuenta son las celdas que cambian. Gentle Shell añadió sus niveles porque un pulso de 80 ms degradaba las terminales remotas.
+- **El encargo va en una banda.** Era lo más apagado de la conversación. Es un fondo, y el contrato dice «sin fondos de tarjeta»: excepción aceptada, como las palas del Panel, y por eso el bloque de código dice su lenguaje pero no lleva fondo. Se prefirió a una regla con la hora y a subir solo el contraste.
+- **El turno se cierra y sus recibos se pliegan.** Una línea dice cuánto tardó, las herramientas que usó y el contexto; tres o más recibos seguidos que salieron bien quedan en una fila al cerrar el turno, no en vivo, y el fallido sigue a la vista.
+- **Medir antes de animar.** Los benchmarks del fotograma, del texto que llega y de una tecla viven con los tests de la interfaz. De ahí salió componer solo el final de la respuesta que llega: un trozo sobre 20 KB pasó de 3,5 ms a 0,26 ms.
+- **Capas.** Preguntas, modelos y cambios comparten una interfaz; ayuda, paleta y selector de sesiones entrarán por ella.
+- **Sin dependencias nuevas.** Lo que queda (copiar por OSC 52, título de pestaña, aviso sin foco por OSC 9 y sin campana, clic, dos `ctrl+c` para salir, `/sesiones` con `switch_session`) sale de Bubble Tea 2.0.10 y del RPC público de Pi.
+- Fuera: desplazamiento suave, fundidos, temas, imágenes pegadas, sonido, bifurcar sesiones y hacer de `nein tui` la entrada por defecto.
+
+Detalle y tareas en [su encargo](work/2026-12-15-tui-pulido.md).
+
 ## Recomendaciones de diseño, revisables
 
 El 7 de octubre Samu autorizó implementar y evaluar el reparto temprano y la investigación acotada con el mismo mecanismo de equipo, tras la [auditoría del piloto](../evals/results/2026-10-07-auditoria-paralelismo.md). La lectura puede delegarse sin preparar un encargo de escritura. Se mide por separado el ahorro de contexto y el avance paralelo, conservando checks e integración. Esto amplía el experimento; no demuestra ahorro ni activa por sí solo la preview personal. El estado de implementación y evaluación vive en WORK.md.
