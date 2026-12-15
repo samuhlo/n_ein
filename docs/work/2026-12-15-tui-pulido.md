@@ -1,6 +1,6 @@
 # Pulido de `nein tui`: lectura, movimiento, terminal y navegación
 
-Estado: activo · Rama: feat/tui-navegacion · Tests: ./scripts/check.sh (bun + go test)
+Estado: activo · Rama: feat/tui-terminal · Tests: ./scripts/check.sh (bun + go test)
 Autorización: plan acordado por rondas de selección el 15 de diciembre y «Registrar y empezar»: rama del tramo 1, este documento y construir base y lectura con un commit por tarea. Tramo 2 y siguientes, el 15 de diciembre tras ver el resumen del tramo 1: «Venga, continua, que me fio»; la rama de cada tramo se apila sobre la anterior mientras no se haya fusionado. Push, PR, merge, versión e instalación personal quedan fuera hasta que se pidan.
 Objetivo: `nein tui` se lee mejor, se mueve con motivo, usa lo que la terminal ya ofrece y se navega sin salir de ella, sin perder el estilo de n_ein ni añadir dependencias. Se entrega en cuatro tramos, cada uno con su rama y su PR.
 Siguiente: T19, ayuda y paleta.
