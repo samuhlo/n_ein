@@ -152,6 +152,10 @@ func (m Model) expire() (Model, tea.Cmd) {
 func (m Model) askKey(key tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 	current := &m.asks[0]
 	value := key.String()
+	// Lo anterior se sigue leyendo con la pregunta abierta.
+	if m.scrollKey(value) {
+		return m, nil
+	}
 	// esc es siempre la respuesta segura: no espera.
 	if value == "esc" {
 		return m.reply(engine.Cancel())
@@ -222,8 +226,8 @@ func (m Model) heading(title string) (string, string) {
 }
 
 // panel pinta la pregunta en curso. Si no cabe en rows líneas se recorta su texto, nunca las
-// opciones ni las teclas.
-func (m Model) panel(width, rows int) []string {
+// opciones ni las teclas. Devuelve también la línea que sigue a su regla.
+func (m Model) panel(width, rows int) ([]string, int) {
 	p, current := m.p, m.asks[0]
 	q := current.question
 	head, question := m.heading(q.Title)
@@ -341,9 +345,9 @@ func (m Model) panel(width, rows int) []string {
 	lines = append(lines, controls...)
 	lines = append(lines, "", p.Fg(brand.Faint, ansi.Truncate(keys, width, "…")), "")
 	if len(lines) < rows {
-		lines = append([]string{""}, lines...)
+		return append([]string{""}, lines...), 2
 	}
-	return lines
+	return lines, 1
 }
 
 func limitRunes(text string, limit int) string {

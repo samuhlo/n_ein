@@ -25,6 +25,8 @@ const (
 	smallestWidth, smallestHeight = 40, 10
 	// wheelLines es lo que desplaza un paso de rueda o una flecha con mayúsculas.
 	wheelLines = 3
+	// askSmallest es lo menos que ocupa una pregunta: su marco y una línea de opciones.
+	askSmallest = 8
 	// outputLimit acota la salida desplegada de un recibo.
 	outputLimit = 40
 	// causeLines acota la causa de una caída, que puede traer la salida entera del lanzador.
@@ -315,7 +317,17 @@ func (m Model) footLines(total, height int) ([]string, int) {
 		if m.statusLine(total) != "" {
 			reserved++
 		}
-		return m.panel(total, max(0, height-reserved)), 0
+		rows := max(0, height-reserved)
+		// Quien sube a leer se queda con media pantalla: la pregunta se encoge hasta ahí, sigue
+		// enseñando la opción elegida y no se pega a lo que se lee.
+		if limit := max(askSmallest+1, height/2); m.scroll > 0 && rows > limit {
+			lines, rule := m.panel(total, limit-1)
+			if rule == 1 {
+				return append([]string{""}, lines...), 2
+			}
+			return lines, rule
+		}
+		return m.panel(total, rows)
 	}
 	if m.models != nil {
 		return m.modelsFoot(total, across)
@@ -433,7 +445,7 @@ func (m Model) screen() string {
 		body, marked = m.changesBody(total, room)
 	}
 	scroll := 0
-	if !asking && !viewing && m.gone == nil {
+	if !viewing && m.gone == nil {
 		scroll = min(m.scroll, max(0, len(body)-room))
 	}
 	// La regla dice cuánto queda por debajo o, estando al final, que hay más arriba y cómo
@@ -442,9 +454,9 @@ func (m Model) screen() string {
 	switch {
 	case scroll > 0:
 		hint = " " + m.w.below(scroll)
-	case !asking && !viewing && m.gone == nil && len(body) > room && !m.options.NoMouse:
+	case !viewing && m.gone == nil && len(body) > room && !m.options.NoMouse:
 		hint = " " + m.w.above
-	case !asking && !viewing && m.gone == nil && len(body) > room:
+	case !viewing && m.gone == nil && len(body) > room:
 		hint = " " + m.w.aboveKeys
 	}
 	if hint != "" && ansi.StringWidth(hint) < total {
