@@ -45,41 +45,45 @@ type words struct {
 	claudeDefault, packageValue                                          string
 	keysModels, keysPick, filterHint, unsaved, sessionShort              string
 	// modelRows y modelHints van por fila del panel; modelWhen, por cuándo vale lo guardado.
-	modelRows, modelHints, modelWhen            map[string]string
-	pickFor, customModel, modelsBroken          func(string) string
-	modelSaved, answering                       func(string, string, string) string
-	modelSet                                    func(string, string) string
-	logIn, keysReopen                           string
-	tooSmall                                    string
-	retrying, compacting                        string
-	retry                                       func(int, int, string, string) string
-	exhausted, compactFailed                    func(string) string
-	compacted                                   func(string, string) string
-	compactAborted                              string
-	more                                        func(int) string
-	below                                       func(int) string
-	above, aboveKeys, thinkingHidden            string
-	symbols, files, answers                     func(int) string
-	loaded, truncated, noIndex                  string
-	nextRequest, riskNext, manualKept, noChange string
-	noAnswer, handoffWhen, notReady             string
-	verbs                                       map[string]string
-	lines, results                              func(int) string
-	noOutput, noResults, failed, done           string
-	edited, notRun                              string
-	exitCode                                    func(string) string
-	seconds, tools, tokens                      func(int) string
-	cmdMotion, cmdMotionNote, motionUnknown     string
-	motionSet                                   func(string) string
-	motionLevels                                map[Motion]string
-	alertDone                                   string
-	draftKept, leaveAgain                       string
-	nothingToCopy, noCode                       string
-	copied                                      func(int) string
-	copiedTo                                    func(string, int) string
-	alertAsks                                   func(string) string
-	demoNotified                                string
-	demoProbe                                   func(string) string
+	modelRows, modelHints, modelWhen                    map[string]string
+	pickFor, customModel, modelsBroken                  func(string) string
+	modelSaved, answering                               func(string, string, string) string
+	modelSet                                            func(string, string) string
+	logIn, keysReopen                                   string
+	tooSmall                                            string
+	retrying, compacting                                string
+	retry                                               func(int, int, string, string) string
+	exhausted, compactFailed                            func(string) string
+	compacted                                           func(string, string) string
+	compactAborted                                      string
+	more                                                func(int) string
+	below                                               func(int) string
+	above, aboveKeys, thinkingHidden                    string
+	symbols, files, answers                             func(int) string
+	loaded, truncated, noIndex                          string
+	nextRequest, riskNext, manualKept, noChange         string
+	noAnswer, handoffWhen, notReady                     string
+	verbs                                               map[string]string
+	lines, results                                      func(int) string
+	noOutput, noResults, failed, done                   string
+	edited, notRun                                      string
+	exitCode                                            func(string) string
+	seconds, tools, tokens                              func(int) string
+	cmdMotion, cmdMotionNote, motionUnknown             string
+	motionSet                                           func(string) string
+	motionLevels                                        map[Motion]string
+	alertDone                                           string
+	helpTitle, helpHeading, helpHint, helpKey, keysHelp string
+	help                                                []helpGroup
+	paletteTitle, paletteHeading                        string
+	paletteKeys                                         [][2]string
+	draftKept, leaveAgain                               string
+	nothingToCopy, noCode                               string
+	copied                                              func(int) string
+	copiedTo                                            func(string, int) string
+	alertAsks                                           func(string) string
+	demoNotified                                        string
+	demoProbe                                           func(string) string
 	// welcome son las teclas de la sesión vacía: cada una con lo que hace.
 	welcome [][2]string
 }
@@ -95,6 +99,12 @@ func shortCount(count int) string {
 		return fmt.Sprintf("%.0fk", float64(count)/1000)
 	}
 	return fmt.Sprintf("%.1fM", float64(count)/1e6)
+}
+
+// helpGroup es un apartado de la ayuda: su título y sus teclas, cada una con lo que hace.
+type helpGroup struct {
+	title string
+	rows  [][2]string
 }
 
 func plural(count int, one, many string) string {
@@ -228,6 +238,42 @@ var spanish = words{
 		return "copiado en " + path + " · " + plural(lines, "línea", "líneas")
 	},
 	draftKept: "borrador guardado · ↑ lo recupera", leaveAgain: "ctrl+c otra vez para salir",
+	helpTitle: "teclas", helpHeading: "TECLAS", helpKey: "? ayuda", keysHelp: "↑↓ desplaza · esc cierra",
+	helpHint: "alt+k abre la lista de acciones, que se filtra escribiendo",
+	help: []helpGroup{
+		{"entrada", [][2]string{
+			{"enter", "envía; con ein trabajando, encola"},
+			{"alt+enter · shift+enter · ctrl+j", "salto de línea"},
+			{"↑ ↓", "lo ya enviado"},
+			{"/", "comandos, skills y plantillas"},
+			{"@", "un fichero del proyecto"},
+			{"esc", "interrumpe el turno"},
+		}},
+		{"conversación", [][2]string{
+			{"rueda · mayús+↑ ↓", "desplaza tres líneas"},
+			{"re pág · av pág · inicio · fin", "media pantalla, principio y final"},
+			{"ctrl+t", "oculta o muestra el razonamiento"},
+			{"ctrl+o", "despliega o pliega la salida de las herramientas"},
+		}},
+		{"bloques", [][2]string{
+			{"tab", "lleva el foco a los bloques, a los cambios y de vuelta"},
+			{"j k", "bloque siguiente y anterior"},
+			{"y · c", "copia el bloque · solo su código"},
+			{"enter · ←", "despliega un recibo o abre una racha · la pliega"},
+		}},
+		{"sesión", [][2]string{
+			{"alt+k", "lista de acciones"},
+			{"ctrl+b", "oculta o muestra el carril"},
+			{"/modelo · /movimiento", "modelos · cuánto se mueve la interfaz"},
+			{"/nuevo · /compactar", "otra conversación · libera contexto"},
+			{"ctrl+c dos veces · /salir", "sale"},
+		}},
+	},
+	paletteTitle: "acciones", paletteHeading: "ACCIONES",
+	paletteKeys: [][2]string{
+		{"ctrl+b", "ocultar o mostrar el carril"}, {"ctrl+t", "ocultar o mostrar el razonamiento"},
+		{"ctrl+o", "desplegar o plegar la salida de las herramientas"}, {"?", "todas las teclas"},
+	},
 	alertDone:    "ein ha terminado",
 	alertAsks:    func(title string) string { return "ein pregunta · " + title },
 	demoNotified: "n_ein · demo terminada",
@@ -367,6 +413,42 @@ var english = words{
 		return "copied to " + path + " · " + plural(lines, "line", "lines")
 	},
 	draftKept: "draft kept · ↑ brings it back", leaveAgain: "ctrl+c again to quit",
+	helpTitle: "keys", helpHeading: "KEYS", helpKey: "? help", keysHelp: "↑↓ scroll · esc close",
+	helpHint: "alt+k opens the list of actions, filtered as you type",
+	help: []helpGroup{
+		{"input", [][2]string{
+			{"enter", "sends; queues while ein works"},
+			{"alt+enter · shift+enter · ctrl+j", "new line"},
+			{"↑ ↓", "what you already sent"},
+			{"/", "commands, skills and templates"},
+			{"@", "a file of the project"},
+			{"esc", "interrupts the turn"},
+		}},
+		{"conversation", [][2]string{
+			{"wheel · shift+↑ ↓", "scrolls three lines"},
+			{"pgup · pgdn · home · end", "half a screen, start and end"},
+			{"ctrl+t", "hides or shows the thinking"},
+			{"ctrl+o", "unfolds or folds the output of the tools"},
+		}},
+		{"blocks", [][2]string{
+			{"tab", "moves the focus to the blocks, the changes and back"},
+			{"j k", "next and previous block"},
+			{"y · c", "copies the block · only its code"},
+			{"enter · ←", "unfolds a receipt or opens a run · folds it"},
+		}},
+		{"session", [][2]string{
+			{"alt+k", "list of actions"},
+			{"ctrl+b", "hides or shows the rail"},
+			{"/model · /motion", "models · how much the interface moves"},
+			{"/new · /compact", "another conversation · frees context"},
+			{"ctrl+c twice · /quit", "quits"},
+		}},
+	},
+	paletteTitle: "actions", paletteHeading: "ACTIONS",
+	paletteKeys: [][2]string{
+		{"ctrl+b", "hide or show the rail"}, {"ctrl+t", "hide or show the thinking"},
+		{"ctrl+o", "unfold or fold the output of the tools"}, {"?", "every key"},
+	},
 	alertDone:    "ein is done",
 	alertAsks:    func(title string) string { return "ein asks · " + title },
 	demoNotified: "n_ein · demo finished",

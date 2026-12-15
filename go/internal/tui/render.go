@@ -464,9 +464,8 @@ func (m Model) keys() string {
 	if len(m.tools) > 0 || len(m.stops()) > 0 {
 		parts = append(parts, w.tabHint)
 	}
-	if m.width >= railFrom {
-		parts = append(parts, w.railKey)
-	}
+	// Lo demás está en la ayuda: el pie lleva solo las teclas del momento.
+	parts = append(parts, w.helpKey)
 	return strings.Join(append(parts, w.keysQuit), " · ")
 }
 

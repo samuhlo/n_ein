@@ -214,7 +214,7 @@ func TestATurnOnScreen(t *testing.T) {
   ────────────────────────────────────────────────────────────────────
   ▸ escribe para redirigir a ein · enter lo encola
 
-  enter encola · esc interrumpe · tab bloques · ctrl+c salir
+  enter encola · esc interrumpe · tab bloques · ? ayuda · ctrl+c salir
 `)
 
 	h.event(
@@ -246,7 +246,7 @@ func TestATurnOnScreen(t *testing.T) {
   ────────────────────────────────────────────────────────────────────
   ▸
 
-  enter envía · tab bloques · ctrl+c salir
+  enter envía · tab bloques · ? ayuda · ctrl+c salir
 `)
 }
 
@@ -464,7 +464,7 @@ func TestEnglishWords(t *testing.T) {
 	next, _ := model.Update(tea.WindowSizeMsg{Width: 72, Height: 24})
 	next, _ = next.(Model).Update(eventMsg{engine.ToolStarted{ID: "a", Name: "bash", Args: map[string]any{"command": "ls"}}})
 	screen := next.(Model).screen()
-	if !strings.Contains(screen, "▸ runs      ls") || !strings.Contains(screen, "enter sends · tab blocks · ctrl+c quit") {
+	if !strings.Contains(screen, "▸ runs      ls") || !strings.Contains(screen, "enter sends · tab blocks · ? help · ctrl+c quit") {
 		t.Fatalf("pantalla:\n%s", screen)
 	}
 }

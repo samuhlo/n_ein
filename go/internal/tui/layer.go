@@ -44,6 +44,10 @@ func (m Model) view() view {
 	switch {
 	case m.models != nil:
 		return modelsLayer{}
+	case m.picker != nil:
+		return pickerLayer{}
+	case m.help:
+		return helpLayer{}
 	case m.changes:
 		return changesLayer{}
 	}

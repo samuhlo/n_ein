@@ -399,7 +399,7 @@ func (m *Model) reset() {
 	m.entries, m.message, m.tools, m.turnAt = nil, 0, map[string]int{}, 0
 	m.painted.clear()
 	m.scroll, m.focus, m.queue, m.sent, m.echo = 0, false, nil, nil, 0
-	m.changes, m.models = false, nil
+	m.changes, m.models, m.picker, m.help = false, nil, nil, false
 	m.route = engine.Route{}
 }
 
@@ -425,6 +425,12 @@ func (m Model) editorKey(msg tea.KeyPressMsg) (Model, tea.Cmd) {
 		}
 	}
 	switch value {
+	case "?":
+		// Con la entrada vacía es la ayuda; con algo escrito, una letra más.
+		if m.editor.Value() == "" {
+			m.help, m.helpTop = true, 0
+			return m, nil
+		}
 	case "esc":
 		if !m.working() || m.stopping {
 			return m, nil

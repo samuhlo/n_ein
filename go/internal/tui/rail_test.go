@@ -85,7 +85,7 @@ func TestRailShowsJobChangesAndSession(t *testing.T) {
   ──────────────────────────────────────────────────────────────────────────────   │
   ▸ escribe para redirigir a ein · enter lo encola                                 │
                                                                                    │
-  enter encola · esc interrumpe · tab bloques · ctrl+b carril · ctrl+c salir
+  enter encola · esc interrumpe · tab bloques · ? ayuda · ctrl+c salir
 `)
 }
 

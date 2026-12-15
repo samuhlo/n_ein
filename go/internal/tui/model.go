@@ -221,6 +221,11 @@ type Model struct {
 	notify    func(text string) tea.Cmd
 	// copy lleva un texto al portapapeles de quien mira.
 	copy func(text string) tea.Cmd
+	// help abre la vista de teclas, desplazada helpTop líneas, y picker es la lista filtrable
+	// abierta: la paleta de acciones o las sesiones.
+	help    bool
+	helpTop int
+	picker  *picker
 	// armed es cuándo se pulsó el ctrl+c que avisa: otro antes de que caduque sale.
 	armed time.Time
 	// until es hasta cuándo hay alguna transición en marcha: mientras, late el reloj.
@@ -572,6 +577,11 @@ func (m Model) key(key tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 // salida de las herramientas y la vuelta del foco. Dice si la tecla era una de ellas.
 func (m Model) sessionKey(value string) (Model, tea.Cmd, bool) {
 	switch value {
+	case "alt+k":
+		return m.openPalette(), nil, true
+	case "f1":
+		m.help, m.helpTop = true, 0
+		return m, nil, true
 	case "ctrl+b":
 		if m.width >= railFrom {
 			m.railHidden = !m.railHidden
@@ -652,6 +662,9 @@ func (m Model) focusKey(value string) (tea.Model, tea.Cmd) {
 		at = 0
 	case "G":
 		at = len(list) - 1
+	case "?":
+		m.help, m.helpTop = true, 0
+		return m, nil
 	case "y":
 		return m.yank(m.copyable(m.selected), m.w.nothingToCopy)
 	case "c":

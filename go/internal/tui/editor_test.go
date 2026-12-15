@@ -40,7 +40,7 @@ func TestEditorWritesSeveralLines(t *testing.T) {
 	h.typeText("primera línea")
 	h.key(tea.KeyEnter, tea.ModAlt)
 	h.typeText("segunda")
-	if want := "  ▸ primera línea\n    segunda\n\n  enter envía · ctrl+c salir"; h.foot() != want {
+	if want := "  ▸ primera línea\n    segunda\n\n  enter envía · ? ayuda · ctrl+c salir"; h.foot() != want {
 		t.Fatalf("pie:\n%s\n\nesperado:\n%s", h.foot(), want)
 	}
 	// El cursor de la terminal queda tras lo último escrito: margen, `▸ ` y siete letras.

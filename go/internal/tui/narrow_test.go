@@ -35,7 +35,7 @@ func TestNarrowFoldsTheRailIntoAStatusLine(t *testing.T) {
   ────────────────────────────────────────────────────────────────────────────
   ▸ cuéntame qué necesitas
 
-  enter envía · ctrl+c salir
+  enter envía · ? ayuda · ctrl+c salir
   2/4 ▸ T3 partir el aviso  ·  2 cambios  ·  gpt-6-sol medium  ·  ctx 38%
 `)
 	// Oculto a mano en una terminal ancha, el carril se pliega igual.
@@ -57,7 +57,7 @@ func TestStatusLineDropsWhatDoesNotFit(t *testing.T) {
 	}
 	// Sin nada que contar no hay línea, ni hueco en su lugar.
 	empty := open(t, 80, 16)
-	if lines := empty.screen(); strings.TrimSpace(lines[14]) != "enter envía · ctrl+c salir" {
+	if lines := empty.screen(); strings.TrimSpace(lines[14]) != "enter envía · ? ayuda · ctrl+c salir" {
 		t.Fatalf("pie sin datos: %q", lines[13:])
 	}
 }
