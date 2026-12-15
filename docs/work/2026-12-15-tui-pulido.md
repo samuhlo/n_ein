@@ -3,7 +3,7 @@
 Estado: activo · Rama: feat/tui-terminal · Tests: ./scripts/check.sh (bun + go test)
 Autorización: plan acordado por rondas de selección el 15 de diciembre y «Registrar y empezar»: rama del tramo 1, este documento y construir base y lectura con un commit por tarea. Tramo 2 y siguientes, el 15 de diciembre tras ver el resumen del tramo 1: «Venga, continua, que me fio»; la rama de cada tramo se apila sobre la anterior mientras no se haya fusionado. Push, PR, merge, versión e instalación personal quedan fuera hasta que se pidan.
 Objetivo: `nein tui` se lee mejor, se mueve con motivo, usa lo que la terminal ya ofrece y se navega sin salir de ella, sin perder el estilo de n_ein ni añadir dependencias. Se entrega en cuatro tramos, cada uno con su rama y su PR.
-Siguiente: T16, copiar.
+Siguiente: T17, clic y salida.
 
 Referencias: contrato visual en `docs/02-diseno.md`, sección «Estilo»; decisión de la interfaz propia en `docs/01-decisiones.md` (11 de diciembre); Gentle Shell `main` del 15 de diciembre (`lib/animation-policy.ts`, `odd/tasks/animation-modes.md`, `skills/tui-design/references/terminal-craft.md`, `docs/render-cache-performance.md`), leído como fuente, sin adoptar su código.
 
@@ -65,7 +65,7 @@ Tramo 2 · movimiento (`feat/tui-movimiento`)
 Tramo 3 · terminal (`feat/tui-terminal`)
 
 - [x] T15 · Título y aviso — `go test ./internal/tui -run 'WindowTitle|WithoutFocus'`: título en reposo, trabajando con su actividad y preguntando; con el foco no se avisa; sin él, la pregunta y el fin del turno se notifican, queda `✓` hasta volver y `N_EIN_TUI_NOTIFY=0` calla el aviso sin quitar la marca.
-- [ ] T16 · Copiar — foco por bloques y `y` por OSC 52. Pedidos: P3. Blocked by: T14.
+- [x] T16 · Copiar — `go test ./internal/tui -run 'Copied|Copying|CodeBlocksAre|ReceiptOutputUnfolds|CtrlOUnfolds'`: `tab` va a lo último, `y` copia la respuesta tal cual o la salida del recibo y lo dice, `c` solo el código o avisa de que no hay, `N_EIN_TUI_COPY=file` escribe un fichero 0600 y dice dónde; el foco recorre respuestas y recibos. `c` copia todos los bloques de la respuesta seguidos: elegir uno pediría numerarlos.
 - [ ] T17 · Clic y salida — clic en recibos y en ficheros del carril; dos `ctrl+c` para salir. Pedidos: P3, P4. Blocked by: T14.
 - [ ] T18 · Cierre del tramo 3 — probado dentro de Herdr por SSH, documentación y `./scripts/check.sh`. Pedidos: P3. Blocked by: T15, T16, T17.
 

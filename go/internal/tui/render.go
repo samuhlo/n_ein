@@ -461,7 +461,7 @@ func (m Model) keys() string {
 	if m.working() {
 		parts = []string{w.keysQueue, w.keysWorking}
 	}
-	if len(m.tools) > 0 || len(m.receipts()) > 0 {
+	if len(m.tools) > 0 || len(m.stops()) > 0 {
 		parts = append(parts, w.tabHint)
 	}
 	if m.width >= railFrom {

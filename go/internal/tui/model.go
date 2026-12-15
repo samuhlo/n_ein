@@ -50,6 +50,9 @@ type Options struct {
 	SaveMotion func(level Motion)
 	// Resumed dice que la sesión se abrió sobre una ya guardada: su historia llega enseguida.
 	Resumed bool
+	// CopyTo es el fichero al que va lo copiado cuando la terminal no deja pasar su portapapeles;
+	// vacío, se copia por la terminal.
+	CopyTo string
 	// NoNotify calla los avisos de la terminal cuando la interfaz no tiene el foco.
 	NoNotify bool
 	// NoMouse deja el ratón a la terminal: la rueda no desplaza, pero se selecciona texto sin más.
@@ -212,6 +215,8 @@ type Model struct {
 	unfocused bool
 	attention bool
 	notify    func(text string) tea.Cmd
+	// copy lleva un texto al portapapeles de quien mira.
+	copy func(text string) tea.Cmd
 	// until es hasta cuándo hay alguna transición en marcha: mientras, late el reloj.
 	until time.Time
 	// meterFrom y meterAt son de dónde y desde cuándo avanza el medidor de contexto; flipped y
@@ -249,6 +254,7 @@ func New(session engine.Engine, options Options, painter brand.Painter) Model {
 	}
 	m.painted.clear()
 	m.notify = func(text string) tea.Cmd { return tea.Raw(ansi.Notify(text)) }
+	m.copy = clipboard(options)
 	m.rail.stats.ContextPercent = -1
 	m.hideThinking, m.motion = options.HideThinking, options.Motion
 	m.diff = func(path string) []difftext.Row { return gitDiff(options.Project, path) }
@@ -578,7 +584,7 @@ func (m Model) sessionKey(value string) (Model, tea.Cmd, bool) {
 			return m, nil, false
 		}
 		// El foco da la vuelta: editor, recibos, cambios y otra vez el editor.
-		switch last := m.receipts(); {
+		switch last := m.stops(); {
 		case m.changes:
 			m.changes = false
 		case m.focus && len(m.rail.changes) > 0:
@@ -598,20 +604,22 @@ func (m Model) sessionKey(value string) (Model, tea.Cmd, bool) {
 	return m, nil, false
 }
 
-// receipts son los recibos que se ven, en orden: de una racha plegada, solo el primero.
-func (m Model) receipts() []int {
+// stops son los bloques por los que pasa el foco, en orden: las respuestas y los recibos que se
+// ven (de una racha plegada, solo el primero).
+func (m Model) stops() []int {
 	var list []int
 	m.walk(func(index, _, _ int) {
-		if m.entries[index].kind == toolEntry {
+		switch e := &m.entries[index]; {
+		case e.kind == toolEntry, e.kind == textEntry && strings.TrimSpace(e.text) != "":
 			list = append(list, index)
 		}
 	})
 	return list
 }
 
-// focusKey mueve el foco entre recibos y despliega el elegido.
+// focusKey mueve el foco entre bloques, copia el elegido y despliega un recibo.
 func (m Model) focusKey(value string) (tea.Model, tea.Cmd) {
-	list := m.receipts()
+	list := m.stops()
 	at := 0
 	for position, index := range list {
 		if index == m.selected {
@@ -630,7 +638,14 @@ func (m Model) focusKey(value string) (tea.Model, tea.Cmd) {
 		at = 0
 	case "G":
 		at = len(list) - 1
+	case "y":
+		return m.yank(m.copyable(m.selected), m.w.nothingToCopy)
+	case "c":
+		return m.yank(strings.Join(codeBlocks(m.entries[m.selected].text), "\n\n"), m.w.noCode)
 	case "enter":
+		if m.entries[m.selected].kind != toolEntry {
+			return m, nil
+		}
 		// Una racha plegada se abre; un recibo suelto enseña o guarda su salida.
 		if !m.spreadRun(m.selected) {
 			chosen := &m.entries[m.selected]

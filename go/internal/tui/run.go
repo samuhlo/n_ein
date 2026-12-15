@@ -36,6 +36,10 @@ func Open(packageRoot string, options Options, session []string) (string, error)
 	options.Resumed = len(session) > 0
 	// N_EIN_TUI_MOUSE=0 deja el ratón a la terminal, para seleccionar texto sin mayúsculas.
 	options.NoMouse = os.Getenv("N_EIN_TUI_MOUSE") == "0"
+	// N_EIN_TUI_COPY=file lleva lo copiado a un fichero, para terminales que no dejan pasar OSC 52.
+	if os.Getenv("N_EIN_TUI_COPY") == "file" {
+		options.CopyTo = filepath.Join(os.TempDir(), "n-ein-copiado.txt")
+	}
 	// N_EIN_TUI_NOTIFY=0 calla los avisos de la terminal; el título de la pestaña sigue diciendo el estado.
 	options.NoNotify = os.Getenv("N_EIN_TUI_NOTIFY") == "0"
 	options.Handoff = func() (string, bool) {

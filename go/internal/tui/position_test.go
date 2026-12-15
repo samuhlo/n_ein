@@ -98,13 +98,13 @@ func TestFootKeysDropWholeWhenNarrow(t *testing.T) {
 		lines := h.screen()
 		return strings.TrimSpace(lines[len(lines)-2])
 	}
-	if got := keys(); got != "enter encola · esc interrumpe · tab recibos · ctrl+b carril · ctrl+c salir" {
+	if got := keys(); got != "enter encola · esc interrumpe · tab bloques · ctrl+b carril · ctrl+c salir" {
 		t.Fatalf("ancho: %q", got)
 	}
 	for width, want := range map[int]string{
-		64: "enter encola · esc interrumpe · tab recibos · ctrl+c salir",
-		60: "enter encola · esc interrumpe · tab recibos",
-		50: "enter encola · esc interrumpe · tab recibos",
+		64: "enter encola · esc interrumpe · tab bloques · ctrl+c salir",
+		60: "enter encola · esc interrumpe · tab bloques",
+		50: "enter encola · esc interrumpe · tab bloques",
 		40: "enter encola · esc interrumpe",
 	} {
 		h.send(tea.WindowSizeMsg{Width: width, Height: 24})

@@ -214,7 +214,7 @@ func TestATurnOnScreen(t *testing.T) {
   ────────────────────────────────────────────────────────────────────
   ▸ escribe para redirigir a ein · enter lo encola
 
-  enter encola · esc interrumpe · tab recibos · ctrl+c salir
+  enter encola · esc interrumpe · tab bloques · ctrl+c salir
 `)
 
 	h.event(
@@ -246,7 +246,7 @@ func TestATurnOnScreen(t *testing.T) {
   ────────────────────────────────────────────────────────────────────
   ▸
 
-  enter envía · tab recibos · ctrl+c salir
+  enter envía · tab bloques · ctrl+c salir
 `)
 }
 
@@ -463,7 +463,7 @@ func TestEnglishWords(t *testing.T) {
 	next, _ := model.Update(tea.WindowSizeMsg{Width: 72, Height: 24})
 	next, _ = next.(Model).Update(eventMsg{engine.ToolStarted{ID: "a", Name: "bash", Args: map[string]any{"command": "ls"}}})
 	screen := next.(Model).screen()
-	if !strings.Contains(screen, "▸ runs      ls") || !strings.Contains(screen, "enter sends · tab receipts · ctrl+c quit") {
+	if !strings.Contains(screen, "▸ runs      ls") || !strings.Contains(screen, "enter sends · tab blocks · ctrl+c quit") {
 		t.Fatalf("pantalla:\n%s", screen)
 	}
 }
@@ -764,10 +764,15 @@ func TestReceiptOutputUnfolds(t *testing.T) {
 	h := long(t)
 	h.key(tea.KeyTab, 0)
 	screen := h.model.screen()
-	if !strings.Contains(screen, "▸ ✓ ejecuta   echo 3") || !strings.Contains(screen, "j/k recibo · enter despliega · ← pliega la racha · tab vuelve") {
-		t.Fatalf("tab debía llevar el foco al último recibo:\n%s", screen)
+	if !strings.Contains(screen, "▸ Terminado.") || !strings.Contains(screen, "j/k mueve · y copia · c código · tab vuelve · enter despliega") {
+		t.Fatalf("tab debía llevar el foco al último bloque:\n%s", screen)
 	}
-	h.typeText("kk")
+	// El foco pasa por respuestas y recibos: un paso atrás está el último recibo, cinco el primero.
+	h.typeText("k")
+	if !strings.Contains(h.model.screen(), "▸ ✓ ejecuta   echo 3") {
+		t.Fatalf("k debía subir al último recibo:\n%s", h.model.screen())
+	}
+	h.typeText("kkkk")
 	h.key(tea.KeyEnter, 0)
 	screen = unbarred(h.model.screen())
 	if !strings.Contains(screen, "▸ ✓ ejecuta   echo 1  · 2 líneas\n    │ salida 1\n    │ segunda línea\n") {

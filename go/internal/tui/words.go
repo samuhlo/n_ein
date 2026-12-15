@@ -73,6 +73,9 @@ type words struct {
 	motionSet                                   func(string) string
 	motionLevels                                map[Motion]string
 	alertDone                                   string
+	nothingToCopy, noCode                       string
+	copied                                      func(int) string
+	copiedTo                                    func(string, int) string
 	alertAsks                                   func(string) string
 	demoNotified                                string
 	demoProbe                                   func(string) string
@@ -119,7 +122,7 @@ var spanish = words{
 	keysEditor: "ctrl+s guarda · enter salto de línea · esc cancelar",
 	expired:    "sin respuesta a tiempo",
 	position:   func(index, total int) string { return fmt.Sprintf("%d de %d", index, total) },
-	keysFocus:  "j/k recibo · enter despliega · ← pliega la racha · tab vuelve", tabHint: "tab recibos",
+	keysFocus:  "j/k mueve · y copia · c código · tab vuelve · enter despliega · ← pliega", tabHint: "tab bloques",
 	keysQueue: "enter encola", keysSlash: "↑↓ elegir · tab completa · enter ejecuta · esc cierra",
 	keysFile: "↑↓ elegir · tab o enter completa · esc cierra",
 	redirect: "escribe para redirigir a ein · enter lo encola", queued: "en cola",
@@ -217,7 +220,12 @@ var spanish = words{
 		}
 		return fmt.Sprintf("%d min %d s", total/60, total%60)
 	},
-	tools:        func(n int) string { return plural(n, "herramienta", "herramientas") },
+	tools:         func(n int) string { return plural(n, "herramienta", "herramientas") },
+	nothingToCopy: "nada que copiar", noCode: "sin código que copiar",
+	copied: func(lines int) string { return "copiado · " + plural(lines, "línea", "líneas") },
+	copiedTo: func(path string, lines int) string {
+		return "copiado en " + path + " · " + plural(lines, "línea", "líneas")
+	},
 	alertDone:    "ein ha terminado",
 	alertAsks:    func(title string) string { return "ein pregunta · " + title },
 	demoNotified: "n_ein · demo terminada",
@@ -254,7 +262,7 @@ var english = words{
 	keysEditor: "ctrl+s saves · enter new line · esc cancel",
 	expired:    "no answer in time",
 	position:   func(index, total int) string { return fmt.Sprintf("%d of %d", index, total) },
-	keysFocus:  "j/k receipt · enter unfolds · ← folds the run · tab back", tabHint: "tab receipts",
+	keysFocus:  "j/k move · y copies · c code · tab back · enter unfolds · ← folds", tabHint: "tab blocks",
 	keysQueue: "enter queues", keysSlash: "↑↓ choose · tab completes · enter runs · esc closes",
 	keysFile: "↑↓ choose · tab or enter completes · esc closes",
 	redirect: "type to redirect ein · enter queues it", queued: "queued",
@@ -350,7 +358,12 @@ var english = words{
 		}
 		return fmt.Sprintf("%d min %d s", total/60, total%60)
 	},
-	tools:        func(n int) string { return plural(n, "tool", "tools") },
+	tools:         func(n int) string { return plural(n, "tool", "tools") },
+	nothingToCopy: "nothing to copy", noCode: "no code to copy",
+	copied: func(lines int) string { return "copied · " + plural(lines, "line", "lines") },
+	copiedTo: func(path string, lines int) string {
+		return "copied to " + path + " · " + plural(lines, "line", "lines")
+	},
 	alertDone:    "ein is done",
 	alertAsks:    func(title string) string { return "ein asks · " + title },
 	demoNotified: "n_ein · demo finished",

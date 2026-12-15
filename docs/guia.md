@@ -232,7 +232,7 @@ Claude conserva sus tareas en segundo plano y avisos nativos; la paleta expone `
 | `esc` | interrumpe el turno y devuelve al editor lo que esperaba en la cola |
 | `/` | lista lo que se puede ejecutar: `/nuevo`, `/modelo`, `/compactar`, `/movimiento`, `/salir` y los comandos, skills y plantillas de Pi |
 | `@` | completa un fichero del proyecto |
-| `tab` | da la vuelta al foco: editor, recibos (`j/k`, `enter` despliega la salida o abre una racha plegada, `←` la vuelve a plegar) y cambios |
+| `tab` | da la vuelta al foco: editor, bloques y cambios. En los bloques, `j/k` recorre respuestas y recibos empezando por lo último, `y` copia el elegido, `c` copia solo su código, `enter` despliega la salida de un recibo o abre una racha plegada y `←` la vuelve a plegar |
 | rueda del ratón, `mayús+↑` `mayús+↓` | desplazan la conversación tres líneas; `alt+↑` `alt+↓` hacen lo mismo |
 | `re pág` `av pág` `inicio` `fin` | la desplazan media pantalla, o al principio y al final |
 | `ctrl+o` | despliega la salida de todos los recibos, o la pliega |
@@ -249,6 +249,8 @@ Cada turno se encuentra de un vistazo: tu encargo va sobre una banda que cruza l
 El amarillo sigue a lo que está vivo: en reposo lo lleva la marca de la entrada y, con ein trabajando, el recibo en marcha y la pala. En el carril, los medidores de contexto y de cuota avisan con su color: amarillo desde el 75 % y rojo desde el 90 %.
 
 Mientras ein trabaja, la línea sobre la entrada dice qué hace con las palabras de Pi y de Claude (`thinking`, `writing` y, con una herramienta en marcha, su modo de actividad: `testing`, `exploring`, `coding`…), cuánto lleva y los tokens que el modelo ha escrito en el turno (`↓ 1,2k`, al día tras cada herramienta). Con todo el movimiento, un brillo recorre esa palabra y la marca se asienta al abrir una sesión vacía; además, la marca de un recibo que termina gira de `▸` a `✓`, el texto que llega a ráfagas se enseña a ritmo con una marca `▍` donde se escribe, el medidor de contexto avanza hasta su valor, la tarea que se cierra en el carril gira a su visto, el número del título de una pregunta gira al abrirse y un aviso pasajero se apaga antes de irse. En calma y apagado todo eso aparece ya asentado.
+
+Copiar va por el portapapeles de la terminal (OSC 52), que es el que llega a tu máquina por SSH. `tab` deja el foco en lo último, que suele ser la respuesta, así que `tab y` la copia tal como la escribió el modelo y `tab c`, solo sus bloques de código, uno tras otro. De un recibo se copia su salida. Si tu terminal no deja pasar OSC 52 (`nein tui --demo` lo comprueba al salir), `N_EIN_TUI_COPY=file` lleva lo copiado a `n-ein-copiado.txt` en la carpeta temporal y la interfaz dice la ruta.
 
 El título de la pestaña dice el estado de la sesión, para leerlo sin entrar: `▸ n_ein · proyecto · testing` mientras ein trabaja, `? n_ein · proyecto` cuando pregunta, `✓ n_ein · proyecto` si terminó sin que lo mirases y `× …` si Pi se cayó. Si la terminal avisa de que la interfaz perdió el foco (otra pestaña de Herdr, otra ventana), el fin de un turno y cada pregunta envían además una notificación (OSC 9), sin sonido; `N_EIN_TUI_NOTIFY=0` las calla y deja el título. Una terminal que no informa del foco nunca recibe notificaciones.
 
