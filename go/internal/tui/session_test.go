@@ -28,7 +28,7 @@ func TestResumedSessionShowsItsPast(t *testing.T) {
 		t.Fatalf("pantalla:\n%s", screen)
 	}
 	// Reanudar no es trabajar: la entrada está libre y lo siguiente es un encargo normal.
-	if strings.Contains(screen, "pensando") || strings.Contains(screen, "cuéntame qué necesitas") {
+	if strings.Contains(screen, "thinking…") || strings.Contains(screen, "cuéntame qué necesitas") {
 		t.Fatalf("pantalla:\n%s", screen)
 	}
 	h.typeText("sigue")

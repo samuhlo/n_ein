@@ -30,7 +30,12 @@ func (m Model) welcome(width, rows int) []string {
 	if width < brand.LargeWidth || rows < brand.LargeHeight+1+len(keys) {
 		return keys
 	}
-	return append(append(p.Large(brand.IntroSeconds), ""), keys...)
+	// La marca se asienta una vez, al abrir; después, y sin movimiento, está quieta.
+	at := brand.IntroSeconds
+	if m.opening() {
+		at = m.now().Sub(m.opened).Seconds()
+	}
+	return append(append(p.Large(at), ""), keys...)
 }
 
 // welcoming dice si toca pintar la sesión vacía: no hay nada dicho ni preguntado y, si la sesión se reanudó,

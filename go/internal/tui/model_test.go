@@ -209,7 +209,7 @@ func TestATurnOnScreen(t *testing.T) {
 
 
 
-   u   ejecutando…  6 s · esc interrumpe
+   u   testing…  6 s · esc interrumpe
 
   ────────────────────────────────────────────────────────────────────
   ▸ escribe para redirigir a ein · enter lo encola

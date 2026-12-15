@@ -80,6 +80,36 @@ func (m Model) toastLine() string {
 	return m.p.Fg(color, glyph+" "+ansi.Truncate(m.toast.text, toastLimit-2, "…"))
 }
 
+const (
+	// shimmerSpeed son las celdas por segundo que avanza el brillo y shimmerGap, las que tarda
+	// en volver a entrar tras salir de la palabra.
+	shimmerSpeed = 12
+	shimmerGap   = 6
+	shimmerSize  = 3
+)
+
+// shimmer pinta la palabra de la línea de trabajo. Con todo el movimiento va apagada y un brillo
+// de tres celdas la recorre: por fotograma cambian dos, la que entra y la que sale.
+func (m Model) shimmer(word string, elapsed float64) string {
+	p := m.p
+	if m.motion != MotionFull {
+		return p.Fg(brand.Concrete, word)
+	}
+	runes := []rune(word)
+	head := int(elapsed*shimmerSpeed) % (len(runes) + shimmerGap)
+	from, to := max(0, head-shimmerSize+1), min(len(runes), head+1)
+	if from >= to {
+		return p.Fg(brand.Muted, word)
+	}
+	return p.Fg(brand.Muted, string(runes[:from])) + p.Fg(brand.Concrete, string(runes[from:to])) + p.Fg(brand.Muted, string(runes[to:]))
+}
+
+// opening dice si la marca sigue asentándose: solo con todo el movimiento, en la sesión vacía y
+// durante lo que dura su apertura.
+func (m Model) opening() bool {
+	return m.motion == MotionFull && m.welcoming() && m.now().Sub(m.opened).Seconds() < brand.IntroSeconds
+}
+
 // pace es cada cuánto late el reloj: doce veces por segundo con todo el movimiento, dos en calma
 // y una, para el contador de segundos, con él apagado.
 func (m Model) pace() time.Duration {

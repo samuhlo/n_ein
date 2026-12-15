@@ -248,6 +248,8 @@ Cada turno se encuentra de un vistazo: tu encargo va sobre una banda que cruza l
 
 El amarillo sigue a lo que está vivo: en reposo lo lleva la marca de la entrada y, con ein trabajando, el recibo en marcha y la pala. En el carril, los medidores de contexto y de cuota avisan con su color: amarillo desde el 75 % y rojo desde el 90 %.
 
+Mientras ein trabaja, la línea sobre la entrada dice qué hace con las palabras de Pi y de Claude (`thinking`, `writing` y, con una herramienta en marcha, su modo de actividad: `testing`, `exploring`, `coding`…), cuánto lleva y los tokens que el modelo ha escrito en el turno (`↓ 1,2k`, al día tras cada herramienta). Con todo el movimiento, un brillo recorre esa palabra y la marca se asienta al abrir una sesión vacía.
+
 `nein tui --demo` abre la misma interfaz con un guion en lugar de Pi: cualquier encargo reproduce un turno entero (razonamiento, cinco herramientas, una pregunta y una respuesta con código y tabla) sin gastar inferencia. Sirve para ver cómo se mueve en tu terminal, por SSH o dentro de Herdr. Al salir envía un texto al portapapeles (OSC 52) y una notificación (OSC 9) y dice cómo comprobar si la terminal los dejó pasar.
 
 `/movimiento` elige cuánto se mueve la interfaz y lo recuerda: **completo**, **calmado** (la pala gira despacio y nada más se anima) o **apagado** (solo corre el contador de segundos). Sin nombre pasa al siguiente; `/movimiento apagado` va directo. Lo que confirma algo que acabas de hacer (el modelo fijado, el nivel de movimiento) sale un momento sobre la entrada y se va, sin quedarse en la conversación.

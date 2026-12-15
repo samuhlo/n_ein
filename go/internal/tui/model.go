@@ -193,6 +193,12 @@ type Model struct {
 	// turnAt es la entrada que abrió el turno en marcha; turnFailed, si su último mensaje fue un error.
 	turnAt     int
 	turnFailed bool
+	// turnOutput son los tokens que el modelo llevaba escritos al empezar el turno, y activity,
+	// el modo de actividad de la herramienta en marcha.
+	turnOutput int
+	activity   string
+	// opened es cuándo se abrió la interfaz: desde ahí se asienta la marca.
+	opened     time.Time
 	stopping   bool
 	compacting bool
 	ticking    bool
@@ -275,6 +281,9 @@ func (m Model) animated() bool {
 	if m.working() || m.compacting || (m.closing && !m.exited) {
 		return true
 	}
+	if m.opening() {
+		return true
+	}
 	// Un aviso pasajero necesita el reloj para irse.
 	if m.toast.text != "" && m.now().Sub(m.toast.at) < toastFor {
 		return true
@@ -304,6 +313,9 @@ func (m Model) update(message tea.Msg) (Model, tea.Cmd) {
 	switch msg := message.(type) {
 	case tea.WindowSizeMsg:
 		m.width, m.height = msg.Width, msg.Height
+		if m.opened.IsZero() {
+			m.opened = m.now()
+		}
 		return m, nil
 	case eventMsg:
 		// Quien lee más arriba no se mueve cuando llega algo nuevo.
@@ -828,7 +840,7 @@ func (m Model) apply(event engine.Event) (Model, tea.Cmd) {
 		m.tools[e.ID] = len(m.entries)
 		m.entries = append(m.entries, entry{kind: toolEntry, id: e.ID, tool: e.Name, args: e.Args, began: m.now()})
 		if m.working() {
-			m.phase = running
+			m.phase, m.activity = running, activityOf(e.Name, e.Args)
 		}
 	case engine.ToolFinished:
 		index, known := m.tools[e.ID]

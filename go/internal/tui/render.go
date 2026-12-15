@@ -291,11 +291,16 @@ func (m Model) workLine() string {
 		return ""
 	}
 	elapsed := m.now().Sub(m.since).Seconds()
-	word := map[phase]string{thinking: m.w.thinking, writing: m.w.writing, running: m.w.running, retrying: m.w.retrying}[m.phase]
-	rest := m.w.seconds(int(elapsed)) + " · " + m.w.stops
+	word := map[phase]string{thinking: m.w.thinking, writing: m.w.writing, running: m.activity, retrying: m.w.retrying}[m.phase]
+	took := m.w.seconds(int(elapsed))
+	// Lo que el modelo lleva escrito en el turno, desde la última medida.
+	if written := m.rail.stats.Output - m.turnOutput; written > 0 {
+		took += " · ↓ " + m.w.tokens(written)
+	}
+	rest := took + " · " + m.w.stops
 	switch {
 	case m.stopping:
-		word, rest = m.w.stopping, m.w.seconds(int(elapsed))
+		word, rest = m.w.stopping, took
 	case m.compacting:
 		word = m.w.compacting
 		if !m.working() {
@@ -315,7 +320,7 @@ func (m Model) workLine() string {
 	} else {
 		flap = " " + flap + " "
 	}
-	line := flap + "  " + p.Fg(brand.Concrete, word+"…")
+	line := flap + "  " + m.shimmer(word+"…", elapsed)
 	if rest != "" {
 		line += "  " + p.Fg(brand.Faint, rest)
 	}

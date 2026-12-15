@@ -360,7 +360,7 @@ func (m Model) submit() (Model, tea.Cmd) {
 			return orderMsg{err}
 		}
 	}
-	m.turnAt, m.turnFailed = len(m.entries), false
+	m.turnAt, m.turnFailed, m.turnOutput = len(m.entries), false, m.rail.stats.Output
 	m.entries = append(m.entries, entry{kind: userEntry, text: prompt})
 	m.echo++
 	m.phase, m.since = thinking, m.now()

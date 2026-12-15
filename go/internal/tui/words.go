@@ -1,6 +1,9 @@
 package tui
 
-import "fmt"
+import (
+	"fmt"
+	"strings"
+)
 
 // =============================================================================
 // [UI] PALABRAS DE LA SESIÓN
@@ -12,7 +15,7 @@ type words struct {
 	session                                                              string
 	invite                                                               string
 	keysIdle, keysWorking, keysGone, keysQuit                            string
-	thinking, writing, running, stopping                                 string
+	thinking, writing, stopping                                          string
 	closing                                                              string
 	interrupted                                                          string
 	stops                                                                string
@@ -65,7 +68,7 @@ type words struct {
 	noOutput, noResults, failed, done           string
 	edited, notRun                              string
 	exitCode                                    func(string) string
-	seconds, tools                              func(int) string
+	seconds, tools, tokens                      func(int) string
 	cmdMotion, cmdMotionNote, motionUnknown     string
 	motionSet                                   func(string) string
 	motionLevels                                map[Motion]string
@@ -73,6 +76,19 @@ type words struct {
 	demoProbe                                   func(string) string
 	// welcome son las teclas de la sesión vacía: cada una con lo que hace.
 	welcome [][2]string
+}
+
+// shortCount abrevia una cuenta de tokens con una cifra decimal mientras ayuda: 850, 1.2k, 12k, 1.3M.
+func shortCount(count int) string {
+	switch {
+	case count < 1000:
+		return fmt.Sprint(count)
+	case count < 9950:
+		return fmt.Sprintf("%.1fk", float64(count)/1000)
+	case count < 999500:
+		return fmt.Sprintf("%.0fk", float64(count)/1000)
+	}
+	return fmt.Sprintf("%.1fM", float64(count)/1e6)
 }
 
 func plural(count int, one, many string) string {
@@ -86,7 +102,8 @@ var spanish = words{
 	session:  "sesión",
 	invite:   "cuéntame qué necesitas",
 	keysIdle: "enter envía", keysQuit: "ctrl+c salir", keysWorking: "esc interrumpe", keysGone: "cualquier tecla sale",
-	thinking: "pensando", writing: "escribiendo", running: "ejecutando", stopping: "interrumpiendo",
+	// Las fases del turno van en inglés en los dos idiomas, como en Pi y en Claude: son el modo de actividad.
+	thinking: "thinking", writing: "writing", stopping: "interrumpiendo",
 	closing:     "cerrando la sesión…",
 	interrupted: "interrumpido",
 	stops:       "esc interrumpe",
@@ -204,6 +221,7 @@ var spanish = words{
 		return "sonda de la terminal: he enviado «" + copied + "» al portapapeles (OSC 52) y una notificación (OSC 9).\n" +
 			"pega en otra ventana: si sale ese texto, copiar funcionará aquí; si viste el aviso, también las notificaciones."
 	},
+	tokens:    func(count int) string { return strings.Replace(shortCount(count), ".", ",", 1) },
 	cmdMotion: "movimiento", cmdMotionNote: "completo, calmado o apagado",
 	motionUnknown: "niveles: completo, calmado o apagado",
 	motionSet:     func(level string) string { return "movimiento " + level },
@@ -218,7 +236,7 @@ var english = words{
 	session:  "session",
 	invite:   "tell me what you need",
 	keysIdle: "enter sends", keysQuit: "ctrl+c quit", keysWorking: "esc interrupts", keysGone: "any key quits",
-	thinking: "thinking", writing: "writing", running: "running", stopping: "interrupting",
+	thinking: "thinking", writing: "writing", stopping: "interrupting",
 	closing:     "closing the session…",
 	interrupted: "interrupted",
 	stops:       "esc interrupts",
@@ -334,6 +352,7 @@ var english = words{
 		return "terminal probe: I sent \"" + copied + "\" to the clipboard (OSC 52) and a notification (OSC 9).\n" +
 			"paste in another window: if that text comes out, copying will work here; if you saw the notice, so will notifications."
 	},
+	tokens:    shortCount,
 	cmdMotion: "motion", cmdMotionNote: "full, calm or off",
 	motionUnknown: "levels: full, calm or off",
 	motionSet:     func(level string) string { return "motion " + level },

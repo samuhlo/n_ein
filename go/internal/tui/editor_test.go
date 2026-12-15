@@ -195,7 +195,7 @@ func TestSlashEnterRunsTheChosenCommand(t *testing.T) {
 	}
 	// Un comando que Pi atiende sin abrir turno no deja la sesión «trabajando».
 	h.send(promptedMsg{disposition: engine.Handled})
-	if strings.Contains(h.model.screen(), "pensando") {
+	if strings.Contains(h.model.screen(), "thinking…") {
 		t.Fatalf("pantalla:\n%s", h.model.screen())
 	}
 	h.typeText("/")

@@ -7,6 +7,10 @@
 // POR QUÉ EN INGLÉS -> se pidieron estos nombres tal cual; el resto de la
 // interfaz sigue en castellano. Un modo equivocado solo se ve, nunca decide
 // nada, así que lo que no se reconoce dice `working` en vez de adivinar.
+//
+// La tabla está repetida en go/internal/tui/activity.go, porque Pi no entrega su
+// mensaje de trabajo por RPC. Los casos de tests/fixtures/activity-cases.json
+// prueban las dos: un cambio aquí se lleva también allí.
 // =============================================================================
 
 import { record, str } from "./receipt-core.ts";
