@@ -508,6 +508,9 @@ func (m Model) screen() string {
 	case viewing:
 		body, marked = m.changesBody(total, room)
 	}
+	if !viewing && m.welcoming() {
+		body = m.welcome(total, room)
+	}
 	scroll := 0
 	if !viewing && m.gone == nil {
 		scroll = min(m.scroll, max(0, len(body)-room))

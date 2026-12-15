@@ -66,6 +66,8 @@ type words struct {
 	edited, notRun                              string
 	exitCode                                    func(string) string
 	seconds, tools                              func(int) string
+	// welcome son las teclas de la sesión vacía: cada una con lo que hace.
+	welcome [][2]string
 }
 
 func plural(count int, one, many string) string {
@@ -192,6 +194,10 @@ var spanish = words{
 		return fmt.Sprintf("%d min %d s", total/60, total%60)
 	},
 	tools: func(n int) string { return plural(n, "herramienta", "herramientas") },
+	welcome: [][2]string{
+		{"/", "comandos, skills y plantillas"}, {"@", "un fichero del proyecto"},
+		{"ctrl+t", "ver u ocultar el razonamiento"}, {"ctrl+o", "desplegar la salida de las herramientas"},
+	},
 }
 
 var english = words{
@@ -309,6 +315,10 @@ var english = words{
 		return fmt.Sprintf("%d min %d s", total/60, total%60)
 	},
 	tools: func(n int) string { return plural(n, "tool", "tools") },
+	welcome: [][2]string{
+		{"/", "commands, skills and templates"}, {"@", "a file of the project"},
+		{"ctrl+t", "show or hide the thinking"}, {"ctrl+o", "unfold the output of the tools"},
+	},
 }
 
 func wordsFor(lang string) words {

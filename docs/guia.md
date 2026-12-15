@@ -242,6 +242,8 @@ Claude conserva sus tareas en segundo plano y avisos nativos; la paleta expone `
 
 La respuesta se lee con los colores del tema de Pi: títulos, código en línea y viñetas en amarillo, bloques de código resaltados según su lenguaje, que dicen en la línea que los abre (`┌─ go`), y tablas con las columnas alineadas, que parten sus celdas cuando no caben. Desplegado, un recibo enseña lo que hizo la herramienta: el diff de una edición en verde y rojo, o el fichero leído con su resaltado. `ctrl+o` y `ctrl+t` son las mismas teclas que en Pi.
 
+Antes del primer encargo, la sesión enseña la marca y las teclas que no se adivinan (`/`, `@`, `ctrl+t`, `ctrl+o`); en una terminal baja o estrecha la marca cede y quedan las teclas. Al reanudar una sesión se pinta directamente su conversación.
+
 Cada turno se encuentra de un vistazo: tu encargo va sobre una banda que cruza la conversación y, cuando ein termina, una línea lo cierra con lo que tardó, las herramientas que usó y el contexto que lleva la sesión (`✓ 42 s · 6 herramientas · ctx 38%`). Un turno interrumpido o que acaba en error no lleva ese cierre: ya dice cómo terminó.
 
 El amarillo sigue a lo que está vivo: en reposo lo lleva la marca de la entrada y, con ein trabajando, el recibo en marcha y la pala. En el carril, los medidores de contexto y de cuota avisan con su color: amarillo desde el 75 % y rojo desde el 90 %.

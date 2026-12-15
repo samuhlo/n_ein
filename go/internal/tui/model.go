@@ -43,6 +43,8 @@ type Options struct {
 	// preferencia cada vez que ctrl+t la cambia; nil si nadie la guarda.
 	HideThinking     bool
 	SaveHideThinking func(hide bool)
+	// Resumed dice que la sesión se abrió sobre una ya guardada: su historia llega enseguida.
+	Resumed bool
 	// NoMouse deja el ratón a la terminal: la rueda no desplaza, pero se selecciona texto sin más.
 	NoMouse bool
 	// Handoff dice si Pi se cerró para relevar a Claude y con qué resumen; nil si no hay relevo.
@@ -195,6 +197,8 @@ type Model struct {
 	gone      error
 	exited    bool
 	reopening bool
+	// loaded dice que ya llegó la historia de la sesión, la tuviera o no.
+	loaded bool
 	// handoff es el resumen con el que Pi pidió el relevo a Claude al cerrarse.
 	handoff string
 }
@@ -363,6 +367,7 @@ func (m Model) update(message tea.Msg) (Model, tea.Cmd) {
 		}
 		return m, m.measure()
 	case historyMsg:
+		m.loaded = true
 		if msg.err != nil || len(msg.events) == 0 {
 			return m, nil
 		}

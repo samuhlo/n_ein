@@ -33,6 +33,7 @@ func Open(packageRoot string, options Options, session []string) (string, error)
 	signal.Close()
 	defer os.Remove(signal.Name())
 	options.Package = packageRoot
+	options.Resumed = len(session) > 0
 	// N_EIN_TUI_MOUSE=0 deja el ratón a la terminal, para seleccionar texto sin mayúsculas.
 	options.NoMouse = os.Getenv("N_EIN_TUI_MOUSE") == "0"
 	options.Handoff = func() (string, bool) {

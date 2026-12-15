@@ -24,10 +24,10 @@ func TestNarrowFoldsTheRailIntoAStatusLine(t *testing.T) {
 	h.expectScreen(`
   n_ein   sesión                                            proyecto · preview
 
-
-
-
-
+  /        comandos, skills y plantillas
+  @        un fichero del proyecto
+  ctrl+t   ver u ocultar el razonamiento
+  ctrl+o   desplegar la salida de las herramientas
 
 
 
