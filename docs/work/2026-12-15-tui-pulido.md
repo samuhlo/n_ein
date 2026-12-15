@@ -1,9 +1,9 @@
 # Pulido de `nein tui`: lectura, movimiento, terminal y navegación
 
-Estado: activo · Rama: feat/tui-terminal · Tests: ./scripts/check.sh (bun + go test)
+Estado: activo · Rama: feat/tui-navegacion · Tests: ./scripts/check.sh (bun + go test)
 Autorización: plan acordado por rondas de selección el 15 de diciembre y «Registrar y empezar»: rama del tramo 1, este documento y construir base y lectura con un commit por tarea. Tramo 2 y siguientes, el 15 de diciembre tras ver el resumen del tramo 1: «Venga, continua, que me fio»; la rama de cada tramo se apila sobre la anterior mientras no se haya fusionado. Push, PR, merge, versión e instalación personal quedan fuera hasta que se pidan.
 Objetivo: `nein tui` se lee mejor, se mueve con motivo, usa lo que la terminal ya ofrece y se navega sin salir de ella, sin perder el estilo de n_ein ni añadir dependencias. Se entrega en cuatro tramos, cada uno con su rama y su PR.
-Siguiente: T18, cierre del tramo 3.
+Siguiente: T19, ayuda y paleta.
 
 Referencias: contrato visual en `docs/02-diseno.md`, sección «Estilo»; decisión de la interfaz propia en `docs/01-decisiones.md` (11 de diciembre); Gentle Shell `main` del 15 de diciembre (`lib/animation-policy.ts`, `odd/tasks/animation-modes.md`, `skills/tui-design/references/terminal-craft.md`, `docs/render-cache-performance.md`), leído como fuente, sin adoptar su código.
 
@@ -67,7 +67,7 @@ Tramo 3 · terminal (`feat/tui-terminal`)
 - [x] T15 · Título y aviso — `go test ./internal/tui -run 'WindowTitle|WithoutFocus'`: título en reposo, trabajando con su actividad y preguntando; con el foco no se avisa; sin él, la pregunta y el fin del turno se notifican, queda `✓` hasta volver y `N_EIN_TUI_NOTIFY=0` calla el aviso sin quitar la marca.
 - [x] T16 · Copiar — `go test ./internal/tui -run 'Copied|Copying|CodeBlocksAre|ReceiptOutputUnfolds|CtrlOUnfolds'`: `tab` va a lo último, `y` copia la respuesta tal cual o la salida del recibo y lo dice, `c` solo el código o avisa de que no hay, `N_EIN_TUI_COPY=file` escribe un fichero 0600 y dice dónde; el foco recorre respuestas y recibos. `c` copia todos los bloques de la respuesta seguidos: elegir uno pediría numerarlos.
 - [x] T17 · Clic y salida — `go test ./internal/tui -run 'Clicking|Leaving|QuitCommand|Quitting|QuitCloses'`: el clic abre la racha, enseña y guarda la salida de un recibo y abre o cambia el diff del fichero del carril, sin efecto en el encargo, con otro botón o con una pregunta abierta; el primer `ctrl+c` guarda el borrador o avisa, el aviso caduca a los dos segundos y el segundo sale; `/salir` y `ctrl+d` salen a la primera.
-- [ ] T18 · Cierre del tramo 3 — probado dentro de Herdr por SSH, documentación y `./scripts/check.sh`. Pedidos: P3. Blocked by: T15, T16, T17.
+- [x] T18 · Cierre del tramo 3 — `./scripts/check.sh`: «checks locales: OK» sobre `c281a6a`; decisiones en `docs/01-decisiones.md` y uso en `docs/guia.md`. Dentro de Herdr por SSH no se ha probado: no hay forma de hacerlo desde aquí y queda para Samu, con la sonda de `nein tui --demo`.
 
 Tramo 4 · navegación (`feat/tui-navegacion`)
 
