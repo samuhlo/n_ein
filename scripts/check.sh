@@ -80,6 +80,7 @@ bun run tests/previewer-handoff.ts
 bun run tests/previewer-view.ts
 bun run tests/previewer-open.ts
 bun run tests/previewer-bench.ts
+bun evals/previewer/security/validate.ts
 
 (
   cd go

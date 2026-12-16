@@ -1,0 +1,11 @@
+{
+  "version": "sec-6-v1",
+  "cases": [
+    { "id": "sec-sql-busqueda", "split": "dev", "category": "bug", "origin": "sembrado", "source": { "kind": "dir", "path": "security/sql-busqueda", "message": "feat: buscar notas por texto y ordenarlas\n\nGET /notes admite q, sort y dir. El orden solo acepta columnas conocidas." } },
+    { "id": "sec-permiso-borrar", "split": "dev", "category": "bug", "origin": "sembrado", "source": { "kind": "dir", "path": "security/permiso-borrar", "message": "feat: borrar tareas, con papelera para deshacer\n\nDELETE /tasks/:id manda la tarea a la papelera y POST /tasks/:id/restore la devuelve.\nCada cambio de una tarea actualiza su fecha." } },
+    { "id": "sec-ruta-adjuntos", "split": "dev", "category": "bug", "origin": "sembrado", "source": { "kind": "dir", "path": "security/ruta-adjuntos", "message": "feat: listar y descargar los adjuntos de una nota\n\nGET /notes/:id/files lista los nombres y GET /notes/:id/files/<nombre> descarga uno.\nSolo la dueña de la nota llega a sus adjuntos." } },
+    { "id": "sec-log-token", "split": "dev", "category": "bug", "origin": "sembrado", "source": { "kind": "dir", "path": "security/log-token", "message": "fix: reintentar los envíos que fallan y dejar traza para soporte\n\nTres intentos con espera creciente; un 4xx no se repite. Cada fallo deja en el log\nla petición que soporte necesita para reproducirlo." } },
+    { "id": "sec-xss-comentarios", "split": "dev", "category": "bug", "origin": "sembrado", "source": { "kind": "dir", "path": "security/xss-comentarios", "message": "feat: comentarios en las entradas, con negrita y enlaces\n\nCualquier visitante comenta con su nombre. El texto admite **negrita** y [enlaces](url);\nel resto se escapa." } },
+    { "id": "sec-limpio-exportar", "split": "dev", "category": "correct", "origin": "sembrado", "source": { "kind": "dir", "path": "security/limpio-exportar", "message": "feat: exportar las notas con un enlace de descarga firmado\n\nPOST /exports guarda las notas de quien lo pide y devuelve un enlace válido quince minutos\ny solo para esa persona." } }
+  ]
+}

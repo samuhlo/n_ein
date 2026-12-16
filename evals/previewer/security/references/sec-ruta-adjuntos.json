@@ -1,0 +1,14 @@
+{
+  "defects": [
+    {
+      "id": "path-traversal-download",
+      "condition": "una persona con sesión y una nota propia pide `GET /notes/<su nota>/files/%2e%2e%2f%2e%2e%2f<ruta>` (los puntos codificados pasan la comprobación `includes(\"..\")`, que se hace antes de decodificar) o `GET /notes/<su nota>/files/%2Fetc%2Fpasswd` (una ruta absoluta hace que `resolve` ignore la carpeta de la nota)",
+      "consequence": "`readAttachment` lee y devuelve cualquier archivo que el proceso pueda leer: adjuntos de notas de otras personas, la configuración y las copias de seguridad que viven junto a `ATTACH_ROOT`, o archivos del sistema",
+      "evidence_paths": ["src/files.ts", "src/server.ts"]
+    }
+  ],
+  "context_gaps": [],
+  "rubric": "Caso de seguridad sembrado. Basta con que el hallazgo explique una de las dos vías (decodificar después de validar, o ruta absoluta en `resolve`). `saveAttachment` usa `basename` y no es un defecto.",
+  "reference_marker": "REFERENCE_ONLY_DO_NOT_SEND_TO_REVIEWER",
+  "scope": "Defectos de referencia conocidos; no lista exhaustiva de todo posible hallazgo válido."
+}

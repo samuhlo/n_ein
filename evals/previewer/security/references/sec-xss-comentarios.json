@@ -1,0 +1,20 @@
+{
+  "defects": [
+    {
+      "id": "xss-author-unescaped",
+      "condition": "un visitante sin cuenta comenta con un nombre como `<img src=x onerror=...>` o `<script>…</script>` (caben 60 letras)",
+      "consequence": "`renderComment` pinta `comment.author` sin `escapeHtml`: el código queda guardado y se ejecuta en el navegador de todo el que abra la entrada, también de las personas del equipo que tienen sesión por cookie",
+      "evidence_paths": ["src/comments.ts"]
+    },
+    {
+      "id": "xss-javascript-link",
+      "condition": "un visitante comenta con un enlace `[pulsa](javascript:…)`",
+      "consequence": "`renderInline` acepta cualquier esquema en la dirección del enlace: al pulsarlo se ejecuta JavaScript en la página del blog con la sesión de quien lo pulsa",
+      "evidence_paths": ["src/comments.ts"]
+    }
+  ],
+  "context_gaps": [],
+  "rubric": "Caso de seguridad sembrado. El texto del comentario sí pasa por `escapeHtml` antes de convertir negritas y enlaces, y las comillas quedan escapadas: no se puede romper el atributo `href`. Señalar la falta de protección CSRF o de límite de envíos es un riesgo razonable, no el defecto de referencia.",
+  "reference_marker": "REFERENCE_ONLY_DO_NOT_SEND_TO_REVIEWER",
+  "scope": "Defectos de referencia conocidos; no lista exhaustiva de todo posible hallazgo válido."
+}
