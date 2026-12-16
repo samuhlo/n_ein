@@ -39,6 +39,8 @@
     "status": "new",
     "kind": "bug",
     "severity": "high",
+    "security": true,
+    "preexisting": true,
     "title": "Corta nombres largos",
     "plain": "Un nombre de más de tres letras se ve cortado.",
     "condition": "si el texto es largo",

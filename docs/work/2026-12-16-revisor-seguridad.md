@@ -3,7 +3,7 @@
 Estado: activo · Rama: feat/revisor-seguridad · Tests: ./scripts/check.sh (bun + go test)
 Autorización: implementación pedida el 16 de diciembre («Necesito que le heches un ojo a como esta, y ademas, que siempre revise los cambios con el mejor modelo si pido una revision»), con commits en esta rama. Las cuatro decisiones de abajo las eligió Samu por el selector, incluido el banco con revisiones reales (gasta cuota). Publicar, fusionar y hacer push no se han pedido.
 Objetivo: la TUI de p_reviewer se recorre con la rueda y las teclas hasta el final de cada vista; cada revisión usa el modelo de la clase `riesgo` y dice con cuál revisó; el revisor busca vulnerabilidades y fallos típicos de código y los enseña como seguridad, con un banco que lo demuestra.
-Siguiente: T3, la pasada de seguridad.
+Siguiente: T4, el banco de seguridad con revisiones reales.
 
 ## Pedidos
 
@@ -26,7 +26,7 @@ Costuras de test: `go test ./internal/reviewer` (teclas, rueda y pantalla pintad
 
 - [x] T1 · Desplazamiento de la TUI — `go test ./internal/reviewer` (rojo antes: 8 casos de `scroll_test.go`) y en vivo en una pestaña de Herdr con una copia de la revisión de miolo: `j j` enseña entero el hallazgo 03 que salía cortado, la rueda (eventos SGR enviados al panel) sube y baja, y el pie dice «↓ 4 líneas más».
 - [x] T2 · Modelo de `riesgo` en el revisor — `bun run tests/previewer-engine.ts` y `previewer-store.ts` (rojo antes), `go test ./internal/reviewer`, y tres revisiones reales desde el checkout: Fable 5.2 por el puente encontró y reprodujo el fallo sembrado (48 s, guardada con `claude-bridge/claude-fable-5-2`); con el Claude del canal dev sin sesión revisó Sol 6.2 y lo dijo; y un `touch` desde el bash del revisor por el puente no pudo escribir en el hogar ni en el repositorio original, sí en la copia.
-- [ ] T3 · Pasada de seguridad — instrucciones del revisor, clase de hallazgo «seguridad» y marca «ya estaba» en motor, vista, traspaso y TUI. Blocked by: none.
+- [x] T3 · Pasada de seguridad — `bun run tests/previewer-engine.ts`, `-store`, `-view` y `-handoff` (rojo antes) y `go test ./internal/reviewer -run Security`: la marca llega del informe al almacén, la vista, el traspaso y la tarjeta de la TUI, con «ya estaba antes de la rama» y el filtro por «seguridad». Que el revisor las encuentre de verdad lo mide T4.
 - [ ] T4 · Banco de seguridad — seis casos sembrados y su medición con revisiones reales, resultado en `evals/results`. Blocked by: T2, T3.
 - [ ] T5 · Decisiones, guía y revisión del encargo — `01-decisiones.md`, `guia.md`, skill `previewer`, y `review` del cambio antes de cerrar. Blocked by: T1, T2, T3, T4.
 
@@ -36,4 +36,5 @@ Costuras de test: `go test ./internal/reviewer` (teclas, rueda y pantalla pintad
 - 16 de diciembre · Respuestas del selector: «El de tu clase «riesgo»», «Revisa con Sol 6.2 y lo dice», «Las de la rama y las del código que toca», «Banco pequeño con revisiones reales».
 - T2 · «No arranca» se decide también en marcha, no solo antes de empezar: en la primera revisión real el Claude del canal dev tenía la sesión caducada, que es justo el caso elegido en el selector («Claude sin sesión»). Cuenta como tal un error antes del primer mensaje completo del modelo. La decisión de arriba se reescribe con eso.
 - T2 · Riesgo observado: las salvaguardas de Claude rechazaron dos mensajes de prueba con vocabulario de ataque (`[cyber]`). En el primer mensaje eso activa el respaldo; a mitad de revisión la haría fallar. Se vigila en el banco de T4.
+- T3 · «Seguridad» son dos marcas (`security`, `preexisting`) sobre el tipo que ya había, no un tipo nuevo: una vulnerabilidad puede ser un fallo demostrado o un riesgo. Entran en el esquema 7 del almacén, que aún no se ha publicado.
 - La rama sale de `main`: `feat/tui-navegacion` (cadena de `nein tui`, sin fusionar) no toca el revisor.

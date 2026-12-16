@@ -182,6 +182,8 @@ type Finding struct {
 	Status       string     `json:"status"`
 	Kind         string     `json:"kind"`
 	Severity     string     `json:"severity"`
+	Security     bool       `json:"security"`
+	Preexisting  bool       `json:"preexisting"`
 	Title        string     `json:"title"`
 	Plain        string     `json:"plain"`
 	Condition    string     `json:"condition"`

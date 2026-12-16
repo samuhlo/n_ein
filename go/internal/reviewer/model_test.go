@@ -258,6 +258,43 @@ func TestModelTextCannotDriveTheTerminal(t *testing.T) {
 	}
 }
 
+func TestASecurityFindingSaysSoAndWhetherTheBranchBroughtIt(t *testing.T) {
+	view := sampleView()
+	view.Findings[0].Security = true
+	m, _ := open(t, view)
+	shown := screen(m)
+	if !strings.Contains(shown, "01 · alto · seguridad · fallo · nuevo · sonda: fallo reproducido") || !strings.Contains(shown, "vigentes · 1 · seguridad 1") {
+		t.Fatalf("el hallazgo y su grupo dicen que es de seguridad:\n%s", shown)
+	}
+	if strings.Contains(shown, "ya estaba") {
+		t.Fatalf("lo que trae la rama no lleva la marca de anterior:\n%s", shown)
+	}
+	view.Findings[0].Preexisting = true
+	m, _ = open(t, view)
+	if shown = screen(m); !strings.Contains(shown, "01 · alto · seguridad · fallo · ya estaba antes de la rama · nuevo") {
+		t.Fatalf("una vulnerabilidad heredada se distingue de las de la rama:\n%s", shown)
+	}
+	if printed := Printed(view, 120); !strings.Contains(printed, "seguridad · fallo · ya estaba antes de la rama") {
+		t.Fatalf("también en la pasada sin TUI:\n%s", printed)
+	}
+	// El filtro encuentra los de seguridad por su marca.
+	m = typeText(press(m, "/"), "seguridad")
+	if shown = screen(press(m, "enter")); !strings.Contains(shown, "Corta nombres largos") || strings.Contains(shown, "sin comprobar en la última revisión") {
+		t.Fatalf("filtrar por «seguridad» deja solo esos hallazgos:\n%s", shown)
+	}
+	// Sin ninguno, ni el grupo ni las tarjetas lo nombran.
+	m, _ = open(t, sampleView())
+	if shown = screen(m); strings.Contains(shown, "seguridad") {
+		t.Fatalf("una revisión sin hallazgos de seguridad no los menciona:\n%s", shown)
+	}
+	english := sampleView()
+	english.Lang, english.Findings[0].Security, english.Findings[0].Preexisting = "en", true, true
+	m, _ = open(t, english)
+	if shown = screen(m); !strings.Contains(shown, "security · bug · already there before the branch") {
+		t.Fatalf("en inglés con sus palabras:\n%s", shown)
+	}
+}
+
 func TestHeaderNamesTheModelThatReviewedAndAFallback(t *testing.T) {
 	view := sampleView()
 	view.Run.Model, view.Run.Thinking = "claude-bridge/claude-fable-5-2", "high"

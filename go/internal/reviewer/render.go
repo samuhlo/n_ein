@@ -266,11 +266,20 @@ func (m Model) findingCard(b *builder, index int) {
 	it := newItem("f:" + f.Thread)
 	it.finding = index
 	at := b.start(it)
-	tags := []string{p.Bold(p.Fg(brand.Concrete, fmt.Sprintf("%02d", f.Number))), w.severity[f.Severity], w.kind[f.Kind], w.status[f.Status]}
-	if f.Probe != nil {
-		tags = append(tags, w.probe+": "+f.Probe.Label)
+	// Cada marca lleva su color: una que cierra el suyo dejaría sin tono a las que la siguen.
+	tags := []string{p.Bold(p.Fg(brand.Concrete, fmt.Sprintf("%02d", f.Number))), p.Fg(brand.Muted, w.severity[f.Severity])}
+	if f.Security {
+		tags = append(tags, p.Bold(p.Fg(brand.Yellow, w.security)))
 	}
-	b.add(p.Fg(brand.Muted, strings.Join(tags, " · ")))
+	tags = append(tags, p.Fg(brand.Muted, w.kind[f.Kind]))
+	if f.Preexisting {
+		tags = append(tags, p.Fg(brand.Concrete, w.preexisting))
+	}
+	tags = append(tags, p.Fg(brand.Muted, w.status[f.Status]))
+	if f.Probe != nil {
+		tags = append(tags, p.Fg(brand.Muted, w.probe+": "+f.Probe.Label))
+	}
+	b.add(strings.Join(tags, p.Fg(brand.Muted, " · ")))
 	for _, line := range strings.Split(ansi.Wrap(f.Title, max(10, b.width-3), ""), "\n") {
 		b.add("   " + p.Bold(p.Fg(brand.Concrete, line)))
 	}
@@ -375,13 +384,25 @@ func (m Model) findingsPage(width int) page {
 	}
 	for _, group := range []struct{ name, label string }{{"current", w.current}, {"unchecked", w.unchecked}, {"resolved", w.resolved}} {
 		var members []int
+		secure := 0
 		for index, f := range view.Findings {
 			refs := ""
 			for _, citation := range f.Citations {
 				refs += " " + citation.Ref
 			}
-			if f.Group == group.name && matches(m.filter, f.Title, f.Plain, refs) {
+			// Las marcas también se buscan: «seguridad» deja solo esos hallazgos.
+			marks := ""
+			if f.Security {
+				marks += " " + w.security
+			}
+			if f.Preexisting {
+				marks += " " + w.preexisting
+			}
+			if f.Group == group.name && matches(m.filter, f.Title, f.Plain, refs, marks) {
 				members = append(members, index)
+				if f.Security {
+					secure++
+				}
 			}
 		}
 		if len(members) == 0 {
@@ -389,6 +410,9 @@ func (m Model) findingsPage(width int) page {
 		}
 		folded := group.name == "resolved" && !m.openResolved && m.filter == ""
 		label := fmt.Sprintf("%s · %d", group.label, len(members))
+		if secure > 0 && group.name != "resolved" {
+			label += fmt.Sprintf(" · %s %d", w.security, secure)
+		}
 		if group.name == "resolved" {
 			it := newItem("g:resolved")
 			it.group = group.name

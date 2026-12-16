@@ -21,6 +21,7 @@ type words struct {
 	none, noSession                                      string
 	current, unchecked, resolved, noFindings             string
 	status, kind, severity, verdict, stageStatus, event  map[string]string
+	security, preexisting                                string
 	valid, reason, pick, noPick                          string
 	detail, condition, consequence, cited, probe, output string
 	check, unproven, seenAt, baseline                    string
@@ -62,9 +63,10 @@ var spanish = words{
 	failed:  func(e string) string { return "la última revisión no terminó: " + e },
 	none:    "esta rama todavía no tiene una revisión terminada", noSession: "no hay revisiones de %s: pide una con «review»",
 	current: "vigentes", unchecked: "sin comprobar en la última revisión", resolved: "resueltos", noFindings: "esta revisión no encontró fallos.",
-	status:      map[string]string{"new": "nuevo", "persists": "sigue", "resolved": "resuelto", "unchecked": "sin comprobar"},
-	kind:        map[string]string{"bug": "fallo", "risk": "riesgo", "smell": "olor", "question": "pregunta"},
-	severity:    map[string]string{"high": "alto", "medium": "medio", "low": "bajo"},
+	status:   map[string]string{"new": "nuevo", "persists": "sigue", "resolved": "resuelto", "unchecked": "sin comprobar"},
+	kind:     map[string]string{"bug": "fallo", "risk": "riesgo", "smell": "olor", "question": "pregunta"},
+	severity: map[string]string{"high": "alto", "medium": "medio", "low": "bajo"},
+	security: "seguridad", preexisting: "ya estaba antes de la rama",
 	verdict:     map[string]string{"vale": "vale", "descartar": "descartar", "investigar": "investigar"},
 	stageStatus: map[string]string{"pending": "pendiente", "running": "en curso", "done": "revisado", "failed": "falló", "cancelled": "cancelado"},
 	event:       map[string]string{"detected": "detectado", "persists": "sigue", "resolved": "resuelto", "unchecked": "sin comprobar", "reopened": "reaparece"},
@@ -166,9 +168,10 @@ var english = words{
 	failed:  func(e string) string { return "the latest review did not finish: " + e },
 	none:    "this branch has no finished review yet", noSession: "no reviews for %s: ask for one with «review»",
 	current: "current", unchecked: "not checked by the latest review", resolved: "resolved", noFindings: "this review found no defects.",
-	status:      map[string]string{"new": "new", "persists": "still there", "resolved": "resolved", "unchecked": "not checked"},
-	kind:        map[string]string{"bug": "bug", "risk": "risk", "smell": "smell", "question": "question"},
-	severity:    map[string]string{"high": "high", "medium": "medium", "low": "low"},
+	status:   map[string]string{"new": "new", "persists": "still there", "resolved": "resolved", "unchecked": "not checked"},
+	kind:     map[string]string{"bug": "bug", "risk": "risk", "smell": "smell", "question": "question"},
+	severity: map[string]string{"high": "high", "medium": "medium", "low": "low"},
+	security: "security", preexisting: "already there before the branch",
 	verdict:     map[string]string{"vale": "valid", "descartar": "dismiss", "investigar": "investigate"},
 	stageStatus: map[string]string{"pending": "pending", "running": "running", "done": "reviewed", "failed": "failed", "cancelled": "cancelled"},
 	event:       map[string]string{"detected": "detected", "persists": "persists", "resolved": "resolved", "unchecked": "unchecked", "reopened": "reopened"},

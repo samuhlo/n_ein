@@ -219,7 +219,8 @@ try {
     findings.forEach((item, index) => {
       const probe = item.check?.probe ?? item.probe;
       const shown = probe ? ` · ${probeLabel(probe)}` : "";
-      console.log(`\n${String(index + 1).padStart(2, "0")} ${label[item.status]} · ${item.severity} · ${item.kind} · ${item.title}${shown}`);
+      const marks = `${item.security ? " · seguridad" : ""}${item.preexisting ? " · ya estaba antes de la rama" : ""}`;
+      console.log(`\n${String(index + 1).padStart(2, "0")} ${label[item.status]} · ${item.severity} · ${item.kind}${marks} · ${item.title}${shown}`);
       console.log(`▏ ${item.plain}`);
       if (probe?.reason) console.log(`▏ ${probe.reason}`);
       if (probe?.baseline) console.log(`▏ base ${probe.baseline.sha.slice(0, 12)}: ${probeLabel({ ...probe, ...probe.baseline })} · ${probe.baseline.reason}`);

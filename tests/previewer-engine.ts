@@ -103,6 +103,10 @@ const logBefore = git("log", "--all", "--format=%H %D");
   assert.deepEqual(summary.usage, { input: 11, output: 3, cacheRead: 5, cacheWrite: 0, usd: 0.3, coverage: { messages: 3, tokens: 0, priced: 2 }, source: "catalog-estimate" });
   assert.equal(summary.error, null);
   assert.throws(() => parseReport("sin informe"), /JSON/);
+  // El ejemplo de las instrucciones nombra cada campo de un hallazgo que el motor lee: si falta uno, el revisor no lo manda.
+  const example = readFileSync(join(packageRoot, "previewer/agent/reviewer.md"), "utf8").match(/```json\n([\s\S]*?)\n```/)?.[1] ?? "";
+  for (const field of ["kind", "severity", "security", "preexisting", "title", "plain", "condition", "consequence", "citations", "probe", "verification", "previous"])
+    assert.ok(example.includes(`"${field}":`), `el ejemplo del informe no enseña ${field}`);
 }
 
 const short = headSha.slice(0, 10);
@@ -378,6 +382,34 @@ assert.equal(git("rev-parse", "main"), baseSha);
   const probe = missingHelper.findings.find(item => item.title === "Auxiliar ausente")?.probe;
   assert.equal(probe?.exitCode, 1);
   assert.equal(probe?.reproduced, false, "un módulo ausente no demuestra el fallo del producto");
+}
+
+// --- Seguridad: la marca del revisor llega al hallazgo, y también «ya estaba antes de la rama» ---
+{
+  const marks = new ReviewStore(join(scratch, "marks.db"));
+  const short = git("rev-parse", "HEAD").slice(0, 10);
+  const marked = await review({
+    packageRoot, cwd: repo, store: marks, model: "test/reviewer", log: () => {}, sandbox: injected,
+    runner: async () => ({
+      text: report([
+        { ...finding("Inyección en la búsqueda", [`text.ts@${short}:L2`]), security: true },
+        { ...finding("Lectura sin dueño", [`text.ts@${short}:L1`]), security: true, preexisting: true },
+        { ...finding("Recorte normal", [`text.ts@${short}:L3`]), security: "yes", preexisting: 1 },
+      ]),
+      usage: { input: 0, output: 0, cacheRead: 0, usd: 0 }, error: null,
+    }),
+  });
+  assert.deepEqual(marked.findings.map((item) => [item.title, item.security, item.preexisting]),
+    [["Inyección en la búsqueda", true, false], ["Lectura sin dueño", true, true], ["Recorte normal", false, false]],
+    "solo un true explícito marca; lo demás es un hallazgo corriente de la rama");
+  // Una segunda revisión que lo vuelve a ver conserva el hilo aunque cambie la marca.
+  const again = await review({
+    packageRoot, cwd: repo, store: marks, model: "test/reviewer", log: () => {}, sandbox: injected,
+    runner: async () => ({ text: report([{ ...finding("Inyección en la búsqueda", [`text.ts@${short}:L2`]), previous: "P1", security: true, preexisting: true }]), usage: { input: 0, output: 0, cacheRead: 0, usd: 0 }, error: null }),
+  });
+  const kept = again.findings.find((item) => item.current && item.title === "Inyección en la búsqueda");
+  assert.deepEqual([kept?.thread, kept?.status, kept?.security, kept?.preexisting], [marked.findings[0]?.thread, "persists", true, true]);
+  marks.close();
 }
 
 // --- Modelo del revisor: el de la clase de riesgo, con un respaldo que se declara ---------------
