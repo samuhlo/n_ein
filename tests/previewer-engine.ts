@@ -102,6 +102,10 @@ const logBefore = git("log", "--all", "--format=%H %D");
   assert.equal(summary.text, "final");
   assert.deepEqual(summary.usage, { input: 11, output: 3, cacheRead: 5, cacheWrite: 0, usd: 0.3, coverage: { messages: 3, tokens: 0, priced: 2 }, source: "catalog-estimate" });
   assert.equal(summary.error, null);
+  // Por el puente de Claude el coste llega a cero aunque se hayan gastado tokens: eso no es un precio.
+  const subscription = summarizeEvents([JSON.stringify({ type: "message_end", message: { role: "assistant", content: [{ type: "text", text: "hecho" }], usage: { input: 8, output: 4715, cacheRead: 38148, cacheWrite: 15709, cost: { total: 0 } } } })]);
+  assert.deepEqual([subscription.usage.usd, subscription.usage.coverage], [0, { messages: 1, tokens: 1, priced: 0 }], "sin precio, el consumo se enseña como desconocido en vez de 0,00 $");
+  assert.equal(summarizeEvents([JSON.stringify({ type: "message_end", message: { role: "assistant", content: [], usage: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0, cost: { total: 0 } } } })]).usage.coverage?.priced, 1, "cero tokens sí cuestan cero");
   assert.throws(() => parseReport("sin informe"), /JSON/);
   // El ejemplo de las instrucciones nombra cada campo de un hallazgo que el motor lee: si falta uno, el revisor no lo manda.
   const example = readFileSync(join(packageRoot, "previewer/agent/reviewer.md"), "utf8").match(/```json\n([\s\S]*?)\n```/)?.[1] ?? "";

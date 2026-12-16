@@ -111,7 +111,10 @@ export function summarizeEvents(lines: readonly string[]): AgentResult {
       usage.input += num(message.usage.input);
       usage.output += num(message.usage.output);
       usage.cacheRead += num(message.usage.cacheRead);
-      if (isRecord(message.usage.cost) && typeof message.usage.cost.total === "number" && Number.isFinite(message.usage.cost.total) && message.usage.cost.total >= 0) { usage.usd += message.usage.cost.total; usage.coverage!.priced++; }
+      const total = isRecord(message.usage.cost) ? message.usage.cost.total : null;
+      const spent = num(message.usage.input) + num(message.usage.output) + num(message.usage.cacheRead) + num(message.usage.cacheWrite) > 0;
+      // Un coste cero con tokens gastados es un modelo de suscripción sin precio en el catálogo, no una revisión gratis.
+      if (typeof total === "number" && Number.isFinite(total) && total >= 0 && (total > 0 || !spent)) { usage.usd += total; usage.coverage!.priced++; }
     }
     const parts = Array.isArray(message.content) ? message.content : [];
     const said = parts.flatMap((part) => (isRecord(part) && part.type === "text" && typeof part.text === "string" ? [part.text] : [])).join("\n");
