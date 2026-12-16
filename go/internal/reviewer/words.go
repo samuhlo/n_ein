@@ -40,7 +40,7 @@ type words struct {
 	dismissedNoPick, resolvedNoPick, chooseVerdict       string
 	reasonSaved, reasonDraft, noCitation, citationOut    string
 	noMarks, stageNotDone, filter                        string
-	noResults, loading                                   string
+	noResults, loading, moreLines                        string
 	phrase, nothingPicked, keysConfirm, cancelled        string
 	noOrigin, noAgent                                    string
 	phraseChain, copied, busy, elsewhere, gone           func(string) string
@@ -91,15 +91,17 @@ var spanish = words{
 	historical: "Evidencia histórica · valora y selecciona en el balance actual", readOnly: "evidencia histórica: esc vuelve al balance para decidir",
 	keys: [4]string{
 		"tab vistas · j/k mover · enter abrir · / filtrar · ? ayuda · q salir",
-		"1/2/3 valorar · espacio enviar · m motivo · c cita · a aplicar · ? ayuda",
+		"j/k mover · 1/2/3 valorar · espacio enviar · m motivo · c cita · a aplicar · ? ayuda",
 		"enter abrir · n/N marcas · ]/[ archivos · ctrl+o volver · ? ayuda",
 		"enter ver tramo · esc balance · ? ayuda · q salir",
 	},
 	keysInput: "enter guardar · esc cancelar", keysHelp: "esc cerrar",
 	help: []string{
 		"tab · shift+tab    cambiar de vista",
-		"j/k · g/G          mover · ir a los extremos",
+		"j/k · g/G          mover · ir a los extremos (j y k enseñan antes lo que queda de un elemento alto)",
 		"ctrl+d · ctrl+u    media página",
+		"rueda · mayús+↑/↓  desplazar la página; el cursor sigue a lo que se ve",
+		"clic               enfocar un elemento o abrir una vista (seleccionar texto: mayús y arrastrar)",
 		"/ · f              filtrar la vista (esc limpia)",
 		"enter              abrir: detalle, archivo, tramo, el hallazgo de una marca",
 		"1 · 2 · 3          vale · descartar · investigar",
@@ -120,7 +122,7 @@ var spanish = words{
 	chooseVerdict: "motivo guardado para cuando valores: 1 vale · 2 descartar · 3 investigar",
 	reasonSaved:   "motivo guardado", reasonDraft: "motivo", noCitation: "este hallazgo no cita líneas",
 	citationOut: "la cita cae fuera de este diff", noMarks: "no hay marcas en el diff", stageNotDone: "este tramo no tiene una revisión terminada",
-	filter: "filtro", noResults: "sin resultados", loading: "cargando la revisión…",
+	filter: "filtro", noResults: "sin resultados", loading: "cargando la revisión…", moreLines: "líneas más · rueda o ctrl+d/ctrl+u",
 	phrase:        "aplica la revisión",
 	phraseChain:   func(name string) string { return "aplica la revisión de la cadena " + name },
 	nothingPicked: "no hay nada marcado: espacio marca lo que quieras corregir",
@@ -190,15 +192,17 @@ var english = words{
 	historical: "Historical evidence · rate and select in the current balance", readOnly: "historical evidence: esc returns to the balance to decide",
 	keys: [4]string{
 		"tab views · j/k move · enter open · / filter · ? help · q quit",
-		"1/2/3 rate · space send · m reason · c citation · a apply · ? help",
+		"j/k move · 1/2/3 rate · space send · m reason · c citation · a apply · ? help",
 		"enter open · n/N marks · ]/[ files · ctrl+o back · ? help",
 		"enter view stage · esc balance · ? help · q quit",
 	},
 	keysInput: "enter save · esc cancel", keysHelp: "esc close",
 	help: []string{
 		"tab · shift+tab    switch view",
-		"j/k · g/G          move · jump to the ends",
+		"j/k · g/G          move · jump to the ends (j and k first show the rest of a tall item)",
 		"ctrl+d · ctrl+u    half page",
+		"wheel · shift+↑/↓  scroll the page; the cursor follows what is in sight",
+		"click              focus an item or open a view (to select text: shift and drag)",
 		"/ · f              filter the view (esc clears)",
 		"enter              open: detail, file, stage, the finding behind a mark",
 		"1 · 2 · 3          valid · dismiss · investigate",
@@ -219,7 +223,7 @@ var english = words{
 	chooseVerdict: "reason kept until you rate: 1 valid · 2 dismiss · 3 investigate",
 	reasonSaved:   "reason saved", reasonDraft: "reason", noCitation: "this finding cites no lines",
 	citationOut: "the citation falls outside this diff", noMarks: "no marks in the diff", stageNotDone: "this stage has no finished review",
-	filter: "filter", noResults: "no results", loading: "loading the review…",
+	filter: "filter", noResults: "no results", loading: "loading the review…", moreLines: "more lines · wheel or ctrl+d/ctrl+u",
 	phrase:        "apply the review",
 	phraseChain:   func(name string) string { return "apply the review of chain " + name },
 	nothingPicked: "nothing is marked: space marks what you want fixed",

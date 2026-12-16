@@ -16,6 +16,7 @@ import (
 	"unicode/utf8"
 
 	tea "charm.land/bubbletea/v2"
+	"github.com/charmbracelet/x/ansi"
 
 	"n_ein/internal/brand"
 	"n_ein/internal/termtext"
@@ -26,6 +27,8 @@ const (
 	reasonLimit = 500
 	maxWidth    = 160
 	textWidth   = 100
+	// Lo que desplaza un paso de rueda, como en `nein tui`.
+	wheelLines = 3
 )
 
 type input struct {
@@ -89,6 +92,8 @@ type Model struct {
 	job          *reviewJob
 	progress     *Progress
 	now          func() time.Time
+	// noMouse deja el ratón a la terminal: la rueda no desplaza, pero se selecciona texto sin más.
+	noMouse bool
 }
 
 // Applier entrega la selección al agente que pidió la revisión; nil fuera de Herdr.
@@ -219,6 +224,10 @@ func (m Model) page(tab int) page {
 	case tabChain:
 		built = m.chainPage(width)
 	}
+	// Las líneas en blanco del final no son texto por leer: sin ellas el desplazamiento acaba en la última línea.
+	for len(built.lines) > 0 && built.lines[len(built.lines)-1] == "" {
+		built.lines = built.lines[:len(built.lines)-1]
+	}
 	m.cache.entries[tab] = cachedPage{gen: m.gen, width: width, page: built}
 	return built
 }
@@ -251,28 +260,102 @@ func (m Model) currentFinding() (Finding, bool) {
 	return m.view.Findings[it.finding], true
 }
 
-// ensureVisible ajusta el desplazamiento solo si el elemento enfocado ha salido de la ventana:
-// así se puede leer un hallazgo más alto que la pantalla con ctrl+d.
+func (m Model) maxScroll() int {
+	return max(0, len(m.page(m.tab).lines)-m.room())
+}
+
+// ensureVisible trae a la ventana el elemento enfocado. Uno que cabe se enseña entero; uno más
+// alto que la ventana solo se trae si no se ve nada de él, para poder leerlo por dentro.
 func (m *Model) ensureVisible() {
 	pg := m.page(m.tab)
-	room := m.room()
+	room, top := m.room(), m.scroll[m.tab]
 	if len(pg.items) == 0 {
 		m.cursor[m.tab] = 0
 	} else {
 		m.cursor[m.tab] = max(0, min(m.cursor[m.tab], len(pg.items)-1))
 		it := pg.items[m.cursor[m.tab]]
-		top := m.scroll[m.tab]
-		if it.line >= top+room || it.line+max(1, it.height) <= top {
-			if it.line < top {
+		bottom := it.line + max(1, it.height)
+		switch {
+		case bottom-it.line > room:
+			if it.line >= top+room || bottom <= top {
 				top = it.line
-			} else {
-				top = it.line + min(max(1, it.height), room) - room
 			}
+		case it.line < top:
+			top = it.line
+		case bottom > top+room:
+			top = bottom - room
 		}
-		m.scroll[m.tab] = top
 	}
-	m.scroll[m.tab] = max(0, min(m.scroll[m.tab], len(pg.lines)-room))
-	m.scroll[m.tab] = max(0, m.scroll[m.tab])
+	m.scroll[m.tab] = max(0, min(top, m.maxScroll()))
+}
+
+// scrollBy desplaza la página sin pasar de sus extremos. Si el elemento enfocado sale de la
+// ventana, el cursor pasa al primero que se ve en el sentido del desplazamiento.
+func (m *Model) scrollBy(lines int) {
+	pg := m.page(m.tab)
+	room := m.room()
+	top := max(0, min(m.scroll[m.tab]+lines, m.maxScroll()))
+	m.scroll[m.tab] = top
+	seen := func(it item) bool { return it.line < top+room && it.line+max(1, it.height) > top }
+	// BLINDAJE -> Las teclas valoran y marcan el elemento enfocado: no puede quedar fuera de lo que se ve.
+	if it, ok := m.current(); !ok || seen(it) {
+		return
+	}
+	first, last := -1, -1
+	for index, it := range pg.items {
+		if seen(it) {
+			if first < 0 {
+				first = index
+			}
+			last = index
+		}
+	}
+	switch {
+	case first < 0:
+	case lines > 0:
+		// Bajando se prefiere el primero que empieza dentro de la ventana al que asoma cortado por arriba.
+		if pg.items[first].line < top && first < last {
+			first++
+		}
+		m.cursor[m.tab] = first
+	default:
+		if it := pg.items[last]; it.line+max(1, it.height) > top+room && first < last {
+			last--
+		}
+		m.cursor[m.tab] = last
+	}
+}
+
+// inside desplaza media ventana lo que el cursor no alcanza y dice si lo hizo: el resto de un
+// elemento que no se ve entero, y lo que la página tiene antes del primero y tras el último.
+func (m *Model) inside(down bool) bool {
+	pg := m.page(m.tab)
+	room, top := m.room(), m.scroll[m.tab]
+	half := max(1, room/2)
+	it, ok := m.current()
+	if !ok {
+		if down {
+			m.scrollBy(half)
+		} else {
+			m.scrollBy(-half)
+		}
+		return true
+	}
+	bottom := it.line + max(1, it.height)
+	last := m.cursor[m.tab] == len(pg.items)-1
+	switch {
+	case down && bottom > top+room:
+		m.scroll[m.tab] = min(top+half, bottom-room)
+	case down && last && top < m.maxScroll():
+		m.scroll[m.tab] = min(top+half, m.maxScroll())
+	case !down && it.line < top:
+		m.scroll[m.tab] = max(it.line, top-half)
+	case !down && m.cursor[m.tab] == 0 && top > 0:
+		m.scroll[m.tab] = max(0, top-half)
+	default:
+		return false
+	}
+	return true
 }
 
 func (m *Model) focus(key string) bool {
@@ -335,31 +418,31 @@ func (m *Model) applyView(view View, keep bool) {
 	m.ensureVisible()
 }
 
+// move pasa al elemento siguiente o anterior, después de enseñar lo que quedaba por ver en ese
+// sentido: con j y k solos se recorre la página entera.
 func (m *Model) move(delta int) {
+	if m.inside(delta > 0) {
+		return
+	}
+	before := m.cursor[m.tab]
 	m.cursor[m.tab] += delta
 	m.ensureVisible()
+	// Al llegar a un elemento más alto que la ventana se empieza por su primera línea.
+	if it, ok := m.current(); ok && m.cursor[m.tab] != before && it.height > m.room() {
+		m.scroll[m.tab] = min(it.line, m.maxScroll())
+	}
 }
 
 // halfPage baja (o sube) media pantalla: dentro de un elemento alto desplaza, si no salta de elemento.
 func (m *Model) halfPage(down bool) {
+	if m.inside(down) {
+		return
+	}
 	pg := m.page(m.tab)
-	it, ok := m.current()
-	if !ok {
-		return
-	}
-	room := m.room()
-	half := max(1, room/2)
-	top := m.scroll[m.tab]
-	if down && it.line+it.height > top+room {
-		m.scroll[m.tab] = min(top+half, it.line+it.height-room)
-		return
-	}
-	if !down && top > it.line {
-		m.scroll[m.tab] = max(it.line, top-half)
-		return
-	}
+	it, _ := m.current()
+	half := max(1, m.room()/2)
 	index := m.cursor[m.tab]
-	for index >= 0 && index < len(pg.items) {
+	for {
 		next := index + 1
 		if !down {
 			next = index - 1
@@ -374,6 +457,43 @@ func (m *Model) halfPage(down bool) {
 	}
 	m.cursor[m.tab] = index
 	m.ensureVisible()
+}
+
+// modal dice si hay una pregunta, un texto a medias o la ayuda delante: el ratón no los contesta.
+func (m Model) modal() bool {
+	return !m.loaded || m.input != nil || m.reviewAsk || m.confirm != "" || m.searching || m.help
+}
+
+// click enfoca el elemento de la línea pulsada, o abre la vista pulsada en la tira de vistas.
+func (m *Model) click(x, y int) {
+	header := len(m.headerLines(m.total()))
+	if y == header-tabStripFromEnd {
+		at := 2
+		for _, tab := range m.tabs() {
+			width := ansi.StringWidth(m.tabLabel(tab))
+			if x >= at && x < at+width {
+				if tab != m.tab {
+					m.tab = tab
+					m.filter, m.searching = "", false
+					m.invalidate()
+					m.ensureVisible()
+				}
+				return
+			}
+			at += width + len(tabGap)
+		}
+		return
+	}
+	line := y - header + m.scroll[m.tab]
+	if y < header || y >= header+m.room() {
+		return
+	}
+	for index, it := range m.page(m.tab).items {
+		if line >= it.line && line < it.line+max(1, it.height) {
+			m.cursor[m.tab] = index
+			return
+		}
+	}
 }
 
 func (m *Model) switchTab(delta int) {
@@ -538,6 +658,22 @@ func (m Model) Update(message tea.Msg) (tea.Model, tea.Cmd) {
 			m.input.text = limitRunes(m.input.text+strings.ReplaceAll(termtext.Clean(msg.Content), "\n", " "), reasonLimit)
 		}
 		return m, nil
+	case tea.MouseWheelMsg:
+		if m.modal() {
+			return m, nil
+		}
+		switch msg.Button {
+		case tea.MouseWheelUp:
+			m.scrollBy(-wheelLines)
+		case tea.MouseWheelDown:
+			m.scrollBy(wheelLines)
+		}
+		return m, nil
+	case tea.MouseClickMsg:
+		if msg.Button == tea.MouseLeft && !m.modal() {
+			m.click(msg.X, msg.Y)
+		}
+		return m, nil
 	case tea.KeyPressMsg:
 		return m.key(msg)
 	}
@@ -647,7 +783,12 @@ func (m Model) key(key tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 		m.ensureVisible()
 	case "G", "shift+g", "end":
 		m.cursor[m.tab] = len(m.page(m.tab).items) - 1
+		m.scroll[m.tab] = m.maxScroll()
 		m.ensureVisible()
+	case "shift+down", "alt+down":
+		m.scrollBy(wheelLines)
+	case "shift+up", "alt+up":
+		m.scrollBy(-wheelLines)
 	case "ctrl+d", "pgdown":
 		m.halfPage(true)
 	case "ctrl+u", "pgup":
@@ -987,6 +1128,9 @@ func (m Model) applySelection() (tea.Model, tea.Cmd) {
 func (m Model) View() tea.View {
 	view := tea.NewView(m.screen())
 	view.AltScreen = true
+	if !m.noMouse {
+		view.MouseMode = tea.MouseModeCellMotion
+	}
 	if m.p.Color {
 		view.BackgroundColor = color.RGBA{R: 0x0B, G: 0x0B, B: 0x0B, A: 0xFF}
 	}

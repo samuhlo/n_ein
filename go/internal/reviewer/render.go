@@ -99,6 +99,13 @@ func (b *builder) end(index int) {
 	b.items[index].height = len(b.lines) - b.items[index].line
 }
 
+// close cierra un elemento que puede haber quedado sin líneas: entonces no existe.
+func (b *builder) close(index int) {
+	if b.end(index); b.items[index].height == 0 {
+		b.items = b.items[:index]
+	}
+}
+
 func newItem(key string) item {
 	return item{key: key, finding: -1, file: -1, row: -1, step: -1, stage: -1}
 }
@@ -181,8 +188,13 @@ func (m Model) tourPage(width int) page {
 		}
 		b.end(at)
 	}
+	if m.filter != "" && len(b.items) == 0 {
+		b.blank()
+		b.add(m.p.Fg(brand.Faint, m.w.noResults))
+	}
 	if len(run.Screenshots) > 0 {
 		b.blank()
+		at := b.start(newItem("shots"))
 		b.add(m.p.Fg(brand.Muted, fmt.Sprintf("%s · %d", m.w.screenshots, len(run.Screenshots))))
 		for _, shot := range run.Screenshots {
 			b.wrapped(shot.Caption+" · "+shot.Source, "   ", brand.Concrete)
@@ -195,10 +207,7 @@ func (m Model) tourPage(width int) page {
 				b.wrapped(m.w.shotMissing, "   ", brand.Yellow)
 			}
 		}
-	}
-	if m.filter != "" && len(b.items) == 0 {
-		b.blank()
-		b.add(m.p.Fg(brand.Faint, m.w.noResults))
+		b.end(at)
 	}
 	return b.page
 }
@@ -405,6 +414,8 @@ func (m Model) findingsPage(width int) page {
 	if m.filter != "" && len(b.items) == 0 {
 		b.add(p.Fg(brand.Faint, w.noResults))
 	}
+	// Lo que sigue a los hallazgos es un elemento más: el cursor llega a él y la página se recorre entera.
+	at := b.start(newItem("notes"))
 	for _, gap := range view.Run.Gaps {
 		b.wrapped("· "+w.gap+": "+gap, "", brand.Muted)
 	}
@@ -417,6 +428,7 @@ func (m Model) findingsPage(width int) page {
 			b.wrapped(rejected, "   ", brand.Faint)
 		}
 	}
+	b.close(at)
 	return b.page
 }
 
@@ -536,6 +548,23 @@ func (m Model) tabs() []int {
 	return tabs
 }
 
+// La tira de vistas es la cuarta línea de la cabecera contando desde abajo; el clic la busca ahí.
+const (
+	tabGap          = "   "
+	tabStripFromEnd = 4
+)
+
+func (m Model) tabLabel(tab int) string {
+	label := m.w.tabs[tab]
+	switch tab {
+	case tabFindings:
+		label += fmt.Sprintf(" %d", len(m.view.Findings))
+	case tabChanges:
+		label += fmt.Sprintf(" %d", len(m.view.Files))
+	}
+	return label
+}
+
 func (m Model) headerLines(total int) []string {
 	p, w, view := m.p, m.w, m.view
 	name := view.Session.Branch
@@ -587,20 +616,14 @@ func (m Model) headerLines(total int) []string {
 	}
 	var strip []string
 	for _, tab := range m.tabs() {
-		label := w.tabs[tab]
-		switch tab {
-		case tabFindings:
-			label += fmt.Sprintf(" %d", len(view.Findings))
-		case tabChanges:
-			label += fmt.Sprintf(" %d", len(view.Files))
-		}
+		label := m.tabLabel(tab)
 		if tab == m.tab {
 			strip = append(strip, p.Bold(p.Fg(brand.Concrete, label)))
 		} else {
 			strip = append(strip, p.Fg(brand.Faint, label))
 		}
 	}
-	lines = append(lines, "", "  "+strings.Join(strip, "   "), "")
+	lines = append(lines, "", "  "+strings.Join(strip, tabGap), "")
 	titles := [4]string{w.tour, w.findings, w.changes, w.chain}
 	lines = append(lines, "  "+p.Heading(m.tab+1, titles[m.tab]), "")
 	return lines
@@ -645,7 +668,27 @@ func (m Model) footerLines(total int) []string {
 	case m.help:
 		keys = w.keysHelp
 	}
-	return []string{"", "  " + ansi.Truncate(status, total-2, "…"), "  " + p.Fg(brand.Faint, ansi.Truncate(keys, total-2, "…"))}
+	return []string{m.hiddenLine(), "  " + ansi.Truncate(status, total-2, "…"), "  " + p.Fg(brand.Faint, ansi.Truncate(keys, total-2, "…"))}
+}
+
+// hiddenLine dice cuántas líneas de la página quedan por encima y por debajo de la ventana.
+func (m Model) hiddenLine() string {
+	if !m.loaded || m.help {
+		return ""
+	}
+	up := m.scroll[m.tab]
+	down := len(m.page(m.tab).lines) - up - m.room()
+	var parts []string
+	if up > 0 {
+		parts = append(parts, fmt.Sprintf("↑ %d", up))
+	}
+	if down > 0 {
+		parts = append(parts, fmt.Sprintf("↓ %d", down))
+	}
+	if len(parts) == 0 {
+		return ""
+	}
+	return "  " + m.p.Fg(brand.Faint, strings.Join(parts, " · ")+" "+m.w.moreLines)
 }
 
 // screen compone cabecera, la ventana de la página y el pie, rellenando el alto.
