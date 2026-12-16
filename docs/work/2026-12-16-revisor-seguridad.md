@@ -3,7 +3,7 @@
 Estado: activo · Rama: feat/revisor-seguridad · Tests: ./scripts/check.sh (bun + go test)
 Autorización: implementación pedida el 16 de diciembre («Necesito que le heches un ojo a como esta, y ademas, que siempre revise los cambios con el mejor modelo si pido una revision»), con commits en esta rama. Las cuatro decisiones de abajo las eligió Samu por el selector, incluido el banco con revisiones reales (gasta cuota). Publicar, fusionar y hacer push no se han pedido.
 Objetivo: la TUI de p_reviewer se recorre con la rueda y las teclas hasta el final de cada vista; cada revisión usa el modelo de la clase `riesgo` y dice con cuál revisó; el revisor busca vulnerabilidades y fallos típicos de código y los enseña como seguridad, con un banco que lo demuestra.
-Siguiente: T2, el modelo de `riesgo` en el revisor.
+Siguiente: T3, la pasada de seguridad.
 
 ## Pedidos
 
@@ -16,7 +16,7 @@ Costuras de test: `go test ./internal/reviewer` (teclas, rueda y pantalla pintad
 ## Decisiones
 
 - **Modelo: el de la clase `riesgo`** de la tabla de modelos (hoy `claude-bridge/claude-fable-5-2` alto). Sustituye la decisión del 21 de octubre (Sol 6.1 fijo) y la nota del 11 de diciembre que lo conservaba. Elegida frente a Fable 5.2 fijo y a Sol 6.2 con esfuerzo máximo.
-- **Sin el modelo elegido, revisa con Sol 6.2 y lo dice.** Solo se detecta antes de empezar (puente sin instalar, Claude gestionado ausente); la revisión nombra el modelo usado y el motivo. Un fallo a mitad sigue siendo una revisión fallida. Elegida frente a fallar sin revisar.
+- **Sin el modelo elegido, revisa con Sol 6.2 y lo dice.** «Sin él» es que falte el puente o el Claude gestionado, o que el modelo falle antes de completar su primer mensaje (sin sesión, sin cuota, petición rechazada); la revisión nombra el modelo usado y el motivo. Un fallo con la revisión ya empezada sigue siendo una revisión fallida. Un modelo pedido a mano (el banco) no se sustituye. Elegida frente a fallar sin revisar.
 - **Vulnerabilidades: las de la rama y las del código que toca.** Las que ya estaban en las funciones y archivos tocados se reportan marcadas como anteriores a la rama. Elegida frente a «solo lo que introduce la rama». La regla de no culpar a la rama de fallos heredados sigue valiendo para lo que no es seguridad.
 - **Evidencia: banco pequeño con revisiones reales** (inyección, permiso que falta, ruta que se escapa, secreto en un log, XSS y un caso limpio) con el modelo elegido.
 - El ratón sigue la decisión de `nein tui` del 14 de diciembre: la interfaz pide rueda y clic, seleccionar texto pide `mayús`, y `N_EIN_TUI_MOUSE=0` lo devuelve a la terminal.
@@ -25,7 +25,7 @@ Costuras de test: `go test ./internal/reviewer` (teclas, rueda y pantalla pintad
 ## Tareas
 
 - [x] T1 · Desplazamiento de la TUI — `go test ./internal/reviewer` (rojo antes: 8 casos de `scroll_test.go`) y en vivo en una pestaña de Herdr con una copia de la revisión de miolo: `j j` enseña entero el hallazgo 03 que salía cortado, la rueda (eventos SGR enviados al panel) sube y baja, y el pie dice «↓ 4 líneas más».
-- [ ] T2 · Modelo de `riesgo` en el revisor — el motor lo lee de la tabla, el runner carga el puente de Claude con las sondas aisladas, respaldo a Sol 6.2 con aviso visible y el modelo en la cabecera. Blocked by: none.
+- [x] T2 · Modelo de `riesgo` en el revisor — `bun run tests/previewer-engine.ts` y `previewer-store.ts` (rojo antes), `go test ./internal/reviewer`, y tres revisiones reales desde el checkout: Fable 5.2 por el puente encontró y reprodujo el fallo sembrado (48 s, guardada con `claude-bridge/claude-fable-5-2`); con el Claude del canal dev sin sesión revisó Sol 6.2 y lo dijo; y un `touch` desde el bash del revisor por el puente no pudo escribir en el hogar ni en el repositorio original, sí en la copia.
 - [ ] T3 · Pasada de seguridad — instrucciones del revisor, clase de hallazgo «seguridad» y marca «ya estaba» en motor, vista, traspaso y TUI. Blocked by: none.
 - [ ] T4 · Banco de seguridad — seis casos sembrados y su medición con revisiones reales, resultado en `evals/results`. Blocked by: T2, T3.
 - [ ] T5 · Decisiones, guía y revisión del encargo — `01-decisiones.md`, `guia.md`, skill `previewer`, y `review` del cambio antes de cerrar. Blocked by: T1, T2, T3, T4.
@@ -34,4 +34,6 @@ Costuras de test: `go test ./internal/reviewer` (teclas, rueda y pantalla pintad
 
 - 16 de diciembre · Petición original: «Estoy teniendo un problema con el revisor ( el previewer ) el cual me abre en otra pantalla de herdr, pero no me deja hacer scroll ni moverme por el. Necesito que le heches un ojo a como esta, y ademas, que siempre revise los cambios con el mejor modelo si pido una revision. Esto deberia ser una especie de coderabit por decirlo de alguna forma, si no detecta fallos de seguridad, fallos tipicos de codigo y cagadas que puedan crear vulnerabilidades no sirve de nada.»
 - 16 de diciembre · Respuestas del selector: «El de tu clase «riesgo»», «Revisa con Sol 6.2 y lo dice», «Las de la rama y las del código que toca», «Banco pequeño con revisiones reales».
+- T2 · «No arranca» se decide también en marcha, no solo antes de empezar: en la primera revisión real el Claude del canal dev tenía la sesión caducada, que es justo el caso elegido en el selector («Claude sin sesión»). Cuenta como tal un error antes del primer mensaje completo del modelo. La decisión de arriba se reescribe con eso.
+- T2 · Riesgo observado: las salvaguardas de Claude rechazaron dos mensajes de prueba con vocabulario de ataque (`[cyber]`). En el primer mensaje eso activa el respaldo; a mitad de revisión la haría fallar. Se vigila en el banco de T4.
 - La rama sale de `main`: `feat/tui-navegacion` (cadena de `nein tui`, sin fusionar) no toca el revisor.

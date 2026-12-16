@@ -50,6 +50,8 @@ export type FileView = { path: string; added: number; removed: number; marks: nu
 export type ShotView = { name: string; caption: string; command: string; source: string; path: string; exists: boolean };
 export type RunView = {
   id: string; baseSha: string; headSha: string; summary: string; spec: Spec | null; tour: TourStep[];
+  /** El modelo que revisó; `fallback`, el que se pidió y por qué no pudo. */
+  model: string; thinking: string; fallback: { requested: string; reason: string } | null;
   gaps: string[]; skipped: string[]; rejected: string[]; screenshots: ShotView[];
 };
 export type ChainPart = {
@@ -201,6 +203,7 @@ export function buildView(store: ReviewStore, sessionId: string, options: ViewOp
       session: { id: session.id, repo: session.repo, name: basename(session.repo), branch: session.branch, prUrl: session.prUrl },
       run: run ? {
         id: run.id, baseSha: run.baseSha, headSha: run.headSha, summary: run.summary, spec: run.spec, tour: run.tour,
+        model: run.model, thinking: run.thinking, fallback: run.fallback,
         gaps: run.gaps, skipped: run.skipped, rejected: run.rejected,
         screenshots: run.screenshots.map((shot) => {
           const path = join(runDirOf(options.packageRoot, run.id), "screenshots", shot.name);

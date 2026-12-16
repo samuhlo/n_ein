@@ -219,7 +219,7 @@ Samu pidió actualizar el modelo de `nein/auto` («ya salio hasta 6.2 sol, creo 
 - **Ordinario, riesgo y abierto pasan a `openai-codex/gpt-6.2-sol`**, con el mismo esfuerzo que tenían (medium, high, high). Es el sucesor de Sol al mismo precio y Pi 1.7.0 ya lo usa como modelo por defecto de Codex. Mecánico sigue en `gpt-6-luna`: el catálogo no trae una Luna posterior.
 - **Sin banco propio.** El reparto por clases sigue saliendo del [banco del 5 de octubre](../evals/results/2026-10-05-modelos-de-trabajo.md), medido con Sol 6; que Sol 6.2 rinda igual o mejor en esos encargos es una suposición, comprobada solo con un turno real que respondió.
 - **`nein/auto` sigue declarando 272K de contexto**, aunque Sol 6.2 admite 500K: Luna tiene 272K y por encima de esa cifra el precio de Sol se duplica.
-- El revisor conserva su modelo fijo (`gpt-6.1-sol`), que es con el que se calibró.
+- El revisor conserva su modelo fijo (`gpt-6.1-sol`), que es con el que se calibró. Sustituido el 16 de diciembre: [revisa el modelo de la clase de riesgo](#el-revisor-usa-el-mejor-modelo-y-se-deja-recorrer-16-de-diciembre).
 - Los ajustes guardados en `models.json` siguen mandando sobre el paquete: una instalación que fijó sus clases no cambia sola.
 - **El `/modelo` de `nein tui` pasa a ser el panel de modelos entero.** El anterior eran dos listas que solo cambiaban el modelo de la sesión; la tabla de `nein/auto` no se podía tocar sin salir a la TUI de Pi, porque su panel no cruza por RPC. Ahora es la misma tabla que `/nein:models` más la fila de la sesión, y nada se aplica ni se escribe hasta guardar.
 - **Go escribe `models.json` directamente**, con las reglas de `pi-package/models.ts`, en vez de pedírselo a Pi con un comando. El launcher ya lo leía en Go; así guardar no depende de que el motor siga vivo ni hay que esperar un aviso para saber si se guardó. El precio son dos escritores del mismo fichero: un ejemplo compartido por los tests de los dos lados (`tests/fixtures/models-settings.json`) fija el formato, y Go conserva los usos y las claves que no conoce.
@@ -237,6 +237,17 @@ Samu, tras usar la 0.11.0-alpha.1: «todo lo de intent (que deberia saltar mas a
 - **Dentro de un encargo ya autorizado** pregunta solo lo que bloquea la primera escritura y sigue con las respuestas, sin pedir otro permiso.
 - Comprobado con el modelo real en `nein tui`, no con un banco: si pregunta de más o de menos en encargos reales, se ajusta el texto de `flow.md` y de la skill.
 - **Ajuste del mismo día: cualquier decisión pendiente va por el selector.** En la primera sesión real con la 0.11.0-alpha.3 (un modelo de Claude por el puente), el agente investigó, dio su plan y cerró con «Lo que necesito que decidas» como cinco puntos en texto («sigue sin sacar las preguntas de intent»). El texto solo pedía el selector antes de construir. Ahora es una regla general de `flow.md`: lo que el usuario tenga que elegir o contestar para seguir, también al final de una investigación o de una propuesta, se pregunta en ese mismo turno por el selector, y la descripción de `nein_ask` lo repite.
+
+### El revisor usa el mejor modelo y se deja recorrer (16 de diciembre)
+
+Samu no podía leer una revisión en su pestaña de Herdr («no me deja hacer scroll ni moverme por el») y pidió «que siempre revise los cambios con el mejor modelo si pido una revision». Eligió por el selector entre las opciones de cada decisión:
+
+- **Revisa el modelo de la clase `riesgo`** de la tabla de modelos, con su esfuerzo. Sustituye al Sol 6.1 fijo del 21 de octubre, que se conservó el 11 de diciembre por estar calibrado. Descartados: fijar Fable 5.2 en el código y quedarse en Sol 6.2 con más esfuerzo. Un modelo pedido a mano (el banco) no sigue la tabla.
+- **Si ese modelo no arranca, revisa Sol 6.2 y lo dice** (`openai-codex/gpt-6.2-sol`, esfuerzo alto). «No arranca» es que falte el puente o el Claude gestionado, o que el modelo falle antes de completar su primer mensaje: sin sesión, sin cuota o con la petición rechazada. La revisión guarda cuál se pidió y por qué, y lo enseñan la cabecera de la TUI y la salida de `review`. Un fallo con la revisión ya empezada sigue siendo una revisión fallida. Descartado: fallar sin revisar.
+- **Un modelo de Claude llega por el puente** (`pi-claude-bridge`), el mismo que usa Pi. El revisor solo lo carga para esos modelos y solo lee su configuración: si `claude-bridge.json` no apunta al envoltorio de n_ein no lo usa, porque el puente abriría su propio Claude con las claves de pago del entorno. Claude Code no trae herramientas propias ni lee `CLAUDE.md` o `.claude/settings.json` de la copia; las herramientas son las de Pi, con el mismo aislamiento del sistema para las sondas (comprobado con una revisión real: el hogar y el repositorio original no se pueden escribir, la copia sí).
+- **La TUI pide el ratón**, como `nein tui` desde el 14 de diciembre: la rueda y el clic son suyos, seleccionar texto pide `mayús` y `N_EIN_TUI_MOUSE=0` lo devuelve a la terminal. `j` y `k` recorren la página entera, también lo que no es un hallazgo.
+
+Detalle en la [guía](guia.md) y en su encargo (`docs/work/`, rama `feat/revisor-seguridad`).
 
 ## Recomendaciones de diseño, revisables
 

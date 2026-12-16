@@ -62,11 +62,20 @@ type Shot struct {
 	Exists  bool   `json:"exists"`
 }
 
+// Fallback dice qué modelo se pidió y por qué no pudo revisar.
+type Fallback struct {
+	Requested string `json:"requested"`
+	Reason    string `json:"reason"`
+}
+
 type Run struct {
 	ID          string     `json:"id"`
 	BaseSHA     string     `json:"baseSha"`
 	HeadSHA     string     `json:"headSha"`
 	Summary     string     `json:"summary"`
+	Model       string     `json:"model"`
+	Thinking    string     `json:"thinking"`
+	Fallback    *Fallback  `json:"fallback"`
 	Spec        *Spec      `json:"spec"`
 	Tour        []TourStep `json:"tour"`
 	Gaps        []string   `json:"gaps"`

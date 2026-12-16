@@ -554,6 +554,14 @@ const (
 	tabStripFromEnd = 4
 )
 
+// modelName quita el proveedor: en la cabecera basta con el nombre del modelo.
+func modelName(id string) string {
+	if at := strings.LastIndex(id, "/"); at >= 0 {
+		return id[at+1:]
+	}
+	return id
+}
+
 func (m Model) tabLabel(tab int) string {
 	label := m.w.tabs[tab]
 	switch tab {
@@ -578,12 +586,22 @@ func (m Model) headerLines(total int) []string {
 	var meta []string
 	if run := view.Run; run != nil {
 		meta = append(meta, "head "+short(run.HeadSHA), "base "+short(run.BaseSHA))
+		if run.Model != "" {
+			meta = append(meta, strings.TrimSpace(modelName(run.Model)+" "+run.Thinking))
+		}
 	}
 	meta = append(meta, w.reviews(view.Runs.Count), view.Runs.Usage)
 	if view.Session.PRURL != nil {
 		meta = append(meta, m.link(*view.Session.PRURL, "PR"))
 	}
 	lines = append(lines, "  "+p.Fg(brand.Muted, strings.Join(meta, " · ")))
+	if run := view.Run; run != nil && run.Fallback != nil {
+		note := w.modelFallback(modelName(run.Model), run.Fallback.Requested, run.Fallback.Reason)
+		// Entera aunque ocupe dos líneas: el motivo es lo que dice cómo recuperar el modelo elegido.
+		for _, line := range strings.Split(ansi.Wrap(note, max(10, min(total-2, textWidth)), ""), "\n") {
+			lines = append(lines, "  "+p.Fg(brand.Yellow, line))
+		}
+	}
 	if view.Historical {
 		label := ""
 		if view.ReviewLabel != nil {

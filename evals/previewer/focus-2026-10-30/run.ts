@@ -7,9 +7,12 @@ import { homedir } from "node:os";
 import { join, resolve } from "node:path";
 import { createHash } from "node:crypto";
 import { materialize, type Case } from "../bench.ts";
-import { review, REVIEWER } from "../../../previewer/src/engine.ts";
+import { review } from "../../../previewer/src/engine.ts";
 import { piRunner } from "../../../previewer/src/runner.ts";
 import { ReviewStore } from "../../../previewer/src/store.ts";
+
+// El modelo con el que se midió este banco. El revisor ya no lo trae fijo: sigue la clase de riesgo.
+const REVIEWER = { model: "openai-codex/gpt-6.1-sol", thinking: "high" };
 const root = resolve(import.meta.dir, "../../.."),
   output = join(root, ".n_ein/focus-20261030");
 mkdirSync(output, { recursive: true });
@@ -90,6 +93,7 @@ for (let i = 0; i < cases.length; i++) {
         base: "main",
         head: "change",
         store,
+        ...REVIEWER,
         signal: stop.signal,
         timeoutMs: 300000,
         runner: (r) =>

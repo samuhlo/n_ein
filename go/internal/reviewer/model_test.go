@@ -258,6 +258,43 @@ func TestModelTextCannotDriveTheTerminal(t *testing.T) {
 	}
 }
 
+func TestHeaderNamesTheModelThatReviewedAndAFallback(t *testing.T) {
+	view := sampleView()
+	view.Run.Model, view.Run.Thinking = "claude-bridge/claude-fable-5-2", "high"
+	m, _ := open(t, view)
+	shown := screen(m)
+	if !strings.Contains(shown, "base aaaaaaa · claude-fable-5-2 high · 2 revisiones") || strings.Contains(shown, "respaldo") {
+		t.Fatalf("la cabecera nombra el modelo que revisó:\n%s", shown)
+	}
+	view.Run.Model = "openai-codex/gpt-6.2-sol"
+	view.Run.Fallback = &Fallback{Requested: "claude-bridge/claude-fable-5-2", Reason: "el puente de Claude no está instalado"}
+	m, _ = open(t, view)
+	want := "revisó gpt-6.2-sol, el modelo de respaldo: claude-bridge/claude-fable-5-2 no estaba disponible (el puente de Claude no está instalado)"
+	joined := func(text string) string { return strings.Join(strings.Fields(text), " ") }
+	if shown = screen(m); !strings.Contains(shown, "gpt-6.2-sol high") || !strings.Contains(joined(shown), want) {
+		t.Fatalf("la cabecera dice que revisó el respaldo y por qué, sin cortarlo:\n%s", shown)
+	}
+	if printed := Printed(view, 80); !strings.Contains(joined(printed), want) {
+		t.Fatalf("también en la pasada sin TUI:\n%s", printed)
+	}
+	// Las líneas de más no descolocan lo que el clic busca en la cabecera.
+	rows := strings.Split(screen(m), "\n")
+	for y, row := range rows {
+		if x := strings.Index(row, "cambios 2"); x >= 0 {
+			next, _ := m.Update(tea.MouseClickMsg{Button: tea.MouseLeft, X: len([]rune(row[:x])) + 1, Y: y})
+			if next.(Model).tab != tabChanges {
+				t.Fatal("el clic sigue encontrando la tira de vistas")
+			}
+		}
+	}
+	// Una revisión anterior a este campo no inventa un modelo.
+	view.Run.Model, view.Run.Thinking, view.Run.Fallback = "", "", nil
+	m, _ = open(t, view)
+	if shown = screen(m); !strings.Contains(shown, "base aaaaaaa · 2 revisiones") {
+		t.Fatalf("sin modelo guardado la cabecera queda como antes:\n%s", shown)
+	}
+}
+
 func TestSpecificationLineSaysWhatTheChangeWasJudgedAgainst(t *testing.T) {
 	cases := []struct {
 		spec Spec

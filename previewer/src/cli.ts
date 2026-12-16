@@ -203,6 +203,8 @@ try {
     const { run, findings } = outcome;
     console.log(`// 000  REVISIÓN ${run.status.toUpperCase()}`);
     if (run.error) console.log(`▏ ${run.error}`);
+    console.log(`▏ modelo: ${run.model} · ${run.thinking}`);
+    if (run.fallback) console.log(`▏ revisó el de respaldo: ${run.fallback.requested} no estaba disponible (${run.fallback.reason})`);
     if (run.spec) console.log(run.spec.source === "none" ? `▏ sin especificación: ${run.spec.note}`
       : `▏ especificación: ${run.spec.path} ${run.spec.source === "head" ? "del head" : `del árbol de trabajo, fuera de git · modificado ${run.spec.modified}`}`);
     if (run.summary) console.log(`\n${run.summary}`);

@@ -1,14 +1,14 @@
 import { strict as assert } from "node:assert";
 import { execFileSync, spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, symlinkSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { homedir, tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { reviewGuard } from "../previewer/src/guard-rules.ts";
 import { copiesRoot, createCopy, sweepCopies } from "../previewer/src/copy.ts";
-import { review } from "../previewer/src/engine.ts";
+import { FALLBACK, review, reviewerChoice } from "../previewer/src/engine.ts";
 import { sandboxFor, type Sandbox } from "../previewer/src/sandbox.ts";
 import { parseReport } from "../previewer/src/report.ts";
-import { isCopyIndex, summarizeEvents, type AgentRequest, type AgentResult } from "../previewer/src/runner.ts";
+import { claudeBridge, isCopyIndex, piRunner, summarizeEvents, type AgentRequest, type AgentResult } from "../previewer/src/runner.ts";
 import { ReviewStore } from "../previewer/src/store.ts";
 
 const packageRoot = resolve(import.meta.dir, "..");
@@ -378,6 +378,114 @@ assert.equal(git("rev-parse", "main"), baseSha);
   const probe = missingHelper.findings.find(item => item.title === "Auxiliar ausente")?.probe;
   assert.equal(probe?.exitCode, 1);
   assert.equal(probe?.reproduced, false, "un módulo ausente no demuestra el fallo del producto");
+}
+
+// --- Modelo del revisor: el de la clase de riesgo, con un respaldo que se declara ---------------
+{
+  const zero = { input: 0, output: 0, cacheRead: 0, usd: 0 };
+  const models = new ReviewStore(join(scratch, "models.db"));
+  writeFileSync(process.env.N_EIN_MODELS_FILE!, JSON.stringify({ schema: 1, agents: { riesgo: { model: "claude-bridge/claude-fable-5-2", thinking: "xhigh" } } }));
+  assert.deepEqual(reviewerChoice(packageRoot), { model: "claude-bridge/claude-fable-5-2", thinking: "xhigh" }, "la tabla de modelos manda");
+  const asked: string[] = [];
+  const chosen = await review({
+    packageRoot, cwd: repo, store: models, log: () => {}, sandbox: injected,
+    runner: async (request) => { asked.push(`${request.model} ${request.thinking}`); return { text: report([]), usage: zero, error: null }; },
+  });
+  assert.deepEqual(asked, ["claude-bridge/claude-fable-5-2 xhigh"]);
+  assert.deepEqual([chosen.run.status, chosen.run.model, chosen.run.thinking, chosen.run.fallback], ["done", "claude-bridge/claude-fable-5-2", "xhigh", null]);
+
+  // El modelo elegido no arranca: revisa el de respaldo y la revisión dice cuál y por qué.
+  asked.length = 0;
+  const logged: string[] = [];
+  let runDir = "";
+  const backed = await review({
+    packageRoot, cwd: repo, store: models, log: (line) => logged.push(line), sandbox: injected,
+    runner: async (request) => {
+      asked.push(`${request.model} ${request.thinking}`);
+      runDir = request.runDir;
+      if (request.model.startsWith("claude-bridge/")) {
+        writeFileSync(join(request.runDir, "events.jsonl"), "primer intento\n");
+        return { text: "", usage: zero, error: "sin puente", unavailable: "el puente de Claude no está instalado" };
+      }
+      assert.ok(!existsSync(join(request.runDir, "events.jsonl")), "el segundo intento no hereda los registros del primero");
+      return { text: report([]), usage: zero, error: null };
+    },
+  });
+  assert.deepEqual(asked, ["claude-bridge/claude-fable-5-2 xhigh", `${FALLBACK.model} ${FALLBACK.thinking}`]);
+  assert.deepEqual([backed.run.status, backed.run.model, backed.run.thinking], ["done", "openai-codex/gpt-6.2-sol", "high"]);
+  assert.deepEqual(backed.run.fallback, { requested: "claude-bridge/claude-fable-5-2", reason: "el puente de Claude no está instalado" });
+  assert.equal(readFileSync(join(runDir, "events.primary.jsonl"), "utf8"), "primer intento\n", "lo que dejó el modelo elegido se conserva");
+  assert.ok(logged.some((line) => /MODEL_FALLBACK .*claude-fable-5-2.*gpt-6\.2-sol/.test(line)), logged.join("\n"));
+
+  // Tampoco arranca el respaldo: la revisión falla y nombra los dos motivos.
+  const none = await review({
+    packageRoot, cwd: repo, store: models, log: () => {}, sandbox: injected,
+    runner: async (request) => ({ text: "", usage: zero, error: "nada", unavailable: `${request.model.split("/")[0]} sin sesión` }),
+  });
+  assert.equal(none.run.status, "failed");
+  assert.match(none.run.error ?? "", /claude-bridge sin sesión.*openai-codex sin sesión/);
+
+  // Un modelo pedido a mano (el banco) no se sustituye: compararlos sería medir otra cosa.
+  asked.length = 0;
+  const manual = await review({
+    packageRoot, cwd: repo, store: models, model: "test/reviewer", log: () => {}, sandbox: injected,
+    runner: async (request) => { asked.push(request.model); return { text: "", usage: zero, error: "nada", unavailable: "no existe" }; },
+  });
+  assert.deepEqual([asked, manual.run.status, manual.run.model, manual.run.fallback], [["test/reviewer"], "failed", "test/reviewer", null]);
+  assert.match(manual.run.error ?? "", /no existe/);
+
+  // Con Sol 6.2 en la clase de riesgo no hay a quién recurrir.
+  writeFileSync(process.env.N_EIN_MODELS_FILE!, JSON.stringify({ schema: 1, agents: { riesgo: FALLBACK } }));
+  asked.length = 0;
+  const same = await review({
+    packageRoot, cwd: repo, store: models, log: () => {}, sandbox: injected,
+    runner: async (request) => { asked.push(request.model); return { text: "", usage: zero, error: "nada", unavailable: "sin sesión" }; },
+  });
+  assert.deepEqual([asked, same.run.status, same.run.fallback], [[FALLBACK.model], "failed", null]);
+  rmSync(process.env.N_EIN_MODELS_FILE!);
+  models.close();
+}
+
+// --- El puente de Claude: se carga entero o la revisión dice qué falta --------------------------
+{
+  const home = process.env.N_EIN_HOME!;
+  const { claudeBridge: bridgeVersion, claude: claudeVersion } = JSON.parse(readFileSync(join(packageRoot, "runtime.json"), "utf8"));
+  const bridgeDir = join(home, "runtimes/claude-bridge", bridgeVersion.version, "global/node_modules/pi-claude-bridge");
+  const claudeBin = join(home, "runtimes/claude", claudeVersion.version, "bin/claude");
+  const config = join(home, "dev/pi-agent/claude-bridge.json");
+  const missing = (): string => {
+    const bridge = claudeBridge(packageRoot);
+    return "missing" in bridge ? bridge.missing : "";
+  };
+  assert.match(missing(), /puente de Claude no está instalado/);
+  mkdirSync(bridgeDir, { recursive: true });
+  writeFileSync(join(bridgeDir, "package.json"), "{}");
+  assert.match(missing(), /Claude Code gestionado/);
+  mkdirSync(join(claudeBin, ".."), { recursive: true });
+  writeFileSync(claudeBin, "#!/bin/sh\n", { mode: 0o755 });
+  // BLINDAJE -> Sin el envoltorio de n_ein el puente usaría su propio Claude, con las claves de pago del entorno.
+  assert.match(missing(), /abre Pi con nein/);
+  mkdirSync(join(config, ".."), { recursive: true });
+  writeFileSync(config, JSON.stringify({ provider: { pathToClaudeCodeExecutable: join(packageRoot, "bin/n-ein-claude-bridge") } }));
+  assert.deepEqual(claudeBridge(packageRoot), {
+    extension: bridgeDir,
+    env: { CLAUDE_CONFIG_DIR: join(home, "dev/claude"), N_EIN_BRIDGE_CLAUDE_BIN: claudeBin },
+  });
+  // El runner no llega a preparar nada cuando falta el puente: lo dice sin gastar tiempo ni modelo.
+  rmSync(config);
+  const blocked = await piRunner(packageRoot)({
+    cwd: repo, origin: repo, prompt: "x", runDir: join(scratch, "blocked-run"), model: "claude-bridge/claude-fable-5-2", thinking: "high",
+    signal: new AbortController().signal, timeoutMs: 1_000, execute: false,
+  });
+  assert.match(blocked.unavailable ?? "", /abre Pi con nein/);
+  assert.ok(!existsSync(join(scratch, "blocked-run")), "sin modelo no se crea ni la carpeta de la ejecución");
+  // Un error en el primer mensaje es «no disponible»; tras un mensaje completo, un fallo a mitad.
+  // El puente escribe el error también como texto del mensaje: eso no cuenta como respuesta del modelo.
+  const silent = JSON.stringify({ type: "message_end", message: { role: "assistant", content: [{ type: "text", text: "401 sin sesión" }], stopReason: "error", errorMessage: "401 sin sesión", usage: { input: 0, output: 0, cacheRead: 0 } } });
+  assert.equal(summarizeEvents([silent]).unavailable, "401 sin sesión");
+  const spoke = JSON.stringify({ type: "message_end", message: { role: "assistant", content: [{ type: "text", text: "miro" }], usage: { input: 9, output: 4, cacheRead: 0 } } });
+  assert.equal(summarizeEvents([spoke, silent]).unavailable, undefined, "a mitad de revisión es un fallo, no un cambio de modelo");
+  assert.equal(summarizeEvents([spoke, silent]).error, "401 sin sesión");
 }
 
 // --- Nada que revisar --------------------------------------------------------------------------

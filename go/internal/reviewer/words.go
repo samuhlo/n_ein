@@ -29,6 +29,7 @@ type words struct {
 	rejected                                             func(int) string
 	specHead, specNone                                   func(string) string
 	specWorktree                                         func(string, string) string
+	modelFallback                                        func(string, string, string) string
 	noLines, truncated, folded                           string
 	picked                                               func(int) string
 	snapshot, integration, integrated, partial, drift    string
@@ -77,6 +78,9 @@ var spanish = words{
 	specNone: func(note string) string { return "sin especificación: " + note },
 	specWorktree: func(p, m string) string {
 		return "especificación: " + p + " del árbol de trabajo, fuera de git · modificado " + m
+	},
+	modelFallback: func(used, requested, reason string) string {
+		return "revisó " + used + ", el modelo de respaldo: " + requested + " no estaba disponible (" + reason + ")"
 	},
 	noLines: "sin líneas de texto que mostrar", truncated: "el diff no cabía entero: se ve hasta el último archivo completo", folded: "plegado · enter abre",
 	picked: func(n int) string {
@@ -178,6 +182,9 @@ var english = words{
 	specNone: func(note string) string { return "no specification: " + note },
 	specWorktree: func(p, m string) string {
 		return "specification: " + p + " from the working tree, outside git · modified " + m
+	},
+	modelFallback: func(used, requested, reason string) string {
+		return "reviewed by " + used + ", the fallback model: " + requested + " was not available (" + reason + ")"
 	},
 	noLines: "no text lines to show", truncated: "the diff did not fit: it shows up to the last whole file", folded: "folded · enter opens",
 	picked: func(n int) string {
