@@ -274,7 +274,7 @@ func (m *Model) ensureVisible() {
 	} else {
 		m.cursor[m.tab] = max(0, min(m.cursor[m.tab], len(pg.items)-1))
 		it := pg.items[m.cursor[m.tab]]
-		bottom := it.line + max(1, it.height)
+		bottom := min(it.line+max(1, it.height), len(pg.lines))
 		switch {
 		case bottom-it.line > room:
 			if it.line >= top+room || bottom <= top {
@@ -341,7 +341,8 @@ func (m *Model) inside(down bool) bool {
 		}
 		return true
 	}
-	bottom := it.line + max(1, it.height)
+	// Un elemento no llega más allá del final de la página, aunque contase líneas en blanco ya recortadas.
+	bottom := min(it.line+max(1, it.height), len(pg.lines))
 	last := m.cursor[m.tab] == len(pg.items)-1
 	switch {
 	case down && bottom > top+room:
@@ -425,10 +426,15 @@ func (m *Model) move(delta int) {
 		return
 	}
 	before := m.cursor[m.tab]
-	m.cursor[m.tab] += delta
+	next := max(0, min(before+delta, len(m.page(m.tab).items)-1))
+	// En un extremo no hay adónde ir: la página se queda donde la dejó el desplazamiento.
+	if next == before {
+		return
+	}
+	m.cursor[m.tab] = next
 	m.ensureVisible()
 	// Al llegar a un elemento más alto que la ventana se empieza por su primera línea.
-	if it, ok := m.current(); ok && m.cursor[m.tab] != before && it.height > m.room() {
+	if it, ok := m.current(); ok && it.height > m.room() {
 		m.scroll[m.tab] = min(it.line, m.maxScroll())
 	}
 }

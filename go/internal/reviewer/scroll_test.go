@@ -35,11 +35,20 @@ func wheel(m Model, button tea.MouseButton, times int) Model {
 	return m
 }
 
-// onScreen dice si el elemento enfocado tiene alguna línea dentro de la ventana.
+// onScreen dice si el elemento enfocado tiene alguna línea dentro de la ventana. Una ventana que
+// no enseña ningún elemento (el principio de una página en una terminal muy baja) no puede tenerlo.
 func onScreen(m Model) bool {
-	it, ok := m.current()
 	top := m.scroll[m.tab]
-	return ok && it.line < top+m.room() && it.line+it.height > top
+	seen := func(it item) bool { return it.line < top+m.room() && it.line+max(1, it.height) > top }
+	if it, ok := m.current(); ok && seen(it) {
+		return true
+	}
+	for _, it := range m.page(m.tab).items {
+		if seen(it) {
+			return false
+		}
+	}
+	return true
 }
 
 func TestTheWheelScrollsAndTheCursorStaysInSight(t *testing.T) {
@@ -212,5 +221,45 @@ func TestTheMouseIsAskedForUnlessItIsLeftToTheTerminal(t *testing.T) {
 	m.noMouse = true
 	if m.View().MouseMode != tea.MouseModeNone {
 		t.Fatal("con N_EIN_TUI_MOUSE=0 el ratón es de la terminal")
+	}
+}
+
+// En cualquier vista y con cualquier alto, j acaba en el final de la página y k en el principio:
+// ninguna se queda desplazando sin avanzar.
+func TestJAndKAlwaysReachBothEndsOfEveryView(t *testing.T) {
+	view := manyFindings(7)
+	view.Chain = &Chain{Name: "serie", Complete: true, Stages: []Stage{{Name: "PR 1", Kind: "change", Status: "done", BaseSHA: "a", HeadSHA: "b"}}}
+	for i := 2; i <= 9; i++ {
+		view.Run.Tour = append(view.Run.Tour, TourStep{Title: fmt.Sprintf("Paso %d", i), Plain: "Hace una cosa.", Why: "Importa.", Files: []string{"long.ts"}})
+	}
+	for _, height := range []int{12, 17, 24, 41} {
+		m := sized(t, view, height)
+		for range len(m.tabs()) {
+			m = press(m, "tab")
+			name := fmt.Sprintf("vista %d a %d líneas", m.tab, height)
+			for range 400 {
+				m = press(m, "j")
+			}
+			if m.scroll[m.tab] != m.maxScroll() || m.cursor[m.tab] != len(m.page(m.tab).items)-1 {
+				t.Fatalf("%s: j no llega al final: %d de %d, elemento %d de %d", name, m.scroll[m.tab], m.maxScroll(), m.cursor[m.tab], len(m.page(m.tab).items))
+			}
+			before := m
+			if m = press(m, "j"); m.scroll[m.tab] != before.scroll[m.tab] || m.cursor[m.tab] != before.cursor[m.tab] {
+				t.Fatalf("%s: en el final j ya no mueve nada", name)
+			}
+			for range 400 {
+				m = press(m, "k")
+			}
+			if m.scroll[m.tab] != 0 || m.cursor[m.tab] != 0 {
+				t.Fatalf("%s: k no vuelve al principio: %d, elemento %d", name, m.scroll[m.tab], m.cursor[m.tab])
+			}
+			m = wheel(m, tea.MouseWheelDown, 400)
+			if m.scroll[m.tab] != m.maxScroll() || !onScreen(m) {
+				t.Fatalf("%s: la rueda no llega al final con el cursor a la vista: %d de %d", name, m.scroll[m.tab], m.maxScroll())
+			}
+			if m = wheel(m, tea.MouseWheelUp, 400); m.scroll[m.tab] != 0 || !onScreen(m) {
+				t.Fatalf("%s: la rueda no vuelve al principio con el cursor a la vista", name)
+			}
+		}
 	}
 }
