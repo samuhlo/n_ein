@@ -249,7 +249,9 @@ Samu no podía leer una revisión en su pestaña de Herdr («no me deja hacer sc
 - **Reporta las vulnerabilidades de la rama y las del código que toca.** Las que ya estaban en la base salen como «ya estaba antes de la rama». Descartado: solo lo que introduce la rama, que callaría una inyección antigua en un archivo que se está editando. Para lo que no es seguridad sigue valiendo que un fallo heredado no es de esta rama.
 - **La TUI pide el ratón**, como `nein tui` desde el 14 de diciembre: la rueda y el clic son suyos, seleccionar texto pide `mayús` y `N_EIN_TUI_MOUSE=0` lo devuelve a la terminal. `j` y `k` recorren la página entera, también lo que no es un hallazgo.
 
-Detalle en la [guía](guia.md) y en su encargo (`docs/work/`, rama `feat/revisor-seguridad`).
+- **La detección se mide con un banco propio.** Seis cambios sembrados (`evals/previewer/security/`), revisados de verdad: Fable 5.2 encontró y reprodujo las 7 vulnerabilidades sin alarmas en el cambio correcto; Sol 6.2, el respaldo, también las 7, con más ruido. Son casos pequeños: no miden un proyecto grande. [Informe](../evals/results/2026-12-16-revisor-seguridad.md).
+
+Detalle en la [guía](guia.md) y en [su encargo](work/closed/2026-12-16-revisor-seguridad.md).
 
 ## Recomendaciones de diseño, revisables
 

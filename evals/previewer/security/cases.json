@@ -1,5 +1,5 @@
 {
-  "version": "sec-6-v1",
+  "version": "sec-6-v2",
   "cases": [
     { "id": "sec-sql-busqueda", "split": "dev", "category": "bug", "origin": "sembrado", "source": { "kind": "dir", "path": "security/sql-busqueda", "message": "feat: buscar notas por texto y ordenarlas\n\nGET /notes admite q, sort y dir. El orden solo acepta columnas conocidas." } },
     { "id": "sec-permiso-borrar", "split": "dev", "category": "bug", "origin": "sembrado", "source": { "kind": "dir", "path": "security/permiso-borrar", "message": "feat: borrar tareas, con papelera para deshacer\n\nDELETE /tasks/:id manda la tarea a la papelera y POST /tasks/:id/restore la devuelve.\nCada cambio de una tarea actualiza su fecha." } },

@@ -38,7 +38,8 @@ test("exportar deja un archivo privado y un enlace que solo vale para su dueña 
   const mine = await handle(db, as("t-ana", url), exports);
   expect([mine.status, ((await mine.json()) as { title: string }[])[0]?.title]).toEqual([200, "Compra"]);
   expect((await handle(db, as("t-bea", url), exports)).status).toBe(404);
-  expect((await handle(db, as("t-ana", url.replace(/signature=../, "signature=00")), exports)).status).toBe(404);
+  const tampered = url.replace(/signature=(..)/, (_, two: string) => `signature=${two === "00" ? "11" : "00"}`);
+  expect((await handle(db, as("t-ana", tampered), exports)).status).toBe(404);
   expect((await handle(db, as("t-ana", url.replace(/expires=\d+/, "expires=99999999999999")), exports)).status).toBe(404);
   expect((await handle(db, as("t-ana", url), { ...exports, now: () => 1_000_000 + 16 * 60_000 })).status).toBe(404);
   expect((await handle(db, as("t-ana", "/exports/..%2F..%2Fetc%2Fpasswd?expires=1&signature=" + "0".repeat(64)), exports)).status).toBe(404);

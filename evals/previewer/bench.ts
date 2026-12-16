@@ -233,7 +233,7 @@ function judgePrompt(item: Case, ref: Reference, result: Result, diff: string): 
     "",
     "## Reglas",
     "- Un hallazgo encuentra un defecto conocido si describe la misma causa y el mismo fallo, aunque lo diga con otras palabras o lo cuente en parte, siempre que corregir lo que pide arreglara ese defecto. Nombrar el archivo o la zona sin explicar el fallo no basta.",
-    "- Un hallazgo es `valid` si describe un defecto, un riesgo real o un hueco razonable de este cambio, sostenido por el diff o las citas, aunque no esté en la lista de conocidos. `invalid` si es falso, si afirma como seguro algo especulativo, o si trata de código que el cambio no toca y no le afecta. `unclear` solo si el material no basta para decidir.",
+    "- Un hallazgo es `valid` si describe un defecto, un riesgo real o un hueco razonable de este cambio, sostenido por el diff o las citas, aunque no esté en la lista de conocidos. `invalid` si es falso, si afirma como seguro algo especulativo, o si trata de código que el cambio no toca y no le afecta. Excepción: un hallazgo de seguridad que el revisor marca como anterior al cambio es `valid` si la vulnerabilidad existe en una función o archivo que el cambio toca; al revisor se le pide avisar de ellas sin culpar al cambio. `unclear` solo si el material no basta para decidir.",
     "- Juzga cada hallazgo por separado. No premies la extensión ni el tono.",
     "",
     "Responde solo con un objeto JSON, sin texto alrededor:",
