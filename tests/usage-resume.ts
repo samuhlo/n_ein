@@ -13,6 +13,7 @@ assert.deepEqual(limitStop(failed("Codex error: The usage limit has been reached
 assert.deepEqual(limitStop(failed("You have hit your ChatGPT usage limit (plus plan). Try again in ~42 min."), new Map(), base), { provider: "Codex", resetsAt: base + 42 * 60_000 });
 assert.deepEqual(limitStop(failed("The usage limit has been reached"), new Map(), base), { provider: "Codex", resetsAt: undefined });
 assert.equal(limitStop(failed("connection reset"), new Map(), base), undefined, "otro error no es de cuota");
+assert.equal(limitStop(failed("request rejected by the content filter", "claude-bridge"), new Map(), base), undefined, "un rechazo sin cuota agotada no ofrece esperar");
 assert.equal(limitStop({ ...failed("usage limit"), stopReason: "aborted" }, readings, base), undefined);
 // Codex puede declarar el límite antes del 100 %: manda la ventana más llena con reinicio futuro.
 const both: Reading = { provider: "Claude", reached: true, overage: false, windows: [{ label: "5h", percent: 40, resetsAt: base + 3600_000 }, { label: "sem", percent: 100, resetsAt: base + 3 * 86_400_000 }] };

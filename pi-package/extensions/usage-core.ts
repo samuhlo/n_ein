@@ -98,7 +98,8 @@ const PROVIDERS: Record<string, Reading["provider"]> = {
   "openai-codex": "Codex", openai: "Codex", "claude-bridge": "Claude", anthropic: "Claude",
 };
 // Errores de cuota con reinicio en horas. Los transitorios (sobrecarga, red) ya los reintenta Pi.
-const LIMIT = /usage limit|usage_limit|limit has been reached|rate_limit_exceeded|quota|rejected/i;
+// Claude lo dice en sus cabeceras (`reached`), no en el texto: un «rejected» suelto puede ser otro rechazo.
+const LIMIT = /usage limit|usage_limit|limit has been reached|rate_limit_exceeded|quota/i;
 const TRY_AGAIN = /try again in ~?(\d+)\s*min/i;
 
 export type LimitStop = { provider: Reading["provider"]; resetsAt: number | undefined };
