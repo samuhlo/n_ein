@@ -19,7 +19,7 @@ Siguiente: probar los cambios en aislamiento y preparar el paquete de la misma p
 ## Tareas
 
 - [x] T1 · Lectura e historial en el editor — HistoryRecalls, ArrowsRead y ShiftArrows en rojo y verde; Slash y FileMenu.
-- [ ] T2 · Plegado de preguntas. Blocked by: none.
+- [x] T2 · Plegado de preguntas — FoldedQuestion, FoldKeepsText y TimedQuestion en rojo y verde; go test ./internal/tui.
 - [ ] T3 · Avisos en Pi y sesión propia con receptores aislados. Blocked by: none.
 - [ ] T4 · Revisar, comprobar la suite y empaquetar. Blocked by: T1, T2, T3.
 

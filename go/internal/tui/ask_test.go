@@ -108,7 +108,7 @@ func TestGuardQuestionIsAPanel(t *testing.T) {
   ▸ no ejecutar       ein busca otra forma
     ejecutar          solo esta vez
 
-  ↑↓ mover · enter elegir · esc no ejecutar
+  ↑↓ mover · enter elegir · esc no ejecutar · tab plegar
 `)
 	if len(h.engine.answers) != 0 {
 		t.Fatalf("respondió sin que nadie eligiera: %#v", h.engine.answers)
@@ -191,7 +191,7 @@ func TestSelectReturnsTheWholeOption(t *testing.T) {
     sí, parpadea                  llama más la atención
     Otra respuesta
 
-  j/k mover · enter elegir · esc cancelar
+  j/k mover · enter elegir · esc cancelar · tab plegar
 `)
 	h.typeText("j")
 	h.key(tea.KeyEnter, 0)
@@ -235,7 +235,7 @@ func TestSelectShowsLongExplanationsInFull(t *testing.T) {
       Solo afecta a la ejecución en la que la pasas
     Otra respuesta
 
-  j/k mover · enter elegir · esc cancelar
+  j/k mover · enter elegir · esc cancelar · tab plegar
 `)
 	h.typeText("j")
 	if screen := h.model.screen(); !strings.Contains(screen, "    Variable de entorno (recomendada)\n") || !strings.Contains(screen, "  ▸ Opción del comando\n") {
@@ -316,6 +316,10 @@ func TestTimedQuestionExpires(t *testing.T) {
 	if !strings.Contains(h.model.screen(), "  ▸ no\n    sí\n\n  ↑↓ mover · enter elegir · esc cancelar · 6 s") {
 		t.Fatalf("pantalla:\n%s", h.model.screen())
 	}
+	h.key(tea.KeyTab, 0)
+	if !strings.Contains(h.model.screen(), "tab abrir · 6 s") {
+		t.Fatal(h.model.screen())
+	}
 	h.now = h.now.Add(7 * time.Second)
 	h.send(tickMsg(h.now))
 	screen := h.model.screen()
@@ -324,6 +328,49 @@ func TestTimedQuestionExpires(t *testing.T) {
 	}
 	if answer, ok := h.answered("c9"); !ok || answer != engine.Cancel() {
 		t.Fatalf("respuesta: %#v", answer)
+	}
+}
+
+func TestFoldedQuestionReadsWithoutAnswering(t *testing.T) {
+	h := long(t)
+	h.send(tea.WindowSizeMsg{Width: 72, Height: 16})
+	h.ask(engine.Question{ID: "p", Method: engine.AskSelect, Title: "¿Cómo seguimos?", Options: []string{"seguir", "parar"}})
+	h.key(tea.KeyDown, 0)
+	before := h.model.room()
+	h.key(tea.KeyTab, 0)
+	h.key(tea.KeyEnter, 0)
+	h.key(tea.KeyUp, 0)
+	if screen := h.model.screen(); !strings.Contains(screen, "tab abrir · ¿Cómo seguimos?") || strings.Contains(screen, "▸ parar") || h.model.room() <= before || h.model.scroll != 1 || len(h.engine.answers) != 0 {
+		t.Fatal(screen)
+	}
+	h.key(tea.KeyTab, 0)
+	if screen := h.model.screen(); !strings.Contains(screen, "▸ parar") || !strings.Contains(screen, "tab plegar") {
+		t.Fatal(screen)
+	}
+	h.key(tea.KeyEnter, 0)
+	if a, ok := h.answered("p"); !ok || a != engine.Value("parar") {
+		t.Fatalf("respuesta: %+v", a)
+	}
+}
+
+func TestFoldKeepsTextAndGuardSafe(t *testing.T) {
+	h := open(t, 72, 24)
+	h.ask(engine.Question{ID: "txt", Method: engine.AskInput, Title: "Texto"}, guardQuestion)
+	h.typeText("a medias")
+	h.key(tea.KeyTab, 0)
+	h.send(tea.PasteMsg{Content: "ignorado"})
+	h.key(tea.KeyTab, 0)
+	h.key(tea.KeyEnter, 0)
+	if a, ok := h.answered("txt"); !ok || a != engine.Value("a medias") {
+		t.Fatalf("texto: %+v", a)
+	}
+	h.key(tea.KeyTab, 0)
+	h.now = h.now.Add(time.Second)
+	h.key(tea.KeyDown, 0)
+	h.key(tea.KeyEnter, 0)
+	h.key(tea.KeyEscape, 0)
+	if a, ok := h.answered(guardQuestion.ID); !ok || a != engine.Cancel() {
+		t.Fatalf("permiso: %+v", a)
 	}
 }
 

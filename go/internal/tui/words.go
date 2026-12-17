@@ -21,7 +21,7 @@ type words struct {
 	decision, no, yes                                                    string
 	dontRun, dontRunNote, run, runNote                                   string
 	keysChoose, keysGuard, keysAnswer, keysConfirm, noMatches            string
-	keysEditor, expired                                                  string
+	keysEditor, expired, foldQuestion, unfoldQuestion                    string
 	position                                                             func(int, int) string
 	keysFocus, tabHint                                                   string
 	keysQueue, keysSlash, keysFile                                       string
@@ -88,7 +88,8 @@ var spanish = words{
 	decision:    "DECISIÓN", no: "no", yes: "sí",
 	dontRun: "no ejecutar", dontRunNote: "ein busca otra forma", run: "ejecutar", runNote: "solo esta vez",
 	keysChoose: "j/k mover · enter elegir · esc cancelar", keysGuard: "↑↓ mover · enter elegir · esc no ejecutar", keysConfirm: "↑↓ mover · enter elegir · esc cancelar",
-	noMatches:  "sin coincidencias",
+	noMatches:    "sin coincidencias",
+	foldQuestion: "tab plegar", unfoldQuestion: "tab abrir",
 	keysAnswer: "enter responde · esc cancelar",
 	keysEditor: "ctrl+s guarda · enter salto de línea · esc cancelar",
 	expired:    "sin respuesta a tiempo",
@@ -206,7 +207,8 @@ var english = words{
 	decision:    "DECISION", no: "no", yes: "yes",
 	dontRun: "do not run", dontRunNote: "ein finds another way", run: "run", runNote: "just this once",
 	keysChoose: "j/k move · enter choose · esc cancel", keysGuard: "↑↓ move · enter choose · esc do not run", keysConfirm: "↑↓ move · enter choose · esc cancel",
-	noMatches:  "no matches",
+	noMatches:    "no matches",
+	foldQuestion: "tab fold", unfoldQuestion: "tab open",
 	keysAnswer: "enter answers · esc cancel",
 	keysEditor: "ctrl+s saves · enter new line · esc cancel",
 	expired:    "no answer in time",
