@@ -192,6 +192,11 @@ func (m Model) statusLine(width int) string {
 		mode = ansi.Truncate(mode, width, "…")
 		segments = append(segments, segment{mode, p.Fg(brand.Yellow, mode)})
 	}
+	// La continuación programada tras el límite de uso: «continúa a las 14:36 (en 2h 11m)».
+	if resume := m.status["nein-resume"]; resume != "" {
+		resume = ansi.Truncate(resume, width, "…")
+		segments = append(segments, segment{resume, p.Fg(brand.Yellow, resume)})
+	}
 	if data.doc {
 		total, done := 0, 0
 		for _, task := range data.tasks {
@@ -296,6 +301,9 @@ func (m Model) railLines(rows int) ([]string, int) {
 	session = append(session, m.meter(w.railContext, context, ""))
 	for _, q := range quotas(m.status["nein-usage"]) {
 		session = append(session, m.meter(q.label, q.percent, q.note))
+	}
+	if resume := m.status["nein-resume"]; resume != "" {
+		session = append(session, p.Fg(brand.Yellow, ansi.Truncate(resume, railWidth, "…")))
 	}
 
 	job := []string{p.Heading(1, w.railJob), ""}

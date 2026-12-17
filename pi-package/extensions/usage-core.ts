@@ -94,6 +94,41 @@ export function statusText(readings: readonly Reading[], now: number): string | 
     .join(" │ ");
 }
 
+const PROVIDERS: Record<string, Reading["provider"]> = {
+  "openai-codex": "Codex", openai: "Codex", "claude-bridge": "Claude", anthropic: "Claude",
+};
+// Errores de cuota con reinicio en horas. Los transitorios (sobrecarga, red) ya los reintenta Pi.
+const LIMIT = /usage limit|usage_limit|limit has been reached|rate_limit_exceeded|quota|rejected/i;
+const TRY_AGAIN = /try again in ~?(\d+)\s*min/i;
+
+export type LimitStop = { provider: Reading["provider"]; resetsAt: number | undefined };
+type StoppedMessage = { role?: string; stopReason?: string; errorMessage?: string; provider?: string };
+
+/** Si el turno acabó por la cuota, de qué suscripción y cuándo se restablece, si se sabe. */
+export function limitStop(message: StoppedMessage | undefined, readings: ReadonlyMap<Reading["provider"], Reading>, now: number): LimitStop | undefined {
+  if (message?.role !== "assistant" || message.stopReason !== "error") return undefined;
+  const provider = PROVIDERS[message.provider ?? ""];
+  if (!provider) return undefined;
+  const reading = readings.get(provider);
+  if (!LIMIT.test(message.errorMessage ?? "") && !reading?.reached) return undefined;
+  const minutes = TRY_AGAIN.exec(message.errorMessage ?? "");
+  if (minutes) return { provider, resetsAt: now + Number(minutes[1]) * 60_000 };
+  // La ventana más llena con reinicio futuro es la que bloquea.
+  const fullest = (reading?.windows ?? []).filter((w) => w.resetsAt !== undefined && w.resetsAt > now).sort((a, b) => b.percent - a.percent)[0];
+  return { provider, resetsAt: fullest?.resetsAt };
+}
+
+const DAYS = ["dom", "lun", "mar", "mié", "jue", "vie", "sáb"];
+
+/** «a las 14:35 (en 2h 10m)», o con el día si no es hoy: «el dom 20 a las 12:25 (en 3d 0h)». */
+export function whenText(at: number, now: number): string {
+  const date = new Date(at);
+  const clock = `${String(date.getHours()).padStart(2, "0")}:${String(date.getMinutes()).padStart(2, "0")}`;
+  const today = new Date(now).toDateString() === date.toDateString();
+  const day = today ? "" : `el ${DAYS[date.getDay()]} ${date.getDate()} `;
+  return `${day}a las ${clock} (en ${until(at - now)})`;
+}
+
 /** Qué pasa y cómo seguir; el modelo nunca cambia por su cuenta. */
 export function reachedNotice(reading: Reading, now: number): string {
   const fullest = [...reading.windows].sort((a, b) => b.percent - a.percent)[0];

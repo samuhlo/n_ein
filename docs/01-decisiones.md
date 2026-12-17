@@ -262,6 +262,7 @@ Se descarta integrar Codex como runtime y desaparece su fila reservada en la por
 ### Avisos y lectura en la 0.12 (17 de diciembre)
 
 - La integración de Herdr para Pi solo atiende `tui`, no el RPC de `nein tui`. Además, por SSH, un aviso de escritorio puede aparecer en el servidor. Se eligió indicar el estado del panel y pedir un aviso dentro de Herdr si está en segundo plano. Los eventos de pregunta de Pi cubren también los permisos. Moshi es opcional, con eventos sin el texto de la conversación. Las rutas originales de ambos hooks en la lista de extensiones no arrancan un segundo emisor.
+- Cuando el límite de uso corta un turno, n_ein pregunta si debe continuar al restablecerse la cuota. Si aceptas, envía «Continúa donde lo dejaste» con el mismo modelo, nunca otro, un minuto después de la hora indicada por el error o por la última lectura. Comprueba el reloj cada 30 s, para no descuadrarse si el equipo se suspende, y también ofrece el límite semanal con día y hora. Lo cancela cualquier entrada tuya. Se descartó avisar al 90 %.
 - Para leer sin contestar ni reemplazar el borrador, `tab` pliega y recupera la pregunta en `nein tui`, las flechas desplazan la conversación al llegar al borde del editor y el historial pasa a `ctrl+p/n`.
 
 ## Recomendaciones de diseño, revisables

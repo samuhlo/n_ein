@@ -268,6 +268,20 @@ func TestPermissionsShortcutKeepsDraftAndShowsMode(t *testing.T) {
 	}
 }
 
+func TestScheduledResumeIsVisible(t *testing.T) {
+	for _, width := range []int{72, 152} {
+		h := open(t, width, 36)
+		h.event(engine.Status{Key: "nein-resume", Text: "continúa a las 14:36 (en 2h 11m)"})
+		if !strings.Contains(h.model.screen(), "continúa a las 14:36") {
+			t.Fatalf("ancho %d:\n%s", width, h.model.screen())
+		}
+		h.event(engine.Status{Key: "nein-resume"})
+		if strings.Contains(h.model.screen(), "continúa a las") {
+			t.Fatalf("ancho %d: sigue tras cancelarse", width)
+		}
+	}
+}
+
 func TestClearStartsAnotherSession(t *testing.T) {
 	h := withCommands(t)
 	h.settle("antes")
