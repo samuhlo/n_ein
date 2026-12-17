@@ -259,6 +259,11 @@ Los permisos de Pi y `nein tui` duran solo en la sesión abierta. Samu eligió p
 
 Se descarta integrar Codex como runtime y desaparece su fila reservada en la portada. El proveedor `openai-codex` de Pi sigue disponible con sus modelos y cuotas.
 
+### Avisos y lectura en la 0.12 (17 de diciembre)
+
+- La integración de Herdr para Pi solo atiende `tui`, no el RPC de `nein tui`. Además, por SSH, un aviso de escritorio puede aparecer en el servidor. Se eligió indicar el estado del panel y pedir un aviso dentro de Herdr si está en segundo plano. Los eventos de pregunta de Pi cubren también los permisos. Moshi es opcional, con eventos sin el texto de la conversación. Las rutas originales de ambos hooks en la lista de extensiones no arrancan un segundo emisor.
+- Para leer sin contestar ni reemplazar el borrador, `tab` pliega y recupera la pregunta en `nein tui`, las flechas desplazan la conversación al llegar al borde del editor y el historial pasa a `ctrl+p/n`.
+
 ## Recomendaciones de diseño, revisables
 
 El 7 de octubre Samu autorizó implementar y evaluar el reparto temprano y la investigación acotada con el mismo mecanismo de equipo, tras la [auditoría del piloto](../evals/results/2026-10-07-auditoria-paralelismo.md). La lectura puede delegarse sin preparar un encargo de escritura. Se mide por separado el ahorro de contexto y el avance paralelo, conservando checks e integración. Esto amplía el experimento; no demuestra ahorro ni activa por sí solo la preview personal. El estado de implementación y evaluación vive en WORK.md.

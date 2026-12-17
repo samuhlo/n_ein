@@ -126,7 +126,7 @@ func launcher(t *testing.T, area string, args ...string) *exec.Cmd {
 	cmd := exec.Command(filepath.Join(repo, "bin/n-ein-dev"), append([]string{"--session-dir", filepath.Join(area, "sessions")}, args...)...)
 	cmd.Dir = project
 	for _, entry := range os.Environ() {
-		if !strings.HasPrefix(entry, "N_EIN_TEAM=") {
+		if !strings.HasPrefix(entry, "N_EIN_TEAM=") && !strings.HasPrefix(entry, "HERDR_") && !strings.HasPrefix(entry, "N_EIN_MOSHI=") {
 			cmd.Env = append(cmd.Env, entry)
 		}
 	}

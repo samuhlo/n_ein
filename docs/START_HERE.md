@@ -28,7 +28,7 @@ El TODO legible con el modo de actividad y la rama, un documento por encargo, la
 
 ## Entrega actual
 
-`0.12.0-alpha.1` reúne los permisos de sesión, `/clear`, `/modelos`, la portada sin la fila de Codex y las mejoras de p_reviewer (navegación, modelo de riesgo y seguridad). Preparada en local, sin publicar.
+`0.12.0-alpha.1` reúne los avisos de Herdr y Moshi, las preguntas plegables y la lectura con flechas en `nein tui`, los permisos de sesión, `/clear`, `/modelos`, la portada sin la fila de Codex y las mejoras de p_reviewer (navegación, modelo de riesgo y seguridad). Preparada en local, sin publicar.
 
 `0.11.0-alpha.7` pinta como título los títulos de sección `// NNN` que llegan sin su marca de Markdown, en Pi y en `nein tui`. Publicación verificada (adjuntos, attestation y Pages) en su documento de `docs/work/closed/`.
 

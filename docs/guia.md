@@ -143,15 +143,9 @@ El agente sabe cuáles están apagados y te lo dice si le pides algo que necesit
 
 ### Extensiones propias de Pi
 
-Pi arranca en n_ein con su propio hogar y sin las extensiones de `~/.pi/agent`. Para cargar alguna, como los avisos de Herdr y Moshi, escribe su ruta en `~/.n_ein/<canal>/pi-extensions`, una por línea, y abre una sesión nueva:
+Pi arranca en n_ein con su propio hogar y sin cargar automáticamente las extensiones de `~/.pi/agent`. Para añadir una, escribe su ruta en `~/.n_ein/<canal>/pi-extensions`, una por línea, y abre una sesión nueva. Usa rutas absolutas o que empiecen por `~/`; `#` comenta una línea.
 
-```text
-# Avisos de Herdr y Moshi
-~/.pi/agent/extensions/herdr-agent-state.ts
-~/.pi/agent/extensions/moshi-hooks.ts
-```
-
-Las rutas son absolutas o empiezan por `~/`, y se cargan desde donde están: cuando Herdr o Moshi actualizan su archivo, n_ein usa la versión nueva. Una ruta que no existe avisa con `PI_EXT_SKIP` y Pi arranca igual. Si una extensión no carga, Pi no arranca y dice cuál; coméntala con `#` en la lista (la pista `pi -ne` que da Pi no sirve aquí). `doctor`, los tests y los trabajadores del equipo experimental no leen la lista, y Claude no la usa. `N_EIN_PI_EXTENSIONS_FILE` apunta a otra lista.
+Las extensiones se cargan desde donde están, salvo las dos rutas de avisos anteriores: `~/.pi/agent/extensions/herdr-agent-state.ts` y `~/.pi/agent/extensions/moshi-hooks.ts`. Si siguen en la lista, las atiende la [integración de n_ein](#procesos-y-avisos) en lugar de arrancar dos emisores. Una ruta que no existe avisa con `PI_EXT_SKIP` y Pi arranca igual. Si una extensión no carga, Pi no arranca y dice cuál; coméntala con `#` en la lista (la pista `pi -ne` que da Pi no sirve aquí). `doctor`, los tests y los trabajadores del equipo experimental no leen la lista, y Claude no la usa. `N_EIN_PI_EXTENSIONS_FILE` apunta a otra lista.
 
 ### Carpeta temporal de cada sesión de Pi
 
@@ -219,6 +213,10 @@ En Pi, `Alt+K` o `/nein:comandos` abre el buscador de acciones propias: nombre, 
 En Claude, `/nein-comandos` abre un panel nativo con buscador y botones. El host gestiona el foco y conserva el borrador; no se modifica su configuración global de teclas. La lista solo ofrece comandos disponibles en esa sesión.
 
 ## Procesos y avisos
+
+En Pi y en `nein tui`, **Herdr** recibe el estado del panel al trabajar, esperar una pregunta o permiso y terminar. Si estás en otro panel, n_ein pide además un aviso dentro de Herdr al necesitar respuesta y al cerrar el turno. Por SSH, abre n_ein **dentro de Herdr en la máquina remota**: necesita el socket y el identificador de ese panel, no las notificaciones de escritorio del servidor. Plegar una pregunta con `tab` no la contesta ni cambia su estado.
+
+**Moshi es opcional.** Con `moshi-hook` disponible y el servicio emparejado en esa máquina, abre `N_EIN_MOSHI=1 nein tui` o `N_EIN_MOSHI=1 nein --runtime pi`. También se activa si ya habías añadido la ruta de `moshi-hooks.ts` a la lista del canal y el archivo existe. `N_EIN_MOSHI=0` tiene prioridad para apagarlo. El servicio recibe el identificador de sesión, el directorio de trabajo y eventos breves, no el chat, el comando ni la transcripción. La respuesta se da en la terminal, no en el móvil. Si un receptor local falla, n_ein avisa una vez por sesión y sigue trabajando. Que el servicio local reciba el evento no garantiza que el móvil lo muestre.
 
 En Pi, pide «ejecuta el build en segundo plano» o abre `/nein:procesos` desde la paleta. Los comandos atraviesan también los hooks y permisos nativos de bash. El agente recibe un resultado al terminar; la vista conserva estado, salida final y ruta del log privado. Puedes detener el árbol de procesos. Los monitores filtran eventos con un máximo de 120 líneas/minuto; cada proceso tiene un plazo explícito de hasta 30 minutos y 16 MiB de salida. Los logs se conservan en el hogar del canal para diagnóstico. Cerrar o relevar la sesión detiene sus procesos. En print/JSON se usa bash síncrono.
 

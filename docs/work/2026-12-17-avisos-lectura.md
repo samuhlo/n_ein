@@ -3,7 +3,7 @@
 Estado: activo · Rama: feat/permisos-012 · Tests: scripts/check.sh
 Autorización: implementar y probar en local, sin publicar, cambiar la instalación personal ni mandar avisos reales al móvil.
 Objetivo: ver cuándo ein espera o acaba y poder leer la conversación sin perder el borrador ni responder sin querer.
-Siguiente: probar los cambios en aislamiento y preparar el paquete de la misma preview.
+Siguiente: comprobar la suite y el paquete de la misma preview en una copia limpia.
 
 ## Pedidos
 
@@ -20,7 +20,7 @@ Siguiente: probar los cambios en aislamiento y preparar el paquete de la misma p
 
 - [x] T1 · Lectura e historial en el editor — HistoryRecalls, ArrowsRead y ShiftArrows en rojo y verde; Slash y FileMenu.
 - [x] T2 · Plegado de preguntas — FoldedQuestion, FoldKeepsText y TimedQuestion en rojo y verde; go test ./internal/tui.
-- [ ] T3 · Avisos en Pi y sesión propia con receptores aislados. Blocked by: none.
+- [x] T3 · Avisos en Pi y sesión propia — tests/launcher.sh, tests/alerts.ts tres veces (RPC, foco, privacidad, fallo de receptores), Pi por PTY con permiso y socket de prueba; moshi-hook 0.3.21 en sandbox con receptor local.
 - [ ] T4 · Revisar, comprobar la suite y empaquetar. Blocked by: T1, T2, T3.
 
 ## Registro
