@@ -36,7 +36,7 @@ const (
 // hidden son los comandos de extensión que dependen de un panel de la TUI de Pi que no cruza
 // por RPC: no se ofrecen para no hacer nada.
 var hidden = map[string]bool{
-	"nein:models": true, "nein:comandos": true, "nein:contexto": true, "todo": true, "nein:equipo": true,
+	"clear": true, "modelos": true, "nein:models": true, "nein:comandos": true, "nein:contexto": true, "todo": true, "nein:equipo": true,
 }
 
 func newEditor(painter brand.Painter) textarea.Model {
@@ -136,6 +136,7 @@ func (m Model) loadCommands() tea.Cmd {
 func (m Model) ownCommands() []menuItem {
 	return []menuItem{
 		{label: "/" + m.w.cmdNew, note: m.w.cmdNewNote, own: "new"},
+		{label: "/clear", note: m.w.cmdNewNote, own: "new"},
 		{label: "/" + m.w.cmdModel, note: m.w.cmdModelNote, own: "model"},
 		{label: "/" + m.w.cmdCompact, note: m.w.cmdCompactNote, own: "compact"},
 		{label: "/" + m.w.cmdQuit, note: m.w.cmdQuitNote, own: "quit"},

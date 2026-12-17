@@ -157,7 +157,8 @@ func TestSlashListsWhatCanRun(t *testing.T) {
 	want := strings.Join([]string{
 		"  ▸ /",
 		"  ▸ /nuevo        empieza una conversación nueva",
-		"    /modelo       modelos de la sesión y de cada clase",
+		"    /clear        empieza una conversación nueva",
+		"    /modelos      modelos de la sesión y de cada clase",
 		"    /compactar    resume la conversación para liberar contexto",
 		"    /salir        cierra la sesión",
 		"    /nein:estado  Ver objetivo, tareas, criterios y siguiente paso",
@@ -224,6 +225,16 @@ func TestOwnCommands(t *testing.T) {
 	h.key(tea.KeyEnter, 0)
 	if h.engine.closed != 1 {
 		t.Fatalf("cierres: %d", h.engine.closed)
+	}
+}
+
+func TestClearStartsAnotherSession(t *testing.T) {
+	h := withCommands(t)
+	h.settle("antes")
+	h.typeText("/clear")
+	h.key(tea.KeyEnter, 0)
+	if h.engine.fresh != 1 || len(h.engine.prompts) != 1 || strings.Contains(h.model.screen(), "▏ antes") {
+		t.Fatalf("/clear no abrió una sesión limpia:\n%s", h.model.screen())
 	}
 }
 

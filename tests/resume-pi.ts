@@ -81,10 +81,14 @@ try {
   await pi.until((event) => event.type === "response" && event.command === "new_session");
   pi.send({ type: "prompt", message: "otra" });
   await pi.until((event) => event.type === "agent_end");
-  await pi.close();
   const [second, secondFile] = read(record);
   assert.notEqual(second, first, "tras /new el id debe ser el de la sesión nueva");
   assert.ok(existsSync(secondFile));
+  pi.send({ type: "prompt", message: "/clear" });
+  await pi.until((event) => event.type === "response" && event.command === "prompt");
+  await pi.close();
+  assert.notEqual(read(record)[0], second, "/clear debe cambiar de sesión");
+  assert.ok(existsSync(secondFile), "la sesión anterior sigue disponible");
 
   // Un Pi hijo de otro proceso (trabajador, test) hereda la variable pero no escribe.
   const foreign = join(area, "foreign");
