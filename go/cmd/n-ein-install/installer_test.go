@@ -553,6 +553,7 @@ func TestSetupInstallsEverythingOnceFromPackage(t *testing.T) {
 	t.Setenv("N_EIN_HOME", home)
 	t.Setenv("N_EIN_LINK_DIR", links)
 	t.Setenv("N_EIN_PI_BIN", "")
+	t.Setenv("N_EIN_CODEGRAPH_BIN", "")
 	t.Setenv("N_EIN_BUN_BIN", writeFixture(t, t.TempDir(), "bun", fakeBunScript, 0o755))
 
 	plan, err := call(t, self, "setup", "--source", artifact, "--dry-run")
@@ -599,6 +600,7 @@ func TestSetupRevertsUpdateThatFailsDoctor(t *testing.T) {
 	t.Setenv("N_EIN_HOME", home)
 	t.Setenv("N_EIN_LINK_DIR", filepath.Join(t.TempDir(), "local-bin"))
 	t.Setenv("N_EIN_PI_BIN", "")
+	t.Setenv("N_EIN_CODEGRAPH_BIN", "")
 	t.Setenv("N_EIN_BUN_BIN", writeFixture(t, t.TempDir(), "bun", fakeBunScript, 0o755))
 	if output, err := call(t, self, "setup", "--source", first); err != nil {
 		t.Fatalf("%v\n%s", err, output)
