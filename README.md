@@ -125,7 +125,9 @@ Dentro de Pi:
 | `/nein:estado` · `/nein:sesiones` | Encargo y continuidad publicada |
 | `/nein:disenos` | Variantes, comentarios y comparación visual |
 | `/nein:contexto` · `/nein:continuar` | Medir contexto y continuar con guía y modelo conservados |
-| `/nein:models` | Tabla de modelos y esfuerzo |
+| `/modelos` · `/nein:models` | Tabla de modelos y esfuerzo |
+| `Alt+P` · `/permisos` | Preguntar, automático para limpieza local o solo lectura |
+| `/clear` | Conversación nueva sin borrar la anterior |
 | `/nein:modo <clase>` · `/nein:nuevo` | Fijar la clase o empezar otro encargo |
 | `/todo done N` · `/todo add …` | Marcar o añadir tareas del documento de trabajo |
 | `Ctrl+O` | Detalle completo de las herramientas |

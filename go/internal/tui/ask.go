@@ -75,6 +75,10 @@ func (m Model) choices(q engine.Question) []choice {
 }
 
 func (m *Model) open(q engine.Question) {
+	// select de Pi reúne el encabezado y el comando en title, sin campo message.
+	if title, body, ok := strings.Cut(q.Title, "\n"); ok && title == guardTitle && q.Method == engine.AskSelect {
+		q.Title, q.Message = title, body
+	}
 	next := ask{question: q}
 	if q.Method == engine.AskEditor {
 		next.text = q.Prefill
@@ -168,7 +172,7 @@ func (m Model) askKey(key tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 		choices := m.choices(current.question)
 		// BLINDAJE -> En una confirmación solo mueven las flechas: una «j» de lo que se estaba
 		// escribiendo no puede dejar el cursor sobre «ejecutar».
-		if current.question.Method == engine.AskConfirm && (value == "j" || value == "k") {
+		if (current.question.Method == engine.AskConfirm || current.question.Title == guardTitle) && (value == "j" || value == "k") {
 			return m, nil
 		}
 		switch value {

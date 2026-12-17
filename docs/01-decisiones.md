@@ -253,6 +253,12 @@ Samu no podía leer una revisión en su pestaña de Herdr («no me deja hacer sc
 
 Detalle en la [guía](guia.md) y en [su encargo](work/closed/2026-12-16-revisor-seguridad.md).
 
+### Permisos de sesión y launcher (17 de diciembre)
+
+Los permisos de Pi y `nein tui` duran solo en la sesión abierta. Samu eligió preguntar, automático para limpieza local acotada y solo lectura con consultas de terminal cerradas, en lugar de omitir todos los avisos o prohibir hasta `git status`. La política se aplica en las llamadas de herramientas de Pi: Go muestra el selector y su estado, no mantiene otra lista de permisos. `/clear` abre una sesión nueva sin borrar la anterior. `/modelos` es el nombre del panel y `/permisos` no altera el enrutado de modelos.
+
+Se descarta integrar Codex como runtime y desaparece su fila reservada en la portada. El proveedor `openai-codex` de Pi sigue disponible con sus modelos y cuotas.
+
 ## Recomendaciones de diseño, revisables
 
 El 7 de octubre Samu autorizó implementar y evaluar el reparto temprano y la investigación acotada con el mismo mecanismo de equipo, tras la [auditoría del piloto](../evals/results/2026-10-07-auditoria-paralelismo.md). La lectura puede delegarse sin preparar un encargo de escritura. Se mide por separado el ahorro de contexto y el avance paralelo, conservando checks e integración. Esto amplía el experimento; no demuestra ahorro ni activa por sí solo la preview personal. El estado de implementación y evaluación vive en WORK.md.

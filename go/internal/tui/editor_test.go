@@ -228,6 +228,21 @@ func TestOwnCommands(t *testing.T) {
 	}
 }
 
+func TestPermissionsShortcutKeepsDraftAndShowsMode(t *testing.T) {
+	for _, width := range []int{72, 152} {
+		h := open(t, width, 36)
+		h.typeText("mi borrador")
+		h.key('p', tea.ModAlt)
+		if h.input() != "mi borrador" || len(h.engine.prompts) != 1 || h.engine.prompts[0] != "/permisos" {
+			t.Fatalf("atajo: %q, %q", h.input(), h.engine.prompts)
+		}
+		h.event(engine.Status{Key: "nein-permissions", Text: "solo lectura"})
+		if !strings.Contains(h.model.screen(), "solo lectura") {
+			t.Fatal(h.model.screen())
+		}
+	}
+}
+
 func TestClearStartsAnotherSession(t *testing.T) {
 	h := withCommands(t)
 	h.settle("antes")

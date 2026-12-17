@@ -68,6 +68,21 @@ func (h *harness) answered(id string) (engine.Answer, bool) {
 	return answer, ok
 }
 
+func TestPermissionChoicesKeepTheGuard(t *testing.T) {
+	h := open(t, 96, 28)
+	h.ask(engine.Question{ID: "p", Method: engine.AskSelect, Title: "Comando destructivo\nBorrado.\nrm -rf src", Options: []string{"No ejecutar", "Ejecutar una vez", "Siempre en esta sesión", "Activar automático"}})
+	h.typeText("j")
+	if screen := h.model.screen(); !strings.Contains(screen, "COMANDO DESTRUCTIVO") || !strings.Contains(screen, "rm -rf src") || !strings.Contains(screen, "▸ No ejecutar") {
+		t.Fatal(screen)
+	}
+	h.key(tea.KeyDown, 0)
+	h.key(tea.KeyDown, 0)
+	h.key(tea.KeyEnter, 0)
+	if a, ok := h.answered("p"); !ok || a != engine.Value("Siempre en esta sesión") {
+		t.Fatalf("permiso: %+v", a)
+	}
+}
+
 func TestGuardQuestionIsAPanel(t *testing.T) {
 	h := asking(t, 72, 24)
 	h.expectScreen(`

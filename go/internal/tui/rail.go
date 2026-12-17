@@ -188,6 +188,10 @@ func (m Model) statusLine(width int) string {
 	p, w, data := m.p, m.w, m.rail
 	type segment struct{ plain, painted string }
 	var segments []segment
+	if mode := m.status["nein-permissions"]; mode != "" {
+		mode = ansi.Truncate(mode, width, "…")
+		segments = append(segments, segment{mode, p.Fg(brand.Yellow, mode)})
+	}
 	if data.doc {
 		total, done := 0, 0
 		for _, task := range data.tasks {
@@ -280,7 +284,11 @@ func (m Model) railLines(rows int) ([]string, int) {
 	row := func(key, value string) string {
 		return p.Fg(brand.Faint, key+strings.Repeat(" ", max(1, 10-ansi.StringWidth(key)))) + p.Fg(brand.Muted, ansi.Truncate(value, railWidth-10, "…"))
 	}
-	session = append(session, row(w.railModel, model), row(w.railBranch, branch), "")
+	session = append(session, row(w.railModel, model), row(w.railBranch, branch))
+	if mode := m.status["nein-permissions"]; mode != "" {
+		session = append(session, row("alt+p", mode))
+	}
+	session = append(session, "")
 	context := -1
 	if data.stats.ContextPercent >= 0 {
 		context = int(data.stats.ContextPercent + 0.5)
