@@ -519,8 +519,12 @@ func TestShiftArrowsScrollAndLeaveTheEditorAlone(t *testing.T) {
 	if h.model.scroll != 0 || h.model.editor.Value() != "a medias" {
 		t.Fatalf("scroll = %d, editor = %q", h.model.scroll, h.model.editor.Value())
 	}
-	// Sin mayúsculas, la flecha sigue siendo del editor: recorre lo ya enviado.
 	h.key(tea.KeyUp, 0)
+	if h.model.scroll != 1 || h.model.editor.Value() != "a medias" {
+		t.Fatalf("flecha en el borde: scroll = %d, editor = %q", h.model.scroll, h.model.editor.Value())
+	}
+	h.key(tea.KeyDown, 0)
+	h.key('p', tea.ModCtrl)
 	if h.model.scroll != 0 || h.model.editor.Value() != "hazlo" {
 		t.Fatalf("scroll = %d, editor = %q", h.model.scroll, h.model.editor.Value())
 	}

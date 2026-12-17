@@ -425,16 +425,24 @@ func (m Model) editorKey(msg tea.KeyPressMsg) (Model, tea.Cmd) {
 		}
 	case "enter":
 		return m.submit()
-	case "up":
-		if m.editor.Line() == 0 && len(m.history) > 0 {
+	case "ctrl+p", "ctrl+n":
+		if value == "ctrl+p" && m.recall > 0 {
 			m.remember(-1)
-			m.refreshMenu()
+		} else if value == "ctrl+n" && m.recall < len(m.history) {
+			m.remember(1)
+		}
+		m.refreshMenu()
+		return m, nil
+	case "up", "down":
+		// Una sola línea de texto puede ocupar varias filas al ancho actual del editor.
+		m.editor.SetWidth(m.total())
+		row := m.editor.LineInfo()
+		if value == "up" && m.editor.Line() == 0 && row.RowOffset == 0 {
+			m.scrollBy(1)
 			return m, nil
 		}
-	case "down":
-		if m.editor.Line() == m.editor.LineCount()-1 && m.recall < len(m.history) {
-			m.remember(1)
-			m.refreshMenu()
+		if value == "down" && m.editor.Line() == m.editor.LineCount()-1 && row.RowOffset+1 >= row.Height {
+			m.scrollBy(-1)
 			return m, nil
 		}
 	}

@@ -68,19 +68,44 @@ func TestHistoryRecallsWhatWasSent(t *testing.T) {
 	h.settle("uno")
 	h.settle("dos")
 	h.typeText("a medias")
-	h.key(tea.KeyUp, 0)
+	h.key('p', tea.ModCtrl)
 	if h.input() != "dos" {
 		t.Fatalf("arriba: %q", h.input())
 	}
-	h.key(tea.KeyUp, 0)
-	h.key(tea.KeyUp, 0)
+	h.key('p', tea.ModCtrl)
+	h.key('p', tea.ModCtrl)
 	if h.input() != "uno" {
 		t.Fatalf("arriba hasta el principio: %q", h.input())
 	}
-	h.key(tea.KeyDown, 0)
-	h.key(tea.KeyDown, 0)
+	h.key('n', tea.ModCtrl)
+	h.key('n', tea.ModCtrl)
 	if h.input() != "a medias" {
 		t.Fatalf("abajo debía devolver lo que se estaba escribiendo: %q", h.input())
+	}
+}
+
+func TestArrowsReadBeyondDraft(t *testing.T) {
+	for _, draft := range []string{"uno\ndos", strings.Repeat("palabra ", 18)} {
+		h := long(t)
+		h.send(tea.PasteMsg{Content: draft})
+		h.key(tea.KeyUp, 0)
+		if h.input() != draft || h.model.scroll != 0 {
+			t.Fatalf("subir dentro del borrador: %q, scroll %d", h.input(), h.model.scroll)
+		}
+		for range 6 {
+			h.key(tea.KeyUp, 0)
+		}
+		before := h.model.scroll
+		h.key(tea.KeyDown, 0)
+		if before == 0 || h.model.scroll != before || h.input() != draft {
+			t.Fatalf("bajar dentro del borrador: %q, scroll %d → %d", h.input(), before, h.model.scroll)
+		}
+		for range 8 {
+			h.key(tea.KeyDown, 0)
+		}
+		if h.model.scroll != 0 || h.input() != draft {
+			t.Fatalf("bajar al final: %q, scroll %d", h.input(), h.model.scroll)
+		}
 	}
 }
 

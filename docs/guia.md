@@ -232,7 +232,8 @@ Claude conserva sus tareas en segundo plano y avisos nativos; la paleta expone `
 |---|---|
 | `enter` | envía el encargo; con ein trabajando, lo encola para cuando acabe sus herramientas |
 | `alt+enter`, `shift+enter`, `ctrl+j` | salto de línea |
-| `↑` `↓` | recorren lo ya enviado |
+| `↑` `↓` | mueven el cursor en el borrador; en la primera o última fila desplazan la conversación una línea |
+| `ctrl+p` `ctrl+n` | recorren lo ya enviado y recuperan el borrador al volver al final; con un menú abierto eligen opción |
 | `esc` | interrumpe el turno y devuelve al editor lo que esperaba en la cola |
 | `/` | lista lo que se puede ejecutar: `/nuevo`, `/clear`, `/modelos`, `/permisos`, `/compactar`, `/salir` y los comandos, skills y plantillas de Pi |
 | `@` | completa un fichero del proyecto |
