@@ -502,6 +502,8 @@ assert.equal(git("rev-parse", "main"), baseSha);
   // BLINDAJE -> Sin el envoltorio de n_ein el puente usaría su propio Claude, con las claves de pago del entorno.
   assert.match(missing(), /abre Pi con nein/);
   mkdirSync(join(config, ".."), { recursive: true });
+  writeFileSync(config, JSON.stringify({ provider: { pathToClaudeCodeExecutable: claudeBin } }));
+  assert.match(missing(), /abre Pi con nein/, "un ejecutable existente fuera del envoltorio no vale");
   writeFileSync(config, JSON.stringify({ provider: { pathToClaudeCodeExecutable: join(packageRoot, "bin/n-ein-claude-bridge") } }));
   assert.deepEqual(claudeBridge(packageRoot), {
     extension: bridgeDir,

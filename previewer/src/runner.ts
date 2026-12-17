@@ -70,7 +70,9 @@ export function claudeBridge(packageRoot: string): Bridge {
   } catch {
     // Sin archivo o ilegible: mismo arreglo.
   }
-  if (typeof wrapper !== "string" || !existsSync(wrapper)) return { missing: `el puente de Claude no está configurado (${config}); abre Pi con nein una vez` };
+  if (wrapper !== join(packageRoot, "bin/n-ein-claude-bridge") || !existsSync(wrapper)) {
+    return { missing: `el puente de Claude no apunta al envoltorio de esta instalación (${config}); abre Pi con nein una vez` };
+  }
   return { extension, env: { CLAUDE_CONFIG_DIR: configDir, N_EIN_BRIDGE_CLAUDE_BIN: claude } };
 }
 
