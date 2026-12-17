@@ -1,9 +1,9 @@
 # Continuar tras el límite de uso
 
-Estado: activo · Rama: feat/permisos-012 · Tests: scripts/check.sh
+Estado: cerrado · Rama: feat/permisos-012 · Tests: scripts/check.sh
 Autorización: implementar, probar y volver a empaquetar 0.12.0-alpha.1 en local; sin publicar ni actualizar la instalación personal.
 Objetivo: que la cuenta atrás de la cuota no se quede congelada y que, si el límite corta un turno, n_ein pregunte si debe seguir solo al restablecerse.
-Siguiente: suite y paquete.
+Siguiente: ninguno; se publica con la release 0.12.0-alpha.1.
 
 ## Pedidos
 
@@ -20,8 +20,8 @@ Siguiente: suite y paquete.
 
 - [x] T1 · Cuenta atrás que se refresca — tests/usage-resume.ts con reloj simulado (rojo antes) y TestScheduledResumeIsVisible (rojo antes).
 - [x] T2 · Preguntar y continuar tras el límite — tests/usage-resume.ts (aceptar, rechazar, escribir, ocupada, sin hora, otro error, nuevo corte), tests/usage-pi.ts con Pi real por RPC y tipos contra Pi 1.10.0.
-- [ ] T3 · Suite y paquete. Blocked by: T2.
+- [x] T3 · Suite y paquete — `./scripts/check.sh` completo en `4400991` y paquete macOS arm64 desde una copia limpia de ese commit, con instalación de prueba y SHA-256 correctos.
 
 ## Registro
 
-Dime todos los cambios implementados, esta el clear y el cambio de modelo a modelos?? Luego tengo un par de cosas mas antes de sacar la nueva version : si salta el limite de uso, que pregunte si quiero continuar cuando se restablezca automaticamente o no. Mirar de refrescar lo del tiempo que le queda a las 5h para que vuelva a funcionar.
+T1 y T2 `6fb1cbe`; `4400991` evita que un rechazo de Claude sin cuota agotada ofrezca esperar, detectado al revisar el cambio. Comprobado con reloj simulado y Pi real por RPC; no se ha observado un corte real de cuota tras el cambio. Claude Code sigue con su propio sistema.
