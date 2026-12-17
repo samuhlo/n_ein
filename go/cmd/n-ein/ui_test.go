@@ -83,7 +83,7 @@ func homeState() appState {
 	menu := []menuItem{
 		{"Pi", "", "p", "pi"},
 		{"Claude Code", "", "c", "claude"},
-		{"Codex", "sin adaptador", "", ""},
+		{"Revisor", "sin revisión", "", ""},
 		{"Sesión propia", "sobre Pi", "t", "tui"},
 		{"Elegir una sesión", "2 recientes", "s", "view:2"},
 	}
@@ -113,7 +113,7 @@ func TestHomeOffersRuntimesAndShortcuts(t *testing.T) {
 	m.row = 2
 	updated, _ = m.Update(key(tea.KeyEnter, ""))
 	if got := updated.(uiModel).launch; got != "" {
-		t.Fatalf("Codex sin adaptador no debe lanzar nada: %q", got)
+		t.Fatalf("Una fila sin acción no debe lanzar nada: %q", got)
 	}
 	m.row = 0
 	updated, _ = m.Update(key(tea.KeyEnter, ""))

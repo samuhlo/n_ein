@@ -82,7 +82,7 @@ const second = store.startRun({ sessionId: session.id, baseSha, headSha, model: 
 store.finishRun(second.id, {
   status: "done", summary: "Recorta el texto.",
   tour: [{ title: "El recorte", plain: "Ahora corta a tres.", why: "Los nombres se ven cortados.", files: ["text.ts", "old.ts"] }],
-  findings: [{ ...sample('<script>alert("x")</script>'), thread: evil.thread, probe: {
+  findings: [{ ...sample('<script>alert("x")</script>'), thread: evil.thread, security: true, preexisting: true, probe: {
     command: "bash p.sh", file: "p.sh", source: "exit 0", exitCode: 0, output: "ok", reproduced: false,
     outcome: "not_applicable", reason: "El backup ahora contiene el archivo.",
     baseline: { sha: baseSha, outcome: "passed", reason: "La base conserva los datos.", exitCode: 0, output: "ok" },
@@ -115,6 +115,7 @@ assert.ok(view);
   assert.deepEqual(view.findings.map((item) => item.canPick), [true, false, false], "ni lo descartado ni lo resuelto se envían");
   assert.equal(resolved.checkNote, "ya no corta");
   assert.equal(current.verification, "falta probarlo con emojis");
+  assert.deepEqual(view.findings.map((item) => [item.security, item.preexisting]), [[true, true], [false, false], [false, false]], "la marca de seguridad y «ya estaba» llegan a la vista");
   assert.deepEqual(view.files.map((file) => file.path), ["text.ts", "old.ts"], "los archivos siguen el orden del recorrido");
   assert.deepEqual([view.files[0]?.added, view.files[0]?.removed, view.files[0]?.marks], [1, 1, 1], "cuánto cambia y cuántas marcas lleva");
   const place = current.citations[0];

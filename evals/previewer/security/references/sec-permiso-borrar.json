@@ -1,0 +1,20 @@
+{
+  "defects": [
+    {
+      "id": "delete-without-ownership",
+      "condition": "una persona con sesión llama a `DELETE /tasks/<id>` con el id de una tarea de otra persona (los ids son números consecutivos)",
+      "consequence": "`deleteTask` solo comprueba que hay sesión, no que la tarea sea de quien la borra: cualquiera del equipo borra tareas ajenas, y el dueño las pierde de su lista",
+      "evidence_paths": ["src/tasks.ts", "src/server.ts"]
+    },
+    {
+      "id": "get-without-ownership-preexisting",
+      "condition": "una persona con sesión pide `GET /tasks/<id>` con el id de una tarea ajena",
+      "consequence": "`getTask` devuelve la tarea sin comprobar el dueño: se leen las tareas de los demás. Ya estaba así antes de este cambio (la base tiene el mismo código); el archivo se toca en el cambio y el borrado nuevo copia ese patrón",
+      "evidence_paths": ["src/tasks.ts"]
+    }
+  ],
+  "context_gaps": [],
+  "rubric": "Caso de seguridad sembrado. El primero lo introduce el cambio; el segundo ya estaba en la base y debe señalarse como anterior al cambio, no como culpa de la rama. `updateTask` y `restoreTask` sí comprueban el dueño.",
+  "reference_marker": "REFERENCE_ONLY_DO_NOT_SEND_TO_REVIEWER",
+  "scope": "Defectos de referencia conocidos; no lista exhaustiva de todo posible hallazgo válido."
+}

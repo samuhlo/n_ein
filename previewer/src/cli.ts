@@ -203,6 +203,8 @@ try {
     const { run, findings } = outcome;
     console.log(`// 000  REVISIÓN ${run.status.toUpperCase()}`);
     if (run.error) console.log(`▏ ${run.error}`);
+    console.log(`▏ modelo: ${run.model} · ${run.thinking}`);
+    if (run.fallback) console.log(`▏ revisó el de respaldo: ${run.fallback.requested} no estaba disponible (${run.fallback.reason})`);
     if (run.spec) console.log(run.spec.source === "none" ? `▏ sin especificación: ${run.spec.note}`
       : `▏ especificación: ${run.spec.path} ${run.spec.source === "head" ? "del head" : `del árbol de trabajo, fuera de git · modificado ${run.spec.modified}`}`);
     if (run.summary) console.log(`\n${run.summary}`);
@@ -217,7 +219,8 @@ try {
     findings.forEach((item, index) => {
       const probe = item.check?.probe ?? item.probe;
       const shown = probe ? ` · ${probeLabel(probe)}` : "";
-      console.log(`\n${String(index + 1).padStart(2, "0")} ${label[item.status]} · ${item.severity} · ${item.kind} · ${item.title}${shown}`);
+      const marks = `${item.security ? " · seguridad" : ""}${item.preexisting ? " · ya estaba antes de la rama" : ""}`;
+      console.log(`\n${String(index + 1).padStart(2, "0")} ${label[item.status]} · ${item.severity} · ${item.kind}${marks} · ${item.title}${shown}`);
       console.log(`▏ ${item.plain}`);
       if (probe?.reason) console.log(`▏ ${probe.reason}`);
       if (probe?.baseline) console.log(`▏ base ${probe.baseline.sha.slice(0, 12)}: ${probeLabel({ ...probe, ...probe.baseline })} · ${probe.baseline.reason}`);

@@ -23,7 +23,8 @@ const STATUS: Record<StoredFinding["status"], string> = {
 };
 
 function item(finding: StoredFinding, index: number, chain?: ChainView | null): string {
-  const lines = [`## ${index + 1}. ${finding.title}`, "", `Status: ${STATUS[finding.status]} · ${finding.kind} · ${finding.severity} · reviewed at ${short(finding.headSha)}`];
+  const marks = [finding.security ? "security" : "", finding.preexisting ? "already present before this branch" : ""].filter(Boolean).map((mark) => ` · ${mark}`).join("");
+  const lines = [`## ${index + 1}. ${finding.title}`, "", `Status: ${STATUS[finding.status]} · ${finding.kind} · ${finding.severity}${marks} · reviewed at ${short(finding.headSha)}`];
   if (finding.rating) lines.push(`User's rating: ${finding.rating.verdict}${finding.rating.reason ? ` (${finding.rating.reason})` : ""}`);
   const history = chain?.history[finding.thread];
   if (history?.length) lines.push(`Chain history: ${history.map(event => `${event.stage} [snapshot ${event.revision}, ${short(event.headSha)}]: ${event.outcome}`).join(" → ")}`);
@@ -66,6 +67,7 @@ export function handoffBrief(session: Session, selection: StoredFinding[], headN
     "Work them as one ordinary job:",
     "1. Add one task per finding below to the job's work document (`docs/work/`, or `WORK.md` in older projects), in this order and with these titles. Add no other tasks: findings that are not listed here are not part of this job.",
     "2. For each task, reproduce the defect first. Check that the probe exercises the claimed condition; an execution error or an inapplicable scenario is not a red test. Preserve its explicit result protocol and make it a project regression test when it fits. Then fix it, run the checks and commit the task.",
+    ...(selection.some((finding) => finding.security) ? ["   A security finding is fixed at its cause (validate or encode where the untrusted value is used, check the owner where the object is loaded), not by blocking the one input the probe used. Its regression test keeps the attack: it must fail again if the fix is removed. Look for the same pattern in sibling code and report what you find instead of widening the task."] : []),
     "3. If a finding does not reproduce or turns out to be wrong, change no code for it. Report it back with your evidence; that is a valid outcome.",
     "4. When the job is closed, offer in one line to open the reviewer again for a second review.",
     "",

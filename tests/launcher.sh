@@ -6,7 +6,7 @@ test_dir="$(mktemp -d)"
 trap 'rm -rf "$test_dir"' EXIT
 # Hogar propio: lo instalado en el hogar real (como el puente de Claude) no cambia lo esperado.
 export N_EIN_HOME="$test_dir/n_ein"
-unset CLAUDE_CONFIG_DIR ANTHROPIC_API_KEY NODE_COMPILE_CACHE
+unset CLAUDE_CONFIG_DIR ANTHROPIC_API_KEY NODE_COMPILE_CACHE N_EIN_BRIDGE_CLAUDE_BIN
 # La versión de Pi la marca runtime.json: el Pi falso la repite para no tocar los tests en cada subida.
 # El modelo principal por defecto también sale de runtime.json (desde el 5 de octubre, nein/auto).
 export N_EIN_TEST_PI_MODEL="$(bun -e 'console.log((await Bun.file(process.argv[1]).json()).pi.model)' "$repo_dir/runtime.json")"
@@ -27,6 +27,7 @@ fi
   printf '%s\n' "$@"
 } > "$N_EIN_CAPTURE"
 printf '%s\n' "${N_EIN_CODEGRAPH_BIN:-}" > "$N_EIN_CAPTURE.codegraph"
+printf '%s|%s\n' "${N_EIN_SESSION_UI:-}" "${N_EIN_MOSHI:-}" > "$N_EIN_CAPTURE.ui"
 printf '%s\n' "${TMPDIR:-}" "$PPID" "${NODE_COMPILE_CACHE:-}" > "$N_EIN_CAPTURE.tmp"
 printf '%s\n' "${CLAUDE_CONFIG_DIR:-}" "${ANTHROPIC_API_KEY:-}" "${N_EIN_BRIDGE_CLAUDE_BIN:-}" > "$N_EIN_CAPTURE.env"
 # Como la extensión resume.ts: solo el Pi hijo del lanzador deja su sesión.
@@ -164,6 +165,16 @@ rg -Fq "PI_EXT_CHECK :: list: $N_EIN_HOME/dev/pi-extensions" "$test_dir/err"
 N_EIN_PI_EXTENSIONS_FILE="$test_dir/sin-lista" "$repo_dir/bin/n-ein-dev" --print 'doctor'
 awk 'previous == "-e" { print } { previous = $0 }' "$N_EIN_CAPTURE" > "$test_dir/extensions"
 printf '%s\n' "$repo_dir/pi-package" | diff -u - "$test_dir/extensions"
+# Las rutas de los dos hooks oficiales activan los avisos integrados sin cargar dos emisores.
+unset N_EIN_MOSHI
+touch "$test_dir/home/.pi/agent/extensions/"{herdr-agent-state,moshi-hooks}.ts
+printf '%s\n' '~/.pi/agent/extensions/herdr-agent-state.ts' '~/.pi/agent/extensions/moshi-hooks.ts' > "$N_EIN_HOME/dev/pi-extensions"
+HOME="$test_dir/home" N_EIN_HANDOFF_OUT="$test_dir/return" "$repo_dir/bin/n-ein-dev" --mode rpc
+rg -Fxq 'rpc|1' "$N_EIN_CAPTURE.ui"
+absent 'herdr-agent-state.ts|moshi-hooks.ts' "$N_EIN_CAPTURE"
+HOME="$test_dir/home" N_EIN_SESSION_UI=rpc "$repo_dir/bin/n-ein-dev" --mode rpc
+rg -Fxq '|' "$N_EIN_CAPTURE.ui"
+absent 'herdr-agent-state.ts|moshi-hooks.ts' "$N_EIN_CAPTURE"
 rm "$N_EIN_HOME/dev/pi-extensions"
 
 # [FLOW] Al salir en una terminal, debajo de la pista de Pi va la de n_ein; sin terminal o sin sesión
@@ -176,6 +187,7 @@ mkdir -p "$test_dir/sessions"
 printf '{}\n' > "$test_dir/sessions/019a-test.jsonl"
 export N_EIN_FAKE_SESSION="$test_dir/sessions/019a-test.jsonl"
 in_tty "$repo_dir/bin/n-ein-dev" > "$test_dir/tty"
+rg -Fxq 'tui|' "$N_EIN_CAPTURE.ui"
 rg -Fq 'Para volver con n_ein (el comando de arriba abre Pi sin n_ein):' "$test_dir/tty"
 rg -Fxq "cd $test_dir/project && $repo_dir/bin/n-ein-dev --session 019a-test" "$test_dir/tty"
 "$repo_dir/bin/n-ein-dev" --print 'sin terminal' > "$test_dir/out"

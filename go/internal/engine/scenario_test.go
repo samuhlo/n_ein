@@ -170,13 +170,13 @@ func session(t *testing.T, e Engine, between func(step string, events []Event)) 
 		t.Fatalf("medidas de la sesión: %+v, %v", stats, err)
 	}
 
-	step("rechazo", turn(t, e, "bash: rm -rf victima", answer(t, e, Confirm(false))),
+	step("rechazo", turn(t, e, "bash: rm -rf victima", answer(t, e, Value("No ejecutar"))),
 		slices.Concat(announced("tui-2", "rm -rf victima"),
-			[]string{"pregunta confirm: Comando destructivo", "acaba tui-2 bash: mal, sin ejecutar"}, closing)...)
+			[]string{"pregunta select: Comando destructivo\nrm recursivo fuera del temporal.\nrm -rf victima", "acaba tui-2 bash: mal, sin ejecutar"}, closing)...)
 
-	step("permiso", turn(t, e, "bash: rm -rf permitida", answer(t, e, Confirm(true))),
+	step("permiso", turn(t, e, "bash: rm -rf permitida", answer(t, e, Value("Ejecutar una vez"))),
 		slices.Concat(announced("tui-3", "rm -rf permitida"),
-			[]string{"pregunta confirm: Comando destructivo", "acaba tui-3 bash: bien"}, closing)...)
+			[]string{"pregunta select: Comando destructivo\nrm recursivo fuera del temporal.\nrm -rf permitida", "acaba tui-3 bash: bien"}, closing)...)
 
 	started := time.Now()
 	step("interrupción", turn(t, e, "bash: sleep 30", func(event Event) {
