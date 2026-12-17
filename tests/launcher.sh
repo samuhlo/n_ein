@@ -6,7 +6,7 @@ test_dir="$(mktemp -d)"
 trap 'rm -rf "$test_dir"' EXIT
 # Hogar propio: lo instalado en el hogar real (como el puente de Claude) no cambia lo esperado.
 export N_EIN_HOME="$test_dir/n_ein"
-unset CLAUDE_CONFIG_DIR ANTHROPIC_API_KEY NODE_COMPILE_CACHE
+unset CLAUDE_CONFIG_DIR ANTHROPIC_API_KEY NODE_COMPILE_CACHE N_EIN_BRIDGE_CLAUDE_BIN
 # La versión de Pi la marca runtime.json: el Pi falso la repite para no tocar los tests en cada subida.
 # El modelo principal por defecto también sale de runtime.json (desde el 5 de octubre, nein/auto).
 export N_EIN_TEST_PI_MODEL="$(bun -e 'console.log((await Bun.file(process.argv[1]).json()).pi.model)' "$repo_dir/runtime.json")"
