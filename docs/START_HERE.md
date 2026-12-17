@@ -15,7 +15,7 @@ El experimento de equipo se conserva desactivado: `N_EIN_TEAM=1` lo habilita exp
 ## Estado y continuidad
 
 - Rama del proyecto: consultar Git y el documento de trabajo de la rama en `docs/work/`; la conversación actual prevalece sobre propuestas anteriores.
-- Versión del checkout: consultar `VERSION`. Preview preparada en local: `0.12.0-alpha.1`. [Notas de versión](releases/0.12.0-alpha.1.md). La versión personal instalada se comprueba en su `install.json`; publicar no la actualiza por sí solo.
+- Versión del checkout: consultar `VERSION`. Entrega actual: `0.12.0-alpha.1`, canal preview. [Notas de versión](releases/0.12.0-alpha.1.md). La versión personal instalada se comprueba en su `install.json`; publicar no la actualiza por sí solo.
 - Pi, Claude Code, el puente de Claude y CodeGraph se fijan en `runtime.json`, con sus lockfiles; el vigía de runtimes los sube cuando la matriz pasa. No asumir que los binarios globales coinciden.
 - Preferencias y ajustes personales viven fuera del paquete, en `~/.n_ein`. Mantener credenciales en su hogar nativo; no copiarlas desde el banco.
 - Cada encargo que no se puede retomar desde el diff tiene su documento en `docs/work/`, única guía de ese encargo; al cerrarse pasa a `docs/work/closed/`. Decisiones duraderas, glosario e instrucciones del proyecto aportan memoria selectiva.
@@ -28,7 +28,7 @@ El TODO legible con el modo de actividad y la rama, un documento por encargo, la
 
 ## Entrega actual
 
-`0.12.0-alpha.1` reúne la continuación tras el límite de uso con la cuenta atrás al día, los avisos de Herdr y Moshi, las preguntas plegables y la lectura con flechas en `nein tui`, los permisos de sesión, `/clear`, `/modelos`, la portada sin la fila de Codex y las mejoras de p_reviewer (navegación, modelo de riesgo y seguridad). Preparada en local, sin publicar.
+`0.12.0-alpha.1` reúne la continuación tras el límite de uso con la cuenta atrás al día, los avisos de Herdr y Moshi, las preguntas plegables y la lectura con flechas en `nein tui`, los permisos de sesión, `/clear`, `/modelos`, la portada sin la fila de Codex y las mejoras de p_reviewer (navegación, modelo de riesgo y seguridad). Publicación verificada (adjuntos, attestation y Pages) en su documento de `docs/work/closed/`.
 
 `0.11.0-alpha.7` pinta como título los títulos de sección `// NNN` que llegan sin su marca de Markdown, en Pi y en `nein tui`. Publicación verificada (adjuntos, attestation y Pages) en su documento de `docs/work/closed/`.
 
