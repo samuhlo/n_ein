@@ -187,12 +187,21 @@ for (const command of ["git diff --output=x", "git status; touch x", "git status
 for (const toolName of ["read", "grep", "codegraph_explore", "nein_ask"]) {
   assert.equal(await handler({ toolName, input: {} }, withUI(false)), undefined);
 }
+// El git del entorno de quien abrió n_ein, no el de /usr/bin: en macOS ese es un lanzador de Xcode
+// que puede tardar o pedir instalar las herramientas de línea de comandos.
+const ownGit = join(project, "own bin");
+mkdirSync(ownGit);
+symlinkSync(Bun.which("git")!, join(ownGit, "git"));
+const path = process.env.PATH;
+process.env.PATH = `${ownGit}:${path}`;
 for (const command of ["git status", "git status --short", "git diff", "git diff --cached", "git diff --stat"]) {
   const input = { command };
   assert.equal(await handler({ toolName: "bash", input }, withUI(false)), undefined);
   assert.match(input.command, /--no-optional-locks/);
+  assert.ok(input.command.includes(`'${join(ownGit, "git")}' --no-pager`), input.command);
   assert.equal(Bun.spawnSync(["bash", "-c", input.command], { cwd: project }).exitCode, 0);
 }
+process.env.PATH = path;
 assert.equal(Bun.spawnSync(["git", "config", "filter.custom.clean", "false"], { cwd: project }).exitCode, 0);
 assert.equal((await bash("git status"))?.block, true);
 await selectMode("", withUI(-1));
