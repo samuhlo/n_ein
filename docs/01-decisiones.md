@@ -288,6 +288,19 @@ Se descarta integrar Codex como runtime y desaparece su fila reservada en la por
 - Cuando el límite de uso corta un turno, n_ein pregunta si debe continuar al restablecerse la cuota. Si aceptas, envía «Continúa donde lo dejaste» con el mismo modelo, nunca otro, un minuto después de la hora indicada por el error o por la última lectura. Comprueba el reloj cada 30 s, para no descuadrarse si el equipo se suspende, y también ofrece el límite semanal con día y hora. Lo cancela cualquier entrada tuya. Se descartó avisar al 90 %.
 - Para leer sin contestar ni reemplazar el borrador, `tab` pliega y recupera la pregunta en `nein tui`, las flechas desplazan la conversación al llegar al borde del editor y el historial pasa a `ctrl+p/n`.
 
+### Copiar con el ratón y carril desplegable en `nein tui` (18 de diciembre)
+
+Samu no podía copiar nada de la sesión propia («no puedo copiar nada de nuestra tui propia»): la interfaz pide el ratón para la rueda y los clics, y con eso Herdr deja de seleccionar. Pidió además desplegar las tareas del carril y que el carril se desplazase por su cuenta.
+
+- **La selección es de la interfaz.** Elegido por Samu frente a una tecla que soltase el ratón a la terminal, que en una selección de varias líneas se lleva el carril y deja sin rueda ni clic. Arrastrar marca y soltar copia, por el mismo portapapeles que `tab y` (OSC 52, o el fichero de `N_EIN_TUI_COPY`). La de la terminal sigue con `mayús`.
+- **Se copia lo que se ve**, con los saltos de línea de la pantalla, como una selección de terminal, y sin la barra `│` del código. El texto original de una respuesta sigue siendo `tab y`.
+- **El clic actúa al soltar.** Al pulsar no se sabe aún si es un clic o el principio de un arrastre.
+- **`alt+t` o un clic despliegan las tareas**, todas y con el título entero. Plegadas siguen siendo la vista normal y siempre enseñan la que está en curso.
+- **El carril se queda la rueda solo si no cabe entero.** Sus bordes dicen cuánto queda fuera. Antes, lo que no cabía se cortaba por abajo.
+- Fuera: seleccionar texto del carril, del pie o de una pregunta, doble clic para una palabra y teclas para desplazar el carril.
+
+Detalle en [su encargo](work/closed/2026-12-18-tui-seleccion.md).
+
 ## Recomendaciones de diseño, revisables
 
 El 7 de octubre Samu autorizó implementar y evaluar el reparto temprano y la investigación acotada con el mismo mecanismo de equipo, tras la [auditoría del piloto](../evals/results/2026-10-07-auditoria-paralelismo.md). La lectura puede delegarse sin preparar un encargo de escritura. Se mide por separado el ahorro de contexto y el avance paralelo, conservando checks e integración. Esto amplía el experimento; no demuestra ahorro ni activa por sí solo la preview personal. El estado de implementación y evaluación vive en WORK.md.

@@ -1,9 +1,9 @@
 # Copiar con el ratón y carril desplegable en `nein tui`
 
-Estado: activo · Rama: feat/tui-seleccion · Tests: `go test ./internal/tui` y `./scripts/check.sh`
+Estado: cerrado · Rama: feat/tui-seleccion · Tests: `go test ./internal/tui` y `./scripts/check.sh`
 Autorización: implementación de los tres pedidos, cadena #52 a #55 puesta al día con main y una quinta PR encima (Samu, 18 de diciembre, por el selector: «Selección propia» y «Cadena al día y quinta PR»). Sin fusionar ni publicar versión.
 Objetivo: que se pueda copiar texto de la sesión propia arrastrando con el ratón, y que las tareas del carril se desplieguen enteras y el carril se desplace por su cuenta.
-Siguiente: T4.
+Siguiente: que Samu lo pruebe por SSH dentro de Herdr y decida la fusión de la cadena.
 
 ## Pedidos
 
@@ -30,9 +30,12 @@ Lo que comparte código y debe seguir igual: clic en un recibo y en un fichero d
 - [x] T1 · Copiar arrastrando — `go test ./internal/tui -run 'Dragging|AClickWithout|Selecting'`: varias líneas y un tramo de una, hacia delante y hacia atrás, marca en vídeo inverso hasta la tecla siguiente, clic sin arrastre intacto, nunca el carril, con la conversación desplazada y arrastrando por encima, en una vista, en una sesión caída y al fichero.
 - [x] T2 · Carril con rueda propia — `go test ./internal/tui -run 'TheRailScrolls|TheWheelOverARail'`: con el carril más alto que la pantalla la rueda sobre él enseña lo de abajo sin mover la conversación, con `↓ N más` y `↑ N más` en sus bordes; sobre la conversación la rueda es suya; si el carril cabe, la rueda sobre él mueve la conversación.
 - [x] T3 · Tareas desplegables — `go test ./internal/tui -run 'TasksUnfold|UnfoldingTasks|ClickingTheTasks'`: plegadas con `… 4 más · alt+t`, desplegadas las dieciséis con el título en dos líneas y `alt+t pliega` al final del carril, la tecla deja a la vista la tarea en curso, el clic alterna sin mover el carril y el de un fichero sigue abriendo su diff; sin tareas, con el carril oculto y en 90 columnas. En vivo en tmux a 130×22 con `nein tui --demo`: `alt+t`, rueda sobre el carril y arrastre con eventos de ratón reales.
-- [ ] T4 · Cierre — guía, ayuda, decisiones, `./scripts/check.sh` y PR sobre #55. Pedidos: P1, P2, P3. Blocked by: T1, T3.
+- [x] T4 · Cierre — `./scripts/check.sh`: «checks locales: OK» sobre `724bd3d`, el último commit de código; decisión en `docs/01-decisiones.md`, carril y selección en `docs/02-diseno.md`, uso en `docs/guia.md`, teclas en la ayuda y en la lista de acciones.
 
 ## Registro
 
 - 18 de diciembre, petición: «Me he dado cuenta, que no puedo copiar nada de nuestra tui propia. Luego en la parte del encargo, en las tareas / tramos, tambien veo que se podria mejorar, que nos se si se puede en la terminal, hacer un desplegable, a la version reducida que hay ahora para ver todas al hacer click o con una combinacion de teclas. Tambien que ese latera se pueda hacer scroll independiente de los otros ( por ejemplo, si al expandir las tareas son muchas, no que sea un estandar que tenga que hacer scroll para ver las cosas ).»
-- La 0.12.0-alpha.1 llegó a main con la cadena abierta y también tocó la interfaz: `alt+p`, `ctrl+p/n` para lo ya enviado, flechas que desplazan al borde y `tab` que pliega una pregunta. `tab` no choca: con una pregunta abierta la pliega, sin ella lleva el foco a los bloques.
+- Resultado: arrastrar copia, las tareas se despliegan con `alt+t` o un clic y el carril se desplaza con la rueda. Comprobación final: `./scripts/check.sh`, «checks locales: OK» sobre `724bd3d`.
+- Commits: T0 `4d97deb`, `cb16225`, `986851e` y `f3924b4` (uno por rama de la cadena); T1 `b13a329`; T2 `3740d01`; T3 `724bd3d`; T4, el que cierra este documento.
+- La 0.12.0-alpha.1 llegó a main con la cadena abierta y también tocó la interfaz. `tab` no choca: con una pregunta abierta la pliega, sin ella lleva el foco a los bloques. Sí cambió de sitio lo ya enviado, de `↑` a `ctrl+p`, y el aviso del primer `ctrl+c` lo decía mal.
+- Pendiente: nadie lo ha probado por SSH dentro de Herdr, que es donde falló; en vivo solo se ha visto en un tmux local. Si Herdr no deja pasar el portapapeles de un panel, queda `N_EIN_TUI_COPY=file`. `nein tui --demo` no lee esa variable: solo la sesión real.
