@@ -279,13 +279,50 @@ func (m Model) meter(label string, percent int, note string) string {
 // cambios y después las tareas lejanas a la que está en curso. Devuelve también la línea del
 // fichero elegido en la vista de cambios, o -1.
 func (m Model) railLines(rows int) ([]string, int) {
-	lines, marked, _ := m.railRows(rows)
-	return lines, marked
+	shown := m.railRows(rows)
+	return shown.lines, shown.marked
 }
 
-// railRows es railLines más qué fichero lleva cada línea: el índice del cambio, o -1 en las
-// que no son un fichero. Es lo que deja abrir uno con un clic.
-func (m Model) railRows(rows int) ([]string, int, []int) {
+// railShot es el carril tal como cabe en pantalla: sus líneas, cuál lleva el fichero elegido
+// (o -1) y qué fichero hay en cada una (el índice del cambio, o -1), que es lo que deja abrir
+// uno con un clic. over dice cuántas líneas no caben: si son más de cero, el carril se desplaza.
+type railShot struct {
+	lines  []string
+	marked int
+	files  []int
+	over   int
+}
+
+// railRoom es el alto del carril: de la primera línea de la conversación a la última con
+// contenido, con las teclas libres debajo.
+func (m Model) railRoom() int {
+	height := m.height
+	if height <= 0 {
+		height = 24
+	}
+	return max(0, height-4)
+}
+
+// overRail dice si la columna x de la pantalla cae sobre el carril.
+func (m Model) overRail(x int) bool {
+	return m.railShown() && x > 2+m.total()+railGap/2
+}
+
+// railWheel desplaza el carril un paso de rueda si el puntero está sobre él y no cabe entero.
+// Dice si la rueda era suya: sobre un carril que cabe, sigue siendo de la conversación.
+func (m *Model) railWheel(x, step int) bool {
+	if !m.overRail(x) || m.tooSmall() {
+		return false
+	}
+	over := m.railRows(m.railRoom()).over
+	if over == 0 {
+		return false
+	}
+	m.railTop = max(0, min(min(m.railTop, over)+step*wheelLines, over))
+	return true
+}
+
+func (m Model) railRows(rows int) railShot {
 	p, w, data := m.p, m.w, m.rail
 
 	session := []string{p.Heading(3, w.railSession), ""}
@@ -423,9 +460,6 @@ func (m Model) railRows(rows int) ([]string, int, []int) {
 	filesAt := len(lines)
 	lines = append(lines, files...)
 	lines = append(append(lines, ""), session...)
-	if len(lines) > rows {
-		lines = lines[:max(0, rows)]
-	}
 	which := make([]int, len(lines))
 	for index := range which {
 		which[index] = -1
@@ -433,5 +467,29 @@ func (m Model) railRows(rows int) ([]string, int, []int) {
 			which[index] = first + at
 		}
 	}
-	return lines, marked, which
+	rows = max(0, rows)
+	over := max(0, len(lines)-rows)
+	if over == 0 {
+		return railShot{lines: lines, marked: marked, files: which}
+	}
+	// Lo que no cabe se desplaza. La primera y la última fila dicen cuánto queda fuera, y la
+	// ventana sigue al fichero elegido en la vista de cambios.
+	top := min(m.railTop, over)
+	if marked >= 0 {
+		top = max(0, min(min(max(top, marked-rows+2), max(0, marked-1)), over))
+	}
+	lines = append([]string{}, lines[top:top+rows]...)
+	which = append([]int{}, which[top:top+rows]...)
+	if marked -= top; marked < 0 || marked >= rows {
+		marked = -1
+	}
+	if rows >= 3 {
+		if top > 0 {
+			lines[0], which[0] = p.Fg(brand.Faint, w.railAbove(top+1)), -1
+		}
+		if top < over {
+			lines[rows-1], which[rows-1] = p.Fg(brand.Faint, w.railBelow(over-top+1)), -1
+		}
+	}
+	return railShot{lines: lines, marked: marked, files: which, over: over}
 }

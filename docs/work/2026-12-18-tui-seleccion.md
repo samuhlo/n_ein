@@ -3,7 +3,7 @@
 Estado: activo · Rama: feat/tui-seleccion · Tests: `go test ./internal/tui` y `./scripts/check.sh`
 Autorización: implementación de los tres pedidos, cadena #52 a #55 puesta al día con main y una quinta PR encima (Samu, 18 de diciembre, por el selector: «Selección propia» y «Cadena al día y quinta PR»). Sin fusionar ni publicar versión.
 Objetivo: que se pueda copiar texto de la sesión propia arrastrando con el ratón, y que las tareas del carril se desplieguen enteras y el carril se desplace por su cuenta.
-Siguiente: T2.
+Siguiente: T3.
 
 ## Pedidos
 
@@ -26,7 +26,7 @@ Lo que comparte código y debe seguir igual: clic en un recibo y en un fichero d
 
 - [x] T0 · Cadena al día — main (0.12.0-alpha.1) fusionado en las cuatro ramas (`4d97deb`, `cb16225`, `986851e`, `f3924b4`) y subido; `./scripts/check.sh`: «checks locales: OK» sobre `f3924b4`. `alt+p` pasa a `sessionKey`, el aviso del borrador dice `ctrl+p` y la ayuda recoge las teclas de la 0.12.
 - [x] T1 · Copiar arrastrando — `go test ./internal/tui -run 'Dragging|AClickWithout|Selecting'`: varias líneas y un tramo de una, hacia delante y hacia atrás, marca en vídeo inverso hasta la tecla siguiente, clic sin arrastre intacto, nunca el carril, con la conversación desplazada y arrastrando por encima, en una vista, en una sesión caída y al fichero.
-- [ ] T2 · Carril con rueda propia — la rueda sobre el carril lo desplaza cuando no cabe. Pedidos: P3. Blocked by: T0.
+- [x] T2 · Carril con rueda propia — `go test ./internal/tui -run 'TheRailScrolls|TheWheelOverARail'`: con el carril más alto que la pantalla la rueda sobre él enseña lo de abajo sin mover la conversación, con `↓ N más` y `↑ N más` en sus bordes; sobre la conversación la rueda es suya; si el carril cabe, la rueda sobre él mueve la conversación.
 - [ ] T3 · Tareas desplegables — clic o `alt+t` enseñan todas las tareas con su título entero. Pedidos: P2. Blocked by: T2.
 - [ ] T4 · Cierre — guía, ayuda, decisiones, `./scripts/check.sh` y PR sobre #55. Pedidos: P1, P2, P3. Blocked by: T1, T3.
 

@@ -53,13 +53,9 @@ func (m Model) click(x, y int) (Model, tea.Cmd) {
 	if m.gone != nil || m.closing || len(m.asks) > 0 || m.tooSmall() {
 		return m, nil
 	}
-	total, height := m.total(), m.height
-	if height <= 0 {
-		height = 24
-	}
-	row := y - 2
-	if m.railShown() && x > 2+total+railGap/2 {
-		_, _, files := m.railRows(max(0, height-4))
+	total, row := m.total(), y-2
+	if m.overRail(x) {
+		files := m.railRows(m.railRoom()).files
 		if row < 0 || row >= len(files) || files[row] < 0 {
 			return m, nil
 		}

@@ -233,6 +233,8 @@ type Model struct {
 	copy func(text string) tea.Cmd
 	// marking es lo que se está eligiendo con el ratón, o lo último elegido.
 	marking *marking
+	// railTop es cuántas líneas se ha desplazado el carril cuando no cabe entero.
+	railTop int
 	// help abre la vista de teclas, desplazada helpTop líneas, y picker es la lista filtrable
 	// abierta: la paleta de acciones o las sesiones.
 	help    bool
@@ -551,13 +553,12 @@ func (m Model) update(message tea.Msg) (Model, tea.Cmd) {
 	case tea.MouseReleaseMsg:
 		return m.release(msg.X, msg.Y)
 	case tea.MouseWheelMsg:
-		switch msg.Button {
-		case tea.MouseWheelUp:
-			return m.wheel(-1)
-		case tea.MouseWheelDown:
-			return m.wheel(1)
+		step := map[tea.MouseButton]int{tea.MouseWheelUp: -1, tea.MouseWheelDown: 1}[msg.Button]
+		// Sobre el carril la rueda es suya si tiene algo que desplazar.
+		if step == 0 || m.railWheel(msg.X, step) {
+			return m, nil
 		}
-		return m, nil
+		return m.wheel(step)
 	case tea.PasteMsg:
 		if over := m.top(); over != nil {
 			over.paste(&m, msg.Content)

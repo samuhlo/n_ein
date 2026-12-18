@@ -34,7 +34,7 @@ type words struct {
 	railJob, railChanges, railSession                                    string
 	railModel, railBranch, railContext                                   string
 	railNoJob, railNoChanges                                             string
-	others                                                               func(int) string
+	others, railAbove, railBelow                                         func(int) string
 	changesTitle, keysChanges, changesHint                               string
 	changed                                                              func(int) string
 	cmdModel, cmdModelNote, current                                      string
@@ -149,6 +149,8 @@ var spanish = words{
 	railModel: "modelo", railBranch: "rama", railContext: "contexto",
 	railNoJob: "sin documento de trabajo", railNoChanges: "sin cambios",
 	others:       func(n int) string { return fmt.Sprintf("… %d más", n) },
+	railAbove:    func(n int) string { return fmt.Sprintf("↑ %d más", n) },
+	railBelow:    func(n int) string { return fmt.Sprintf("↓ %d más", n) },
 	changesTitle: "cambios", keysChanges: "j/k fichero · ↑↓ línea · enter abre en $EDITOR · c comenta la línea · esc conversación",
 	changesHint: "la conversación sigue debajo · esc vuelve a ella",
 	changed:     func(n int) string { return plural(n, "cambio", "cambios") },
@@ -338,6 +340,8 @@ var english = words{
 	railModel: "model", railBranch: "branch", railContext: "context",
 	railNoJob: "no work document", railNoChanges: "no changes",
 	others:       func(n int) string { return fmt.Sprintf("… %d more", n) },
+	railAbove:    func(n int) string { return fmt.Sprintf("↑ %d more", n) },
+	railBelow:    func(n int) string { return fmt.Sprintf("↓ %d more", n) },
 	changesTitle: "changes", keysChanges: "j/k file · ↑↓ line · enter opens $EDITOR · c comments the line · esc conversation",
 	changesHint: "the conversation continues below · esc returns to it",
 	changed:     func(n int) string { return plural(n, "change", "changes") },

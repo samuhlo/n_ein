@@ -306,3 +306,52 @@ func TestThePromptMarkYieldsTheAccentWhileWorking(t *testing.T) {
 		t.Errorf("trabajando: %q", got)
 	}
 }
+
+// railText es lo que se ve del carril, fila a fila.
+func railText(h *harness) string {
+	var rows []string
+	for _, line := range h.screen() {
+		// La regla que separa el carril engorda donde va la barra de posición.
+		if _, rail, found := strings.Cut(strings.ReplaceAll(line, "┃", "│"), "│  "); found {
+			rows = append(rows, rail)
+		}
+	}
+	return strings.Join(rows, "\n")
+}
+
+// Cuando el carril no cabe, la rueda con el puntero sobre él lo desplaza a él y no a la
+// conversación; con el puntero sobre la conversación, al revés.
+func TestTheRailScrollsOnItsOwn(t *testing.T) {
+	h := wide(t, 120, 18, surveyed)
+	tall(h)
+	if rail := railText(h); !strings.HasPrefix(rail, "// 001  ENCARGO") || strings.Contains(rail, "contexto") || !strings.HasSuffix(rail, "↓ 4 más") {
+		t.Fatalf("carril sin desplazar:\n%s", rail)
+	}
+	h.send(tea.MouseWheelMsg{X: 100, Y: 8, Button: tea.MouseWheelDown})
+	if rail := railText(h); !strings.HasPrefix(rail, "↑ 4 más") || !strings.HasSuffix(rail, "contexto   38% ━━━━──────") || h.model.scroll != 0 {
+		t.Fatalf("la rueda sobre el carril debía bajarlo sin mover la conversación (%d):\n%s", h.model.scroll, rail)
+	}
+	// Al final no hay más que bajar, y subir lo devuelve al principio.
+	h.send(tea.MouseWheelMsg{X: 100, Y: 8, Button: tea.MouseWheelDown})
+	h.send(tea.MouseWheelMsg{X: 100, Y: 8, Button: tea.MouseWheelUp})
+	h.send(tea.MouseWheelMsg{X: 100, Y: 8, Button: tea.MouseWheelUp})
+	if rail := railText(h); !strings.HasPrefix(rail, "// 001  ENCARGO") || h.model.scroll != 0 {
+		t.Fatalf("de vuelta arriba (%d):\n%s", h.model.scroll, rail)
+	}
+	before := railText(h)
+	h.send(tea.MouseWheelMsg{X: 10, Y: 8, Button: tea.MouseWheelUp})
+	if h.model.scroll != 3 || railText(h) != before {
+		t.Fatalf("la rueda sobre la conversación es suya: %d\n%s", h.model.scroll, railText(h))
+	}
+}
+
+// Si el carril cabe entero no hay nada que desplazar en él: la rueda sigue moviendo la conversación.
+func TestTheWheelOverARailThatFitsMovesTheConversation(t *testing.T) {
+	h := wide(t, 120, 34, surveyed)
+	tall(h)
+	before := railText(h)
+	h.send(tea.MouseWheelMsg{X: 100, Y: 8, Button: tea.MouseWheelUp})
+	if h.model.scroll != 3 || railText(h) != before || strings.Contains(before, "más") {
+		t.Fatalf("carril entero: %d\n%s", h.model.scroll, railText(h))
+	}
+}
