@@ -65,6 +65,8 @@ func Open(options Options) error {
 	}
 	model := New(client, session, brand.Painter{Color: brand.Enabled()})
 	model.packageRoot = options.PackageRoot
+	// La misma salida que `nein tui`: con el ratón pedido, seleccionar texto exige mayús.
+	model.noMouse = os.Getenv("N_EIN_TUI_MOUSE") == "0"
 	if herdr, ok := DetectHerdr(os.Getenv, exec.LookPath); ok {
 		model.notify = herdr
 		if origins, err := OriginsPath(options.PackageRoot, os.Getenv); err == nil {

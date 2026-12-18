@@ -46,7 +46,7 @@ func modelling(t *testing.T, width, height int) *harness {
 
 func (h *harness) openModels() {
 	h.t.Helper()
-	h.typeText("/modelo")
+	h.typeText("/modelos")
 	h.key(tea.KeyEnter, 0)
 	if h.model.models == nil {
 		h.t.Fatalf("el panel no se abrió:\n%s", h.model.screen())

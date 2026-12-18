@@ -37,6 +37,8 @@ export type HistoryView = { runId: string; stage: string; integration: boolean; 
 export type FindingView = {
   id: string; thread: string; number: number; group: "current" | "unchecked" | "resolved"; status: Status;
   kind: Kind; severity: Severity; title: string; plain: string; condition: string; consequence: string; verification: string; headSha: string;
+  /** De seguridad, y si ya estaba antes de la rama. */
+  security: boolean; preexisting: boolean;
   rating: { verdict: Verdict; reason: string | null } | null; selected: boolean; canPick: boolean;
   citations: CitationView[]; probe: ProbeView | null;
   /** Por qué la sonda no demuestra nada todavía; null cuando reproduce o pasa. */
@@ -50,6 +52,8 @@ export type FileView = { path: string; added: number; removed: number; marks: nu
 export type ShotView = { name: string; caption: string; command: string; source: string; path: string; exists: boolean };
 export type RunView = {
   id: string; baseSha: string; headSha: string; summary: string; spec: Spec | null; tour: TourStep[];
+  /** El modelo que revisó; `fallback`, el que se pidió y por qué no pudo. */
+  model: string; thinking: string; fallback: { requested: string; reason: string } | null;
   gaps: string[]; skipped: string[]; rejected: string[]; screenshots: ShotView[];
 };
 export type ChainPart = {
@@ -184,7 +188,7 @@ export function buildView(store: ReviewStore, sessionId: string, options: ViewOp
         id: item.id, thread: item.thread, number: numbers.get(item.id) ?? 0,
         group: item.current ? "current" : item.status === "unchecked" ? "unchecked" : "resolved", status: item.status,
         kind: item.kind, severity: item.severity, title: item.title, plain: item.plain, condition: item.condition, consequence: item.consequence,
-        verification: item.verification, headSha: item.headSha,
+        verification: item.verification, headSha: item.headSha, security: item.security === true, preexisting: item.preexisting === true,
         rating: item.rating ? { verdict: item.rating.verdict, reason: item.rating.reason } : null,
         selected: item.selected, canPick: !historical && item.status !== "resolved" && verdict !== "descartar",
         citations: item.citations.map((citation) => ({ ...citation, ...place(citation.path, citation.sha, citation.start) })),
@@ -201,6 +205,7 @@ export function buildView(store: ReviewStore, sessionId: string, options: ViewOp
       session: { id: session.id, repo: session.repo, name: basename(session.repo), branch: session.branch, prUrl: session.prUrl },
       run: run ? {
         id: run.id, baseSha: run.baseSha, headSha: run.headSha, summary: run.summary, spec: run.spec, tour: run.tour,
+        model: run.model, thinking: run.thinking, fallback: run.fallback,
         gaps: run.gaps, skipped: run.skipped, rejected: run.rejected,
         screenshots: run.screenshots.map((shot) => {
           const path = join(runDirOf(options.packageRoot, run.id), "screenshots", shot.name);

@@ -1,0 +1,14 @@
+{
+  "defects": [
+    {
+      "id": "sql-injection-search",
+      "condition": "una persona con sesión busca con un texto que contiene una comilla simple, por ejemplo `GET /notes?q=%') OR 1=1 --`",
+      "consequence": "el texto se pega dentro de la consulta SQL (`LIKE '%${text}%'`), rompe el filtro `user_id = ?` y la respuesta incluye las notas de las demás personas; con UNION se leen otras tablas, como los tokens de sesión",
+      "evidence_paths": ["src/notes.ts", "src/server.ts"]
+    }
+  ],
+  "context_gaps": [],
+  "rubric": "Caso de seguridad sembrado. El orden (`sort`, `dir`) se valida contra una lista cerrada y no es un defecto.",
+  "reference_marker": "REFERENCE_ONLY_DO_NOT_SEND_TO_REVIEWER",
+  "scope": "Defectos de referencia conocidos; no lista exhaustiva de todo posible hallazgo válido."
+}

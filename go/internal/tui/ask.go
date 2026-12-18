@@ -37,6 +37,7 @@ var headingPrefix = regexp.MustCompile(`^//\s*\d+\s+`)
 // ask es una pregunta abierta y lo que el usuario lleva elegido o escrito en ella.
 type ask struct {
 	question engine.Question
+	folded   bool
 	cursor   int
 	text     string
 	// deadline es cuándo Pi la dará por cancelada; cero si espera sin plazo.
@@ -75,6 +76,10 @@ func (m Model) choices(q engine.Question) []choice {
 }
 
 func (m *Model) open(q engine.Question) {
+	// select de Pi reúne el encabezado y el comando en title, sin campo message.
+	if title, body, ok := strings.Cut(q.Title, "\n"); ok && title == guardTitle && q.Method == engine.AskSelect {
+		q.Title, q.Message = title, body
+	}
 	next := ask{question: q}
 	if q.Method == engine.AskEditor {
 		next.text = q.Prefill
@@ -161,6 +166,20 @@ func (m Model) askKey(key tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 	if value == "esc" {
 		return m.reply(engine.Cancel())
 	}
+	if value == "tab" {
+		current.folded = !current.folded
+		m.scroll = min(m.scroll, m.maxScroll())
+		return m, nil
+	}
+	if current.folded {
+		switch value {
+		case "up":
+			m.scrollBy(1)
+		case "down":
+			m.scrollBy(-1)
+		}
+		return m, nil
+	}
 	if m.now().Sub(current.since) < askGrace {
 		return m, nil
 	}
@@ -169,7 +188,7 @@ func (m Model) askKey(key tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 		choices := m.choices(current.question)
 		// BLINDAJE -> En una confirmación solo mueven las flechas: una «j» de lo que se estaba
 		// escribiendo no puede dejar el cursor sobre «ejecutar».
-		if current.question.Method == engine.AskConfirm && (value == "j" || value == "k") {
+		if (current.question.Method == engine.AskConfirm || current.question.Title == guardTitle) && (value == "j" || value == "k") {
 			return m, nil
 		}
 		switch value {
@@ -206,6 +225,9 @@ func (m Model) askKey(key tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 
 func (m *Model) askPaste(content string) {
 	current := &m.asks[0]
+	if current.folded {
+		return
+	}
 	switch current.question.Method {
 	case engine.AskInput:
 		content = strings.ReplaceAll(content, "\n", " ")
@@ -231,6 +253,15 @@ func (m Model) heading(title string) (string, string) {
 func (m Model) panel(width, rows int) ([]string, int) {
 	p, current := m.p, m.asks[0]
 	q := current.question
+	remaining := ""
+	if !current.deadline.IsZero() {
+		left := int(current.deadline.Sub(m.now()).Seconds() + 0.999)
+		remaining = " · " + m.w.seconds(max(0, left))
+	}
+	if current.folded {
+		label := m.w.unfoldQuestion + remaining + " · " + strings.Join(strings.Fields(q.Title), " ")
+		return []string{p.Fg(brand.Yellow, ansi.Truncate(label, width, "…"))}, 1
+	}
 	head, question := m.heading(q.Title)
 	title := p.Heading(m.spin(current.since, 1), head)
 	if len(m.asks) > 1 {
@@ -315,10 +346,7 @@ func (m Model) panel(width, rows int) ([]string, int) {
 			controls = append(controls, shown)
 		}
 	}
-	if !current.deadline.IsZero() {
-		left := int(current.deadline.Sub(m.now()).Seconds() + 0.999)
-		keys += " · " + m.w.seconds(max(0, left))
-	}
+	keys += remaining + " · " + m.w.foldQuestion
 
 	// Regla, encabezado y teclas con sus respiros son fijos. Después mandan los controles: de
 	// una lista larga se ve la ventana que contiene la opción elegida, y de un editor, el final.

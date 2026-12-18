@@ -18,6 +18,7 @@
       "./extensions/branch.ts",
       "./extensions/handoff.ts",
       "./extensions/ask.ts",
+      "./extensions/alerts.ts",
       "./extensions/resume.ts",
       "./extensions/models.ts",
       "./extensions/codegraph.ts",

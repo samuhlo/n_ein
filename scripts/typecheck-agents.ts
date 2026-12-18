@@ -74,6 +74,8 @@ try {
         join(root, "evals/previewer/**/*.ts"),
         join(root, "scripts/runtimes/*.ts"),
       ],
+      // Los casos sembrados son proyectos ajenos y su `head` solo trae los archivos que cambian.
+      exclude: [join(root, "evals/previewer/security/*/base"), join(root, "evals/previewer/security/*/head")],
     }),
   );
   execFileSync(

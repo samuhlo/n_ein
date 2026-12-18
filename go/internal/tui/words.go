@@ -24,7 +24,7 @@ type words struct {
 	decision, no, yes                                                    string
 	dontRun, dontRunNote, run, runNote                                   string
 	keysChoose, keysGuard, keysAnswer, keysConfirm, noMatches            string
-	keysEditor, expired                                                  string
+	keysEditor, expired, foldQuestion, unfoldQuestion                    string
 	position                                                             func(int, int) string
 	keysFocus, tabHint                                                   string
 	keysQueue, keysSlash, keysFile                                       string
@@ -118,7 +118,8 @@ var spanish = words{
 	decision:    "DECISIÓN", no: "no", yes: "sí",
 	dontRun: "no ejecutar", dontRunNote: "ein busca otra forma", run: "ejecutar", runNote: "solo esta vez",
 	keysChoose: "j/k mover · enter elegir · esc cancelar", keysGuard: "↑↓ mover · enter elegir · esc no ejecutar", keysConfirm: "↑↓ mover · enter elegir · esc cancelar",
-	noMatches:  "sin coincidencias",
+	noMatches:    "sin coincidencias",
+	foldQuestion: "tab plegar", unfoldQuestion: "tab abrir",
 	keysAnswer: "enter responde · esc cancelar",
 	keysEditor: "ctrl+s guarda · enter salto de línea · esc cancelar",
 	expired:    "sin respuesta a tiempo",
@@ -138,7 +139,7 @@ var spanish = words{
 	changesTitle: "cambios", keysChanges: "j/k fichero · ↑↓ línea · enter abre en $EDITOR · c comenta la línea · esc conversación",
 	changesHint: "la conversación sigue debajo · esc vuelve a ella",
 	changed:     func(n int) string { return plural(n, "cambio", "cambios") },
-	cmdModel:    "modelo", cmdModelNote: "modelos de la sesión y de cada clase", current: "actual",
+	cmdModel:    "modelos", cmdModelNote: "modelos de la sesión y de cada clase", current: "actual",
 	modelsTitle: "modelos", modelsHeading: "MODELOS", pickHeading: "MODELO",
 	colUse: "uso", colModel: "modelo", colEffort: "esfuerzo", colOrigin: "origen",
 	originNow: "ahora", originPackage: "paquete", originSaved: "ajuste", originClaude: "claude",
@@ -227,7 +228,7 @@ var spanish = words{
 	copiedTo: func(path string, lines int) string {
 		return "copiado en " + path + " · " + plural(lines, "línea", "líneas")
 	},
-	draftKept: "borrador guardado · ↑ lo recupera", leaveAgain: "ctrl+c otra vez para salir",
+	draftKept: "borrador guardado · ctrl+p lo recupera", leaveAgain: "ctrl+c otra vez para salir",
 	alertDone:    "ein ha terminado",
 	alertAsks:    func(title string) string { return "ein pregunta · " + title },
 	demoNotified: "n_ein · demo terminada",
@@ -259,7 +260,8 @@ var english = words{
 	decision:    "DECISION", no: "no", yes: "yes",
 	dontRun: "do not run", dontRunNote: "ein finds another way", run: "run", runNote: "just this once",
 	keysChoose: "j/k move · enter choose · esc cancel", keysGuard: "↑↓ move · enter choose · esc do not run", keysConfirm: "↑↓ move · enter choose · esc cancel",
-	noMatches:  "no matches",
+	noMatches:    "no matches",
+	foldQuestion: "tab fold", unfoldQuestion: "tab open",
 	keysAnswer: "enter answers · esc cancel",
 	keysEditor: "ctrl+s saves · enter new line · esc cancel",
 	expired:    "no answer in time",
@@ -279,7 +281,7 @@ var english = words{
 	changesTitle: "changes", keysChanges: "j/k file · ↑↓ line · enter opens $EDITOR · c comments the line · esc conversation",
 	changesHint: "the conversation continues below · esc returns to it",
 	changed:     func(n int) string { return plural(n, "change", "changes") },
-	cmdModel:    "model", cmdModelNote: "models for this session and each job class", current: "current",
+	cmdModel:    "models", cmdModelNote: "models for this session and each job class", current: "current",
 	modelsTitle: "models", modelsHeading: "MODELS", pickHeading: "MODEL",
 	colUse: "use", colModel: "model", colEffort: "effort", colOrigin: "source",
 	originNow: "now", originPackage: "package", originSaved: "setting", originClaude: "claude",
@@ -366,7 +368,7 @@ var english = words{
 	copiedTo: func(path string, lines int) string {
 		return "copied to " + path + " · " + plural(lines, "line", "lines")
 	},
-	draftKept: "draft kept · ↑ brings it back", leaveAgain: "ctrl+c again to quit",
+	draftKept: "draft kept · ctrl+p brings it back", leaveAgain: "ctrl+c again to quit",
 	alertDone:    "ein is done",
 	alertAsks:    func(title string) string { return "ein asks · " + title },
 	demoNotified: "n_ein · demo finished",

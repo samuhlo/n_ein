@@ -219,7 +219,7 @@ Samu pidió actualizar el modelo de `nein/auto` («ya salio hasta 6.2 sol, creo 
 - **Ordinario, riesgo y abierto pasan a `openai-codex/gpt-6.2-sol`**, con el mismo esfuerzo que tenían (medium, high, high). Es el sucesor de Sol al mismo precio y Pi 1.7.0 ya lo usa como modelo por defecto de Codex. Mecánico sigue en `gpt-6-luna`: el catálogo no trae una Luna posterior.
 - **Sin banco propio.** El reparto por clases sigue saliendo del [banco del 5 de octubre](../evals/results/2026-10-05-modelos-de-trabajo.md), medido con Sol 6; que Sol 6.2 rinda igual o mejor en esos encargos es una suposición, comprobada solo con un turno real que respondió.
 - **`nein/auto` sigue declarando 272K de contexto**, aunque Sol 6.2 admite 500K: Luna tiene 272K y por encima de esa cifra el precio de Sol se duplica.
-- El revisor conserva su modelo fijo (`gpt-6.1-sol`), que es con el que se calibró.
+- El revisor conserva su modelo fijo (`gpt-6.1-sol`), que es con el que se calibró. Sustituido el 16 de diciembre: [revisa el modelo de la clase de riesgo](#el-revisor-usa-el-mejor-modelo-y-se-deja-recorrer-16-de-diciembre).
 - Los ajustes guardados en `models.json` siguen mandando sobre el paquete: una instalación que fijó sus clases no cambia sola.
 - **El `/modelo` de `nein tui` pasa a ser el panel de modelos entero.** El anterior eran dos listas que solo cambiaban el modelo de la sesión; la tabla de `nein/auto` no se podía tocar sin salir a la TUI de Pi, porque su panel no cruza por RPC. Ahora es la misma tabla que `/nein:models` más la fila de la sesión, y nada se aplica ni se escribe hasta guardar.
 - **Go escribe `models.json` directamente**, con las reglas de `pi-package/models.ts`, en vez de pedírselo a Pi con un comando. El launcher ya lo leía en Go; así guardar no depende de que el motor siga vivo ni hay que esperar un aviso para saber si se guardó. El precio son dos escritores del mismo fichero: un ejemplo compartido por los tests de los dos lados (`tests/fixtures/models-settings.json`) fija el formato, y Go conserva los usos y las claves que no conoce.
@@ -257,6 +257,33 @@ Samu pidió un análisis de diseño y de ingeniería de la interfaz propia («qu
 - Fuera: desplazamiento suave, fundidos, temas, imágenes pegadas, sonido, bifurcar sesiones y hacer de `nein tui` la entrada por defecto.
 
 Detalle y tareas en [su encargo](work/2026-12-15-tui-pulido.md).
+
+### El revisor usa el mejor modelo y se deja recorrer (16 de diciembre)
+
+Samu no podía leer una revisión en su pestaña de Herdr («no me deja hacer scroll ni moverme por el») y pidió «que siempre revise los cambios con el mejor modelo si pido una revision». Eligió por el selector entre las opciones de cada decisión:
+
+- **Revisa el modelo de la clase `riesgo`** de la tabla de modelos, con su esfuerzo. Sustituye al Sol 6.1 fijo del 21 de octubre, que se conservó el 11 de diciembre por estar calibrado. Descartados: fijar Fable 5.2 en el código y quedarse en Sol 6.2 con más esfuerzo. Un modelo pedido a mano (el banco) no sigue la tabla.
+- **Si ese modelo no arranca, revisa Sol 6.2 y lo dice** (`openai-codex/gpt-6.2-sol`, esfuerzo alto). «No arranca» es que falte el puente o el Claude gestionado, o que el modelo falle antes de completar su primer mensaje: sin sesión, sin cuota o con la petición rechazada. La revisión guarda cuál se pidió y por qué, y lo enseñan la cabecera de la TUI y la salida de `review`. Un fallo con la revisión ya empezada sigue siendo una revisión fallida. Descartado: fallar sin revisar.
+- **Un modelo de Claude llega por el puente** (`pi-claude-bridge`), el mismo que usa Pi. El revisor solo lo carga para esos modelos y solo lee su configuración: si `claude-bridge.json` no apunta al envoltorio de n_ein no lo usa, porque el puente abriría su propio Claude con las claves de pago del entorno. Claude Code no trae herramientas propias ni lee `CLAUDE.md` o `.claude/settings.json` de la copia; las herramientas son las de Pi, con el mismo aislamiento del sistema para las sondas (comprobado con una revisión real: el hogar y el repositorio original no se pueden escribir, la copia sí).
+- **Pasada de seguridad en cada revisión.** Samu: «si no detecta fallos de seguridad, fallos tipicos de codigo y cagadas que puedan crear vulnerabilidades no sirve de nada». Las instrucciones del revisor piden seguir cada entrada no fiable hasta su destino y leer cada línea cambiada buscando los descuidos habituales. Un hallazgo lleva dos marcas nuevas, `security` y `preexisting`, además de su tipo: «seguridad» no sustituye a fallo o riesgo, porque una vulnerabilidad puede estar demostrada o solo ser probable.
+- **Reporta las vulnerabilidades de la rama y las del código que toca.** Las que ya estaban en la base salen como «ya estaba antes de la rama». Descartado: solo lo que introduce la rama, que callaría una inyección antigua en un archivo que se está editando. Para lo que no es seguridad sigue valiendo que un fallo heredado no es de esta rama.
+- **La TUI pide el ratón**, como `nein tui` desde el 14 de diciembre: la rueda y el clic son suyos, seleccionar texto pide `mayús` y `N_EIN_TUI_MOUSE=0` lo devuelve a la terminal. `j` y `k` recorren la página entera, también lo que no es un hallazgo.
+
+- **La detección se mide con un banco propio.** Seis cambios sembrados (`evals/previewer/security/`), revisados de verdad: Fable 5.2 encontró y reprodujo las 7 vulnerabilidades sin alarmas en el cambio correcto; Sol 6.2, el respaldo, también las 7, con más ruido. Son casos pequeños: no miden un proyecto grande. [Informe](../evals/results/2026-12-16-revisor-seguridad.md).
+
+Detalle en la [guía](guia.md) y en [su encargo](work/closed/2026-12-16-revisor-seguridad.md).
+
+### Permisos de sesión y launcher (17 de diciembre)
+
+Los permisos de Pi y `nein tui` duran solo en la sesión abierta. Samu eligió preguntar, automático para limpieza local acotada y solo lectura con consultas de terminal cerradas, en lugar de omitir todos los avisos o prohibir hasta `git status`. La política se aplica en las llamadas de herramientas de Pi: Go muestra el selector y su estado, no mantiene otra lista de permisos. `/clear` abre una sesión nueva sin borrar la anterior. `/modelos` es el nombre del panel y `/permisos` no altera el enrutado de modelos.
+
+Se descarta integrar Codex como runtime y desaparece su fila reservada en la portada. El proveedor `openai-codex` de Pi sigue disponible con sus modelos y cuotas.
+
+### Avisos y lectura en la 0.12 (17 de diciembre)
+
+- La integración de Herdr para Pi solo atiende `tui`, no el RPC de `nein tui`. Además, por SSH, un aviso de escritorio puede aparecer en el servidor. Se eligió indicar el estado del panel y pedir un aviso dentro de Herdr si está en segundo plano. Los eventos de pregunta de Pi cubren también los permisos. Moshi es opcional, con eventos sin el texto de la conversación. Las rutas originales de ambos hooks en la lista de extensiones no arrancan un segundo emisor.
+- Cuando el límite de uso corta un turno, n_ein pregunta si debe continuar al restablecerse la cuota. Si aceptas, envía «Continúa donde lo dejaste» con el mismo modelo, nunca otro, un minuto después de la hora indicada por el error o por la última lectura. Comprueba el reloj cada 30 s, para no descuadrarse si el equipo se suspende, y también ofrece el límite semanal con día y hora. Lo cancela cualquier entrada tuya. Se descartó avisar al 90 %.
+- Para leer sin contestar ni reemplazar el borrador, `tab` pliega y recupera la pregunta en `nein tui`, las flechas desplazan la conversación al llegar al borde del editor y el historial pasa a `ctrl+p/n`.
 
 ## Recomendaciones de diseño, revisables
 

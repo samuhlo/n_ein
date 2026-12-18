@@ -3,6 +3,11 @@
 // backend de procesos saltaría los controles que un proyecto haya instalado.
 import type { ExtensionToolContext } from "@earendil-works/pi-coding-agent";
 import { openSync, closeSync, readSync } from "node:fs";
+export function jobCommand(cwd: string, command: string): string {
+  const quoted = "'" + cwd.replace(/'/g, "'\\''") + "'";
+  return `cd -- ${quoted}\n${command}`;
+}
+
 export function jobExecutor(ctx: Pick<ExtensionToolContext, "executeTool">) {
   return async (
     command: string,
@@ -52,7 +57,6 @@ export function jobExecutor(ctx: Pick<ExtensionToolContext, "executeTool">) {
       }
     };
     // El cwd de la sesión puede cambiar mientras un comando espera permiso.
-    const quoted = "'" + cwd.replace(/'/g, "'\\''") + "'";
     const safelyCapture = (value: any) => {
       try {
         capture(value);
@@ -65,7 +69,7 @@ export function jobExecutor(ctx: Pick<ExtensionToolContext, "executeTool">) {
     try {
       result = await ctx.executeTool(
         "bash",
-        { command: `cd -- ${quoted}\n${command}`, timeout: options.timeout },
+        { command: jobCommand(cwd, command), timeout: options.timeout },
         { signal: controller.signal, onUpdate: safelyCapture },
       );
     } finally {

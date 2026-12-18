@@ -44,8 +44,10 @@ export type Run = {
   sessionId: string;
   baseSha: string;
   headSha: string;
+  /** El modelo que revisó. Si no es el que se pidió, `fallback` dice cuál era y por qué no pudo. */
   model: string;
   thinking: string;
+  fallback: { requested: string; reason: string } | null;
   status: RunStatus;
   error: string | null;
   summary: string;
@@ -102,7 +104,9 @@ export type RunResult = {
 // Un lector antiguo no debe interpretar not_applicable + exit 0 como un arreglo.
 // La v6 añade a cada revisión de dónde salió la especificación del encargo y las
 // omisiones esperadas de la suite, separadas de lo pendiente, y sus capturas.
-const SCHEMA = 6;
+// La v7 guarda qué modelo se pidió cuando la revisión la hizo el de respaldo y, en cada
+// hallazgo, si es de seguridad y si ya estaba antes de la rama.
+const SCHEMA = 7;
 
 /** Registros de una ejecución (eventos, sesión, capturas): `~/.n_ein/<canal>/previewer/runs/<id>`. */
 export function runDirOf(packageRoot: string, runId: string): string {
@@ -118,11 +122,12 @@ type SessionRow = { id: string; repo: string; branch: string; pr_url: string | n
 type RunRow = {
   id: string; session_id: string; base_sha: string; head_sha: string; model: string; thinking: string; status: RunStatus;
   error: string | null; summary: string; tour: string; gaps: string; rejected: string; usage: string | null; started: string; ended: string | null;
-  spec: string | null; skipped: string; screenshots: string;
+  spec: string | null; skipped: string; screenshots: string; fallback: string | null;
 };
 type FindingRow = {
   id: string; session_id: string; run_id: string; head_sha: string; kind: Kind; severity: Severity; title: string; plain: string;
   condition: string; consequence: string; citations: string; probe: string | null; verification: string; thread: string;
+  security: number; preexisting: number;
   verdict: Verdict | null; reason: string | null; rated: string | null; selected: number | null; run_order: number;
 };
 type CheckRow = { run_id: string; thread: string; outcome: Outcome; note: string; probe: string | null; run_order: number };
@@ -136,7 +141,7 @@ function session(row: SessionRow): Session {
 function run(row: RunRow): Run {
   return {
     id: row.id, sessionId: row.session_id, baseSha: row.base_sha, headSha: row.head_sha, model: row.model, thinking: row.thinking,
-    status: row.status, error: row.error, summary: row.summary, tour: JSON.parse(row.tour), gaps: JSON.parse(row.gaps), skipped: JSON.parse(row.skipped), rejected: JSON.parse(row.rejected),
+    fallback: row.fallback ? JSON.parse(row.fallback) : null, status: row.status, error: row.error, summary: row.summary, tour: JSON.parse(row.tour), gaps: JSON.parse(row.gaps), skipped: JSON.parse(row.skipped), rejected: JSON.parse(row.rejected),
     usage: row.usage ? JSON.parse(row.usage) : null, spec: row.spec ? JSON.parse(row.spec) : null, screenshots: JSON.parse(row.screenshots), started: row.started, ended: row.ended,
   };
 }
@@ -147,7 +152,7 @@ function finding(row: FindingRow, status: Status, check: Check | null): StoredFi
   return {
     id: row.id, sessionId: row.session_id, runId: row.run_id, headSha: row.head_sha, kind: row.kind, severity: row.severity,
     title: row.title, plain: row.plain, condition: row.condition, consequence: row.consequence, citations, probe,
-    verification: row.verification, thread: row.thread, status, current: status === "new" || status === "persists", check,
+    verification: row.verification, security: row.security === 1, preexisting: row.preexisting === 1, thread: row.thread, status, current: status === "new" || status === "persists", check,
     rating: row.verdict && row.rated ? { verdict: row.verdict, reason: row.reason, at: row.rated } : null,
     selected: row.selected === 1,
   };
@@ -223,6 +228,11 @@ export class ReviewStore {
         this.db.run("ALTER TABLE runs ADD COLUMN spec TEXT");
         this.db.run("ALTER TABLE runs ADD COLUMN skipped TEXT NOT NULL DEFAULT '[]'");
         this.db.run("ALTER TABLE runs ADD COLUMN screenshots TEXT NOT NULL DEFAULT '[]'");
+      }
+      if (version < 7) {
+        this.db.run("ALTER TABLE runs ADD COLUMN fallback TEXT");
+        this.db.run("ALTER TABLE findings ADD COLUMN security INTEGER NOT NULL DEFAULT 0");
+        this.db.run("ALTER TABLE findings ADD COLUMN preexisting INTEGER NOT NULL DEFAULT 0");
       }
       this.db.run(`PRAGMA user_version = ${SCHEMA}`);
     }).immediate();
@@ -319,6 +329,16 @@ export class ReviewStore {
    * Cierra una ejecución. Solo una terminada con éxito, y la última en empezar, mueve
    * el head vigente: un fallo o una revisión rezagada no dejan «antiguos» los buenos.
    */
+  /** El modelo pedido no arrancó: la revisión en curso pasa al de respaldo y guarda cuál se pidió y por qué. */
+  fallBack(runId: string, choice: { model: string; thinking: string }, reason: string): void {
+    const current = this.run(runId);
+    if (!current) throw new Error(`ejecución desconocida: ${runId}`);
+    if (current.status !== "running") throw new Error(`la ejecución ${runId} ya terminó (${current.status})`);
+    this.db.query("UPDATE runs SET model = $model, thinking = $thinking, fallback = $fallback WHERE id = $id").run({
+      id: runId, model: choice.model, thinking: choice.thinking, fallback: JSON.stringify({ requested: current.model, reason }),
+    });
+  }
+
   finishRun(runId: string, result: RunResult): StoredFinding[] {
     const current = this.run(runId);
     if (!current) throw new Error(`ejecución desconocida: ${runId}`);
@@ -338,8 +358,8 @@ export class ReviewStore {
       // BLINDAJE -> Solo se continúa un hilo de esta sesión, y una vez por revisión; lo demás abre hilo propio.
       const continues = (thread: string | undefined): thread is string => !!thread && threads.has(thread) && !used.has(thread);
       const insert = this.db.query(`INSERT INTO findings (id, session_id, run_id, head_sha, kind, severity, title, plain,
-        condition, consequence, citations, probe, verification, position, thread)
-        VALUES ($id, $session, $run, $head, $kind, $severity, $title, $plain, $condition, $consequence, $citations, $probe, $verification, $position, $thread)`);
+        condition, consequence, citations, probe, verification, position, thread, security, preexisting)
+        VALUES ($id, $session, $run, $head, $kind, $severity, $title, $plain, $condition, $consequence, $citations, $probe, $verification, $position, $thread, $security, $preexisting)`);
       (result.findings ?? []).forEach((item, position) => {
         const id = randomUUID();
         const thread = continues(item.thread) ? item.thread : id;
@@ -348,7 +368,7 @@ export class ReviewStore {
           id, session: current.sessionId, run: runId, head: current.headSha, kind: item.kind, severity: item.severity,
           title: item.title, plain: item.plain, condition: item.condition, consequence: item.consequence,
           citations: JSON.stringify(item.citations), probe: item.probe ? JSON.stringify(item.probe) : null,
-          verification: item.verification, position, thread,
+          verification: item.verification, position, thread, security: item.security ? 1 : 0, preexisting: item.preexisting ? 1 : 0,
         });
       });
       const check = this.db.query(`INSERT INTO checks (run_id, thread, outcome, note, probe) VALUES ($run, $thread, $outcome, $note, $probe)`);

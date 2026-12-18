@@ -5,7 +5,9 @@
 // ni expande variables: lo que no puede leer como literal se trata como dudoso.
 // =============================================================================
 
-import { basename, isAbsolute, join, normalize, resolve, sep } from "node:path";
+import { spawnSync } from "node:child_process";
+import { existsSync, lstatSync } from "node:fs";
+import { basename, dirname, isAbsolute, join, normalize, relative, resolve, sep } from "node:path";
 
 export type Danger = {
   kind: "git" | "archivos" | "datos";
@@ -164,8 +166,41 @@ function safeTarget(raw: string, context: GuardContext): boolean {
   const path = normalize(isAbsolute(target) ? target : resolve(context.cwd, target)).replace(/[\\/]+$/, "");
   const project = normalize(context.cwd).replace(/[\\/]+$/, "");
   // BLINDAJE -> Un proyecto que vive en el temporal sigue siendo el proyecto: solo pasa lo regenerable.
-  if (path === project || within(path, project)) return GENERATED.has(basename(path)) && within(path, project);
+  if (path === project || within(path, project)) {
+    return path !== project && GENERATED.has(basename(path)) && untrackedOutput(project, relative(project, path), false);
+  }
   return context.scratch.some((root) => within(path, root));
+}
+
+/** En automático solo se amplía la excepción a rutas literales dentro de una salida conocida. */
+export function localCleanup(command: string, cwd: string): boolean {
+  const match = /^rm +-(?:rf?|fr|Rf?|fR) +(?:-- +)?(?:\.\/)?([\w.-]+(?:\/[\w.-]+)+)\/?$/.exec(command);
+  if (!match) return false;
+  const parts = match[1]!.split("/");
+  if (!GENERATED.has(parts[0]!) || parts.some((part) => part === "." || part === ".." || part === ".git")) return false;
+  return untrackedOutput(cwd, match[1]!, true);
+}
+
+function untrackedOutput(cwd: string, target: string, requireGit: boolean): boolean {
+  let path = cwd;
+  try {
+    for (const part of target.split(sep)) {
+      path = join(path, part);
+      if (lstatSync(path, { throwIfNoEntry: false })?.isSymbolicLink() || existsSync(join(path, ".git"))) return false;
+    }
+    // Fuera de Git se mantiene la excepción original, sin ampliarla a cualquier descendiente.
+    let root = cwd;
+    while (!existsSync(join(root, ".git"))) {
+      if (dirname(root) === root) return !requireGit;
+      root = dirname(root);
+    }
+    const tracked = spawnSync("git", ["--no-optional-locks", "--literal-pathspecs", "-c", "core.fsmonitor=false", "ls-files", "--", target], {
+      cwd, timeout: 2000, stdio: ["ignore", "pipe", "ignore"],
+    });
+    return tracked.status === 0 && tracked.stdout.length === 0;
+  } catch {
+    return false;
+  }
 }
 
 function rm(args: string[], context: GuardContext): Danger | undefined {

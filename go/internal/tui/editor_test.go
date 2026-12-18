@@ -68,19 +68,44 @@ func TestHistoryRecallsWhatWasSent(t *testing.T) {
 	h.settle("uno")
 	h.settle("dos")
 	h.typeText("a medias")
-	h.key(tea.KeyUp, 0)
+	h.key('p', tea.ModCtrl)
 	if h.input() != "dos" {
 		t.Fatalf("arriba: %q", h.input())
 	}
-	h.key(tea.KeyUp, 0)
-	h.key(tea.KeyUp, 0)
+	h.key('p', tea.ModCtrl)
+	h.key('p', tea.ModCtrl)
 	if h.input() != "uno" {
 		t.Fatalf("arriba hasta el principio: %q", h.input())
 	}
-	h.key(tea.KeyDown, 0)
-	h.key(tea.KeyDown, 0)
+	h.key('n', tea.ModCtrl)
+	h.key('n', tea.ModCtrl)
 	if h.input() != "a medias" {
 		t.Fatalf("abajo debía devolver lo que se estaba escribiendo: %q", h.input())
+	}
+}
+
+func TestArrowsReadBeyondDraft(t *testing.T) {
+	for _, draft := range []string{"uno\ndos", strings.Repeat("palabra ", 18)} {
+		h := long(t)
+		h.send(tea.PasteMsg{Content: draft})
+		h.key(tea.KeyUp, 0)
+		if h.input() != draft || h.model.scroll != 0 {
+			t.Fatalf("subir dentro del borrador: %q, scroll %d", h.input(), h.model.scroll)
+		}
+		for range 6 {
+			h.key(tea.KeyUp, 0)
+		}
+		before := h.model.scroll
+		h.key(tea.KeyDown, 0)
+		if before == 0 || h.model.scroll != before || h.input() != draft {
+			t.Fatalf("bajar dentro del borrador: %q, scroll %d → %d", h.input(), before, h.model.scroll)
+		}
+		for range 8 {
+			h.key(tea.KeyDown, 0)
+		}
+		if h.model.scroll != 0 || h.input() != draft {
+			t.Fatalf("bajar al final: %q, scroll %d", h.input(), h.model.scroll)
+		}
 	}
 }
 
@@ -157,13 +182,14 @@ func TestSlashListsWhatCanRun(t *testing.T) {
 	want := strings.Join([]string{
 		"  ▸ /",
 		"  ▸ /nuevo        empieza una conversación nueva",
-		"    /modelo       modelos de la sesión y de cada clase",
+		"    /clear        empieza una conversación nueva",
+		"    /modelos      modelos de la sesión y de cada clase",
 		"    /compactar    resume la conversación para liberar contexto",
 		"    /movimiento   completo, calmado o apagado",
 		"    /salir        cierra la sesión",
 		"    /nein:estado  Ver objetivo, tareas, criterios y siguiente paso",
 		"    /handoff      Prepara el relevo a Claude",
-		"    /skill:tdd    Test-first development",
+		// La lista enseña ocho filas: /skill:tdd queda debajo, a una flecha.
 		"",
 		"  ↑↓ elegir · tab completa · enter ejecuta · esc cierra",
 	}, "\n")
@@ -225,6 +251,45 @@ func TestOwnCommands(t *testing.T) {
 	h.key(tea.KeyEnter, 0)
 	if h.engine.closed != 1 {
 		t.Fatalf("cierres: %d", h.engine.closed)
+	}
+}
+
+func TestPermissionsShortcutKeepsDraftAndShowsMode(t *testing.T) {
+	for _, width := range []int{72, 152} {
+		h := open(t, width, 36)
+		h.typeText("mi borrador")
+		h.key('p', tea.ModAlt)
+		if h.input() != "mi borrador" || len(h.engine.prompts) != 1 || h.engine.prompts[0] != "/permisos" {
+			t.Fatalf("atajo: %q, %q", h.input(), h.engine.prompts)
+		}
+		h.event(engine.Status{Key: "nein-permissions", Text: "solo lectura"})
+		if !strings.Contains(h.model.screen(), "solo lectura") {
+			t.Fatal(h.model.screen())
+		}
+	}
+}
+
+func TestScheduledResumeIsVisible(t *testing.T) {
+	for _, width := range []int{72, 152} {
+		h := open(t, width, 36)
+		h.event(engine.Status{Key: "nein-resume", Text: "continúa a las 14:36 (en 2h 11m)"})
+		if !strings.Contains(h.model.screen(), "continúa a las 14:36") {
+			t.Fatalf("ancho %d:\n%s", width, h.model.screen())
+		}
+		h.event(engine.Status{Key: "nein-resume"})
+		if strings.Contains(h.model.screen(), "continúa a las") {
+			t.Fatalf("ancho %d: sigue tras cancelarse", width)
+		}
+	}
+}
+
+func TestClearStartsAnotherSession(t *testing.T) {
+	h := withCommands(t)
+	h.settle("antes")
+	h.typeText("/clear")
+	h.key(tea.KeyEnter, 0)
+	if h.engine.fresh != 1 || len(h.engine.prompts) != 1 || strings.Contains(h.model.screen(), "▏ antes") {
+		t.Fatalf("/clear no abrió una sesión limpia:\n%s", h.model.screen())
 	}
 }
 
