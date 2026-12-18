@@ -40,6 +40,9 @@ type Engine interface {
 	Commands() ([]Command, error)
 	// NewSession empieza una conversación nueva. Devuelve falso si una extensión lo impidió.
 	NewSession() (bool, error)
+	// SwitchSession pasa a la conversación guardada en ese fichero, sin reiniciar el motor.
+	// Devuelve falso si una extensión lo impidió.
+	SwitchSession(path string) (bool, error)
 	// Compact pide a Pi que resuma la conversación; el resultado llega como Compacted.
 	Compact() error
 	// Stats mide la sesión: el modelo elegido y cuánto contexto lleva usado.
@@ -81,7 +84,8 @@ type Command struct {
 
 // Stats es el estado medible de la sesión. Model es `proveedor/id`; con `nein/auto`, el modelo
 // que de verdad responde llega en el evento Route. ContextPercent es negativo cuando Pi aún no
-// lo sabe, como justo después de compactar.
+// lo sabe, como justo después de compactar. Output son los tokens que el modelo lleva escritos
+// en toda la sesión.
 type Stats struct {
 	// Session es el id de la sesión abierta, el mismo que lleva su fichero.
 	Session        string
@@ -90,6 +94,7 @@ type Stats struct {
 	ContextPercent float64
 	ContextTokens  int
 	ContextWindow  int
+	Output         int
 }
 
 // ModelInfo identifica un modelo: `Provider/ID`, con el nombre con el que se presenta. Context

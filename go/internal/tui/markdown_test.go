@@ -55,6 +55,7 @@ func TestMarkdownBlocks(t *testing.T) {
 		"· segunda",
 		"  1. anidada",
 		"",
+		"┌─ go",
 		"│ head := wrapParts(strings.Split(title…",
 		"",
 		"▏ una cita",
@@ -98,8 +99,8 @@ func TestMarkdownColours(t *testing.T) {
 		"> una cita":                   "[clave:▏] [gris:una][texto: ][gris:cita]",
 		"[guía](https://x.dev/g)":      "[numero:guía][texto: ][tenue:(https://x.dev/g)]",
 		"---":                          "[regla:" + strings.Repeat("─", 60) + "]",
-		"```go\nfunc f() {} // x\n```": "[regla:│] [clave:func] [texto:f][signo:(][signo:)] [signo:{][signo:}] [coment:// x]",
-		"```diff\n+a\n-b\n c\n```":     "[regla:│] [verde:+a]\n[regla:│] [rojo:-b]\n[regla:│] [gris: c]",
+		"```go\nfunc f() {} // x\n```": "[regla:┌─] [tenue:go]\n[regla:│] [clave:func] [texto:f][signo:(][signo:)] [signo:{][signo:}] [coment:// x]",
+		"```diff\n+a\n-b\n c\n```":     "[regla:┌─] [tenue:diff]\n[regla:│] [verde:+a]\n[regla:│] [rojo:-b]\n[regla:│] [gris: c]",
 		// Un bloque sin lenguaje no se adivina.
 		"```\nit's raw # 3\n```": "[regla:│] [texto:it's raw # 3]",
 	} {
@@ -108,7 +109,7 @@ func TestMarkdownColours(t *testing.T) {
 		}
 	}
 	// Un bloque largo se recorta al ancho sin romper los colores.
-	for _, line := range m.markdown("```go\n"+strings.Repeat(`x := "muy largo" + `, 8)+"\n```", 40) {
+	for _, line := range m.markdown("```go\n"+strings.Repeat(`x := "muy largo" + `, 8)+"\n```", 40)[1:] {
 		if ansi.StringWidth(line) > 40 || !strings.HasSuffix(ansi.Strip(line), "…") {
 			t.Fatalf("línea: %q", ansi.Strip(line))
 		}
@@ -216,5 +217,26 @@ func TestThinkingIsDimMarkdown(t *testing.T) {
 	p := colour.p
 	if len(lines) != 1 || !strings.Contains(lines[0], p.Bold(p.Fg(brand.Faint, "Título"))) || !strings.Contains(lines[0], p.Fg(brand.Faint, "texto")) || strings.Contains(lines[0], p.Fg(brand.Concrete, "texto")) {
 		t.Fatalf("razonamiento con color: %q", lines)
+	}
+}
+
+// Un bloque de código dice su lenguaje en la línea que lo abre; sin lenguaje, no hay línea de más.
+func TestCodeBlockNamesItsLanguage(t *testing.T) {
+	for text, want := range map[string]string{
+		"```bash\ngo test ./...\n```":   "┌─ bash\n│ go test ./...",
+		"```diff\n-a\n+b\n```":          "┌─ diff\n│ -a\n│ +b",
+		"```\nsin lenguaje\n```":        "│ sin lenguaje",
+		"```TypeScript title=x\n1\n```": "┌─ typescript\n│ 1",
+		// Mientras llega, la etiqueta no espera al cierre del bloque.
+		"antes\n\n```go\nfunc": "antes\n\n┌─ go\n│ func",
+	} {
+		if got := plain(t, text, 40); got != want {
+			t.Errorf("%q:\n%s\n--- esperado\n%s", text, got, want)
+		}
+	}
+	// La etiqueta va apagada: es estructura, no código.
+	m := colored(t)
+	if got := tagged(m.markdown("```go\nx\n```", 40)[0]); got != "[regla:┌─] [tenue:go]" {
+		t.Errorf("con color: %s", got)
 	}
 }

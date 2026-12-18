@@ -1,6 +1,7 @@
 package tui
 
 import (
+	"fmt"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -79,12 +80,12 @@ func TestRailShowsJobChangesAndSession(t *testing.T) {
                                                                                    │  codex sem  40% ━━━━──────
                                                                                    │  claude 5h  82% ━━━━━━━━── 2h 0m
                                                                                    │
-   u   ejecutando…  6 s · esc interrumpe                                           │
+   u   testing…  6 s · esc interrumpe                                              │
                                                                                    │
   ──────────────────────────────────────────────────────────────────────────────   │
   ▸ escribe para redirigir a ein · enter lo encola                                 │
                                                                                    │
-  enter encola · esc interrumpe · tab recibos · ctrl+b carril · ctrl+c salir
+  enter encola · esc interrumpe · tab bloques · ? ayuda · ctrl+c salir
 `)
 }
 
@@ -279,4 +280,190 @@ func TestSurveyReportsTheSessionInUse(t *testing.T) {
 	}
 	h.model.options.Remember = nil
 	h.model.look()
+}
+
+// Un medidor avisa con su color cuando queda poco: amarillo desde el 75 % y rojo desde el 90 %,
+// los mismos umbrales que la barra de estado de Claude.
+func TestMetersWarnAsTheyFill(t *testing.T) {
+	m := colored(t)
+	for percent, want := range map[int]string{38: "gris", 74: "gris", 75: "clave", 89: "clave", 90: "rojo", 100: "rojo"} {
+		if got := tagged(m.meter("contexto", percent, "")); !strings.Contains(got, fmt.Sprintf("[%s:%3d%% ]", want, percent)) {
+			t.Errorf("%d %%: %s", percent, got)
+		}
+	}
+}
+
+// El acento sigue a lo que está vivo: con ein trabajando lo llevan el recibo y la pala, y la
+// marca de la entrada lo cede hasta que vuelve a ser el turno de escribir.
+func TestThePromptMarkYieldsTheAccentWhileWorking(t *testing.T) {
+	m := colored(t)
+	accent, clear := "38;2;255;202;64m▸", "38;2;250;243;240m▸"
+	if got := m.editorLines(40)[0]; !strings.Contains(got, accent) {
+		t.Errorf("en reposo: %q", got)
+	}
+	m.phase = thinking
+	if got := m.editorLines(40)[0]; strings.Contains(got, accent) || !strings.Contains(got, clear) {
+		t.Errorf("trabajando: %q", got)
+	}
+}
+
+// railText es lo que se ve del carril, fila a fila.
+func railText(h *harness) string {
+	var rows []string
+	for _, line := range h.screen() {
+		// La regla que separa el carril engorda donde va la barra de posición.
+		if _, rail, found := strings.Cut(strings.ReplaceAll(line, "┃", "│"), "│  "); found {
+			rows = append(rows, rail)
+		}
+	}
+	return strings.Join(rows, "\n")
+}
+
+// Cuando el carril no cabe, la rueda con el puntero sobre él lo desplaza a él y no a la
+// conversación; con el puntero sobre la conversación, al revés.
+func TestTheRailScrollsOnItsOwn(t *testing.T) {
+	h := wide(t, 120, 18, surveyed)
+	tall(h)
+	if rail := railText(h); !strings.HasPrefix(rail, "// 001  ENCARGO") || strings.Contains(rail, "contexto") || !strings.HasSuffix(rail, "↓ 5 más") {
+		t.Fatalf("carril sin desplazar:\n%s", rail)
+	}
+	h.send(tea.MouseWheelMsg{X: 100, Y: 8, Button: tea.MouseWheelDown})
+	if rail := railText(h); !strings.HasPrefix(rail, "↑ 4 más") || !strings.HasSuffix(rail, "↓ 2 más") || h.model.scroll != 0 {
+		t.Fatalf("la rueda sobre el carril debía bajarlo sin mover la conversación (%d):\n%s", h.model.scroll, rail)
+	}
+	// Al final no hay más que bajar, y subir lo devuelve al principio.
+	h.send(tea.MouseWheelMsg{X: 100, Y: 8, Button: tea.MouseWheelDown})
+	h.send(tea.MouseWheelMsg{X: 100, Y: 8, Button: tea.MouseWheelDown})
+	if rail := railText(h); !strings.HasPrefix(rail, "↑ 5 más") || !strings.HasSuffix(rail, "contexto   38% ━━━━──────") || h.model.scroll != 0 {
+		t.Fatalf("el final del carril (%d):\n%s", h.model.scroll, rail)
+	}
+	h.send(tea.MouseWheelMsg{X: 100, Y: 8, Button: tea.MouseWheelUp})
+	h.send(tea.MouseWheelMsg{X: 100, Y: 8, Button: tea.MouseWheelUp})
+	if rail := railText(h); !strings.HasPrefix(rail, "// 001  ENCARGO") || h.model.scroll != 0 {
+		t.Fatalf("de vuelta arriba (%d):\n%s", h.model.scroll, rail)
+	}
+	before := railText(h)
+	h.send(tea.MouseWheelMsg{X: 10, Y: 8, Button: tea.MouseWheelUp})
+	if h.model.scroll != 3 || railText(h) != before {
+		t.Fatalf("la rueda sobre la conversación es suya: %d\n%s", h.model.scroll, railText(h))
+	}
+}
+
+// Si el carril cabe entero no hay nada que desplazar en él: la rueda sigue moviendo la conversación.
+func TestTheWheelOverARailThatFitsMovesTheConversation(t *testing.T) {
+	h := wide(t, 120, 34, surveyed)
+	tall(h)
+	before := railText(h)
+	h.send(tea.MouseWheelMsg{X: 100, Y: 8, Button: tea.MouseWheelUp})
+	if h.model.scroll != 3 || railText(h) != before || strings.Contains(before, "más") {
+		t.Fatalf("carril entero: %d\n%s", h.model.scroll, railText(h))
+	}
+}
+
+// manyTasks es un encargo con más tareas de las que caben plegadas, y títulos que no caben en una fila.
+func manyTasks() survey {
+	data := surveyed
+	data.tasks = nil
+	for i := 1; i <= 16; i++ {
+		state := workdoc.Open
+		if i < 6 {
+			state = workdoc.Done
+		}
+		data.tasks = append(data.tasks, workdoc.Task{State: state, Text: fmt.Sprintf("T%d · tarea %d con un título largo de verdad — lo que entrega", i, i)})
+	}
+	return data
+}
+
+// Las tareas del carril van plegadas: una fila por tarea, el título cortado y, si no caben,
+// cuántas faltan. alt+t las despliega todas con su título entero, y otra vez las pliega.
+func TestTasksUnfoldInTheRail(t *testing.T) {
+	h := wide(t, 120, 34, manyTasks())
+	folded := railText(h)
+	if !strings.Contains(folded, "▸ T6 tarea 6 con un título larg…") || !strings.Contains(folded, "… 4 más · alt+t") || strings.Contains(folded, "T16") {
+		t.Fatalf("plegadas:\n%s", folded)
+	}
+	h.key('t', tea.ModAlt)
+	h.send(tea.MouseWheelMsg{X: 100, Y: 8, Button: tea.MouseWheelUp})
+	h.send(tea.MouseWheelMsg{X: 100, Y: 8, Button: tea.MouseWheelUp})
+	h.send(tea.MouseWheelMsg{X: 100, Y: 8, Button: tea.MouseWheelUp})
+	open := railText(h)
+	for _, want := range []string{"✓ T1 tarea 1 con un título largo\n  de verdad", "▸ T6 tarea 6 con un título largo\n  de verdad", "  T7 tarea 7 con un título largo\n  de verdad"} {
+		if !strings.Contains(open, want) {
+			t.Fatalf("falta %q desplegadas:\n%s", want, open)
+		}
+	}
+	// Todas no caben en pantalla: el carril se desplaza hasta la última, que dice cómo plegar.
+	if !strings.Contains(open, "↓ ") || strings.Contains(open, "· alt+t") {
+		t.Fatalf("desplegadas, el carril debía desplazarse:\n%s", open)
+	}
+	for range 12 {
+		h.send(tea.MouseWheelMsg{X: 100, Y: 8, Button: tea.MouseWheelDown})
+	}
+	if end := railText(h); !strings.Contains(end, "  T16 tarea 16 con un título\n  largo de verdad\nalt+t pliega") || !strings.Contains(end, "contexto") {
+		t.Fatalf("el final del carril:\n%s", end)
+	}
+	h.key('t', tea.ModAlt)
+	if railText(h) != folded {
+		t.Fatalf("plegadas otra vez:\n%s", railText(h))
+	}
+	// La tecla no escribe en la entrada.
+	if h.input() != "" {
+		t.Fatalf("entrada: %q", h.input())
+	}
+}
+
+// Al desplegar con la tecla, el carril se coloca donde está la tarea en curso.
+func TestUnfoldingTasksShowsTheCurrentOne(t *testing.T) {
+	data := manyTasks()
+	for index := range data.tasks {
+		if index < 14 {
+			data.tasks[index].State = workdoc.Done
+		}
+	}
+	h := wide(t, 120, 24, data)
+	h.key('t', tea.ModAlt)
+	if rail := railText(h); !strings.Contains(rail, "▸ T15 tarea 15 con un título\n  largo de verdad") || !strings.HasPrefix(rail, "↑ ") {
+		t.Fatalf("la tarea en curso debía quedar a la vista:\n%s", rail)
+	}
+}
+
+// Un clic en las tareas hace lo mismo que la tecla, y en un fichero sigue abriendo su diff.
+func TestClickingTheTasksUnfoldsThem(t *testing.T) {
+	h := wide(t, 120, 34, manyTasks())
+	row, column := rowOf(h, "… 4 más · alt+t")
+	h.click(row, column+3)
+	if rail := railText(h); !strings.Contains(rail, "✓ T1 tarea 1 con un título largo\n  de verdad") || h.model.changes {
+		t.Fatalf("el clic debía desplegar:\n%s", rail)
+	}
+	row, column = rowOf(h, "de verdad")
+	h.click(row, column+1)
+	if rail := railText(h); !strings.Contains(rail, "… 4 más · alt+t") {
+		t.Fatalf("el clic debía plegar:\n%s", rail)
+	}
+	row, column = rowOf(h, "go/cmd/n-ein/ui_test.go")
+	h.click(row, column+2)
+	if !h.model.changes || h.model.picked != 1 {
+		t.Fatalf("el clic en un fichero abre su diff: %v %d", h.model.changes, h.model.picked)
+	}
+}
+
+// Sin tareas no hay nada que desplegar, y con el carril oculto la tecla lo trae; en una
+// terminal estrecha, donde no cabe, lo dice.
+func TestUnfoldingTasksWithoutARail(t *testing.T) {
+	h := wide(t, 120, 34, survey{})
+	h.key('t', tea.ModAlt)
+	if !strings.Contains(h.model.screen(), "sin tareas que desplegar") {
+		t.Fatalf("sin tareas:\n%s", h.model.screen())
+	}
+	h = wide(t, 120, 34, manyTasks())
+	h.key('b', tea.ModCtrl)
+	h.key('t', tea.ModAlt)
+	if rail := railText(h); !strings.Contains(rail, "de verdad") {
+		t.Fatalf("la tecla debía traer el carril desplegado:\n%s", h.model.screen())
+	}
+	h = wide(t, 90, 34, manyTasks())
+	h.key('t', tea.ModAlt)
+	if !strings.Contains(h.model.screen(), "las tareas se ven en el carril, desde 110 columnas") {
+		t.Fatalf("estrecha:\n%s", h.model.screen())
+	}
 }

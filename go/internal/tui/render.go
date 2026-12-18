@@ -65,11 +65,17 @@ func (m Model) receiptLine(e entry, width int) string {
 	}
 	meta := ""
 	if e.done {
-		glyph, live = p.Fg(brand.Added, "✓"), false
+		mark := "✓"
+		glyph, live = p.Fg(brand.Added, mark), false
 		if m.bad(e) {
-			glyph = p.Fg(brand.Removed, "×")
+			mark = "×"
+			glyph = p.Fg(brand.Removed, mark)
 		}
 		meta = "  · " + oneLine(m.outcome(e))
+		// Recién terminado, su marca gira hasta el visto y sigue con el tono de lo vivo.
+		if m.settleStep(e.ended) >= 0 {
+			glyph, live = m.settling(e.ended, mark, glyph), true
+		}
 	}
 	label, target := m.receipt(e.tool, e.args)
 	label = ansi.Truncate(label, labelWidth-1, "…")
@@ -91,9 +97,23 @@ func (m Model) block(e entry, width int) []string {
 	var lines []string
 	switch e.kind {
 	case userEntry:
+		// El encargo es el ancla del turno: una banda del tono de las palas que cruza la conversación.
 		for _, line := range m.wrapped(e.text, width-2) {
-			lines = append(lines, p.Fg(brand.Structure, "▏")+" "+p.Fg(brand.Muted, line))
+			row := p.Fg(brand.Faint, "▏") + " " + p.Fg(brand.Concrete, line)
+			if p.Color {
+				row = p.Bg(brand.TileCard, row+strings.Repeat(" ", max(0, width-ansi.StringWidth(row))))
+			}
+			lines = append(lines, row)
 		}
+	case closeEntry:
+		parts := []string{m.w.seconds(e.took)}
+		if e.used > 0 {
+			parts = append(parts, m.w.tools(e.used))
+		}
+		if e.context >= 0 {
+			parts = append(parts, fmt.Sprintf("ctx %d%%", e.context))
+		}
+		lines = []string{p.Fg(brand.Structure, "✓") + " " + p.Fg(brand.Faint, ansi.Truncate(strings.Join(parts, " · "), max(1, width-2), "…"))}
 	case textEntry:
 		if strings.TrimSpace(e.text) != "" {
 			lines = m.markdown(e.text, width)
@@ -139,6 +159,9 @@ func (m Model) block(e entry, width int) []string {
 	}
 	return lines
 }
+
+// ownBand reconoce el fondo que una línea trae puesto: dónde empieza y dónde acaba.
+var ownBand = regexp.MustCompile(`\x1b\[4(?:8;2;\d+;\d+;\d+|9)m`)
 
 var grepHit = regexp.MustCompile(`^([^:\s][^:]*:\d+:)(.*)$`)
 
@@ -189,6 +212,37 @@ func (m Model) toolOutput(e entry) []string {
 	return lines
 }
 
+// blockAt pinta la entrada que ocupa el sitio index. El texto del mensaje en curso sigue
+// llegando: de él se compone solo el final.
+func (m Model) blockAt(index int, e entry, width int) []string {
+	live := (e.kind == textEntry || e.kind == thinkingEntry) && e.message == m.message
+	if !live {
+		delete(m.painted.streams, index)
+		return m.block(e, width)
+	}
+	// Con todo el movimiento, de lo que llegó a ráfagas se ve solo lo ya enseñado.
+	source, paced := e.text, m.pacing(&e)
+	if paced {
+		source = source[:min(e.seen, len(source))]
+	}
+	switch text := strings.TrimSpace(source); {
+	case e.kind == thinkingEntry && m.hideThinking:
+		return m.block(e, width)
+	case text == "":
+		return nil
+	case e.kind == thinkingEntry:
+		return m.streamed(index, text, width, true)
+	}
+	lines := m.streamed(index, source, width, false)
+	if !paced || ansi.StringWidth(lines[len(lines)-1]) >= width {
+		return lines
+	}
+	// Una marca dice dónde se escribe. Las líneas son de lo ya compuesto: se copian antes de tocarlas.
+	lines = append([]string{}, lines...)
+	lines[len(lines)-1] += m.p.Fg(brand.Muted, "▍")
+	return lines
+}
+
 // page es la conversación ya compuesta: sus líneas y dónde cae cada entrada.
 type page struct {
 	lines  []string
@@ -202,19 +256,25 @@ type page struct {
 func (m Model) body(width int) page {
 	out := page{starts: map[int]int{}, sizes: map[int]int{}}
 	previous := entryKind(-1)
-	for index, e := range m.entries {
+	m.walk(func(index, end, count int) {
+		e := m.entries[index]
 		var block []string
-		settled := e.kind != toolEntry || e.done
-		if kept, ok := m.painted.entries[index]; ok && settled && kept.rev == e.rev && kept.width == width && kept.style == m.style {
+		// Lo que se asienta o se enseña a ritmo cambia solo con el tiempo: no se guarda.
+		settled := (e.kind != toolEntry || e.done) && m.settleStep(e.ended) < 0 && !m.pacing(&e)
+		if kept, ok := m.painted.entries[index]; ok && settled && kept.rev == e.rev && kept.width == width && kept.style == m.style && kept.fold == count {
 			block = kept.lines
 		} else {
-			block = m.block(e, width)
+			if count > 0 {
+				block = []string{m.foldLine(index, end, count, width)}
+			} else {
+				block = m.blockAt(index, e, width)
+			}
 			if settled {
-				m.painted.entries[index] = paintedEntry{rev: e.rev, width: width, style: m.style, lines: block}
+				m.painted.entries[index] = paintedEntry{rev: e.rev, width: width, style: m.style, fold: count, lines: block}
 			}
 		}
 		if len(block) == 0 {
-			continue
+			return
 		}
 		// Los recibos y los avisos seguidos van juntos; lo demás respira.
 		// El razonamiento oculto es una línea más entre ellos.
@@ -229,11 +289,24 @@ func (m Model) body(width int) page {
 		out.starts[index], out.sizes[index] = len(out.lines), len(block)
 		out.lines = append(out.lines, block...)
 		previous = kind
-	}
+	})
 	return out
 }
 
+// workingLine es la fila sobre la entrada: qué hace ein mientras trabaja y, a su lado o sola,
+// el aviso pasajero que haya.
 func (m Model) workingLine() string {
+	line, said := m.workLine(), m.toastLine()
+	switch {
+	case line == "":
+		return said
+	case said == "":
+		return line
+	}
+	return line + "   " + said
+}
+
+func (m Model) workLine() string {
 	p := m.p
 	if m.closing {
 		return p.Fg(brand.Muted, m.w.closing)
@@ -242,11 +315,16 @@ func (m Model) workingLine() string {
 		return ""
 	}
 	elapsed := m.now().Sub(m.since).Seconds()
-	word := map[phase]string{thinking: m.w.thinking, writing: m.w.writing, running: m.w.running, retrying: m.w.retrying}[m.phase]
-	rest := m.w.seconds(int(elapsed)) + " · " + m.w.stops
+	word := map[phase]string{thinking: m.w.thinking, writing: m.w.writing, running: m.activity, retrying: m.w.retrying}[m.phase]
+	took := m.w.seconds(int(elapsed))
+	// Lo que el modelo lleva escrito en el turno, desde la última medida.
+	if written := m.rail.stats.Output - m.turnOutput; written > 0 {
+		took += " · ↓ " + m.w.tokens(written)
+	}
+	rest := took + " · " + m.w.stops
 	switch {
 	case m.stopping:
-		word, rest = m.w.stopping, m.w.seconds(int(elapsed))
+		word, rest = m.w.stopping, took
 	case m.compacting:
 		word = m.w.compacting
 		if !m.working() {
@@ -254,12 +332,19 @@ func (m Model) workingLine() string {
 		}
 	}
 	flap := p.Flap(elapsed)
+	// Sin movimiento la pala se queda en la marca: se reconoce el estado y no gira nada.
+	if m.motion == MotionOff {
+		flap = p.Fg(brand.Yellow, "_")
+		if p.Color {
+			flap = p.Bg(brand.TileCard, flap)
+		}
+	}
 	if p.Color {
 		flap = p.Bg(brand.TileCard, " ") + flap + p.Bg(brand.TileCard, " ")
 	} else {
 		flap = " " + flap + " "
 	}
-	line := flap + "  " + p.Fg(brand.Concrete, word+"…")
+	line := flap + "  " + m.shimmer(word+"…", elapsed)
 	if rest != "" {
 		line += "  " + p.Fg(brand.Faint, rest)
 	}
@@ -312,34 +397,17 @@ func (m Model) footLines(total, height int) ([]string, int) {
 	if m.railShown() {
 		across += railGap + railWidth
 	}
+	// Una pregunta abierta ocupa el sitio de la entrada; si no, la búsqueda o la vista que haya.
 	if m.asking() {
-		reserved := 2
-		if m.statusLine(total) != "" {
-			reserved++
-		}
-		rows := max(0, height-reserved)
-		// Quien sube a leer se queda con media pantalla: la pregunta se encoge hasta ahí, sigue
-		// enseñando la opción elegida y no se pega a lo que se lee.
-		if limit := max(askSmallest+1, height/2); m.scroll > 0 && rows > limit {
-			lines, rule := m.panel(total, limit-1)
-			if rule == 1 {
-				return append([]string{""}, lines...), 2
-			}
-			return lines, rule
-		}
-		return m.panel(total, rows)
+		return askLayer{}.foot(m, total, across, height)
 	}
-	if m.models != nil {
-		return m.modelsFoot(total, across)
+	if m.search != nil {
+		return searchLayer{}.foot(m, total, across, height)
 	}
-	if m.changes {
-		return []string{
-			m.workingLine(), "", p.Fg(brand.Structure, strings.Repeat("─", total)),
-			"  " + p.Fg(brand.Faint, ansi.Truncate(m.w.changesHint, max(1, total-2), "…")), "",
-			p.Fg(brand.Faint, ansi.Truncate(m.w.keysChanges, across, "…")), "",
-		}, 3
+	if open := m.view(); open != nil {
+		return open.foot(m, total, across, height)
 	}
-	lines := []string{m.workingLine()}
+	lines := []string{ansi.Truncate(m.workingLine(), total, "…")}
 	for _, queued := range m.queue {
 		lines = append(lines, p.Fg(brand.Faint, "· "+m.w.queued+"  ")+p.Fg(brand.Muted, ansi.Truncate(oneLine(queued), max(1, total-len(m.w.queued)-4), "…")))
 	}
@@ -354,7 +422,35 @@ func (m Model) footLines(total, height int) ([]string, int) {
 			keys = m.w.keysFile
 		}
 	}
-	return append(lines, "", p.Fg(brand.Faint, ansi.Truncate(keys, across, "…")), ""), offset
+	return append(lines, "", p.Fg(brand.Faint, fitKeys(keys, across)), ""), offset
+}
+
+// fitKeys deja las teclas que caben en width. Van de más a menos necesaria y ceden enteras por
+// el final: una tecla a medias no dice nada. Si no cabe ni la primera, esa se recorta.
+func fitKeys(keys string, width int) string {
+	if ansi.StringWidth(keys) <= width {
+		return keys
+	}
+	parts := strings.Split(keys, " · ")
+	for len(parts) > 1 {
+		parts = parts[:len(parts)-1]
+		if kept := strings.Join(parts, " · "); ansi.StringWidth(kept) <= width {
+			return kept
+		}
+	}
+	return ansi.Truncate(parts[0], max(0, width), "…")
+}
+
+// thumbRows dice qué filas de la conversación ocupa lo que se ve, de first a last, cuando hay
+// más de lo que cabe: room filas a la vista de total, la primera de ellas en top. Con todo a la
+// vista no hay tramo y last es menor que first.
+func thumbRows(top, room, total int) (first, last int) {
+	if room <= 0 || total <= room {
+		return 0, -1
+	}
+	size := max(1, room*room/total)
+	first = top * (room - size) / (total - room)
+	return first, first + size - 1
 }
 
 func (m Model) keys() string {
@@ -371,13 +467,27 @@ func (m Model) keys() string {
 	if m.working() {
 		parts = []string{w.keysQueue, w.keysWorking}
 	}
-	if len(m.tools) > 0 || len(m.receipts()) > 0 {
+	if len(m.tools) > 0 || len(m.stops()) > 0 {
 		parts = append(parts, w.tabHint)
 	}
-	if m.width >= railFrom {
-		parts = append(parts, w.railKey)
-	}
+	// Lo demás está en la ayuda: el pie lleva solo las teclas del momento.
+	parts = append(parts, w.helpKey)
 	return strings.Join(append(parts, w.keysQuit), " · ")
+}
+
+// goneLines es lo que se añade a la conversación cuando Pi se cae: que se cayó y por qué.
+func (m Model) goneLines(total int) []string {
+	p := m.p
+	lines := []string{"", p.Fg(brand.Removed, "× "+m.w.gone)}
+	// De una causa larga se enseña cómo terminó y lo último que dejó dicho.
+	cause := m.wrapped(m.gone.Error(), total-2)
+	if len(cause) > causeLines {
+		cause = append([]string{cause[0], "…"}, cause[len(cause)-causeLines+2:]...)
+	}
+	for _, line := range cause {
+		lines = append(lines, "  "+p.Fg(brand.Muted, line))
+	}
+	return lines
 }
 
 // screen compone la pantalla entera, con tantas líneas como alto tiene la terminal.
@@ -399,12 +509,9 @@ func (m Model) screen() string {
 	if m.railShown() {
 		across += railGap + railWidth
 	}
-	title := m.w.session
-	switch {
-	case m.models != nil:
-		title = m.w.modelsTitle
-	case m.changes:
-		title = m.w.changesTitle
+	title, open := m.w.session, m.view()
+	if open != nil {
+		title = open.title(m)
 	}
 	left := p.Wordmark() + "   " + p.Fg(brand.Muted, title)
 	right := ansi.Truncate(m.place(), max(0, across-ansi.StringWidth(left)-2), "…")
@@ -415,20 +522,12 @@ func (m Model) screen() string {
 	// El recibo elegido se marca en el margen, que es donde el revisor pone su cursor.
 	marked := -1
 	if m.focus {
-		if start, ok := content.starts[m.selected]; ok {
+		if start, ok := content.starts[m.anchored()]; ok {
 			marked = start
 		}
 	}
 	if m.gone != nil {
-		body = append(append([]string{}, body...), "", p.Fg(brand.Removed, "× "+m.w.gone))
-		// De una causa larga se enseña cómo terminó y lo último que dejó dicho.
-		cause := m.wrapped(m.gone.Error(), total-2)
-		if len(cause) > causeLines {
-			cause = append([]string{cause[0], "…"}, cause[len(cause)-causeLines+2:]...)
-		}
-		for _, line := range cause {
-			body = append(body, "  "+p.Fg(brand.Muted, line))
-		}
+		body = append(append([]string{}, body...), m.goneLines(total)...)
 	}
 
 	// Una pregunta abierta ocupa el sitio de la entrada.
@@ -436,13 +535,16 @@ func (m Model) screen() string {
 	ruleAt--
 	asking := m.asking()
 	room := max(0, height-2-len(foot))
-	// La vista de cambios ocupa el sitio de la conversación mientras no haya que contestar nada.
-	viewing := (m.changes || m.models != nil) && !asking && m.gone == nil
-	switch {
-	case viewing && m.models != nil:
-		body, marked = m.modelsBody(total, room)
-	case viewing:
-		body, marked = m.changesBody(total, room)
+	// Una vista ocupa el sitio de la conversación mientras no haya que contestar nada.
+	viewing := open != nil && !asking && m.gone == nil
+	if viewing {
+		body, marked = open.body(m, total, room)
+	} else if m.search != nil && len(m.search.hits) > 0 && !asking && m.gone == nil {
+		// La coincidencia en curso lleva la marca del foco.
+		marked = m.search.hits[m.search.at]
+	}
+	if !viewing && m.welcoming() {
+		body = m.welcome(total, room)
 	}
 	scroll := 0
 	if !viewing && m.gone == nil {
@@ -467,11 +569,18 @@ func (m Model) screen() string {
 		top = 0
 	}
 	window := body[top:min(len(body), top+room)]
+	// La barra de posición solo acompaña a la conversación: los paneles llevan su propio cursor.
+	thumbFirst, thumbLast := 0, -1
+	if !viewing && m.gone == nil {
+		thumbFirst, thumbLast = thumbRows(top, room, len(body))
+	}
 	lines := []string{"  " + header, ""}
 	for offset, line := range window {
+		line = m.marked(line, top+offset)
 		switch {
 		case top+offset == marked:
-			line = p.Fg(brand.Yellow, "▸") + " " + line
+			// La línea con el foco lleva una sola banda: si traía la suya, como un encargo, la cede.
+			line = p.Fg(brand.Yellow, "▸") + " " + ownBand.ReplaceAllString(line, "")
 			if p.Color {
 				line = p.Bg(brand.FocusBand, line+strings.Repeat(" ", max(0, total+2-ansi.StringWidth(line))))
 			}
@@ -498,7 +607,11 @@ func (m Model) screen() string {
 		rail, chosen := m.railLines(max(0, len(lines)-4))
 		edge := 2 + total + railGap/2
 		for index := 2; index < len(lines)-2; index++ {
-			line := lines[index] + strings.Repeat(" ", max(0, edge-ansi.StringWidth(lines[index]))) + p.Fg(brand.Structure, "│")
+			rule := p.Fg(brand.Structure, "│")
+			if at := index - 2; at >= thumbFirst && at <= thumbLast {
+				rule = p.Fg(brand.Muted, "┃")
+			}
+			line := lines[index] + strings.Repeat(" ", max(0, edge-ansi.StringWidth(lines[index]))) + rule
 			switch at := index - 2; {
 			case at == chosen && at < len(rail):
 				picked := p.Fg(brand.Yellow, "▸") + " " + rail[at]
@@ -510,6 +623,12 @@ func (m Model) screen() string {
 				line += "  " + rail[at]
 			}
 			lines[index] = line
+		}
+	} else if edge := 2 + total + 1; thumbLast >= thumbFirst && edge < max(m.width, 80) {
+		// Sin carril no hay regla que engordar: el tramo va solo, en la última columna.
+		for at := thumbFirst; at <= thumbLast && 2+at < len(lines); at++ {
+			line := lines[2+at]
+			lines[2+at] = line + strings.Repeat(" ", max(0, edge-ansi.StringWidth(line))) + p.Fg(brand.Muted, "┃")
 		}
 	}
 	return strings.Join(lines, "\n")

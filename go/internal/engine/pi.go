@@ -154,6 +154,16 @@ func (p *Pi) NewSession() (bool, error) {
 	return !data.Cancelled, nil
 }
 
+func (p *Pi) SwitchSession(path string) (bool, error) {
+	var data struct {
+		Cancelled bool `json:"cancelled"`
+	}
+	if err := p.call("switch_session", map[string]any{"sessionPath": path}, &data); err != nil {
+		return false, err
+	}
+	return !data.Cancelled, nil
+}
+
 func (p *Pi) Compact() error {
 	return p.call("compact", nil, nil)
 }
@@ -256,11 +266,14 @@ func (p *Pi) Stats() (Stats, error) {
 			Window  int      `json:"contextWindow"`
 			Percent *float64 `json:"percent"`
 		} `json:"contextUsage"`
+		Tokens struct {
+			Output int `json:"output"`
+		} `json:"tokens"`
 	}
 	if err := p.call("get_session_stats", nil, &usage); err != nil {
 		return Stats{}, err
 	}
-	stats := Stats{Session: termtext.Clean(state.Session), Thinking: termtext.Clean(state.Thinking), ContextPercent: -1}
+	stats := Stats{Session: termtext.Clean(state.Session), Thinking: termtext.Clean(state.Thinking), ContextPercent: -1, Output: usage.Tokens.Output}
 	if state.Model != nil {
 		stats.Model = termtext.Clean(state.Model.Provider + "/" + state.Model.ID)
 	}

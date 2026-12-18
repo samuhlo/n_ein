@@ -279,7 +279,9 @@ func (m Model) outcome(e entry) string {
 
 // bad dice si el recibo se marca como fallido. Un índice ausente lo es aunque la herramienta
 // no falle, y mantener el modelo que eligió el usuario no lo es aunque Pi lo devuelva como error.
-func (m Model) bad(e entry) bool {
+func (m Model) bad(e entry) bool { return bad(&e) }
+
+func bad(e *entry) bool {
 	switch {
 	case e.tool == "codegraph_explore" && strings.HasPrefix(e.output, "[ERR]"):
 		return true

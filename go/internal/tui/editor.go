@@ -64,6 +64,14 @@ func newEditor(painter brand.Painter) textarea.Model {
 	keys.CharacterForward = key.NewBinding(key.WithKeys("right"))
 	editor.KeyMap = keys
 
+	editor.SetStyles(editorStyles(painter, true))
+	editor.Focus()
+	return editor
+}
+
+// editorStyles viste la entrada. accent dice si su marca lleva el acento: con ein trabajando
+// lo cede, porque lo vivo es el recibo en marcha y la pala.
+func editorStyles(painter brand.Painter, accent bool) textarea.Styles {
 	plain := lipgloss.NewStyle()
 	state := textarea.StyleState{
 		Base: plain, Text: plain, CursorLine: plain, Placeholder: plain, Prompt: plain,
@@ -76,14 +84,15 @@ func newEditor(painter brand.Painter) textarea.Model {
 		styles.Focused.Text, styles.Focused.CursorLine = text, text
 		styles.Focused.Placeholder = faint
 		styles.Focused.Prompt = plain.Foreground(lipgloss.Color(brand.Yellow))
+		if !accent {
+			styles.Focused.Prompt = text
+		}
 		styles.Blurred.Text, styles.Blurred.CursorLine, styles.Blurred.Placeholder = faint, faint, faint
 		styles.Blurred.Prompt = plain.Foreground(lipgloss.Color(brand.Structure))
 		styles.Cursor.Color = lipgloss.Color(brand.Concrete)
 	}
 	styles.Cursor.Shape = tea.CursorBlock
-	editor.SetStyles(styles)
-	editor.Focus()
-	return editor
+	return styles
 }
 
 // ----------------------------------------------------------------------------
@@ -139,6 +148,8 @@ func (m Model) ownCommands() []menuItem {
 		{label: "/clear", note: m.w.cmdNewNote, own: "new"},
 		{label: "/" + m.w.cmdModel, note: m.w.cmdModelNote, own: "model"},
 		{label: "/" + m.w.cmdCompact, note: m.w.cmdCompactNote, own: "compact"},
+		{label: "/" + m.w.cmdMotion, note: m.w.cmdMotionNote, own: "motion"},
+		{label: "/" + m.w.cmdSessions, note: m.w.cmdSessionsNote, own: "sessions"},
 		{label: "/" + m.w.cmdQuit, note: m.w.cmdQuitNote, own: "quit"},
 	}
 }
@@ -331,6 +342,10 @@ func (m Model) submit() (Model, tea.Cmd) {
 			return m.runOwn(own.own)
 		}
 	}
+	// /movimiento admite el nivel al que ir.
+	if level, ok := strings.CutPrefix(prompt, "/"+m.w.cmdMotion+" "); ok {
+		return m.setMotion(strings.TrimSpace(level))
+	}
 	// El panel de modelos de Pi no cruza por RPC: quien lo pide por su nombre llega al de aquí.
 	if prompt == "/nein:models" {
 		return m.runOwn("model")
@@ -347,6 +362,7 @@ func (m Model) submit() (Model, tea.Cmd) {
 			return orderMsg{err}
 		}
 	}
+	m.turnAt, m.turnFailed, m.turnOutput = len(m.entries), false, m.rail.stats.Output
 	m.entries = append(m.entries, entry{kind: userEntry, text: prompt})
 	m.echo++
 	m.phase, m.since = thinking, m.now()
@@ -364,12 +380,20 @@ func (m Model) runOwn(name string) (Model, tea.Cmd) {
 		return next.(Model), cmd
 	case "model":
 		return m, m.askModel()
+	case "motion":
+		return m.setMotion("")
+	case "sessions":
+		if m.working() {
+			m.say("warning", m.w.busyFirst)
+			return m, nil
+		}
+		return m, m.loadSessions()
 	case "compact":
 		// El resultado, también si falla, llega como evento de compactación.
 		return m, func() tea.Msg { _ = session.Compact(); return nil }
 	}
 	if m.working() {
-		m.note("warning", m.w.busyFirst)
+		m.say("warning", m.w.busyFirst)
 		return m, nil
 	}
 	return m, func() tea.Msg {
@@ -380,10 +404,10 @@ func (m Model) runOwn(name string) (Model, tea.Cmd) {
 
 // reset deja la interfaz como recién abierta: es otra conversación.
 func (m *Model) reset() {
-	m.entries, m.message, m.tools = nil, 0, map[string]int{}
-	m.painted.entries = map[int]paintedEntry{}
+	m.entries, m.message, m.tools, m.turnAt = nil, 0, map[string]int{}, 0
+	m.painted.clear()
 	m.scroll, m.focus, m.queue, m.sent, m.echo = 0, false, nil, nil, 0
-	m.changes, m.models = false, nil
+	m.changes, m.models, m.picker, m.help, m.search, m.marking = false, nil, nil, false, nil, nil
 	m.route = engine.Route{}
 }
 
@@ -409,6 +433,12 @@ func (m Model) editorKey(msg tea.KeyPressMsg) (Model, tea.Cmd) {
 		}
 	}
 	switch value {
+	case "?":
+		// Con la entrada vacía es la ayuda; con algo escrito, una letra más.
+		if m.editor.Value() == "" {
+			m.help, m.helpTop = true, 0
+			return m, nil
+		}
 	case "esc":
 		if !m.working() || m.stopping {
 			return m, nil
@@ -467,6 +497,7 @@ func (m Model) editorLines(width int) []string {
 	editor.SetWidth(width)
 	switch {
 	case m.working():
+		editor.SetStyles(editorStyles(m.p, false))
 		editor.Placeholder = m.w.redirect
 	case len(m.entries) == 0:
 		editor.Placeholder = m.w.invite
@@ -483,7 +514,7 @@ func (m Model) editorLines(width int) []string {
 
 // editing dice si las teclas van a la entrada.
 func (m Model) editing() bool {
-	return len(m.asks) == 0 && !m.focus && !m.changes && m.models == nil && !m.closing && m.gone == nil
+	return m.top() == nil && !m.focus && !m.closing && m.gone == nil
 }
 
 func (m Model) menuLines(width, rows int) []string {

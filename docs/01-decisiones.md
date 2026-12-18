@@ -238,6 +238,29 @@ Samu, tras usar la 0.11.0-alpha.1: «todo lo de intent (que deberia saltar mas a
 - Comprobado con el modelo real en `nein tui`, no con un banco: si pregunta de más o de menos en encargos reales, se ajusta el texto de `flow.md` y de la skill.
 - **Ajuste del mismo día: cualquier decisión pendiente va por el selector.** En la primera sesión real con la 0.11.0-alpha.3 (un modelo de Claude por el puente), el agente investigó, dio su plan y cerró con «Lo que necesito que decidas» como cinco puntos en texto («sigue sin sacar las preguntas de intent»). El texto solo pedía el selector antes de construir. Ahora es una regla general de `flow.md`: lo que el usuario tenga que elegir o contestar para seguir, también al final de una investigación o de una propuesta, se pregunta en ese mismo turno por el selector, y la descripción de `nein_ask` lo repite.
 
+### Pulido de `nein tui` por tramos (15 de diciembre)
+
+Samu pidió un análisis de diseño y de ingeniería de la interfaz propia («que se podria mejorar para un uso mas fluido y mas bonito, sin perder el estilo», «animacioens que no cuesten mucho en rendimiento»), con OpenCode, Claude Code, Pi y Gentle Shell como referencias «sin pasarnos». Eligió por rondas de selección y autorizó el primer tramo con «Registrar y empezar». Cuatro tramos, cada uno con su rama y su PR: base y lectura, movimiento, terminal y navegación.
+
+- **Movimiento con motivo.** Se anima lo que cambia de estado y el trabajo en curso, con un presupuesto de 40 celdas por fotograma y 12 fotogramas por segundo, y tres niveles (completo, calmado, apagado) que elige `/movimiento`. Sustituye a «una sola aparición animada y nada de animaciones en bucle» en el [contrato](02-diseno.md#estilo), solo para `nein tui`. El presupuesto sale de medir: componer un fotograma cuesta 0,22 ms, así que por SSH lo que cuenta son las celdas que cambian. Medido en el peor fotograma: pensando 4, recibo que se asienta 21, carril 27, aviso que se va 19; la apertura de la marca, 90, es la excepción aceptada (2,2 s, una vez por sesión). El texto que llega no cuenta: es contenido, y enseñarlo a ritmo reparte en varios fotogramas las celdas que de otro modo llegarían en uno. Gentle Shell añadió sus niveles porque un pulso de 80 ms degradaba las terminales remotas.
+- **Calmado es la interfaz de antes.** Es el valor por defecto de quien construye la interfaz sin pedir nivel, y por eso los tests anteriores no cambiaron; quien la abre desde el launcher recibe completo si no guardó otro.
+- **La línea de trabajo habla como Pi y Claude.** `thinking`, `writing` y el modo de actividad de la herramienta, en inglés en los dos idiomas: son el mismo vocabulario en las tres interfaces. La tabla está repetida en Go con los casos de `activity-core.ts` como fichero común.
+- **La demo no es una puerta.** `nein tui --demo` se acordó para mirar las animaciones antes de construirlas; con «Venga, continua, que me fio» quedó como banco de pruebas, y lo que no convenza al verla se corrige después. Al salir sondea OSC 52 y OSC 9, que es lo que usará el tramo de terminal.
+- **Un panel que se abre no crece.** Mover la conversación repinta la pantalla entera; al abrirse una pregunta solo gira el número de su título.
+- **El encargo va en una banda.** Era lo más apagado de la conversación. Es un fondo, y el contrato dice «sin fondos de tarjeta»: excepción aceptada, como las palas del Panel, y por eso el bloque de código dice su lenguaje pero no lleva fondo. Se prefirió a una regla con la hora y a subir solo el contraste.
+- **El turno se cierra y sus recibos se pliegan.** Una línea dice cuánto tardó, las herramientas que usó y el contexto; tres o más recibos seguidos que salieron bien quedan en una fila al cerrar el turno, no en vivo, y el fallido sigue a la vista.
+- **Medir antes de animar.** Los benchmarks del fotograma, del texto que llega y de una tecla viven con los tests de la interfaz. De ahí salió componer solo el final de la respuesta que llega: un trozo sobre 20 KB pasó de 3,5 ms a 0,26 ms.
+- **Capas.** Lo que se pone encima de la sesión comparte una interfaz: una capa ocupa el sitio de la entrada (una pregunta, la búsqueda) y una vista, además, el de la conversación (modelos, cambios, la ayuda, la lista de acciones y la de sesiones). Añadir una es un tipo y una línea.
+- **El pie lleva las teclas del momento.** `?` con la entrada vacía enseña todas; con algo escrito es una letra, y por eso `f1` hace lo mismo siempre. `alt+k`, como en Pi, abre la lista de acciones: una propia se ejecuta y un comando de Pi queda preparado en la entrada, porque puede pedir argumentos.
+- **`/sesiones` cambia de sesión sin salir,** con `switch_session`, y solo entre las de Pi del proyecto: las de Claude no las abre este motor y siguen en el launcher. Sin árbol ni bifurcación (elegido frente a añadirlos y a dejar el selector fuera). La lista la da el launcher, que ya sabía leerla; la interfaz no recorre el disco.
+- **Se busca en lo que se ve.** `ctrl+f` mira las líneas pintadas de la conversación, no el texto guardado: lo que está plegado no aparece hasta desplegarlo con `ctrl+o`. Se prefirió a buscar en el contenido porque así la coincidencia siempre se puede marcar donde está.
+- **La terminal hace su parte.** El título de la pestaña dice el estado; sin foco, el fin de un turno y cada pregunta envían una notificación OSC 9, sin campana (elegido frente a añadirla y a dejar solo el título), y una terminal que no informa del foco no recibe ninguna. Copiar va por OSC 52, el único portapapeles que cruza SSH: el foco de `tab` recorre respuestas y recibos empezando por lo último, `y` copia el bloque y `c` todos sus bloques de código seguidos (elegir uno pediría numerarlos). `N_EIN_TUI_COPY=file` es la salida para una terminal que no deje pasar OSC 52; no se detecta sola porque la terminal no contesta si lo aceptó. Un clic en un recibo o en un fichero del carril hace lo que `enter`.
+- **Salir pide dos `ctrl+c`.** El primero guarda lo escrito en el historial o avisa durante dos segundos. Se prefirió a pedirlo solo cuando hay algo que perder: una regla que no depende del estado se aprende una vez.
+- **Sin dependencias nuevas.** Todo sale de Bubble Tea 2.0.10 y del RPC público de Pi.
+- Fuera: desplazamiento suave, fundidos, temas, imágenes pegadas, sonido, bifurcar sesiones y hacer de `nein tui` la entrada por defecto.
+
+Detalle y tareas en [su encargo](work/closed/2026-12-15-tui-pulido.md).
+
 ### El revisor usa el mejor modelo y se deja recorrer (16 de diciembre)
 
 Samu no podía leer una revisión en su pestaña de Herdr («no me deja hacer scroll ni moverme por el») y pidió «que siempre revise los cambios con el mejor modelo si pido una revision». Eligió por el selector entre las opciones de cada decisión:
@@ -264,6 +287,19 @@ Se descarta integrar Codex como runtime y desaparece su fila reservada en la por
 - La integración de Herdr para Pi solo atiende `tui`, no el RPC de `nein tui`. Además, por SSH, un aviso de escritorio puede aparecer en el servidor. Se eligió indicar el estado del panel y pedir un aviso dentro de Herdr si está en segundo plano. Los eventos de pregunta de Pi cubren también los permisos. Moshi es opcional, con eventos sin el texto de la conversación. Las rutas originales de ambos hooks en la lista de extensiones no arrancan un segundo emisor.
 - Cuando el límite de uso corta un turno, n_ein pregunta si debe continuar al restablecerse la cuota. Si aceptas, envía «Continúa donde lo dejaste» con el mismo modelo, nunca otro, un minuto después de la hora indicada por el error o por la última lectura. Comprueba el reloj cada 30 s, para no descuadrarse si el equipo se suspende, y también ofrece el límite semanal con día y hora. Lo cancela cualquier entrada tuya. Se descartó avisar al 90 %.
 - Para leer sin contestar ni reemplazar el borrador, `tab` pliega y recupera la pregunta en `nein tui`, las flechas desplazan la conversación al llegar al borde del editor y el historial pasa a `ctrl+p/n`.
+
+### Copiar con el ratón y carril desplegable en `nein tui` (18 de diciembre)
+
+Samu no podía copiar nada de la sesión propia («no puedo copiar nada de nuestra tui propia»): la interfaz pide el ratón para la rueda y los clics, y con eso Herdr deja de seleccionar. Pidió además desplegar las tareas del carril y que el carril se desplazase por su cuenta.
+
+- **La selección es de la interfaz.** Elegido por Samu frente a una tecla que soltase el ratón a la terminal, que en una selección de varias líneas se lleva el carril y deja sin rueda ni clic. Arrastrar marca y soltar copia, por el mismo portapapeles que `tab y` (OSC 52, o el fichero de `N_EIN_TUI_COPY`). La de la terminal sigue con `mayús`.
+- **Se copia lo que se ve**, con los saltos de línea de la pantalla, como una selección de terminal, y sin la barra `│` del código. El texto original de una respuesta sigue siendo `tab y`.
+- **El clic actúa al soltar.** Al pulsar no se sabe aún si es un clic o el principio de un arrastre.
+- **`alt+t` o un clic despliegan las tareas**, todas y con el título entero. Plegadas siguen siendo la vista normal y siempre enseñan la que está en curso.
+- **El carril se queda la rueda solo si no cabe entero.** Sus bordes dicen cuánto queda fuera. Antes, lo que no cabía se cortaba por abajo.
+- Fuera: seleccionar texto del carril, del pie o de una pregunta, doble clic para una palabra y teclas para desplazar el carril.
+
+Detalle en [su encargo](work/closed/2026-12-18-tui-seleccion.md).
 
 ## Recomendaciones de diseño, revisables
 

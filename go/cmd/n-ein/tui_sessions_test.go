@@ -9,6 +9,7 @@ import (
 	tea "charm.land/bubbletea/v2"
 
 	"n_ein/internal/brand"
+	"n_ein/internal/tui"
 )
 
 const (
@@ -188,5 +189,28 @@ func TestHideThinkingIsRemembered(t *testing.T) {
 	os.WriteFile(path, []byte("{roto"), 0o600)
 	if hideThinking("dev") {
 		t.Fatal("con el fichero roto se enseña")
+	}
+}
+
+// El nivel de movimiento se conserva por canal, y guardarlo no pisa la otra preferencia.
+func TestMotionIsRememberedBesideHideThinking(t *testing.T) {
+	t.Setenv("N_EIN_HOME", t.TempDir())
+	if got := motion("dev"); got != tui.MotionFull {
+		t.Fatalf("sin preferencia guardada, movimiento completo: %v", got)
+	}
+	saveHideThinking("dev")(true)
+	saveMotion("dev")(tui.MotionOff)
+	if got := motion("dev"); got != tui.MotionOff || !hideThinking("dev") {
+		t.Fatalf("movimiento %v, razonamiento oculto %v", got, hideThinking("dev"))
+	}
+	saveHideThinking("dev")(false)
+	if got := motion("dev"); got != tui.MotionOff || motion("preview") != tui.MotionFull {
+		t.Fatalf("tras cambiar la otra preferencia: %v; en otro canal: %v", got, motion("preview"))
+	}
+	// Un nivel que no se entiende equivale a no tener preferencia.
+	path := filepath.Join(os.Getenv("N_EIN_HOME"), "dev", "tui.json")
+	os.WriteFile(path, []byte(`{"schema":1,"motion":"potato"}`), 0o600)
+	if got := motion("dev"); got != tui.MotionFull {
+		t.Fatalf("nivel desconocido: %v", got)
 	}
 }

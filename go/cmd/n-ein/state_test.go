@@ -326,6 +326,12 @@ func TestSessionsUseHumanPromptsFromCurrentProject(t *testing.T) {
 	if !foundPi || !foundClaude {
 		t.Fatalf("petición humana no recuperada: %#v", sessions)
 	}
+	// nein tui solo ofrece cambiar a las de Pi: las de Claude no las abre su motor.
+	own := piSessions("dev", project)
+	if len(own) != 1 || own[0].ID != "11111111-1111-4111-8111-111111111111" || own[0].Last != "Arregla el puerto" ||
+		!strings.HasSuffix(own[0].Path, "2026-09-29_11111111-1111-4111-8111-111111111111.jsonl") || own[0].When.IsZero() {
+		t.Fatalf("sesiones que /sesiones puede abrir: %#v", own)
+	}
 }
 
 func TestRecentSessionsKeepsMoreThanFive(t *testing.T) {

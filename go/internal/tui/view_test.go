@@ -101,7 +101,8 @@ func TestCtrlOUnfoldsEveryReceipt(t *testing.T) {
 		t.Fatalf("ctrl+o debía plegarlos:\n%s", whole())
 	}
 	h.key(tea.KeyTab, 0)
-	h.typeText("kk")
+	// Del último bloque al primer recibo hay cinco pasos: tres recibos y dos respuestas entre ellos.
+	h.typeText("kkkkk")
 	h.key(tea.KeyEnter, 0)
 	h.key(tea.KeyTab, 0)
 	h.key('o', tea.ModCtrl)

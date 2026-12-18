@@ -500,6 +500,48 @@ func TestRealPiResumesAcrossInterfaces(t *testing.T) {
 	}
 }
 
+// Cambiar de sesión dentro del mismo Pi: la conversación pasa a ser la de la otra, sin reiniciar
+// el proceso, y se puede volver.
+func TestRealPiSwitchesBetweenSessions(t *testing.T) {
+	area, err := filepath.EvalSymlinks(t.TempDir())
+	if err != nil {
+		t.Fatal(err)
+	}
+	pi := startIn(t, area, nil)
+	turn(t, pi, "la primera", nil)
+	saved := func() []string {
+		files, _ := filepath.Glob(filepath.Join(area, "sessions", "*.jsonl"))
+		return files
+	}
+	first := saved()
+	if len(first) != 1 {
+		t.Fatalf("debía haber una sesión guardada y hay %d", len(first))
+	}
+	if fresh, err := pi.NewSession(); err != nil || !fresh {
+		t.Fatalf("sesión nueva: %v, %v", fresh, err)
+	}
+	turn(t, pi, "la segunda", nil)
+	if len(saved()) != 2 {
+		t.Fatalf("debían ser dos sesiones y hay %d", len(saved()))
+	}
+	told, err := pi.History()
+	if err != nil || !slices.Equal(summary(told), []string{"usuario: la segunda", "mensaje stop: TUI_DONE sin herramienta."}) {
+		t.Fatalf("antes de cambiar: %q, %v", summary(told), err)
+	}
+	if switched, err := pi.SwitchSession(first[0]); err != nil || !switched {
+		t.Fatalf("cambio de sesión: %v, %v", switched, err)
+	}
+	told, err = pi.History()
+	if err != nil || !slices.Equal(summary(told), []string{"usuario: la primera", "mensaje stop: TUI_DONE sin herramienta."}) {
+		t.Fatalf("tras cambiar: %q, %v", summary(told), err)
+	}
+	// La sesión a la que se volvió sigue: el turno siguiente se guarda en su fichero, no en otro.
+	turn(t, pi, "sigo en la primera", nil)
+	if told, _ = pi.History(); len(summary(told)) != 4 || len(saved()) != 2 {
+		t.Fatalf("tras seguir: %q, %d sesiones", summary(told), len(saved()))
+	}
+}
+
 // El relevo a Claude con una interfaz delante: Pi prepara el resumen y se cierra, y el lanzador
 // se lo entrega a quien tiene la terminal en vez de abrir Claude sobre las tuberías del motor.
 func TestRealPiHandsTheHandoffToTheInterface(t *testing.T) {

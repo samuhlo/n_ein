@@ -28,6 +28,8 @@ type fakeEngine struct {
 	commands []engine.Command
 	fresh    int
 	keep     bool
+	// switched son los ficheros de sesión a los que se pidió cambiar.
+	switched []string
 	compacts int
 	stats    engine.Stats
 	history  []engine.Event
@@ -64,6 +66,10 @@ func (f *fakeEngine) Unqueue() ([]string, error) {
 }
 func (f *fakeEngine) Commands() ([]engine.Command, error) { return f.commands, nil }
 func (f *fakeEngine) NewSession() (bool, error)           { f.fresh++; return !f.keep, nil }
+func (f *fakeEngine) SwitchSession(path string) (bool, error) {
+	f.switched = append(f.switched, path)
+	return !f.keep, f.rejected
+}
 func (f *fakeEngine) Compact() error                      { f.compacts++; return nil }
 func (f *fakeEngine) Stats() (engine.Stats, error)        { return f.stats, nil }
 func (f *fakeEngine) History() ([]engine.Event, error)    { return f.history, nil }
@@ -209,12 +215,12 @@ func TestATurnOnScreen(t *testing.T) {
 
 
 
-   u   ejecutando…  6 s · esc interrumpe
+   u   testing…  6 s · esc interrumpe
 
   ────────────────────────────────────────────────────────────────────
   ▸ escribe para redirigir a ein · enter lo encola
 
-  enter encola · esc interrumpe · tab recibos · ctrl+c salir
+  enter encola · esc interrumpe · tab bloques · ? ayuda · ctrl+c salir
 `)
 
 	h.event(
@@ -238,7 +244,7 @@ func TestATurnOnScreen(t *testing.T) {
 
   Falla un test.
 
-
+  ✓ 6 s · 2 herramientas
 
 
 
@@ -246,8 +252,97 @@ func TestATurnOnScreen(t *testing.T) {
   ────────────────────────────────────────────────────────────────────
   ▸
 
-  enter envía · tab recibos · ctrl+c salir
+  enter envía · tab bloques · ? ayuda · ctrl+c salir
 `)
+}
+
+// closing es la última línea de la conversación.
+func closing(h *harness) string {
+	lines := h.model.body(h.model.total()).lines
+	return lines[len(lines)-1]
+}
+
+// El turno se cierra con una línea que dice cuánto tardó, cuántas herramientas usó y, cuando
+// llega la medida, cuánto contexto lleva la sesión.
+func TestATurnClosesWithItsSummary(t *testing.T) {
+	h := wide(t, 120, 34, surveyed)
+	h.typeText("hola")
+	h.key(tea.KeyEnter, 0)
+	h.event(engine.TextDelta{Text: "Hola."}, engine.MessageDone{Stop: "stop", Blocks: []engine.Block{{Text: "Hola."}}})
+	h.now = h.now.Add(75 * time.Second)
+	h.event(engine.Settled{})
+	if got := closing(h); got != "✓ 1 min 15 s" {
+		t.Fatalf("antes de la medida: %q", got)
+	}
+	h.send(surveyMsg{surveyed})
+	if got := closing(h); got != "✓ 1 min 15 s · ctx 38%" {
+		t.Fatalf("con la medida: %q", got)
+	}
+	// Otro turno cuenta solo lo suyo.
+	h.typeText("y ahora lee")
+	h.key(tea.KeyEnter, 0)
+	for _, event := range toolEvents("a", "read", map[string]any{"path": "a.go"}, nil, "x") {
+		h.send(eventMsg{event})
+	}
+	h.now = h.now.Add(2 * time.Second)
+	h.send(eventMsg{engine.Settled{}})
+	if got := closing(h); got != "✓ 2 s · 1 herramienta · ctx 38%" {
+		t.Fatalf("segundo turno: %q", got)
+	}
+}
+
+// Un turno interrumpido o que terminó en error ya dice cómo acabó: no lleva además el visto.
+func TestOnlyAFinishedTurnGetsItsSummary(t *testing.T) {
+	for name, events := range map[string][]engine.Event{
+		"interrumpido": {engine.MessageDone{Stop: "aborted", Error: "This operation was aborted"}, engine.Settled{Aborted: true}},
+		"error":        {engine.MessageDone{Stop: "error", Error: "529 overloaded"}, engine.Settled{}},
+		"rechazado":    {engine.Settled{}},
+	} {
+		h := open(t, 72, 24)
+		if name != "rechazado" {
+			h.typeText("hola")
+			h.key(tea.KeyEnter, 0)
+		}
+		h.event(events...)
+		if screen := h.model.screen(); strings.Contains(screen, "✓") {
+			t.Errorf("%s: el turno lleva visto:\n%s", name, screen)
+		}
+	}
+	// Un fallo que se reintenta y acaba bien sí cierra.
+	h := open(t, 72, 24)
+	h.typeText("hola")
+	h.key(tea.KeyEnter, 0)
+	h.event(
+		engine.MessageDone{Stop: "error", Error: "529 overloaded"},
+		engine.Retrying{Attempt: 1, Max: 3, Delay: time.Second, Error: "529 overloaded"},
+		engine.MessageDone{Stop: "stop", Blocks: []engine.Block{{Text: "Ya."}}},
+		engine.Settled{},
+	)
+	if got := closing(h); got != "✓ 0 s" {
+		t.Errorf("tras reintentar: %q", got)
+	}
+}
+
+// El encargo es el ancla del turno: va en una banda que cruza la conversación, con el texto claro.
+func TestThePromptStandsOnABand(t *testing.T) {
+	m := colored(t)
+	lines := m.block(entry{kind: userEntry, text: "corta el aviso en dos líneas"}, 20)
+	p := brand.Painter{Color: true}
+	for index, want := range []string{"▏ corta el aviso en", "▏ dos líneas"} {
+		line := lines[index]
+		if ansi.Strip(line) != want+strings.Repeat(" ", 20-ansi.StringWidth(want)) {
+			t.Errorf("línea %d: %q", index, ansi.Strip(line))
+		}
+		band := strings.SplitN(p.Bg(brand.TileCard, "\x00"), "\x00", 2)
+		if !strings.HasPrefix(line, band[0]) || !strings.HasSuffix(line, band[1]) || !strings.Contains(line, p.Fg(brand.Concrete, strings.TrimPrefix(want, "▏ "))) {
+			t.Errorf("línea %d sin banda o sin texto claro: %q", index, line)
+		}
+	}
+	// Sin color no hay banda que pintar: queda la barra, sin relleno.
+	mono := New(newFake(), Options{Lang: "es"}, brand.Painter{})
+	if got := mono.block(entry{kind: userEntry, text: "hola"}, 30); len(got) != 1 || got[0] != "▏ hola" {
+		t.Errorf("sin color: %q", got)
+	}
 }
 
 // Un proveedor puede no emitir trozos: el texto llega solo con el mensaje terminado.
@@ -312,6 +407,7 @@ func TestProviderErrorIsShown(t *testing.T) {
 func TestQuitClosesTheEngineAndWaitsForIt(t *testing.T) {
 	h := open(t, 72, 24)
 	h.key('c', tea.ModCtrl)
+	h.key('c', tea.ModCtrl)
 	if h.engine.closed != 1 {
 		t.Fatalf("cierres: %d", h.engine.closed)
 	}
@@ -374,7 +470,7 @@ func TestEnglishWords(t *testing.T) {
 	next, _ := model.Update(tea.WindowSizeMsg{Width: 72, Height: 24})
 	next, _ = next.(Model).Update(eventMsg{engine.ToolStarted{ID: "a", Name: "bash", Args: map[string]any{"command": "ls"}}})
 	screen := next.(Model).screen()
-	if !strings.Contains(screen, "▸ runs      ls") || !strings.Contains(screen, "enter sends · tab receipts · ctrl+c quit") {
+	if !strings.Contains(screen, "▸ runs      ls") || !strings.Contains(screen, "enter sends · tab blocks · ? help · ctrl+c quit") {
 		t.Fatalf("pantalla:\n%s", screen)
 	}
 }
@@ -643,7 +739,8 @@ func TestQuestionYieldsRoomToTheReader(t *testing.T) {
 func TestQuestionHidingAShortConversationStillScrolls(t *testing.T) {
 	h := open(t, 72, 20)
 	h.settle("hola")
-	h.event(engine.TextDelta{Text: "Uno.\n\nDos.\n\nTres."}, engine.MessageDone{Stop: "stop", Blocks: []engine.Block{{Text: "Uno.\n\nDos.\n\nTres."}}}, engine.Settled{})
+	// Con su línea de cierre, la conversación ocupa lo justo para caber en media pantalla.
+	h.event(engine.TextDelta{Text: "Uno.\n\nDos."}, engine.MessageDone{Stop: "stop", Blocks: []engine.Block{{Text: "Uno.\n\nDos."}}}, engine.Settled{})
 	var options []string
 	for _, name := range []string{"uno", "dos", "tres", "cuatro"} {
 		options = append(options, name+" — "+strings.Repeat("explicación larga ", 8))
@@ -653,7 +750,7 @@ func TestQuestionHidingAShortConversationStillScrolls(t *testing.T) {
 		t.Fatalf("la pregunta debía tapar el principio y decir cómo verlo:\n%s", screen)
 	}
 	h.send(tea.MouseWheelMsg{Button: tea.MouseWheelUp})
-	if screen := h.model.screen(); !strings.Contains(screen, "▏ hola") || !strings.Contains(screen, "Tres.") || strings.Contains(screen, "↓ ") || !strings.Contains(screen, "▸ uno") {
+	if screen := h.model.screen(); !strings.Contains(screen, "▏ hola") || !strings.Contains(screen, "✓ 0 s") || strings.Contains(screen, "↓ ") || !strings.Contains(screen, "▸ uno") {
 		t.Fatalf("un paso debía enseñarlo entero:\n%s", screen)
 	}
 	h.send(tea.MouseWheelMsg{Button: tea.MouseWheelDown})
@@ -678,12 +775,17 @@ func TestReceiptOutputUnfolds(t *testing.T) {
 	h := long(t)
 	h.key(tea.KeyTab, 0)
 	screen := h.model.screen()
-	if !strings.Contains(screen, "▸ ✓ ejecuta   echo 3") || !strings.Contains(screen, "j/k recibo · enter despliega · tab vuelve") {
-		t.Fatalf("tab debía llevar el foco al último recibo:\n%s", screen)
+	if !strings.Contains(screen, "▸ Terminado.") || !strings.Contains(screen, "j/k mueve · y copia · c código · tab vuelve · enter despliega") {
+		t.Fatalf("tab debía llevar el foco al último bloque:\n%s", screen)
 	}
-	h.typeText("kk")
+	// El foco pasa por respuestas y recibos: un paso atrás está el último recibo, cinco el primero.
+	h.typeText("k")
+	if !strings.Contains(h.model.screen(), "▸ ✓ ejecuta   echo 3") {
+		t.Fatalf("k debía subir al último recibo:\n%s", h.model.screen())
+	}
+	h.typeText("kkkk")
 	h.key(tea.KeyEnter, 0)
-	screen = h.model.screen()
+	screen = unbarred(h.model.screen())
 	if !strings.Contains(screen, "▸ ✓ ejecuta   echo 1  · 2 líneas\n    │ salida 1\n    │ segunda línea\n") {
 		t.Fatalf("el primer recibo debía desplegarse y verse:\n%s", screen)
 	}
@@ -710,7 +812,7 @@ func TestHugeOutputIsCut(t *testing.T) {
 	h.key(tea.KeyTab, 0)
 	h.key(tea.KeyEnter, 0)
 	// Desplegado no cabe: se ve desde el recibo, y el final dice cuánto se ha dejado fuera.
-	if !strings.Contains(h.model.screen(), "▸ ✓ ejecuta   seq 500  · 500 líneas\n    │ línea") {
+	if !strings.Contains(unbarred(h.model.screen()), "▸ ✓ ejecuta   seq 500  · 500 líneas\n    │ línea") {
 		t.Fatalf("pantalla:\n%s", h.model.screen())
 	}
 	h.key(tea.KeyEnd, 0)

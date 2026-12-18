@@ -253,9 +253,13 @@ func (m Model) meter(label string, percent int, note string) string {
 	if percent < 0 {
 		return p.Fg(brand.Faint, name) + p.Fg(brand.Muted, "   –")
 	}
+	// Los umbrales de la barra de estado de Claude: aviso desde el 75 % y error desde el 90 %.
 	color := brand.Muted
-	if percent >= 75 {
-		color = brand.Concrete
+	switch {
+	case percent >= 90:
+		color = brand.Removed
+	case percent >= 75:
+		color = brand.Yellow
 	}
 	filled := min(meterCells, (percent*meterCells+50)/100)
 	// Con color, la barra es continua y lo vacío se apaga; sin él, lo vacío es más fino.
@@ -275,6 +279,54 @@ func (m Model) meter(label string, percent int, note string) string {
 // cambios y después las tareas lejanas a la que está en curso. Devuelve también la línea del
 // fichero elegido en la vista de cambios, o -1.
 func (m Model) railLines(rows int) ([]string, int) {
+	shown := m.railRows(rows)
+	return shown.lines, shown.marked
+}
+
+// railShot es el carril tal como cabe en pantalla: sus líneas, cuál lleva el fichero elegido
+// (o -1) y qué fichero hay en cada una (el índice del cambio, o -1), que es lo que deja abrir
+// uno con un clic. over dice cuántas líneas no caben: si son más de cero, el carril se desplaza.
+type railShot struct {
+	lines  []string
+	marked int
+	files  []int
+	// tasks dice qué líneas son del bloque de tareas: un clic en ellas lo despliega o lo pliega.
+	tasks []bool
+	over  int
+	// current es la línea de la tarea en curso contando desde la primera del carril, o -1.
+	current int
+}
+
+// railRoom es el alto del carril: de la primera línea de la conversación a la última con
+// contenido, con las teclas libres debajo.
+func (m Model) railRoom() int {
+	height := m.height
+	if height <= 0 {
+		height = 24
+	}
+	return max(0, height-4)
+}
+
+// overRail dice si la columna x de la pantalla cae sobre el carril.
+func (m Model) overRail(x int) bool {
+	return m.railShown() && x > 2+m.total()+railGap/2
+}
+
+// railWheel desplaza el carril un paso de rueda si el puntero está sobre él y no cabe entero.
+// Dice si la rueda era suya: sobre un carril que cabe, sigue siendo de la conversación.
+func (m *Model) railWheel(x, step int) bool {
+	if !m.overRail(x) || m.tooSmall() {
+		return false
+	}
+	over := m.railRows(m.railRoom()).over
+	if over == 0 {
+		return false
+	}
+	m.railTop = max(0, min(min(m.railTop, over)+step*wheelLines, over))
+	return true
+}
+
+func (m Model) railRows(rows int) railShot {
 	p, w, data := m.p, m.w, m.rail
 
 	session := []string{p.Heading(3, w.railSession), ""}
@@ -295,8 +347,8 @@ func (m Model) railLines(rows int) ([]string, int) {
 	}
 	session = append(session, "")
 	context := -1
-	if data.stats.ContextPercent >= 0 {
-		context = int(data.stats.ContextPercent + 0.5)
+	if shown := m.contextShown(); shown >= 0 {
+		context = int(shown + 0.5)
 	}
 	session = append(session, m.meter(w.railContext, context, ""))
 	for _, q := range quotas(m.status["nein-usage"]) {
@@ -321,18 +373,37 @@ func (m Model) railLines(rows int) ([]string, int) {
 				continue
 			}
 			key, title := workdoc.Parts(task.Text)
-			label := ansi.Truncate(strings.TrimSpace(key+" "+title), railWidth-2, "…")
+			// Plegada, una tarea es una fila con el título cortado; desplegada, el título entero.
+			text := strings.TrimSpace(key + " " + title)
+			label, more := ansi.Truncate(text, railWidth-2, "…"), []string(nil)
+			if m.tasksOpen {
+				wrapped := m.wrapped(text, railWidth-2)
+				label, more = wrapped[0], wrapped[1:]
+			}
+			tone := brand.Muted
 			switch {
+			case task.State == workdoc.Done && taskKey(task) == m.flipped && m.settleStep(m.flippedAt) >= 0:
+				// Recién cerrada, su marca gira al visto como la de un recibo.
+				tone = brand.Concrete
+				tasks = append(tasks, m.settling(m.flippedAt, "✓", "")+" "+p.Fg(brand.Concrete, label))
 			case task.State == workdoc.Done:
+				tone = brand.Structure
 				tasks = append(tasks, p.Fg(brand.Structure, "✓ "+label))
 			case has && task == focus && current < 0:
-				current = len(tasks)
+				tone, current = brand.Concrete, len(tasks)
 				tasks = append(tasks, p.Fg(brand.Yellow, "▸")+" "+p.Fg(brand.Concrete, label))
 			case task.State == workdoc.Waiting:
+				tone = brand.Faint
 				tasks = append(tasks, p.Fg(brand.Faint, "  "+label))
 			default:
 				tasks = append(tasks, p.Fg(brand.Muted, "  "+label))
 			}
+			for _, line := range more {
+				tasks = append(tasks, p.Fg(tone, "  "+line))
+			}
+		}
+		if m.tasksOpen && len(tasks) > 0 {
+			tasks = append(tasks, p.Fg(brand.Faint, w.foldTasks))
 		}
 	}
 
@@ -371,21 +442,26 @@ func (m Model) railLines(rows int) ([]string, int) {
 	if fileRoom+len(tasks) > spare {
 		fileRoom = min(fileRoom, max(min(fileRoom, 3), spare-len(tasks)), max(1, spare-1))
 	}
-	taskRoom := max(1, spare-fileRoom)
-	if len(tasks) > taskRoom {
+	// Plegadas quedan al menos la tarea en curso y cuántas faltan: si no caben, el carril se
+	// desplaza. Desplegadas se ven todas.
+	if taskRoom := max(2, spare-fileRoom); len(tasks) > taskRoom && !m.tasksOpen {
 		size := taskRoom - 1
 		start := min(max(0, current-size/2), len(tasks)-size)
 		hidden := len(tasks) - size
-		tasks = append(append([]string{}, tasks[start:start+size]...), p.Fg(brand.Faint, w.others(hidden)))
+		tasks = append(append([]string{}, tasks[start:start+size]...), p.Fg(brand.Faint, w.others(hidden)+" · "+w.tasksKey))
+		current = -1
 	}
 	chosen := -1
 	if m.changes && m.picked < len(data.changes) {
 		chosen = m.picked
 	}
+	// first es el cambio de la primera fila de ficheros, y shown, cuántas filas son ficheros.
+	first, shown := 0, len(data.changes)
 	if len(files) > fileRoom {
 		// La ventana de ficheros sigue al elegido.
 		size := fileRoom - 1
 		start := min(max(0, chosen-size/2), len(files)-size)
+		first, shown = start, size
 		hidden := len(files) - size
 		files = append(append([]string{}, files[start:start+size]...), p.Fg(brand.Faint, w.others(hidden)))
 		chosen -= start
@@ -395,18 +471,76 @@ func (m Model) railLines(rows int) ([]string, int) {
 	}
 
 	lines := job
+	tasksAt := len(lines) + 1
 	if len(tasks) > 0 {
 		lines = append(append(lines, ""), tasks...)
+	}
+	if current >= 0 {
+		current += tasksAt
 	}
 	lines = append(append(lines, ""), changes...)
 	marked := -1
 	if chosen >= 0 {
 		marked = len(lines) + chosen
 	}
+	filesAt := len(lines)
 	lines = append(lines, files...)
 	lines = append(append(lines, ""), session...)
-	if len(lines) > rows {
-		lines = lines[:max(0, rows)]
+	which, inTasks := make([]int, len(lines)), make([]bool, len(lines))
+	for index := range which {
+		which[index] = -1
+		if at := index - filesAt; at >= 0 && at < shown {
+			which[index] = first + at
+		}
+		inTasks[index] = index >= tasksAt && index < tasksAt+len(tasks)
 	}
-	return lines, marked
+	rows = max(0, rows)
+	over := max(0, len(lines)-rows)
+	if over == 0 {
+		return railShot{lines: lines, marked: marked, files: which, tasks: inTasks, current: current}
+	}
+	// Lo que no cabe se desplaza. La primera y la última fila dicen cuánto queda fuera, y la
+	// ventana sigue al fichero elegido en la vista de cambios.
+	top := min(m.railTop, over)
+	if marked >= 0 {
+		top = max(0, min(min(max(top, marked-rows+2), max(0, marked-1)), over))
+	}
+	lines = append([]string{}, lines[top:top+rows]...)
+	which = append([]int{}, which[top:top+rows]...)
+	inTasks = append([]bool{}, inTasks[top:top+rows]...)
+	if marked -= top; marked < 0 || marked >= rows {
+		marked = -1
+	}
+	if rows >= 3 {
+		if top > 0 {
+			lines[0], which[0], inTasks[0] = p.Fg(brand.Faint, w.railAbove(top+1)), -1, false
+		}
+		if top < over {
+			lines[rows-1], which[rows-1], inTasks[rows-1] = p.Fg(brand.Faint, w.railBelow(over-top+1)), -1, false
+		}
+	}
+	return railShot{lines: lines, marked: marked, files: which, tasks: inTasks, over: over, current: current}
+}
+
+// toggleTasks despliega o pliega las tareas del carril. Al desplegar con la tecla, follow deja
+// a la vista la tarea en curso; con un clic el carril se queda donde estaba.
+func (m Model) toggleTasks(follow bool) (Model, tea.Cmd) {
+	if !m.rail.doc || len(m.rail.tasks) == 0 {
+		m.say("warning", m.w.noTasks)
+		return m, nil
+	}
+	if m.width < railFrom {
+		m.say("warning", m.w.tasksNeedRail(railFrom))
+		return m, nil
+	}
+	var measured tea.Cmd
+	if m.railHidden {
+		// Con el carril oculto, la tecla lo trae con las tareas ya desplegadas.
+		m.railHidden, m.tasksOpen, measured = false, false, m.measure()
+	}
+	m.tasksOpen, m.railTop = !m.tasksOpen, 0
+	if shot := m.railRows(m.railRoom()); follow && m.tasksOpen && shot.current >= 0 {
+		m.railTop = max(0, min(shot.current-m.railRoom()/2, shot.over))
+	}
+	return m, measured
 }

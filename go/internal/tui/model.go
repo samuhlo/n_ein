@@ -18,6 +18,7 @@ import (
 
 	"charm.land/bubbles/v2/textarea"
 	tea "charm.land/bubbletea/v2"
+	"github.com/charmbracelet/x/ansi"
 
 	"n_ein/internal/brand"
 	"n_ein/internal/difftext"
@@ -25,7 +26,11 @@ import (
 	"n_ein/internal/termtext"
 )
 
-const inputLimit = 8000
+const (
+	inputLimit = 8000
+	// leaveWithin es lo que vale el aviso de ctrl+c: pasado ese tiempo hay que volver a empezar.
+	leaveWithin = 2 * time.Second
+)
 
 type Options struct {
 	Project string
@@ -43,10 +48,31 @@ type Options struct {
 	// preferencia cada vez que ctrl+t la cambia; nil si nadie la guarda.
 	HideThinking     bool
 	SaveHideThinking func(hide bool)
+	// Motion es el nivel de movimiento con el que se abre, y SaveMotion recibe el que se elija
+	// con /movimiento; nil si nadie lo guarda.
+	Motion     Motion
+	SaveMotion func(level Motion)
+	// Resumed dice que la sesión se abrió sobre una ya guardada: su historia llega enseguida.
+	Resumed bool
+	// Sessions lista las sesiones guardadas del proyecto, la más reciente primero; nil si nadie
+	// las conoce. Se llama fuera del bucle que pinta.
+	Sessions func() []SessionInfo
+	// CopyTo es el fichero al que va lo copiado cuando la terminal no deja pasar su portapapeles;
+	// vacío, se copia por la terminal.
+	CopyTo string
+	// NoNotify calla los avisos de la terminal cuando la interfaz no tiene el foco.
+	NoNotify bool
 	// NoMouse deja el ratón a la terminal: la rueda no desplaza, pero se selecciona texto sin más.
 	NoMouse bool
 	// Handoff dice si Pi se cerró para relevar a Claude y con qué resumen; nil si no hay relevo.
 	Handoff func() (string, bool)
+}
+
+// SessionInfo es una sesión guardada: su fichero, cuándo se usó por última vez y lo último que
+// se pidió en ella.
+type SessionInfo struct {
+	ID, Path, Last string
+	When           time.Time
 }
 
 type entryKind int
@@ -57,6 +83,8 @@ const (
 	thinkingEntry
 	toolEntry
 	noteEntry
+	// closeEntry cierra un turno que terminó bien: cuánto tardó y qué usó.
+	closeEntry
 )
 
 // entry es una pieza de la conversación.
@@ -71,10 +99,24 @@ type entry struct {
 	done, failed, ran bool
 	output            string
 	open              bool
+	// began es cuándo arrancó la herramienta y lasted, lo que tardó; spread abre la racha de
+	// recibos que este encabeza.
+	began  time.Time
+	lasted time.Duration
+	spread bool
+	// ended es cuándo terminó la herramienta en esta sesión: desde ahí se asienta su marca. Un
+	// recibo reanudado no lo lleva.
+	ended time.Time
+	// seen es cuánto texto del mensaje que llega se ha enseñado ya, en bytes.
+	seen int
 	// rev cambia con cada modificación: es lo que invalida las líneas ya pintadas.
 	rev int
 	// Aviso: «info», «warning» o «error».
 	level string
+	// Cierre de turno: los segundos que duró, las herramientas que usó y el contexto de la sesión
+	// en tanto por ciento, que llega con la medida siguiente (pending) y es negativo si no se sabe.
+	took, used, context int
+	pending             bool
 }
 
 type phase int
@@ -91,13 +133,21 @@ const (
 // conversación en cada fotograma.
 type painted struct {
 	entries map[int]paintedEntry
+	// streams guarda el principio ya compuesto de las respuestas que siguen llegando.
+	streams map[int]*stream
+}
+
+func (p *painted) clear() {
+	p.entries, p.streams = map[int]paintedEntry{}, map[int]*stream{}
 }
 
 type paintedEntry struct {
 	// style es la forma de ver vigente cuando se pintó: cambia al ocultar el razonamiento o al
 	// desplegar todos los recibos.
 	rev, width, style int
-	lines             []string
+	// fold es cuántos recibos resumía la entrada cuando se pintó como racha plegada.
+	fold  int
+	lines []string
 }
 
 type Model struct {
@@ -163,8 +213,49 @@ type Model struct {
 	selected int
 	painted  *painted
 
-	phase      phase
-	since      time.Time
+	phase phase
+	since time.Time
+	// turnAt es la entrada que abrió el turno en marcha; turnFailed, si su último mensaje fue un error.
+	turnAt     int
+	turnFailed bool
+	// turnOutput son los tokens que el modelo llevaba escritos al empezar el turno, y activity,
+	// el modo de actividad de la herramienta en marcha.
+	turnOutput int
+	activity   string
+	// opened es cuándo se abrió la interfaz: desde ahí se asienta la marca.
+	opened time.Time
+	// unfocused dice que la terminal avisó de que perdió el foco; attention, que algo terminó
+	// mientras tanto y aún no se ha mirado. notify envía un aviso a la terminal.
+	unfocused bool
+	attention bool
+	notify    func(text string) tea.Cmd
+	// copy lleva un texto al portapapeles de quien mira.
+	copy func(text string) tea.Cmd
+	// marking es lo que se está eligiendo con el ratón mientras dura el arrastre.
+	marking *marking
+	// railTop es cuántas líneas se ha desplazado el carril cuando no cabe entero, y tasksOpen
+	// dice que sus tareas están desplegadas: todas, con el título entero.
+	railTop   int
+	tasksOpen bool
+	// help abre la vista de teclas, desplazada helpTop líneas, y picker es la lista filtrable
+	// abierta: la paleta de acciones o las sesiones.
+	help    bool
+	helpTop int
+	picker  *picker
+	// search es la búsqueda abierta sobre la conversación.
+	search *search
+	// armed es cuándo se pulsó el ctrl+c que avisa: otro antes de que caduque sale.
+	armed time.Time
+	// until es hasta cuándo hay alguna transición en marcha: mientras, late el reloj.
+	until time.Time
+	// meterFrom y meterAt son de dónde y desde cuándo avanza el medidor de contexto; flipped y
+	// flippedAt, la tarea del carril que se acaba de cerrar. replaying apaga las transiciones
+	// mientras se pinta la historia de una sesión reanudada.
+	meterFrom  float64
+	meterAt    time.Time
+	flipped    string
+	flippedAt  time.Time
+	replaying  bool
 	stopping   bool
 	compacting bool
 	ticking    bool
@@ -173,6 +264,11 @@ type Model struct {
 	gone      error
 	exited    bool
 	reopening bool
+	// motion es cuánto se mueve la interfaz y toast, el aviso pasajero que haya a la vista.
+	motion Motion
+	toast  toast
+	// loaded dice que ya llegó la historia de la sesión, la tuviera o no.
+	loaded bool
 	// handoff es el resumen con el que Pi pidió el relevo a Claude al cerrarse.
 	handoff string
 }
@@ -181,12 +277,15 @@ func New(session engine.Engine, options Options, painter brand.Painter) Model {
 	m := Model{
 		engine: session, options: options, w: wordsFor(options.Lang), p: painter,
 		now: time.Now, tick: 80 * time.Millisecond, tools: map[string]int{}, status: map[string]string{},
-		painted: &painted{entries: map[int]paintedEntry{}},
+		painted: &painted{},
 		editor:  newEditor(painter), dismissed: "\x00",
 		files: func() []string { return gitFiles(options.Project) },
 	}
+	m.painted.clear()
+	m.notify = func(text string) tea.Cmd { return tea.Raw(ansi.Notify(text)) }
+	m.copy = clipboard(options)
 	m.rail.stats.ContextPercent = -1
-	m.hideThinking = options.HideThinking
+	m.hideThinking, m.motion = options.HideThinking, options.Motion
 	m.diff = func(path string) []difftext.Row { return gitDiff(options.Project, path) }
 	return m
 }
@@ -222,7 +321,7 @@ func (m Model) wait() tea.Cmd {
 }
 
 func (m Model) beat() tea.Cmd {
-	return tea.Tick(m.tick, func(at time.Time) tea.Msg { return tickMsg(at) })
+	return tea.Tick(m.pace(), func(at time.Time) tea.Msg { return tickMsg(at) })
 }
 
 func (m Model) Init() tea.Cmd {
@@ -239,6 +338,13 @@ func (m Model) working() bool { return m.phase != idle }
 // animated dice si hay algo en pantalla que cambia solo: la pala, el cierre o una cuenta atrás.
 func (m Model) animated() bool {
 	if m.working() || m.compacting || (m.closing && !m.exited) {
+		return true
+	}
+	if m.opening() || (m.motion == MotionFull && m.now().Before(m.until)) {
+		return true
+	}
+	// Un aviso pasajero necesita el reloj para irse.
+	if m.toasting() {
 		return true
 	}
 	for _, a := range m.asks {
@@ -266,6 +372,9 @@ func (m Model) update(message tea.Msg) (Model, tea.Cmd) {
 	switch msg := message.(type) {
 	case tea.WindowSizeMsg:
 		m.width, m.height = msg.Width, msg.Height
+		if m.opened.IsZero() {
+			m.opened = m.now()
+		}
 		return m, nil
 	case eventMsg:
 		// Quien lee más arriba no se mueve cuando llega algo nuevo.
@@ -285,6 +394,15 @@ func (m Model) update(message tea.Msg) (Model, tea.Cmd) {
 		}
 		return m, nil
 	case tickMsg:
+		// Quien lee más arriba tampoco se mueve cuando el texto que llega ocupa otra línea.
+		before := 0
+		if m.scroll > 0 {
+			before = len(m.body(m.total()).lines)
+		}
+		m.advance()
+		if m.scroll > 0 {
+			m.scroll = max(0, m.scroll+len(m.body(m.total()).lines)-before)
+		}
 		return m.expire()
 	case promptedMsg:
 		// Un encargo rechazado o atendido por una extensión no abre turno ni vuelve como eco.
@@ -299,11 +417,15 @@ func (m Model) update(message tea.Msg) (Model, tea.Cmd) {
 		}
 		return m, nil
 	case surveyMsg:
+		old := m.rail
 		m.rail, m.surveying = msg.survey, false
+		m.easeRail(old)
 		var cmds []tea.Cmd
 		if m.stale {
 			m.stale = false
 			cmds = append(cmds, m.measure())
+		} else {
+			m.closeWith(msg.survey.stats.ContextPercent)
 		}
 		if m.changes {
 			// La lista pudo cambiar: se sigue en el mismo fichero si sigue ahí, y su diff se recarga.
@@ -338,6 +460,7 @@ func (m Model) update(message tea.Msg) (Model, tea.Cmd) {
 		}
 		return m, m.measure()
 	case historyMsg:
+		m.loaded = true
 		if msg.err != nil || len(msg.events) == 0 {
 			return m, nil
 		}
@@ -354,9 +477,24 @@ func (m Model) update(message tea.Msg) (Model, tea.Cmd) {
 		} else {
 			// Un modelo puesto a mano sustituye al enrutador: su última elección ya no es la que responde.
 			m.route = engine.Route{}
-			m.note("info", m.w.modelSet(msg.model, msg.level))
+			m.say("info", m.w.modelSet(msg.model, msg.level))
 		}
 		return m, m.measure()
+	case sessionsMsg:
+		return m.openSessions(msg.list), nil
+	case switchedMsg:
+		switch {
+		case msg.err != nil:
+			m.note("error", msg.err.Error())
+		case !msg.switched:
+			m.say("warning", m.w.switchRefused)
+		default:
+			// La conversación pasa a ser la de la otra sesión: se pinta desde su historia.
+			m.reset()
+			m.loaded, m.options.Resumed = false, true
+			return m, tea.Batch(m.loadCommands(), m.loadHistory(), m.measure())
+		}
+		return m, nil
 	case reopenedMsg:
 		if msg.err != nil {
 			m.gone = msg.err
@@ -377,7 +515,7 @@ func (m Model) update(message tea.Msg) (Model, tea.Cmd) {
 		case msg.err != nil:
 			m.note("error", msg.err.Error())
 		case !msg.fresh:
-			m.note("warning", m.w.newRefused)
+			m.say("warning", m.w.newRefused)
 		default:
 			m.reset()
 			return m, m.measure()
@@ -401,25 +539,38 @@ func (m Model) update(message tea.Msg) (Model, tea.Cmd) {
 			m.note("error", msg.err.Error())
 		}
 		return m, nil
-	case tea.MouseWheelMsg:
-		switch msg.Button {
-		case tea.MouseWheelUp:
-			return m.wheel(-1)
-		case tea.MouseWheelDown:
-			return m.wheel(1)
-		}
+	case tea.BlurMsg:
+		m.unfocused = true
 		return m, nil
+	case tea.FocusMsg:
+		m.unfocused, m.attention = false, false
+		return m, nil
+	case tea.MouseClickMsg:
+		if msg.Button != tea.MouseLeft {
+			return m, nil
+		}
+		return m.press(msg.X, msg.Y)
+	case tea.MouseMotionMsg:
+		return m.dragTo(msg.X, msg.Y)
+	case tea.MouseReleaseMsg:
+		return m.release(msg.X, msg.Y)
+	case tea.MouseWheelMsg:
+		step := map[tea.MouseButton]int{tea.MouseWheelUp: -1, tea.MouseWheelDown: 1}[msg.Button]
+		// Sobre el carril la rueda es suya si tiene algo que desplazar.
+		if step == 0 || m.railWheel(msg.X, step) {
+			return m, nil
+		}
+		return m.wheel(step)
 	case tea.PasteMsg:
-		switch {
-		case len(m.asks) > 0:
-			m.askPaste(msg.Content)
-		case m.models != nil:
-			m.modelsPaste(msg.Content)
-		case m.editing():
+		if over := m.top(); over != nil {
+			over.paste(&m, msg.Content)
+		} else if m.editing() {
 			m.paste(msg.Content)
 		}
 		return m, nil
 	case tea.KeyPressMsg:
+		// Una tecla a medio arrastre abandona la selección.
+		m.marking = nil
 		next, cmd := m.key(msg)
 		return next.(Model), cmd
 	}
@@ -435,74 +586,24 @@ func (m Model) key(key tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 		}
 		return m, tea.Quit
 	}
-	if value == "ctrl+c" || (value == "ctrl+d" && m.editor.Value() == "") {
+	if value == "ctrl+c" {
+		return m.leave()
+	}
+	if value == "ctrl+d" && m.editor.Value() == "" {
 		return m.quit()
 	}
 	if m.closing {
 		return m, nil
 	}
-	if len(m.asks) > 0 {
-		return m.askKey(key)
+	// La capa de arriba se queda con las teclas; sin capas son de la sesión.
+	if over := m.top(); over != nil {
+		return over.key(m, key)
 	}
-	if m.models != nil {
-		return m.modelsKey(key)
-	}
-	// En la vista de cambios esas teclas son del diff: la conversación no se ve.
-	if !m.changes && m.scrollKey(value) {
+	if m.scrollKey(value) {
 		return m, nil
 	}
-	switch value {
-	case "alt+p":
-		if m.working() {
-			m.note("warning", m.w.busyFirst)
-			return m, nil
-		}
-		return m, func() tea.Msg {
-			_, err := m.engine.Prompt("/permisos")
-			return orderMsg{err}
-		}
-	case "ctrl+b":
-		if m.width >= railFrom {
-			m.railHidden = !m.railHidden
-			if !m.railHidden {
-				return m, m.measure()
-			}
-		}
-		return m, nil
-	// Las dos teclas de Pi para lo mismo: ver u ocultar el razonamiento y la salida de las herramientas.
-	case "ctrl+t":
-		m.hideThinking, m.style = !m.hideThinking, m.style+1
-		m.scroll = min(m.scroll, m.maxScroll())
-		if save, hide := m.options.SaveHideThinking, m.hideThinking; save != nil {
-			return m, func() tea.Msg { save(hide); return nil }
-		}
-		return m, nil
-	case "ctrl+o":
-		m.unfolded, m.style = !m.unfolded, m.style+1
-		m.scroll = min(m.scroll, m.maxScroll())
-		return m, nil
-	case "tab":
-		if m.menu != nil && !m.focus && !m.changes {
-			break
-		}
-		// El foco da la vuelta: editor, recibos, cambios y otra vez el editor.
-		switch last := m.receipts(); {
-		case m.changes:
-			m.changes = false
-		case m.focus && len(m.rail.changes) > 0:
-			return m.openChanges()
-		case m.focus:
-			m.focus = false
-		case len(last) > 0:
-			m.focus, m.selected = true, last[len(last)-1]
-			m.reveal()
-		case len(m.rail.changes) > 0:
-			return m.openChanges()
-		}
-		return m, nil
-	}
-	if m.changes {
-		return m.changesKey(value)
+	if next, cmd, handled := m.sessionKey(value); handled {
+		return next, cmd
 	}
 	if m.focus {
 		return m.focusKey(value)
@@ -510,20 +611,113 @@ func (m Model) key(key tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 	return m.editorKey(key)
 }
 
-// receipts son las entradas que son recibos, en orden.
-func (m Model) receipts() []int {
+// sessionKey atiende las teclas que valen en toda la sesión: el carril, el razonamiento, la
+// salida de las herramientas y la vuelta del foco. Dice si la tecla era una de ellas.
+func (m Model) sessionKey(value string) (Model, tea.Cmd, bool) {
+	switch value {
+	case "alt+k":
+		return m.openPalette(), nil, true
+	case "alt+t":
+		next, cmd := m.toggleTasks(true)
+		return next, cmd, true
+	case "ctrl+f":
+		// Se busca en la conversación: con una vista delante no hay conversación que marcar.
+		if m.view() == nil {
+			m.search, m.focus = &search{}, false
+		}
+		return m, nil, true
+	case "f1":
+		m.help, m.helpTop = true, 0
+		return m, nil, true
+	case "alt+p":
+		if m.working() {
+			m.note("warning", m.w.busyFirst)
+			return m, nil, true
+		}
+		return m, func() tea.Msg {
+			_, err := m.engine.Prompt("/permisos")
+			return orderMsg{err}
+		}, true
+	case "ctrl+b":
+		if m.width >= railFrom {
+			m.railHidden = !m.railHidden
+			if !m.railHidden {
+				return m, m.measure(), true
+			}
+		}
+		return m, nil, true
+	// Las dos teclas de Pi para lo mismo: ver u ocultar el razonamiento y la salida de las herramientas.
+	case "ctrl+t":
+		m.hideThinking, m.style = !m.hideThinking, m.style+1
+		m.scroll = min(m.scroll, m.maxScroll())
+		if save, hide := m.options.SaveHideThinking, m.hideThinking; save != nil {
+			return m, func() tea.Msg { save(hide); return nil }, true
+		}
+		return m, nil, true
+	case "ctrl+o":
+		m.unfolded, m.style = !m.unfolded, m.style+1
+		m.scroll = min(m.scroll, m.maxScroll())
+		return m, nil, true
+	case "tab":
+		// Con una lista abierta bajo el editor, tab es suyo: completa lo elegido.
+		if m.menu != nil && !m.focus && !m.changes {
+			return m, nil, false
+		}
+		// El foco da la vuelta: editor, recibos, cambios y otra vez el editor.
+		switch last := m.stops(); {
+		case m.changes:
+			m.changes = false
+		case m.focus && len(m.rail.changes) > 0:
+			next, cmd := m.openChanges()
+			return next, cmd, true
+		case m.focus:
+			m.focus = false
+		case len(last) > 0:
+			m.focus, m.selected = true, last[len(last)-1]
+			m.reveal()
+		case len(m.rail.changes) > 0:
+			next, cmd := m.openChanges()
+			return next, cmd, true
+		}
+		return m, nil, true
+	}
+	return m, nil, false
+}
+
+// stops son los bloques por los que pasa el foco, en orden: las respuestas y los recibos que se
+// ven (de una racha plegada, solo el primero).
+func (m Model) stops() []int {
 	var list []int
-	for index, e := range m.entries {
-		if e.kind == toolEntry {
+	m.walk(func(index, _, _ int) {
+		switch e := &m.entries[index]; {
+		case e.kind == toolEntry, e.kind == textEntry && strings.TrimSpace(e.text) != "":
 			list = append(list, index)
 		}
-	}
+	})
 	return list
 }
 
-// focusKey mueve el foco entre recibos y despliega el elegido.
+// anchored es el bloque que lleva el foco de verdad: el elegido o, si quedó dentro de una racha
+// que se plegó, el primer recibo de esa racha, que es lo que se ve de ella.
+func (m Model) anchored() int {
+	chosen := m.selected
+	for position, index := range m.stops() {
+		if index > m.selected && position > 0 {
+			break
+		}
+		chosen = index
+	}
+	return chosen
+}
+
+// focusKey mueve el foco entre bloques, copia el elegido y despliega un recibo.
 func (m Model) focusKey(value string) (tea.Model, tea.Cmd) {
-	list := m.receipts()
+	list := m.stops()
+	if len(list) == 0 {
+		m.focus = false
+		return m, nil
+	}
+	m.selected = m.anchored()
 	at := 0
 	for position, index := range list {
 		if index == m.selected {
@@ -542,10 +736,39 @@ func (m Model) focusKey(value string) (tea.Model, tea.Cmd) {
 		at = 0
 	case "G":
 		at = len(list) - 1
+	case "?":
+		m.help, m.helpTop = true, 0
+		return m, nil
+	case "[":
+		m.jumpTurn(-1)
+		return m, nil
+	case "]":
+		m.jumpTurn(1)
+		return m, nil
+	case "y":
+		return m.yank(m.copyable(m.selected), m.w.nothingToCopy)
+	case "c":
+		return m.yank(strings.Join(codeBlocks(m.entries[m.selected].text), "\n\n"), m.w.noCode)
 	case "enter":
-		chosen := &m.entries[m.selected]
-		chosen.open = !chosen.open
-		chosen.rev++
+		if m.entries[m.selected].kind != toolEntry {
+			return m, nil
+		}
+		// Una racha plegada se abre; un recibo suelto enseña o guarda su salida.
+		if !m.spreadRun(m.selected) {
+			chosen := &m.entries[m.selected]
+			chosen.open = !chosen.open
+			chosen.rev++
+		}
+		m.reveal()
+		return m, nil
+	case "left", "h":
+		head, folded := m.foldRun(m.selected)
+		if !folded {
+			return m, nil
+		}
+		m.selected = head
+		m.reveal()
+		return m, nil
 	default:
 		return m, nil
 	}
@@ -580,6 +803,10 @@ func (m *Model) scrollKey(value string) bool {
 		m.scroll = 0
 	case "home":
 		m.scroll = m.maxScroll()
+	case "ctrl+up":
+		m.jumpTurn(-1)
+	case "ctrl+down":
+		m.jumpTurn(1)
 	default:
 		return false
 	}
@@ -592,30 +819,15 @@ func (m *Model) scrollBy(lines int) {
 }
 
 // wheel atiende un paso de rueda, hacia arriba (-1) o hacia abajo (1), en lo que haya a la vista:
-// la conversación, el diff o el panel de modelos. Con una pregunta abierta lo que se ve es la
-// conversación: se desplaza ella, y la pregunta no se toca.
+// la capa de arriba o, sin capas, la conversación.
 func (m Model) wheel(step int) (Model, tea.Cmd) {
-	asking := len(m.asks) > 0
-	switch {
-	case m.gone != nil, m.closing:
-	case m.models != nil && !asking:
-		key := tea.KeyPressMsg{Code: tea.KeyDown}
-		if step < 0 {
-			key.Code = tea.KeyUp
-		}
-		next, cmd := m.modelsKey(key)
-		return next.(Model), cmd
-	case m.changes && !asking:
-		for range wheelLines {
-			if step < 0 {
-				m.moveLine(-1)
-			} else {
-				m.moveLine(1)
-			}
-		}
-	default:
-		m.scrollBy(-step * wheelLines)
+	if m.gone != nil || m.closing {
+		return m, nil
 	}
+	if over := m.top(); over != nil {
+		return over.wheel(m, step)
+	}
+	m.scrollBy(-step * wheelLines)
 	return m, nil
 }
 
@@ -648,6 +860,30 @@ func (m *Model) reveal() {
 	m.scroll = min(max(0, len(body.lines)-room-top), m.maxScroll())
 }
 
+// leave atiende ctrl+c, que no sale a la primera: con algo escrito lo guarda en el historial y
+// vacía la entrada; sin nada, avisa, y solo otro ctrl+c antes de que caduque el aviso sale.
+func (m Model) leave() (tea.Model, tea.Cmd) {
+	if m.closing || m.exited {
+		return m.quit()
+	}
+	if draft := strings.TrimSpace(m.editor.Value()); draft != "" {
+		if last := len(m.history) - 1; last < 0 || m.history[last] != draft {
+			m.history = append(m.history, draft)
+		}
+		m.recall, m.draft = len(m.history), ""
+		m.editor.Reset()
+		m.menu, m.dismissed = nil, "\x00"
+		m.say("info", m.w.draftKept)
+		return m, nil
+	}
+	if !m.armed.IsZero() && m.now().Sub(m.armed) < leaveWithin {
+		return m.quit()
+	}
+	m.armed = m.now()
+	m.sayFor("warning", m.w.leaveAgain, leaveWithin)
+	return m, nil
+}
+
 // quit cierra el motor y espera su salida: la interfaz no se va dejando a Pi detrás.
 func (m Model) quit() (tea.Model, tea.Cmd) {
 	if m.exited {
@@ -667,6 +903,32 @@ func (m *Model) rest() {
 
 func (m *Model) note(level, text string) {
 	m.entries = append(m.entries, entry{kind: noteEntry, level: level, text: text})
+}
+
+// closeTurn deja la línea que cierra el turno en marcha. El contexto llega con la medida que
+// se pide al asentarse.
+func (m *Model) closeTurn() {
+	used := 0
+	for _, e := range m.entries[min(m.turnAt, len(m.entries)):] {
+		if e.kind == toolEntry {
+			used++
+		}
+	}
+	m.entries = append(m.entries, entry{kind: closeEntry, took: int(m.now().Sub(m.since).Seconds()), used: used, context: -1, pending: true})
+}
+
+// closeWith anota en el cierre del último turno el contexto recién medido.
+func (m *Model) closeWith(percent float64) {
+	last := len(m.entries) - 1
+	if last < 0 || m.entries[last].kind != closeEntry || !m.entries[last].pending {
+		return
+	}
+	closed := &m.entries[last]
+	closed.pending = false
+	if percent >= 0 {
+		closed.context = int(percent + 0.5)
+	}
+	closed.rev++
 }
 
 // piece devuelve la entrada del bloque en curso, creándola si es el primer trozo.
@@ -722,6 +984,7 @@ func (m Model) apply(event engine.Event) (Model, tea.Cmd) {
 			}
 		}
 		m.message++
+		m.turnFailed = e.Stop == "error"
 		if e.Stop == "error" {
 			reason := e.Error
 			if reason == "" {
@@ -766,9 +1029,9 @@ func (m Model) apply(event engine.Event) (Model, tea.Cmd) {
 		return m, m.measure()
 	case engine.ToolStarted:
 		m.tools[e.ID] = len(m.entries)
-		m.entries = append(m.entries, entry{kind: toolEntry, id: e.ID, tool: e.Name, args: e.Args})
+		m.entries = append(m.entries, entry{kind: toolEntry, id: e.ID, tool: e.Name, args: e.Args, began: m.now()})
 		if m.working() {
-			m.phase = running
+			m.phase, m.activity = running, activityOf(e.Name, e.Args)
 		}
 	case engine.ToolFinished:
 		index, known := m.tools[e.ID]
@@ -779,6 +1042,13 @@ func (m Model) apply(event engine.Event) (Model, tea.Cmd) {
 		delete(m.tools, e.ID)
 		receipt := &m.entries[index]
 		receipt.done, receipt.failed, receipt.ran, receipt.output, receipt.details = true, e.Failed, e.Ran, e.Output, e.Details
+		if !receipt.began.IsZero() {
+			receipt.lasted = m.now().Sub(receipt.began)
+		}
+		if !m.replaying {
+			receipt.ended = m.now()
+			m.animate(settleFor)
+		}
 		receipt.rev++
 		if m.working() {
 			m.phase = thinking
@@ -789,6 +1059,7 @@ func (m Model) apply(event engine.Event) (Model, tea.Cmd) {
 		return next, tea.Batch(closed, next.measure())
 	case engine.Question:
 		m.open(e)
+		return m, m.alert(m.w.alertAsks(oneLine(e.Title)))
 	case engine.Notice:
 		m.note(e.Level, e.Text)
 	case engine.Status:
@@ -798,12 +1069,21 @@ func (m Model) apply(event engine.Event) (Model, tea.Cmd) {
 			m.status[e.Key] = e.Text
 		}
 	case engine.Settled:
-		if e.Aborted {
+		switch {
+		case e.Aborted:
 			m.note("info", m.w.interrupted)
+		case m.working() && !m.turnFailed:
+			m.closeTurn()
 		}
 		m.rest()
 		m.echo = 0
-		return m, m.measure()
+		// Quien interrumpe está mirando: no hay de qué avisarle.
+		var told tea.Cmd
+		if !e.Aborted && m.unfocused {
+			m.attention = true
+			told = m.alert(m.w.alertDone)
+		}
+		return m, tea.Batch(told, m.measure())
 	case engine.Exited:
 		m.rest()
 		m.asks, m.compacting, m.queue = nil, false, nil
@@ -851,6 +1131,8 @@ func (m Model) place() string {
 func (m Model) View() tea.View {
 	view := tea.NewView(m.screen())
 	view.AltScreen = true
+	// La pestaña dice el estado, y la terminal avisa de si la interfaz tiene el foco.
+	view.WindowTitle, view.ReportFocus = m.title(), true
 	// En pantalla alterna la terminal no desplaza nada por sí misma: la rueda llega como evento.
 	if !m.options.NoMouse {
 		view.MouseMode = tea.MouseModeCellMotion

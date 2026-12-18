@@ -105,6 +105,7 @@ func (m *Model) open(q engine.Question) {
 func (m *Model) front() {
 	if len(m.asks) > 0 && m.asks[0].since.IsZero() {
 		m.asks[0].since = m.now()
+		m.animate(spinFor)
 	}
 }
 
@@ -262,7 +263,7 @@ func (m Model) panel(width, rows int) ([]string, int) {
 		return []string{p.Fg(brand.Yellow, ansi.Truncate(label, width, "…"))}, 1
 	}
 	head, question := m.heading(q.Title)
-	title := p.Heading(1, head)
+	title := p.Heading(m.spin(current.since, 1), head)
 	if len(m.asks) > 1 {
 		title += p.Fg(brand.Faint, "  · "+m.w.position(1, len(m.asks)))
 	}
@@ -371,7 +372,7 @@ func (m Model) panel(width, rows int) ([]string, int) {
 		lines = append(lines, "")
 	}
 	lines = append(lines, controls...)
-	lines = append(lines, "", p.Fg(brand.Faint, ansi.Truncate(keys, width, "…")), "")
+	lines = append(lines, "", p.Fg(brand.Faint, fitKeys(keys, width)), "")
 	if len(lines) < rows {
 		return append([]string{""}, lines...), 2
 	}

@@ -226,8 +226,16 @@ func (m Model) rendered(text string, width int, dim bool) []string {
 			close()
 			closeTable()
 			fenced, comment = !fenced, false
-			tag := strings.ToLower(strings.TrimSpace(strings.TrimLeft(trimmed, "`")))
+			// Del rótulo cuenta la primera palabra: lo demás son atributos del bloque.
+			tag := ""
+			if fields := strings.Fields(strings.ToLower(strings.TrimLeft(trimmed, "`"))); len(fields) > 0 {
+				tag = fields[0]
+			}
 			lang, patch = languageOf(tag), tag == "diff" || tag == "patch"
+			// El bloque se abre diciendo su lenguaje, apagado: es estructura, no código.
+			if fenced && tag != "" {
+				lines = append(lines, p.Fg(brand.Structure, "┌─")+" "+p.Fg(brand.Faint, ansi.Truncate(tag, max(1, width-3), "…")))
+			}
 			continue
 		}
 		if fenced {

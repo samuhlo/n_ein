@@ -85,6 +85,23 @@ func TestFakePi(t *testing.T) {
 		fmt.Println(`{"type":"tool_execution_end","toolCallId":"e1","toolName":"edit","result":{"content":[{"type":"text","text":"ok"}],"details":{"diff":"+a\u001b[2J\n-b"}},"isError":false,"durationMs":3}`)
 		fmt.Println(`{"type":"agent_settled","aborted":false}`)
 		next()
+	case "stats":
+		// El ejemplo de get_session_stats de docs/rpc-commands.md de Pi.
+		next()
+		fmt.Println(`{"id":"1","type":"response","command":"get_state","success":true,"data":{"model":{"provider":"nein","id":"auto"},"thinkingLevel":"medium","sessionId":"abc123"}}`)
+		next()
+		fmt.Println(`{"id":"2","type":"response","command":"get_session_stats","success":true,"data":{"sessionId":"abc123","tokens":{"input":50000,"output":10000,"cacheRead":40000,"cacheWrite":5000,"total":105000},"cost":0.45,"contextUsage":{"tokens":60000,"contextWindow":200000,"percent":30}}}`)
+		next()
+	case "switch":
+		// Los dos ejemplos de switch_session de docs/rpc-commands.md de Pi: aceptado y cancelado.
+		if sent := next(); !strings.Contains(sent, `"type":"switch_session"`) || !strings.Contains(sent, `"sessionPath":"/tmp/una.jsonl"`) {
+			fmt.Fprintln(os.Stderr, "orden inesperada: "+sent)
+			os.Exit(3)
+		}
+		fmt.Println(`{"id":"1","type":"response","command":"switch_session","success":true,"data":{"cancelled":false}}`)
+		next()
+		fmt.Println(`{"id":"2","type":"response","command":"switch_session","success":true,"data":{"cancelled":true}}`)
+		next()
 	case "reject":
 		next()
 		fmt.Println(`{"id":"1","type":"response","command":"prompt","success":false,"error":"Agent is already streaming"}`)
@@ -277,4 +294,25 @@ func TestCloseKillsAProcessThatWillNotLeave(t *testing.T) {
 		t.Fatalf("salida tras cerrar: %v", last.Err)
 	}
 	gone(t, pi)
+}
+
+// Las medidas de la sesión traen también lo que el modelo lleva escrito: de ahí salen los tokens
+// de cada turno.
+func TestStatsCountWhatTheModelHasWritten(t *testing.T) {
+	pi := fakePi(t, "stats")
+	stats, err := pi.Stats()
+	if err != nil || stats.Output != 10000 || stats.ContextTokens != 60000 || stats.ContextPercent != 30 || stats.Model != "nein/auto" {
+		t.Fatalf("medidas: %+v, %v", stats, err)
+	}
+}
+
+// Cambiar de sesión envía la ruta de su fichero, y una extensión puede impedirlo.
+func TestSwitchSessionSendsThePathAndReportsACancel(t *testing.T) {
+	pi := fakePi(t, "switch")
+	if switched, err := pi.SwitchSession("/tmp/una.jsonl"); err != nil || !switched {
+		t.Fatalf("aceptado: %v, %v", switched, err)
+	}
+	if switched, err := pi.SwitchSession("/tmp/otra.jsonl"); err != nil || switched {
+		t.Fatalf("cancelado por una extensión: %v, %v", switched, err)
+	}
 }

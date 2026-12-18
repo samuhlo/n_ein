@@ -40,7 +40,7 @@ func TestEditorWritesSeveralLines(t *testing.T) {
 	h.typeText("primera línea")
 	h.key(tea.KeyEnter, tea.ModAlt)
 	h.typeText("segunda")
-	if want := "  ▸ primera línea\n    segunda\n\n  enter envía · ctrl+c salir"; h.foot() != want {
+	if want := "  ▸ primera línea\n    segunda\n\n  enter envía · ? ayuda · ctrl+c salir"; h.foot() != want {
 		t.Fatalf("pie:\n%s\n\nesperado:\n%s", h.foot(), want)
 	}
 	// El cursor de la terminal queda tras lo último escrito: margen, `▸ ` y siete letras.
@@ -185,10 +185,11 @@ func TestSlashListsWhatCanRun(t *testing.T) {
 		"    /clear        empieza una conversación nueva",
 		"    /modelos      modelos de la sesión y de cada clase",
 		"    /compactar    resume la conversación para liberar contexto",
+		"    /movimiento   completo, calmado o apagado",
+		"    /sesiones     otra sesión guardada de este proyecto",
 		"    /salir        cierra la sesión",
 		"    /nein:estado  Ver objetivo, tareas, criterios y siguiente paso",
-		"    /handoff      Prepara el relevo a Claude",
-		"    /skill:tdd    Test-first development",
+		// La lista enseña ocho filas: /handoff y /skill:tdd quedan debajo, a una flecha.
 		"",
 		"  ↑↓ elegir · tab completa · enter ejecuta · esc cierra",
 	}, "\n")
@@ -220,7 +221,7 @@ func TestSlashEnterRunsTheChosenCommand(t *testing.T) {
 	}
 	// Un comando que Pi atiende sin abrir turno no deja la sesión «trabajando».
 	h.send(promptedMsg{disposition: engine.Handled})
-	if strings.Contains(h.model.screen(), "pensando") {
+	if strings.Contains(h.model.screen(), "thinking…") {
 		t.Fatalf("pantalla:\n%s", h.model.screen())
 	}
 	h.typeText("/")
