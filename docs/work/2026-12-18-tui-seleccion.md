@@ -3,7 +3,7 @@
 Estado: activo · Rama: feat/tui-seleccion · Tests: `go test ./internal/tui` y `./scripts/check.sh`
 Autorización: implementación de los tres pedidos, cadena #52 a #55 puesta al día con main y una quinta PR encima (Samu, 18 de diciembre, por el selector: «Selección propia» y «Cadena al día y quinta PR»). Sin fusionar ni publicar versión.
 Objetivo: que se pueda copiar texto de la sesión propia arrastrando con el ratón, y que las tareas del carril se desplieguen enteras y el carril se desplace por su cuenta.
-Siguiente: T3.
+Siguiente: T4.
 
 ## Pedidos
 
@@ -20,6 +20,8 @@ Lo que comparte código y debe seguir igual: clic en un recibo y en un fichero d
 - **El clic actúa al soltar.** Pulsar empieza una posible selección; soltar en la misma celda es un clic.
 - **`alt+t`** para las tareas: libre en el editor y junto a `alt+k` y `alt+p`.
 - **El carril solo se queda la rueda si no cabe.** Si cabe entero, no hay nada que desplazar y la rueda sigue siendo de la conversación.
+- **Plegadas, siempre se ve la tarea en curso.** En una terminal baja quedaba solo «… 5 más»; ahora que el carril se desplaza, la tarea en curso tiene su fila aunque empuje la sesión fuera de la pantalla.
+- **La ayuda sigue cabiendo en 40 filas.** Con las teclas nuevas se pasaba: cuatro pares de filas van juntos (`/ · @`, `ctrl+t · ctrl+o`, y los comandos de sesión).
 - Fuera: seleccionar texto del carril, del pie o de una pregunta; doble clic para una palabra; teclas para desplazar el carril.
 
 ## Tareas
@@ -27,7 +29,7 @@ Lo que comparte código y debe seguir igual: clic en un recibo y en un fichero d
 - [x] T0 · Cadena al día — main (0.12.0-alpha.1) fusionado en las cuatro ramas (`4d97deb`, `cb16225`, `986851e`, `f3924b4`) y subido; `./scripts/check.sh`: «checks locales: OK» sobre `f3924b4`. `alt+p` pasa a `sessionKey`, el aviso del borrador dice `ctrl+p` y la ayuda recoge las teclas de la 0.12.
 - [x] T1 · Copiar arrastrando — `go test ./internal/tui -run 'Dragging|AClickWithout|Selecting'`: varias líneas y un tramo de una, hacia delante y hacia atrás, marca en vídeo inverso hasta la tecla siguiente, clic sin arrastre intacto, nunca el carril, con la conversación desplazada y arrastrando por encima, en una vista, en una sesión caída y al fichero.
 - [x] T2 · Carril con rueda propia — `go test ./internal/tui -run 'TheRailScrolls|TheWheelOverARail'`: con el carril más alto que la pantalla la rueda sobre él enseña lo de abajo sin mover la conversación, con `↓ N más` y `↑ N más` en sus bordes; sobre la conversación la rueda es suya; si el carril cabe, la rueda sobre él mueve la conversación.
-- [ ] T3 · Tareas desplegables — clic o `alt+t` enseñan todas las tareas con su título entero. Pedidos: P2. Blocked by: T2.
+- [x] T3 · Tareas desplegables — `go test ./internal/tui -run 'TasksUnfold|UnfoldingTasks|ClickingTheTasks'`: plegadas con `… 4 más · alt+t`, desplegadas las dieciséis con el título en dos líneas y `alt+t pliega` al final del carril, la tecla deja a la vista la tarea en curso, el clic alterna sin mover el carril y el de un fichero sigue abriendo su diff; sin tareas, con el carril oculto y en 90 columnas. En vivo en tmux a 130×22 con `nein tui --demo`: `alt+t`, rueda sobre el carril y arrastre con eventos de ratón reales.
 - [ ] T4 · Cierre — guía, ayuda, decisiones, `./scripts/check.sh` y PR sobre #55. Pedidos: P1, P2, P3. Blocked by: T1, T3.
 
 ## Registro

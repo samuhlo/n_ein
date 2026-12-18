@@ -46,8 +46,8 @@ func (m Model) alert(what string) tea.Cmd {
 	return m.notify(m.name() + ": " + what)
 }
 
-// click atiende un clic del botón izquierdo: en un recibo hace lo que enter con el foco en él, y
-// en un fichero del carril abre su diff. Con una pregunta abierta los clics no cuentan: lo que
+// click atiende un clic del botón izquierdo: en un recibo hace lo que enter con el foco en él,
+// en un fichero del carril abre su diff y en sus tareas las despliega o las pliega. Con una pregunta abierta los clics no cuentan: lo que
 // hay que hacer es contestarla.
 func (m Model) click(x, y int) (Model, tea.Cmd) {
 	if m.gone != nil || m.closing || len(m.asks) > 0 || m.tooSmall() {
@@ -55,11 +55,20 @@ func (m Model) click(x, y int) (Model, tea.Cmd) {
 	}
 	total, row := m.total(), y-2
 	if m.overRail(x) {
-		files := m.railRows(m.railRoom()).files
-		if row < 0 || row >= len(files) || files[row] < 0 {
+		shot := m.railRows(m.railRoom())
+		switch {
+		case row < 0 || row >= len(shot.files):
+			return m, nil
+		case shot.tasks[row]:
+			top := m.railTop
+			m, cmd := m.toggleTasks(false)
+			// El carril no salta bajo el puntero: sigue donde estaba mientras quepa.
+			m.railTop = min(top, m.railRows(m.railRoom()).over)
+			return m, cmd
+		case shot.files[row] < 0:
 			return m, nil
 		}
-		m.picked = files[row]
+		m.picked = shot.files[row]
 		return m.openChanges()
 	}
 	if m.view() != nil || row < 0 || row >= m.room() {

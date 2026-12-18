@@ -233,8 +233,10 @@ type Model struct {
 	copy func(text string) tea.Cmd
 	// marking es lo que se está eligiendo con el ratón, o lo último elegido.
 	marking *marking
-	// railTop es cuántas líneas se ha desplazado el carril cuando no cabe entero.
-	railTop int
+	// railTop es cuántas líneas se ha desplazado el carril cuando no cabe entero, y tasksOpen
+	// dice que sus tareas están desplegadas: todas, con el título entero.
+	railTop   int
+	tasksOpen bool
 	// help abre la vista de teclas, desplazada helpTop líneas, y picker es la lista filtrable
 	// abierta: la paleta de acciones o las sesiones.
 	help    bool
@@ -615,6 +617,9 @@ func (m Model) sessionKey(value string) (Model, tea.Cmd, bool) {
 	switch value {
 	case "alt+k":
 		return m.openPalette(), nil, true
+	case "alt+t":
+		next, cmd := m.toggleTasks(true)
+		return next, cmd, true
 	case "ctrl+f":
 		// Se busca en la conversación: con una vista delante no hay conversación que marcar.
 		if m.view() == nil {

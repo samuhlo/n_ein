@@ -34,7 +34,8 @@ type words struct {
 	railJob, railChanges, railSession                                    string
 	railModel, railBranch, railContext                                   string
 	railNoJob, railNoChanges                                             string
-	others, railAbove, railBelow                                         func(int) string
+	others, railAbove, railBelow, tasksNeedRail                          func(int) string
+	tasksKey, foldTasks, noTasks                                         string
 	changesTitle, keysChanges, changesHint                               string
 	changed                                                              func(int) string
 	cmdModel, cmdModelNote, current                                      string
@@ -148,7 +149,11 @@ var spanish = words{
 	railJob: "ENCARGO", railChanges: "CAMBIOS", railSession: "SESIÓN",
 	railModel: "modelo", railBranch: "rama", railContext: "contexto",
 	railNoJob: "sin documento de trabajo", railNoChanges: "sin cambios",
-	others:       func(n int) string { return fmt.Sprintf("… %d más", n) },
+	others:   func(n int) string { return fmt.Sprintf("… %d más", n) },
+	tasksKey: "alt+t", foldTasks: "alt+t pliega", noTasks: "sin tareas que desplegar",
+	tasksNeedRail: func(columns int) string {
+		return fmt.Sprintf("las tareas se ven en el carril, desde %d columnas", columns)
+	},
 	railAbove:    func(n int) string { return fmt.Sprintf("↑ %d más", n) },
 	railBelow:    func(n int) string { return fmt.Sprintf("↓ %d más", n) },
 	changesTitle: "cambios", keysChanges: "j/k fichero · ↑↓ línea · enter abre en $EDITOR · c comenta la línea · esc conversación",
@@ -252,8 +257,7 @@ var spanish = words{
 			{"alt+enter · shift+enter · ctrl+j", "salto de línea"},
 			{"ctrl+p · ctrl+n", "lo ya enviado"},
 			{"↑ ↓", "mueven el cursor; en el borde, la conversación"},
-			{"/", "comandos, skills y plantillas"},
-			{"@", "un fichero del proyecto"},
+			{"/ · @", "comandos, skills y plantillas · un fichero del proyecto"},
 			{"esc", "interrumpe el turno"},
 		}},
 		{"conversación", [][2]string{
@@ -262,8 +266,7 @@ var spanish = words{
 			{"re pág · av pág · inicio · fin", "media pantalla, principio y final"},
 			{"ctrl+↑ · ctrl+↓", "encargo anterior y siguiente"},
 			{"ctrl+f", "busca en la conversación"},
-			{"ctrl+t", "oculta o muestra el razonamiento"},
-			{"ctrl+o", "despliega o pliega la salida de las herramientas"},
+			{"ctrl+t · ctrl+o", "oculta el razonamiento · despliega la salida de las herramientas"},
 		}},
 		{"bloques", [][2]string{
 			{"tab", "lleva el foco a los bloques, a los cambios y de vuelta"},
@@ -275,9 +278,9 @@ var spanish = words{
 			{"alt+k", "lista de acciones"},
 			{"ctrl+b", "oculta o muestra el carril"},
 			{"alt+p", "permisos de la sesión"},
+			{"alt+t · clic en ellas", "despliega o pliega las tareas del carril"},
 			{"/modelos · /movimiento", "modelos · cuánto se mueve la interfaz"},
-			{"/nuevo · /compactar", "otra conversación · libera contexto"},
-			{"/sesiones", "otra sesión guardada de este proyecto"},
+			{"/nuevo · /compactar · /sesiones", "otra conversación · libera contexto · otra sesión guardada"},
 			{"ctrl+c dos veces · /salir", "sale"},
 		}},
 	},
@@ -285,7 +288,8 @@ var spanish = words{
 	paletteKeys: [][2]string{
 		{"alt+p", "permisos de la sesión"},
 		{"ctrl+b", "ocultar o mostrar el carril"}, {"ctrl+t", "ocultar o mostrar el razonamiento"},
-		{"ctrl+o", "desplegar o plegar la salida de las herramientas"}, {"?", "todas las teclas"},
+		{"ctrl+o", "desplegar o plegar la salida de las herramientas"},
+		{"alt+t", "desplegar o plegar las tareas del carril"}, {"?", "todas las teclas"},
 	},
 	cmdSessions: "sesiones", cmdSessionsNote: "otra sesión guardada de este proyecto",
 	sessionsTitle: "sesiones", sessionsHeading: "SESIONES", sessionOpen: "abierta",
@@ -339,7 +343,11 @@ var english = words{
 	railJob: "JOB", railChanges: "CHANGES", railSession: "SESSION",
 	railModel: "model", railBranch: "branch", railContext: "context",
 	railNoJob: "no work document", railNoChanges: "no changes",
-	others:       func(n int) string { return fmt.Sprintf("… %d more", n) },
+	others:   func(n int) string { return fmt.Sprintf("… %d more", n) },
+	tasksKey: "alt+t", foldTasks: "alt+t folds", noTasks: "no tasks to unfold",
+	tasksNeedRail: func(columns int) string {
+		return fmt.Sprintf("tasks show in the rail, from %d columns", columns)
+	},
 	railAbove:    func(n int) string { return fmt.Sprintf("↑ %d more", n) },
 	railBelow:    func(n int) string { return fmt.Sprintf("↓ %d more", n) },
 	changesTitle: "changes", keysChanges: "j/k file · ↑↓ line · enter opens $EDITOR · c comments the line · esc conversation",
@@ -441,8 +449,7 @@ var english = words{
 			{"alt+enter · shift+enter · ctrl+j", "new line"},
 			{"ctrl+p · ctrl+n", "what you already sent"},
 			{"↑ ↓", "move the cursor; at the edge, the conversation"},
-			{"/", "commands, skills and templates"},
-			{"@", "a file of the project"},
+			{"/ · @", "commands, skills and templates · a file of the project"},
 			{"esc", "interrupts the turn"},
 		}},
 		{"conversation", [][2]string{
@@ -451,8 +458,7 @@ var english = words{
 			{"pgup · pgdn · home · end", "half a screen, start and end"},
 			{"ctrl+↑ · ctrl+↓", "previous and next request"},
 			{"ctrl+f", "searches the conversation"},
-			{"ctrl+t", "hides or shows the thinking"},
-			{"ctrl+o", "unfolds or folds the output of the tools"},
+			{"ctrl+t · ctrl+o", "hides the thinking · unfolds the output of the tools"},
 		}},
 		{"blocks", [][2]string{
 			{"tab", "moves the focus to the blocks, the changes and back"},
@@ -464,9 +470,9 @@ var english = words{
 			{"alt+k", "list of actions"},
 			{"ctrl+b", "hides or shows the rail"},
 			{"alt+p", "session permissions"},
+			{"alt+t · click on them", "unfolds or folds the tasks in the rail"},
 			{"/models · /motion", "models · how much the interface moves"},
-			{"/new · /compact", "another conversation · frees context"},
-			{"/sessions", "another saved session of this project"},
+			{"/new · /compact · /sessions", "another conversation · frees context · another saved session"},
 			{"ctrl+c twice · /quit", "quits"},
 		}},
 	},
@@ -474,7 +480,8 @@ var english = words{
 	paletteKeys: [][2]string{
 		{"alt+p", "session permissions"},
 		{"ctrl+b", "hide or show the rail"}, {"ctrl+t", "hide or show the thinking"},
-		{"ctrl+o", "unfold or fold the output of the tools"}, {"?", "every key"},
+		{"ctrl+o", "unfold or fold the output of the tools"},
+		{"alt+t", "unfold or fold the tasks in the rail"}, {"?", "every key"},
 	},
 	cmdSessions: "sessions", cmdSessionsNote: "another saved session of this project",
 	sessionsTitle: "sessions", sessionsHeading: "SESSIONS", sessionOpen: "open",
