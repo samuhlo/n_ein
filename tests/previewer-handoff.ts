@@ -65,7 +65,7 @@ store.rate(quiet.id, "investigar", "no sé si pasa en Linux");
 const second = store.startRun({ sessionId: session.id, baseSha: "base", headSha: head, model: "m/x", thinking: "high" });
 store.finishRun(second.id, {
   status: "done",
-  findings: [{ ...sample("Sigue, dicho de otra forma", probe), thread: kept.thread }],
+  findings: [{ ...sample("Sigue, dicho de otra forma", probe), thread: kept.thread, security: true, preexisting: true }],
   checks: [{ thread: fixed.thread, outcome: "resolved", note: "ya no pasa", probe: null }],
 });
 store.close();
@@ -77,6 +77,9 @@ assert.match(brief, /The user selected 2 findings/);
 assert.deepEqual([...brief.matchAll(/^## \d+\. (.+)$/gm)].map((match) => match[1]), ["Sigue, dicho de otra forma", "Callado"], "solo lo seleccionado y sin resolver, en orden");
 assert.doesNotMatch(brief, /No elegido|Arreglado/);
 assert.match(brief, /Add no other tasks/);
+assert.match(brief, /## 1\. Sigue, dicho de otra forma\n\nStatus: still present in the latest review · bug · high · security · already present before this branch · reviewed at/, "el agente sabe que es de seguridad y que no lo introdujo la rama");
+assert.match(brief, /## 2\. Callado\n\nStatus: [^\n]* · bug · high · reviewed at/, "un hallazgo corriente no lleva marcas");
+assert.match(brief, /security finding[^\n]*regression test/i, "un arreglo de seguridad deja su prueba");
 assert.match(brief, /## 2\. Callado\n\nStatus: NOT checked by the latest review: reproduce it before changing any code/, "lo no comprobado se avisa");
 assert.match(brief, /User's rating: investigar \(no sé si pasa en Linux\)/);
 assert.match(brief, /Probe: `bash \.previewer-probes\/a\.sh` defect reproduced \(exit 1\)/);

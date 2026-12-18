@@ -18,6 +18,8 @@ export type ProposedFinding = {
   citations: string[];
   probe: ProbeSpec | null;
   verification: string;
+  security: boolean;
+  preexisting: boolean;
   /** Clave (`P1`…) del hallazgo de la revisión anterior que sigue presente. */
   previous: string | null;
 };
@@ -68,7 +70,9 @@ function proposed(value: unknown, index: number): ProposedFinding | string {
   const probe = probeSpec(value.probe);
   return {
     kind: value.kind, severity: value.severity, title, plain, condition, consequence, citations, probe,
-    verification: text(value.verification), previous: text(value.previous) || null,
+    // Solo un `true` explícito marca: una marca dudosa no convierte un aviso corriente en uno de seguridad.
+    verification: text(value.verification), security: value.security === true, preexisting: value.preexisting === true,
+    previous: text(value.previous) || null,
   };
 }
 

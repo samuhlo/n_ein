@@ -67,4 +67,8 @@ export type Finding = {
   probe: Probe | null;
   /** Lo que falta comprobar; vacío si la sonda lo demuestra. */
   verification: string;
+  /** Una vulnerabilidad: alguien puede leer, cambiar o ejecutar lo que no debería. Ausente es que no. */
+  security?: boolean;
+  /** Ya estaba en la base: el cambio toca ese código, pero no lo introdujo ni lo empeoró. */
+  preexisting?: boolean;
 };

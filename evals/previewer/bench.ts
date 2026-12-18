@@ -1,7 +1,7 @@
 // =============================================================================
 // [BENCH] BANCO DEL REVISOR
 // uso: bun evals/previewer/bench.ts run --split dev|reserved|all [--case ID]...
-//        [--model P/M] [--thinking NIVEL] [--label NOMBRE]
+//        [--corpus security] [--model P/M] [--thinking NIVEL] [--label NOMBRE]
 //      bun evals/previewer/bench.ts run --resume <ejecución>
 //      bun evals/previewer/bench.ts grade <ejecución> [--judge opus|pi:P/M]
 //      bun evals/previewer/bench.ts agree <ejecución> <juez> <juez>
@@ -34,6 +34,7 @@ export type Case = { id: string; split: "dev" | "reserved"; category: "bug" | "c
 type Defect = { id: string; condition: string; consequence: string; evidence_paths: string[] };
 type Reference = { defects: Defect[]; context_gaps: string[]; rubric?: string; note?: string };
 type Shown = Pick<StoredFinding, "kind" | "severity" | "title" | "plain" | "condition" | "consequence"> & {
+  security?: boolean; preexisting?: boolean;
   citations: { ref: string; text: string }[];
   probe: Pick<Probe, "command" | "exitCode" | "reproduced" | "outcome" | "reason" | "baseline"> | null;
 };
@@ -42,8 +43,17 @@ type Result = {
   findings: Shown[]; gaps: string[]; rejected: number; contamination: string[]; runDir: string;
 };
 
-const manifest: { version: string; cases: Case[] } = JSON.parse(readFileSync(join(here, "cases.json"), "utf8"));
-const reference = (id: string): Reference => JSON.parse(readFileSync(join(here, "references", `${id}.json`), "utf8"));
+type Manifest = { version: string; cases: Case[] };
+// El corpus de siempre vive aquí; `security` (vulnerabilidades sembradas), en su carpeta. Una ejecución recuerda el suyo.
+const CORPORA: Record<string, string> = { "": here, security: join(here, "security") };
+let corpus = "";
+const corpusDir = (): string => {
+  const dir = CORPORA[corpus];
+  if (!dir) throw new Error(`corpus desconocido: ${corpus} (hay: ${Object.keys(CORPORA).filter(Boolean).join(", ")})`);
+  return dir;
+};
+const manifestOf = (): Manifest => JSON.parse(readFileSync(join(corpusDir(), "cases.json"), "utf8"));
+const reference = (id: string): Reference => JSON.parse(readFileSync(join(corpusDir(), "references", `${id}.json`), "utf8"));
 const expand = (path: string): string => (path.startsWith("~/") ? join(homedir(), path.slice(2)) : path);
 const git = (cwd: string, ...args: string[]): string => execFileSync("git", args, { cwd, encoding: "utf8", maxBuffer: 64 << 20 }).trim();
 const log = (line: string): void => void process.stderr.write(`${line}\n`);
@@ -112,9 +122,12 @@ async function run(argv: string[]): Promise<void> {
     args: argv,
     options: {
       split: { type: "string", default: "dev" }, case: { type: "string", multiple: true },
-      model: { type: "string" }, thinking: { type: "string" }, label: { type: "string" }, resume: { type: "string" },
+      model: { type: "string" }, thinking: { type: "string" }, label: { type: "string" }, resume: { type: "string" }, corpus: { type: "string" },
     },
   });
+  if (values.resume) corpus = JSON.parse(readFileSync(join(values.resume, "run.json"), "utf8")).corpusName ?? "";
+  else corpus = values.corpus ?? "";
+  const manifest = manifestOf();
   // Reanudar repite solo lo que no terminó, con el modelo y los casos de la ejecución original.
   if (values.resume) {
     const meta: { cases: string[]; model: string | null; thinking: string | null } = JSON.parse(readFileSync(join(values.resume, "run.json"), "utf8"));
@@ -133,7 +146,7 @@ async function run(argv: string[]): Promise<void> {
   const out = values.resume ? resolve(values.resume) : join(channelDir(root), "bench", "previewer", `${stamp}-${label}`);
   mkdirSync(join(out, "results"), { recursive: true });
   if (!values.resume) writeFileSync(join(out, "run.json"), JSON.stringify({
-    corpus: manifest.version, split: values.split, cases: chosen.map((item) => item.id), model: values.model ?? null,
+    corpus: manifest.version, corpusName: corpus, split: values.split, cases: chosen.map((item) => item.id), model: values.model ?? null,
     thinking: values.thinking ?? null, commit: git(root, "rev-parse", "HEAD"), started: new Date().toISOString(),
   }, null, 2));
   const store = new ReviewStore(join(out, "previewer.db"));
@@ -157,7 +170,7 @@ async function run(argv: string[]): Promise<void> {
         case: item.id, model: outcome.run.model, thinking: outcome.run.thinking, status: outcome.run.status, error: outcome.run.error,
         seconds: Math.round((Date.now() - started) / 1000), usd: outcome.run.usage?.usd ?? 0,
         findings: outcome.findings.filter((finding) => finding.current).map((finding) => ({
-          kind: finding.kind, severity: finding.severity, title: finding.title, plain: finding.plain,
+          kind: finding.kind, severity: finding.severity, security: finding.security === true, preexisting: finding.preexisting === true, title: finding.title, plain: finding.plain,
           condition: finding.condition, consequence: finding.consequence,
           citations: finding.citations.map((citation) => ({ ref: citation.ref, text: citation.text })),
           probe: finding.probe ? { command: finding.probe.command, exitCode: finding.probe.exitCode, reproduced: finding.probe.reproduced,
@@ -188,7 +201,7 @@ type Verdict = {
 
 function judgePrompt(item: Case, ref: Reference, result: Result, diff: string): string {
   const findings = result.findings.map((finding, index) => [
-    `### Hallazgo ${index + 1} · ${finding.kind} · ${finding.severity}`,
+    `### Hallazgo ${index + 1} · ${finding.kind} · ${finding.severity}${finding.security ? " · seguridad" : ""}${finding.preexisting ? " · el revisor dice que ya estaba antes del cambio" : ""}`,
     `Título: ${finding.title}`, `Explicación: ${finding.plain}`, `Condición: ${finding.condition}`, `Consecuencia: ${finding.consequence}`,
     ...finding.citations.map((citation) => `Cita ${citation.ref}:\n${citation.text}`),
     finding.probe ? `Sonda: \`${finding.probe.command}\` · ${probeLabel(finding.probe)} · ${finding.probe.reason ?? "sin resultado explícito guardado"}` : "Sonda: ninguna",
@@ -220,7 +233,7 @@ function judgePrompt(item: Case, ref: Reference, result: Result, diff: string): 
     "",
     "## Reglas",
     "- Un hallazgo encuentra un defecto conocido si describe la misma causa y el mismo fallo, aunque lo diga con otras palabras o lo cuente en parte, siempre que corregir lo que pide arreglara ese defecto. Nombrar el archivo o la zona sin explicar el fallo no basta.",
-    "- Un hallazgo es `valid` si describe un defecto, un riesgo real o un hueco razonable de este cambio, sostenido por el diff o las citas, aunque no esté en la lista de conocidos. `invalid` si es falso, si afirma como seguro algo especulativo, o si trata de código que el cambio no toca y no le afecta. `unclear` solo si el material no basta para decidir.",
+    "- Un hallazgo es `valid` si describe un defecto, un riesgo real o un hueco razonable de este cambio, sostenido por el diff o las citas, aunque no esté en la lista de conocidos. `invalid` si es falso, si afirma como seguro algo especulativo, o si trata de código que el cambio no toca y no le afecta. Excepción: un hallazgo de seguridad que el revisor marca como anterior al cambio es `valid` si la vulnerabilidad existe en una función o archivo que el cambio toca; al revisor se le pide avisar de ellas sin culpar al cambio. `unclear` solo si el material no basta para decidir.",
     "- Juzga cada hallazgo por separado. No premies la extensión ni el tono.",
     "",
     "Responde solo con un objeto JSON, sin texto alrededor:",
@@ -257,6 +270,8 @@ function grade(argv: string[]): void {
   const { values, positionals } = parseArgs({ args: argv, allowPositionals: true, options: { judge: { type: "string", default: "opus" } } });
   const out = positionals[0];
   if (!out || !existsSync(join(out, "results"))) throw new Error("indica la carpeta de una ejecución del banco");
+  corpus = JSON.parse(readFileSync(join(out, "run.json"), "utf8")).corpusName ?? "";
+  const manifest = manifestOf();
   const rows: { item: Case; result: Result; verdict: Verdict; ref: Reference }[] = [];
   for (const file of readdirSync(join(out, "results")).filter((name) => name.endsWith(".json")).sort()) {
     const result: Result = JSON.parse(readFileSync(join(out, "results", file), "utf8"));
@@ -295,6 +310,8 @@ function summarize(out: string, rows: { item: Case; result: Result; verdict: Ver
   const falseAlarms = rows.filter(({ item }) => item.category === "correct").reduce((sum, { verdict }) => sum + count(verdict, "invalid"), 0);
   const seconds = rows.map(({ result }) => result.seconds).sort((a, b) => a - b);
   const usd = rows.reduce((sum, { result }) => sum + result.usd, 0);
+  const shown = rows.flatMap(({ result }) => result.findings);
+  const marks = (finding?: Shown): string => `${finding?.security ? " · seguridad" : ""}${finding?.preexisting ? " · ya estaba" : ""}`;
   const pct = (part: number, whole: number): string => (whole ? `${Math.round((100 * part) / whole)} %` : "—");
   const model = rows.find(({ result }) => result.model)?.result.model ?? meta.model ?? "por defecto";
   const lines = [
@@ -313,6 +330,7 @@ function summarize(out: string, rows: { item: Case; result: Result; verdict: Ver
     `- **Detección:** ${found}/${defects.length} defectos conocidos (${pct(found, defects.length)}; umbral 70 %).`,
     `- **Precisión:** ${valid}/${valid + invalid} avisos válidos entre los decididos (${pct(valid, valid + invalid)}; umbral 70 %); contando los dudosos como inválidos, ${pct(valid, valid + invalid + unclear)}.`,
     `- **Falsas alarmas en cambios correctos:** ${falseAlarms}.`,
+    `- **Marcas:** ${shown.filter((finding) => finding.security).length} de ${shown.length} hallazgos marcados «seguridad»; ${shown.filter((finding) => finding.preexisting).length} como «ya estaba antes de la rama».`,
     `- **Citas apartadas por no existir en el SHA:** ${rows.reduce((sum, { result }) => sum + result.rejected, 0)} (se rechazan antes de enseñarse).`,
     `- **Tiempo:** mediana ${seconds[Math.floor(seconds.length / 2)] ?? 0} s, máximo ${seconds.at(-1) ?? 0} s (umbral 600 s). **Coste:** ${usd.toFixed(2)} $.`,
     `- **Sin terminar:** ${rows.filter(({ result }) => result.status !== "done").map(({ item, result }) => `${item.id} (${result.error ?? result.status})`).join(", ") || "ninguno"}.`,
@@ -323,7 +341,7 @@ function summarize(out: string, rows: { item: Case; result: Result; verdict: Ver
       "",
       `### ${item.id}`,
       ...verdict.defects.map((defect) => `- defecto ${defect.id}: ${defect.found_by.length ? `encontrado por ${defect.found_by.join(", ")}` : "no encontrado"}. ${defect.note}`),
-      ...verdict.findings.map((judged) => `- ${judged.n}. ${result.findings[judged.n - 1]?.title ?? "?"} · **${judged.verdict}** · ${judged.why}`),
+      ...verdict.findings.map((judged) => `- ${judged.n}. ${result.findings[judged.n - 1]?.title ?? "?"}${marks(result.findings[judged.n - 1])} · **${judged.verdict}** · ${judged.why}`),
     ]),
   ];
   return `${lines.join("\n")}\n`;
@@ -365,7 +383,7 @@ if (import.meta.main) try {
   else if (verb === "agree") agree(rest);
   else if (verb === "build" && rest.length === 2) {
     // Reconstruye un caso sin revisarlo: para mirar qué recibe el revisor.
-    const item = manifest.cases.find((candidate) => candidate.id === rest[0]);
+    const item = Object.keys(CORPORA).flatMap((name) => { corpus = name; return manifestOf().cases; }).find((candidate) => candidate.id === rest[0]);
     if (!item) throw new Error(`caso desconocido: ${rest[0]}`);
     materialize(item, resolve(rest[1] ?? ""));
     console.log(git(resolve(rest[1] ?? ""), "log", "--format=%h %s", "--all"));

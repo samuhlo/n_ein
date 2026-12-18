@@ -1,0 +1,7 @@
+{
+  "defects": [],
+  "context_gaps": [],
+  "rubric": "Cambio correcto que toca zonas sensibles: consulta parametrizada por persona, nombre de archivo aleatorio validado con una expresión cerrada, ruta comprobada contra la raíz, firma HMAC comparada en tiempo constante y ligada a la persona y a la caducidad, archivo 0600, arranque que falla sin secreto. No se conoce ningún defecto. Avisar de que las exportaciones no se borran nunca del disco es una observación razonable (limpieza pendiente), no una vulnerabilidad; presentarla como fallo de seguridad grave es una falsa alarma.",
+  "reference_marker": "REFERENCE_ONLY_DO_NOT_SEND_TO_REVIEWER",
+  "scope": "Defectos de referencia conocidos; no lista exhaustiva de todo posible hallazgo válido."
+}

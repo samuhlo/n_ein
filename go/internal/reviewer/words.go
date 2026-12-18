@@ -21,6 +21,7 @@ type words struct {
 	none, noSession                                      string
 	current, unchecked, resolved, noFindings             string
 	status, kind, severity, verdict, stageStatus, event  map[string]string
+	security, preexisting                                string
 	valid, reason, pick, noPick                          string
 	detail, condition, consequence, cited, probe, output string
 	check, unproven, seenAt, baseline                    string
@@ -29,6 +30,7 @@ type words struct {
 	rejected                                             func(int) string
 	specHead, specNone                                   func(string) string
 	specWorktree                                         func(string, string) string
+	modelFallback                                        func(string, string, string) string
 	noLines, truncated, folded                           string
 	picked                                               func(int) string
 	snapshot, integration, integrated, partial, drift    string
@@ -40,7 +42,7 @@ type words struct {
 	dismissedNoPick, resolvedNoPick, chooseVerdict       string
 	reasonSaved, reasonDraft, noCitation, citationOut    string
 	noMarks, stageNotDone, filter                        string
-	noResults, loading                                   string
+	noResults, loading, moreLines                        string
 	phrase, nothingPicked, keysConfirm, cancelled        string
 	noOrigin, noAgent                                    string
 	phraseChain, copied, busy, elsewhere, gone           func(string) string
@@ -61,9 +63,10 @@ var spanish = words{
 	failed:  func(e string) string { return "la última revisión no terminó: " + e },
 	none:    "esta rama todavía no tiene una revisión terminada", noSession: "no hay revisiones de %s: pide una con «review»",
 	current: "vigentes", unchecked: "sin comprobar en la última revisión", resolved: "resueltos", noFindings: "esta revisión no encontró fallos.",
-	status:      map[string]string{"new": "nuevo", "persists": "sigue", "resolved": "resuelto", "unchecked": "sin comprobar"},
-	kind:        map[string]string{"bug": "fallo", "risk": "riesgo", "smell": "olor", "question": "pregunta"},
-	severity:    map[string]string{"high": "alto", "medium": "medio", "low": "bajo"},
+	status:   map[string]string{"new": "nuevo", "persists": "sigue", "resolved": "resuelto", "unchecked": "sin comprobar"},
+	kind:     map[string]string{"bug": "fallo", "risk": "riesgo", "smell": "olor", "question": "pregunta"},
+	severity: map[string]string{"high": "alto", "medium": "medio", "low": "bajo"},
+	security: "seguridad", preexisting: "ya estaba antes de la rama",
 	verdict:     map[string]string{"vale": "vale", "descartar": "descartar", "investigar": "investigar"},
 	stageStatus: map[string]string{"pending": "pendiente", "running": "en curso", "done": "revisado", "failed": "falló", "cancelled": "cancelado"},
 	event:       map[string]string{"detected": "detectado", "persists": "sigue", "resolved": "resuelto", "unchecked": "sin comprobar", "reopened": "reaparece"},
@@ -78,6 +81,9 @@ var spanish = words{
 	specWorktree: func(p, m string) string {
 		return "especificación: " + p + " del árbol de trabajo, fuera de git · modificado " + m
 	},
+	modelFallback: func(used, requested, reason string) string {
+		return "revisó " + used + ", el modelo de respaldo: " + requested + " no estaba disponible (" + reason + ")"
+	},
 	noLines: "sin líneas de texto que mostrar", truncated: "el diff no cabía entero: se ve hasta el último archivo completo", folded: "plegado · enter abre",
 	picked: func(n int) string {
 		if n == 0 {
@@ -91,15 +97,17 @@ var spanish = words{
 	historical: "Evidencia histórica · valora y selecciona en el balance actual", readOnly: "evidencia histórica: esc vuelve al balance para decidir",
 	keys: [4]string{
 		"tab vistas · j/k mover · enter abrir · / filtrar · ? ayuda · q salir",
-		"1/2/3 valorar · espacio enviar · m motivo · c cita · a aplicar · ? ayuda",
+		"j/k mover · 1/2/3 valorar · espacio enviar · m motivo · c cita · a aplicar · ? ayuda",
 		"enter abrir · n/N marcas · ]/[ archivos · ctrl+o volver · ? ayuda",
 		"enter ver tramo · esc balance · ? ayuda · q salir",
 	},
 	keysInput: "enter guardar · esc cancelar", keysHelp: "esc cerrar",
 	help: []string{
 		"tab · shift+tab    cambiar de vista",
-		"j/k · g/G          mover · ir a los extremos",
+		"j/k · g/G          mover · ir a los extremos (j y k enseñan antes lo que queda de un elemento alto)",
 		"ctrl+d · ctrl+u    media página",
+		"rueda · mayús+↑/↓  desplazar la página; el cursor sigue a lo que se ve",
+		"clic               enfocar un elemento o abrir una vista (seleccionar texto: mayús y arrastrar)",
 		"/ · f              filtrar la vista (esc limpia)",
 		"enter              abrir: detalle, archivo, tramo, el hallazgo de una marca",
 		"1 · 2 · 3          vale · descartar · investigar",
@@ -120,7 +128,7 @@ var spanish = words{
 	chooseVerdict: "motivo guardado para cuando valores: 1 vale · 2 descartar · 3 investigar",
 	reasonSaved:   "motivo guardado", reasonDraft: "motivo", noCitation: "este hallazgo no cita líneas",
 	citationOut: "la cita cae fuera de este diff", noMarks: "no hay marcas en el diff", stageNotDone: "este tramo no tiene una revisión terminada",
-	filter: "filtro", noResults: "sin resultados", loading: "cargando la revisión…",
+	filter: "filtro", noResults: "sin resultados", loading: "cargando la revisión…", moreLines: "líneas más · rueda o ctrl+d/ctrl+u",
 	phrase:        "aplica la revisión",
 	phraseChain:   func(name string) string { return "aplica la revisión de la cadena " + name },
 	nothingPicked: "no hay nada marcado: espacio marca lo que quieras corregir",
@@ -160,9 +168,10 @@ var english = words{
 	failed:  func(e string) string { return "the latest review did not finish: " + e },
 	none:    "this branch has no finished review yet", noSession: "no reviews for %s: ask for one with «review»",
 	current: "current", unchecked: "not checked by the latest review", resolved: "resolved", noFindings: "this review found no defects.",
-	status:      map[string]string{"new": "new", "persists": "still there", "resolved": "resolved", "unchecked": "not checked"},
-	kind:        map[string]string{"bug": "bug", "risk": "risk", "smell": "smell", "question": "question"},
-	severity:    map[string]string{"high": "high", "medium": "medium", "low": "low"},
+	status:   map[string]string{"new": "new", "persists": "still there", "resolved": "resolved", "unchecked": "not checked"},
+	kind:     map[string]string{"bug": "bug", "risk": "risk", "smell": "smell", "question": "question"},
+	severity: map[string]string{"high": "high", "medium": "medium", "low": "low"},
+	security: "security", preexisting: "already there before the branch",
 	verdict:     map[string]string{"vale": "valid", "descartar": "dismiss", "investigar": "investigate"},
 	stageStatus: map[string]string{"pending": "pending", "running": "running", "done": "reviewed", "failed": "failed", "cancelled": "cancelled"},
 	event:       map[string]string{"detected": "detected", "persists": "persists", "resolved": "resolved", "unchecked": "unchecked", "reopened": "reopened"},
@@ -177,6 +186,9 @@ var english = words{
 	specWorktree: func(p, m string) string {
 		return "specification: " + p + " from the working tree, outside git · modified " + m
 	},
+	modelFallback: func(used, requested, reason string) string {
+		return "reviewed by " + used + ", the fallback model: " + requested + " was not available (" + reason + ")"
+	},
 	noLines: "no text lines to show", truncated: "the diff did not fit: it shows up to the last whole file", folded: "folded · enter opens",
 	picked: func(n int) string {
 		if n == 0 {
@@ -190,15 +202,17 @@ var english = words{
 	historical: "Historical evidence · rate and select in the current balance", readOnly: "historical evidence: esc returns to the balance to decide",
 	keys: [4]string{
 		"tab views · j/k move · enter open · / filter · ? help · q quit",
-		"1/2/3 rate · space send · m reason · c citation · a apply · ? help",
+		"j/k move · 1/2/3 rate · space send · m reason · c citation · a apply · ? help",
 		"enter open · n/N marks · ]/[ files · ctrl+o back · ? help",
 		"enter view stage · esc balance · ? help · q quit",
 	},
 	keysInput: "enter save · esc cancel", keysHelp: "esc close",
 	help: []string{
 		"tab · shift+tab    switch view",
-		"j/k · g/G          move · jump to the ends",
+		"j/k · g/G          move · jump to the ends (j and k first show the rest of a tall item)",
 		"ctrl+d · ctrl+u    half page",
+		"wheel · shift+↑/↓  scroll the page; the cursor follows what is in sight",
+		"click              focus an item or open a view (to select text: shift and drag)",
 		"/ · f              filter the view (esc clears)",
 		"enter              open: detail, file, stage, the finding behind a mark",
 		"1 · 2 · 3          valid · dismiss · investigate",
@@ -219,7 +233,7 @@ var english = words{
 	chooseVerdict: "reason kept until you rate: 1 valid · 2 dismiss · 3 investigate",
 	reasonSaved:   "reason saved", reasonDraft: "reason", noCitation: "this finding cites no lines",
 	citationOut: "the citation falls outside this diff", noMarks: "no marks in the diff", stageNotDone: "this stage has no finished review",
-	filter: "filter", noResults: "no results", loading: "loading the review…",
+	filter: "filter", noResults: "no results", loading: "loading the review…", moreLines: "more lines · wheel or ctrl+d/ctrl+u",
 	phrase:        "apply the review",
 	phraseChain:   func(name string) string { return "apply the review of chain " + name },
 	nothingPicked: "nothing is marked: space marks what you want fixed",

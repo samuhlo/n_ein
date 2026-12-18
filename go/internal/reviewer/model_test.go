@@ -164,6 +164,8 @@ func keyOf(name string) tea.KeyPressMsg {
 		return tea.KeyPressMsg{Code: tea.KeyEscape}
 	case "tab":
 		return tea.KeyPressMsg{Code: tea.KeyTab}
+	case "shift+tab":
+		return tea.KeyPressMsg{Code: tea.KeyTab, Mod: tea.ModShift}
 	case "backspace":
 		return tea.KeyPressMsg{Code: tea.KeyBackspace}
 	case "space":
@@ -253,6 +255,80 @@ func TestModelTextCannotDriveTheTerminal(t *testing.T) {
 	}
 	if view.Findings[0].Title != "Corta nombres" {
 		t.Fatalf("título limpio: %q", view.Findings[0].Title)
+	}
+}
+
+func TestASecurityFindingSaysSoAndWhetherTheBranchBroughtIt(t *testing.T) {
+	view := sampleView()
+	view.Findings[0].Security = true
+	m, _ := open(t, view)
+	shown := screen(m)
+	if !strings.Contains(shown, "01 · alto · seguridad · fallo · nuevo · sonda: fallo reproducido") || !strings.Contains(shown, "vigentes · 1 · seguridad 1") {
+		t.Fatalf("el hallazgo y su grupo dicen que es de seguridad:\n%s", shown)
+	}
+	if strings.Contains(shown, "ya estaba") {
+		t.Fatalf("lo que trae la rama no lleva la marca de anterior:\n%s", shown)
+	}
+	view.Findings[0].Preexisting = true
+	m, _ = open(t, view)
+	if shown = screen(m); !strings.Contains(shown, "01 · alto · seguridad · fallo · ya estaba antes de la rama · nuevo") {
+		t.Fatalf("una vulnerabilidad heredada se distingue de las de la rama:\n%s", shown)
+	}
+	if printed := Printed(view, 120); !strings.Contains(printed, "seguridad · fallo · ya estaba antes de la rama") {
+		t.Fatalf("también en la pasada sin TUI:\n%s", printed)
+	}
+	// El filtro encuentra los de seguridad por su marca.
+	m = typeText(press(m, "/"), "seguridad")
+	if shown = screen(press(m, "enter")); !strings.Contains(shown, "Corta nombres largos") || strings.Contains(shown, "sin comprobar en la última revisión") {
+		t.Fatalf("filtrar por «seguridad» deja solo esos hallazgos:\n%s", shown)
+	}
+	// Sin ninguno, ni el grupo ni las tarjetas lo nombran.
+	m, _ = open(t, sampleView())
+	if shown = screen(m); strings.Contains(shown, "seguridad") {
+		t.Fatalf("una revisión sin hallazgos de seguridad no los menciona:\n%s", shown)
+	}
+	english := sampleView()
+	english.Lang, english.Findings[0].Security, english.Findings[0].Preexisting = "en", true, true
+	m, _ = open(t, english)
+	if shown = screen(m); !strings.Contains(shown, "security · bug · already there before the branch") {
+		t.Fatalf("en inglés con sus palabras:\n%s", shown)
+	}
+}
+
+func TestHeaderNamesTheModelThatReviewedAndAFallback(t *testing.T) {
+	view := sampleView()
+	view.Run.Model, view.Run.Thinking = "claude-bridge/claude-fable-5-2", "high"
+	m, _ := open(t, view)
+	shown := screen(m)
+	if !strings.Contains(shown, "base aaaaaaa · claude-fable-5-2 high · 2 revisiones") || strings.Contains(shown, "respaldo") {
+		t.Fatalf("la cabecera nombra el modelo que revisó:\n%s", shown)
+	}
+	view.Run.Model = "openai-codex/gpt-6.2-sol"
+	view.Run.Fallback = &Fallback{Requested: "claude-bridge/claude-fable-5-2", Reason: "el puente de Claude no está instalado"}
+	m, _ = open(t, view)
+	want := "revisó gpt-6.2-sol, el modelo de respaldo: claude-bridge/claude-fable-5-2 no estaba disponible (el puente de Claude no está instalado)"
+	joined := func(text string) string { return strings.Join(strings.Fields(text), " ") }
+	if shown = screen(m); !strings.Contains(shown, "gpt-6.2-sol high") || !strings.Contains(joined(shown), want) {
+		t.Fatalf("la cabecera dice que revisó el respaldo y por qué, sin cortarlo:\n%s", shown)
+	}
+	if printed := Printed(view, 80); !strings.Contains(joined(printed), want) {
+		t.Fatalf("también en la pasada sin TUI:\n%s", printed)
+	}
+	// Las líneas de más no descolocan lo que el clic busca en la cabecera.
+	rows := strings.Split(screen(m), "\n")
+	for y, row := range rows {
+		if x := strings.Index(row, "cambios 2"); x >= 0 {
+			next, _ := m.Update(tea.MouseClickMsg{Button: tea.MouseLeft, X: len([]rune(row[:x])) + 1, Y: y})
+			if next.(Model).tab != tabChanges {
+				t.Fatal("el clic sigue encontrando la tira de vistas")
+			}
+		}
+	}
+	// Una revisión anterior a este campo no inventa un modelo.
+	view.Run.Model, view.Run.Thinking, view.Run.Fallback = "", "", nil
+	m, _ = open(t, view)
+	if shown = screen(m); !strings.Contains(shown, "base aaaaaaa · 2 revisiones") {
+		t.Fatalf("sin modelo guardado la cabecera queda como antes:\n%s", shown)
 	}
 }
 

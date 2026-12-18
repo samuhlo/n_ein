@@ -1,7 +1,7 @@
 package tui
 
 // =============================================================================
-// [UI] PANEL DE MODELOS — /modelo
+// [UI] PANEL DE MODELOS — /modelos
 // Una tabla de usos con su modelo y su esfuerzo, como /nein:models en Pi: la
 // conversación en curso, el principal, cada clase de encargo y el esfuerzo de
 // Claude. enter abre el catálogo, que se estrecha escribiendo. Nada se aplica
