@@ -256,6 +256,7 @@ var spanish = words{
 		}},
 		{"conversación", [][2]string{
 			{"rueda · mayús+↑ ↓", "desplaza tres líneas"},
+			{"arrastrar con el ratón", "copia lo elegido al soltar"},
 			{"re pág · av pág · inicio · fin", "media pantalla, principio y final"},
 			{"ctrl+↑ · ctrl+↓", "encargo anterior y siguiente"},
 			{"ctrl+f", "busca en la conversación"},
@@ -442,6 +443,7 @@ var english = words{
 		}},
 		{"conversation", [][2]string{
 			{"wheel · shift+↑ ↓", "scrolls three lines"},
+			{"drag with the mouse", "copies the selection on release"},
 			{"pgup · pgdn · home · end", "half a screen, start and end"},
 			{"ctrl+↑ · ctrl+↓", "previous and next request"},
 			{"ctrl+f", "searches the conversation"},

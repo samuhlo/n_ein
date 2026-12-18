@@ -1,0 +1,36 @@
+# Copiar con el ratón y carril desplegable en `nein tui`
+
+Estado: activo · Rama: feat/tui-seleccion · Tests: `go test ./internal/tui` y `./scripts/check.sh`
+Autorización: implementación de los tres pedidos, cadena #52 a #55 puesta al día con main y una quinta PR encima (Samu, 18 de diciembre, por el selector: «Selección propia» y «Cadena al día y quinta PR»). Sin fusionar ni publicar versión.
+Objetivo: que se pueda copiar texto de la sesión propia arrastrando con el ratón, y que las tareas del carril se desplieguen enteras y el carril se desplace por su cuenta.
+Siguiente: T2.
+
+## Pedidos
+
+- **P1** · «no puedo copiar nada de nuestra tui propia» → la interfaz pide el ratón (rueda y clic) y Herdr deja entonces de seleccionar. Entrada: `MouseClickMsg`, `MouseMotionMsg` y `MouseReleaseMsg` en `Update`; consumidores: `click` (recibos y ficheros, que pasa a actuar al soltar sin arrastre), `screen` (marca lo elegido), `yank` (copia y lo dice). Prueba: arrastrar sobre dos líneas de la conversación copia ese texto tal como se ve, sin el carril ni el margen; un clic sin arrastre sigue abriendo un recibo; con `N_EIN_TUI_COPY=file` va al fichero.
+- **P2** · «hacer un desplegable, a la version reducida que hay ahora para ver todas al hacer click o con una combinacion de teclas» → las tareas de `// 001 ENCARGO`. Entrada: clic en el bloque de tareas y `alt+t`; consumidores: `railRows`, ayuda, lista de acciones, guía. Prueba: plegado, una línea por tarea con «y N más»; desplegado, todas con su título entero en varias líneas; el clic y la tecla alternan.
+- **P3** · «que ese latera se pueda hacer scroll independiente de los otros ( por ejemplo, si al expandir las tareas son muchas, no que sea un estandar que tenga que hacer scroll para ver las cosas )» → la rueda con el puntero sobre el carril lo desplaza a él y no a la conversación. Entrada: `MouseWheelMsg` con su columna. Prueba: con el carril más alto que la pantalla, la rueda sobre él enseña lo de abajo y la conversación no se mueve; sobre la conversación, al revés; si el carril cabe entero, la rueda sigue moviendo la conversación.
+
+Lo que comparte código y debe seguir igual: clic en un recibo y en un fichero del carril, rueda en la conversación, en cambios y en modelos, ventana de ficheros que sigue al elegido, y el carril plegado tal como estaba cuando todo cabe.
+
+## Decisiones
+
+- **Selección propia, no soltar el ratón.** Elegida por Samu. Soltar el ratón a Herdr arrastraría el carril en una selección de varias líneas y dejaría sin rueda ni clic.
+- **Se copia lo que se ve.** Líneas visuales, con los saltos del ancho de la conversación, como una selección de terminal. La barra de un bloque de código (`│ `) no se copia: lo que se quiere es el código. Para el texto original sigue `tab y`.
+- **El clic actúa al soltar.** Pulsar empieza una posible selección; soltar en la misma celda es un clic.
+- **`alt+t`** para las tareas: libre en el editor y junto a `alt+k` y `alt+p`.
+- **El carril solo se queda la rueda si no cabe.** Si cabe entero, no hay nada que desplazar y la rueda sigue siendo de la conversación.
+- Fuera: seleccionar texto del carril, del pie o de una pregunta; doble clic para una palabra; teclas para desplazar el carril.
+
+## Tareas
+
+- [x] T0 · Cadena al día — main (0.12.0-alpha.1) fusionado en las cuatro ramas (`4d97deb`, `cb16225`, `986851e`, `f3924b4`) y subido; `./scripts/check.sh`: «checks locales: OK» sobre `f3924b4`. `alt+p` pasa a `sessionKey`, el aviso del borrador dice `ctrl+p` y la ayuda recoge las teclas de la 0.12.
+- [x] T1 · Copiar arrastrando — `go test ./internal/tui -run 'Dragging|AClickWithout|Selecting'`: varias líneas y un tramo de una, hacia delante y hacia atrás, marca en vídeo inverso hasta la tecla siguiente, clic sin arrastre intacto, nunca el carril, con la conversación desplazada y arrastrando por encima, en una vista, en una sesión caída y al fichero.
+- [ ] T2 · Carril con rueda propia — la rueda sobre el carril lo desplaza cuando no cabe. Pedidos: P3. Blocked by: T0.
+- [ ] T3 · Tareas desplegables — clic o `alt+t` enseñan todas las tareas con su título entero. Pedidos: P2. Blocked by: T2.
+- [ ] T4 · Cierre — guía, ayuda, decisiones, `./scripts/check.sh` y PR sobre #55. Pedidos: P1, P2, P3. Blocked by: T1, T3.
+
+## Registro
+
+- 18 de diciembre, petición: «Me he dado cuenta, que no puedo copiar nada de nuestra tui propia. Luego en la parte del encargo, en las tareas / tramos, tambien veo que se podria mejorar, que nos se si se puede en la terminal, hacer un desplegable, a la version reducida que hay ahora para ver todas al hacer click o con una combinacion de teclas. Tambien que ese latera se pueda hacer scroll independiente de los otros ( por ejemplo, si al expandir las tareas son muchas, no que sea un estandar que tenga que hacer scroll para ver las cosas ).»
+- La 0.12.0-alpha.1 llegó a main con la cadena abierta y también tocó la interfaz: `alt+p`, `ctrl+p/n` para lo ya enviado, flechas que desplazan al borde y `tab` que pliega una pregunta. `tab` no choca: con una pregunta abierta la pliega, sin ella lleva el foco a los bloques.

@@ -475,6 +475,21 @@ func (m Model) keys() string {
 	return strings.Join(append(parts, w.keysQuit), " · ")
 }
 
+// goneLines es lo que se añade a la conversación cuando Pi se cae: que se cayó y por qué.
+func (m Model) goneLines(total int) []string {
+	p := m.p
+	lines := []string{"", p.Fg(brand.Removed, "× "+m.w.gone)}
+	// De una causa larga se enseña cómo terminó y lo último que dejó dicho.
+	cause := m.wrapped(m.gone.Error(), total-2)
+	if len(cause) > causeLines {
+		cause = append([]string{cause[0], "…"}, cause[len(cause)-causeLines+2:]...)
+	}
+	for _, line := range cause {
+		lines = append(lines, "  "+p.Fg(brand.Muted, line))
+	}
+	return lines
+}
+
 // screen compone la pantalla entera, con tantas líneas como alto tiene la terminal.
 func (m Model) screen() string {
 	p, total := m.p, m.total()
@@ -512,15 +527,7 @@ func (m Model) screen() string {
 		}
 	}
 	if m.gone != nil {
-		body = append(append([]string{}, body...), "", p.Fg(brand.Removed, "× "+m.w.gone))
-		// De una causa larga se enseña cómo terminó y lo último que dejó dicho.
-		cause := m.wrapped(m.gone.Error(), total-2)
-		if len(cause) > causeLines {
-			cause = append([]string{cause[0], "…"}, cause[len(cause)-causeLines+2:]...)
-		}
-		for _, line := range cause {
-			body = append(body, "  "+p.Fg(brand.Muted, line))
-		}
+		body = append(append([]string{}, body...), m.goneLines(total)...)
 	}
 
 	// Una pregunta abierta ocupa el sitio de la entrada.
@@ -569,6 +576,7 @@ func (m Model) screen() string {
 	}
 	lines := []string{"  " + header, ""}
 	for offset, line := range window {
+		line = m.marked(line, top+offset)
 		switch {
 		case top+offset == marked:
 			// La línea con el foco lleva una sola banda: si traía la suya, como un encargo, la cede.

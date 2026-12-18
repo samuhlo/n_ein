@@ -231,6 +231,8 @@ type Model struct {
 	notify    func(text string) tea.Cmd
 	// copy lleva un texto al portapapeles de quien mira.
 	copy func(text string) tea.Cmd
+	// marking es lo que se está eligiendo con el ratón, o lo último elegido.
+	marking *marking
 	// help abre la vista de teclas, desplazada helpTop líneas, y picker es la lista filtrable
 	// abierta: la paleta de acciones o las sesiones.
 	help    bool
@@ -543,7 +545,11 @@ func (m Model) update(message tea.Msg) (Model, tea.Cmd) {
 		if msg.Button != tea.MouseLeft {
 			return m, nil
 		}
-		return m.click(msg.X, msg.Y)
+		return m.press(msg.X, msg.Y)
+	case tea.MouseMotionMsg:
+		return m.dragTo(msg.X, msg.Y)
+	case tea.MouseReleaseMsg:
+		return m.release(msg.X, msg.Y)
 	case tea.MouseWheelMsg:
 		switch msg.Button {
 		case tea.MouseWheelUp:
@@ -560,6 +566,8 @@ func (m Model) update(message tea.Msg) (Model, tea.Cmd) {
 		}
 		return m, nil
 	case tea.KeyPressMsg:
+		// Lo elegido con el ratón deja de marcarse en cuanto se vuelve al teclado.
+		m.marking = nil
 		next, cmd := m.key(msg)
 		return next.(Model), cmd
 	}

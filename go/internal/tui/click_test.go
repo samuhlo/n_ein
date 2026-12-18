@@ -21,8 +21,10 @@ func rowOf(h *harness, text string) (row, column int) {
 	return 0, 0
 }
 
+// click pulsa y suelta en la misma celda.
 func (h *harness) click(row, column int) {
 	h.send(tea.MouseClickMsg{X: column, Y: row, Button: tea.MouseLeft})
+	h.send(tea.MouseReleaseMsg{X: column, Y: row})
 }
 
 // Un clic en un recibo hace lo que enter con el foco en él: enseña su salida o abre su racha.
