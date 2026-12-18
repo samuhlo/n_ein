@@ -24,16 +24,21 @@ Cada fallo real se tomó de un `fix` del historial y del commit que introdujo la
 ## Uso
 
 ```sh
-bun evals/previewer/bench.ts run --split dev [--model openai-codex/gpt-6.1-sol] [--thinking high]
+bun evals/previewer/bench.ts run --split dev [--model openai-codex/gpt-6.2-sol] [--thinking high]   # sin --model, el de la clase de riesgo
 bun evals/previewer/bench.ts run --resume ~/.n_ein/dev/bench/previewer/<ejecución>   # repite lo que no terminó
 bun evals/previewer/bench.ts grade ~/.n_ein/dev/bench/previewer/<ejecución> [--judge pi:openai-codex/gpt-6-sol]
 bun evals/previewer/bench.ts agree ~/.n_ein/dev/bench/previewer/<ejecución> opus pi:openai-codex/gpt-6-sol
+bun evals/previewer/bench.ts run --corpus security --split dev   # las vulnerabilidades sembradas
 bun evals/previewer/bench.ts build plan-horario <carpeta>   # mirar un caso sin revisarlo
 ```
 
 Los casos reales se reconstruyen desde los repositorios locales de Ein, el Planificador y n_ein, en solo lectura (`git archive`).
 
 `grade` pide a Claude (`claude -p`, Opus por defecto, sin herramientas) que decida qué defectos conocidos encontró cada revisión y si cada hallazgo es válido, inválido o dudoso. El juez no sabe qué modelo revisó. Su veredicto se guarda y no se repite.
+
+## Corpus de seguridad
+
+`security/` es un corpus aparte (`sec-6-v2`): cinco cambios con vulnerabilidades sembradas y uno correcto que toca zonas sensibles. Cada caso trae sus tests en verde, para que el fallo no se delate solo. `bun evals/previewer/security/validate.ts` comprueba sin modelo que lo sembrado se puede explotar y que el caso limpio aguanta; `--corpus security` lo pasa por el banco. Primera medición en [su informe](../results/2026-12-16-revisor-seguridad.md).
 
 ## Umbrales (WORK.md, «Criterios»)
 

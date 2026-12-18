@@ -41,7 +41,7 @@ export default function (pi: ExtensionAPI) {
                 name: "nein_job",
                 arguments: {
                   action: "start",
-                  command:
+                  command: (process.env.N_EIN_TEST_JOB_GUARD === "1" ? "rm -rf old; " : "") +
                     "echo start; sleep 0.1; echo end; echo owned > marker",
                   timeout_seconds: 5,
                 },

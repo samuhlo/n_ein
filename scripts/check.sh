@@ -4,6 +4,9 @@ set -euo pipefail
 repo_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)"
 cd "$repo_dir"
 
+# Los Pi de prueba no deben avisar al panel ni al móvil de quien ejecuta la suite.
+unset HERDR_ENV HERDR_SOCKET_PATH HERDR_PANE_ID N_EIN_MOSHI N_EIN_SESSION_UI
+
 if ! command -v bun >/dev/null 2>&1; then
   printf '[ERR] :: CHECK_DEPS :: required: Bun\n' >&2
   exit 69
@@ -47,6 +50,7 @@ bun run tests/guard.ts
 bun run tests/guard-pi.ts
 bun run tests/usage.ts
 bun run tests/usage-pi.ts
+bun run tests/usage-resume.ts
 bun run tests/workspace.ts
 bun run tests/work-evidence.ts
 bun run tests/work-web.ts
@@ -80,6 +84,7 @@ bun run tests/previewer-handoff.ts
 bun run tests/previewer-view.ts
 bun run tests/previewer-open.ts
 bun run tests/previewer-bench.ts
+bun evals/previewer/security/validate.ts
 
 (
   cd go
@@ -95,6 +100,7 @@ bun run tests/resume.ts
 bun run tests/resume-pi.ts
 bun run tests/ask.ts
 bun run tests/ask-pi.ts
+bun run tests/alerts.ts
 bun run tests/handoff.ts
 bun run tests/agents-rpc.ts
 bun run tests/agents-pi.ts

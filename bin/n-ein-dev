@@ -111,8 +111,16 @@ if [[ -n "${bridge_version:-}" && -f "$bridge_dir/package.json" ]]; then
   bridge_args=(-e "$bridge_dir")
 fi
 # [FLOW] EXTENSIONES PROPIAS
-# Las que el usuario nombra en su lista (Herdr, Moshi…) se cargan desde su ruta original, para que
-# sus instaladores las sigan actualizando. Una ruta absoluta por línea; `#` comenta y `~/` se expande.
+# Una ruta absoluta por línea; `#` comenta y `~/` se expande. Las dos rutas de avisos
+# originales ya las atiende n_ein, tanto en Pi como detrás de la interfaz propia.
+# Solo la terminal propia deja la salida del relevo al launcher. Un cliente RPC sin
+# terminal (doctor, pruebas, trabajadores) no representa al panel que lo lanzó.
+unset N_EIN_SESSION_UI
+if [[ -n "$handoff_out" ]]; then
+  export N_EIN_SESSION_UI=rpc
+elif [[ -t 0 && -t 1 ]]; then
+  export N_EIN_SESSION_UI=tui
+fi
 extensions_file="${N_EIN_PI_EXTENSIONS_FILE:-$n_ein_home/$channel/pi-extensions}"
 user_extension_args=()
 if [[ -f "$extensions_file" ]]; then
@@ -124,6 +132,11 @@ if [[ -f "$extensions_file" ]]; then
       printf '[WARN] :: PI_EXT_SKIP :: reason: ruta relativa | path: %s | list: %s\n' "$extension" "$extensions_file" >&2
     elif [[ ! -e "$extension" ]]; then
       printf '[WARN] :: PI_EXT_SKIP :: reason: no existe | path: %s | list: %s\n' "$extension" "$extensions_file" >&2
+    elif [[ "$extension" == "$HOME/.pi/agent/extensions/herdr-agent-state.ts" ]]; then
+      continue
+    elif [[ "$extension" == "$HOME/.pi/agent/extensions/moshi-hooks.ts" ]]; then
+      # La lista anterior ya era una elección explícita. No enviar el chat ni avisar dos veces.
+      if [[ -n "${N_EIN_SESSION_UI:-}" ]]; then export N_EIN_MOSHI="${N_EIN_MOSHI:-1}"; fi
     else
       user_extension_args+=(-e "$extension")
     fi

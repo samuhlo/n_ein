@@ -42,7 +42,12 @@ try {
   );
 
   process.env.N_EIN_CODEGRAPH_BIN = fake;
+  let permissions: (value: boolean) => void = () => {};
   registerCodeGraph({
+    events: { on(name: string, handler: typeof permissions): void {
+      assert.equal(name, "n_ein:read-only");
+      permissions = handler;
+    } },
     registerTool(value: unknown) {
       tool = value;
     },
@@ -130,6 +135,11 @@ try {
     "1|explore current source --max-files 3",
     "Readers do not regenerate a shared index",
   );
+  delete process.env.N_EIN_ASSIGNMENT_MODE;
+  permissions(true);
+  const before = readFileSync(log, "utf8");
+  await tool.execute("read", { query: "permissions" }, new AbortController().signal, undefined, { cwd: testDir });
+  assert.match(readFileSync(log, "utf8").slice(before.length), /^1\|explore permissions /);
 } finally {
   delete process.env.N_EIN_ASSIGNMENT_MODE;
   delete process.env.N_EIN_TEST_SYNC_FAIL;

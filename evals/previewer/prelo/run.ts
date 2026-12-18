@@ -11,8 +11,11 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join, resolve } from "node:path";
 import { materialize, contamination, type Case } from "../bench.ts";
-import { review, REVIEWER } from "../../../previewer/src/engine.ts";
+import { review } from "../../../previewer/src/engine.ts";
 import { ReviewStore } from "../../../previewer/src/store.ts";
+
+// El modelo con el que se midió este banco. El revisor ya no lo trae fijo: sigue la clase de riesgo.
+const REVIEWER = { model: "openai-codex/gpt-6.1-sol", thinking: "high" };
 
 const root = resolve(import.meta.dir, "../../..");
 const manifest = JSON.parse(readFileSync(join(import.meta.dir, "manifest.json"), "utf8")) as {
@@ -70,7 +73,7 @@ try {
       throw new Error(`árbol distinto en PR ${pr.number}`);
     console.log(`[BENCH] >> PR_START :: variant: ${variant} | pr: ${pr.number}`);
     const started = Date.now();
-    const outcome = await review({ packageRoot: root, cwd: repo, base: "main", head: "change", prUrl: pr.url, store, signal: controller.signal });
+    const outcome = await review({ packageRoot: root, cwd: repo, base: "main", head: "change", prUrl: pr.url, store, signal: controller.signal, ...REVIEWER });
     const runDir = join(process.env.N_EIN_HOME, "dev/previewer/runs", outcome.run.id);
     const result = { pr: pr.number, originalBase: pr.base, originalHead: pr.head, seconds: (Date.now() - started) / 1000,
       contamination: contamination(runDir, item), runDir, ...outcome };

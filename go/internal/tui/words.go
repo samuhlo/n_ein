@@ -24,7 +24,7 @@ type words struct {
 	decision, no, yes                                                    string
 	dontRun, dontRunNote, run, runNote                                   string
 	keysChoose, keysGuard, keysAnswer, keysConfirm, noMatches            string
-	keysEditor, expired                                                  string
+	keysEditor, expired, foldQuestion, unfoldQuestion                    string
 	position                                                             func(int, int) string
 	keysFocus, tabHint                                                   string
 	keysQueue, keysSlash, keysFile                                       string
@@ -131,7 +131,8 @@ var spanish = words{
 	decision:    "DECISIÓN", no: "no", yes: "sí",
 	dontRun: "no ejecutar", dontRunNote: "ein busca otra forma", run: "ejecutar", runNote: "solo esta vez",
 	keysChoose: "j/k mover · enter elegir · esc cancelar", keysGuard: "↑↓ mover · enter elegir · esc no ejecutar", keysConfirm: "↑↓ mover · enter elegir · esc cancelar",
-	noMatches:  "sin coincidencias",
+	noMatches:    "sin coincidencias",
+	foldQuestion: "tab plegar", unfoldQuestion: "tab abrir",
 	keysAnswer: "enter responde · esc cancelar",
 	keysEditor: "ctrl+s guarda · enter salto de línea · esc cancelar",
 	expired:    "sin respuesta a tiempo",
@@ -151,7 +152,7 @@ var spanish = words{
 	changesTitle: "cambios", keysChanges: "j/k fichero · ↑↓ línea · enter abre en $EDITOR · c comenta la línea · esc conversación",
 	changesHint: "la conversación sigue debajo · esc vuelve a ella",
 	changed:     func(n int) string { return plural(n, "cambio", "cambios") },
-	cmdModel:    "modelo", cmdModelNote: "modelos de la sesión y de cada clase", current: "actual",
+	cmdModel:    "modelos", cmdModelNote: "modelos de la sesión y de cada clase", current: "actual",
 	modelsTitle: "modelos", modelsHeading: "MODELOS", pickHeading: "MODELO",
 	colUse: "uso", colModel: "modelo", colEffort: "esfuerzo", colOrigin: "origen",
 	originNow: "ahora", originPackage: "paquete", originSaved: "ajuste", originClaude: "claude",
@@ -240,14 +241,15 @@ var spanish = words{
 	copiedTo: func(path string, lines int) string {
 		return "copiado en " + path + " · " + plural(lines, "línea", "líneas")
 	},
-	draftKept: "borrador guardado · ↑ lo recupera", leaveAgain: "ctrl+c otra vez para salir",
+	draftKept: "borrador guardado · ctrl+p lo recupera", leaveAgain: "ctrl+c otra vez para salir",
 	helpTitle: "teclas", helpHeading: "TECLAS", helpKey: "? ayuda", keysHelp: "↑↓ desplaza · esc cierra",
 	helpHint: "alt+k abre la lista de acciones, que se filtra escribiendo",
 	help: []helpGroup{
 		{"entrada", [][2]string{
 			{"enter", "envía; con ein trabajando, encola"},
 			{"alt+enter · shift+enter · ctrl+j", "salto de línea"},
-			{"↑ ↓", "lo ya enviado"},
+			{"ctrl+p · ctrl+n", "lo ya enviado"},
+			{"↑ ↓", "mueven el cursor; en el borde, la conversación"},
 			{"/", "comandos, skills y plantillas"},
 			{"@", "un fichero del proyecto"},
 			{"esc", "interrumpe el turno"},
@@ -269,7 +271,8 @@ var spanish = words{
 		{"sesión", [][2]string{
 			{"alt+k", "lista de acciones"},
 			{"ctrl+b", "oculta o muestra el carril"},
-			{"/modelo · /movimiento", "modelos · cuánto se mueve la interfaz"},
+			{"alt+p", "permisos de la sesión"},
+			{"/modelos · /movimiento", "modelos · cuánto se mueve la interfaz"},
 			{"/nuevo · /compactar", "otra conversación · libera contexto"},
 			{"/sesiones", "otra sesión guardada de este proyecto"},
 			{"ctrl+c dos veces · /salir", "sale"},
@@ -277,6 +280,7 @@ var spanish = words{
 	},
 	paletteTitle: "acciones", paletteHeading: "ACCIONES",
 	paletteKeys: [][2]string{
+		{"alt+p", "permisos de la sesión"},
 		{"ctrl+b", "ocultar o mostrar el carril"}, {"ctrl+t", "ocultar o mostrar el razonamiento"},
 		{"ctrl+o", "desplegar o plegar la salida de las herramientas"}, {"?", "todas las teclas"},
 	},
@@ -315,7 +319,8 @@ var english = words{
 	decision:    "DECISION", no: "no", yes: "yes",
 	dontRun: "do not run", dontRunNote: "ein finds another way", run: "run", runNote: "just this once",
 	keysChoose: "j/k move · enter choose · esc cancel", keysGuard: "↑↓ move · enter choose · esc do not run", keysConfirm: "↑↓ move · enter choose · esc cancel",
-	noMatches:  "no matches",
+	noMatches:    "no matches",
+	foldQuestion: "tab fold", unfoldQuestion: "tab open",
 	keysAnswer: "enter answers · esc cancel",
 	keysEditor: "ctrl+s saves · enter new line · esc cancel",
 	expired:    "no answer in time",
@@ -335,7 +340,7 @@ var english = words{
 	changesTitle: "changes", keysChanges: "j/k file · ↑↓ line · enter opens $EDITOR · c comments the line · esc conversation",
 	changesHint: "the conversation continues below · esc returns to it",
 	changed:     func(n int) string { return plural(n, "change", "changes") },
-	cmdModel:    "model", cmdModelNote: "models for this session and each job class", current: "current",
+	cmdModel:    "models", cmdModelNote: "models for this session and each job class", current: "current",
 	modelsTitle: "models", modelsHeading: "MODELS", pickHeading: "MODEL",
 	colUse: "use", colModel: "model", colEffort: "effort", colOrigin: "source",
 	originNow: "now", originPackage: "package", originSaved: "setting", originClaude: "claude",
@@ -422,14 +427,15 @@ var english = words{
 	copiedTo: func(path string, lines int) string {
 		return "copied to " + path + " · " + plural(lines, "line", "lines")
 	},
-	draftKept: "draft kept · ↑ brings it back", leaveAgain: "ctrl+c again to quit",
+	draftKept: "draft kept · ctrl+p brings it back", leaveAgain: "ctrl+c again to quit",
 	helpTitle: "keys", helpHeading: "KEYS", helpKey: "? help", keysHelp: "↑↓ scroll · esc close",
 	helpHint: "alt+k opens the list of actions, filtered as you type",
 	help: []helpGroup{
 		{"input", [][2]string{
 			{"enter", "sends; queues while ein works"},
 			{"alt+enter · shift+enter · ctrl+j", "new line"},
-			{"↑ ↓", "what you already sent"},
+			{"ctrl+p · ctrl+n", "what you already sent"},
+			{"↑ ↓", "move the cursor; at the edge, the conversation"},
 			{"/", "commands, skills and templates"},
 			{"@", "a file of the project"},
 			{"esc", "interrupts the turn"},
@@ -451,7 +457,8 @@ var english = words{
 		{"session", [][2]string{
 			{"alt+k", "list of actions"},
 			{"ctrl+b", "hides or shows the rail"},
-			{"/model · /motion", "models · how much the interface moves"},
+			{"alt+p", "session permissions"},
+			{"/models · /motion", "models · how much the interface moves"},
 			{"/new · /compact", "another conversation · frees context"},
 			{"/sessions", "another saved session of this project"},
 			{"ctrl+c twice · /quit", "quits"},
@@ -459,6 +466,7 @@ var english = words{
 	},
 	paletteTitle: "actions", paletteHeading: "ACTIONS",
 	paletteKeys: [][2]string{
+		{"alt+p", "session permissions"},
 		{"ctrl+b", "hide or show the rail"}, {"ctrl+t", "hide or show the thinking"},
 		{"ctrl+o", "unfold or fold the output of the tools"}, {"?", "every key"},
 	},

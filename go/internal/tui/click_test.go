@@ -84,12 +84,12 @@ func TestLeavingTakesTwoCtrlC(t *testing.T) {
 	h := open(t, 72, 24)
 	h.typeText("un borrador a medias")
 	h.key('c', tea.ModCtrl)
-	if h.quit || h.model.closing || h.input() != "" || !strings.Contains(h.model.screen(), "borrador guardado · ↑ lo recupera") {
+	if h.quit || h.model.closing || h.input() != "" || !strings.Contains(h.model.screen(), "borrador guardado · ctrl+p lo recupera") {
 		t.Fatalf("el primero vacía el borrador y lo dice: saliendo %v, entrada %q\n%s", h.model.closing, h.input(), h.model.screen())
 	}
-	h.key(tea.KeyUp, 0)
+	h.key('p', tea.ModCtrl)
 	if h.input() != "un borrador a medias" {
-		t.Fatalf("el borrador debía volver con ↑: %q", h.input())
+		t.Fatalf("el borrador debía volver con ctrl+p: %q", h.input())
 	}
 	h.key('u', tea.ModCtrl)
 	h.key('c', tea.ModCtrl)

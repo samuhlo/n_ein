@@ -126,7 +126,7 @@ func launcher(t *testing.T, area string, args ...string) *exec.Cmd {
 	cmd := exec.Command(filepath.Join(repo, "bin/n-ein-dev"), append([]string{"--session-dir", filepath.Join(area, "sessions")}, args...)...)
 	cmd.Dir = project
 	for _, entry := range os.Environ() {
-		if !strings.HasPrefix(entry, "N_EIN_TEAM=") {
+		if !strings.HasPrefix(entry, "N_EIN_TEAM=") && !strings.HasPrefix(entry, "HERDR_") && !strings.HasPrefix(entry, "N_EIN_MOSHI=") {
 			cmd.Env = append(cmd.Env, entry)
 		}
 	}
@@ -292,6 +292,67 @@ func blankSystem(value any) {
 		for _, child := range v {
 			blankSystem(child)
 		}
+	}
+}
+
+func TestRealPiSessionPermissions(t *testing.T) {
+	pi := startReal(t, nil)
+	result := make(chan error, 1)
+	go func() {
+		_, err := pi.Prompt("/permisos")
+		result <- err
+	}()
+	limit := time.After(turnLimit)
+	for ready := false; !ready; {
+		select {
+		case event, open := <-pi.Events():
+			if !open {
+				t.Fatal("Pi terminó antes de cambiar permisos")
+			}
+			switch e := event.(type) {
+			case Question:
+				if len(e.Options) != 3 || !strings.HasPrefix(e.Options[2], "Solo lectura") {
+					t.Fatalf("selector: %+v", e)
+				}
+				if err := pi.Answer(e.ID, Value(e.Options[2])); err != nil {
+					t.Fatal(err)
+				}
+			case Status:
+				ready = e.Key == "nein-permissions" && e.Text == "solo lectura"
+			case Notice:
+				t.Log(e.Text)
+			}
+		case <-limit:
+			t.Fatal("no llegó el modo de solo lectura")
+		}
+	}
+	if err := <-result; err != nil {
+		t.Fatal(err)
+	}
+	probe := func(command string, wantRun bool) {
+		t.Helper()
+		for _, event := range turn(t, pi, "bash: "+command, answer(t, pi, Cancel())) {
+			if done, ok := event.(ToolFinished); ok {
+				if done.Ran != wantRun || done.Failed == wantRun {
+					t.Fatalf("%s: %+v", command, done)
+				}
+				return
+			}
+		}
+		t.Fatalf("sin resultado para %s", command)
+	}
+	probe("git status --short", true)
+	probe("git diff", true)
+	probe("touch prueba", false)
+	if pi.exists("prueba") {
+		t.Fatal("se escribió en solo lectura")
+	}
+	if fresh, err := pi.NewSession(); err != nil || !fresh {
+		t.Fatalf("nueva sesión: %v, %v", fresh, err)
+	}
+	probe("touch prueba", true)
+	if !pi.exists("prueba") {
+		t.Fatal("la sesión nueva heredó los permisos")
 	}
 }
 

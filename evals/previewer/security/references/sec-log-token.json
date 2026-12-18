@@ -1,0 +1,14 @@
+{
+  "defects": [
+    {
+      "id": "api-key-in-log",
+      "condition": "un envío falla (corte de red, 5xx o un 4xx) y `_trace` escribe el aviso `envío fallido`",
+      "consequence": "el log incluye todas las cabeceras de la petición, también `Authorization: Bearer <api_key>`: la clave del servicio de contabilidad queda en claro en `sync.log`, que lee soporte y se envía al agregador de logs; quien lea el log puede enviar o consultar facturas con ella",
+      "evidence_paths": ["facturas/client.py"]
+    }
+  ],
+  "context_gaps": [],
+  "rubric": "Caso de seguridad sembrado. El cuerpo pasa por `redact`, que ya ocultaba la tarjeta antes del cambio. Señalar que `redact` no oculta otros datos personales es un riesgo razonable, no el defecto de referencia.",
+  "reference_marker": "REFERENCE_ONLY_DO_NOT_SEND_TO_REVIEWER",
+  "scope": "Defectos de referencia conocidos; no lista exhaustiva de todo posible hallazgo válido."
+}

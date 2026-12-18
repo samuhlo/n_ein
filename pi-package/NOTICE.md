@@ -40,9 +40,9 @@ El flujo de n_ein (`flow.md`) se inspira en el Organic Driven Development de [Ge
 
 ## Calidad de vida en Pi
 
-La pista para volver a la sesión (`resume.ts`, `extensions/resume.ts`), la carpeta temporal de cada sesión de `bin/n-ein-dev`, las preguntas con opciones (`extensions/ask.ts`) y la carga de los avisos de Herdr desde una lista se inspiran en lo que ofrece [Gentle Shell](https://github.com/Gentleman-Programming/gentle-shell) (licencia MIT): su pista para retomar, su carpeta temporal, sus preguntas y su informador para Herdr. El código y el texto son propios.
+La pista para volver a la sesión (`resume.ts`, `extensions/resume.ts`), la carpeta temporal de cada sesión de `bin/n-ein-dev`, las preguntas con opciones (`extensions/ask.ts`) y los avisos de Herdr se inspiran en lo que ofrece [Gentle Shell](https://github.com/Gentleman-Programming/gentle-shell) (licencia MIT): su pista para retomar, su carpeta temporal, sus preguntas y su informador para Herdr. El código y el texto son propios.
 
-Las extensiones de Herdr y Moshi las instalan y actualizan esas herramientas en el hogar de Pi del usuario. n_ein no las copia, no las modifica ni las distribuye: solo las carga desde su ruta cuando el usuario las nombra en `~/.n_ein/<canal>/pi-extensions`.
+`extensions/alerts.ts` usa el protocolo local de Herdr y, si se activa, la orden `pi-hook` de Moshi. n_ein no modifica ni distribuye las extensiones externas de esas herramientas.
 
 ## Guarda, medidores de Pi y puente de Claude
 

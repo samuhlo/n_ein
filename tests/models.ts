@@ -37,9 +37,10 @@ try {
   );
   process.env.N_EIN_MODELS_FILE = modelsFile;
 
-  let registered: string | undefined;
-  registerModels({ registerCommand(name: string) { registered = name; } } as any);
-  assert.equal(registered, "nein:models", "el selector vive en /nein:models");
+  const registered: string[] = [];
+  registerModels({ registerCommand(name: string): void { registered.push(name); } } as Parameters<typeof registerModels>[0]);
+  assert.ok(registered.includes("nein:models"));
+  assert.ok(registered.includes("modelos"));
 
   // Teclas crudas como las manda la terminal; el kit falso hace de pi-tui.
   const KEYS: Record<string, string> = { up: "\x1b[A", down: "\x1b[B", enter: "\r", escape: "\x1b", "ctrl+s": "\x13", backspace: "\x7f" };

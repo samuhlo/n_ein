@@ -100,13 +100,14 @@ export async function openModels(ctx: ExtensionContext, kit: PanelKit): Promise<
   }
 }
 
-export default function (pi: ExtensionAPI) {
-
-  pi.registerCommand("nein:models", {
+export default function (pi: ExtensionAPI): void {
+  const panel: Parameters<ExtensionAPI["registerCommand"]>[1] = {
     description: "Modelo y esfuerzo del principal y de cada clase de encargo (mecánico, ordinario, riesgo, abierto); esfuerzo de Claude",
     handler: async (_args, ctx) => {
       const { matchesKey, truncateToWidth, visibleWidth } = await import("@earendil-works/pi-tui");
       await openModels(ctx, { matchesKey: (data, key) => matchesKey(data, key as never), truncateToWidth, visibleWidth });
     },
-  });
+  };
+  pi.registerCommand("nein:models", panel);
+  pi.registerCommand("modelos", panel);
 }

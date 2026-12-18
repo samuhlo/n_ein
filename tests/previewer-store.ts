@@ -166,7 +166,8 @@ store.close();
   } }] });
   old.rate(item!.id, "vale", "decisión anterior"); old.select(item!.id, true);
   old.db.run("DROP TABLE chain_runs"); old.db.run("DROP TABLE chain_revisions"); old.db.run("DROP TABLE chains");
-  for (const column of ["spec", "skipped", "screenshots"]) old.db.run(`ALTER TABLE runs DROP COLUMN ${column}`);
+  for (const column of ["spec", "skipped", "screenshots", "fallback"]) old.db.run(`ALTER TABLE runs DROP COLUMN ${column}`);
+  for (const column of ["security", "preexisting"]) old.db.run(`ALTER TABLE findings DROP COLUMN ${column}`);
   old.db.run("PRAGMA user_version = 3");
   // Mantener la conexión abierta deja los commits recientes en WAL al hacer la copia.
   const upgraded = new ReviewStore(path);
@@ -184,7 +185,7 @@ store.close();
   assert.equal(kept.probe?.reproduced, false, "también la API y el traspaso JSON reciben la semántica nueva");
   assert.equal(JSON.parse((upgraded.db.query("SELECT probe FROM findings WHERE id=?").get(item!.id) as { probe: string }).probe).reproduced, true,
     "la evidencia histórica original permanece guardada");
-  assert.equal((upgraded.db.query("PRAGMA user_version").get() as { user_version: number }).user_version, 6,
+  assert.equal((upgraded.db.query("PRAGMA user_version").get() as { user_version: number }).user_version, 7,
     "un lector v3 rechaza los nuevos datos en vez de llamar arreglo a not_applicable + exit 0");
   upgraded.close();
   old.close();
@@ -197,7 +198,8 @@ store.close();
   const session = old.openSession({ repo: "/old", branch: "spec" });
   const before = old.startRun({ sessionId: session.id, baseSha: "b", headSha: "h", model: "m/x", thinking: "high" });
   old.finishRun(before.id, { status: "done", summary: "anterior", gaps: ["algo"] });
-  for (const column of ["spec", "skipped", "screenshots"]) old.db.run(`ALTER TABLE runs DROP COLUMN ${column}`);
+  for (const column of ["spec", "skipped", "screenshots", "fallback"]) old.db.run(`ALTER TABLE runs DROP COLUMN ${column}`);
+  for (const column of ["security", "preexisting"]) old.db.run(`ALTER TABLE findings DROP COLUMN ${column}`);
   old.db.run("PRAGMA user_version = 5");
   const upgraded = new ReviewStore(path);
   assert.equal(readdirSync(join(path, "..", "backups")).length, 1, "copia antes de migrar");
@@ -207,6 +209,35 @@ store.close();
   upgraded.finishRun(after.id, { status: "done", spec, skipped: ["1 prueba solo de Windows"] });
   assert.deepEqual(upgraded.run(after.id)?.spec, spec);
   assert.deepEqual(upgraded.run(after.id)?.skipped, ["1 prueba solo de Windows"]);
+  upgraded.close();
+  old.close();
+}
+
+// La v7 guarda qué modelo se pidió cuando revisó el de respaldo; lo anterior queda sin esa nota.
+{
+  const path = join(mkdtempSync(join(tmpdir(), "nein-previewer-v6-")), "previewer.db");
+  const old = new ReviewStore(path);
+  const session = old.openSession({ repo: "/old", branch: "model" });
+  const before = old.startRun({ sessionId: session.id, baseSha: "b", headSha: "h", model: "openai-codex/gpt-6.1-sol", thinking: "high" });
+  old.finishRun(before.id, { status: "done", summary: "anterior" });
+  old.finishRun(old.startRun({ sessionId: session.id, baseSha: "b", headSha: "h", model: "m/x", thinking: "high" }).id, { status: "done", findings: [sample("De antes")] });
+  old.db.run("ALTER TABLE runs DROP COLUMN fallback");
+  old.db.run("ALTER TABLE findings DROP COLUMN security");
+  old.db.run("ALTER TABLE findings DROP COLUMN preexisting");
+  old.db.run("PRAGMA user_version = 6");
+  const upgraded = new ReviewStore(path);
+  assert.equal(readdirSync(join(path, "..", "backups")).length, 1, "copia antes de migrar");
+  assert.equal((upgraded.db.query("PRAGMA user_version").get() as { user_version: number }).user_version, 7);
+  assert.deepEqual([upgraded.run(before.id)?.model, upgraded.run(before.id)?.summary, upgraded.run(before.id)?.fallback], ["openai-codex/gpt-6.1-sol", "anterior", null]);
+  const after = upgraded.startRun({ sessionId: session.id, baseSha: "b", headSha: "h2", model: "claude-bridge/claude-fable-5-2", thinking: "high" });
+  upgraded.fallBack(after.id, { model: "openai-codex/gpt-6.2-sol", thinking: "high" }, "el puente de Claude no está instalado");
+  assert.deepEqual([upgraded.run(after.id)?.model, upgraded.run(after.id)?.thinking, upgraded.run(after.id)?.fallback],
+    ["openai-codex/gpt-6.2-sol", "high", { requested: "claude-bridge/claude-fable-5-2", reason: "el puente de Claude no está instalado" }]);
+  // Los hallazgos de antes no eran de seguridad; los nuevos guardan lo que dijo el revisor.
+  const stored = upgraded.finishRun(after.id, { status: "done", findings: [{ ...sample("Clave en el log"), security: true }, { ...sample("Ya estaba"), security: true, preexisting: true }, sample("Corriente")] });
+  assert.deepEqual(stored.map((item) => [item.security, item.preexisting]), [[true, false], [true, true], [false, false]]);
+  assert.deepEqual(upgraded.findings(session.id).filter((item) => item.title === "De antes").map((item) => [item.security, item.preexisting]), [[false, false]]);
+  assert.throws(() => upgraded.fallBack(after.id, { model: "x/y", thinking: "high" }, "tarde"), /ya terminó/, "una revisión terminada no cambia de modelo");
   upgraded.close();
   old.close();
 }

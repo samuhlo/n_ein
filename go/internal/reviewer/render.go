@@ -99,6 +99,13 @@ func (b *builder) end(index int) {
 	b.items[index].height = len(b.lines) - b.items[index].line
 }
 
+// close cierra un elemento que puede haber quedado sin líneas: entonces no existe.
+func (b *builder) close(index int) {
+	if b.end(index); b.items[index].height == 0 {
+		b.items = b.items[:index]
+	}
+}
+
 func newItem(key string) item {
 	return item{key: key, finding: -1, file: -1, row: -1, step: -1, stage: -1}
 }
@@ -181,8 +188,13 @@ func (m Model) tourPage(width int) page {
 		}
 		b.end(at)
 	}
+	if m.filter != "" && len(b.items) == 0 {
+		b.blank()
+		b.add(m.p.Fg(brand.Faint, m.w.noResults))
+	}
 	if len(run.Screenshots) > 0 {
 		b.blank()
+		at := b.start(newItem("shots"))
 		b.add(m.p.Fg(brand.Muted, fmt.Sprintf("%s · %d", m.w.screenshots, len(run.Screenshots))))
 		for _, shot := range run.Screenshots {
 			b.wrapped(shot.Caption+" · "+shot.Source, "   ", brand.Concrete)
@@ -195,10 +207,7 @@ func (m Model) tourPage(width int) page {
 				b.wrapped(m.w.shotMissing, "   ", brand.Yellow)
 			}
 		}
-	}
-	if m.filter != "" && len(b.items) == 0 {
-		b.blank()
-		b.add(m.p.Fg(brand.Faint, m.w.noResults))
+		b.end(at)
 	}
 	return b.page
 }
@@ -257,11 +266,20 @@ func (m Model) findingCard(b *builder, index int) {
 	it := newItem("f:" + f.Thread)
 	it.finding = index
 	at := b.start(it)
-	tags := []string{p.Bold(p.Fg(brand.Concrete, fmt.Sprintf("%02d", f.Number))), w.severity[f.Severity], w.kind[f.Kind], w.status[f.Status]}
-	if f.Probe != nil {
-		tags = append(tags, w.probe+": "+f.Probe.Label)
+	// Cada marca lleva su color: una que cierra el suyo dejaría sin tono a las que la siguen.
+	tags := []string{p.Bold(p.Fg(brand.Concrete, fmt.Sprintf("%02d", f.Number))), p.Fg(brand.Muted, w.severity[f.Severity])}
+	if f.Security {
+		tags = append(tags, p.Bold(p.Fg(brand.Yellow, w.security)))
 	}
-	b.add(p.Fg(brand.Muted, strings.Join(tags, " · ")))
+	tags = append(tags, p.Fg(brand.Muted, w.kind[f.Kind]))
+	if f.Preexisting {
+		tags = append(tags, p.Fg(brand.Concrete, w.preexisting))
+	}
+	tags = append(tags, p.Fg(brand.Muted, w.status[f.Status]))
+	if f.Probe != nil {
+		tags = append(tags, p.Fg(brand.Muted, w.probe+": "+f.Probe.Label))
+	}
+	b.add(strings.Join(tags, p.Fg(brand.Muted, " · ")))
 	for _, line := range strings.Split(ansi.Wrap(f.Title, max(10, b.width-3), ""), "\n") {
 		b.add("   " + p.Bold(p.Fg(brand.Concrete, line)))
 	}
@@ -366,13 +384,25 @@ func (m Model) findingsPage(width int) page {
 	}
 	for _, group := range []struct{ name, label string }{{"current", w.current}, {"unchecked", w.unchecked}, {"resolved", w.resolved}} {
 		var members []int
+		secure := 0
 		for index, f := range view.Findings {
 			refs := ""
 			for _, citation := range f.Citations {
 				refs += " " + citation.Ref
 			}
-			if f.Group == group.name && matches(m.filter, f.Title, f.Plain, refs) {
+			// Las marcas también se buscan: «seguridad» deja solo esos hallazgos.
+			marks := ""
+			if f.Security {
+				marks += " " + w.security
+			}
+			if f.Preexisting {
+				marks += " " + w.preexisting
+			}
+			if f.Group == group.name && matches(m.filter, f.Title, f.Plain, refs, marks) {
 				members = append(members, index)
+				if f.Security {
+					secure++
+				}
 			}
 		}
 		if len(members) == 0 {
@@ -380,6 +410,9 @@ func (m Model) findingsPage(width int) page {
 		}
 		folded := group.name == "resolved" && !m.openResolved && m.filter == ""
 		label := fmt.Sprintf("%s · %d", group.label, len(members))
+		if secure > 0 && group.name != "resolved" {
+			label += fmt.Sprintf(" · %s %d", w.security, secure)
+		}
 		if group.name == "resolved" {
 			it := newItem("g:resolved")
 			it.group = group.name
@@ -405,6 +438,8 @@ func (m Model) findingsPage(width int) page {
 	if m.filter != "" && len(b.items) == 0 {
 		b.add(p.Fg(brand.Faint, w.noResults))
 	}
+	// Lo que sigue a los hallazgos es un elemento más: el cursor llega a él y la página se recorre entera.
+	at := b.start(newItem("notes"))
 	for _, gap := range view.Run.Gaps {
 		b.wrapped("· "+w.gap+": "+gap, "", brand.Muted)
 	}
@@ -417,6 +452,7 @@ func (m Model) findingsPage(width int) page {
 			b.wrapped(rejected, "   ", brand.Faint)
 		}
 	}
+	b.close(at)
 	return b.page
 }
 
@@ -536,6 +572,31 @@ func (m Model) tabs() []int {
 	return tabs
 }
 
+// La tira de vistas es la cuarta línea de la cabecera contando desde abajo; el clic la busca ahí.
+const (
+	tabGap          = "   "
+	tabStripFromEnd = 4
+)
+
+// modelName quita el proveedor: en la cabecera basta con el nombre del modelo.
+func modelName(id string) string {
+	if at := strings.LastIndex(id, "/"); at >= 0 {
+		return id[at+1:]
+	}
+	return id
+}
+
+func (m Model) tabLabel(tab int) string {
+	label := m.w.tabs[tab]
+	switch tab {
+	case tabFindings:
+		label += fmt.Sprintf(" %d", len(m.view.Findings))
+	case tabChanges:
+		label += fmt.Sprintf(" %d", len(m.view.Files))
+	}
+	return label
+}
+
 func (m Model) headerLines(total int) []string {
 	p, w, view := m.p, m.w, m.view
 	name := view.Session.Branch
@@ -549,12 +610,22 @@ func (m Model) headerLines(total int) []string {
 	var meta []string
 	if run := view.Run; run != nil {
 		meta = append(meta, "head "+short(run.HeadSHA), "base "+short(run.BaseSHA))
+		if run.Model != "" {
+			meta = append(meta, strings.TrimSpace(modelName(run.Model)+" "+run.Thinking))
+		}
 	}
 	meta = append(meta, w.reviews(view.Runs.Count), view.Runs.Usage)
 	if view.Session.PRURL != nil {
 		meta = append(meta, m.link(*view.Session.PRURL, "PR"))
 	}
 	lines = append(lines, "  "+p.Fg(brand.Muted, strings.Join(meta, " · ")))
+	if run := view.Run; run != nil && run.Fallback != nil {
+		note := w.modelFallback(modelName(run.Model), run.Fallback.Requested, run.Fallback.Reason)
+		// Entera aunque ocupe dos líneas: el motivo es lo que dice cómo recuperar el modelo elegido.
+		for _, line := range strings.Split(ansi.Wrap(note, max(10, min(total-2, textWidth)), ""), "\n") {
+			lines = append(lines, "  "+p.Fg(brand.Yellow, line))
+		}
+	}
 	if view.Historical {
 		label := ""
 		if view.ReviewLabel != nil {
@@ -587,20 +658,14 @@ func (m Model) headerLines(total int) []string {
 	}
 	var strip []string
 	for _, tab := range m.tabs() {
-		label := w.tabs[tab]
-		switch tab {
-		case tabFindings:
-			label += fmt.Sprintf(" %d", len(view.Findings))
-		case tabChanges:
-			label += fmt.Sprintf(" %d", len(view.Files))
-		}
+		label := m.tabLabel(tab)
 		if tab == m.tab {
 			strip = append(strip, p.Bold(p.Fg(brand.Concrete, label)))
 		} else {
 			strip = append(strip, p.Fg(brand.Faint, label))
 		}
 	}
-	lines = append(lines, "", "  "+strings.Join(strip, "   "), "")
+	lines = append(lines, "", "  "+strings.Join(strip, tabGap), "")
 	titles := [4]string{w.tour, w.findings, w.changes, w.chain}
 	lines = append(lines, "  "+p.Heading(m.tab+1, titles[m.tab]), "")
 	return lines
@@ -645,7 +710,27 @@ func (m Model) footerLines(total int) []string {
 	case m.help:
 		keys = w.keysHelp
 	}
-	return []string{"", "  " + ansi.Truncate(status, total-2, "…"), "  " + p.Fg(brand.Faint, ansi.Truncate(keys, total-2, "…"))}
+	return []string{m.hiddenLine(), "  " + ansi.Truncate(status, total-2, "…"), "  " + p.Fg(brand.Faint, ansi.Truncate(keys, total-2, "…"))}
+}
+
+// hiddenLine dice cuántas líneas de la página quedan por encima y por debajo de la ventana.
+func (m Model) hiddenLine() string {
+	if !m.loaded || m.help {
+		return ""
+	}
+	up := m.scroll[m.tab]
+	down := len(m.page(m.tab).lines) - up - m.room()
+	var parts []string
+	if up > 0 {
+		parts = append(parts, fmt.Sprintf("↑ %d", up))
+	}
+	if down > 0 {
+		parts = append(parts, fmt.Sprintf("↓ %d", down))
+	}
+	if len(parts) == 0 {
+		return ""
+	}
+	return "  " + m.p.Fg(brand.Faint, strings.Join(parts, " · ")+" "+m.w.moreLines)
 }
 
 // screen compone cabecera, la ventana de la página y el pie, rellenando el alto.

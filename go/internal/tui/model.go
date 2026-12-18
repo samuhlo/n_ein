@@ -615,6 +615,15 @@ func (m Model) sessionKey(value string) (Model, tea.Cmd, bool) {
 	case "f1":
 		m.help, m.helpTop = true, 0
 		return m, nil, true
+	case "alt+p":
+		if m.working() {
+			m.note("warning", m.w.busyFirst)
+			return m, nil, true
+		}
+		return m, func() tea.Msg {
+			_, err := m.engine.Prompt("/permisos")
+			return orderMsg{err}
+		}, true
 	case "ctrl+b":
 		if m.width >= railFrom {
 			m.railHidden = !m.railHidden
