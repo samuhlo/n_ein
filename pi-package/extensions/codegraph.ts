@@ -48,6 +48,8 @@ export default function (pi: ExtensionAPI) {
   const binary = process.env.N_EIN_CODEGRAPH_BIN;
   if (!binary) return;
 
+  let readOnly = false;
+  pi.events.on("n_ein:read-only", (enabled) => { readOnly = enabled === true; });
   pi.registerTool({
     name: "codegraph_explore",
     label: "CodeGraph",
@@ -71,7 +73,7 @@ export default function (pi: ExtensionAPI) {
       // Un sync fallido no invalida la consulta: el índice anterior sigue sirviendo.
       // Los lectores comparten el árbol: no regeneran el índice del escritor.
       const sync =
-        process.env.N_EIN_ASSIGNMENT_MODE === "read"
+        readOnly || process.env.N_EIN_ASSIGNMENT_MODE === "read"
           ? undefined
           : await run(binary, ["sync", "--quiet"], ctx.cwd, signal);
       const result = await run(

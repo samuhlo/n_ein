@@ -11,7 +11,7 @@
 import { spawn } from "node:child_process";
 import { createInterface } from "node:readline";
 import { StringDecoder } from "node:string_decoder";
-import { existsSync, lstatSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
+import { existsSync, lstatSync, mkdirSync, readFileSync, realpathSync, renameSync, writeFileSync } from "node:fs";
 import { basename, dirname, isAbsolute, join, relative, resolve } from "node:path";
 import { makeCitationChecker } from "./citations.ts";
 import { createCopy, sweepCopies, type ReviewCopy } from "./copy.ts";
@@ -24,6 +24,7 @@ import { sandboxFor, type Sandbox } from "./sandbox.ts";
 import { keepScreenshots } from "./screenshots.ts";
 import { readSpec, specSection, type TaskSpec } from "./spec.ts";
 import { piRunner, type AgentRunner } from "./runner.ts";
+import { loadModels, type ModelChoice } from "../../pi-package/models.ts";
 import { ReviewStore, runDirOf, type Run, type RunResult, type Session, type StoredFinding } from "./store.ts";
 import type { ChainStage } from "./chains.ts";
 
@@ -36,6 +37,7 @@ export type ReviewOptions = {
   base?: string;
   head?: string;
   prUrl?: string;
+  /** Sin él revisa el modelo de la clase de riesgo, con respaldo. Pedido a mano (el banco) no se sustituye. */
   model?: string;
   thinking?: string;
   runner?: AgentRunner;
@@ -56,8 +58,18 @@ export type ReviewOutcome = { session: Session; run: Run; findings: StoredFindin
 /** Hallazgos abiertos de revisiones anteriores; `key` es como los ve el agente (`P1`…). */
 export type Previous = { pending: { key: string; item: StoredFinding }[]; dismissed: StoredFinding[] };
 
-/** Decisión del usuario (21 de octubre): revisa siempre Sol 6.1, sin seguir el modelo de riesgo del router. */
-export const REVIEWER = { model: "openai-codex/gpt-6.1-sol", thinking: "high" };
+/**
+ * Decisión del usuario (16 de diciembre): revisa el mejor modelo, el de la clase de riesgo de la
+ * tabla de modelos. Sustituye al Sol 6.1 fijo del 21 de octubre.
+ */
+export function reviewerChoice(packageRoot: string): ModelChoice {
+  const { model, thinking } = loadModels(packageRoot).routing.riesgo;
+  return { model, thinking };
+}
+/** Si ese modelo no llega a arrancar (sin puente, sin sesión, sin cuota), revisa este y la revisión lo dice. */
+export const FALLBACK: ModelChoice = { model: "openai-codex/gpt-6.2-sol", thinking: "high" };
+/** Lo que deja un intento en la carpeta de la ejecución; el del modelo que no arrancó se aparta. */
+const ATTEMPT_FILES = ["events.jsonl", "session.jsonl", "stderr.log"];
 const DIFF_LIMIT = 80_000;
 const PROBE_OUTPUT_LIMIT = 4_000;
 const PROBE_SOURCE_LIMIT = 20_000;
@@ -269,8 +281,9 @@ export async function review(options: ReviewOptions): Promise<ReviewOutcome> {
   const log = options.log ?? ((line: string) => process.stderr.write(`${line}\n`));
   const range = resolveRange(options.cwd, { base: options.base, head: options.head });
   const store = options.store ?? ReviewStore.forPackage(options.packageRoot);
-  const model = options.model ?? REVIEWER.model;
-  const thinking = options.thinking ?? REVIEWER.thinking;
+  const chosen = options.model ? { model: options.model, thinking: "high" } : reviewerChoice(options.packageRoot);
+  const model = chosen.model;
+  const thinking = options.thinking ?? chosen.thinking;
   const signal = options.signal ?? new AbortController().signal;
   const spec = readSpec(range);
   const session = options.chain ? store.session(options.chain.sessionId)
@@ -306,10 +319,25 @@ export async function review(options: ReviewOptions): Promise<ReviewOutcome> {
     // BLINDAJE -> Una sonda anterior no pisa un archivo que el head ya tiene con ese nombre.
     const restorable = new Set(previous.pending.filter(({ item }) => item.probe?.file && !lexists(resolve(reviewCopy, item.probe.file))).map(({ item }) => item.thread));
     for (const { item } of previous.pending) if (item.probe && restorable.has(item.thread) && !restoreProbe(reviewCopy, guard, item.probe)) restorable.delete(item.thread);
-    const agent = await (options.runner ?? piRunner(options.packageRoot))({
-      cwd: copy.path, origin: range.repo, prompt: [reviewPrompt(range, execute, previous, spec), options.chain ? chainPrompt(options.chain) : ""].filter(Boolean).join("\n\n"), runDir, model, thinking, signal, execute,
+    const runner = options.runner ?? piRunner(options.packageRoot);
+    const prompt = [reviewPrompt(range, execute, previous, spec), options.chain ? chainPrompt(options.chain) : ""].filter(Boolean).join("\n\n");
+    const ask = (choice: ModelChoice): ReturnType<AgentRunner> => runner({
+      cwd: reviewCopy, origin: range.repo, prompt, runDir, model: choice.model, thinking: choice.thinking, signal, execute,
       timeoutMs: options.timeoutMs ?? DEFAULT_TIMEOUT_MS,
     });
+    let agent = await ask({ model, thinking });
+    if (agent.unavailable && !signal.aborted) {
+      const reason = agent.unavailable;
+      if (options.model || model === FALLBACK.model) agent = { ...agent, error: `${model} no está disponible: ${reason}` };
+      else {
+        log(`[WARN] :: MODEL_FALLBACK :: requested: ${model} | using: ${FALLBACK.model} | reason: ${reason}`);
+        // El segundo intento empieza limpio: Pi continuaría la sesión del primero si la encontrase.
+        for (const name of ATTEMPT_FILES) if (existsSync(join(runDir, name))) renameSync(join(runDir, name), join(runDir, name.replace(".", ".primary.")));
+        store.fallBack(run.id, FALLBACK, reason);
+        agent = await ask(FALLBACK);
+        if (agent.unavailable) agent = { ...agent, error: `no hay modelo para revisar: ${model} (${reason}) · ${FALLBACK.model} (${agent.unavailable})` };
+      }
+    }
     if (signal.aborted) result = { status: "cancelled", error: "cancelada", usage: agent.usage };
     else if (agent.error) result = { status: "failed", error: agent.error, usage: agent.usage };
     else {

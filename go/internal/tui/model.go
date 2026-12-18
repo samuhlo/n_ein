@@ -488,6 +488,15 @@ func (m Model) key(key tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 // salida de las herramientas y la vuelta del foco. Dice si la tecla era una de ellas.
 func (m Model) sessionKey(value string) (Model, tea.Cmd, bool) {
 	switch value {
+	case "alt+p":
+		if m.working() {
+			m.note("warning", m.w.busyFirst)
+			return m, nil, true
+		}
+		return m, func() tea.Msg {
+			_, err := m.engine.Prompt("/permisos")
+			return orderMsg{err}
+		}, true
 	case "ctrl+b":
 		if m.width >= railFrom {
 			m.railHidden = !m.railHidden

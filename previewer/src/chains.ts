@@ -8,7 +8,7 @@ import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { git } from "./git.ts";
-import { review, REVIEWER, type ReviewOptions } from "./engine.ts";
+import { review, reviewerChoice, type ReviewOptions } from "./engine.ts";
 import { ReviewStore, type RunStatus, type Session, type StoredFinding } from "./store.ts";
 
 export type ChainStage = { name: string; kind: "change" | "integration"; base: string; head: string; baseSha: string; headSha: string; prUrl: string | null };
@@ -189,7 +189,9 @@ export async function reviewChain(options: ChainOptions): Promise<{ session: Ses
   const ownStore = !options.store;
   const chains = new ChainStore(store);
   const fingerprint = () => {
-    const hash = createHash("sha256").update(JSON.stringify([plan, options.model ?? REVIEWER.model, options.thinking ?? REVIEWER.thinking]));
+    // El modelo pedido forma parte de la evaluación: cambiar la clase de riesgo de la tabla abre otra.
+    const chosen = options.model ? { model: options.model, thinking: "high" } : reviewerChoice(options.packageRoot);
+    const hash = createHash("sha256").update(JSON.stringify([plan, chosen.model, options.thinking ?? chosen.thinking]));
     for (const path of ["runtime.json", "previewer/src/engine.ts", "previewer/src/chains.ts", "previewer/src/store.ts",
       "previewer/src/probe-result.ts", "previewer/src/report.ts", "previewer/agent/reviewer.md", "previewer/src/runner.ts",
       "previewer/agent/guard.ts", "previewer/src/guard-rules.ts", "previewer/src/sandbox.ts",

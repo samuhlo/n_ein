@@ -235,6 +235,9 @@ const registry = (): Map<string, Jobs> =>
 export function ownJobs(session: string, jobs: Jobs): void {
   registry().set(session, jobs);
 }
+export function hasRunningJobs(session: string): boolean {
+  return registry().get(session)?.list().some((job) => job.status === "running") ?? false;
+}
 export async function stopSessionJobs(session: string): Promise<void> {
   const jobs = registry().get(session);
   if (!jobs) return;

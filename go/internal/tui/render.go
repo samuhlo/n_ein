@@ -500,7 +500,7 @@ func (m Model) screen() string {
 	case !viewing && m.gone == nil && len(body) > room:
 		hint = " " + m.w.aboveKeys
 	}
-	if hint != "" && ansi.StringWidth(hint) < total {
+	if hint != "" && ansi.StringWidth(hint) < total && !(asking && m.asks[0].folded) {
 		foot[ruleAt] = p.Fg(brand.Structure, strings.Repeat("─", total-ansi.StringWidth(hint))) + p.Fg(brand.Faint, hint)
 	}
 	top := max(0, len(body)-room-scroll)
