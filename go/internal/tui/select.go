@@ -23,14 +23,14 @@ import (
 // primera de todo lo que hay y no desde la primera a la vista, y la columna dentro del texto.
 type spot struct{ line, column int }
 
-// marking es una selección: empieza donde se pulsó y llega hasta donde está el ratón.
+// marking es una selección en curso: empieza donde se pulsó y llega hasta donde está el ratón.
+// Dura lo que el arrastre: al soltar se copia y la marca se va, porque una que se quedase
+// acabaría señalando otro texto en cuanto la conversación cambiara debajo.
 type marking struct {
 	from, to spot
 	// x, y es la celda de pantalla donde se pulsó: soltar en ella sin moverse es un clic.
 	x, y  int
 	moved bool
-	// done dice que ya se soltó: lo elegido sigue marcado hasta la tecla siguiente.
-	done bool
 }
 
 // gutter es la barra que la interfaz pone delante del código y de la salida de un recibo. No
@@ -145,7 +145,7 @@ func (m Model) press(x, y int) (Model, tea.Cmd) {
 // dragTo lleva la selección hasta la celda x, y. Arrastrar por encima o por debajo del sitio de
 // la conversación la desplaza una línea, para elegir más de lo que cabe en pantalla.
 func (m Model) dragTo(x, y int) (Model, tea.Cmd) {
-	if m.marking == nil || m.marking.done {
+	if m.marking == nil {
 		return m, nil
 	}
 	held := *m.marking
@@ -168,16 +168,15 @@ func (m Model) dragTo(x, y int) (Model, tea.Cmd) {
 // release atiende el botón al soltarse: sin haberse movido fue un clic y, tras arrastrar, lo
 // elegido se copia.
 func (m Model) release(x, y int) (Model, tea.Cmd) {
-	if m.marking == nil || m.marking.done {
+	if m.marking == nil {
 		return m, nil
 	}
 	if !m.marking.moved {
 		m.marking = nil
 		return m.click(x, y)
 	}
-	held := *m.marking
-	held.done = true
-	m.marking = &held
-	next, cmd := m.yank(m.chosen(), m.w.nothingToCopy)
+	text := m.chosen()
+	m.marking = nil
+	next, cmd := m.yank(text, m.w.nothingToCopy)
 	return next.(Model), cmd
 }

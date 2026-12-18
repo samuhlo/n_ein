@@ -231,7 +231,7 @@ type Model struct {
 	notify    func(text string) tea.Cmd
 	// copy lleva un texto al portapapeles de quien mira.
 	copy func(text string) tea.Cmd
-	// marking es lo que se está eligiendo con el ratón, o lo último elegido.
+	// marking es lo que se está eligiendo con el ratón mientras dura el arrastre.
 	marking *marking
 	// railTop es cuántas líneas se ha desplazado el carril cuando no cabe entero, y tasksOpen
 	// dice que sus tareas están desplegadas: todas, con el título entero.
@@ -569,7 +569,7 @@ func (m Model) update(message tea.Msg) (Model, tea.Cmd) {
 		}
 		return m, nil
 	case tea.KeyPressMsg:
-		// Lo elegido con el ratón deja de marcarse en cuanto se vuelve al teclado.
+		// Una tecla a medio arrastre abandona la selección.
 		m.marking = nil
 		next, cmd := m.key(msg)
 		return next.(Model), cmd

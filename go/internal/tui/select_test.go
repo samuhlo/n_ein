@@ -53,13 +53,18 @@ func TestDraggingOverTheConversationCopiesWhatIsSeen(t *testing.T) {
 	if len(*sent) != 2 || (*sent)[1] != (*sent)[0] {
 		t.Fatalf("hacia atrás: %q", *sent)
 	}
-	// La marca se queda hasta la tecla siguiente, que no pierde su efecto.
-	if !strings.Contains(h.model.screen(), "\x1b[7m") {
-		t.Fatalf("la marca debía quedarse tras soltar")
+	// Al soltar la marca se va: lo que queda es el aviso. Una marca que se quedase acabaría
+	// señalando otro texto en cuanto la conversación cambiara debajo.
+	if strings.Contains(h.model.screen(), "\x1b[7m") {
+		t.Fatalf("la marca debía irse al soltar")
 	}
+	// Una tecla a medio arrastre lo abandona sin copiar, y no pierde su efecto.
+	h.press(from, column)
+	h.drag(to, end)
 	h.typeText("x")
-	if strings.Contains(h.model.screen(), "\x1b[7m") || h.input() != "x" {
-		t.Fatalf("la tecla debía quitar la marca y escribirse: %q", h.input())
+	h.release(to, end)
+	if strings.Contains(h.model.screen(), "\x1b[7m") || h.input() != "x" || len(*sent) != 2 {
+		t.Fatalf("la tecla debía abandonar la selección y escribirse: %q, copiado %q", h.input(), *sent)
 	}
 }
 
