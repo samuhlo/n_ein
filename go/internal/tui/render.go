@@ -19,8 +19,7 @@ import (
 )
 
 const (
-	textWidth = 100
-	minWidth  = 20
+	minWidth = 20
 	// Por debajo de este tamaño no cabe ni la entrada con su regla: se dice y se espera.
 	smallestWidth, smallestHeight = 40, 10
 	// wheelLines es lo que desplaza un paso de rueda o una flecha con mayúsculas.
@@ -33,16 +32,16 @@ const (
 	causeLines = 6
 )
 
-// total es el ancho útil: el de la terminal menos el margen, con tope para que el texto no se estire.
+// total es el ancho de la conversación: el de la terminal menos el margen y, si está, el carril.
 func (m Model) total() int {
 	width := m.width
 	if width <= 0 {
 		width = 80
 	}
 	if m.railShown() {
-		width -= railWidth + railGap
+		width -= m.railWidth() + railGap
 	}
-	return max(minWidth, min(width-4, textWidth))
+	return max(minWidth, width-4)
 }
 
 func (m Model) wrapped(text string, width int) []string {
@@ -395,7 +394,7 @@ func (m Model) footLines(total, height int) ([]string, int) {
 	// Las teclas no comparten fila con el carril: tienen la pantalla entera.
 	across := total
 	if m.railShown() {
-		across += railGap + railWidth
+		across += railGap + m.railWidth()
 	}
 	// Una pregunta abierta ocupa el sitio de la entrada; si no, la búsqueda o la vista que haya.
 	if m.asking() {
@@ -507,7 +506,7 @@ func (m Model) screen() string {
 	// La cabecera cruza la pantalla entera, también sobre el carril.
 	across := total
 	if m.railShown() {
-		across += railGap + railWidth
+		across += railGap + m.railWidth()
 	}
 	title, open := m.w.session, m.view()
 	if open != nil {
@@ -616,7 +615,7 @@ func (m Model) screen() string {
 			case at == chosen && at < len(rail):
 				picked := p.Fg(brand.Yellow, "▸") + " " + rail[at]
 				if p.Color {
-					picked = p.Bg(brand.FocusBand, picked+strings.Repeat(" ", max(0, railWidth+2-ansi.StringWidth(picked))))
+					picked = p.Bg(brand.FocusBand, picked+strings.Repeat(" ", max(0, m.railWidth()+2-ansi.StringWidth(picked))))
 				}
 				line += picked
 			case at < len(rail) && rail[at] != "":
