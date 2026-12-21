@@ -1,0 +1,32 @@
+# Perfiles de modelos
+
+Estado: activo · Rama: feat/perfiles-modelos · Tests: scripts/check.sh
+Autorización: implementar las tres entregas en una rama nueva («Implementarlo ahora», 21 de diciembre); sin push, publicación ni cambios en la instalación personal.
+Objetivo: guardar juegos de modelos con nombre (todo Claude, todo ChatGPT, mixto…) y activarlos desde los paneles; si la cuota corta un turno, poder cambiar de modelos además de esperar.
+Siguiente: T2.
+
+## Pedidos
+
+- «guardar perfiles de modelos para cada cosa. Por ejemplo, uno todo de claude, otro todo de chatgpt otro mixto» → `models.json` del canal (Go `internal/models` y `pi-package/models.ts`), panel `/modelos` de Pi y de `nein tui`, portada. Probar: guardar lo actual con un nombre, activar otro y ver que la tabla efectiva (`agents`) cambia; renombrar y borrar; un lector de la versión anterior (solo `schema` y `agents`) sigue entendiendo el fichero; los consumidores de la tabla (enrutador, revisor, launcher) no cambian.
+- «Si me quedo sin cuota de suscripcion que me permita tambien elegir aparte de esperar, cambiar de modelos» → selector de `pi-package/extensions/usage.ts`, enrutador `nein/auto`, visible también en `nein tui` por RPC. Probar: un corte por cuota ofrece, además de esperar, cada perfil que responde con otra suscripción no agotada; elegirlo cambia el modelo de esta sesión y continúa ya; rechazar o escribir no cambia nada; sin perfil válido, la pregunta queda como hoy; sin hora conocida también se ofrece el cambio.
+
+## Decisiones
+
+- **Mismo fichero, mismo esquema.** `models.json` gana `profiles` (nombre → juego) y `profile` (el activo); `agents` sigue siendo la tabla efectiva. Los dos lectores conservan las claves que no conocen, así que una versión anterior no se rompe y no hay migración.
+- **Editar con un perfil activo guarda en ese perfil** (elección de Samu). Si `agents` y el perfil activo difieren (lo editó una versión anterior), manda `agents` y la próxima escritura los iguala.
+- **El cambio por cuota vale solo para esa sesión** (elección de Samu): el perfil activo del canal no se toca.
+- **Sin perfiles de serie** (elección de Samu): solo «paquete», los valores de `runtime.json`, que no se guarda ni se edita.
+- El perfil incluye el principal y las cuatro clases. El esfuerzo de Claude Code queda fuera del perfil, y `nein claude` fuera del cambio por cuota: tiene su propio sistema.
+- El cambio nunca es silencioso: siempre lo elige el usuario en el selector, que avisa de que el modelo nuevo relee la conversación sin caché.
+- Fuera de alcance: perfiles con pin por repositorio (descartados el 3 de noviembre).
+
+## Tareas
+
+- [x] T1 · Perfiles en `models.json` — `go test ./internal/models` y `tests/models-profiles.ts` (rojos antes), los dos contra `tests/fixtures/models-profiles.json`; `tests/models.ts` sigue verde.
+- [ ] T2 · Perfiles en los paneles — fila de perfil en `/modelos` de Pi y de `nein tui`, y nombre en la portada. Blocked by: T1.
+- [ ] T3 · Cambiar de perfil tras el límite — opciones en el selector, cambio en la sesión y continuación. Blocked by: T1.
+- [ ] T4 · Documentación y suite — guía, decisiones y `./scripts/check.sh`. Blocked by: T2, T3.
+
+## Registro
+
+Petición original (21 de diciembre): «Necesito que hagas una valoracion para agregar una mejoro que me permita guardar perfiles de modelos para cada cosa. Por ejemplo, uno todo de claude, otro todo de chatgpt otro mixto ... Asi me seria mas comodo. Si me quedo sin cuota de suscripcion que me permita tambien elegir aparte de esperar, cambiar de modelos. Hazme una valoracion de la propuesta, como encajaria y un plan para integrarla». Tras la valoración eligió: guardar en el perfil activo, cambio por cuota solo en la sesión, sin perfiles de serie e «Implementarlo ahora».
