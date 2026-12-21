@@ -265,34 +265,66 @@ func TestCheckNowIgnoresTheCache(t *testing.T) {
 	if found := newerRelease("preview", "0.11.0-alpha.1", now); found.version != "" || calls != 1 {
 		t.Fatalf("al día: %+v, %d consultas", found, calls)
 	}
-	// Sale una versión una hora después de la última comprobación.
+	// Sale una versión tres minutos después de la última comprobación.
 	latest = "0.11.0-alpha.2"
-	if found := newerRelease("preview", "0.11.0-alpha.1", now.Add(time.Hour)); found.version != "" || calls != 1 {
+	if found := newerRelease("preview", "0.11.0-alpha.1", now.Add(3*time.Minute)); found.version != "" || calls != 1 {
 		t.Fatalf("dentro del plazo se sigue a lo guardado: %+v, %d consultas", found, calls)
 	}
-	found, reached := lookForRelease("preview", "0.11.0-alpha.1", now.Add(time.Hour), true)
+	found, reached := lookForRelease("preview", "0.11.0-alpha.1", now.Add(3*time.Minute), true)
 	if !reached || found.version != "0.11.0-alpha.2" || calls != 2 {
 		t.Fatalf("comprobar ahora: %+v, alcanzado %v, %d consultas", found, reached, calls)
 	}
 	// Lo comprobado queda guardado: la siguiente apertura ya lo sabe sin preguntar.
-	if found := newerRelease("preview", "0.11.0-alpha.1", now.Add(time.Hour+time.Minute)); found.version != "0.11.0-alpha.2" || calls != 2 {
+	if found := newerRelease("preview", "0.11.0-alpha.1", now.Add(4*time.Minute)); found.version != "0.11.0-alpha.2" || calls != 2 {
 		t.Fatalf("tras comprobar: %+v, %d consultas", found, calls)
 	}
 	// Sin respuesta se dice, y lo guardado no se pierde.
 	failing = true
-	if found, reached := lookForRelease("preview", "0.11.0-alpha.1", now.Add(2*time.Hour), true); reached || found.version != "" {
+	if found, reached := lookForRelease("preview", "0.11.0-alpha.1", now.Add(5*time.Minute), true); reached || found.version != "" {
 		t.Fatalf("sin respuesta: %+v, alcanzado %v", found, reached)
 	}
-	if found := newerRelease("preview", "0.11.0-alpha.1", now.Add(2*time.Hour)); found.version != "0.11.0-alpha.2" {
+	if found := newerRelease("preview", "0.11.0-alpha.1", now.Add(5*time.Minute)); found.version != "0.11.0-alpha.2" {
 		t.Fatalf("lo guardado se perdió: %+v", found)
 	}
 	// Estar al día también es una respuesta.
 	failing = false
-	if found, reached := lookForRelease("preview", "0.11.0-alpha.2", now.Add(2*time.Hour), true); !reached || found.version != "" {
+	if found, reached := lookForRelease("preview", "0.11.0-alpha.2", now.Add(5*time.Minute), true); !reached || found.version != "" {
 		t.Fatalf("al día: %+v, alcanzado %v", found, reached)
 	}
 	if _, reached := lookForRelease("dev", "checkout de desarrollo", now, true); reached {
 		t.Fatal("el checkout de desarrollo no tiene releases que comprobar")
+	}
+}
+
+// Una versión recién publicada aparece sola al abrir el launcher diez minutos después de la última
+// comprobación, sin tener que pedirlo: con un plazo de horas quedaba oculta media jornada.
+func TestANewReleaseShowsUpWithinTenMinutes(t *testing.T) {
+	platform := runtime.GOOS + "-" + runtime.GOARCH
+	latest, calls := "0.12.0-alpha.3", 0
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path != "/releases" {
+			fmt.Fprint(w, `[]`)
+			return
+		}
+		calls++
+		name := "n-ein-" + latest + "-" + platform + ".tar.gz"
+		fmt.Fprintf(w, `[{"tag_name":"v%s","prerelease":true,"assets":[{"name":%q,"browser_download_url":"https://example.org/a"},{"name":%q,"browser_download_url":"https://example.org/b"}]}]`, latest, name, name+".sha256")
+	}))
+	defer server.Close()
+	t.Setenv("N_EIN_RELEASE_API", server.URL)
+	t.Setenv("N_EIN_RELEASE_RAW", server.URL)
+	t.Setenv("N_EIN_HOME", t.TempDir())
+	now := time.Now()
+	if found := newerRelease("preview", "0.12.0-alpha.3", now); found.version != "" || calls != 1 {
+		t.Fatalf("al día: %+v, %d consultas", found, calls)
+	}
+	latest = "0.13.0-alpha.1"
+	// Abrir varias veces seguidas no gasta la cuota de la API: sin token son 60 consultas por hora.
+	if found := newerRelease("preview", "0.12.0-alpha.3", now.Add(9*time.Minute)); found.version != "" || calls != 1 {
+		t.Fatalf("dentro del plazo: %+v, %d consultas", found, calls)
+	}
+	if found := newerRelease("preview", "0.12.0-alpha.3", now.Add(10*time.Minute)); found.version != "0.13.0-alpha.1" || calls != 2 {
+		t.Fatalf("a los diez minutos: %+v, %d consultas", found, calls)
 	}
 }
 
