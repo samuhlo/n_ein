@@ -123,6 +123,7 @@ console.log(
 // con una instancia nueva de la extensión, no desde un estado fabricado.
 let restored: any;
 registerRouter({
+  events: { on() { return () => {}; }, emit() {} },
   on() {},
   registerTool() {},
   registerCommand() {},
