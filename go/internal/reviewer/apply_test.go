@@ -137,6 +137,16 @@ func TestApplyAsksBeforeSendingAndExplainsARefusal(t *testing.T) {
 	if m.confirm != "" || !strings.HasPrefix(m.message, "el agente está ocupado (working): espera a que termine · di «aplica la revisión» en n_ein") {
 		t.Fatalf("una negativa se explica y deja la frase: %q", m.message)
 	}
+	// Las negativas propias de `nein tui` dicen qué hacer, no «el panel no responde».
+	for code, want := range map[string]string{
+		"draft":   "n_ein tiene un mensaje a medio escribir: envíalo o bórralo antes · di «aplica la revisión» en n_ein",
+		"session": "n_ein ya está en otra conversación, no en la que pidió esta revisión · di «aplica la revisión» en n_ein",
+	} {
+		apply.fail = applyError{code: code}
+		if m = press(m, "a"); m.confirm != "" || !strings.HasPrefix(m.message, want) {
+			t.Fatalf("%s: %q", code, m.message)
+		}
+	}
 }
 
 func TestApplyWithoutHerdrOrSelectionOnlyGuides(t *testing.T) {

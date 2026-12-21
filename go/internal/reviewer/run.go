@@ -74,7 +74,8 @@ func Open(options Options) error {
 			if options.Chain == "" {
 				apply.Branch = found.Name
 			}
-			model.apply = apply
+			apply.Chain = options.Chain
+			model.apply = &apply
 		}
 	}
 	final, err := tea.NewProgram(model).Run()

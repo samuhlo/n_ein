@@ -1107,6 +1107,10 @@ func (m Model) applyFailure(err error) string {
 		return m.w.elsewhere(failure.detail)
 	case "branch":
 		return m.w.otherSession(failure.detail)
+	case "draft":
+		return m.w.originDraft
+	case "session":
+		return m.w.originMoved
 	}
 	return m.w.gone(failure.detail)
 }

@@ -187,7 +187,7 @@ Samu trabaja casi siempre por SSH en el Mac mini, dentro de Herdr, y la web del 
 - **Go pinta, TS sigue siendo dueño de los datos.** La TUI (`go/internal/reviewer`) habla por JSON en líneas con `n-ein-previewer serve --stdio`; TS conserva el almacén, su esquema, la composición de la vista, el motor y el traspaso. Descartados: que Go leyera SQLite (dependencia nueva y reglas duplicadas) y reutilizar la API HTTP (mantenía el puerto y el token).
 - **La web se retira en la misma entrega,** también su servidor, su token y su comprobación en `doctor`.
 - **Dónde se abre:** con terminal delante, en el sitio; sin ella (el agente, los comandos de Pi y Claude), en una pestaña nueva de Herdr con foco, o en la que ya enseña esa rama; fuera de Herdr se dice qué escribir. Nunca una ventana gráfica: por SSH saldría en la otra máquina.
-- **`a` devuelve la selección al agente** que pidió abrir el revisor: tras confirmar, escribe «aplica la revisión» en su panel, solo si sigue habiendo un agente, libre y en el mismo repositorio. Si no, lo explica y copia la frase.
+- **`a` devuelve la selección al agente** que pidió abrir el revisor: tras confirmar, escribe «aplica la revisión» en su panel, solo si sigue habiendo un agente, libre y en el mismo repositorio. Si no, lo explica y copia la frase. Ampliado el 21 de diciembre: [`nein tui` la recibe por su propio canal](#el-revisor-entrega-la-selección-a-nein-tui-sin-pasar-por-herdr-21-de-diciembre).
 
 Detalle en la [guía](guia.md) y en [su encargo](work/closed/2026-12-03-revisor-terminal.md).
 
@@ -300,6 +300,17 @@ Samu no podía copiar nada de la sesión propia («no puedo copiar nada de nuest
 - Fuera: seleccionar texto del carril, del pie o de una pregunta, doble clic para una palabra y teclas para desplazar el carril.
 
 Detalle en [su encargo](work/closed/2026-12-18-tui-seleccion.md).
+
+### El revisor entrega la selección a `nein tui` sin pasar por Herdr (21 de diciembre)
+
+Samu pulsó `a` con cinco hallazgos marcados y no llegaron («al darle al boton para pasar a nein los fallos encontrados no los pasa»). El panel de origen seguía abierto con `nein tui`, pero `herdr agent get` respondía `agent_not_found`: la entrega dependía de que Herdr reconociera ese panel como agente, y eso depende a su vez de los avisos que la sesión le envía. Samu aceptó («Dale») que el revisor hable directamente con la sesión que lo abrió.
+
+- **`nein tui` escucha en un socket Unix privado** (directorio `0700` en el temporal, un socket por terminal) y lo pasa a Pi como `N_EIN_REVIEW_SOCKET`. Al abrir el revisor desde esa sesión se apunta junto al panel, con el id de la conversación abierta.
+- **Por el socket no viaja texto libre.** El revisor dice rama o cadena e idioma; la frase la compone quien escucha.
+- **Las comprobaciones no se relajan, se afinan:** mismo panel, mismo repositorio, rama revisada, la conversación que pidió la revisión (se pregunta a Pi, no al carril), sin turno ni pregunta abiertos y sin un mensaje a medio escribir. Se comprueba al preguntar y otra vez al entregar; si la respuesta no llega a tiempo, no se entrega después.
+- **Herdr sigue siendo el camino del resto** (Pi en su interfaz, Claude) y el de un panel donde `nein tui` ya cerró, como tras un relevo a Claude.
+- Descartado: entregar a otra sesión del mismo repositorio que Herdr sí reconozca. Aplicaría la selección en una conversación que no la pidió.
+- No se averiguó por qué Herdr no reconocía aquel panel. Hipótesis sin comprobar: una sesión abierta antes de la 0.12, cuando `nein tui` aún no informaba a Herdr.
 
 ## Recomendaciones de diseño, revisables
 
