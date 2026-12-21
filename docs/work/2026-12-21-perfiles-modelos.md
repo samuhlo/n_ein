@@ -3,7 +3,7 @@
 Estado: activo · Rama: feat/perfiles-modelos · Tests: scripts/check.sh
 Autorización: implementar las tres entregas en una rama nueva («Implementarlo ahora», 21 de diciembre); sin push, publicación ni cambios en la instalación personal.
 Objetivo: guardar juegos de modelos con nombre (todo Claude, todo ChatGPT, mixto…) y activarlos desde los paneles; si la cuota corta un turno, poder cambiar de modelos además de esperar.
-Siguiente: T2.
+Siguiente: T3.
 
 ## Pedidos
 
@@ -16,6 +16,7 @@ Siguiente: T2.
 - **Editar con un perfil activo guarda en ese perfil** (elección de Samu). Si `agents` y el perfil activo difieren (lo editó una versión anterior), manda `agents` y la próxima escritura los iguala.
 - **El cambio por cuota vale solo para esa sesión** (elección de Samu): el perfil activo del canal no se toca.
 - **Sin perfiles de serie** (elección de Samu): solo «paquete», los valores de `runtime.json`, que no se guarda ni se edita.
+- **El perfil va en el título del panel, no en una fila**: `p` pasa al siguiente (paquete, guardados y la tabla sin nombre si la hay), `g` guarda como, `n` renombra, `x` borra. Así las filas no cambian de sitio y nada se escribe hasta guardar. Al activar otro perfil se escribe la tabla entera, no solo las filas cambiadas.
 - El perfil incluye el principal y las cuatro clases. El esfuerzo de Claude Code queda fuera del perfil, y `nein claude` fuera del cambio por cuota: tiene su propio sistema.
 - El cambio nunca es silencioso: siempre lo elige el usuario en el selector, que avisa de que el modelo nuevo relee la conversación sin caché.
 - Fuera de alcance: perfiles con pin por repositorio (descartados el 3 de noviembre).
@@ -23,7 +24,7 @@ Siguiente: T2.
 ## Tareas
 
 - [x] T1 · Perfiles en `models.json` — `go test ./internal/models` y `tests/models-profiles.ts` (rojos antes), los dos contra `tests/fixtures/models-profiles.json`; `tests/models.ts` sigue verde.
-- [ ] T2 · Perfiles en los paneles — fila de perfil en `/modelos` de Pi y de `nein tui`, y nombre en la portada. Blocked by: T1.
+- [x] T2 · Perfiles en los paneles — `go test ./internal/tui -run TestModelsPanel` (seis pruebas nuevas, comprobadas quitando la lógica), `tests/models-profiles.ts` (colgaba antes: el panel no conocía `g`), `tests/banner.ts` y `TestConfigViewShowsModelsFromChannelData` (rojos antes).
 - [ ] T3 · Cambiar de perfil tras el límite — opciones en el selector, cambio en la sesión y continuación. Blocked by: T1.
 - [ ] T4 · Documentación y suite — guía, decisiones y `./scripts/check.sh`. Blocked by: T2, T3.
 

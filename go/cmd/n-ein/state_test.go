@@ -274,6 +274,12 @@ func TestConfigViewShowsModelsFromChannelData(t *testing.T) {
 	if rows[6].action != "pi" || state.views[0].rows[0].action != "pi" {
 		t.Fatal("selector o runtime inaccesible con ajuste válido")
 	}
+	// Con un perfil activo, cada ajuste dice de qué perfil sale.
+	write(t, settings, `{"schema":1,"agents":{"riesgo":{"model":"a/b","thinking":"high"}},"profile":"mixto","profiles":{"mixto":{"riesgo":{"model":"a/b","thinking":"high"}}}}`)
+	rows = loadState(root, project).views[2].rows
+	if rows[3] != (row{"riesgo", "a/b · high", "perfil mixto", ""}) || rows[4].source != "runtime.json" {
+		t.Fatalf("perfil activo: %#v", rows[3:5])
+	}
 	write(t, settings, `{"schema":1,"agents":{},"claude":{"effort":"xhigh"}}`)
 	state = loadState(root, project)
 	if row := state.views[2].rows[5]; row.value != "modelo de Claude Code · xhigh" || row.source != "models.json" {

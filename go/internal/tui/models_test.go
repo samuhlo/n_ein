@@ -92,7 +92,7 @@ func TestModelsPanelShowsEveryUse(t *testing.T) {
 	h.expectScreen(`
   n_ein   modelos                                                                   proyecto · preview
 
-  // 001  MODELOS
+  // 001  MODELOS  perfil sin nombre   p cambia · g guarda como
 
   uso          modelo                                                   esfuerzo             origen
 ▸ sesión       nein/auto → gpt-6.2-sol                                  ▰▰▰▰▱▱▱ medium       ahora
@@ -692,5 +692,184 @@ func TestModelsCatalogScrollsWithTheCursor(t *testing.T) {
 	}
 	if screen := h.model.screen(); !strings.Contains(screen, "▸ prueba/modelo-a0") || !strings.Contains(screen, "1 de 30") {
 		t.Fatalf("pantalla:\n%s", screen)
+	}
+}
+
+// ----------------------------------------------------------------------------
+// PERFILES
+// ----------------------------------------------------------------------------
+
+const twoProfiles = `{"schema":1,
+	"agents":{"principal":{"model":"claude-bridge/claude-opus-5-5","thinking":"medium"},"riesgo":{"model":"claude-bridge/claude-opus-5-5","thinking":"high"}},
+	"profile":"todo claude",
+	"profiles":{
+		"chatgpt":{"principal":{"model":"openai-codex/gpt-6.2-sol","thinking":"high"}},
+		"todo claude":{"principal":{"model":"claude-bridge/claude-opus-5-5","thinking":"medium"},"riesgo":{"model":"claude-bridge/claude-opus-5-5","thinking":"high"}}}}`
+
+func (h *harness) expectOnScreen(texts ...string) {
+	h.t.Helper()
+	screen := h.model.screen()
+	for _, text := range texts {
+		if !strings.Contains(screen, text) {
+			h.t.Fatalf("falta %q:\n%s", text, screen)
+		}
+	}
+}
+
+func TestModelsPanelSavesTheTableAsAProfile(t *testing.T) {
+	h := modelling(t, 104, 24)
+	opus := map[string]any{"model": "claude-bridge/claude-opus-5-5", "thinking": "high"}
+	h.keep(`{"schema":1,"agents":{"abierto":{"model":"claude-bridge/claude-opus-5-5","thinking":"high"}}}`)
+	h.openModels()
+	// Una tabla con ajustes y sin perfil no tiene nombre; sin perfil activo no hay nada que renombrar ni borrar.
+	h.expectOnScreen("// 001  MODELOS  perfil sin nombre   p cambia · g guarda como")
+	if strings.Contains(h.model.screen(), "renombra") {
+		t.Fatalf("pantalla:\n%s", h.model.screen())
+	}
+	h.typeText("g")
+	h.expectOnScreen("▸ nombre del perfil", "enter guarda · esc vuelve")
+	// Un nombre que no vale deja el campo abierto con el motivo.
+	h.typeText("paquete")
+	h.key(tea.KeyEnter, 0)
+	h.expectOnScreen("× nombre no válido", "▸ paquete")
+	h.key('u', tea.ModCtrl)
+	h.typeText("mixto")
+	h.key(tea.KeyEnter, 0)
+	h.expectOnScreen("MODELOS  perfil mixto •   p cambia · g guarda como · n renombra · x borra")
+	if got := h.settings(); !reflect.DeepEqual(got, map[string]any{"schema": 1.0, "agents": map[string]any{"abierto": opus}}) {
+		t.Fatalf("se escribió antes de guardar: %v", got)
+	}
+	h.typeText("s")
+	want := map[string]any{"schema": 1.0, "agents": map[string]any{"abierto": opus}, "profile": "mixto", "profiles": map[string]any{"mixto": map[string]any{"abierto": opus}}}
+	if got := h.settings(); !reflect.DeepEqual(got, want) {
+		t.Fatalf("guardado: %v", got)
+	}
+	// Se anuncia el perfil, no cada fila: ninguna cambió.
+	h.expectOnScreen("· perfil: mixto · clases desde el próximo encargo, principal al abrir la próxima sesión")
+	if h.model.models != nil || strings.Contains(h.model.screen(), "abierto:") {
+		t.Fatalf("pantalla:\n%s", h.model.screen())
+	}
+}
+
+func TestModelsPanelSwitchesProfile(t *testing.T) {
+	h := modelling(t, 104, 24)
+	h.keep(twoProfiles)
+	h.openModels()
+	h.expectOnScreen("MODELOS  perfil todo claude   p cambia", "principal    claude-bridge/claude-opus-5-5")
+	// La rueda: paquete, los guardados por orden y vuelta a empezar.
+	h.typeText("p")
+	h.expectOnScreen("perfil paquete •", "principal    nein/auto", "riesgo       openai-codex/gpt-6.2-sol")
+	h.typeText("p")
+	h.expectOnScreen("perfil chatgpt •", "principal    openai-codex/gpt-6.2-sol                                 ▰▰▰▰▰▱▱ high         ajuste  •")
+	before := h.settings()
+	h.typeText("s")
+	got := h.settings()
+	sol := map[string]any{"model": "openai-codex/gpt-6.2-sol", "thinking": "high"}
+	// La tabla efectiva, la que lee el enrutador, es la del perfil; el otro queda como estaba.
+	if got["profile"] != "chatgpt" || !reflect.DeepEqual(got["agents"], map[string]any{"principal": sol}) ||
+		!reflect.DeepEqual(got["profiles"], before["profiles"]) {
+		t.Fatalf("guardado: %v", got)
+	}
+	// Cambiar de perfil no toca el modelo de esta conversación: el encargo en curso conserva el suyo.
+	if h.engine.model != "" || strings.Count(h.model.screen(), "perfil: chatgpt") != 1 || strings.Contains(h.model.screen(), "principal: ") {
+		t.Fatalf("modelo %q\n%s", h.engine.model, h.model.screen())
+	}
+	// Sin cambios al volver a abrir.
+	h.openModels()
+	if strings.Contains(h.model.screen(), "•") {
+		t.Fatalf("pantalla:\n%s", h.model.screen())
+	}
+}
+
+func TestModelsPanelEditsRenamesAndDeletesProfiles(t *testing.T) {
+	h := modelling(t, 104, 24)
+	h.keep(twoProfiles)
+	h.openModels()
+	// Lo editado en un perfil sigue en él tras pasar por los otros.
+	h.down(4)
+	h.typeText("e")
+	h.typeText("ppp")
+	h.expectOnScreen("perfil todo claude", "▸ riesgo       claude-bridge/claude-opus-5-5                            ▰▰▰▰▰▰▱ xhigh        ajuste  •")
+	// Renombrar parte del nombre que tiene y no puede pisar otro perfil.
+	h.typeText("n")
+	h.expectOnScreen("▸ todo claude")
+	h.key('u', tea.ModCtrl)
+	h.typeText("chatgpt")
+	h.key(tea.KeyEnter, 0)
+	h.expectOnScreen("× ya hay un perfil «chatgpt»")
+	h.key('u', tea.ModCtrl)
+	h.typeText("claude")
+	h.key(tea.KeyEscape, 0)
+	h.expectOnScreen("perfil todo claude")
+	h.typeText("n")
+	h.key('u', tea.ModCtrl)
+	h.typeText("claude")
+	h.key(tea.KeyEnter, 0)
+	h.expectOnScreen("perfil claude •")
+	h.typeText("s")
+	got := h.settings()
+	xhigh := map[string]any{"model": "claude-bridge/claude-opus-5-5", "thinking": "xhigh"}
+	profiles, _ := got["profiles"].(map[string]any)
+	if got["profile"] != "claude" || len(profiles) != 2 || !reflect.DeepEqual(profiles["claude"].(map[string]any)["riesgo"], xhigh) ||
+		!reflect.DeepEqual(got["agents"].(map[string]any)["riesgo"], xhigh) {
+		t.Fatalf("guardado: %v", got)
+	}
+	// Borrar el activo deja la tabla sin nombre, con sus modelos; esc sin guardar no borra nada.
+	h.openModels()
+	h.typeText("x")
+	h.expectOnScreen("perfil sin nombre •", "riesgo       claude-bridge/claude-opus-5-5")
+	h.key(tea.KeyEscape, 0)
+	h.expectOnScreen("cambios sin guardar")
+	h.key(tea.KeyEscape, 0)
+	if !reflect.DeepEqual(h.settings(), got) {
+		t.Fatalf("guardado: %v", h.settings())
+	}
+	h.openModels()
+	h.typeText("xs")
+	got = h.settings()
+	if _, active := got["profile"]; active || len(got["profiles"].(map[string]any)) != 1 || !reflect.DeepEqual(got["agents"].(map[string]any)["riesgo"], xhigh) {
+		t.Fatalf("guardado: %v", got)
+	}
+}
+
+// La tabla sin nombre no se pierde al asomarse a un perfil: la rueda vuelve a ella.
+func TestModelsPanelKeepsTheUnnamedTableWhileBrowsingProfiles(t *testing.T) {
+	h := modelling(t, 104, 24)
+	h.keep(`{"schema":1,"agents":{"abierto":{"model":"claude-bridge/claude-opus-5-5","thinking":"high"}},"profiles":{"chatgpt":{"principal":{"model":"openai-codex/gpt-6.2-sol","thinking":"high"}}}}`)
+	h.openModels()
+	h.typeText("p")
+	// El paquete tampoco es un perfil guardado: lo que cambia son las filas.
+	h.expectOnScreen("perfil paquete   p cambia", "abierto      openai-codex/gpt-6.2-sol                                 ▰▰▰▰▰▱▱ high         paquete •")
+	h.typeText("p")
+	h.expectOnScreen("perfil chatgpt •")
+	h.typeText("p")
+	h.expectOnScreen("perfil sin nombre   p cambia", "abierto      claude-bridge/claude-opus-5-5")
+	if h.model.models.dirty() {
+		t.Fatalf("de vuelta donde estaba, no hay nada que guardar:\n%s", h.model.screen())
+	}
+}
+
+func TestModelsPanelWithoutSettingsHasNoProfiles(t *testing.T) {
+	h := modelling(t, 104, 24)
+	h.keep(`{roto`)
+	h.openModels()
+	h.typeText("pgx")
+	if strings.Contains(h.model.screen(), "perfil") || h.model.models.naming != "" {
+		t.Fatalf("pantalla:\n%s", h.model.screen())
+	}
+}
+
+// Al activar otro perfil la tabla entera pasa a ser la suya, también la fila que otro cambió
+// con el panel abierto: el perfil activo y la tabla efectiva no pueden quedar distintos.
+func TestModelsPanelProfileSwitchWritesTheWholeTable(t *testing.T) {
+	h := modelling(t, 104, 24)
+	h.keep(twoProfiles)
+	h.openModels()
+	h.keep(strings.Replace(twoProfiles, `"agents":{`, `"agents":{"ordinario":{"model":"openai-codex/gpt-6-luna","thinking":"low"},`, 1))
+	h.typeText("pps")
+	got := h.settings()
+	sol := map[string]any{"principal": map[string]any{"model": "openai-codex/gpt-6.2-sol", "thinking": "high"}}
+	if !reflect.DeepEqual(got["agents"], sol) || !reflect.DeepEqual(got["profiles"].(map[string]any)["chatgpt"], sol) {
+		t.Fatalf("guardado: %v", got)
 	}
 }

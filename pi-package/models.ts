@@ -193,6 +193,34 @@ export function deleteProfile(packageRoot: string, name: string, requestedChanne
   });
 }
 
+/**
+ * Escribe de una vez lo que deja el panel: la tabla, el perfil activo y los perfiles.
+ * Un uso a null vuelve al paquete; los usos que esta versión no conoce no se tocan.
+ */
+export function replaceModels(
+  packageRoot: string,
+  next: { agents: Partial<Record<Slot, ModelChoice | null>>; profile: string | null; profiles: Profiles },
+  requestedChannel?: string,
+): string {
+  for (const [role, choice] of Object.entries(next.agents)) {
+    if (choice && !validChoice(choice)) throw new Error(`modelo o esfuerzo inválido: ${role}`);
+  }
+  for (const [name, profile] of Object.entries(next.profiles)) {
+    if (!validProfileName(name)) throw badName(name);
+    if (!Object.values(profile).every(validChoice)) throw new Error(`modelo o esfuerzo inválido en el perfil «${name}»`);
+  }
+  if (next.profile !== null && !Object.hasOwn(next.profiles, next.profile)) throw new Error(`no hay ningún perfil «${next.profile}»`);
+  return updateSettings(packageRoot, requestedChannel, (settings) => {
+    for (const [role, choice] of Object.entries(next.agents)) {
+      if (choice) settings.agents[role] = choice;
+      else delete settings.agents[role];
+    }
+    settings.profiles = Object.fromEntries(Object.entries(next.profiles).map(([name, profile]) => [name, { ...profile }]));
+    if (next.profile === null) delete settings.profile;
+    else settings.profile = next.profile;
+  });
+}
+
 function updateSettings(packageRoot: string, requestedChannel: string | undefined, change: (settings: Settings) => void): string {
   const path = modelsPath(packageRoot, requestedChannel);
   const settings = readSettings(path);

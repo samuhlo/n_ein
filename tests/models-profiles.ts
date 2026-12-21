@@ -5,6 +5,8 @@ import { join, resolve } from "node:path";
 import {
   activateProfile, deleteProfile, loadModels, renameProfile, saveModelChoice, saveProfileAs, validProfileName,
 } from "../pi-package/models.ts";
+import { openModels } from "../pi-package/extensions/models.ts";
+import { visible } from "../pi-package/extensions/brand.ts";
 
 const root = resolve(import.meta.dir, "..");
 const temp = mkdtempSync(join(tmpdir(), "n-ein-profiles-"));
@@ -109,7 +111,83 @@ try {
   rmSync(modelsFile);
   activateProfile(root, null);
   assert.equal(existsSync(modelsFile), false);
-  console.log("models-profiles: guardar, activar, renombrar y borrar perfiles con el formato que comparte Go");
+  // --- El panel /nein:models: el perfil va en el título; p cambia, g guarda como, n renombra, x borra.
+  const KEYS: Record<string, string> = { up: "\x1b[A", down: "\x1b[B", enter: "\r", escape: "\x1b", "ctrl+s": "\x13", backspace: "\x7f" };
+  const kit = { matchesKey: (data: string, key: string) => KEYS[key] === data, truncateToWidth: (text: string) => text, visibleWidth: visible };
+  let notices: string[] = [];
+  let renders: string[] = [];
+  let sessions: string[][] = [];
+  let names: string[] = [];
+  const ctx = {
+    hasUI: true,
+    modelRegistry: { async getAvailable() { return [{ provider: "openai-codex", id: "gpt-6.2-sol" }]; } },
+    ui: {
+      async custom(factory: any) {
+        const keys = sessions.shift() ?? [KEYS.escape];
+        return await new Promise((resolveResult) => {
+          const panel = factory({ requestRender() {} }, {}, {}, resolveResult);
+          renders.push(panel.render(110).join("\n").replace(/\x1b\[[0-9;]*m/g, ""));
+          for (const data of keys) { panel.handleInput(data); renders.push(panel.render(110).join("\n").replace(/\x1b\[[0-9;]*m/g, "")); }
+        });
+      },
+      async input() { return names.shift(); },
+      notify(message: string) { notices.push(message); },
+    },
+  } as any;
+  const run = async (keys: string[][], typed: string[] = []): Promise<void> => {
+    notices = []; renders = []; sessions = keys; names = typed;
+    await openModels(ctx, kit);
+    assert.deepEqual([sessions, names], [[], []], "el panel pidió todo lo previsto");
+  };
+  const opus = { model: "claude-bridge/claude-opus-5-5", thinking: "high" };
+
+  // Una tabla con ajustes y sin perfil no tiene nombre; guardarla como perfil no escribe hasta guardar.
+  writeFileSync(modelsFile, JSON.stringify({ schema: 1, agents: { abierto: opus } }));
+  await run([["g"], [KEYS.escape]], ["mixto"]);
+  assert.ok(renders[0]!.includes("// 000  MODELOS  perfil sin nombre") && !renders[0]!.includes("n renombra"), renders[0]);
+  assert.ok(renders.at(-2)!.includes("perfil mixto •") && renders.at(-2)!.includes("n renombra · x borra"), renders.at(-2));
+  assert.deepEqual(written(), { schema: 1, agents: { abierto: opus } }, "cancelar no escribe");
+  await run([["g"], [KEYS["ctrl+s"]]], ["mixto"]);
+  assert.deepEqual(written(), { schema: 1, agents: { abierto: opus }, profiles: { mixto: { abierto: opus } }, profile: "mixto" });
+  assert.deepEqual(notices, ["perfil: mixto (clases en el próximo encargo; principal al reiniciar Pi)"], "se anuncia el perfil, no cada fila");
+
+  // Un nombre que no vale avisa y el panel vuelve como estaba.
+  await run([["g"], [KEYS.escape]], ["paquete"]);
+  assert.ok(notices.some((notice) => notice.includes("nombre de perfil inválido")), notices.join("\n"));
+  assert.ok(renders.at(-2)!.includes("perfil mixto") && !renders.at(-2)!.includes("•"));
+
+  // p recorre paquete, los guardados y vuelta; activar otro cambia la tabla efectiva entera.
+  copyFileSync(shared, modelsFile);
+  await run([["p", "p", KEYS["ctrl+s"]]]);
+  assert.ok(renders[1]!.includes("perfil paquete •") && renders[2]!.includes("perfil chatgpt •"), renders[2]);
+  let saved = loadModels(root);
+  assert.deepEqual([saved.profile, saved.overridden, saved.principal], ["chatgpt", ["principal"], solHigh]);
+  assert.deepEqual(saved.profiles["todo claude"], { principal: fable, riesgo: fableHigh }, "el otro perfil queda como estaba");
+  assert.deepEqual(notices, ["perfil: chatgpt (clases en el próximo encargo; principal al reiniciar Pi)"]);
+
+  // Editar con un perfil activo edita ese perfil, y lo editado sigue ahí tras pasar por los otros.
+  await run([[KEYS.down, "e", "p", "p", "p", KEYS["ctrl+s"]]]);
+  saved = loadModels(root);
+  assert.equal(saved.profile, "chatgpt");
+  assert.deepEqual(saved.profiles.chatgpt, { principal: solHigh, mecanico: { model: "openai-codex/gpt-6-luna", thinking: "xhigh" } });
+  assert.deepEqual(saved.routing.mecanico, { model: "openai-codex/gpt-6-luna", thinking: "xhigh" });
+
+  // Renombrar no pisa otro perfil; borrar el activo deja la tabla sin nombre, con sus modelos.
+  await run([["n"], ["n"], [KEYS["ctrl+s"]]], ["todo claude", "gpt"]);
+  assert.ok(notices.some((notice) => notice.includes("ya hay un perfil «todo claude»")), notices.join("\n"));
+  saved = loadModels(root);
+  assert.deepEqual([saved.profile, Object.keys(saved.profiles).sort()], ["gpt", ["gpt", "todo claude"]]);
+  await run([["x", KEYS["ctrl+s"]]]);
+  assert.ok(renders[1]!.includes("perfil sin nombre •"), renders[1]);
+  saved = loadModels(root);
+  assert.deepEqual([saved.profile, Object.keys(saved.profiles), saved.principal], [null, ["todo claude"], solHigh]);
+
+  // La tabla sin nombre no se pierde al asomarse a un perfil: la rueda vuelve a ella.
+  await run([["p", "p", "p", KEYS["ctrl+s"]]]);
+  assert.ok(renders[3]!.includes("perfil sin nombre") && !renders[3]!.includes("•"), renders[3]);
+  assert.deepEqual(notices, ["Sin cambios."]);
+
+  console.log("models-profiles: guardar, activar, renombrar y borrar perfiles con el formato que comparte Go, y desde el panel");
 } finally {
   for (const [key, env] of [["N_EIN_MODELS_FILE", previous.file], ["N_EIN_CHANNEL", previous.channel]] as const) {
     if (env === undefined) delete process.env[key]; else process.env[key] = env;

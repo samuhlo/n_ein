@@ -43,6 +43,7 @@ function initialData(cwd: string): BannerData {
   try {
     const effective = loadModels(packageRoot);
     models = {
+      ...(effective.profile ? { profile: effective.profile } : {}),
       principal: shortModel(effective.principal.model, effective.principal.thinking),
       mecanico: shortModel(effective.routing.mecanico.model, effective.routing.mecanico.thinking),
       ordinario: shortModel(effective.routing.ordinario.model, effective.routing.ordinario.thinking),
