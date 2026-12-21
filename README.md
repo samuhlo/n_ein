@@ -81,7 +81,7 @@ Abre `nein`, entra en Pi y cuenta qué necesitas. El agente elige las skills y n
 | **riesgo** | Datos, permisos, contratos, concurrencia, despliegue | `gpt-6.2-sol` · high |
 | **abierto** | Diseño sin cerrar | `gpt-6.2-sol` · high |
 
-Un prefijo (`[luna]`, `[sol high]`) o `/nein:modo` lo fija a mano; `/nein:models` abre el panel de la tabla. El reparto sale del [banco del 5 de octubre](evals/results/2026-10-05-modelos-de-trabajo.md), medido con Sol 6; Sol 6.2 entró el 11 de diciembre sin banco propio. Opcional: **abierto** puede ir a Opus 5.5 high con tu suscripción de Claude (`claude-bridge/claude-opus-5-5` en el panel); Opus diseña y decide, y tras «hazlo» la obra sigue en Sol o Luna. La línea de estado de Pi enseña la cuota de Codex y de Claude. [Guía](docs/guia.md#modelos-por-encargo).
+Un prefijo (`[luna]`, `[sol high]`) o `/nein:modo` lo fija a mano; `/nein:models` abre el panel de la tabla, que se puede guardar como perfil con nombre para cambiar entre varias; si la cuota corta un turno, n_ein ofrece pasar a otro perfil además de esperar. El reparto sale del [banco del 5 de octubre](evals/results/2026-10-05-modelos-de-trabajo.md), medido con Sol 6; Sol 6.2 entró el 11 de diciembre sin banco propio. Opcional: **abierto** puede ir a Opus 5.5 high con tu suscripción de Claude (`claude-bridge/claude-opus-5-5` en el panel); Opus diseña y decide, y tras «hazlo» la obra sigue en Sol o Luna. La línea de estado de Pi enseña la cuota de Codex y de Claude. [Guía](docs/guia.md#modelos-por-encargo).
 
 ---
 

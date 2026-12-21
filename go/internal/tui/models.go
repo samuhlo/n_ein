@@ -7,10 +7,14 @@ package tui
 // Claude. enter abre el catálogo, que se estrecha escribiendo. Nada se aplica
 // ni se escribe hasta guardar: la fila de la sesión cambia el modelo de esta
 // conversación y las demás van a models.json del canal, donde las lee Pi.
+// La tabla puede guardarse con un nombre: un perfil. El activo va en el título
+// y `p` pasa al siguiente, con sus modelos en las filas.
 // =============================================================================
 
 import (
 	"fmt"
+	"maps"
+	"reflect"
 	"slices"
 	"strings"
 	"unicode/utf8"
@@ -69,7 +73,18 @@ type modelsView struct {
 	// warned dice que esc ya avisó de los cambios sin guardar; failure, por qué no se guardó.
 	warned  bool
 	failure string
+	// naming abre el campo del nombre de un perfil, para guardar la tabla o renombrar el activo.
+	naming, name string
+	// loose es la tabla sin nombre que había al pasar a un perfil: se puede volver a ella.
+	loose map[string]models.Choice
 }
+
+const (
+	namingSave   = "save"
+	namingRename = "rename"
+	// looseProfile marca en la rueda de perfiles la tabla sin nombre; ningún perfil puede llamarse así.
+	looseProfile = "/"
+)
 
 // option es una fila del catálogo: un modelo de Pi o el id escrito a mano.
 type option struct {
@@ -118,10 +133,16 @@ func (m Model) openModels(msg modelsMsg) Model {
 		catalog: msg.catalog, rows: []string{rowSession},
 		session: msg.session, sessionWas: msg.session,
 		defaults: msg.defaults, saved: msg.saved, path: msg.path, broken: msg.broken,
-		draft: models.Saved{Agents: map[string]models.Choice{}, Claude: msg.saved.Claude},
+		draft: models.Saved{
+			Agents: maps.Clone(msg.saved.Agents), Claude: msg.saved.Claude,
+			Profile: msg.saved.Profile, Profiles: map[string]map[string]models.Choice{},
+		},
 	}
-	for role, choice := range msg.saved.Agents {
-		v.draft.Agents[role] = choice
+	if v.draft.Agents == nil {
+		v.draft.Agents = map[string]models.Choice{}
+	}
+	for name, profile := range msg.saved.Profiles {
+		v.draft.Profiles[name] = maps.Clone(profile)
 	}
 	if msg.defaults != nil && msg.broken == "" {
 		v.rows = append(append(append(v.rows, models.Principal), models.Classes...), rowClaude)
@@ -166,7 +187,118 @@ func (v *modelsView) changed(row string) bool {
 }
 
 func (v *modelsView) dirty() bool {
-	return slices.ContainsFunc(v.rows, v.changed)
+	return slices.ContainsFunc(v.rows, v.changed) || v.profileChanged()
+}
+
+// ----------------------------------------------------------------------------
+// PERFILES
+// ----------------------------------------------------------------------------
+
+// profiled dice si el panel puede tocar perfiles: hace falta la tabla guardada.
+func (v *modelsView) profiled() bool { return len(v.rows) > 1 }
+
+// profileChanged dice si cambió qué perfil está activo o lo que guarda alguno de los otros.
+// Lo que cambia dentro del activo ya lo marcan sus filas.
+func (v *modelsView) profileChanged() bool {
+	if v.draft.Profile != v.saved.Profile || len(v.draft.Profiles) != len(v.saved.Profiles) {
+		return true
+	}
+	for name, profile := range v.draft.Profiles {
+		kept, ok := v.saved.Profiles[name]
+		if !ok || (name != v.draft.Profile && !reflect.DeepEqual(profile, kept)) {
+			return true
+		}
+	}
+	return false
+}
+
+// wheel son los perfiles por los que pasa `p`: el paquete, los guardados y, si la hay, la tabla sin nombre.
+func (v *modelsView) wheel() []string {
+	names := append([]string{""}, v.draft.ProfileNames()...)
+	if v.loose != nil || (v.draft.Profile == "" && len(v.draft.Agents) > 0) {
+		names = append(names, looseProfile)
+	}
+	return names
+}
+
+// current es dónde está la tabla en la rueda.
+func (v *modelsView) current() string {
+	switch {
+	case v.draft.Profile != "":
+		return v.draft.Profile
+	case len(v.draft.Agents) > 0:
+		return looseProfile
+	}
+	return ""
+}
+
+// nextProfile pone en las filas el perfil siguiente. Lo editado en el que se deja no se pierde:
+// se queda en su perfil del borrador, o apartado si la tabla no tenía nombre.
+func (v *modelsView) nextProfile() {
+	wheel, here := v.wheel(), v.current()
+	switch {
+	case here == looseProfile:
+		v.loose = maps.Clone(v.draft.Agents)
+	case here != "":
+		v.draft.Profiles[here] = maps.Clone(v.draft.Agents)
+	}
+	switch next := wheel[(slices.Index(wheel, here)+1)%len(wheel)]; next {
+	case "":
+		v.draft.Agents, v.draft.Profile = map[string]models.Choice{}, ""
+	case looseProfile:
+		v.draft.Agents, v.draft.Profile = maps.Clone(v.loose), ""
+	default:
+		v.draft.Agents, v.draft.Profile = maps.Clone(v.draft.Profiles[next]), next
+	}
+}
+
+// named cierra el campo del nombre: guarda la tabla como perfil o renombra el activo.
+// Devuelve por qué no se pudo, o nada.
+func (m Model) named() string {
+	v := m.models
+	name := strings.Join(strings.Fields(v.name), " ")
+	if !models.ValidProfileName(name) {
+		return m.w.profileBadName
+	}
+	// Ni guardar como ni renombrar pisan otro perfil: se perdería sin haberlo visto.
+	if name != v.draft.Profile && v.draft.Profiles[name] != nil {
+		return m.w.profileTaken(name)
+	}
+	if v.naming == namingRename {
+		if err := v.draft.Rename(v.draft.Profile, name); err != nil {
+			return err.Error()
+		}
+		return ""
+	}
+	if err := v.draft.SaveAs(name); err != nil {
+		return err.Error()
+	}
+	// La tabla ya tiene nombre: no queda ninguna suelta a la que volver.
+	v.loose = nil
+	return ""
+}
+
+func (m Model) nameKey(key tea.KeyPressMsg) (tea.Model, tea.Cmd) {
+	v := m.models
+	v.failure = ""
+	switch value := key.String(); {
+	case value == "esc":
+		v.naming = ""
+	case value == "enter":
+		if v.failure = m.named(); v.failure == "" {
+			v.naming = ""
+		}
+	case value == "backspace":
+		if v.name != "" {
+			_, size := utf8.DecodeLastRuneInString(v.name)
+			v.name = v.name[:len(v.name)-size]
+		}
+	case value == "ctrl+u":
+		v.name = ""
+	case key.Text != "":
+		v.name = limitRunes(v.name+termtext.Clean(key.Text), queryLimit)
+	}
+	return m, nil
 }
 
 // levels son los niveles que admite un modelo. De uno que Pi no lista no se sabe: todos.
@@ -279,6 +411,9 @@ func (m Model) modelsKey(key tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 	if v.picking {
 		return m.pickKey(key)
 	}
+	if v.naming != "" {
+		return m.nameKey(key)
+	}
 	value := key.String()
 	warned := v.warned
 	v.warned, v.failure = false, ""
@@ -311,6 +446,24 @@ func (m Model) modelsKey(key tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 		v.filter("")
 	case "s", "ctrl+s":
 		return m.saveModels()
+	}
+	if !v.profiled() {
+		return m, nil
+	}
+	switch value {
+	case "p":
+		v.nextProfile()
+	case "g":
+		v.naming, v.name = namingSave, ""
+	case "n":
+		if v.draft.Profile != "" {
+			v.naming, v.name = namingRename, v.draft.Profile
+		}
+	case "x":
+		// Borrar el activo deja la tabla como está, sin nombre.
+		if v.draft.Profile != "" {
+			_ = v.draft.Delete(v.draft.Profile)
+		}
 	}
 	return m, nil
 }
@@ -352,8 +505,12 @@ func (m Model) pickKey(key tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 
 // modelsPaste lleva lo pegado al filtro del catálogo, en una línea.
 func (m *Model) modelsPaste(content string) {
-	if v := m.models; v.picking {
-		v.filter(v.query + strings.Join(strings.Fields(termtext.Clean(content)), " "))
+	v := m.models
+	switch line := strings.Join(strings.Fields(termtext.Clean(content)), " "); {
+	case v.picking:
+		v.filter(v.query + line)
+	case v.naming != "":
+		v.name = limitRunes(v.name+line, queryLimit)
 	}
 }
 
@@ -365,14 +522,28 @@ func (m *Model) modelsPaste(content string) {
 // se puede escribir el panel sigue abierto con el motivo, y la sesión no se toca.
 func (m Model) saveModels() (tea.Model, tea.Cmd) {
 	v := m.models
-	var stored []string
+	profiles := v.profileChanged()
+	var stored, told []string
 	for _, row := range v.rows {
-		if row != rowSession && v.changed(row) {
+		if row == rowSession {
+			continue
+		}
+		// Con otro perfil activo la tabla entera es otra: se escriben todas sus filas y se anuncia el perfil.
+		if v.changed(row) || (profiles && row != rowClaude) {
 			stored = append(stored, row)
 		}
+		if v.changed(row) && (!profiles || row == rowClaude) {
+			told = append(told, row)
+		}
 	}
-	if len(stored) > 0 {
+	if len(stored) > 0 || profiles {
 		err := models.Update(v.path, func(saved *models.Saved) {
+			if profiles {
+				saved.Profile, saved.Profiles = v.draft.Profile, map[string]map[string]models.Choice{}
+				for name, profile := range v.draft.Profiles {
+					saved.Profiles[name] = maps.Clone(profile)
+				}
+			}
 			for _, row := range stored {
 				drafted, isDrafted := v.draft.Agents[row]
 				switch {
@@ -389,7 +560,10 @@ func (m Model) saveModels() (tea.Model, tea.Cmd) {
 			v.failure = err.Error()
 			return m, nil
 		}
-		for _, row := range stored {
+		if profiles {
+			m.note("info", m.w.profileSaved(m.profileName(v.current())))
+		}
+		for _, row := range told {
 			m.note("info", m.w.modelSaved(m.w.modelRows[row], m.savedValue(row), m.w.modelWhen[m.whenKey(row)]))
 		}
 	}
@@ -493,7 +667,7 @@ func (m Model) modelsBody(width, rows int) ([]string, int) {
 	if columns.origin {
 		head += gap + m.w.colOrigin
 	}
-	lines := []string{p.Heading(1, m.w.modelsHeading), ""}
+	lines := []string{m.modelsTitle(width), ""}
 	// En estrecho las tres columnas se explican solas y la fila de cabecera no cabe entera.
 	if !columns.short {
 		lines = append(lines, p.Fg(brand.Faint, strings.TrimRight(head, " ")))
@@ -563,6 +737,38 @@ func (m Model) modelsBody(width, rows int) ([]string, int) {
 		}
 	}
 	return window(lines, marked, rows)
+}
+
+// profileName es cómo se llama en pantalla un puesto de la rueda de perfiles.
+func (m Model) profileName(name string) string {
+	switch name {
+	case "":
+		return m.w.profilePackage
+	case looseProfile:
+		return m.w.profileLoose
+	}
+	return name
+}
+
+// modelsTitle es el título del panel con el perfil activo y, si caben, sus teclas.
+func (m Model) modelsTitle(width int) string {
+	v, p := m.models, m.p
+	title := p.Heading(1, m.w.modelsHeading)
+	if !v.profiled() {
+		return title
+	}
+	title += "  " + p.Fg(brand.Faint, m.w.profileLabel) + " " + p.Fg(brand.Concrete, m.profileName(v.current()))
+	if v.profileChanged() {
+		title += " " + p.Fg(brand.Yellow, "•")
+	}
+	keys := m.w.keysProfile
+	if v.draft.Profile != "" {
+		keys = m.w.keysProfileNamed
+	}
+	if room := width - ansi.StringWidth(title) - 3; room >= ansi.StringWidth(strings.Split(keys, " · ")[0]) {
+		title += "   " + p.Fg(brand.Faint, fitKeys(keys, room))
+	}
+	return ansi.Truncate(title, width, "…")
 }
 
 // window recorta las líneas a rows conservando la marcada a la vista.
@@ -659,6 +865,13 @@ func (m Model) modelsFoot(total, across int) ([]string, int) {
 	lines := []string{ansi.Truncate(m.workingLine(), total, "…"), "", p.Fg(brand.Structure, strings.Repeat("─", total))}
 	if v.picking {
 		return append(lines, m.field(v.query, m.w.filterHint, total), "", p.Fg(brand.Faint, fitKeys(m.w.keysPick, across)), ""), 3
+	}
+	if v.naming != "" {
+		lines = append(lines, m.field(v.name, m.w.profileNameHint, total))
+		if v.failure != "" {
+			return append(lines, "  "+p.Fg(brand.Removed, ansi.Truncate("× "+v.failure, max(1, total-2), "…")), p.Fg(brand.Faint, fitKeys(m.w.keysProfileName, across)), ""), 3
+		}
+		return append(lines, "", p.Fg(brand.Faint, fitKeys(m.w.keysProfileName, across)), ""), 3
 	}
 	row := v.rows[v.cursor]
 	hint := p.Fg(brand.Faint, ansi.Truncate(m.modelHint(row), max(1, total-2), "…"))

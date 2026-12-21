@@ -50,6 +50,10 @@ type words struct {
 	pickFor, customModel, modelsBroken                           func(string) string
 	modelSaved, answering                                        func(string, string, string) string
 	modelSet                                                     func(string, string) string
+	// Perfiles: juegos de modelos con nombre, en el título del panel.
+	profileLabel, profilePackage, profileLoose, profileNameHint    string
+	keysProfile, keysProfileNamed, keysProfileName, profileBadName string
+	profileSaved, profileTaken                                     func(string) string
 	logIn, keysReopen                                            string
 	tooSmall                                                     string
 	retrying, compacting                                         string
@@ -186,6 +190,14 @@ var spanish = words{
 	customModel:  func(id string) string { return "usar " + id + " tal cual" },
 	modelsBroken: func(reason string) string { return "los ajustes guardados no se pueden editar aquí: " + reason },
 	modelSaved:   func(use, value, when string) string { return use + ": " + value + " · " + when },
+	profileLabel: "perfil", profilePackage: "paquete", profileLoose: "sin nombre", profileNameHint: "nombre del perfil",
+	keysProfile: "p cambia · g guarda como", keysProfileNamed: "p cambia · g guarda como · n renombra · x borra",
+	keysProfileName: "enter guarda · esc vuelve",
+	profileBadName:  "nombre no válido: letras, cifras, espacios y _.-, hasta 24; «paquete» está reservado",
+	profileSaved: func(name string) string {
+		return "perfil: " + name + " · clases desde el próximo encargo, principal al abrir la próxima sesión"
+	},
+	profileTaken: func(name string) string { return "ya hay un perfil «" + name + "»" },
 	answering: func(model, level, class string) string {
 		text := "ahora responde " + model
 		if level != "" {
@@ -380,6 +392,14 @@ var english = words{
 	customModel:  func(id string) string { return "use " + id + " as typed" },
 	modelsBroken: func(reason string) string { return "the saved settings cannot be edited here: " + reason },
 	modelSaved:   func(use, value, when string) string { return use + ": " + value + " · " + when },
+	profileLabel: "profile", profilePackage: "package", profileLoose: "unnamed", profileNameHint: "profile name",
+	keysProfile: "p switch · g save as", keysProfileNamed: "p switch · g save as · n rename · x delete",
+	keysProfileName: "enter saves · esc back",
+	profileBadName:  "invalid name: letters, digits, spaces and _.-, up to 24; “paquete” is reserved",
+	profileSaved: func(name string) string {
+		return "profile: " + name + " · classes from the next job, main when the next session opens"
+	},
+	profileTaken: func(name string) string { return "there is already a profile “" + name + "”" },
 	answering: func(model, level, class string) string {
 		text := "now answering: " + model
 		if level != "" {

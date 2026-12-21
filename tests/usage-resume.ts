@@ -1,7 +1,9 @@
 // [FLOW] CUOTA AGOTADA — cuenta atrás viva y continuación tras el reinicio, con reloj simulado.
 import { strict as assert } from "node:assert";
 import { createUsage } from "../pi-package/extensions/usage.ts";
-import { limitStop, whenText, type Reading } from "../pi-package/extensions/usage-core.ts";
+import { alternatives, limitStop, whenText, type Reading } from "../pi-package/extensions/usage-core.ts";
+import type { ProfileTable } from "../pi-package/models.ts";
+import { CLASSES, ROUTE_QUERY, SESSION_ROUTING, type JobClass, type RoutingTable } from "../pi-package/router.ts";
 
 const base = new Date(2026, 11, 17, 12, 25, 0).getTime();
 const codex = (percent: number, resetsAt: number, reached = percent >= 100): Reading => ({ provider: "Codex", windows: [{ label: "5h", percent, resetsAt }], reached, overage: false });
@@ -23,8 +25,11 @@ assert.match(whenText(base + 3 * 86_400_000, base), /^el dom 20 a las 12:25 \(en
 
 // [FLOW] Extensión con un Pi falso y un reloj que avanza a mano.
 type Handler = (event: unknown, ctx: unknown) => unknown;
-function harness(answer: number | undefined) {
+type Setup = { tables?: ProfileTable[]; model?: string; clase?: JobClass; missing?: string[]; refuses?: boolean; slow?: boolean };
+function harness(answer: number | undefined, setup: Setup = {}) {
   let now = base;
+  const session = { model: setup.model ?? "nein/auto", thinking: "", routing: undefined as RoutingTable | undefined };
+  const find = (provider: string, id: string) => (setup.missing?.includes(`${provider}/${id}`) ? undefined : { provider, id });
   const hooks = new Map<string, Handler[]>();
   const ticks: (() => void)[] = [];
   let stopped = 0;
@@ -36,15 +41,33 @@ function harness(answer: number | undefined) {
   const pi = {
     on(name: string, fn: Handler): void { hooks.set(name, [...(hooks.get(name) ?? []), fn]); },
     async sendUserMessage(text: string): Promise<void> { sent.push(text); },
+    async setModel(model: { provider: string; id: string }): Promise<boolean> {
+      if (setup.refuses) return false;
+      session.model = `${model.provider}/${model.id}`;
+      return true;
+    },
+    setThinkingLevel(level: string): void { session.thinking = level; },
+    // El enrutador de verdad contesta la clase del encargo y recibe la tabla de la sesión.
+    events: {
+      on(): () => void { return () => {}; },
+      emit(name: string, data: unknown): void {
+        if (name === ROUTE_QUERY && setup.clase) (data as { clase?: JobClass }).clase = setup.clase;
+        if (name === SESSION_ROUTING) session.routing = (data as { routing: RoutingTable }).routing;
+      },
+    },
   };
   const ctx = {
     hasUI: true,
+    get model() { const [provider, id] = session.model.split("/"); return { provider, id }; },
+    modelRegistry: { find },
     isIdle: (): boolean => idle,
     ui: {
       setStatus(key: string, text: string | undefined): void { status.set(key, text); },
       notify(text: string): void { notices.push(text); },
       async select(title: string, options: string[]): Promise<string | undefined> {
         asked.push({ title, options });
+        // El usuario tarda en contestar: da tiempo a que pase otra cosa mientras el selector sigue abierto.
+        if (setup.slow) await new Promise((done) => setTimeout(done, 5));
         return answer === undefined ? undefined : options[answer];
       },
     },
@@ -52,12 +75,12 @@ function harness(answer: number | undefined) {
   createUsage(pi as never, {
     now: () => now,
     every(fn: () => void): () => void { ticks.push(fn); return () => { stopped++; }; },
-  });
+  }, () => setup.tables ?? []);
   const emit = async (name: string, event: unknown = {}): Promise<void> => {
     for (const fn of hooks.get(name) ?? []) await fn(event, ctx);
   };
   return {
-    emit, sent, status, notices, asked,
+    emit, sent, status, notices, asked, session,
     advance(ms: number): void { now += ms; for (const tick of ticks) tick(); },
     set busy(value: boolean) { idle = !value; },
     get stopped(): number { return stopped; },
@@ -139,4 +162,109 @@ for (const cancel of ["rechaza", "escribe", "ocupada"] as const) {
   assert.equal(h.asked.length, 0);
 }
 
-console.log("usage resume: cuenta atrás viva, pregunta tras el límite y continuación a la hora");
+// [FLOW] Cambiar de perfil en vez de esperar.
+const choice = (model: string, thinking = "high") => ({ model, thinking });
+const table = (name: string, principal: string, route: string): ProfileTable => ({
+  name, principal: choice(principal, "medium"),
+  routing: Object.fromEntries(CLASSES.map((clase) => [clase, choice(route, clase === "riesgo" ? "xhigh" : "high")])) as RoutingTable,
+});
+const tables = [
+  table("gpt barato", "nein/auto", "openai-codex/gpt-6-luna"),
+  table("mixto", "nein/auto", "claude-bridge/claude-opus-5-5"),
+  table("todo claude", "claude-bridge/claude-fable-5-2", "claude-bridge/claude-fable-5-2"),
+];
+
+// Solo sirven los perfiles que responden con otra suscripción, y que no esté agotada también.
+assert.deepEqual(alternatives(tables, "riesgo", "Codex", new Map(), base).map((option) => [option.profile.name, option.target]), [
+  ["mixto", choice("claude-bridge/claude-opus-5-5", "xhigh")],
+  ["todo claude", choice("claude-bridge/claude-fable-5-2", "medium")],
+]);
+assert.deepEqual(alternatives(tables, "riesgo", "Claude", new Map(), base).map((option) => option.profile.name), ["gpt barato"]);
+const claudeOut: Reading = { provider: "Claude", reached: true, overage: false, windows: [{ label: "5h", percent: 100, resetsAt: base + 3600_000 }] };
+assert.deepEqual(alternatives(tables, "riesgo", "Codex", new Map([["Claude", claudeOut]]), base), [], "con las dos agotadas no hay a dónde ir");
+assert.equal(alternatives(tables, "riesgo", "Codex", new Map([["Claude", claudeOut]]), base + 2 * 3600_000).length, 2, "una lectura agotada cuya ventana ya pasó no cuenta");
+
+// Con nein/auto, el encargo sigue en su clase con la tabla del perfil: el modelo de la sesión no cambia.
+{
+  const h = harness(1, { tables, clase: "riesgo" });
+  await h.emit("session_start");
+  await h.emit("provider_stream_event", codexEvent(100, 130));
+  await h.limit();
+  assert.deepEqual(h.asked[0]!.options, [
+    "Continuar a las 14:36 (en 2h 11m)",
+    "Cambiar al perfil «mixto» y seguir ahora (claude-opus-5-5 · xhigh)",
+    "Cambiar al perfil «todo claude» y seguir ahora (claude-fable-5-2 · medium)",
+    "No, lo retomo yo",
+  ]);
+  assert.match(h.asked[0]!.title, /relee la conversación sin caché/);
+  assert.deepEqual([h.session.model, h.session.routing?.riesgo], ["nein/auto", choice("claude-bridge/claude-opus-5-5", "xhigh")]);
+  assert.deepEqual(h.sent, ["Continúa donde lo dejaste."]);
+  assert.equal(h.status.get("nein-profile"), "perfil «mixto» en esta sesión");
+  assert.match(h.notices.at(-1) ?? "", /perfil «mixto».*El perfil activo no cambia/s);
+  h.advance(200 * 60_000);
+  assert.equal(h.sent.length, 1, "cambiar de perfil no programa además la continuación");
+  // El aviso dura mientras la sesión siga con el principal del perfil: elegir otro modelo a mano lo retira.
+  await h.emit("model_select", { model: { provider: "nein", id: "auto" } });
+  assert.equal(h.status.get("nein-profile"), "perfil «mixto» en esta sesión");
+  await h.emit("model_select", { model: { provider: "openai-codex", id: "gpt-6-luna" } });
+  assert.equal(h.status.get("nein-profile"), undefined);
+}
+
+// Un perfil con modelo fijo cambia el modelo de la sesión, con su esfuerzo.
+{
+  const h = harness(2, { tables, clase: "riesgo" });
+  await h.emit("session_start");
+  await h.emit("provider_stream_event", codexEvent(100, 130));
+  await h.limit();
+  assert.deepEqual([h.session.model, h.session.thinking, h.session.routing], ["claude-bridge/claude-fable-5-2", "medium", undefined]);
+  assert.deepEqual(h.sent, ["Continúa donde lo dejaste."]);
+}
+
+// Una sesión con modelo fijo que pasa a un perfil de nein/auto: entra el enrutador con la tabla del perfil.
+{
+  const h = harness(1, { tables, model: "openai-codex/gpt-6.2-sol" });
+  await h.emit("session_start");
+  await h.emit("provider_stream_event", codexEvent(100, 130));
+  await h.limit();
+  assert.equal(h.asked[0]!.options[1], "Cambiar al perfil «mixto» y seguir ahora (claude-opus-5-5 · high)", "sin encargo enrutado cuenta la clase ordinaria");
+  assert.deepEqual([h.session.model, h.session.routing?.ordinario.model], ["nein/auto", "claude-bridge/claude-opus-5-5"]);
+  assert.deepEqual(h.sent, ["Continúa donde lo dejaste."]);
+}
+
+// Sin hora conocida ya no solo se avisa: se puede cambiar, aunque no programar.
+{
+  const h = harness(0, { tables, clase: "ordinario" });
+  await h.emit("session_start");
+  await h.limit();
+  assert.deepEqual(h.asked[0]!.options.map((option) => option.slice(0, 21)), ["Cambiar al perfil «mi", "Cambiar al perfil «to", "No, lo retomo yo"]);
+  assert.match(h.asked[0]!.title, /no se sabe cuándo se restablece/);
+  assert.deepEqual(h.sent, ["Continúa donde lo dejaste."]);
+}
+
+// Rechazar o escribir mientras se pregunta no cambia nada; esperar sigue funcionando con perfiles a la vista.
+for (const [answer, typed] of [[3, false], [1, true], [0, false]] as const) {
+  const h = harness(answer, { tables, clase: "riesgo", slow: typed });
+  await h.emit("session_start");
+  await h.emit("provider_stream_event", codexEvent(100, 30));
+  if (typed) {
+    await h.emit("agent_end", { messages: [failed("Codex error: The usage limit has been reached")] });
+    await h.emit("agent_settled");
+    await h.emit("input", { source: "interactive" });
+    await new Promise((done) => setTimeout(done, 20));
+  } else await h.limit();
+  assert.deepEqual([h.session.model, h.session.routing, h.status.get("nein-profile")], ["nein/auto", undefined, undefined], String(answer));
+  h.advance(40 * 60_000);
+  assert.deepEqual(h.sent, answer === 0 ? ["Continúa donde lo dejaste: el límite de uso se ha restablecido."] : [], String(answer));
+}
+
+// Un modelo fuera del catálogo, o que Pi no acepta, se dice y no se envía nada.
+for (const setup of [{ missing: ["claude-bridge/claude-fable-5-2"] }, { refuses: true }, { missing: ["claude-bridge/claude-opus-5-5"], pick: 1 }]) {
+  const h = harness(setup.pick ?? 2, { tables, clase: "riesgo", ...setup });
+  await h.emit("session_start");
+  await h.emit("provider_stream_event", codexEvent(100, 30));
+  await h.limit();
+  assert.match(h.notices.at(-1) ?? "", /No puedo pasar a claude-bridge\/claude-(fable-5-2|opus-5-5)/, JSON.stringify(setup));
+  assert.deepEqual([h.sent, h.session.model, h.session.routing, h.status.get("nein-profile")], [[], "nein/auto", undefined, undefined], JSON.stringify(setup));
+}
+
+console.log("usage resume: cuenta atrás viva, pregunta tras el límite, continuación a la hora y cambio de perfil");

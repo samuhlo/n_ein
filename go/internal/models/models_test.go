@@ -200,3 +200,150 @@ func TestDefaultsComeFromThePackage(t *testing.T) {
 		t.Fatalf("defaults = %v, err = %v", real, err)
 	}
 }
+
+// El fichero con perfiles que comparten los tests de Go y de Pi (tests/models.ts).
+const sharedProfiles = "../../../tests/fixtures/models-profiles.json"
+
+var (
+	fable  = Choice{Model: "claude-bridge/claude-fable-5-2", Thinking: "medium"}
+	fableH = Choice{Model: "claude-bridge/claude-fable-5-2", Thinking: "high"}
+	solH   = Choice{Model: "openai-codex/gpt-6.2-sol", Thinking: "high"}
+)
+
+func TestReadsProfiles(t *testing.T) {
+	saved, err := Read(sharedProfiles)
+	want := Saved{
+		Agents:  map[string]Choice{"principal": fable, "riesgo": fableH},
+		Profile: "todo claude",
+		Profiles: map[string]map[string]Choice{
+			"todo claude": {"principal": fable, "riesgo": fableH},
+			"chatgpt":     {"principal": solH},
+		},
+	}
+	if err != nil || !reflect.DeepEqual(saved, want) {
+		t.Fatalf("saved = %+v, err = %v", saved, err)
+	}
+	if got := saved.ProfileNames(); !reflect.DeepEqual(got, []string{"chatgpt", "todo claude"}) {
+		t.Fatalf("nombres = %v", got)
+	}
+}
+
+func TestWritesProfilesAsPiReadsThem(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "models.json")
+	steps := []func(*Saved) error{
+		// Lo que hay se guarda con un nombre, y ese perfil queda activo.
+		func(saved *Saved) error { saved.Agents["principal"] = solH; return saved.SaveAs("chatgpt") },
+		func(saved *Saved) error {
+			saved.Agents = map[string]Choice{"principal": fable}
+			return saved.SaveAs("todo claude")
+		},
+		// Con un perfil activo, un cambio en la tabla se guarda en ese perfil.
+		func(saved *Saved) error { saved.Agents["riesgo"] = fableH; return nil },
+	}
+	for i, step := range steps {
+		var failed error
+		if err := Update(path, func(saved *Saved) { failed = step(saved) }); err != nil || failed != nil {
+			t.Fatalf("paso %d: %v, %v", i, err, failed)
+		}
+	}
+	if got, want := decoded(t, path), decoded(t, sharedProfiles); !reflect.DeepEqual(got, want) {
+		t.Fatalf("escrito = %v\nquiero  = %v", got, want)
+	}
+}
+
+func TestActivateRenameAndDeleteProfiles(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "models.json")
+	data, _ := os.ReadFile(sharedProfiles)
+	os.WriteFile(path, data, 0o600)
+	update := func(change func(*Saved) error) Saved {
+		t.Helper()
+		var failed error
+		if err := Update(path, func(saved *Saved) { failed = change(saved) }); err != nil || failed != nil {
+			t.Fatalf("%v, %v", err, failed)
+		}
+		saved, err := Read(path)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return saved
+	}
+	// Activar cambia la tabla efectiva, la que leen el enrutador y el revisor, y no toca el otro perfil.
+	saved := update(func(saved *Saved) error { return saved.Activate("chatgpt") })
+	if saved.Profile != "chatgpt" || !reflect.DeepEqual(saved.Agents, map[string]Choice{"principal": solH}) ||
+		!reflect.DeepEqual(saved.Profiles["todo claude"], map[string]Choice{"principal": fable, "riesgo": fableH}) {
+		t.Fatalf("saved = %+v", saved)
+	}
+	saved = update(func(saved *Saved) error { return saved.Rename("chatgpt", "gpt") })
+	if saved.Profile != "gpt" || !reflect.DeepEqual(saved.ProfileNames(), []string{"gpt", "todo claude"}) {
+		t.Fatalf("saved = %+v", saved)
+	}
+	// Borrar el activo conserva la tabla: deja de tener nombre, no de valer.
+	saved = update(func(saved *Saved) error { return saved.Delete("gpt") })
+	if saved.Profile != "" || !reflect.DeepEqual(saved.Agents, map[string]Choice{"principal": solH}) || len(saved.Profiles) != 1 {
+		t.Fatalf("saved = %+v", saved)
+	}
+	// El paquete es el perfil sin nombre ni ajustes.
+	saved = update(func(saved *Saved) error { return saved.Activate("todo claude") })
+	saved = update(func(saved *Saved) error { return saved.Activate("") })
+	if saved.Profile != "" || len(saved.Agents) != 0 || len(saved.Profiles["todo claude"]) != 2 {
+		t.Fatalf("saved = %+v", saved)
+	}
+	// Sin perfiles ni activo, el fichero vuelve a ser el de antes de los perfiles.
+	update(func(saved *Saved) error { return saved.Delete("todo claude") })
+	if got := decoded(t, path); !reflect.DeepEqual(got, map[string]any{"schema": 1.0, "agents": map[string]any{}}) {
+		t.Fatalf("escrito = %v", got)
+	}
+}
+
+func TestRefusesBadProfileOperations(t *testing.T) {
+	saved, _ := Read(sharedProfiles)
+	for name, err := range map[string]error{
+		"activar uno que no existe": saved.Activate("otro"),
+		"nombre vacío":              saved.SaveAs("  "),
+		"nombre reservado":          saved.SaveAs("Paquete"),
+		"nombre con barra":          saved.SaveAs("a/b"),
+		"nombre largo":              saved.SaveAs(strings.Repeat("a", 25)),
+		"renombrar sobre otro":      saved.Rename("chatgpt", "todo claude"),
+		"renombrar uno ausente":     saved.Rename("otro", "nuevo"),
+		"borrar uno ausente":        saved.Delete("otro"),
+	} {
+		if err == nil {
+			t.Fatalf("%s: se aceptó", name)
+		}
+	}
+	if saved.Profile != "todo claude" || len(saved.Profiles) != 2 {
+		t.Fatalf("un rechazo cambió lo guardado: %+v", saved)
+	}
+	if !ValidProfileName("mixto 2") || !ValidProfileName("día-a-día") {
+		t.Fatal("rechaza nombres corrientes")
+	}
+}
+
+func TestProfilesInTheFileAreChecked(t *testing.T) {
+	for name, content := range map[string]string{
+		"perfil con modelo inválido": `{"schema":1,"agents":{},"profiles":{"a":{"riesgo":{"model":"bad model","thinking":"high"}}}}`,
+		"profiles lista":             `{"schema":1,"agents":{},"profiles":[]}`,
+		"activo que no existe":       `{"schema":1,"agents":{},"profile":"a","profiles":{}}`,
+		"activo que no es texto":     `{"schema":1,"agents":{},"profile":3}`,
+		"nombre inválido":            `{"schema":1,"agents":{},"profiles":{"a/b":{}}}`,
+	} {
+		path := filepath.Join(t.TempDir(), "models.json")
+		os.WriteFile(path, []byte(content), 0o600)
+		if _, err := Read(path); err == nil || !strings.Contains(err.Error(), "models.json inválido") {
+			t.Fatalf("%s: err = %v", name, err)
+		}
+	}
+	// Una versión sin perfiles cambió la tabla con un perfil activo: manda la tabla, y guardar los iguala.
+	path := filepath.Join(t.TempDir(), "models.json")
+	os.WriteFile(path, []byte(`{"schema":1,"agents":{"riesgo":{"model":"a/b","thinking":"low"}},"profile":"p","profiles":{"p":{"riesgo":{"model":"c/d","thinking":"high"}}}}`), 0o600)
+	saved, err := Read(path)
+	if err != nil || saved.Agents["riesgo"].Model != "a/b" {
+		t.Fatalf("saved = %+v, err = %v", saved, err)
+	}
+	if err := Update(path, func(saved *Saved) { saved.Claude = "max" }); err != nil {
+		t.Fatal(err)
+	}
+	if saved, _ = Read(path); saved.Profiles["p"]["riesgo"].Model != "a/b" {
+		t.Fatalf("saved = %+v", saved)
+	}
+}

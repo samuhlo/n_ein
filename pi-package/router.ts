@@ -23,6 +23,24 @@ export const DEFAULT_ROUTING: RoutingTable = {
   abierto: { model: "openai-codex/gpt-6.2-sol", thinking: "high" },
 };
 
+/** El modelo virtual que elige uno por encargo. */
+export const ROUTER_MODEL = "nein/auto";
+// [FLOW] Canales de pi.events entre la extensión de cuota y el enrutador. SESSION_ROUTING lleva
+// `{ routing }`: la tabla de un perfil elegido solo para esta sesión. ROUTE_QUERY lleva un objeto
+// que el enrutador rellena con la `clase` del encargo en curso, si lo hay.
+export const SESSION_ROUTING = "n_ein:session-routing";
+export const ROUTE_QUERY = "n_ein:route-query";
+
+const ROUTE_MODEL = /^[A-Za-z0-9._-]+\/[A-Za-z0-9._:/+-]+$/;
+
+export function validRouting(value: unknown): value is RoutingTable {
+  if (!value || typeof value !== "object") return false;
+  return CLASSES.every((clase) => {
+    const route = (value as Partial<Record<JobClass, Partial<Route>>>)[clase];
+    return typeof route?.model === "string" && ROUTE_MODEL.test(route.model) && typeof route.thinking === "string";
+  });
+}
+
 const fold = (text: string) => text.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
 
 // Una propuesta o una pregunta de diseño: se conversa antes de construir.

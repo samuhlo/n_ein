@@ -197,6 +197,11 @@ func (m Model) statusLine(width int) string {
 		resume = ansi.Truncate(resume, width, "…")
 		segments = append(segments, segment{resume, p.Fg(brand.Yellow, resume)})
 	}
+	// El perfil de modelos elegido solo para esta sesión tras un corte por cuota.
+	if profile := m.status["nein-profile"]; profile != "" {
+		profile = ansi.Truncate(profile, width, "…")
+		segments = append(segments, segment{profile, p.Fg(brand.Muted, profile)})
+	}
 	if data.doc {
 		total, done := 0, 0
 		for _, task := range data.tasks {
@@ -356,6 +361,9 @@ func (m Model) railRows(rows int) railShot {
 	}
 	if resume := m.status["nein-resume"]; resume != "" {
 		session = append(session, p.Fg(brand.Yellow, ansi.Truncate(resume, railWidth, "…")))
+	}
+	if profile := m.status["nein-profile"]; profile != "" {
+		session = append(session, p.Fg(brand.Muted, ansi.Truncate(profile, railWidth, "…")))
 	}
 
 	job := []string{p.Heading(1, w.railJob), ""}

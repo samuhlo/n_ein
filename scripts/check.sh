@@ -51,11 +51,13 @@ bun run tests/guard-pi.ts
 bun run tests/usage.ts
 bun run tests/usage-pi.ts
 bun run tests/usage-resume.ts
+bun run tests/usage-switch-pi.ts
 bun run tests/workspace.ts
 bun run tests/work-evidence.ts
 bun run tests/work-web.ts
 bun run tests/design.ts
 bun run tests/models.ts
+bun run tests/models-profiles.ts
 bun run tests/runtimes.ts
 bun run tests/memory.ts
 bun run tests/connectors.ts
