@@ -44,7 +44,7 @@ type words struct {
 	noMarks, stageNotDone, filter                        string
 	noResults, loading, moreLines                        string
 	phrase, nothingPicked, keysConfirm, cancelled        string
-	noOrigin, noAgent                                    string
+	noOrigin, noAgent, originDraft, originMoved          string
 	phraseChain, copied, busy, elsewhere, gone           func(string) string
 	confirm, sent                                        func(string, string) string
 	reviewing                                            func(string, string) string
@@ -137,9 +137,11 @@ var spanish = words{
 	keysConfirm:   "s enviar · n cancelar", cancelled: "no se ha enviado nada",
 	sent:     func(agent, p string) string { return "enviado a " + agent + ": «" + p + "»" },
 	noOrigin: "no sé qué agente pidió esta revisión", noAgent: "en el panel de origen ya no hay un agente",
-	busy:      func(status string) string { return "el agente está ocupado (" + status + "): espera a que termine" },
-	elsewhere: func(cwd string) string { return "ese agente trabaja en otra carpeta: " + cwd },
-	gone:      func(detail string) string { return "el panel del agente no responde: " + detail },
+	originDraft: "n_ein tiene un mensaje a medio escribir: envíalo o bórralo antes",
+	originMoved: "n_ein ya está en otra conversación, no en la que pidió esta revisión",
+	busy:        func(status string) string { return "el agente está ocupado (" + status + "): espera a que termine" },
+	elsewhere:   func(cwd string) string { return "ese agente trabaja en otra carpeta: " + cwd },
+	gone:        func(detail string) string { return "el panel del agente no responde: " + detail },
 	reviewing: func(elapsed, activity string) string {
 		return strings.TrimSuffix("revisando · "+elapsed+" · "+activity, " · ")
 	},
@@ -242,9 +244,11 @@ var english = words{
 	keysConfirm:   "y send · n cancel", cancelled: "nothing was sent",
 	sent:     func(agent, p string) string { return "sent to " + agent + ": «" + p + "»" },
 	noOrigin: "I do not know which agent asked for this review", noAgent: "the original pane no longer has an agent",
-	busy:      func(status string) string { return "the agent is busy (" + status + "): wait until it finishes" },
-	elsewhere: func(cwd string) string { return "that agent works in another folder: " + cwd },
-	gone:      func(detail string) string { return "the agent's pane does not answer: " + detail },
+	originDraft: "n_ein has a half-written message: send or clear it first",
+	originMoved: "n_ein is in another conversation now, not the one that asked for this review",
+	busy:        func(status string) string { return "the agent is busy (" + status + "): wait until it finishes" },
+	elsewhere:   func(cwd string) string { return "that agent works in another folder: " + cwd },
+	gone:        func(detail string) string { return "the agent's pane does not answer: " + detail },
 	reviewing: func(elapsed, activity string) string {
 		return strings.TrimSuffix("reviewing · "+elapsed+" · "+activity, " · ")
 	},

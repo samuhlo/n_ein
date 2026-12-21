@@ -13,11 +13,13 @@ import (
 	"path/filepath"
 	"strings"
 	"sync"
+	"sync/atomic"
 
 	tea "charm.land/bubbletea/v2"
 
 	"n_ein/internal/brand"
 	"n_ein/internal/engine"
+	"n_ein/internal/reviewer"
 )
 
 // Open abre la sesión en la terminal actual hasta que el usuario sale. session son los
@@ -54,12 +56,22 @@ func Open(packageRoot string, options Options, session []string) (string, error)
 		return fields[1], true
 	}
 
+	var program atomic.Pointer[tea.Program]
+	reviews, stopReviews := listenReviews(options.Project, os.Getenv, func(message tea.Msg) {
+		// Sin interfaz no hay quien conteste: el revisor lo da por no entregado.
+		if running := program.Load(); running != nil {
+			running.Send(message)
+		}
+	})
+	defer stopReviews()
+
 	var mu sync.Mutex
 	var started []*engine.Pi
 	start := func(args []string) (*engine.Pi, error) {
 		cmd := exec.Command(filepath.Join(packageRoot, "bin", "n-ein-dev"), append([]string{"--mode", "rpc"}, args...)...)
 		cmd.Dir = options.Project
-		cmd.Env = append(os.Environ(), "N_EIN_HANDOFF_OUT="+signal.Name())
+		// BLINDAJE -> Siempre se fija, aunque vacío: un socket heredado sería el de otra terminal.
+		cmd.Env = append(os.Environ(), "N_EIN_HANDOFF_OUT="+signal.Name(), reviewer.ReviewSocket+"="+reviews)
 		pi, err := engine.StartPi(cmd)
 		if err == nil {
 			mu.Lock()
@@ -88,7 +100,9 @@ func Open(packageRoot string, options Options, session []string) (string, error)
 		}
 		return pi, nil
 	}
-	final, err := tea.NewProgram(New(first, options, brand.Painter{Color: brand.Enabled()})).Run()
+	running := tea.NewProgram(New(first, options, brand.Painter{Color: brand.Enabled()}))
+	program.Store(running)
+	final, err := running.Run()
 	if last, ok := final.(Model); ok && err == nil {
 		return last.Handoff(), nil
 	}
