@@ -22,15 +22,18 @@ import (
 // =============================================================================
 // [FLOW] AVISO DE VERSIÓN NUEVA
 // El launcher pregunta a las releases de su canal en segundo plano: la portada
-// nunca espera a la red. La respuesta se guarda unas horas porque la API de
-// GitHub sin token admite 60 consultas por hora y por IP. Con la versión se lee
+// nunca espera a la red. La respuesta se guarda diez minutos porque la API de
+// GitHub sin token admite 60 consultas por hora y por IP, y cada comprobación
+// gasta dos; sus respuestas 304 también cuentan, así que un ETag no ahorra nada. Con la versión se lee
 // su runtime.json para decir qué runtimes trae: el vigía de CI publica versiones
 // que solo suben Pi, el puente, Claude Code o CodeGraph, y la marca de sus notas
 // dice de qué versión es el código de n_ein. Sus issues abiertos dicen qué
 // versiones no publicó y por qué. Las notas se leen enteras solo al pedir novedades.
 // =============================================================================
 
-const updateCacheTTL = 6 * time.Hour
+// Con seis horas, una versión publicada después de la última comprobación quedaba oculta media
+// jornada. Diez minutos son como mucho doce consultas por hora.
+const updateCacheTTL = 10 * time.Minute
 
 // updateFound es la versión nueva, si la hay, con los runtimes que fija (nil si no se pudo leer) y lo que
 // el vigía dejó sin publicar (issues abiertos con la etiqueta runtimes).
