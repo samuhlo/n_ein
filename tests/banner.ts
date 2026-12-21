@@ -25,6 +25,10 @@ for (const expected of ["▀▀▀▀▀", "no hace falta tanto", "preview · 0.
 }
 assert.doesNotMatch(settled, /\x1b\[/, "sin color no hay ANSI");
 
+assert.doesNotMatch(settled, /perfil/, "sin perfil activo no hay fila de perfil");
+data.models.profile = "todo claude";
+assert.match(renderBanner(p, data, bannerSeconds(data, p), 100).join("\n"), /perfil         todo claude\n.*principal/, "el perfil activo abre la sección de modelos");
+
 delete data.todo;
 const noWork = renderBanner(p, data, 10, 100).join("\n");
 assert.doesNotMatch(noWork, /TRABAJO/, "sin WORK.md no hay sección de trabajo");

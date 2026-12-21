@@ -7,6 +7,8 @@
 // =============================================================================
 
 import { until } from "../claude-plugin/hooks/meter-core.ts";
+import type { ModelChoice, ProfileTable } from "../models.ts";
+import { ROUTER_MODEL, type JobClass } from "../router.ts";
 
 export type UsageWindow = { label: string; percent: number; resetsAt?: number };
 /** `overage`: Claude rechazó por cuota y aun así responde con uso extra, que se cobra aparte. */
@@ -101,6 +103,28 @@ const PROVIDERS: Record<string, Reading["provider"]> = {
 // Claude lo dice en sus cabeceras (`reached`), no en el texto: un «rejected» suelto puede ser otro rechazo.
 const LIMIT = /usage limit|usage_limit|limit has been reached|rate_limit_exceeded|quota/i;
 const TRY_AGAIN = /try again in ~?(\d+)\s*min/i;
+
+export type Alternative = { profile: ProfileTable; target: ModelChoice };
+
+/**
+ * Los perfiles a los que tiene sentido pasar cuando una suscripción corta el turno: los que
+ * responderían con otra que no esté agotada también. Con nein/auto responde el modelo de la
+ * clase del encargo; con un principal fijo, ese.
+ */
+export function alternatives(
+  tables: readonly ProfileTable[], clase: JobClass, limited: Reading["provider"],
+  readings: ReadonlyMap<Reading["provider"], Reading>, now: number,
+): Alternative[] {
+  return tables.flatMap((profile) => {
+    const target = profile.principal.model === ROUTER_MODEL ? profile.routing[clase] : profile.principal;
+    const subscription = PROVIDERS[target.model.slice(0, target.model.indexOf("/"))];
+    if (subscription === limited) return [];
+    const reading = subscription ? readings.get(subscription) : undefined;
+    // Una lectura agotada cuyas ventanas ya se reiniciaron es vieja: esa suscripción vuelve a responder.
+    const expired = reading !== undefined && reading.windows.length > 0 && reading.windows.every((w) => w.resetsAt !== undefined && w.resetsAt <= now);
+    return reading?.reached && !expired ? [] : [{ profile, target }];
+  });
+}
 
 export type LimitStop = { provider: Reading["provider"]; resetsAt: number | undefined };
 type StoppedMessage = { role?: string; stopReason?: string; errorMessage?: string; provider?: string };

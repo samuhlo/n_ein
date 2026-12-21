@@ -18,7 +18,7 @@ export type BannerData = {
   index: string;
   todo?: { current?: string; done: number; total: number };
   /** El principal y el modelo de cada clase de encargo; abierto solo si difiere de riesgo. */
-  models: { principal: string; mecanico: string; ordinario: string; riesgo: string; abierto?: string; claude: string };
+  models: { profile?: string; principal: string; mecanico: string; ordinario: string; riesgo: string; abierto?: string; claude: string };
 };
 
 const BLOCK = 58;
@@ -50,6 +50,7 @@ function statusRows(p: Painter, data: BannerData, room: number, compact = false)
       : `${p.fg(COLORS.structure, "✓")} ${p.fg(COLORS.muted, "tareas del encargo hechas")}  ${counter}`);
   }
   rows.push(...gap, heading(p, data.todo ? 3 : 2, "MODELOS"), ...gap);
+  if (data.models.profile) rows.push(field("perfil", data.models.profile));
   rows.push(field("principal", data.models.principal));
   rows.push(field("mecánico", data.models.mecanico));
   rows.push(field("ordinario", data.models.ordinario));

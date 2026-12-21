@@ -29,10 +29,13 @@ type Launch struct {
 }
 
 // Origin es el panel del agente que pidió abrir el revisor: a quien `a` devuelve la selección.
+// Socket y Session solo los lleva `nein tui`: su canal directo y la conversación que tenía abierta.
 type Origin struct {
-	Pane string `json:"pane"`
-	Tab  string `json:"tab"`
-	At   string `json:"at"`
+	Pane    string `json:"pane"`
+	Tab     string `json:"tab"`
+	At      string `json:"at"`
+	Socket  string `json:"socket,omitempty"`
+	Session string `json:"session,omitempty"`
 }
 
 func tabLabel(found Found) string {
@@ -94,7 +97,15 @@ func OpenElsewhere(h Herdr, inHerdr bool, found Found, launch Launch, origins st
 	label := tabLabel(found)
 	remember := func() {
 		if h.Pane != "" {
-			_ = RecordOrigin(origins, originKey(found), Origin{Pane: h.Pane, Tab: h.Tab, At: time.Now().UTC().Format(time.RFC3339)})
+			origin := Origin{Pane: h.Pane, Tab: h.Tab, At: time.Now().UTC().Format(time.RFC3339Nano)}
+			// Desde `nein tui` se apunta además su socket y la conversación abierta: Herdr no siempre la reconoce.
+			if socket := os.Getenv(ReviewSocket); socket != "" && os.Getenv("N_EIN_SESSION_UI") == "rpc" {
+				data, _ := os.ReadFile(os.Getenv("N_EIN_RESUME_FILE"))
+				if session, _, _ := strings.Cut(string(data), "\n"); session != "" {
+					origin.Socket, origin.Session = socket, session
+				}
+			}
+			_ = RecordOrigin(origins, originKey(found), origin)
 		}
 	}
 	tabs, err := h.Tabs()

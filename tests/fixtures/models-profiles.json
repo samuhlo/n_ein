@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "agents": {
+    "principal": {
+      "model": "claude-bridge/claude-fable-5-2",
+      "thinking": "medium"
+    },
+    "riesgo": {
+      "model": "claude-bridge/claude-fable-5-2",
+      "thinking": "high"
+    }
+  },
+  "profile": "todo claude",
+  "profiles": {
+    "chatgpt": {
+      "principal": {
+        "model": "openai-codex/gpt-6.2-sol",
+        "thinking": "high"
+      }
+    },
+    "todo claude": {
+      "principal": {
+        "model": "claude-bridge/claude-fable-5-2",
+        "thinking": "medium"
+      },
+      "riesgo": {
+        "model": "claude-bridge/claude-fable-5-2",
+        "thinking": "high"
+      }
+    }
+  }
+}

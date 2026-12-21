@@ -362,12 +362,21 @@ func (m Model) submit() (Model, tea.Cmd) {
 			return orderMsg{err}
 		}
 	}
+	return m.startTurn(prompt, nil)
+}
+
+// startTurn abre un turno con ese encargo; accepted, si se da, recibe si Pi lo aceptó.
+func (m Model) startTurn(prompt string, accepted func(error)) (Model, tea.Cmd) {
+	session := m.engine
 	m.turnAt, m.turnFailed, m.turnOutput = len(m.entries), false, m.rail.stats.Output
 	m.entries = append(m.entries, entry{kind: userEntry, text: prompt})
 	m.echo++
 	m.phase, m.since = thinking, m.now()
 	return m, func() tea.Msg {
 		disposition, err := session.Prompt(prompt)
+		if accepted != nil {
+			accepted(err)
+		}
 		return promptedMsg{disposition, err}
 	}
 }

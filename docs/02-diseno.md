@@ -266,7 +266,7 @@ El contrato pide diseño plano y **movimiento con motivo**: se anima lo que camb
 
 **Banner de Pi.** Como el de Ein: la marca abre la sesión y debajo entra en cascada el estado, ordenado por volatilidad (rama y cambios, índice, tarea de `WORK.md`, modelos) y una invitación a contar qué se necesita, con el acceso al selector como ajuste avanzado. El lanzador activa `quietStartup` en el hogar aislado si Samu no lo fijó, para que el listado de recursos de Pi no empuje la marca fuera de pantalla; por debajo de 36 filas el Panel cede al wordmark y el estado pierde los respiros. `PI_SKIP_VERSION_CHECK` evita el aviso de `pi update`: la versión de Pi la fija n_ein.
 
-**`/nein:models`.** Panel superpuesto con la tabla de roles, como el de Ein: enter busca modelo en el catálogo, `e` cicla el esfuerzo, `r` vuelve al paquete, `•` marca lo pendiente y nada se escribe hasta guardar. Claude es una fila de solo esfuerzo. Sin TTY o con `NO_COLOR` se pinta el último fotograma en monocromo.
+**`/nein:models`.** Panel superpuesto con la tabla de roles, como el de Ein: enter busca modelo en el catálogo, `e` cicla el esfuerzo, `r` vuelve al paquete, `•` marca lo pendiente y nada se escribe hasta guardar. El título lleva el perfil activo (`p` cambia, `g` guarda como, `n` renombra, `x` borra). Claude es una fila de solo esfuerzo. Sin TTY o con `NO_COLOR` se pinta el último fotograma en monocromo.
 
 ### Comentarios de código y logs
 

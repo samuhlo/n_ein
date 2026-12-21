@@ -482,6 +482,10 @@ func (m Model) update(message tea.Msg) (Model, tea.Cmd) {
 		return m, m.measure()
 	case sessionsMsg:
 		return m.openSessions(msg.list), nil
+	case reviewMsg:
+		return m.receiveReview(msg.Delivery)
+	case reviewVerifiedMsg:
+		return m.deliverReview(msg)
 	case switchedMsg:
 		switch {
 		case msg.err != nil:

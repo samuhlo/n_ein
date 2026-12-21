@@ -1,7 +1,11 @@
 // =============================================================================
 // [DATA] MODELOS EFECTIVOS
 // runtime.json fija los valores del paquete; models.json conserva las elecciones
-// del canal fuera del árbol gestionado por el instalador.
+// del canal fuera del árbol gestionado por el instalador. `agents` es la tabla
+// efectiva, la única que leen el enrutador, el revisor y el launcher; `profiles`
+// guarda juegos con nombre y `profile` dice cuál está activo. Al guardar, el
+// activo recibe lo que haya en `agents`: editar la tabla edita el perfil.
+// Go escribe el mismo fichero con las mismas reglas (go/internal/models).
 // =============================================================================
 
 import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
@@ -14,12 +18,16 @@ import { CLASSES, DEFAULT_ROUTING, type JobClass } from "./router.ts";
 export type Slot = "principal" | JobClass;
 export type ModelChoice = { model: string; thinking: string };
 // Claude usa el modelo de Claude Code; n_ein solo guarda su esfuerzo, y sin ajuste decide Claude Code.
-type Settings = { schema: 1; agents: Record<string, ModelChoice>; claude?: { effort: string } };
+export type Profiles = Record<string, Record<string, ModelChoice>>;
+type Settings = { schema: 1; agents: Record<string, ModelChoice>; claude?: { effort: string }; profile?: string; profiles?: Profiles };
 export type EffectiveModels = {
   version: string;
   principal: ModelChoice;
   routing: Record<JobClass, ModelChoice>;
   claudeEffort: string | null;
+  /** El perfil activo, o null si la tabla no tiene nombre (o es la del paquete). */
+  profile: string | null;
+  profiles: Profiles;
   path: string;
   overridden: Slot[];
 };
@@ -27,6 +35,19 @@ export type EffectiveModels = {
 const THINKING = new Set(["off", "minimal", "low", "medium", "high", "xhigh", "max"]);
 export const CLAUDE_EFFORT = ["low", "medium", "high", "xhigh", "max"];
 const MODEL_ID = /^[A-Za-z0-9._-]+\/[A-Za-z0-9._:/+-]+$/;
+
+/** El nombre que los paneles dan a los valores del paquete; ningún perfil guardado puede llamarse así. */
+export const PACKAGE_PROFILE = "paquete";
+const PROFILE_NAME = /^[\p{L}\p{N}][\p{L}\p{N} _.-]*$/u;
+// Cabe en una fila del panel y en la pregunta del límite de uso.
+const MAX_PROFILE_NAME = 24;
+
+export function validProfileName(name: string): boolean {
+  return PROFILE_NAME.test(name) && [...name].length <= MAX_PROFILE_NAME && name.trim() === name
+    && name.toLowerCase() !== PACKAGE_PROFILE;
+}
+
+const isObject = (value: unknown): value is Record<string, unknown> => typeof value === "object" && value !== null && !Array.isArray(value);
 
 function validChoice(value: unknown): value is ModelChoice {
   if (!value || typeof value !== "object") return false;
@@ -68,6 +89,17 @@ function readSettings(path: string): Settings {
   if (settings.claude !== undefined && !CLAUDE_EFFORT.includes(settings.claude?.effort)) {
     throw new Error(`models.json inválido: ${path} (claude)`);
   }
+  if (settings.profiles !== undefined) {
+    if (!isObject(settings.profiles)) throw new Error(`models.json inválido: ${path} (profiles)`);
+    for (const [name, profile] of Object.entries(settings.profiles)) {
+      if (!validProfileName(name) || !isObject(profile) || !Object.values(profile).every(validChoice)) {
+        throw new Error(`models.json inválido: ${path} (perfil ${name})`);
+      }
+    }
+  }
+  if (settings.profile !== undefined && (typeof settings.profile !== "string" || !settings.profiles || !Object.hasOwn(settings.profiles, settings.profile))) {
+    throw new Error(`models.json inválido: ${path} (profile)`);
+  }
   return settings;
 }
 
@@ -84,6 +116,8 @@ export function loadModels(packageRoot: string, requestedChannel?: string, optio
     routing: Object.fromEntries(CLASSES.map((clase) => [clase,
       settings.agents[clase] ?? (validChoice(defaults.routing?.[clase]) ? defaults.routing[clase] : DEFAULT_ROUTING[clase])])) as Record<JobClass, ModelChoice>,
     claudeEffort: settings.claude?.effort ?? null,
+    profile: settings.profile ?? null,
+    profiles: settings.profiles ?? {},
     path,
     overridden: (["principal", ...CLASSES] as Slot[]).filter((slot) => slot in settings.agents),
   };
@@ -91,7 +125,7 @@ export function loadModels(packageRoot: string, requestedChannel?: string, optio
 
 export function saveModelChoice(packageRoot: string, role: Slot, choice: ModelChoice | null, requestedChannel?: string): string {
   if (choice !== null && !validChoice(choice)) throw new Error(`modelo o esfuerzo inválido: ${role}`);
-  return updateSettings(packageRoot, requestedChannel, choice === null, (settings) => {
+  return updateSettings(packageRoot, requestedChannel, (settings) => {
     if (choice === null) delete settings.agents[role];
     else settings.agents[role] = choice;
   });
@@ -99,17 +133,125 @@ export function saveModelChoice(packageRoot: string, role: Slot, choice: ModelCh
 
 export function saveClaudeEffort(packageRoot: string, effort: string | null, requestedChannel?: string): string {
   if (effort !== null && !CLAUDE_EFFORT.includes(effort)) throw new Error(`esfuerzo de Claude inválido: ${effort}`);
-  return updateSettings(packageRoot, requestedChannel, effort === null, (settings) => {
+  return updateSettings(packageRoot, requestedChannel, (settings) => {
     if (effort === null) delete settings.claude;
     else settings.claude = { effort };
   });
 }
 
-function updateSettings(packageRoot: string, requestedChannel: string | undefined, removing: boolean, change: (settings: Settings) => void): string {
+function badName(name: string): Error {
+  return new Error(`nombre de perfil inválido: «${name}» (letras, cifras, espacios y _.-, hasta ${MAX_PROFILE_NAME}; «${PACKAGE_PROFILE}» está reservado)`);
+}
+
+function existing(settings: Settings, name: string): Record<string, ModelChoice> {
+  const profile = settings.profiles && Object.hasOwn(settings.profiles, name) ? settings.profiles[name] : undefined;
+  if (!profile) throw new Error(`no hay ningún perfil «${name}»`);
+  return profile;
+}
+
+export type ProfileTable = { name: string; principal: ModelChoice; routing: Record<JobClass, ModelChoice> };
+
+/**
+ * A qué se puede pasar desde lo que hay: cada perfil guardado menos el activo, y el paquete si la
+ * tabla actual tiene ajustes. Cada uno con su tabla completa, lo que no fija relleno con el paquete.
+ */
+export function otherProfiles(packageRoot: string, requestedChannel?: string): ProfileTable[] {
+  const effective = loadModels(packageRoot, requestedChannel);
+  const fromPackage = loadModels(packageRoot, requestedChannel, { ignoreSettings: true });
+  const complete = (name: string, agents: Record<string, ModelChoice>): ProfileTable => ({
+    name,
+    principal: agents.principal ?? fromPackage.principal,
+    routing: Object.fromEntries(CLASSES.map((clase) => [clase, agents[clase] ?? fromPackage.routing[clase]])) as Record<JobClass, ModelChoice>,
+  });
+  const others = Object.keys(effective.profiles)
+    .filter((name) => name !== effective.profile)
+    .sort((left, right) => left.localeCompare(right))
+    .map((name) => complete(name, effective.profiles[name]!));
+  if (effective.overridden.length > 0) others.push(complete(PACKAGE_PROFILE, {}));
+  return others;
+}
+
+/** Guarda la tabla actual con un nombre y deja ese perfil activo. Un nombre que ya existe se sustituye. */
+export function saveProfileAs(packageRoot: string, name: string, requestedChannel?: string): string {
+  if (!validProfileName(name)) throw badName(name);
+  return updateSettings(packageRoot, requestedChannel, (settings) => {
+    settings.profiles = { ...settings.profiles, [name]: { ...settings.agents } };
+    settings.profile = name;
+  });
+}
+
+/** Pone en la tabla los modelos de un perfil; null vuelve a los valores del paquete. */
+export function activateProfile(packageRoot: string, name: string | null, requestedChannel?: string): string {
+  return updateSettings(packageRoot, requestedChannel, (settings) => {
+    if (name === null) {
+      settings.agents = {};
+      delete settings.profile;
+      return;
+    }
+    settings.agents = { ...existing(settings, name) };
+    settings.profile = name;
+  });
+}
+
+/** Cambia el nombre de un perfil; si era el activo, lo sigue siendo. */
+export function renameProfile(packageRoot: string, from: string, to: string, requestedChannel?: string): string {
+  return updateSettings(packageRoot, requestedChannel, (settings) => {
+    const profile = existing(settings, from);
+    if (from === to) return;
+    if (!validProfileName(to)) throw badName(to);
+    if (Object.hasOwn(settings.profiles!, to)) throw new Error(`ya hay un perfil «${to}»`);
+    delete settings.profiles![from];
+    settings.profiles![to] = profile;
+    if (settings.profile === from) settings.profile = to;
+  });
+}
+
+/** Borra un perfil. Si era el activo, la tabla se queda como está, sin nombre. */
+export function deleteProfile(packageRoot: string, name: string, requestedChannel?: string): string {
+  return updateSettings(packageRoot, requestedChannel, (settings) => {
+    existing(settings, name);
+    delete settings.profiles![name];
+    if (settings.profile === name) delete settings.profile;
+  });
+}
+
+/**
+ * Escribe de una vez lo que deja el panel: la tabla, el perfil activo y los perfiles.
+ * Un uso a null vuelve al paquete; los usos que esta versión no conoce no se tocan.
+ */
+export function replaceModels(
+  packageRoot: string,
+  next: { agents: Partial<Record<Slot, ModelChoice | null>>; profile: string | null; profiles: Profiles },
+  requestedChannel?: string,
+): string {
+  for (const [role, choice] of Object.entries(next.agents)) {
+    if (choice && !validChoice(choice)) throw new Error(`modelo o esfuerzo inválido: ${role}`);
+  }
+  for (const [name, profile] of Object.entries(next.profiles)) {
+    if (!validProfileName(name)) throw badName(name);
+    if (!Object.values(profile).every(validChoice)) throw new Error(`modelo o esfuerzo inválido en el perfil «${name}»`);
+  }
+  if (next.profile !== null && !Object.hasOwn(next.profiles, next.profile)) throw new Error(`no hay ningún perfil «${next.profile}»`);
+  return updateSettings(packageRoot, requestedChannel, (settings) => {
+    for (const [role, choice] of Object.entries(next.agents)) {
+      if (choice) settings.agents[role] = choice;
+      else delete settings.agents[role];
+    }
+    settings.profiles = Object.fromEntries(Object.entries(next.profiles).map(([name, profile]) => [name, { ...profile }]));
+    if (next.profile === null) delete settings.profile;
+    else settings.profile = next.profile;
+  });
+}
+
+function updateSettings(packageRoot: string, requestedChannel: string | undefined, change: (settings: Settings) => void): string {
   const path = modelsPath(packageRoot, requestedChannel);
   const settings = readSettings(path);
   change(settings);
-  if (!existsSync(path) && removing) return path;
+  // Una versión sin perfiles pudo cambiar la tabla con uno activo: manda la tabla.
+  if (settings.profile !== undefined) settings.profiles = { ...settings.profiles, [settings.profile]: { ...settings.agents } };
+  if (settings.profiles && Object.keys(settings.profiles).length === 0) delete settings.profiles;
+  // Volver al paquete sin nada guardado no crea el fichero.
+  if (!existsSync(path) && Object.keys(settings.agents).length === 0 && !settings.claude && !settings.profiles) return path;
   mkdirSync(dirname(path), { recursive: true, mode: 0o700 });
   const temporary = `${path}.${process.pid}.${randomUUID()}.tmp`;
   try {

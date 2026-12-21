@@ -21,6 +21,9 @@ import {
   classify,
   newJobText,
   parseOverride,
+  ROUTE_QUERY,
+  SESSION_ROUTING,
+  validRouting,
   type Classification,
   type JobClass,
   type Route,
@@ -46,6 +49,8 @@ type PendingRoute = {
   force?: JobClass;
   newJob?: boolean;
   choice?: TaskChoice;
+  /** La tabla de la sesión cambió: el encargo sigue en su clase con el modelo de la tabla nueva. */
+  retable?: boolean;
 };
 type Message = ModelRouteRequest["messages"][number];
 
@@ -178,17 +183,33 @@ export default function (pi: ExtensionAPI, fixedTable?: RoutingTable) {
   const classSelectedByUser = () =>
     pending.force !== undefined || lastState?.fuente === "usuario";
   let table = fixedTable;
+  // [FLOW] Tras un corte por cuota el usuario puede pasar esta sesión a otro perfil: su tabla manda
+  // aquí hasta que la sesión acabe, sin tocar la del canal.
+  let sessionTable: RoutingTable | undefined;
   const routing = (refresh = false): RoutingTable => {
+    if (sessionTable) return sessionTable;
     if (!table || (refresh && !fixedTable))
       table = fixedTable ?? effectiveRouting();
     return table;
   };
+  pi.events.on(SESSION_ROUTING, (data) => {
+    const next = (data as { routing?: unknown } | undefined)?.routing;
+    if (!validRouting(next)) return;
+    sessionTable = next;
+    pending.retable = true;
+  });
+  pi.events.on(ROUTE_QUERY, (data) => {
+    if (data && typeof data === "object" && lastState)
+      (data as { clase?: JobClass }).clase = lastState.clase;
+  });
   pi.on("session_start", () => {
     delete pending.escalate;
     delete pending.force;
     delete pending.newJob;
     delete pending.choice;
+    delete pending.retable;
     table = fixedTable;
+    sessionTable = undefined;
     lastState = undefined;
     handoverQueued = false;
   });
@@ -231,7 +252,10 @@ export default function (pi: ExtensionAPI, fixedTable?: RoutingTable) {
       const state = nextState(request, pending);
       // El modelo físico se conserva al continuar o reanudar. La siguiente elección lee los ajustes nuevos.
       const route =
-        !fresh && request.state?.clase === state.clase && request.state.route
+        !fresh &&
+        !pending.retable &&
+        request.state?.clase === state.clase &&
+        request.state.route
           ? request.state.route
           : routing(Boolean(fresh))[state.clase];
       const model = physical(ctx, route);
@@ -252,6 +276,7 @@ export default function (pi: ExtensionAPI, fixedTable?: RoutingTable) {
       delete pending.escalate;
       delete pending.force;
       delete pending.choice;
+      delete pending.retable;
       handoverQueued = false;
       if (request.reason === "user") delete pending.newJob;
       const changed =

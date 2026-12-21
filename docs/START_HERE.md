@@ -15,7 +15,7 @@ El experimento de equipo se conserva desactivado: `N_EIN_TEAM=1` lo habilita exp
 ## Estado y continuidad
 
 - Rama del proyecto: consultar Git y el documento de trabajo de la rama en `docs/work/`; la conversación actual prevalece sobre propuestas anteriores.
-- Versión del checkout: consultar `VERSION`. Entrega actual: `0.12.0-alpha.2`, canal preview. [Notas de versión](releases/0.12.0-alpha.2.md). La versión personal instalada se comprueba en su `install.json`; publicar no la actualiza por sí solo.
+- Versión del checkout: consultar `VERSION`. Preview preparada: `0.13.0-alpha.1`. [Notas de versión](releases/0.13.0-alpha.1.md). La versión personal instalada se comprueba en su `install.json`; publicar no la actualiza por sí solo.
 - Pi, Claude Code, el puente de Claude y CodeGraph se fijan en `runtime.json`, con sus lockfiles; el vigía de runtimes los sube cuando la matriz pasa. No asumir que los binarios globales coinciden.
 - Preferencias y ajustes personales viven fuera del paquete, en `~/.n_ein`. Mantener credenciales en su hogar nativo; no copiarlas desde el banco.
 - Cada encargo que no se puede retomar desde el diff tiene su documento en `docs/work/`, única guía de ese encargo; al cerrarse pasa a `docs/work/closed/`. Decisiones duraderas, glosario e instrucciones del proyecto aportan memoria selectiva.
@@ -27,6 +27,10 @@ El experimento de equipo se conserva desactivado: `N_EIN_TEAM=1` lo habilita exp
 El TODO legible con el modo de actividad y la rama, un documento por encargo, la calidad de vida en Pi y las publicaciones de 0.8.0-alpha.1 y 0.9.0-alpha.1 se siguieron cada uno en su documento, ya cerrado en [docs/work/closed](work/closed/). Los runtimes al día y 0.7.0-alpha.1 se siguieron en el `WORK.md` de entonces (en Git); «Opus piensa, GPT ejecuta» y 0.6.0-alpha.1 están en [su encargo archivado](archive/work/2026-11-03-opus-gentle.md), y los anteriores en [archive/work](archive/work/).
 
 ## Entrega actual
+
+`0.13.0-alpha.1` trae los perfiles de modelos: la tabla de `/modelos` se guarda con un nombre y se cambia de una a otra, y cuando la cuota corta un turno se puede pasar a otro perfil en esa sesión además de esperar ([decisiones](01-decisiones.md#perfiles-de-modelos-y-salida-por-cuota-21-de-diciembre)). El revisor entrega la selección a `nein tui` por un canal propio, sin depender de Herdr ([decisiones](01-decisiones.md#el-revisor-entrega-la-selección-a-nein-tui-sin-pasar-por-herdr-21-de-diciembre)). Lleva los programas base de 0.12.0-alpha.3.
+
+`0.12.0-alpha.3` es una versión de mantenimiento que el vigía de runtimes publicó el 19 de diciembre: Claude Code 2.1.352, sin cambios en el código de n_ein.
 
 `0.12.0-alpha.2` pule `nein tui`: el encargo en una banda, cierre de turno y rachas plegadas, movimiento con motivo y `/movimiento`, `nein tui --demo`, copiar arrastrando o con `tab y`, título y avisos de la terminal, `?`, `alt+k`, `/sesiones`, búsqueda, y un carril con tareas desplegables y rueda propia ([decisiones](01-decisiones.md#pulido-de-nein-tui-por-tramos-15-de-diciembre)). Publicación verificada (adjuntos, attestation y Pages) en su documento de `docs/work/closed/`.
 
