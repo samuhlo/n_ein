@@ -3,7 +3,7 @@ import { copyFileSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileS
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import {
-  activateProfile, deleteProfile, loadModels, renameProfile, saveModelChoice, saveProfileAs, validProfileName,
+  activateProfile, deleteProfile, loadModels, otherProfiles, renameProfile, saveModelChoice, saveProfileAs, validProfileName,
 } from "../pi-package/models.ts";
 import { openModels } from "../pi-package/extensions/models.ts";
 import { visible } from "../pi-package/extensions/brand.ts";
@@ -28,7 +28,13 @@ try {
   assert.equal(read.profile, "todo claude");
   assert.deepEqual(read.profiles, { chatgpt: { principal: solHigh }, "todo claude": { principal: fable, riesgo: fableHigh } });
   assert.deepEqual([read.principal, read.routing.riesgo], [fable, fableHigh], "la tabla efectiva sigue saliendo de agents");
+  // A qué se puede pasar desde el perfil activo: los otros guardados y el paquete, con su tabla completa.
+  const others = otherProfiles(root);
+  assert.deepEqual(others.map((other) => other.name), ["chatgpt", "paquete"]);
+  assert.deepEqual([others[0]!.principal, others[0]!.routing.riesgo], [solHigh, { model: "openai-codex/gpt-6.2-sol", thinking: "high" }]);
+  assert.deepEqual([others[1]!.principal.model, others[1]!.routing.mecanico.model], ["nein/auto", "openai-codex/gpt-6-luna"]);
   process.env.N_EIN_MODELS_FILE = modelsFile;
+  assert.deepEqual(otherProfiles(root), [], "sin ajustes ni perfiles, el paquete ya es lo que hay");
 
   assert.equal(loadModels(root).profile, null, "sin fichero no hay perfil activo");
   assert.deepEqual(loadModels(root).profiles, {});

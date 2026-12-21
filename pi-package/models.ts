@@ -149,6 +149,28 @@ function existing(settings: Settings, name: string): Record<string, ModelChoice>
   return profile;
 }
 
+export type ProfileTable = { name: string; principal: ModelChoice; routing: Record<JobClass, ModelChoice> };
+
+/**
+ * A qué se puede pasar desde lo que hay: cada perfil guardado menos el activo, y el paquete si la
+ * tabla actual tiene ajustes. Cada uno con su tabla completa, lo que no fija relleno con el paquete.
+ */
+export function otherProfiles(packageRoot: string, requestedChannel?: string): ProfileTable[] {
+  const effective = loadModels(packageRoot, requestedChannel);
+  const fromPackage = loadModels(packageRoot, requestedChannel, { ignoreSettings: true });
+  const complete = (name: string, agents: Record<string, ModelChoice>): ProfileTable => ({
+    name,
+    principal: agents.principal ?? fromPackage.principal,
+    routing: Object.fromEntries(CLASSES.map((clase) => [clase, agents[clase] ?? fromPackage.routing[clase]])) as Record<JobClass, ModelChoice>,
+  });
+  const others = Object.keys(effective.profiles)
+    .filter((name) => name !== effective.profile)
+    .sort((left, right) => left.localeCompare(right))
+    .map((name) => complete(name, effective.profiles[name]!));
+  if (effective.overridden.length > 0) others.push(complete(PACKAGE_PROFILE, {}));
+  return others;
+}
+
 /** Guarda la tabla actual con un nombre y deja ese perfil activo. Un nombre que ya existe se sustituye. */
 export function saveProfileAs(packageRoot: string, name: string, requestedChannel?: string): string {
   if (!validProfileName(name)) throw badName(name);

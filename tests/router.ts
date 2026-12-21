@@ -4,8 +4,11 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import {
+  CLASSES,
   classify,
   DEFAULT_ROUTING,
+  ROUTE_QUERY,
+  SESSION_ROUTING,
   loadRouting,
   parseOverride,
   type JobClass,
@@ -359,6 +362,7 @@ execFileSync("git", ["init", "-q", taskRoot]);
 let stoppedTeams = 0;
 registerRouter({
   events: {
+    on() { return () => {}; },
     emit(_name: string, request: any) {
       request.pending.push(
         Promise.resolve().then(() => {
@@ -633,6 +637,7 @@ try {
   );
   let live: any;
   registerRouter({
+    events: { on() { return () => {}; }, emit() {} },
     on() {},
     registerTool() {},
     registerCommand() {},
@@ -754,7 +759,7 @@ rmSync(taskRoot, { recursive: true, force: true });
     const instance: { route?: any; task?: any; escalate?: any; sent: Array<[string, unknown]> } = { sent: [] };
     registerRouter(
       {
-        events: { emit() {} },
+        events: { on() { return () => {}; }, emit() {} },
         on() {},
         sendUserMessage(text: string, options: unknown) { instance.sent.push([text, options]); },
         registerVirtualModel(v: any) { instance.route = (request: any, ctx: unknown) => v.route(request, ctx); },
@@ -817,4 +822,42 @@ rmSync(taskRoot, { recursive: true, force: true });
   await failing.escalate.execute("e", { reason: "cuota" }, undefined, undefined, { model: { provider: "nein", id: "auto" } });
   const retried = failing.route({ reason: "retry", state: opus3.state, previous: bridge, messages: design, thinkingLevel: "medium" }, withBridge);
   assert.equal(retried.model.provider, "openai-codex");
+}
+
+// Un perfil elegido tras el límite de uso vale solo para esta sesión: el encargo sigue en su clase
+// con el modelo de ese perfil, y una sesión nueva vuelve a la tabla del canal.
+{
+  const listeners = new Map<string, (data: unknown) => void>();
+  let route: any, start: any;
+  registerRouter(
+    {
+      events: { on(name: string, fn: (data: unknown) => void) { listeners.set(name, fn); return () => {}; }, emit() {} },
+      on(name: string, handler: unknown) { if (name === "session_start") start = handler; },
+      registerVirtualModel(v: any) { route = (request: any) => v.route(request, { modelRegistry: { find: (provider: string, id: string) => ({ provider, id }) } }); },
+      registerTool() {},
+      registerCommand() {},
+    } as never,
+    DEFAULT_ROUTING,
+  );
+  const asked: { clase?: string } = {};
+  listeners.get(ROUTE_QUERY)!(asked);
+  assert.equal(asked.clase, undefined, "sin encargo en curso no hay clase que decir");
+  const first = route({ reason: "user", state: undefined, messages: user("Migra la tabla de usuarios"), thinkingLevel: "medium" });
+  assert.deepEqual([first.model.id, first.state.clase], ["gpt-6.2-sol", "riesgo"]);
+  listeners.get(ROUTE_QUERY)!(asked);
+  assert.equal(asked.clase, "riesgo", "la extensión de cuota pregunta la clase del encargo");
+
+  const claude = Object.fromEntries(CLASSES.map((clase) => [clase, { model: "claude-bridge/claude-opus-5-5", thinking: clase === "mecanico" ? "low" : "high" }]));
+  listeners.get(SESSION_ROUTING)!({ routing: { ...claude, riesgo: { model: "bad model", thinking: "high" } } });
+  const kept = route({ reason: "user", state: first.state, messages: user("Sigue"), thinkingLevel: "medium" });
+  assert.equal(kept.model.id, "gpt-6.2-sol", "una tabla que no vale no cambia nada");
+  listeners.get(SESSION_ROUTING)!({ routing: claude });
+  const switched = route({ reason: "user", state: first.state, messages: user("Continúa donde lo dejaste."), thinkingLevel: "medium" });
+  assert.deepEqual([switched.model.provider, switched.model.id, switched.thinkingLevel, switched.state.clase, switched.state.route.model],
+    ["claude-bridge", "claude-opus-5-5", "high", "riesgo", "claude-bridge/claude-opus-5-5"], "misma clase, modelo del perfil");
+  const another = route({ reason: "user", state: undefined, messages: user("Otra cosa: documenta el README") , thinkingLevel: "medium" });
+  assert.deepEqual([another.model.id, another.thinkingLevel], ["claude-opus-5-5", "low"], "otro encargo de la sesión sigue en el perfil");
+  start();
+  const fresh = route({ reason: "user", state: undefined, messages: user("Documenta el README"), thinkingLevel: "medium" });
+  assert.equal(fresh.model.id, "gpt-6-luna", "una sesión nueva vuelve a la tabla del canal");
 }

@@ -269,6 +269,20 @@ func TestPermissionsShortcutKeepsDraftAndShowsMode(t *testing.T) {
 	}
 }
 
+// El perfil elegido tras el límite de uso vale solo aquí: se ve mientras la sesión siga con él.
+func TestSessionProfileIsVisible(t *testing.T) {
+	for _, width := range []int{72, 152} {
+		h := open(t, width, 36)
+		if strings.Contains(h.model.screen(), "perfil «") {
+			t.Fatalf("ancho %d: sin perfil de sesión no se dice nada", width)
+		}
+		h.event(engine.Status{Key: "nein-profile", Text: "perfil «mixto» en esta sesión"})
+		if !strings.Contains(h.model.screen(), "perfil «mixto» en esta sesión") {
+			t.Fatalf("ancho %d:\n%s", width, h.model.screen())
+		}
+	}
+}
+
 func TestScheduledResumeIsVisible(t *testing.T) {
 	for _, width := range []int{72, 152} {
 		h := open(t, width, 36)

@@ -3,11 +3,18 @@
 // La última lectura de cada suscripción, en la línea de estado, con la cuenta
 // atrás al día. Agotar una ventana avisa una vez con la salida; el modelo no
 // cambia por su cuenta. Si el límite corta un turno, se ofrece seguir solo
-// cuando la cuota se restablezca.
+// cuando la cuota se restablezca, o pasar ya a un perfil de modelos que
+// responda con otra suscripción. Ese cambio vale solo para esta sesión.
 // =============================================================================
 
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import type { ExtensionAPI, ExtensionContext } from "@earendil-works/pi-coding-agent";
-import { limitStop, readingFrom, readingFromEvent, reachedNotice, statusText, whenText, type LimitStop, type Reading } from "./usage-core.ts";
+import { otherProfiles, type ProfileTable } from "../models.ts";
+import { ROUTE_QUERY, ROUTER_MODEL, SESSION_ROUTING, type JobClass } from "../router.ts";
+import { alternatives, limitStop, readingFrom, readingFromEvent, reachedNotice, statusText, whenText, type Alternative, type LimitStop, type Reading } from "./usage-core.ts";
+
+const packageRoot = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 
 /** El reloj, inyectable para probar horas sin esperarlas. `every` devuelve cómo pararlo. */
 export type Clock = { now: () => number; every: (fn: () => void, ms: number) => () => void };
@@ -16,6 +23,21 @@ const TICK_MS = 30_000;
 // Un minuto después del reinicio: el proveedor puede tardar en volver a aceptar.
 const MARGIN_MS = 60_000;
 const CONTINUE = "Continúa donde lo dejaste: el límite de uso se ha restablecido.";
+const CONTINUE_NOW = "Continúa donde lo dejaste.";
+const DECLINE = "No, lo retomo yo";
+// El selector tiene que leerse de un vistazo: esperar, unos pocos perfiles y no.
+const MAX_ALTERNATIVES = 3;
+
+/** Unos ajustes que no se entienden no impiden ofrecer la espera. */
+function savedProfiles(): ProfileTable[] {
+  try {
+    return otherProfiles(packageRoot);
+  } catch {
+    return [];
+  }
+}
+
+const modelOf = (id: string): [provider: string, model: string] => [id.slice(0, id.indexOf("/")), id.slice(id.indexOf("/") + 1)];
 
 const realClock: Clock = {
   now: Date.now,
@@ -26,7 +48,7 @@ const realClock: Clock = {
   },
 };
 
-export function createUsage(pi: ExtensionAPI, clock: Clock = realClock): void {
+export function createUsage(pi: ExtensionAPI, clock: Clock = realClock, profiles: () => ProfileTable[] = savedProfiles): void {
   const readings = new Map<Reading["provider"], Reading>();
   const warned = new Set<Reading["provider"]>();
   let ui: ExtensionContext["ui"] | undefined;
@@ -69,18 +91,54 @@ export function createUsage(pi: ExtensionAPI, clock: Clock = realClock): void {
       ctx.ui.notify(reachedNotice(reading, clock.now()), "warning");
     }
   };
+  // [FLOW] El perfil elegido rige esta sesión como si se hubiera abierto con él: su principal, y con
+  // nein/auto su tabla. Primero se comprueba que el modelo existe; nada cambia si no se puede pasar.
+  const switchTo = async (ctx: ExtensionContext, { profile, target }: Alternative): Promise<boolean> => {
+    const refuse = (model: string): false => {
+      ctx.ui.notify(`No puedo pasar a ${model}: no está en el catálogo o Pi no lo acepta; /login habilita su proveedor. La sesión sigue como estaba.`, "warning");
+      return false;
+    };
+    if (!ctx.modelRegistry.find(...modelOf(target.model))) return refuse(target.model);
+    const routed = profile.principal.model === ROUTER_MODEL;
+    if (!ctx.model || `${ctx.model.provider}/${ctx.model.id}` !== profile.principal.model) {
+      const model = ctx.modelRegistry.find(...modelOf(profile.principal.model));
+      if (!model || !(await pi.setModel(model))) return refuse(profile.principal.model);
+    }
+    if (routed) pi.events.emit(SESSION_ROUTING, { routing: profile.routing });
+    else pi.setThinkingLevel(profile.principal.thinking as never);
+    return true;
+  };
   const offer = async (ctx: ExtensionContext, limit: LimitStop): Promise<void> => {
-    if (limit.resetsAt === undefined) {
+    // El enrutador dice la clase del encargo; sin encargo enrutado cuenta la ordinaria.
+    const routed: { clase?: JobClass } = {};
+    pi.events.emit(ROUTE_QUERY, routed);
+    const others = alternatives(profiles(), routed.clase ?? "ordinario", limit.provider, readings, clock.now()).slice(0, MAX_ALTERNATIVES);
+    if (limit.resetsAt === undefined && others.length === 0) {
       ctx.ui.notify(`Límite de uso de ${limit.provider}: no se sabe cuándo se restablece, así que no puedo programar la continuación. Escribe cuando quieras seguir.`, "warning");
       return;
     }
-    const at = limit.resetsAt + MARGIN_MS;
+    const at = limit.resetsAt === undefined ? undefined : limit.resetsAt + MARGIN_MS;
     const asked = generation;
-    const options = [`Continuar ${whenText(at, clock.now())}`, "No, lo retomo yo"];
-    const answer = await ctx.ui.select(`Límite de uso de ${limit.provider} alcanzado. ¿Sigo solo cuando se restablezca?`, options);
-    if (answer !== options[0] || asked !== generation) return;
-    resumeAt = at;
-    draw();
+    const wait = at === undefined ? [] : [`Continuar ${whenText(at, clock.now())}`];
+    const change = others.map(({ profile, target }) => `Cambiar al perfil «${profile.name}» y seguir ahora (${modelOf(target.model)[1]} · ${target.thinking})`);
+    const question = at === undefined
+      ? `Límite de uso de ${limit.provider} alcanzado y no se sabe cuándo se restablece. ¿Cambio de modelos?`
+      : others.length === 0
+        ? `Límite de uso de ${limit.provider} alcanzado. ¿Sigo solo cuando se restablezca?`
+        : `Límite de uso de ${limit.provider} alcanzado. ¿Sigo solo cuando se restablezca, o cambio de modelos?`;
+    const cost = others.length === 0 ? "" : " El modelo nuevo relee la conversación sin caché.";
+    const answer = await ctx.ui.select(question + cost, [...wait, ...change, DECLINE]);
+    if (answer === undefined || answer === DECLINE || asked !== generation) return;
+    if (answer === wait[0]) {
+      resumeAt = at;
+      draw();
+      return;
+    }
+    const chosen = others[change.indexOf(answer)];
+    if (!chosen || !ctx.isIdle() || !(await switchTo(ctx, chosen))) return;
+    ctx.ui.setStatus("nein-profile", `perfil «${chosen.profile.name}» en esta sesión`);
+    ctx.ui.notify(`Esta sesión sigue con el perfil «${chosen.profile.name}» (${chosen.target.model} · ${chosen.target.thinking}). El perfil activo no cambia: otras sesiones y las nuevas siguen con él.`, "info");
+    void pi.sendUserMessage(CONTINUE_NOW);
   };
 
   pi.on("session_start", (_event, ctx) => {
