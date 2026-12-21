@@ -46,12 +46,13 @@ function savedDraft(): { saved: Draft; defaults: Record<ModelRole, ModelChoice>;
 /** Guarda la tabla del borrador con un nombre o renombra el perfil activo; lanza si el nombre no vale. */
 function named(mode: "save" | "rename", name: string, draft: Draft, profiles: ProfileDraft): ProfileDraft {
   if (!validProfileName(name)) throw new Error(`nombre de perfil inválido: «${name}» (letras, cifras, espacios y _.-, hasta 24; «paquete» está reservado)`);
+  // Ni guardar como ni renombrar pisan otro perfil: se perdería sin haberlo visto.
+  if (name !== profiles.active && Object.hasOwn(profiles.profiles, name)) throw new Error(`ya hay un perfil «${name}»`);
   if (mode === "save" || profiles.active === null) {
     // La tabla ya tiene nombre: no queda ninguna suelta a la que volver.
     return { active: name, profiles: { ...profiles.profiles, [name]: tableOf(draft, ROLES) }, loose: null };
   }
   if (name === profiles.active) return profiles;
-  if (Object.hasOwn(profiles.profiles, name)) throw new Error(`ya hay un perfil «${name}»`);
   const { [profiles.active]: renamed, ...rest } = profiles.profiles;
   return { active: name, profiles: { ...rest, [name]: renamed! }, loose: profiles.loose };
 }

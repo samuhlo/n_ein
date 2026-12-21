@@ -162,6 +162,12 @@ try {
   assert.ok(notices.some((notice) => notice.includes("nombre de perfil inválido")), notices.join("\n"));
   assert.ok(renders.at(-2)!.includes("perfil mixto") && !renders.at(-2)!.includes("•"));
 
+  // Guardar como no pisa otro perfil: para sustituirlo hay que activarlo y editarlo, o borrarlo.
+  copyFileSync(shared, modelsFile);
+  await run([["g"], [KEYS.escape]], ["chatgpt"]);
+  assert.ok(notices.some((notice) => notice.includes("ya hay un perfil «chatgpt»")), notices.join("\n"));
+  assert.ok(renders.at(-2)!.includes("perfil todo claude") && !renders.at(-2)!.includes("•"));
+
   // p recorre paquete, los guardados y vuelta; activar otro cambia la tabla efectiva entera.
   copyFileSync(shared, modelsFile);
   await run([["p", "p", KEYS["ctrl+s"]]]);

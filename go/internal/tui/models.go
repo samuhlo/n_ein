@@ -260,10 +260,11 @@ func (m Model) named() string {
 	if !models.ValidProfileName(name) {
 		return m.w.profileBadName
 	}
+	// Ni guardar como ni renombrar pisan otro perfil: se perdería sin haberlo visto.
+	if name != v.draft.Profile && v.draft.Profiles[name] != nil {
+		return m.w.profileTaken(name)
+	}
 	if v.naming == namingRename {
-		if name != v.draft.Profile && v.draft.Profiles[name] != nil {
-			return m.w.profileTaken(name)
-		}
 		if err := v.draft.Rename(v.draft.Profile, name); err != nil {
 			return err.Error()
 		}

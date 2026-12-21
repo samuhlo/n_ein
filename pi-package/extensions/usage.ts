@@ -56,6 +56,8 @@ export function createUsage(pi: ExtensionAPI, clock: Clock = realClock, profiles
   let stop: (() => void) | undefined;
   let stopped: LimitStop | undefined;
   let resumeAt: number | undefined;
+  // El perfil al que pasó esta sesión tras un corte, con el modelo que le puso: mientras siga en él, se dice.
+  let sessionProfile: { name: string; model: string } | undefined;
   // Cambia con cada entrada del usuario: una respuesta tardía al selector no programa nada.
   let generation = 0;
 
@@ -136,6 +138,7 @@ export function createUsage(pi: ExtensionAPI, clock: Clock = realClock, profiles
     }
     const chosen = others[change.indexOf(answer)];
     if (!chosen || !ctx.isIdle() || !(await switchTo(ctx, chosen))) return;
+    sessionProfile = { name: chosen.profile.name, model: chosen.profile.principal.model };
     ctx.ui.setStatus("nein-profile", `perfil «${chosen.profile.name}» en esta sesión`);
     ctx.ui.notify(`Esta sesión sigue con el perfil «${chosen.profile.name}» (${chosen.target.model} · ${chosen.target.thinking}). El perfil activo no cambia: otras sesiones y las nuevas siguen con él.`, "info");
     void pi.sendUserMessage(CONTINUE_NOW);
@@ -144,8 +147,17 @@ export function createUsage(pi: ExtensionAPI, clock: Clock = realClock, profiles
   pi.on("session_start", (_event, ctx) => {
     if (!ctx.hasUI) return;
     ui = ctx.ui;
+    // Otra sesión en el mismo proceso empieza con el perfil del canal: el enrutador también suelta su tabla.
+    sessionProfile = undefined;
+    ctx.ui.setStatus("nein-profile", undefined);
     idle = () => ctx.isIdle();
     stop = clock.every(tick, TICK_MS);
+  });
+  pi.on("model_select", (event, ctx) => {
+    // Elegir otro modelo a mano deja atrás el perfil de la sesión.
+    if (!sessionProfile || `${event.model.provider}/${event.model.id}` === sessionProfile.model) return;
+    sessionProfile = undefined;
+    if (ctx.hasUI) ctx.ui.setStatus("nein-profile", undefined);
   });
   pi.on("session_shutdown", () => {
     stop?.();

@@ -203,6 +203,11 @@ assert.equal(alternatives(tables, "riesgo", "Codex", new Map([["Claude", claudeO
   assert.match(h.notices.at(-1) ?? "", /perfil «mixto».*El perfil activo no cambia/s);
   h.advance(200 * 60_000);
   assert.equal(h.sent.length, 1, "cambiar de perfil no programa además la continuación");
+  // El aviso dura mientras la sesión siga con el principal del perfil: elegir otro modelo a mano lo retira.
+  await h.emit("model_select", { model: { provider: "nein", id: "auto" } });
+  assert.equal(h.status.get("nein-profile"), "perfil «mixto» en esta sesión");
+  await h.emit("model_select", { model: { provider: "openai-codex", id: "gpt-6-luna" } });
+  assert.equal(h.status.get("nein-profile"), undefined);
 }
 
 // Un perfil con modelo fijo cambia el modelo de la sesión, con su esfuerzo.

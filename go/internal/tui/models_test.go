@@ -790,6 +790,12 @@ func TestModelsPanelEditsRenamesAndDeletesProfiles(t *testing.T) {
 	h.typeText("e")
 	h.typeText("ppp")
 	h.expectOnScreen("perfil todo claude", "▸ riesgo       claude-bridge/claude-opus-5-5                            ▰▰▰▰▰▰▱ xhigh        ajuste  •")
+	// Guardar como no pisa otro perfil.
+	h.typeText("g")
+	h.typeText("chatgpt")
+	h.key(tea.KeyEnter, 0)
+	h.expectOnScreen("× ya hay un perfil «chatgpt»")
+	h.key(tea.KeyEscape, 0)
 	// Renombrar parte del nombre que tiene y no puede pisar otro perfil.
 	h.typeText("n")
 	h.expectOnScreen("▸ todo claude")
