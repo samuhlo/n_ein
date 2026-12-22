@@ -379,8 +379,8 @@ func (m Model) field(value, placeholder string, width int) string {
 func (m Model) foot(total, height int) ([]string, int) {
 	lines, offset := m.footLines(total, height)
 	// Con el carril plegado, su resumen cierra la pantalla bajo las teclas.
-	if status := m.statusLine(total); status != "" && len(lines) > 0 {
-		lines = append(lines[:len(lines)-1:len(lines)-1], status, "")
+	if status := m.statusLines(total); len(status) > 0 && len(lines) > 0 {
+		lines = append(append(lines[:len(lines)-1:len(lines)-1], status...), "")
 	}
 	return lines, offset
 }

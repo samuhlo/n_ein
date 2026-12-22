@@ -86,9 +86,7 @@ func (askLayer) wheel(m Model, step int) (Model, tea.Cmd) {
 
 func (askLayer) foot(m Model, total, _, height int) ([]string, int) {
 	reserved := 2
-	if m.statusLine(total) != "" {
-		reserved++
-	}
+	reserved += len(m.statusLines(total))
 	rows := max(0, height-reserved)
 	// Quien sube a leer se queda con media pantalla: la pregunta se encoge hasta ahí, sigue
 	// enseñando la opción elegida y no se pega a lo que se lee.
