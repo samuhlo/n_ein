@@ -15,7 +15,7 @@ El experimento de equipo se conserva desactivado: `N_EIN_TEAM=1` lo habilita exp
 ## Estado y continuidad
 
 - Rama del proyecto: consultar Git y el documento de trabajo de la rama en `docs/work/`; la conversación actual prevalece sobre propuestas anteriores.
-- Versión del checkout: consultar `VERSION`. Preview preparada: `0.13.0-alpha.3`. [Notas de versión](releases/0.13.0-alpha.3.md). La versión personal instalada se comprueba en su `install.json`; publicar no la actualiza por sí solo.
+- Versión del checkout: consultar `VERSION`. Entrega actual: `0.13.0-alpha.3`, canal preview. [Notas de versión](releases/0.13.0-alpha.3.md). La versión personal instalada se comprueba en su `install.json`; publicar no la actualiza por sí solo.
 - Pi, Claude Code, el puente de Claude y CodeGraph se fijan en `runtime.json`, con sus lockfiles; el vigía de runtimes los sube cuando la matriz pasa. No asumir que los binarios globales coinciden.
 - Preferencias y ajustes personales viven fuera del paquete, en `~/.n_ein`. Mantener credenciales en su hogar nativo; no copiarlas desde el banco.
 - Cada encargo que no se puede retomar desde el diff tiene su documento en `docs/work/`, única guía de ese encargo; al cerrarse pasa a `docs/work/closed/`. Decisiones duraderas, glosario e instrucciones del proyecto aportan memoria selectiva.
@@ -28,7 +28,7 @@ El TODO legible con el modo de actividad y la rama, un documento por encargo, la
 
 ## Entrega actual
 
-`0.13.0-alpha.3` arregla dos cosas de `nein tui`: en una pantalla grande la conversación ocupa todo el ancho y el carril crece con ella, y la cuota de las suscripciones se ve siempre, con lo que falta para el reinicio de cada ventana, recordada entre sesiones y también sin carril ([guía](guia.md#modelos-por-encargo)).
+`0.13.0-alpha.3` arregla dos cosas de `nein tui`: en una pantalla grande la conversación ocupa todo el ancho y el carril crece con ella, y la cuota de las suscripciones se ve siempre, con lo que falta para el reinicio de cada ventana, recordada entre sesiones y también sin carril ([guía](guia.md#modelos-por-encargo)). Publicación verificada (adjuntos, attestation y Pages) en su documento de `docs/work/closed/`.
 
 `0.13.0-alpha.2` hace que una versión recién publicada aparezca en el launcher en diez minutos como mucho: la respuesta de GitHub se guardaba seis horas y, publicada algo en ese plazo, no se veía hasta que caducaba ([distribución](11-distribucion.md)). Publicación verificada (adjuntos, attestation y Pages) en su documento de `docs/work/closed/`.
 
