@@ -30,7 +30,7 @@ export function makeCitationChecker(repo: string, allowed: readonly string[]): (
     const match = PATTERN.exec(ref);
     if (!match?.groups) return { ok: false, ref, reason: "formato distinto de ruta@SHA:Lnn" };
     const { path = "", sha: short = "", start: first = "", end: last } = match.groups;
-    // BLINDAJE -> Solo los SHA de esta revisión: una cita a otro commit no se puede comprobar contra el diff.
+    // FAIL CLOSED -> Solo los SHA de esta revisión: una cita a otro commit no se puede comprobar contra el diff.
     const sha = allowed.find((full) => full.startsWith(short));
     if (!sha) return { ok: false, ref, reason: "SHA ajeno a la revisión" };
     const start = Number(first);

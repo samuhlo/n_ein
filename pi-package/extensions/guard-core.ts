@@ -165,7 +165,7 @@ function safeTarget(raw: string, context: GuardContext): boolean {
   if (/[$`*?{[]/.test(target)) return false;
   const path = normalize(isAbsolute(target) ? target : resolve(context.cwd, target)).replace(/[\\/]+$/, "");
   const project = normalize(context.cwd).replace(/[\\/]+$/, "");
-  // BLINDAJE -> Un proyecto que vive en el temporal sigue siendo el proyecto: solo pasa lo regenerable.
+  // GUARD -> Un proyecto que vive en el temporal sigue siendo el proyecto: solo pasa lo regenerable.
   if (path === project || within(path, project)) {
     return path !== project && GENERATED.has(basename(path)) && untrackedOutput(project, relative(project, path), false);
   }

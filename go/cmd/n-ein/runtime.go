@@ -43,7 +43,7 @@ func acquireLeaseAt(dir, project string) (*os.File, error) {
 	if err := os.MkdirAll(dir, 0o700); err != nil {
 		return nil, err
 	}
-	// BLINDAJE -> No borrar el archivo: recrearlo permitiría bloquear inodos distintos.
+	// BUNKER -> No borrar el archivo: recrearlo permitiría bloquear inodos distintos.
 	lease, err := os.OpenFile(filepath.Join(dir, "n_ein-runtime.lock"), os.O_CREATE|os.O_RDWR, 0o600)
 	if err != nil {
 		return nil, err

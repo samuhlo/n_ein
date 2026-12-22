@@ -14,7 +14,7 @@ export default function (pi: ExtensionAPI): void {
     },
   });
   const record = process.env.N_EIN_RESUME_FILE;
-  // BLINDAJE -> Solo el Pi que arrancó el lanzador: un Pi de un test o de un trabajador hereda la
+  // GUARD -> Solo el Pi que arrancó el lanzador: un Pi de un test o de un trabajador hereda la
   // variable y pisaría el id de la sesión del usuario.
   if (!record || process.env.N_EIN_RESUME_OWNER !== String(process.ppid)) return;
   const remember = (ctx: ExtensionContext): void => {

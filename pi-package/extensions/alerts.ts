@@ -48,27 +48,46 @@ function record(value: unknown): value is Record<string, unknown> {
   return value !== null && typeof value === "object";
 }
 
-function herdr(ctx: ExtensionContext, reason: string): ((state: State, notify: boolean) => Promise<void>) | undefined {
+type Panel = { report: (state: State, notify: boolean) => Promise<void>; release?: () => Promise<void> };
+
+function herdr(ctx: ExtensionContext, reason: string): Panel | undefined {
   const { HERDR_ENV, HERDR_SOCKET_PATH: path, HERDR_PANE_ID: pane } = process.env;
   if (HERDR_ENV !== "1" || !path || !pane) return;
+  let seq = Date.now() * 1000;
+  const notice = async (state: State): Promise<void> => {
+    const result = await request(path, "pane.get", { pane_id: pane });
+    if (!record(result) || !record(result.pane) || result.pane.focused !== false) return;
+    // Por SSH la notificación del sistema puede aparecer en el servidor, no en la terminal.
+    await request(path, "notification.show", { title: state === "blocked" ? waiting : finished, sound: "none" });
+  };
+  if (ctx.mode === "rpc") {
+    // BLINDAJE -> Detrás de nein tui Pi corre fuera del grupo en primer plano del panel: Herdr no
+    // ve su proceso y descarta el origen oficial herdr:pi. Un origen propio no depende del proceso,
+    // así que tampoco se borra solo: se suelta al cerrar.
+    const identity = { pane_id: pane, source: "custom:n_ein", agent: "n_ein-tui" };
+    return {
+      report: async (state, notify) => {
+        await request(path, "pane.report_agent", { ...identity, seq: ++seq, state });
+        if (notify) await notice(state);
+      },
+      release: async () => { await request(path, "pane.release_agent", { ...identity, seq: ++seq }); },
+    };
+  }
   const file = ctx.sessionManager.getSessionFile();
   const identity = {
     pane_id: pane, source: "herdr:pi", agent: "pi",
     ...(file ? { agent_session_path: file } : { agent_session_id: ctx.sessionManager.getSessionId() }),
   };
-  let seq = Date.now() * 1000;
   let first = true;
-  return async (state, notify) => {
-    if (first) {
-      first = false;
-      await request(path, "pane.report_agent_session", { ...identity, seq: ++seq, session_start_source: reason });
-    }
-    await request(path, "pane.report_agent", { ...identity, seq: ++seq, state });
-    if (!notify) return;
-    const result = await request(path, "pane.get", { pane_id: pane });
-    if (!record(result) || !record(result.pane) || result.pane.focused !== false) return;
-    // Por SSH la notificación del sistema puede aparecer en el servidor, no en la terminal.
-    await request(path, "notification.show", { title: state === "blocked" ? waiting : finished, sound: "none" });
+  return {
+    report: async (state, notify) => {
+      if (first) {
+        first = false;
+        await request(path, "pane.report_agent_session", { ...identity, seq: ++seq, session_start_source: reason });
+      }
+      await request(path, "pane.report_agent", { ...identity, seq: ++seq, state });
+      if (notify) await notice(state);
+    },
   };
 }
 
@@ -91,6 +110,7 @@ function moshi(session: string, cwd: string, event: Hook): Promise<void> {
 
 export default function alerts(pi: ExtensionAPI): void {
   let send: ((state: State | undefined, hook?: Hook) => void) | undefined;
+  let release: (() => Promise<void>) | undefined;
   let panel = Promise.resolve();
   let phone = Promise.resolve();
   let active = false;
@@ -100,7 +120,9 @@ export default function alerts(pi: ExtensionAPI): void {
   pi.on("session_start", (event, ctx) => {
     if (process.env.N_EIN_RESUME_OWNER !== String(process.ppid) || ctx.mode !== process.env.N_EIN_SESSION_UI) return;
     if (ctx.mode !== "tui" && ctx.mode !== "rpc") return;
-    const report = herdr(ctx, event.reason);
+    const target = herdr(ctx, event.reason);
+    const report = target?.report;
+    release = target?.release;
     const mobile = process.env.N_EIN_MOSHI === "1";
     if (!report && !mobile) return;
     const session = ctx.sessionManager.getSessionId();
@@ -156,6 +178,9 @@ export default function alerts(pi: ExtensionAPI): void {
     if (!send) return;
     send(active ? "idle" : undefined, "SessionEnd");
     send = undefined;
+    // Sin interfaz que avise ya: si Herdr no lo confirma, el panel se corrige al abrir otra sesión.
+    if (release) panel = panel.then(release).catch(() => {});
+    release = undefined;
     await Promise.all([panel, phone]);
   });
 }

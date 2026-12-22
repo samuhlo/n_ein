@@ -83,7 +83,7 @@ func prune(home string) (runtimes, copies int, err error) {
 		runtimeRefs(filepath.Join(target, "runtime.json"), keep)
 		kept, previous := 0, false
 		for _, dir := range backupDirs(target, "backup-") {
-			// BLINDAJE -> Solo se borra una copia que se identifica como instalación de n_ein.
+			// FAIL CLOSED -> Solo se borra una copia que se identifica como instalación de n_ein.
 			if managed(dir) != nil {
 				continue
 			}

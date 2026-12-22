@@ -271,7 +271,7 @@ func checkRuntime(root string, output io.Writer) error {
 	return nil
 }
 
-// checkSession informa sin exigir: la sesión propia (`nein tui`) habla con Pi por RPC. Si esta
+// checkSession informa sin exigir: n_ein-tui (`nein tui`) habla con Pi por RPC. Si esta
 // versión de Pi no responde así, Pi y Claude se siguen abriendo con sus interfaces.
 func checkSession(root string, output io.Writer) {
 	launcher := filepath.Join(root, "bin", "n-ein-dev")

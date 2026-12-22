@@ -355,7 +355,7 @@ export class ReviewStore {
       const threads = new Set(this.db.query<{ thread: string }, { id: string }>(
         "SELECT DISTINCT thread FROM findings WHERE session_id = $id").all({ id: current.sessionId }).map((row) => row.thread));
       const used = new Set<string>();
-      // BLINDAJE -> Solo se continúa un hilo de esta sesión, y una vez por revisión; lo demás abre hilo propio.
+      // GUARD -> Solo se continúa un hilo de esta sesión, y una vez por revisión; lo demás abre hilo propio.
       const continues = (thread: string | undefined): thread is string => !!thread && threads.has(thread) && !used.has(thread);
       const insert = this.db.query(`INSERT INTO findings (id, session_id, run_id, head_sha, kind, severity, title, plain,
         condition, consequence, citations, probe, verification, position, thread, security, preexisting)

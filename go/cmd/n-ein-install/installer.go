@@ -447,7 +447,7 @@ func install(source, target, channel, self string, requireExisting, dryRun bool,
 		return fmt.Errorf("update requiere instalación existente: %s", target)
 	}
 	if exists {
-		// BLINDAJE -> El backup y reemplazo solo se aplican a una instalación identificada.
+		// FAIL CLOSED -> El backup y reemplazo solo se aplican a una instalación identificada.
 		if err := managed(target); err != nil {
 			return fmt.Errorf("destino existente no es instalación de n_ein: %s: %w", target, err)
 		}

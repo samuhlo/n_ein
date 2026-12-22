@@ -210,7 +210,7 @@ Samu preguntó el 10 de diciembre si merecía la pena un harness propio «totalm
 - **Un título de sección es un título aunque llegue sin marca (15 de diciembre).** Las barras de `// NNN` solo salían amarillas cuando el modelo escribía el título como Markdown (`## // 001 …`); en las sesiones de esa semana, uno de cada cuatro llegaba sin los `##` y salía del color del texto, en Pi y en `nein tui` («muchas veces, los // no aparecen en amarillo»). Las dos interfaces reconocen la línea (dos barras y dos o tres cifras, fuera de bloques de código, listas y citas, también en negrita) y la pintan como título. En Pi es un `registerMarkdownTransformer` en la extensión `headings.ts`, que solo cambia lo que se ve; en `nein tui`, `sectionHeading` en `markdown.go`. Los casos son un fichero común (`tests/fixtures/section-headings.json`) para que no se separen. Se prefirió a pedírselo al modelo en la persona: una instrucción reduce el fallo, no lo quita. Claude Code pinta su propio Markdown y queda fuera.
 - **El contrato con Pi es una sesión grabada.** `go/internal/engine/testdata/session.rpc` sale de Pi real con un proveedor de prueba y fija también lo que envía el cliente; se vuelve a grabar al subir Pi (`go test ./internal/engine -run RealPiRuns -update`).
 
-Detalle en la [guía](guia.md#sesión-propia), en [su encargo](work/closed/2026-12-11-tui-go.md) y en las [fotos de un encargo real](https://claude.ai/code/artifact/125a06e3-7ff5-4aa6-a813-54068e087801).
+Detalle en la [guía](guia.md#n_ein-tui), en [su encargo](work/closed/2026-12-11-tui-go.md) y en las [fotos de un encargo real](https://claude.ai/code/artifact/125a06e3-7ff5-4aa6-a813-54068e087801).
 
 ### Sol 6.2 en `nein/auto` y panel de modelos en `nein tui` (11 de diciembre)
 
@@ -225,7 +225,7 @@ Samu pidió actualizar el modelo de `nein/auto` («ya salio hasta 6.2 sol, creo 
 - **Go escribe `models.json` directamente**, con las reglas de `pi-package/models.ts`, en vez de pedírselo a Pi con un comando. El launcher ya lo leía en Go; así guardar no depende de que el motor siga vivo ni hay que esperar un aviso para saber si se guardó. El precio son dos escritores del mismo fichero: un ejemplo compartido por los tests de los dos lados (`tests/fixtures/models-settings.json`) fija el formato, y Go conserva los usos y las claves que no conoce.
 - **El esfuerzo solo recorre los niveles que el modelo admite**, con la regla de Pi. Un nivel que Pi recortaría al usarlo no se ofrece.
 
-Detalle en la [guía](guia.md#sesión-propia) y en [su encargo](work/closed/2026-12-11-modelos-cuotas.md).
+Detalle en la [guía](guia.md#n_ein-tui) y en [su encargo](work/closed/2026-12-11-modelos-cuotas.md).
 
 ### Intent salta solo y pregunta con opciones (14 de diciembre)
 
@@ -310,7 +310,18 @@ Samu pulsó `a` con cinco hallazgos marcados y no llegaron («al darle al boton 
 - **Las comprobaciones no se relajan, se afinan:** mismo panel, mismo repositorio, rama revisada, la conversación que pidió la revisión (se pregunta a Pi, no al carril), sin turno ni pregunta abiertos y sin un mensaje a medio escribir. Se comprueba al preguntar y otra vez al entregar; si la respuesta no llega a tiempo, no se entrega después.
 - **Herdr sigue siendo el camino del resto** (Pi en su interfaz, Claude) y el de un panel donde `nein tui` ya cerró, como tras un relevo a Claude.
 - Descartado: entregar a otra sesión del mismo repositorio que Herdr sí reconozca. Aplicaría la selección en una conversación que no la pidió.
-- No se averiguó por qué Herdr no reconocía aquel panel. Hipótesis sin comprobar: una sesión abierta antes de la 0.12, cuando `nein tui` aún no informaba a Herdr.
+- No se averiguó por qué Herdr no reconocía aquel panel. Hipótesis sin comprobar: una sesión abierta antes de la 0.12, cuando `nein tui` aún no informaba a Herdr. La causa se encontró el 22 de diciembre, en la decisión siguiente.
+
+### `nein tui` aparece en los agentes de Herdr y se llama n_ein-tui (22 de diciembre)
+
+Samu no veía sus sesiones de `nein tui` entre los agentes de Herdr («no aparece en agents de herdr», «que aparezca como pi y claude») y pidió otro nombre para la «sesión propia» de la portada («muy mal nombre», «algo como n_ein-tui»).
+
+- **Causa, comprobada con Herdr 0.8.0:** Herdr solo acepta los avisos del origen oficial `herdr:pi` en un panel donde ve un proceso `pi` en el grupo en primer plano. Detrás de `nein tui`, Pi corre en su propio grupo de procesos y en primer plano solo está `n-ein`. Un panel de prueba sin Pi ignoró los avisos de `herdr:pi` en los tres estados y aceptó los de un origen propio. Algún panel sí figuraba como `pi` porque Herdr había visto pasar el `pi --version` del arranque.
+- **`nein tui` informa con un origen propio:** `custom:n_ein`, agente `n_ein-tui`. Pi en su interfaz sigue con `herdr:pi`, que le da además la reanudación nativa de Herdr.
+- **Se suelta al cerrar la sesión** (`pane.release_agent`). Un origen propio no depende del proceso, así que Herdr no lo retira por su cuenta. Si Pi muere sin cierre ordenado, el panel sigue contando como agente hasta abrir otra sesión en él o cerrarlo.
+- **Herdr no guarda la sesión de un origen que no es suyo,** así que `nein tui` deja de enviarla. Herdr no podía reanudar esa sesión igualmente: la abriría en la interfaz de Pi.
+- **Nombre:** «n_ein-tui» en la portada, la guía y Herdr. El comando sigue siendo `nein tui`. Los documentos de versiones y encargos anteriores conservan «sesión propia».
+- Descartado: `HERDR_AGENT=pi` sobre el launcher. Haría que Herdr leyese la pantalla de `nein tui` con las reglas de la de Pi.
 
 ### Perfiles de modelos y salida por cuota (21 de diciembre)
 

@@ -350,7 +350,7 @@ func TestDoctorRuntimeSeparatesPackageAndDependencies(t *testing.T) {
 	if output, err := call(t, self, "doctor", "--target", target, "--runtime"); err != nil || !strings.Contains(output, "Pi 0.87.1") || !strings.Contains(output, "CODEGRAPH · 1.6.1") || !strings.Contains(output, "REVISOR · aislamiento sandbox-exec") || !strings.Contains(output, "PUENTE · 0.9.3") || !strings.Contains(output, "EXTENSIONES · Pi carga n_ein") || !strings.Contains(output, "SESIÓN · Pi responde por RPC · nein tui lista") {
 		t.Fatalf("doctor de runtime: %s %v", output, err)
 	}
-	// La sesión propia es una entrada más: si Pi no responde por RPC se dice, y la instalación sigue sana.
+	// n_ein-tui es una entrada más: si Pi no responde por RPC se dice, y la instalación sigue sana.
 	t.Setenv("N_EIN_TEST_RPC_FAIL", "1")
 	if output, err := call(t, self, "doctor", "--target", target, "--runtime"); err != nil || !strings.Contains(output, "SESIÓN · Pi no responde por RPC: nein tui no disponible") {
 		t.Fatalf("doctor sin RPC: %s %v", output, err)

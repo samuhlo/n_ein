@@ -371,7 +371,7 @@ func decodeRequest(line []byte) decoded {
 	if quietMethods[record.Method] {
 		return decoded{}
 	}
-	// BLINDAJE -> Un método nuevo puede ser un diálogo que espera respuesta: cancelarlo es lo
+	// FAIL CLOSED -> Un método nuevo puede ser un diálogo que espera respuesta: cancelarlo es lo
 	// seguro, y Pi ignora la respuesta si no esperaba ninguna.
 	return decoded{skipped: true, cancel: record.ID}
 }

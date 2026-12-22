@@ -98,7 +98,7 @@ func serveReview(conn net.Conn, project, pane string, deliver func(Delivery)) {
 		_ = reply.Encode("elsewhere:" + project)
 		return
 	}
-	// BLINDAJE -> «aplica la revisión» lee la sesión de la rama activa: con otra, aplicaría otra selección.
+	// GUARD -> «aplica la revisión» lee la sesión de la rama activa: con otra, aplicaría otra selección.
 	if r.Branch != "" && activeBranch(project) != r.Branch {
 		_ = reply.Encode("branch")
 		return

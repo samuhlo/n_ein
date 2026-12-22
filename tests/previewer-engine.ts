@@ -499,7 +499,7 @@ assert.equal(git("rev-parse", "main"), baseSha);
   assert.match(missing(), /Claude Code gestionado/);
   mkdirSync(join(claudeBin, ".."), { recursive: true });
   writeFileSync(claudeBin, "#!/bin/sh\n", { mode: 0o755 });
-  // BLINDAJE -> Sin el envoltorio de n_ein el puente usaría su propio Claude, con las claves de pago del entorno.
+  // FAIL CLOSED -> Sin el envoltorio de n_ein el puente usaría su propio Claude, con las claves de pago del entorno.
   assert.match(missing(), /abre Pi con nein/);
   mkdirSync(join(config, ".."), { recursive: true });
   writeFileSync(config, JSON.stringify({ provider: { pathToClaudeCodeExecutable: claudeBin } }));

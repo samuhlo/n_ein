@@ -1,5 +1,5 @@
 // =============================================================================
-// [FLOW] SESIÓN PROPIA DESDE EL LAUNCHER
+// [FLOW] N_EIN-TUI DESDE EL LAUNCHER
 // `nein tui` abre la interfaz de sesión de n_ein, con Pi sin interfaz como
 // motor. Es una entrada más: `nein` sigue abriendo la TUI de Pi y Claude.
 // =============================================================================

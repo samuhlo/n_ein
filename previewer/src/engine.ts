@@ -310,7 +310,7 @@ export async function review(options: ReviewOptions): Promise<ReviewOutcome> {
   let result: RunResult;
   try {
     copy = createCopy(range.repo, range, run.id.slice(0, 8));
-    // BLINDAJE -> Sin aislamiento del sistema no se ejecuta nada: la guardia de texto sola no basta.
+    // FAIL CLOSED -> Sin aislamiento del sistema no se ejecuta nada: la guardia de texto sola no basta.
     const sandbox = options.sandbox ?? sandboxFor(copy.path, range.repo);
     const execute = sandbox.kind !== "none";
     if (!execute) log("[WARN] :: SANDBOX_NONE :: mode: read-only");

@@ -22,8 +22,15 @@ const server = createServer((client) => {
     const { id, method, params } = JSON.parse(line);
     if (method === "pane.report_agent") {
       assert.equal(params.pane_id, "w1:p2");
+      // Herdr descarta el origen oficial de Pi si no ve su proceso en primer plano del panel.
+      assert.deepEqual([params.source, params.agent], ["custom:n_ein", "n_ein-tui"]);
       states.push(params.state);
     }
+    if (method === "pane.release_agent") {
+      assert.deepEqual([params.pane_id, params.source, params.agent], ["w1:p2", "custom:n_ein", "n_ein-tui"]);
+      states.push("released");
+    }
+    assert.notEqual(method, "pane.report_agent_session", "Herdr solo guarda la sesión de sus integraciones");
     if (method === "notification.show") notices.push(params.title);
     client.end(JSON.stringify({ id, result: { pane: { focused } } }) + "\n");
   });
@@ -71,7 +78,7 @@ async function run(waitForFailures = false): Promise<string[]> {
 
 try {
   await run();
-  assert.deepEqual(states, ["idle", "working", "blocked", "working", "idle"]);
+  assert.deepEqual(states, ["idle", "working", "blocked", "working", "idle", "released"]);
   assert.deepEqual(notices, ["n_ein · Esperando respuesta", "n_ein · Turno terminado"]);
   const events = readFileSync(log, "utf8");
   assert.deepEqual(events.trim().split("\n").map((line) => JSON.parse(line).hook_event_name),
@@ -81,11 +88,11 @@ try {
   env.SSH_CONNECTION = "";
   env.N_EIN_MOSHI = "0";
   await run();
-  assert.equal(states.length, 10);
+  assert.equal(states.length, 12);
   assert.equal(notices.length, 2, "el panel enfocado no necesita un aviso");
   env.N_EIN_SESSION_UI = "";
   await run();
-  assert.equal(states.length, 10, "RPC sin interfaz no controla el panel");
+  assert.equal(states.length, 12, "RPC sin interfaz no controla el panel");
   assert.equal(readFileSync(log, "utf8"), events);
   env.N_EIN_SESSION_UI = "rpc";
   env.HERDR_SOCKET_PATH = join(area, "missing");

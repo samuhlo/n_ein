@@ -186,7 +186,7 @@ func (m Model) askKey(key tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 	switch current.question.Method {
 	case engine.AskConfirm, engine.AskSelect:
 		choices := m.choices(current.question)
-		// BLINDAJE -> En una confirmación solo mueven las flechas: una «j» de lo que se estaba
+		// RUIDO -> En una confirmación solo mueven las flechas: una «j» de lo que se estaba
 		// escribiendo no puede dejar el cursor sobre «ejecutar».
 		if (current.question.Method == engine.AskConfirm || current.question.Title == guardTitle) && (value == "j" || value == "k") {
 			return m, nil

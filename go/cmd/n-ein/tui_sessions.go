@@ -2,7 +2,7 @@ package main
 
 // =============================================================================
 // [DATA] LO QUE EL LAUNCHER GUARDA DE nein tui
-// Pi y la sesión propia comparten las mismas sesiones, así que el fichero de
+// Pi y n_ein-tui comparten las mismas sesiones, así que el fichero de
 // una sesión no dice con qué interfaz se usó. nein tui apunta aquí las que
 // abre, y «Elegir una sesión» reabre cada una donde se usó por última vez.
 // Al final van las preferencias de la interfaz que se conservan entre sesiones.
