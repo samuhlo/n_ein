@@ -65,7 +65,7 @@ export PI_SKIP_VERSION_CHECK=1
 export PI_CODING_AGENT_DIR="$agent_dir"
 # Las skills llaman a las herramientas del paquete por esta raíz, como en Claude.
 export N_EIN_ROOT="$repo_dir"
-# BLINDAJE -> El banner de n_ein sustituye al listado de arranque de Pi; si el usuario fijó quietStartup, se respeta.
+# RUIDO -> El banner de n_ein sustituye al listado de arranque de Pi; si el usuario fijó quietStartup, se respeta.
 {
   bun -e '
     const path = process.argv[1];
@@ -160,13 +160,13 @@ for stale in "$system_tmp"/n-ein-pi.*; do
   [[ -d "$stale" && ! -L "$stale" && -f "$stale/.owner" ]] || continue
   owner=""
   IFS= read -r owner < "$stale/.owner" || true
-  # BLINDAJE -> Sin un pid legible no se sabe de quién es: se deja.
+  # FAIL CLOSED -> Sin un pid legible no se sabe de quién es: se deja.
   [[ "$owner" =~ ^[0-9]+$ ]] || continue
   kill -0 "$owner" 2>/dev/null || rm -rf -- "$stale"
 done
 session_tmp="$(mktemp -d "$system_tmp/n-ein-pi.XXXXXX")"
 printf '%s\n' "$$" > "$session_tmp/.owner"
-# BLINDAJE -> Pi guarda en TMPDIR lo que compila de sus extensiones (jiti) y Node su caché de código:
+# FRICTION CUT -> Pi guarda en TMPDIR lo que compila de sus extensiones (jiti) y Node su caché de código:
 # siguen en el temporal del sistema, o cada sesión arrancaría en frío (unos 0,4 s más).
 mkdir -p "$system_tmp/jiti"
 ln -s "$system_tmp/jiti" "$session_tmp/jiti"

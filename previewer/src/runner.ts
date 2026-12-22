@@ -61,7 +61,7 @@ export function claudeBridge(packageRoot: string): Bridge {
   if (!existsSync(claude)) return { missing: `falta el Claude Code gestionado (${claude}); se instala con nein-setup` };
   const configDir = process.env.N_EIN_CLAUDE_DIR || join(channelDir(packageRoot), "claude");
   if ([join(homedir(), ".claude"), join(homedir(), ".claude-ein")].includes(configDir)) return { missing: `el hogar de Claude no puede ser ${configDir}` };
-  // BLINDAJE -> Sin el envoltorio de n_ein el puente abriría su propio Claude con las claves de Anthropic del entorno: API de pago.
+  // FAIL CLOSED -> Sin el envoltorio de n_ein el puente abriría su propio Claude con las claves de Anthropic del entorno: API de pago.
   const config = join(process.env.N_EIN_AGENT_DIR || join(channelDir(packageRoot), "pi-agent"), "claude-bridge.json");
   let wrapper: unknown = null;
   try {

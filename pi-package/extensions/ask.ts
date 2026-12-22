@@ -12,7 +12,7 @@ const question = Type.Object({
   recommended: Type.Optional(Type.Integer({ description: "Index of your recommended option" })),
 });
 
-// BLINDAJE -> Nombre, descripción y parámetros viajan en cada turno: tests/ask.ts los limita a 1.200 bytes.
+// BUNKER -> Nombre, descripción y parámetros viajan en cada turno: tests/ask.ts los limita a 1.200 bytes.
 export const ASK_TOOL = {
   name: "nein_ask",
   description:

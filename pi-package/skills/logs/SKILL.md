@@ -5,7 +5,7 @@ description: "n_ein log style: one event per line as [TAG] SEP ACTION :: key: va
 
 # Event logs
 
-A log line is an event, not prose: `[TAG] SEP ACTION :: key: value | key: value`, with a tag of up to six characters and an action of up to twelve, both uppercase. The separator tells the kind: `::` a general event, `>>` a start, `++` a success, `->` output to another system.
+A log line is an event, not prose: `[TAG] SEP ACTION :: key: value | key: value`, with a tag of up to six characters and an action of up to sixteen, both uppercase. The separator tells the kind: `::` a general event, `>>` a start, `++` a success.
 
 ```text
 [DATA] >> COPY_START :: week_id: wk_42

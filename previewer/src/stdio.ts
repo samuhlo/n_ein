@@ -101,7 +101,7 @@ export function createDispatcher(options: { packageRoot: string; store: ReviewSt
     select: (request) => {
       if (typeof request.selected !== "boolean") throw new Error("selected debe ser true o false");
       const item = finding(request.finding);
-      // BLINDAJE -> Lo resuelto ya no vuelve a n_ein: el traspaso tampoco lo enviaría.
+      // GUARD -> Lo resuelto ya no vuelve a n_ein: el traspaso tampoco lo enviaría.
       if (request.selected && item.status === "resolved") throw new Error("un hallazgo resuelto ya no se envía a corregir");
       store.select(item.id, request.selected);
       return view(item.sessionId);

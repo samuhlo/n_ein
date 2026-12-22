@@ -283,7 +283,22 @@ Son un requisito de legibilidad y de identidad solicitado por Samu. Se conservan
 // BLINDAJE -> Una edición posterior invalida la comprobación anterior.
 ```
 
-Etiquetas como `[CORE]`, `[FLOW]`, `[DATA]`, `[AUTH]` o `[UI]` cuando ayuden a navegar. Notas cortas con motivo en mayúsculas y `->` para causa/efecto; como máximo un acento de ese vocabulario por bloque lógico. Sin emojis ni relleno. Nombres claros y explicaciones útiles: no comentar cada línea obvia, ni añadir una cabecera a un archivo trivial solo para decorarlo. El objetivo es que Samu entienda qué hace cada parte relevante y por qué está así.
+Etiquetas cuando ayuden a navegar, con dos papeles. De navegación, en cabeceras y secciones: `[CORE]`, `[FLOW]`, `[AUTH]`, `[DATA]`, `[API]`, `[DB]`, `[CACHE]`, `[UI]` y `[LAYOUT]`. De estado, sobre una línea o bloque y localizables con una búsqueda: `[NOTE]`, `[TODO]`, `[FIX]`, `[HACK]` y `[DEPRECATED]`. La lista sugiere; una etiqueta propia que oriente vale igual.
+
+Notas cortas con motivo en mayúsculas y `->` para causa/efecto. El motivo nombra el tipo de decisión, para reconocerlo antes de leer la frase. Desde el 22 de diciembre el vocabulario son ocho palabras sin solapes (del original, `HARD STOP` entra en `CORTE` y `NOISE KILL` en `RUIDO`):
+
+| Palabra | Decisión que marca |
+|---|---|
+| `BLINDAJE` | Defensa ante algo que falla fuera: fallback, entrada rara, una carrera |
+| `GUARD` | Condición de permiso, visibilidad o flujo |
+| `CORTE` | Salida temprana o parada |
+| `FAIL CLOSED` | Ante la duda, se rechaza |
+| `RUIDO` | Dedupe, debounce, descartar lo que sobra |
+| `FORGE` | Normalización o transformación |
+| `BUNKER` | Zona estable que no se toca sin motivo |
+| `FRICTION CUT` | Atajo que ahorra un paso al usuario o al desarrollador |
+
+Se elige la palabra más específica y `BLINDAJE` solo cuando ninguna otra encaja: con una lista sin definiciones, todas las notas acababan en `BLINDAJE` y el motivo dejaba de informar. Como máximo un acento por bloque lógico; una nota que no encaja en ninguna palabra se escribe sin ella. El «dog tag» de Vue del original no se conserva: la misma cabecera sirve en todos los lenguajes. Sin emojis ni relleno. Nombres claros y explicaciones útiles: no comentar cada línea obvia, ni añadir una cabecera a un archivo trivial solo para decorarlo. El objetivo es que Samu entienda qué hace cada parte relevante y por qué está así.
 
 Aplicar a código propio nuevo y bloques tocados; conservar el idioma coherente del archivo y las convenciones explícitas del proyecto. No reescribir archivos ajenos al encargo para imponer la marca, ni tocar vendor/generados por estilo. En Go, mantener comentarios de documentación y directivas en su forma válida; las cabeceras y etiquetas acompañan esa documentación, no la sustituyen. La adaptación no altera anotaciones con significado para compiladores o herramientas.
 
@@ -297,7 +312,7 @@ Aplicar a código propio nuevo y bloques tocados; conservar el idioma coherente 
 [ERR] :: COPY_FAIL :: reason: invalid_date | attempt: 1
 ```
 
-Tag de hasta 6 caracteres y acción de hasta 12, ambos en mayúsculas. `::` evento general, `>>` inicio, `++` éxito y `->` salida hacia otro sistema. Alinear columnas cuando resulte sencillo. Registrar decisiones, fallos, operaciones relevantes o lentas; evitar lecturas triviales y ruido por iteración. Los errores aportan contexto diagnóstico sin secretos ni datos personales; usar identificadores seguros cuando proceda.
+Tag de hasta 6 caracteres y acción de hasta 16, ambos en mayúsculas. `::` evento general, `>>` inicio y `++` éxito; el `->` del original se retira de los logs, donde no se usaba y se confundía con la flecha de los comentarios. Alinear columnas cuando resulte sencillo. Registrar decisiones, fallos, operaciones relevantes o lentas; evitar lecturas triviales y ruido por iteración. Los errores aportan contexto diagnóstico sin secretos ni datos personales; usar identificadores seguros cuando proceda.
 
 Integrar con el logger que ya tenga el proyecto y sus niveles. Mantener campos estructurados si los consume una herramienta, con esta presentación para lectura humana. Separar los logs técnicos de la voz de la interfaz y del resumen al usuario. No imprimirlos en el stdout reservado a JSON/RPC ni mezclarlos con el renderizado de la TUI: usar el canal del logger, fichero o stderr que corresponda al entorno. Los logs se añaden cuando hay eventos útiles, no para llenar una cuota.
 

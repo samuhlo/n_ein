@@ -69,7 +69,7 @@ func (a HerdrApplier) target(phrase string) (Origin, HerdrAgent, bool, error) {
 	if !ok {
 		return Origin{}, HerdrAgent{}, false, applyError{code: "no-origin"}
 	}
-	// BLINDAJE -> Si el revisor se volvió a abrir desde otro sitio tras preguntar, el destino confirmado ya no vale.
+	// GUARD -> Si el revisor se volvió a abrir desde otro sitio tras preguntar, el destino confirmado ya no vale.
 	if phrase != "" && a.checked != nil && origin != *a.checked {
 		return origin, HerdrAgent{}, false, applyError{code: "no-origin"}
 	}
@@ -80,7 +80,7 @@ func (a HerdrApplier) target(phrase string) (Origin, HerdrAgent, bool, error) {
 		if !errors.Is(err, errNoListener) {
 			return origin, HerdrAgent{Agent: &name, Tab: origin.Tab}, true, err
 		}
-		// BLINDAJE -> Lo confirmado fue `nein tui`: si se cerró entretanto, otro agente del panel no lo hereda.
+		// GUARD -> Lo confirmado fue `nein tui`: si se cerró entretanto, otro agente del panel no lo hereda.
 		if phrase != "" && a.direct {
 			return origin, HerdrAgent{}, false, applyError{code: "no-agent"}
 		}
@@ -92,7 +92,7 @@ func (a HerdrApplier) target(phrase string) (Origin, HerdrAgent, bool, error) {
 	if agent.Agent == nil || *agent.Agent == "" {
 		return origin, agent, false, applyError{code: "no-agent"}
 	}
-	// BLINDAJE -> Un agente trabajando o esperando una respuesta recibiría la frase a mitad de otra cosa.
+	// GUARD -> Un agente trabajando o esperando una respuesta recibiría la frase a mitad de otra cosa.
 	if agent.Status != "idle" && agent.Status != "done" {
 		return origin, agent, false, applyError{code: "busy", detail: agent.Status}
 	}
@@ -103,7 +103,7 @@ func (a HerdrApplier) target(phrase string) (Origin, HerdrAgent, bool, error) {
 		}
 		return origin, agent, false, applyError{code: "elsewhere", detail: cwd}
 	}
-	// BLINDAJE -> «aplica la revisión» lee la sesión de la rama activa: con otra, aplicaría otra selección.
+	// GUARD -> «aplica la revisión» lee la sesión de la rama activa: con otra, aplicaría otra selección.
 	if a.Branch != "" {
 		if current := activeBranch(a.Repo); current != a.Branch {
 			return origin, agent, false, applyError{code: "branch", detail: current}

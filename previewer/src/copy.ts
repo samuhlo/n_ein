@@ -37,7 +37,7 @@ export function sweepCopies(repo: string): string[] {
     if (!name.startsWith("previewer-")) continue;
     const marker = join(root, name, ".git", OWNER);
     const pid = existsSync(marker) ? Number(readFileSync(marker, "utf8").trim()) : NaN;
-    // BLINDAJE -> Sin marcador no hay forma de saber de quién es: se deja.
+    // FAIL CLOSED -> Sin marcador no hay forma de saber de quién es: se deja.
     if (!Number.isInteger(pid) || alive(pid)) continue;
     rmSync(join(root, name), { recursive: true, force: true });
     removed.push(name);

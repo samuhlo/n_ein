@@ -32,14 +32,14 @@ fi
 
 project="$(git rev-parse --show-toplevel 2>/dev/null)" || warn "sin repositorio git en $PWD"
 project="$(cd "$project" && pwd -P)"
-# BLINDAJE -> Nunca indexar el hogar ni temporales: no son proyectos y el índice crecería sin control.
+# GUARD -> Nunca indexar el hogar ni temporales: no son proyectos y el índice crecería sin control.
 case "$project" in
   "/"|"$HOME"|"$(cd "$HOME" && pwd -P)") warn "no se indexa el hogar: $project" ;;
   /tmp/*|/private/tmp/*|/var/folders/*|/private/var/folders/*)
     [[ "${N_EIN_CODEGRAPH_ALLOW_TEMP:-0}" == 1 ]] || warn "no se indexan temporales: $project" ;;
 esac
 
-# BLINDAJE -> CodeGraph deja `.codegraph/.gitignore` sin seguimiento y se colaba en los commits del trabajo.
+# RUIDO -> CodeGraph deja `.codegraph/.gitignore` sin seguimiento y se colaba en los commits del trabajo.
 # El exclude local lo oculta sin tocar archivos con seguimiento, y los worktrees enlazados lo comparten.
 if ! git -C "$project" check-ignore -q --no-index .codegraph/.gitignore 2>/dev/null; then
   exclude="$(git -C "$project" rev-parse --path-format=absolute --git-path info/exclude 2>/dev/null)" &&

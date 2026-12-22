@@ -259,7 +259,7 @@ export default function (pi: ExtensionAPI, fixedTable?: RoutingTable) {
           ? request.state.route
           : routing(Boolean(fresh))[state.clase];
       const model = physical(ctx, route);
-      // BLINDAJE -> El puente espera los resultados de las herramientas que pidió Opus; cambiar de
+      // GUARD -> El puente espera los resultados de las herramientas que pidió Opus; cambiar de
       // proveedor a mitad de la ejecución deja huérfana su consulta y Pi no termina. Lo pendiente
       // se aplica en la próxima petición del usuario.
       if (
