@@ -466,7 +466,7 @@ func loadState(root, project string) appState {
 	} else if sessionRows[0].action != "" {
 		sessionNote = fmt.Sprintf("%d recientes", count)
 	}
-	// La sesión propia usa Pi como motor: se abre si Pi se puede abrir.
+	// n_ein-tui usa Pi como motor: se abre si Pi se puede abrir.
 	ownAction, ownNote := "", piNote
 	if piAction != "" {
 		ownAction, ownNote = "tui", "sobre Pi"
@@ -474,7 +474,7 @@ func loadState(root, project string) appState {
 	menu := []menuItem{
 		{"Pi", piNote, "p", piAction},
 		{"Claude Code", claudeNote, "c", claudeAction},
-		{"Sesión propia", ownNote, "t", ownAction},
+		{"n_ein-tui", ownNote, "t", ownAction},
 		previewerItem(readPreviewer(root, project)),
 		{"Elegir una sesión", sessionNote, "s", "view:3"},
 		{"Estado del proyecto", tasks, "e", "view:1"},

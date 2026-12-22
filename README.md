@@ -101,7 +101,7 @@ El paquete de Pi lleva el catálogo de skills, la voz y el TODO del documento de
 ```bash
 nein                                  # portada: estado del proyecto, sesiones y sistema
 nein --project . --runtime pi         # abre directamente, con el bloqueo del árbol
-nein tui [--continue | --session ID]  # interfaz de sesión propia, con Pi como motor
+nein tui [--continue | --session ID]  # n_ein-tui: la interfaz de n_ein, con Pi como motor
 nein tui --demo                       # la misma interfaz con un guion, sin inferencia
 nein work open                       # encargo, evidencia, sesiones y diseños
 nein work sessions --query texto     # recuperar trabajo publicado sin modelo
