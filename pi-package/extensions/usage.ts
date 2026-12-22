@@ -3,14 +3,23 @@
 // La última lectura de cada suscripción, en la línea de estado, con la cuenta
 // atrás al día. Agotar una ventana avisa una vez con la salida; el modelo no
 // cambia por su cuenta. Si el límite corta un turno, se ofrece seguir solo
-// cuando la cuota se restablezca.
+// cuando la cuota se restablezca. La última lectura de cada suscripción queda
+// en disco: la sesión siguiente y las que estén abiertas la enseñan sin esperar
+// a que ese proveedor les responda.
 // =============================================================================
 
+import { mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import type { ExtensionAPI, ExtensionContext } from "@earendil-works/pi-coding-agent";
-import { limitStop, readingFrom, readingFromEvent, reachedNotice, statusText, whenText, type LimitStop, type Reading } from "./usage-core.ts";
+import { channelDir } from "../models.ts";
+import { limitStop, readingFrom, readingFromEvent, reachedNotice, remembered, rememberText, statusText, whenText, type LimitStop, type Reading, type Remembered } from "./usage-core.ts";
 
 /** El reloj, inyectable para probar horas sin esperarlas. `every` devuelve cómo pararlo. */
 export type Clock = { now: () => number; every: (fn: () => void, ms: number) => () => void };
+
+/** Dónde se recuerda la última lectura de cada suscripción; `save` guarda la de un proveedor. */
+export type Store = { load: () => Remembered[]; save: (entry: Remembered) => void };
 
 const TICK_MS = 30_000;
 // Un minuto después del reinicio: el proveedor puede tardar en volver a aceptar.
@@ -26,8 +35,39 @@ const realClock: Clock = {
   },
 };
 
-export function createUsage(pi: ExtensionAPI, clock: Clock = realClock): void {
+const noStore: Store = { load: () => [], save: () => {} };
+
+/** Lecturas del canal en un fichero, compartido por todas sus sesiones. */
+export function fileStore(path: string, now: () => number = Date.now): Store {
+  const load = (): Remembered[] => {
+    try {
+      return remembered(readFileSync(path, "utf8"), now());
+    } catch {
+      return [];
+    }
+  };
+  return {
+    load,
+    save(entry) {
+      // BLINDAJE -> La cuota es un adorno del turno: si el disco falla, el turno sigue.
+      try {
+        const entries = [...load().filter((kept) => kept.reading.provider !== entry.reading.provider), entry];
+        mkdirSync(dirname(path), { recursive: true });
+        // Por un temporal y un renombrado: otra sesión nunca lee el fichero a medias.
+        const partial = `${path}.${process.pid}.tmp`;
+        writeFileSync(partial, rememberText(entries));
+        renameSync(partial, path);
+      } catch {
+        return;
+      }
+    },
+  };
+}
+
+export function createUsage(pi: ExtensionAPI, clock: Clock = realClock, store: Store = noStore): void {
   const readings = new Map<Reading["provider"], Reading>();
+  // Cuándo se tomó cada lectura: de lo guardado solo entra lo más nuevo que lo que ya se tiene.
+  const takenAt = new Map<Reading["provider"], number>();
   const warned = new Set<Reading["provider"]>();
   let ui: ExtensionContext["ui"] | undefined;
   let idle: () => boolean = () => false;
@@ -43,6 +83,13 @@ export function createUsage(pi: ExtensionAPI, clock: Clock = realClock): void {
     if (readings.size > 0) ui.setStatus("nein-usage", statusText([...readings.values()], now));
     ui.setStatus("nein-resume", resumeAt === undefined ? undefined : `continúa ${whenText(resumeAt, now)}`);
   };
+  const adopt = (): void => {
+    for (const { reading, at } of store.load()) {
+      if (at <= (takenAt.get(reading.provider) ?? 0)) continue;
+      readings.set(reading.provider, reading);
+      takenAt.set(reading.provider, at);
+    }
+  };
   const cancel = (): void => {
     if (resumeAt === undefined) return;
     resumeAt = undefined;
@@ -55,11 +102,14 @@ export function createUsage(pi: ExtensionAPI, clock: Clock = realClock): void {
       // Si el usuario ya está trabajando, no se mete un mensaje en medio.
       if (idle()) void pi.sendUserMessage(CONTINUE);
     }
+    adopt();
     draw();
   };
   const record = (reading: Reading | undefined, ctx: ExtensionContext): void => {
     if (!reading) return;
     readings.set(reading.provider, reading);
+    takenAt.set(reading.provider, clock.now());
+    store.save({ reading, at: clock.now() });
     if (!ctx.hasUI) return;
     ui = ctx.ui;
     draw();
@@ -88,6 +138,8 @@ export function createUsage(pi: ExtensionAPI, clock: Clock = realClock): void {
     ui = ctx.ui;
     idle = () => ctx.isIdle();
     stop = clock.every(tick, TICK_MS);
+    adopt();
+    draw();
   });
   pi.on("session_shutdown", () => {
     stop?.();
@@ -115,5 +167,6 @@ export function createUsage(pi: ExtensionAPI, clock: Clock = realClock): void {
 }
 
 export default function (pi: ExtensionAPI): void {
-  createUsage(pi);
+  const packageRoot = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
+  createUsage(pi, realClock, fileStore(process.env.N_EIN_USAGE_FILE || join(channelDir(packageRoot), "usage.json")));
 }

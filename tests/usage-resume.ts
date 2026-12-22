@@ -1,7 +1,7 @@
 // [FLOW] CUOTA AGOTADA — cuenta atrás viva y continuación tras el reinicio, con reloj simulado.
 import { strict as assert } from "node:assert";
 import { createUsage } from "../pi-package/extensions/usage.ts";
-import { limitStop, whenText, type Reading } from "../pi-package/extensions/usage-core.ts";
+import { limitStop, whenText, type Reading, type Remembered } from "../pi-package/extensions/usage-core.ts";
 
 const base = new Date(2026, 11, 17, 12, 25, 0).getTime();
 const codex = (percent: number, resetsAt: number, reached = percent >= 100): Reading => ({ provider: "Codex", windows: [{ label: "5h", percent, resetsAt }], reached, overage: false });
@@ -23,7 +23,7 @@ assert.match(whenText(base + 3 * 86_400_000, base), /^el dom 20 a las 12:25 \(en
 
 // [FLOW] Extensión con un Pi falso y un reloj que avanza a mano.
 type Handler = (event: unknown, ctx: unknown) => unknown;
-function harness(answer: number | undefined) {
+function harness(answer: number | undefined, disk: Remembered[] = []) {
   let now = base;
   const hooks = new Map<string, Handler[]>();
   const ticks: (() => void)[] = [];
@@ -52,6 +52,9 @@ function harness(answer: number | undefined) {
   createUsage(pi as never, {
     now: () => now,
     every(fn: () => void): () => void { ticks.push(fn); return () => { stopped++; }; },
+  }, {
+    load: () => [...disk],
+    save(entry: Remembered): void { disk.splice(0, disk.length, ...disk.filter((kept) => kept.reading.provider !== entry.reading.provider), entry); },
   });
   const emit = async (name: string, event: unknown = {}): Promise<void> => {
     for (const fn of hooks.get(name) ?? []) await fn(event, ctx);
@@ -82,6 +85,39 @@ const codexEvent = (percent: number, minutes: number) => ({ data: { type: "codex
   assert.equal(h.status.get("nein-usage"), "Codex 5h 0%");
   await h.emit("session_shutdown");
   assert.equal(h.stopped, 1, "cerrar la sesión para el reloj");
+}
+
+// La última lectura se recuerda: otra sesión la enseña al abrir, antes de la primera respuesta,
+// y recoge la que otra sesión abierta deje mientras tanto.
+{
+  const disk: Remembered[] = [];
+  const first = harness(undefined, disk);
+  await first.emit("session_start");
+  assert.equal(first.status.get("nein-usage"), undefined, "sin nada guardado no hay línea");
+  await first.emit("provider_stream_event", codexEvent(40, 125));
+  assert.deepEqual(disk, [{ reading: codex(40, base + 125 * 60_000), at: base }]);
+  const second = harness(undefined, disk);
+  await second.emit("session_start");
+  assert.equal(second.status.get("nein-usage"), "Codex 5h 40% (2h 5m)");
+  // Claude responde en la segunda; la primera lo ve en su siguiente vuelta de reloj.
+  await second.emit("after_provider_response", { headers: { "anthropic-ratelimit-unified-5h-utilization": "0.08", "anthropic-ratelimit-unified-5h-reset": String((base + 3600_000) / 1000) } });
+  assert.equal(second.status.get("nein-usage"), "Codex 5h 40% (2h 5m) │ Claude 5h 8% (1h 0m)");
+  first.advance(60_000);
+  assert.equal(first.status.get("nein-usage"), "Codex 5h 40% (2h 4m) │ Claude 5h 8% (59m)");
+  // Lo guardado más viejo que lo que la sesión ya midió no lo pisa.
+  await first.emit("provider_stream_event", codexEvent(55, 125));
+  disk.splice(0, disk.length, { reading: codex(41, base + 125 * 60_000), at: base });
+  first.advance(30_000);
+  assert.match(first.status.get("nein-usage") ?? "", /^Codex 5h 55%/);
+}
+
+// Un límite recordado de otra sesión no avisa ni pregunta por sí solo en esta.
+{
+  const h = harness(0, [{ reading: codex(100, base + 3600_000), at: base - 60_000 }]);
+  await h.emit("session_start");
+  assert.equal(h.status.get("nein-usage"), "Codex 5h 100% (1h 0m)");
+  assert.deepEqual(h.notices, []);
+  assert.equal(h.asked.length, 0);
 }
 
 // Aceptar: pregunta una vez y continúa un minuto después del reinicio, no antes.
