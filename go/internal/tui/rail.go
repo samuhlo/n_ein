@@ -27,7 +27,8 @@ import (
 )
 
 const (
-	railWidth = 32
+	// El carril ocupa un cuarto de la pantalla entre estos dos anchos; lo demás es conversación.
+	railNarrowest, railWidest = 32, 56
 	// railGap separa la conversación del carril: aire, la línea vertical y más aire.
 	railGap = 6
 	// railFrom es el ancho de terminal desde el que cabe sin ahogar la conversación.
@@ -162,6 +163,12 @@ func (m Model) survey() tea.Cmd {
 }
 
 // railShown dice si el carril se pinta: cabe y no se ha ocultado.
+// railWidth es el ancho del carril para esta pantalla: crece con ella, sin pasar de lo que su
+// contenido aprovecha.
+func (m Model) railWidth() int {
+	return max(railNarrowest, min(m.width/4, railWidest))
+}
+
 func (m Model) railShown() bool {
 	return !m.railHidden && m.width >= railFrom
 }
@@ -332,7 +339,7 @@ func (m *Model) railWheel(x, step int) bool {
 }
 
 func (m Model) railRows(rows int) railShot {
-	p, w, data := m.p, m.w, m.rail
+	p, w, data, width := m.p, m.w, m.rail, m.railWidth()
 
 	session := []string{p.Heading(3, w.railSession), ""}
 	model, thinking := m.modelLabel()
@@ -344,7 +351,7 @@ func (m Model) railRows(rows int) railShot {
 		branch = data.branch
 	}
 	row := func(key, value string) string {
-		return p.Fg(brand.Faint, key+strings.Repeat(" ", max(1, 10-ansi.StringWidth(key)))) + p.Fg(brand.Muted, ansi.Truncate(value, railWidth-10, "…"))
+		return p.Fg(brand.Faint, key+strings.Repeat(" ", max(1, 10-ansi.StringWidth(key)))) + p.Fg(brand.Muted, ansi.Truncate(value, width-10, "…"))
 	}
 	session = append(session, row(w.railModel, model), row(w.railBranch, branch))
 	if mode := m.status["nein-permissions"]; mode != "" {
@@ -360,7 +367,7 @@ func (m Model) railRows(rows int) railShot {
 		session = append(session, m.meter(q.label, q.percent, q.note))
 	}
 	if resume := m.status["nein-resume"]; resume != "" {
-		session = append(session, p.Fg(brand.Yellow, ansi.Truncate(resume, railWidth, "…")))
+		session = append(session, p.Fg(brand.Yellow, ansi.Truncate(resume, width, "…")))
 	}
 	if profile := m.status["nein-profile"]; profile != "" {
 		session = append(session, p.Fg(brand.Muted, ansi.Truncate(profile, railWidth, "…")))
@@ -370,9 +377,9 @@ func (m Model) railRows(rows int) railShot {
 	var tasks []string
 	current := -1
 	if !data.doc {
-		job = append(job, p.Fg(brand.Faint, ansi.Truncate(w.railNoJob, railWidth, "…")))
+		job = append(job, p.Fg(brand.Faint, ansi.Truncate(w.railNoJob, width, "…")))
 	} else {
-		for _, line := range m.wrapped(data.objective, railWidth) {
+		for _, line := range m.wrapped(data.objective, width) {
 			job = append(job, p.Fg(brand.Muted, line))
 		}
 		focus, has := workdoc.Current(data.tasks)
@@ -383,9 +390,9 @@ func (m Model) railRows(rows int) railShot {
 			key, title := workdoc.Parts(task.Text)
 			// Plegada, una tarea es una fila con el título cortado; desplegada, el título entero.
 			text := strings.TrimSpace(key + " " + title)
-			label, more := ansi.Truncate(text, railWidth-2, "…"), []string(nil)
+			label, more := ansi.Truncate(text, width-2, "…"), []string(nil)
 			if m.tasksOpen {
-				wrapped := m.wrapped(text, railWidth-2)
+				wrapped := m.wrapped(text, width-2)
 				label, more = wrapped[0], wrapped[1:]
 			}
 			tone := brand.Muted
@@ -420,7 +427,7 @@ func (m Model) railRows(rows int) railShot {
 	for _, c := range data.changes {
 		path := c.path
 		// Columnas: la ruta, cuatro celdas para lo añadido y cinco para lo quitado.
-		if room := railWidth - 9; ansi.StringWidth(path) > room {
+		if room := width - 9; ansi.StringWidth(path) > room {
 			// De una ruta larga importa el final.
 			path = "…" + ansi.TruncateLeft(path, ansi.StringWidth(path)-room+1, "")
 		}
@@ -431,7 +438,7 @@ func (m Model) railRows(rows int) railShot {
 		if c.removed > 0 {
 			removed = fmt.Sprintf("−%d", c.removed)
 		}
-		files = append(files, strings.TrimRight(p.Fg(brand.Muted, path+strings.Repeat(" ", railWidth-9-ansi.StringWidth(path)))+
+		files = append(files, strings.TrimRight(p.Fg(brand.Muted, path+strings.Repeat(" ", width-9-ansi.StringWidth(path)))+
 			p.Fg(brand.Added, fmt.Sprintf("%4s", added))+p.Fg(brand.Removed, strings.Repeat(" ", max(0, 5-ansi.StringWidth(removed)))+removed), " "))
 	}
 	if len(files) == 0 {
