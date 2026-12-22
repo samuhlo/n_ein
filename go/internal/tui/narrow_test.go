@@ -155,3 +155,32 @@ func TestMonochromeKeepsTheMeaning(t *testing.T) {
 		t.Fatalf("con color el medidor es una barra continua de dos tonos")
 	}
 }
+
+// Sin carril, la cuota tiene su propia línea bajo el resumen: cada ventana con lo que falta
+// para su reinicio, y lo que no cabe cede por el final.
+func TestNarrowShowsQuotaUnderTheStatusLine(t *testing.T) {
+	h := narrow(t, 80, 16)
+	before := len(strings.Split(h.model.screen(), "\n"))
+	h.event(engine.Status{Key: "nein-usage", Text: "Claude 5h 8% (4h 12m) · sem 10% (5d 3h) │ Codex 5h 23% (23h 59m) · sem 40%"})
+	lines := h.screen()
+	if len(lines) != before {
+		t.Fatalf("la pantalla cambia de alto: %d líneas, eran %d", len(lines), before)
+	}
+	if got := strings.TrimRight(lines[13], " "); got != "  2/4 ▸ T3 partir el aviso  ·  2 cambios  ·  gpt-6-sol medium  ·  ctx 38%" {
+		t.Fatalf("resumen: %q", got)
+	}
+	if got := strings.TrimRight(lines[14], " "); got != "  claude 5h 8% 4h 12m  ·  sem 10% 5d 3h  ·  codex 5h 23% 23h 59m  ·  sem 40%" {
+		t.Fatalf("cuota: %q", got)
+	}
+	h.send(tea.WindowSizeMsg{Width: 50, Height: 16})
+	if got := strings.TrimRight(h.screen()[14], " "); got != "  claude 5h 8% 4h 12m  ·  sem 10% 5d 3h" {
+		t.Fatalf("cuota en 50 columnas: %q", got)
+	}
+	// Con una pregunta abierta la línea sigue ahí y la pantalla no crece.
+	h.send(tea.WindowSizeMsg{Width: 80, Height: 16})
+	h.event(engine.Question{ID: "q", Method: engine.AskSelect, Title: "¿Sigo?", Options: []string{"sí", "no"}})
+	asked := h.screen()
+	if len(asked) != before || !strings.Contains(asked[len(asked)-2], "claude 5h 8% 4h 12m") {
+		t.Fatalf("con pregunta:\n%s", strings.Join(asked, "\n"))
+	}
+}

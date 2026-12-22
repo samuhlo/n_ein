@@ -497,3 +497,20 @@ func TestWideScreenIsFilledByConversationAndRail(t *testing.T) {
 		}
 	}
 }
+
+// El reinicio acompaña siempre a su medidor y el carril más estrecho no se desborda por él.
+func TestQuotaResetFitsTheNarrowestRail(t *testing.T) {
+	h := wide(t, 110, 34, surveyed)
+	h.event(engine.Status{Key: "nein-usage", Text: "Claude 5h 8% (4h 12m) · sem 97% (23h 59m)"})
+	screen := h.model.screen()
+	for _, want := range []string{"claude 5h   8% ━───────── 4h 12m\n", "claude sem 97% ━━━━━━━━━━ 23h59m\n"} {
+		if !strings.Contains(screen, want) {
+			t.Fatalf("falta %q:\n%s", want, screen)
+		}
+	}
+	for _, line := range h.screen() {
+		if ansi.StringWidth(line) > 110 {
+			t.Fatalf("línea más ancha que la pantalla (%d): %q", ansi.StringWidth(line), line)
+		}
+	}
+}

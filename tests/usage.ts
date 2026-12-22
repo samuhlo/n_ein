@@ -1,5 +1,5 @@
 import { strict as assert } from "node:assert";
-import { readingFrom, readingFromEvent, reachedNotice, statusText } from "../pi-package/extensions/usage-core.ts";
+import { readingFrom, readingFromEvent, reachedNotice, remembered, rememberText, statusText } from "../pi-package/extensions/usage-core.ts";
 
 const now = Date.UTC(2026, 10, 3, 12, 0, 0);
 const seconds = (ms: number) => String(Math.floor(ms / 1000));
@@ -32,8 +32,8 @@ assert.equal(readingFrom({ "x-codex-primary-used-percent": "12" }), undefined, "
 assert.equal(readingFrom({ "x-codex-primary-used-percent": "abc", "x-codex-primary-window-minutes": "300" }), undefined);
 assert.equal(readingFrom({ "anthropic-ratelimit-unified-5h-utilization": "" }), undefined);
 
-// Una línea con los dos proveedores; la ventana cerca del límite dice cuándo se reinicia.
-assert.equal(statusText([codex!, claude!], now), "Codex 5h 23% · sem 40% │ Claude 5h 82% (2h 0m) · sem 3%");
+// Una línea con los dos proveedores; cada ventana dice cuánto falta para su reinicio, si se sabe.
+assert.equal(statusText([codex!, claude!], now), "Codex 5h 23% (1h 5m) · sem 40% │ Claude 5h 82% (2h 0m) · sem 3%");
 // Una ventana ya reiniciada vale 0 hasta la próxima respuesta.
 assert.equal(statusText([claude!], now + 3 * 3600_000), "Claude 5h 0% · sem 3%");
 assert.equal(statusText([], now), undefined);
@@ -77,7 +77,7 @@ const streamed = readingFromEvent({
 assert.equal(streamed.provider, "Codex");
 assert.equal(streamed.reached, false);
 assert.deepEqual(streamed.windows.map((w) => [w.label, w.percent, w.resetsAt]), [["5h", 9, now + 65 * 60_000], ["sem", 1, now + 6 * 86_400_000]]);
-assert.equal(statusText([streamed], now), "Codex 5h 9% · sem 1%");
+assert.equal(statusText([streamed], now), "Codex 5h 9% (1h 5m) · sem 1% (6d 0h)");
 // Una sola ventana medida es una lectura; la que falta no se inventa.
 assert.deepEqual(readingFromEvent({ type: "codex.rate_limits", rate_limits: { primary: { used_percent: 80, window_minutes: 300 }, secondary: null } })?.windows, [{ label: "5h", percent: 80, resetsAt: undefined }]);
 const streamedOut = readingFromEvent({ type: "codex.rate_limits", rate_limits: { limit_reached: true, primary: { used_percent: 97, window_minutes: 300 } } })!;
@@ -92,5 +92,22 @@ for (const other of [
   { type: "codex.rate_limits", rate_limits: { primary: { used_percent: 9 } } },
   null, "codex.rate_limits", 7,
 ]) assert.equal(readingFromEvent(other), undefined, JSON.stringify(other));
+
+// La última lectura se recuerda entre sesiones: vuelve tal cual, con su hora.
+const kept = remembered(rememberText([{ reading: claude!, at: now }, { reading: streamed, at: now - 60_000 }]), now + 3600_000);
+assert.deepEqual(kept, [{ reading: claude!, at: now }, { reading: streamed, at: now - 60_000 }]);
+assert.equal(statusText(kept.map((entry) => entry.reading), now + 3600_000), "Claude 5h 82% (1h 0m) · sem 3% │ Codex 5h 9% (5m) · sem 1% (5d 23h)");
+// Un límite recordado solo sigue en pie mientras su ventana no se haya reiniciado.
+const out = remembered(rememberText([{ reading: exhausted, at: now }]), now + 10 * 60_000)[0]!;
+assert.equal(out.reading.reached, true);
+assert.equal(remembered(rememberText([{ reading: exhausted, at: now }]), now + 31 * 60_000)[0]!.reading.reached, false);
+// Pasada una semana ya no dice nada de la cuota de hoy.
+assert.deepEqual(remembered(rememberText([{ reading: claude!, at: now }]), now + 8 * 86_400_000), []);
+// Un fichero roto o de otra forma no inventa lecturas ni tumba la sesión.
+for (const broken of ["", "{", "[]", '{"readings":7}', '{"readings":[{"at":1}]}', '{"readings":[{"at":"x","reading":{}}]}',
+  JSON.stringify({ readings: [{ at: now, reading: { provider: "Otro", windows: [{ label: "5h", percent: 3 }], reached: false, overage: false } }] }),
+  JSON.stringify({ readings: [{ at: now, reading: { provider: "Codex", windows: [{ label: "5h", percent: "3" }], reached: false, overage: false } }] }),
+  JSON.stringify({ readings: [{ at: now, reading: { provider: "Codex", windows: [], reached: false, overage: false } }] }),
+]) assert.deepEqual(remembered(broken, now), [], broken);
 
 console.log("usage: cabeceras y eventos del flujo de Codex, cabeceras de Claude, línea de estado y aviso de cuota agotada");

@@ -193,7 +193,6 @@ func (m Model) statusLine(width int) string {
 		return ""
 	}
 	p, w, data := m.p, m.w, m.rail
-	type segment struct{ plain, painted string }
 	var segments []segment
 	if mode := m.status["nein-permissions"]; mode != "" {
 		mode = ansi.Truncate(mode, width, "…")
@@ -241,6 +240,15 @@ func (m Model) statusLine(width int) string {
 	if data.stats.ContextPercent >= 0 {
 		faint(fmt.Sprintf("ctx %d%%", int(data.stats.ContextPercent+0.5)))
 	}
+	return m.fitSegments(segments, width)
+}
+
+// segment es un tramo de una línea de estado: lo que mide y cómo se pinta.
+type segment struct{ plain, painted string }
+
+// fitSegments une los tramos que caben en width; lo que no cabe se deja fuera por el final.
+func (m Model) fitSegments(segments []segment, width int) string {
+	p := m.p
 	line, used := "", 0
 	for index, s := range segments {
 		size := ansi.StringWidth(s.plain)
@@ -259,20 +267,62 @@ func (m Model) statusLine(width int) string {
 	return line
 }
 
+// quotaLine es la cuota de las suscripciones cuando el carril no se ve: cada ventana con su
+// porcentaje y lo que falta para su reinicio. El proveedor se nombra en su primera ventana.
+func (m Model) quotaLine(width int) string {
+	if m.railShown() {
+		return ""
+	}
+	p := m.p
+	var segments []segment
+	provider := ""
+	for _, q := range quotas(m.status["nein-usage"]) {
+		name, window, _ := strings.Cut(q.label, " ")
+		label := window
+		if name != provider {
+			provider, label = name, q.label
+		}
+		percent := fmt.Sprintf("%d%%", q.percent)
+		plain, painted := label+" "+percent, p.Fg(brand.Faint, label)+" "+p.Fg(quotaTone(q.percent), percent)
+		if q.note != "" {
+			plain, painted = plain+" "+q.note, painted+" "+p.Fg(brand.Faint, q.note)
+		}
+		segments = append(segments, segment{plain, painted})
+	}
+	return m.fitSegments(segments, width)
+}
+
+// statusLines es lo que cierra la pantalla con el carril plegado: su resumen y, si hay
+// lecturas, la cuota.
+func (m Model) statusLines(width int) []string {
+	var lines []string
+	for _, line := range []string{m.statusLine(width), m.quotaLine(width)} {
+		if line != "" {
+			lines = append(lines, line)
+		}
+	}
+	return lines
+}
+
+// quotaTone sigue los umbrales de la barra de estado de Claude: aviso desde el 75 % y error
+// desde el 90 %.
+func quotaTone(percent int) string {
+	switch {
+	case percent >= 90:
+		return brand.Removed
+	case percent >= 75:
+		return brand.Yellow
+	}
+	return brand.Muted
+}
+
 func (m Model) meter(label string, percent int, note string) string {
 	p := m.p
 	name := label + strings.Repeat(" ", max(0, 10-ansi.StringWidth(label)))
 	if percent < 0 {
 		return p.Fg(brand.Faint, name) + p.Fg(brand.Muted, "   –")
 	}
-	// Los umbrales de la barra de estado de Claude: aviso desde el 75 % y error desde el 90 %.
-	color := brand.Muted
-	switch {
-	case percent >= 90:
-		color = brand.Removed
-	case percent >= 75:
-		color = brand.Yellow
-	}
+	color := quotaTone(percent)
 	filled := min(meterCells, (percent*meterCells+50)/100)
 	// Con color, la barra es continua y lo vacío se apaga; sin él, lo vacío es más fino.
 	empty := "━"
@@ -282,6 +332,10 @@ func (m Model) meter(label string, percent int, note string) string {
 	line := p.Fg(brand.Faint, name) + p.Fg(color, fmt.Sprintf("%3d%% ", percent)) +
 		p.Fg(color, strings.Repeat("━", filled)) + p.Fg(brand.Structure, strings.Repeat(empty, meterCells-filled))
 	if note != "" {
+		// «23h 59m» no cabe en el carril más estrecho: antes de desbordarlo pierde el espacio.
+		if ansi.StringWidth(line)+1+ansi.StringWidth(note) > m.railWidth() {
+			note = strings.ReplaceAll(note, " ", "")
+		}
 		line += " " + p.Fg(brand.Faint, note)
 	}
 	return line
@@ -370,7 +424,7 @@ func (m Model) railRows(rows int) railShot {
 		session = append(session, p.Fg(brand.Yellow, ansi.Truncate(resume, width, "…")))
 	}
 	if profile := m.status["nein-profile"]; profile != "" {
-		session = append(session, p.Fg(brand.Muted, ansi.Truncate(profile, railWidth, "…")))
+		session = append(session, p.Fg(brand.Muted, ansi.Truncate(profile, width, "…")))
 	}
 
 	job := []string{p.Heading(1, w.railJob), ""}
