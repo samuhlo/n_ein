@@ -27,6 +27,8 @@ function session(record: string, owner: string) {
       env: {
         ...process.env, PI_CODING_AGENT_DIR: join(area, "agent"), PI_OFFLINE: "1", PI_SKIP_VERSION_CHECK: "1",
         N_EIN_RESUME_FILE: record, N_EIN_RESUME_OWNER: owner,
+        // El proveedor de prueba manda cuota: su lectura no debe acabar en el canal de quien corre la prueba.
+        N_EIN_USAGE_FILE: join(area, "usage.json"),
       },
       stdio: ["pipe", "pipe", "pipe"],
     },

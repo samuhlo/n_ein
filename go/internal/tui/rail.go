@@ -27,7 +27,8 @@ import (
 )
 
 const (
-	railWidth = 32
+	// El carril ocupa un cuarto de la pantalla entre estos dos anchos; lo demás es conversación.
+	railNarrowest, railWidest = 32, 56
 	// railGap separa la conversación del carril: aire, la línea vertical y más aire.
 	railGap = 6
 	// railFrom es el ancho de terminal desde el que cabe sin ahogar la conversación.
@@ -162,6 +163,12 @@ func (m Model) survey() tea.Cmd {
 }
 
 // railShown dice si el carril se pinta: cabe y no se ha ocultado.
+// railWidth es el ancho del carril para esta pantalla: crece con ella, sin pasar de lo que su
+// contenido aprovecha.
+func (m Model) railWidth() int {
+	return max(railNarrowest, min(m.width/4, railWidest))
+}
+
 func (m Model) railShown() bool {
 	return !m.railHidden && m.width >= railFrom
 }
@@ -186,7 +193,6 @@ func (m Model) statusLine(width int) string {
 		return ""
 	}
 	p, w, data := m.p, m.w, m.rail
-	type segment struct{ plain, painted string }
 	var segments []segment
 	if mode := m.status["nein-permissions"]; mode != "" {
 		mode = ansi.Truncate(mode, width, "…")
@@ -234,6 +240,15 @@ func (m Model) statusLine(width int) string {
 	if data.stats.ContextPercent >= 0 {
 		faint(fmt.Sprintf("ctx %d%%", int(data.stats.ContextPercent+0.5)))
 	}
+	return m.fitSegments(segments, width)
+}
+
+// segment es un tramo de una línea de estado: lo que mide y cómo se pinta.
+type segment struct{ plain, painted string }
+
+// fitSegments une los tramos que caben en width; lo que no cabe se deja fuera por el final.
+func (m Model) fitSegments(segments []segment, width int) string {
+	p := m.p
 	line, used := "", 0
 	for index, s := range segments {
 		size := ansi.StringWidth(s.plain)
@@ -252,20 +267,62 @@ func (m Model) statusLine(width int) string {
 	return line
 }
 
+// quotaLine es la cuota de las suscripciones cuando el carril no se ve: cada ventana con su
+// porcentaje y lo que falta para su reinicio. El proveedor se nombra en su primera ventana.
+func (m Model) quotaLine(width int) string {
+	if m.railShown() {
+		return ""
+	}
+	p := m.p
+	var segments []segment
+	provider := ""
+	for _, q := range quotas(m.status["nein-usage"]) {
+		name, window, _ := strings.Cut(q.label, " ")
+		label := window
+		if name != provider {
+			provider, label = name, q.label
+		}
+		percent := fmt.Sprintf("%d%%", q.percent)
+		plain, painted := label+" "+percent, p.Fg(brand.Faint, label)+" "+p.Fg(quotaTone(q.percent), percent)
+		if q.note != "" {
+			plain, painted = plain+" "+q.note, painted+" "+p.Fg(brand.Faint, q.note)
+		}
+		segments = append(segments, segment{plain, painted})
+	}
+	return m.fitSegments(segments, width)
+}
+
+// statusLines es lo que cierra la pantalla con el carril plegado: su resumen y, si hay
+// lecturas, la cuota.
+func (m Model) statusLines(width int) []string {
+	var lines []string
+	for _, line := range []string{m.statusLine(width), m.quotaLine(width)} {
+		if line != "" {
+			lines = append(lines, line)
+		}
+	}
+	return lines
+}
+
+// quotaTone sigue los umbrales de la barra de estado de Claude: aviso desde el 75 % y error
+// desde el 90 %.
+func quotaTone(percent int) string {
+	switch {
+	case percent >= 90:
+		return brand.Removed
+	case percent >= 75:
+		return brand.Yellow
+	}
+	return brand.Muted
+}
+
 func (m Model) meter(label string, percent int, note string) string {
 	p := m.p
 	name := label + strings.Repeat(" ", max(0, 10-ansi.StringWidth(label)))
 	if percent < 0 {
 		return p.Fg(brand.Faint, name) + p.Fg(brand.Muted, "   –")
 	}
-	// Los umbrales de la barra de estado de Claude: aviso desde el 75 % y error desde el 90 %.
-	color := brand.Muted
-	switch {
-	case percent >= 90:
-		color = brand.Removed
-	case percent >= 75:
-		color = brand.Yellow
-	}
+	color := quotaTone(percent)
 	filled := min(meterCells, (percent*meterCells+50)/100)
 	// Con color, la barra es continua y lo vacío se apaga; sin él, lo vacío es más fino.
 	empty := "━"
@@ -275,6 +332,10 @@ func (m Model) meter(label string, percent int, note string) string {
 	line := p.Fg(brand.Faint, name) + p.Fg(color, fmt.Sprintf("%3d%% ", percent)) +
 		p.Fg(color, strings.Repeat("━", filled)) + p.Fg(brand.Structure, strings.Repeat(empty, meterCells-filled))
 	if note != "" {
+		// «23h 59m» no cabe en el carril más estrecho: antes de desbordarlo pierde el espacio.
+		if ansi.StringWidth(line)+1+ansi.StringWidth(note) > m.railWidth() {
+			note = strings.ReplaceAll(note, " ", "")
+		}
 		line += " " + p.Fg(brand.Faint, note)
 	}
 	return line
@@ -332,7 +393,7 @@ func (m *Model) railWheel(x, step int) bool {
 }
 
 func (m Model) railRows(rows int) railShot {
-	p, w, data := m.p, m.w, m.rail
+	p, w, data, width := m.p, m.w, m.rail, m.railWidth()
 
 	session := []string{p.Heading(3, w.railSession), ""}
 	model, thinking := m.modelLabel()
@@ -344,7 +405,7 @@ func (m Model) railRows(rows int) railShot {
 		branch = data.branch
 	}
 	row := func(key, value string) string {
-		return p.Fg(brand.Faint, key+strings.Repeat(" ", max(1, 10-ansi.StringWidth(key)))) + p.Fg(brand.Muted, ansi.Truncate(value, railWidth-10, "…"))
+		return p.Fg(brand.Faint, key+strings.Repeat(" ", max(1, 10-ansi.StringWidth(key)))) + p.Fg(brand.Muted, ansi.Truncate(value, width-10, "…"))
 	}
 	session = append(session, row(w.railModel, model), row(w.railBranch, branch))
 	if mode := m.status["nein-permissions"]; mode != "" {
@@ -360,19 +421,19 @@ func (m Model) railRows(rows int) railShot {
 		session = append(session, m.meter(q.label, q.percent, q.note))
 	}
 	if resume := m.status["nein-resume"]; resume != "" {
-		session = append(session, p.Fg(brand.Yellow, ansi.Truncate(resume, railWidth, "…")))
+		session = append(session, p.Fg(brand.Yellow, ansi.Truncate(resume, width, "…")))
 	}
 	if profile := m.status["nein-profile"]; profile != "" {
-		session = append(session, p.Fg(brand.Muted, ansi.Truncate(profile, railWidth, "…")))
+		session = append(session, p.Fg(brand.Muted, ansi.Truncate(profile, width, "…")))
 	}
 
 	job := []string{p.Heading(1, w.railJob), ""}
 	var tasks []string
 	current := -1
 	if !data.doc {
-		job = append(job, p.Fg(brand.Faint, ansi.Truncate(w.railNoJob, railWidth, "…")))
+		job = append(job, p.Fg(brand.Faint, ansi.Truncate(w.railNoJob, width, "…")))
 	} else {
-		for _, line := range m.wrapped(data.objective, railWidth) {
+		for _, line := range m.wrapped(data.objective, width) {
 			job = append(job, p.Fg(brand.Muted, line))
 		}
 		focus, has := workdoc.Current(data.tasks)
@@ -383,9 +444,9 @@ func (m Model) railRows(rows int) railShot {
 			key, title := workdoc.Parts(task.Text)
 			// Plegada, una tarea es una fila con el título cortado; desplegada, el título entero.
 			text := strings.TrimSpace(key + " " + title)
-			label, more := ansi.Truncate(text, railWidth-2, "…"), []string(nil)
+			label, more := ansi.Truncate(text, width-2, "…"), []string(nil)
 			if m.tasksOpen {
-				wrapped := m.wrapped(text, railWidth-2)
+				wrapped := m.wrapped(text, width-2)
 				label, more = wrapped[0], wrapped[1:]
 			}
 			tone := brand.Muted
@@ -420,7 +481,7 @@ func (m Model) railRows(rows int) railShot {
 	for _, c := range data.changes {
 		path := c.path
 		// Columnas: la ruta, cuatro celdas para lo añadido y cinco para lo quitado.
-		if room := railWidth - 9; ansi.StringWidth(path) > room {
+		if room := width - 9; ansi.StringWidth(path) > room {
 			// De una ruta larga importa el final.
 			path = "…" + ansi.TruncateLeft(path, ansi.StringWidth(path)-room+1, "")
 		}
@@ -431,7 +492,7 @@ func (m Model) railRows(rows int) railShot {
 		if c.removed > 0 {
 			removed = fmt.Sprintf("−%d", c.removed)
 		}
-		files = append(files, strings.TrimRight(p.Fg(brand.Muted, path+strings.Repeat(" ", railWidth-9-ansi.StringWidth(path)))+
+		files = append(files, strings.TrimRight(p.Fg(brand.Muted, path+strings.Repeat(" ", width-9-ansi.StringWidth(path)))+
 			p.Fg(brand.Added, fmt.Sprintf("%4s", added))+p.Fg(brand.Removed, strings.Repeat(" ", max(0, 5-ansi.StringWidth(removed)))+removed), " "))
 	}
 	if len(files) == 0 {

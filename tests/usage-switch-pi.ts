@@ -25,7 +25,7 @@ async function run(name: string, settings: object, args: string[]): Promise<{ ca
       "-e", join(root, "tests/fixtures/switch-provider.ts"),
       ...args, "--thinking", "off",
     ],
-    { cwd: area, env: { ...process.env, PI_CODING_AGENT_DIR: join(area, "agent"), PI_OFFLINE: "1", PI_SKIP_VERSION_CHECK: "1", N_EIN_MODELS_FILE: models, N_EIN_TEST_LOG: log }, stdio: ["pipe", "pipe", "pipe"] },
+    { cwd: area, env: { ...process.env, PI_CODING_AGENT_DIR: join(area, "agent"), PI_OFFLINE: "1", PI_SKIP_VERSION_CHECK: "1", N_EIN_MODELS_FILE: models, N_EIN_USAGE_FILE: join(area, "usage.json"), N_EIN_TEST_LOG: log }, stdio: ["pipe", "pipe", "pipe"] },
   );
   let text = "", errors = "", offer: { id: string; title: string; options: string[] } | undefined, closing = false;
   child.stdout.on("data", (chunk) => {

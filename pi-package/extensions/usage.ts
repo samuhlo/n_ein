@@ -4,20 +4,26 @@
 // atrás al día. Agotar una ventana avisa una vez con la salida; el modelo no
 // cambia por su cuenta. Si el límite corta un turno, se ofrece seguir solo
 // cuando la cuota se restablezca, o pasar ya a un perfil de modelos que
-// responda con otra suscripción. Ese cambio vale solo para esta sesión.
+// responda con otra suscripción. Ese cambio vale solo para esta sesión. La
+// última lectura de cada suscripción queda en disco: la sesión siguiente y las
+// que estén abiertas la enseñan sin esperar a que ese proveedor les responda.
 // =============================================================================
 
-import { dirname, resolve } from "node:path";
+import { mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import type { ExtensionAPI, ExtensionContext } from "@earendil-works/pi-coding-agent";
-import { otherProfiles, type ProfileTable } from "../models.ts";
+import { channelDir, otherProfiles, type ProfileTable } from "../models.ts";
 import { ROUTE_QUERY, ROUTER_MODEL, SESSION_ROUTING, type JobClass } from "../router.ts";
-import { alternatives, limitStop, readingFrom, readingFromEvent, reachedNotice, statusText, whenText, type Alternative, type LimitStop, type Reading } from "./usage-core.ts";
+import { alternatives, limitStop, readingFrom, readingFromEvent, reachedNotice, remembered, rememberText, statusText, whenText, type Alternative, type LimitStop, type Reading, type Remembered } from "./usage-core.ts";
 
 const packageRoot = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 
 /** El reloj, inyectable para probar horas sin esperarlas. `every` devuelve cómo pararlo. */
 export type Clock = { now: () => number; every: (fn: () => void, ms: number) => () => void };
+
+/** Dónde se recuerda la última lectura de cada suscripción; `save` guarda la de un proveedor. */
+export type Store = { load: () => Remembered[]; save: (entry: Remembered) => void };
 
 const TICK_MS = 30_000;
 // Un minuto después del reinicio: el proveedor puede tardar en volver a aceptar.
@@ -48,8 +54,39 @@ const realClock: Clock = {
   },
 };
 
-export function createUsage(pi: ExtensionAPI, clock: Clock = realClock, profiles: () => ProfileTable[] = savedProfiles): void {
+const noStore: Store = { load: () => [], save: () => {} };
+
+/** Lecturas del canal en un fichero, compartido por todas sus sesiones. */
+export function fileStore(path: string, now: () => number = Date.now): Store {
+  const load = (): Remembered[] => {
+    try {
+      return remembered(readFileSync(path, "utf8"), now());
+    } catch {
+      return [];
+    }
+  };
+  return {
+    load,
+    save(entry) {
+      // BLINDAJE -> La cuota es un adorno del turno: si el disco falla, el turno sigue.
+      try {
+        const entries = [...load().filter((kept) => kept.reading.provider !== entry.reading.provider), entry];
+        mkdirSync(dirname(path), { recursive: true });
+        // Por un temporal y un renombrado: otra sesión nunca lee el fichero a medias.
+        const partial = `${path}.${process.pid}.tmp`;
+        writeFileSync(partial, rememberText(entries));
+        renameSync(partial, path);
+      } catch {
+        return;
+      }
+    },
+  };
+}
+
+export function createUsage(pi: ExtensionAPI, clock: Clock = realClock, profiles: () => ProfileTable[] = savedProfiles, store: Store = noStore): void {
   const readings = new Map<Reading["provider"], Reading>();
+  // Cuándo se tomó cada lectura: de lo guardado solo entra lo más nuevo que lo que ya se tiene.
+  const takenAt = new Map<Reading["provider"], number>();
   const warned = new Set<Reading["provider"]>();
   let ui: ExtensionContext["ui"] | undefined;
   let idle: () => boolean = () => false;
@@ -67,6 +104,13 @@ export function createUsage(pi: ExtensionAPI, clock: Clock = realClock, profiles
     if (readings.size > 0) ui.setStatus("nein-usage", statusText([...readings.values()], now));
     ui.setStatus("nein-resume", resumeAt === undefined ? undefined : `continúa ${whenText(resumeAt, now)}`);
   };
+  const adopt = (): void => {
+    for (const { reading, at } of store.load()) {
+      if (at <= (takenAt.get(reading.provider) ?? 0)) continue;
+      readings.set(reading.provider, reading);
+      takenAt.set(reading.provider, at);
+    }
+  };
   const cancel = (): void => {
     if (resumeAt === undefined) return;
     resumeAt = undefined;
@@ -79,11 +123,14 @@ export function createUsage(pi: ExtensionAPI, clock: Clock = realClock, profiles
       // Si el usuario ya está trabajando, no se mete un mensaje en medio.
       if (idle()) void pi.sendUserMessage(CONTINUE);
     }
+    adopt();
     draw();
   };
   const record = (reading: Reading | undefined, ctx: ExtensionContext): void => {
     if (!reading) return;
     readings.set(reading.provider, reading);
+    takenAt.set(reading.provider, clock.now());
+    store.save({ reading, at: clock.now() });
     if (!ctx.hasUI) return;
     ui = ctx.ui;
     draw();
@@ -152,6 +199,8 @@ export function createUsage(pi: ExtensionAPI, clock: Clock = realClock, profiles
     ctx.ui.setStatus("nein-profile", undefined);
     idle = () => ctx.isIdle();
     stop = clock.every(tick, TICK_MS);
+    adopt();
+    draw();
   });
   pi.on("model_select", (event, ctx) => {
     // Elegir otro modelo a mano deja atrás el perfil de la sesión.
@@ -185,5 +234,5 @@ export function createUsage(pi: ExtensionAPI, clock: Clock = realClock, profiles
 }
 
 export default function (pi: ExtensionAPI): void {
-  createUsage(pi);
+  createUsage(pi, realClock, savedProfiles, fileStore(process.env.N_EIN_USAGE_FILE || join(channelDir(packageRoot), "usage.json")));
 }

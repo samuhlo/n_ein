@@ -106,7 +106,7 @@ func TestRailHidesWithCtrlBAndInNarrowTerminals(t *testing.T) {
 			rule = strings.TrimSpace(line)
 		}
 	}
-	if ansi.StringWidth(rule) != 100 {
+	if ansi.StringWidth(rule) != 116 {
 		t.Fatalf("regla sin carril: %q", rule)
 	}
 	h.key('b', tea.ModCtrl)
@@ -465,5 +465,52 @@ func TestUnfoldingTasksWithoutARail(t *testing.T) {
 	h.key('t', tea.ModAlt)
 	if !strings.Contains(h.model.screen(), "las tareas se ven en el carril, desde 110 columnas") {
 		t.Fatalf("estrecha:\n%s", h.model.screen())
+	}
+}
+
+// En una pantalla grande la conversación ocupa lo que haya y el carril crece con ella, pegado
+// al borde derecho: no queda media pantalla vacía a su lado.
+func TestWideScreenIsFilledByConversationAndRail(t *testing.T) {
+	ruleOf := func(h *harness) (int, int) {
+		for _, line := range h.screen() {
+			if strings.HasPrefix(strings.TrimSpace(line), "──") {
+				// Hasta la línea del carril, si la hay, va la regla de la entrada.
+				rule, _, _ := strings.Cut(strings.TrimSpace(line), " ")
+				return ansi.StringWidth(rule), ansi.StringWidth(strings.TrimRight(line, " "))
+			}
+		}
+		t.Fatal("sin regla de entrada")
+		return 0, 0
+	}
+	for _, c := range []struct{ width, chat, rail int }{{120, 78, 32}, {160, 110, 40}, {240, 174, 56}, {400, 334, 56}} {
+		h := wide(t, c.width, 34, surveyed)
+		if got := h.model.railWidth(); got != c.rail {
+			t.Fatalf("carril en %d columnas: %d, se esperaba %d", c.width, got, c.rail)
+		}
+		if chat, _ := ruleOf(h); chat != c.chat {
+			t.Fatalf("conversación en %d columnas: %d, se esperaba %d", c.width, chat, c.chat)
+		}
+		// Sin carril, toda la pantalla es conversación.
+		h.key('b', tea.ModCtrl)
+		if chat, _ := ruleOf(h); chat != c.width-4 {
+			t.Fatalf("sin carril en %d columnas: %d, se esperaba %d", c.width, chat, c.width-4)
+		}
+	}
+}
+
+// El reinicio acompaña siempre a su medidor y el carril más estrecho no se desborda por él.
+func TestQuotaResetFitsTheNarrowestRail(t *testing.T) {
+	h := wide(t, 110, 34, surveyed)
+	h.event(engine.Status{Key: "nein-usage", Text: "Claude 5h 8% (4h 12m) · sem 97% (23h 59m)"})
+	screen := h.model.screen()
+	for _, want := range []string{"claude 5h   8% ━───────── 4h 12m\n", "claude sem 97% ━━━━━━━━━━ 23h59m\n"} {
+		if !strings.Contains(screen, want) {
+			t.Fatalf("falta %q:\n%s", want, screen)
+		}
+	}
+	for _, line := range h.screen() {
+		if ansi.StringWidth(line) > 110 {
+			t.Fatalf("línea más ancha que la pantalla (%d): %q", ansi.StringWidth(line), line)
+		}
 	}
 }
