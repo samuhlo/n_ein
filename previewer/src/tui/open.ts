@@ -86,6 +86,7 @@ export async function openHere(options: OpenOptions): Promise<Opened> {
   const { found } = located, { packageRoot, chain = "" } = options;
   const herdr = Herdr.detect(), job = new Job(packageRoot, found.repo);
   const { run } = await import("./app.ts");
+  let cancelled = false;
   try {
     await run({
       ...reading(located), review: () => job.run(),
@@ -95,12 +96,12 @@ export async function openHere(options: OpenOptions): Promise<Opened> {
         apply: new HerdrApplier({ herdr, origins: originsPath(packageRoot), key: originKey(found), repo: found.repo, branch: chain ? "" : found.name, chain }),
       } : {}),
     });
-    // BLINDAJE -> Una revisión lanzada con R no sigue sola al salir: se cancela y borra su copia.
-    if (await job.stop()) return { ok: true, message: "// 003 REVISOR · revisión cancelada al salir" };
   } finally {
+    // BLINDAJE -> Una revisión lanzada con R no sigue sola al salir, tampoco si la TUI falla: se cancela y borra su copia.
+    cancelled = await job.stop();
     located.close();
   }
-  return { ok: true, message: "" };
+  return { ok: true, message: cancelled ? "// 003 REVISOR · revisión cancelada al salir" : "" };
 }
 
 /** Sin terminal delante (el agente, los comandos de Pi y Claude): una pestaña de Herdr, o qué escribir. */

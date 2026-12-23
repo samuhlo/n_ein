@@ -1,9 +1,9 @@
 # El launcher en TypeScript
 
-Estado: activo · Rama: feat/launcher-ts · Tests: ./scripts/check.sh (bun + go test)
+Estado: cerrado · Rama: feat/launcher-ts · Tests: ./scripts/check.sh (bun + go test)
 Autorización: implementación del launcher en TypeScript y retirada del de Go, con commits en ramas de trabajo y sin esperar a que Samu lo pruebe (23 de diciembre). El instalador se queda en Go. Push, PR, merge, versión e instalación personal quedan fuera.
 Objetivo: `nein` abre la misma portada, vistas y órdenes, escritas en TypeScript sobre las reglas que ya comparten Pi y Claude.
-Siguiente: ciclo completo de instalación con un candidato local y cerrar.
+Siguiente: nada en este encargo; Samu lo prueba al sacar versión.
 
 ## Pedidos
 
@@ -34,5 +34,8 @@ Siguiente: ciclo completo de instalación con un candidato local y cerrar.
 
 ## Registro
 
-- 23 de diciembre, T5: en Linux, la lectura de datos encontró un Claude que no debía: `Bun.spawn` busca con el PATH con el que arrancó, no con el actual, y se saltaba las dependencias gestionadas. En macOS lo tapaba el Claude del sistema.
-- 23 de diciembre, petición: «Después, el launcher en TypeScript, con el mismo método.»
+- 23 de diciembre, petición: «Después, el launcher en TypeScript, con el mismo método.» Y, con las medidas delante: «Compilado sobre el Bun de n_ein».
+- Resultado: `nein` abre el launcher en TypeScript, igual que el de Go y en 0,15 s en vez de 0,82. Commits: T1–T4, `feat(launcher): el launcher en TypeScript, igual que el de Go`; T5, `refactor(launcher)!: retirar el launcher de Go`.
+- Comprobación final: `./scripts/check.sh`; un candidato local con `build-release.sh` y `installer-e2e.sh` (instalar por curl, repetir, actualizar desde 0.1.0-preview.3, volver atrás y conservar los datos); 20 vistas de proyectos reales idénticas byte a byte al launcher instalado.
+- En Linux, la lectura de datos encontró un Claude que no debía: `Bun.spawn` busca con el PATH con el que arrancó, no con el actual, y se saltaba las dependencias gestionadas. En macOS lo tapaba el Claude del sistema.
+- Pendiente fuera del encargo: Linux x64 con el Bun *baseline* que fija `runtime.json` (aquí se probó arm64); lo hace la matriz de CI al subir la rama, y `installer-e2e.sh` exige allí que se abra el programa compilado.
