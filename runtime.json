@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "pi": {
-    "version": "1.10.0",
+    "version": "1.11.0",
     "model": "nein/auto",
     "thinking": "medium"
   },
@@ -65,9 +65,9 @@
     }
   },
   "claude": {
-    "version": "2.1.352"
+    "version": "2.1.356"
   },
   "claudeBridge": {
-    "version": "0.13.3"
+    "version": "0.13.4"
   }
 }
