@@ -69,9 +69,9 @@ trap cleanup_preview_build EXIT
 
 (
   cd "$repo_dir/go"
-  GOTOOLCHAIN=local "$go_bin" build -trimpath -o ../dist/n-ein ./cmd/n-ein
   GOTOOLCHAIN=local "$go_bin" build -trimpath -ldflags "-X main.version=$release_version" -o ../dist/n-ein-install ./cmd/n-ein-install
 )
+"$repo_dir/scripts/compile-launcher.sh"
 release_channel="$("$repo_dir/dist/n-ein-install" version "$release_version")"
 "$repo_dir/dist/n-ein-install" package --source "$repo_dir" --output "$candidate"
 candidate_created=1

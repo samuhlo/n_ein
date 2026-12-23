@@ -27,9 +27,7 @@ export async function stopTeam(cwd: string, events?: ExtensionAPI["events"]) {
   events?.emit(STOP_TEAM, request);
   await Promise.all(request.pending);
   const root = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
-  const host = existsSync(join(root, "bin/n-ein"))
-    ? join(root, "bin/n-ein")
-    : join(root, "dist/n-ein");
+  const host = join(root, "bin/n-ein");
   for (const t of store.list().filter(taskPending)) {
     if (!existsSync(t.cwd)) continue;
     try {

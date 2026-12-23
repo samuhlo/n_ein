@@ -21,9 +21,7 @@ git("commit", "-qm", "base");
 writeFileSync(join(cwd, "source.txt"), "local user evidence");
 const original = git("status", "--porcelain"),
   head = git("rev-parse", "HEAD");
-const host = existsSync(join(root, "bin/n-ein"))
-  ? join(root, "bin/n-ein")
-  : join(root, "dist/n-ein");
+const host = join(root, "bin/n-ein");
 const pi =
   piBinary;
 const wrapper = join(area, "pi");

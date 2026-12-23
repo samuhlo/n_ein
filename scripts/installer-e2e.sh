@@ -47,6 +47,8 @@ installer="$N_EIN_HOME/installations/$channel/bin/n-ein-install"
 cmp "$area/package-before.json" "$area/package.json"
 "$N_EIN_LINK_DIR/nein" --project "$area" --view configuracion --once > "$area/launcher"
 grep -q 'nein/auto' "$area/launcher"
+# La instalación abre el programa compilado, no su código: es el Bun que lo compiló.
+grep -q -- '--aot-program-file' <<<"$(bash -x "$N_EIN_HOME/installations/$channel/bin/n-ein" --help 2>&1)"
 # El host instalado carga el paquete con un proveedor determinista y hogares sin credenciales.
 export PATH="$("$installer" runtime-path --source "$N_EIN_HOME/installations/$channel")"
 (cd "$area" && "$N_EIN_HOME/installations/$channel/bin/n-ein-dev" --mode json --print --session-dir "$area/pi-session" -e "$repo_dir/tests/fixtures/ordinary-provider.ts" --provider nein-test --model cheap 'Report your model and tools') > "$area/pi.jsonl"

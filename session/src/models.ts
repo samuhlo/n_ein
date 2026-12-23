@@ -7,7 +7,7 @@
 // siguiente, con sus modelos en las filas.
 // =============================================================================
 import {
-  CLAUDE_EFFORT, loadModels, replaceModels, validProfileName, type ModelChoice, type Profiles, type Slot,
+  CLAUDE_EFFORT, loadModels, replaceModels, settingsProblem, validProfileName, type ModelChoice, type Profiles, type Slot,
 } from "../../pi-package/models.ts";
 import { CLASSES } from "../../pi-package/router.ts";
 import type { ModelInfo } from "./engine.ts";
@@ -92,7 +92,7 @@ export function openModels(s: Session): void {
         ({ defaults, saved } = stored(s));
         rows.push("principal", ...CLASSES, "claude");
       } catch (error) {
-        broken = reasonOf(error);
+        broken = settingsProblem(error);
       }
     }
     s.models = {
@@ -241,10 +241,6 @@ function savedValue(s: Session, v: ModelsView, row: Row): string {
   return drafted ? `${drafted.model} · ${drafted.thinking}` : s.w.packageValue;
 }
 
-// Qué fichero es ya se sabe, y su ruta no cabe en una línea: queda lo que falla dentro de él.
-const reasonOf = (error: unknown): string =>
-  (error instanceof Error ? error.message : String(error)).replace(/^(models\.json inválido): .*?(?: \(([^()]+)\))?$/, (_, what: string, where?: string) => (where ? `${what}: ${where}` : what));
-
 const profileName = (s: Session, name: string): string => (name === LOOSE ? s.w.profileLoose : name || s.w.profilePackage);
 
 /** Escribe las filas cambiadas y aplica la de la sesión. Si no se puede escribir, el panel sigue abierto con el motivo. */
@@ -260,7 +256,7 @@ function save(s: Session, v: ModelsView): void {
     try {
       replaceModels(s.options.packageRoot, profiles ? { ...table, profile: draft.profile || null, profiles: draft.profiles } : table, s.options.channel);
     } catch (error) {
-      v.failure = reasonOf(error);
+      v.failure = settingsProblem(error);
       return;
     }
     if (profiles) s.note("info", s.w.profileSaved(profileName(s, currentProfile(v))));

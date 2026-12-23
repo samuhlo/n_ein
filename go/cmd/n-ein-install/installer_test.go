@@ -84,8 +84,7 @@ func sourceFixture(t *testing.T) (source, self, target, data string) {
 	target = filepath.Join(root, "installations", "preview")
 	data = filepath.Join(root, "user-data")
 	self = writeFixture(t, root, "self-binary", "installer", 0o755)
-	writeFixture(t, source, "dist/n-ein", "launcher", 0o755)
-	for _, rel := range []string{"bin/nein", "bin/nein-setup", "bin/n-ein-dev", "bin/n-ein-claude-dev", "bin/n-ein-claude-bridge", "bin/n-ein-prepare-pi", "bin/n-ein-codegraph", "bin/n-ein-todo", "bin/n-ein-previewer", "bin/n-ein-work"} {
+	for _, rel := range []string{"bin/nein", "bin/nein-setup", "bin/n-ein", "bin/n-ein-dev", "bin/n-ein-claude-dev", "bin/n-ein-claude-bridge", "bin/n-ein-prepare-pi", "bin/n-ein-codegraph", "bin/n-ein-todo", "bin/n-ein-previewer", "bin/n-ein-work"} {
 		writeFixture(t, source, rel, "#!/bin/sh\nexit 0\n", 0o755)
 	}
 	// El Pi de doctor: responde como el proveedor local salvo que la prueba pida una extensión rota.
@@ -121,6 +120,8 @@ func sourceFixture(t *testing.T) (source, self, target, data string) {
 	writeFixture(t, source, "pi-package/skills/intent/SKILL.md", "# Intent\n", 0o644)
 	writeFixture(t, source, "pi-package/workspace/cli.ts", "export {}\n", 0o644)
 	writeFixture(t, source, "session/src/main.ts", "export {}\n", 0o644)
+	writeFixture(t, source, "launcher/src/main.ts", "export {}\n", 0o644)
+	writeFixture(t, source, "bin/n-ein", "#!/bin/sh\nif [ -n \"$N_EIN_TEST_LAUNCHER_FAIL\" ]; then echo 'otro Bun' >&2; exit 1; fi\necho '// 004  SISTEMA'\n", 0o755)
 	writeFixture(t, source, "previewer/src/cli.ts", "export {}\n", 0o644)
 	writeFixture(t, source, "previewer/agent/reviewer.md", "# Reviewer\n", 0o644)
 	writeFixture(t, source, "pi-package/skills/synced/foreign.txt", "generated cache\n", 0o644)
@@ -336,6 +337,29 @@ func TestProtectedTargetsWithSymlinkedHome(t *testing.T) {
 	}
 }
 
+// El launcher compilado viaja con su código y con el nombre del Bun que lo abre; sin compilar no hay paquete.
+func TestPackageCarriesTheCompiledLauncher(t *testing.T) {
+	source, self, _, _ := sourceFixture(t)
+	output := filepath.Join(filepath.Dir(source), "candidate")
+	data, err := os.ReadFile(filepath.Join(source, "runtime.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	writeFixture(t, source, "runtime.json", strings.Replace(string(data), `{"schema":1,`, `{"schema":1,"bun":{"version":"1.5.0"},`, 1), 0o644)
+	if _, err := call(t, self, "package", "--source", source, "--output", output); err == nil || !strings.Contains(err.Error(), "compile-launcher.sh") {
+		t.Fatalf("se empaquetó sin compilar el launcher: %v", err)
+	}
+	writeFixture(t, source, "dist/launcher-1.5.0.aot", "programa", 0o644)
+	if _, err := call(t, self, "package", "--source", source, "--output", output); err != nil {
+		t.Fatal(err)
+	}
+	for _, rel := range []string{"launcher/launcher-1.5.0.aot", "launcher/src/main.ts", "bin/n-ein"} {
+		if _, err := os.Stat(filepath.Join(output, rel)); err != nil {
+			t.Fatalf("falta en el paquete: %v", err)
+		}
+	}
+}
+
 func TestDoctorRuntimeSeparatesPackageAndDependencies(t *testing.T) {
 	source, self, target, _ := sourceFixture(t)
 	if _, err := call(t, self, "install", "--source", source, "--target", target); err != nil {
@@ -363,6 +387,11 @@ func TestDoctorRuntimeSeparatesPackageAndDependencies(t *testing.T) {
 	if output, err := call(t, self, "doctor", "--target", target, "--runtime"); err != nil || !strings.Contains(output, "EXTENSIONES") {
 		t.Fatalf("doctor leyó los ajustes del usuario: %v", err)
 	}
+	t.Setenv("N_EIN_TEST_LAUNCHER_FAIL", "1")
+	if _, err := call(t, self, "doctor", "--target", target, "--runtime"); err == nil || !strings.Contains(err.Error(), "el launcher no abre") || !strings.Contains(err.Error(), "otro Bun") {
+		t.Fatalf("doctor aceptó un launcher que no abre: %v", err)
+	}
+	t.Setenv("N_EIN_TEST_LAUNCHER_FAIL", "")
 	t.Setenv("N_EIN_TEST_PI_FAIL", "1")
 	if _, err := call(t, self, "doctor", "--target", target, "--runtime"); err == nil || !strings.Contains(err.Error(), "Pi no arranca con las extensiones de n_ein") || !strings.Contains(err.Error(), "extensión rota") {
 		t.Fatalf("doctor aceptó un Pi que no carga n_ein: %v", err)

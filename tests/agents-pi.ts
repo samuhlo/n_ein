@@ -5,7 +5,7 @@ import { join, resolve } from "node:path";
 import { startWorker } from "../pi-package/agents/rpc.ts";
 import { piBinary } from "./pi-runtime.ts";
 const cwd = mkdtempSync(join(tmpdir(), "nein-pi-worker-"));
-const host = resolve("dist/n-ein"),
+const host = resolve("bin/n-ein"),
   binary = piBinary;
 const args = [
   "--mode",

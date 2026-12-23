@@ -1,0 +1,210 @@
+── 1 {"resize":[120,24]}
+10 filas
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»sesiones  «faint»proyecto-de-nombre-largo · feat/una-rama-que-no-cabe-en-pantallas-estrech…
+ 1│
+ 2│  «yellow»// «structure»003  «concrete»SESIONES
+ 3│
+ 4│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»Pi«/focusBand» «concrete/focusBand+»14/12«/focusBand» «concrete/focusBand+»12:30«/focusBand»  «concrete/focusBand»corta«/focusBand» «concrete/focusBand»el«/focusBand» «concrete/focusBand»aviso«/focusBand» «concrete/focusBand»en«/focusBand» «concrete/focusBand»dos«/focusBand» «concrete/focusBand»líneas«/focusBand»  «faint/focusBand»[sesión]«/focusBand»                                      
+ 5│    «muted»tui 14/12 12:29 «concrete»mira esto  «faint»[nein tui]
+ 6│    «muted»Claude 14/12 1… «concrete»/handoff-pi Vuelve a Pi  «faint»[sesión]
+ 7│    «muted»Pi 14/12 12:20  «concrete»sin id  «faint»[sesión]
+ 8│
+ 9│  «faint»tab vistas · j/k mover · f buscar · enter abrir · t en nein tui · p en Pi · q salir
+── 2 {"key":"e"}
+── 3 {"key":"tab"}
+14 filas
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»sistema  «faint»proyecto-de-nombre-largo · feat/una-rama-que-no-cabe-en-pantallas-estrecha…
+ 2│  «yellow»// «structure»004  «concrete»SISTEMA
+ 4│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»paquete«/focusBand»         «concrete/focusBand»0.13.0-alpha.5«/focusBand»  «faint/focusBand»[install.json]«/focusBand»                                              
+ 5│    «muted»Pi              «concrete»1.10.0  «faint»[runtime Pi de n_ein]
+ 6│    «muted»Claude          «concrete»2.1.356  «faint»[claude del sistema]
+ 7│    «muted»CodeGraph       «concrete»desconocido  «faint»[runtime CodeGraph de n_ein]
+ 8│    «muted»puente          «concrete»0.13.4  «faint»[runtime.json]
+ 9│    «muted»doctor          «concrete»integridad y runtimes  «faint»[n-ein-install]
+10│    «muted»actualizaciones «concrete»enter comprueba ahora  «faint»[releases preview]
+11│    «muted»versión anteri… «concrete»0.12.0 · enter para volver  «faint»[backup]
+12│
+13│  «faint»tab vistas · j/k mover · g/G extremos · f buscar · enter abrir · q salir
+── 4 {"key":"s"}
+── 5 {"key":"tab"}
+21 filas
+ 0│
+ 1│                            «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       
+ 2│                            «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»   «concrete/tileHigh»▀«/tileHigh»   «» «/tileHigh»       
+ 3│                            «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «» «/tileHigh»       «» «/tileHigh» «concrete/tileHigh»▄▀▀▀▄«/tileHigh» «» «/tileHigh»  «concrete/tileHigh»▀█«/tileHigh»   «» «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» 
+ 4│                            «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «» «/tileLow»       «» «/tileLow» «concrete/tileLow»█▀▀▀▀«/tileLow» «» «/tileLow»   «concrete/tileLow»█«/tileLow»   «» «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» 
+ 5│                            «/tileLow» «concrete/tileLow»▀«/tileLow»   «concrete/tileLow»▀«/tileLow» «» «/tileLow» «yellow/tileLow»▀▀▀▀▀«/tileLow» «» «/tileLow»  «concrete/tileLow»▀▀▀«/tileLow»  «» «/tileLow»  «concrete/tileLow»▀▀▀«/tileLow»  «» «/tileLow» «concrete/tileLow»▀«/tileLow»   «concrete/tileLow»▀«/tileLow» 
+ 6│                            «/tileLow»       «» «/tileLow»       «» «/tileLow»       «» «/tileLow»       «» «/tileLow»       
+ 7│
+ 8│                                      «faint»no hace falta tanto
+ 9│  «muted»proyecto-de-nombre-largo · feat/una-rama-que-no-cabe-en-pantallas-estrechas · 12 sin confir…
+10│
+11│                            «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»Pi«/focusBand»                                    «faint/focusBand»p
+12│                              «faint»Claude Code         no disponible     c
+13│                              «muted»n_ein-tui           «faint»sobre Pi          t
+14│                              «muted»Revisor             «faint»volver a revisar… r
+15│                              «muted»Elegir una sesión   «faint»3 recientes       s
+16│                              «muted»Estado del proyect… «faint»1/3 hechas        e
+17│                              «muted»Encargo y evidencia «faint»vista local       w
+18│
+19│                         «faint»tab vistas · j/k mover · enter abrir · q salir
+20│                                 «faint»n_ein 0.13.0-alpha.5 · preview
+── 6 {"key":"j"}
+11│                              «muted»Pi                                    «faint»p
+12│                            «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»Claude«/focusBand» «concrete/focusBand+»Code«/focusBand»         «faint/focusBand»no«/focusBand» «faint/focusBand»disponible«/focusBand»     «faint/focusBand»c
+── 7 {"wait":2500}
+── 8 {"key":"/"}
+── 9 {"key":"1"}
+── 10 {"key":"G"}
+12│                              «faint»Claude Code         no disponible     c
+17│                            «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»Encargo«/focusBand» «concrete/focusBand+»y«/focusBand» «concrete/focusBand+»evidencia«/focusBand» «faint/focusBand»vista«/focusBand» «faint/focusBand»local«/focusBand»       «faint/focusBand»w
+── 11 {"key":"1"}
+── 12 {"key":"tab"}
+9 filas
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»estado  «faint»proyecto-de-nombre-largo · feat/una-rama-que-no-cabe-en-pantallas-estrechas…
+ 1│
+ 2│  «yellow»// «structure»001  «concrete»ESTADO
+ 3│
+ 4│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»proyecto«/focusBand»        «concrete/focusBand»/Users/samu/Documents/01_Proyectos/uno/con/una/ruta/que/no/cabe/en/o…«/focusBand»  «faint/focusBand»[cwd]
+ 5│    «muted»rama            «concrete»main  «faint»[Git]
+ 6│    «muted»comprobación    «concrete»sin comprobaciones  «faint»[docs/work/2026-12-23-un-encargo-de-nombre-largo.md]
+ 8│  «faint»tab vistas · j/k mover · g/G extremos · f buscar · enter abrir · q salir
+── 13 {"text":"z"}
+── 14 {"key":"G"}
+ 4│    «muted»proyecto        «concrete»/Users/samu/Documents/01_Proyectos/uno/con/una/ruta/que/no/cabe/en/o…  «faint»[cwd]
+ 6│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»comprobación«/focusBand»    «concrete/focusBand»sin«/focusBand» «concrete/focusBand»comprobaciones«/focusBand»  «faint/focusBand»[docs/work/2026-12-23-un-encargo-de-nombre-largo.md]«/focusBand»    
+── 15 {"key":"shift+tab"}
+21 filas
+ 0│
+ 1│                            «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       
+ 2│                            «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»   «concrete/tileHigh»▀«/tileHigh»   «» «/tileHigh»       
+ 3│                            «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «» «/tileHigh»       «» «/tileHigh» «concrete/tileHigh»▄▀▀▀▄«/tileHigh» «» «/tileHigh»  «concrete/tileHigh»▀█«/tileHigh»   «» «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» 
+ 4│                            «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «» «/tileLow»       «» «/tileLow» «concrete/tileLow»█▀▀▀▀«/tileLow» «» «/tileLow»   «concrete/tileLow»█«/tileLow»   «» «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» 
+ 5│                            «/tileLow» «concrete/tileLow»▀«/tileLow»   «concrete/tileLow»▀«/tileLow» «» «/tileLow» «yellow/tileLow»▀▀▀▀▀«/tileLow» «» «/tileLow»  «concrete/tileLow»▀▀▀«/tileLow»  «» «/tileLow»  «concrete/tileLow»▀▀▀«/tileLow»  «» «/tileLow» «concrete/tileLow»▀«/tileLow»   «concrete/tileLow»▀«/tileLow» 
+ 6│                            «/tileLow»       «» «/tileLow»       «» «/tileLow»       «» «/tileLow»       «» «/tileLow»       
+ 8│                                      «faint»no hace falta tanto
+ 9│  «muted»proyecto-de-nombre-largo · feat/una-rama-que-no-cabe-en-pantallas-estrechas · 12 sin confir…
+10│
+11│                            «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»Pi«/focusBand»                                    «faint/focusBand»p
+12│                              «faint»Claude Code         no disponible     c
+13│                              «muted»n_ein-tui           «faint»sobre Pi          t
+14│                              «muted»Revisor             «faint»volver a revisar… r
+15│                              «muted»Elegir una sesión   «faint»3 recientes       s
+16│                              «muted»Estado del proyect… «faint»1/3 hechas        e
+17│                              «muted»Encargo y evidencia «faint»vista local       w
+18│
+19│                         «faint»tab vistas · j/k mover · enter abrir · q salir
+20│                                 «faint»n_ein 0.13.0-alpha.5 · preview
+── 16 {"key":"s"}
+10 filas
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»sesiones  «faint»proyecto-de-nombre-largo · feat/una-rama-que-no-cabe-en-pantallas-estrech…
+ 1│
+ 2│  «yellow»// «structure»003  «concrete»SESIONES
+ 3│
+ 4│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»Pi«/focusBand» «concrete/focusBand+»14/12«/focusBand» «concrete/focusBand+»12:30«/focusBand»  «concrete/focusBand»corta«/focusBand» «concrete/focusBand»el«/focusBand» «concrete/focusBand»aviso«/focusBand» «concrete/focusBand»en«/focusBand» «concrete/focusBand»dos«/focusBand» «concrete/focusBand»líneas«/focusBand»  «faint/focusBand»[sesión]«/focusBand»                                      
+ 5│    «muted»tui 14/12 12:29 «concrete»mira esto  «faint»[nein tui]
+ 6│    «muted»Claude 14/12 1… «concrete»/handoff-pi Vuelve a Pi  «faint»[sesión]
+ 7│    «muted»Pi 14/12 12:20  «concrete»sin id  «faint»[sesión]
+ 8│
+ 9│  «faint»tab vistas · j/k mover · f buscar · enter abrir · t en nein tui · p en Pi · q salir
+── 17 {"text":"Cla"}
+── 18 {"key":"up"}
+── 19 {"key":"shift+tab"}
+9 filas
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»configuración  «faint»proyecto-de-nombre-largo · feat/una-rama-que-no-cabe-en-pantallas-es…
+ 2│  «yellow»// «structure»002  «concrete»CONFIGURACIÓN
+ 4│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»principal«/focusBand»       «concrete/focusBand»nein/auto«/focusBand» «concrete/focusBand»·«/focusBand» «concrete/focusBand»medium«/focusBand»  «faint/focusBand»[runtime.json]«/focusBand»                                          
+ 5│    «muted»editar          «concrete»abrir Pi y usar /nein:models  «faint»[Pi]
+ 6│    «muted»canal           «concrete»preview  «faint»[.n-ein-channel]
+ 7│
+ 8│  «faint»tab vistas · j/k mover · g/G extremos · f buscar · enter abrir · q salir
+── 20 {"key":"shift+tab"}
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»estado  «faint»proyecto-de-nombre-largo · feat/una-rama-que-no-cabe-en-pantallas-estrechas…
+ 2│  «yellow»// «structure»001  «concrete»ESTADO
+ 4│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»proyecto«/focusBand»        «concrete/focusBand»/Users/samu/Documents/01_Proyectos/uno/con/una/ruta/que/no/cabe/en/o…«/focusBand»  «faint/focusBand»[cwd]
+ 5│    «muted»rama            «concrete»main  «faint»[Git]
+ 6│    «muted»comprobación    «concrete»sin comprobaciones  «faint»[docs/work/2026-12-23-un-encargo-de-nombre-largo.md]
+── 21 {"key":"s"}
+── 22 {"key":"j"}
+ 4│    «muted»proyecto        «concrete»/Users/samu/Documents/01_Proyectos/uno/con/una/ruta/que/no/cabe/en/o…  «faint»[cwd]
+ 5│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»rama«/focusBand»            «concrete/focusBand»main«/focusBand»  «faint/focusBand»[Git]«/focusBand»                                                                 
+── 23 {"key":"tab"}
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»configuración  «faint»proyecto-de-nombre-largo · feat/una-rama-que-no-cabe-en-pantallas-es…
+ 2│  «yellow»// «structure»002  «concrete»CONFIGURACIÓN
+ 4│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»principal«/focusBand»       «concrete/focusBand»nein/auto«/focusBand» «concrete/focusBand»·«/focusBand» «concrete/focusBand»medium«/focusBand»  «faint/focusBand»[runtime.json]«/focusBand»                                          
+ 5│    «muted»editar          «concrete»abrir Pi y usar /nein:models  «faint»[Pi]
+ 6│    «muted»canal           «concrete»preview  «faint»[.n-ein-channel]
+── 24 {"key":"j"}
+ 4│    «muted»principal       «concrete»nein/auto · medium  «faint»[runtime.json]
+ 5│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»editar«/focusBand»          «concrete/focusBand»abrir«/focusBand» «concrete/focusBand»Pi«/focusBand» «concrete/focusBand»y«/focusBand» «concrete/focusBand»usar«/focusBand» «concrete/focusBand»/nein:models«/focusBand»  «faint/focusBand»[Pi]«/focusBand»                                          
+── 25 {"resize":[38,22]}
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»configuración  «faint»proyecto-de-…
+ 4│    «muted»principal       «concrete»nein/au…  «faint»[runtime.json]
+ 5│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»editar«/focusBand»          «concrete/focusBand»abrir«/focusBand» «concrete/focusBand»Pi«/focusBand» «concrete/focusBand»y«/focusBand» «concrete/focusBand»us…«/focusBand»  «faint/focusBand»[Pi]
+── 26 {"key":"e"}
+── 27 {"key":"G"}
+ 5│    «muted»editar          «concrete»abrir Pi y us…  «faint»[Pi]
+ 6│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»canal«/focusBand»           «concrete/focusBand»preview«/focusBand»  «faint/focusBand»[.n-ein-channel]
+── 28 {"key":"/"}
+11 filas
+ 4│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»principal«/focusBand»       «concrete/focusBand»nein/au…«/focusBand»  «faint/focusBand»[runtime.json]
+ 6│    «muted»canal           «concrete»preview  «faint»[.n-ein-channel]
+ 8│  «muted»buscar:
+ 9│
+10│  «faint»tab vistas · j/k mover · g/G extremos · f buscar · enter abrir · q salir
+── 29 {"found":{"version":"0.14.0-alpha.1","runtimes":{"pi":"1.11.0","claude":"2.1.356","codegraph":"1.7.0","claudeBridge":"0.14.0"},"pending":{"pi":{"version":"1.12.0","kind":"blocked"},"claude":{"version":"2.1.300","kind":"review"},"claudeBridge":{"version":"0.15.0","kind":"review"}},"maintenance":false,"versions":["0.14.0-alpha.1","0.13.0"]}}
+── 30 {"key":"k"}
+9 filas
+ 4│  «faint»sin resultados
+ 5│
+ 6│  «muted»buscar: k
+ 8│  «faint»tab vistas · j/k mover · g/G extremos · f buscar · enter abrir · q salir
+── 31 {"key":"tab"}
+── 32 {"text":"ma"}
+ 6│  «muted»buscar: kma
+── 33 {"wait":80}
+── 34 {"wait":300}
+── 35 {"key":"e"}
+ 6│  «muted»buscar: kmae
+── 36 {"wait":300}
+── 37 {"key":"g"}
+ 6│  «muted»buscar: kmaeg
+── 38 {"key":"tab"}
+── 39 {"key":"shift+tab"}
+── 40 {"key":"1"}
+ 6│  «muted»buscar: kmaeg1
+── 41 {"key":"/"}
+ 6│  «muted»buscar: kmaeg1/
+── 42 {"key":"G"}
+ 6│  «muted»buscar: kmaeg1/G
+── 43 {"resize":[60,12]}
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»configuración  «faint»proyecto-de-nombre-largo · fea…
+── 44 {"wait":80}
+── 45 {"key":"1"}
+ 6│  «muted»buscar: kmaeg1/G1
+── 46 {"key":"j"}
+ 6│  «muted»buscar: kmaeg1/G1j
+── 47 {"key":"g"}
+ 6│  «muted»buscar: kmaeg1/G1jg
+── 48 {"key":"backspace"}
+ 6│  «muted»buscar: kmaeg1/G1j
+── 49 {"key":"j"}
+ 6│  «muted»buscar: kmaeg1/G1jj
+── 50 {"key":"tab"}
+── 51 {"key":"f"}
+ 6│  «muted»buscar: kmaeg1/G1jjf
+── 52 {"key":"G"}
+ 6│  «muted»buscar: kmaeg1/G1jjfG
+── 53 {"text":"pi"}
+ 6│  «muted»buscar: kmaeg1/G1jjfGpi
+── 54 {"key":"/"}
+ 6│  «muted»buscar: kmaeg1/G1jjfGpi/
+── 55 {"key":"up"}
+── 56 {"key":"shift+tab"}
+── 57 {"wait":2500}
+── 58 {"key":"/"}
+ 6│  «muted»buscar: kmaeg1/G1jjfGpi//
+── 59 {"key":"/"}
+ 6│  «muted»buscar: kmaeg1/G1jjfGpi///
+── 60 {"key":"G"}
+ 6│  «muted»buscar: kmaeg1/G1jjfGpi///G

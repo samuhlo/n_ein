@@ -1,0 +1,34 @@
+{"name":"proyecto-ñ","branch":"desconocido","changes":"sin Git","channel":"dev","version":"desconocido","runtimes":{}}
+p Pi · no disponible → 
+c Claude Code ·  → claude
+t n_ein-tui · no disponible → 
+r Revisor · no disponible → 
+s Elegir una sesión · sin sesiones → view:3
+e Estado del proyecto · sin documento → view:1
+w Encargo y evidencia · vista local → work:open
+ESTADO · proyecto · $PROYECTO [cwd] → 
+ESTADO · rama · desconocido [Git] → 
+ESTADO · cambios · desconocido [Git] → 
+ESTADO · objetivo · sin documento [documento de trabajo] → 
+ESTADO · tareas · sin documento [documento de trabajo] → 
+ESTADO · siguiente · sin documento [documento de trabajo] → 
+ESTADO · comprobación · desconocida [documento de trabajo] → 
+ESTADO · índice · sin repositorio git [CodeGraph] → 
+CONFIGURACIÓN · principal · desconocido · desconocido [runtime.json] → 
+CONFIGURACIÓN · mecánico · desconocido · desconocido [runtime.json] → 
+CONFIGURACIÓN · ordinario · desconocido · desconocido [runtime.json] → 
+CONFIGURACIÓN · riesgo · desconocido · desconocido [runtime.json] → 
+CONFIGURACIÓN · abierto · desconocido · desconocido [runtime.json] → 
+CONFIGURACIÓN · claude · modelo de Claude Code · esfuerzo por defecto [Claude Code] → 
+CONFIGURACIÓN · editar · abrir Pi y usar /nein:models [Pi] → 
+CONFIGURACIÓN · conversación · español · enter cambia [por defecto] → cycle:chat
+CONFIGURACIÓN · artefactos · el del proyecto · enter cambia [por defecto] → cycle:artifacts
+CONFIGURACIÓN · canal · dev [.n-ein-channel] → 
+SESIONES · recientes · sin sesiones [sesiones] → 
+SISTEMA · paquete · desconocido [install.json] → 
+SISTEMA · Pi · desconocido [runtime Pi de n_ein] → 
+SISTEMA · Claude · 2.1.331 (Claude Code) [su Claude] → 
+SISTEMA · CodeGraph · desconocido [runtime CodeGraph de n_ein] → 
+SISTEMA · puente · desconocido [runtime.json] → 
+SISTEMA · doctor · sin instalación [n-ein-install] → 
+SISTEMA · actualizaciones · desconocido [sin remoto] → 

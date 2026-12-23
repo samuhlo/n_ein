@@ -5,5 +5,5 @@
 // =============================================================================
 import { agent } from "./runtime.ts";
 
-if (!agent) throw new Error("Pi no está instalado");
+if (!agent) throw new Error("Pi no está instalado | fix: nein-setup");
 export const kit: typeof import("@earendil-works/pi-tui") = await import(Bun.resolveSync("@earendil-works/pi-tui", agent));

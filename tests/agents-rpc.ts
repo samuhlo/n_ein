@@ -12,7 +12,7 @@ writeFileSync(
 );
 const start = Date.now();
 const worker = startWorker({
-  host: resolve("dist/n-ein"),
+  host: resolve("bin/n-ein"),
   cwd: root,
   binary: process.execPath,
   args: [fixture],
@@ -27,7 +27,7 @@ assert.equal(result.text, "listo\u2028bien");
 assert.equal(result.tokens, 13);
 const command = join(root, "ticks");
 const writer = startWorker({
-  host: resolve("dist/n-ein"),
+  host: resolve("bin/n-ein"),
   cwd: root,
   binary: "/bin/sh",
   args: ["-c", `while :; do echo x >> '${command}'; sleep 0.02; done`],
@@ -46,7 +46,7 @@ console.log("workers RPC: OK");
 const { spawn, execFileSync } = await import("node:child_process");
 const nestedTicks = join(root, "nested");
 const owner = spawn(
-  resolve("dist/n-ein"),
+  resolve("bin/n-ein"),
   [
     "--worker-host",
     "--project",
@@ -57,7 +57,7 @@ const owner = spawn(
     `trap '' TERM; while :; do echo x >> '${nestedTicks}'; sleep 0.03; done`,
   ],
   {
-    env: { ...process.env, N_EIN_WORKER_HOST: resolve("dist/n-ein") },
+    env: { ...process.env, N_EIN_WORKER_HOST: resolve("bin/n-ein") },
     stdio: ["pipe", "ignore", "pipe"],
   },
 );
@@ -68,12 +68,12 @@ await new Promise((r) => setTimeout(r, 650));
 const nestedBefore = readFileSync(nestedTicks, "utf8");
 await new Promise((r) => setTimeout(r, 120));
 assert.equal(readFileSync(nestedTicks, "utf8"), nestedBefore);
-execFileSync(resolve("dist/n-ein"), ["--worker-probe", "--project", root]);
+execFileSync(resolve("bin/n-ein"), ["--worker-probe", "--project", root]);
 console.log("owned bash descendants: OK");
 // Pi real, sin modelo: RPC y la herramienta bash del host cierran ordenadamente.
 const realTicks = join(root, "pi-ticks");
 const real = spawn(
-  resolve("dist/n-ein"),
+  resolve("bin/n-ein"),
   [
     "--worker-host",
     "--project",
@@ -93,7 +93,7 @@ const real = spawn(
   {
     env: {
       ...process.env,
-      N_EIN_WORKER_HOST: resolve("dist/n-ein"),
+      N_EIN_WORKER_HOST: resolve("bin/n-ein"),
       PI_CODING_AGENT_DIR: join(root, "home"),
       PI_SKIP_VERSION_CHECK: "1",
     },
@@ -133,7 +133,7 @@ await new Promise((r) => setTimeout(r, 150));
 const realBefore = readFileSafe(realTicks);
 await new Promise((r) => setTimeout(r, 120));
 assert.equal(readFileSafe(realTicks), realBefore);
-execFileSync(resolve("dist/n-ein"), ["--worker-probe", "--project", root]);
+execFileSync(resolve("bin/n-ein"), ["--worker-probe", "--project", root]);
 console.log(`Pi ${piVersion} RPC lifecycle: OK`);
 function readFileSafe(path: string) {
   try {
@@ -147,7 +147,7 @@ function readFileSafe(path: string) {
 const killedTicks = join(root, "killed"),
   pidFile = join(root, "pid");
 const killed = spawn(
-  resolve("dist/n-ein"),
+  resolve("bin/n-ein"),
   [
     "--worker-host",
     "--project",
@@ -160,7 +160,7 @@ const killed = spawn(
   {
     env: {
       ...process.env,
-      N_EIN_WORKER_HOST: resolve("dist/n-ein"),
+      N_EIN_WORKER_HOST: resolve("bin/n-ein"),
       N_EIN_TEST_PID: pidFile,
     },
     stdio: ["pipe", "ignore", "ignore"],
@@ -175,7 +175,7 @@ const killedBefore = readFileSafe(killedTicks);
 assert.ok(killedBefore);
 await new Promise((r) => setTimeout(r, 120));
 assert.equal(readFileSafe(killedTicks), killedBefore);
-execFileSync(resolve("dist/n-ein"), ["--worker-probe", "--project", root]);
+execFileSync(resolve("bin/n-ein"), ["--worker-probe", "--project", root]);
 console.log("abrupt worker death: OK");
 // Un fallo de persistencia no se convierte en éxito por una respuesta tardía.
 const faulty = join(root, "faulty.cjs");
@@ -184,7 +184,7 @@ writeFileSync(
   `let b='';process.stdin.on('data',x=>{b+=x;let i;while((i=b.indexOf('\\n'))>=0){const c=JSON.parse(b.slice(0,i));b=b.slice(i+1);process.stdout.write(JSON.stringify({type:'response',id:c.id,success:true,data:{disposition:'started'}})+'\\n');if(c.type==='prompt')process.stdout.write([{type:'tool_execution_start',toolName:'write',toolCallId:'x'},{type:'message_end',message:{role:'assistant',stopReason:'stop',content:[{type:'text',text:'done'}]}},{type:'agent_settled'}].map(x=>JSON.stringify(x)).join('\\n')+'\\n')}});`,
 );
 const failed = startWorker({
-  host: resolve("dist/n-ein"),
+  host: resolve("bin/n-ein"),
   cwd: root,
   binary: process.execPath,
   args: [faulty],
@@ -203,7 +203,7 @@ writeFileSync(
   `let b='';process.stdin.on('data',x=>{b+=x;let i;while((i=b.indexOf('\\n'))>=0){const c=JSON.parse(b.slice(0,i));b=b.slice(i+1);process.stdout.write(JSON.stringify({type:'response',id:c.id,success:true,data:{disposition:'started'}})+'\\n');if(c.type==='prompt')process.stdout.write('{"type":"agent_settled"}\\n')}});`,
 );
 const quietResult = await startWorker({
-  host: resolve("dist/n-ein"),
+  host: resolve("bin/n-ein"),
   cwd: root,
   binary: process.execPath,
   args: [quiet],

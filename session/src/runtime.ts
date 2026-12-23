@@ -14,9 +14,9 @@ function modulesDir(): string {
   if (process.env.N_EIN_PI_MODULES) return process.env.N_EIN_PI_MODULES;
   const version: string = JSON.parse(readFileSync(join(packageRoot, "runtime.json"), "utf8")).pi.version;
   const managed = join(process.env.N_EIN_HOME || join(homedir(), ".n_ein"), "runtimes/pi", version);
+  const { N_EIN_PI_BIN } = process.env, bin = N_EIN_PI_BIN ? dirname(N_EIN_PI_BIN) : join(managed, "bin");
   // bin/pi es un enlace a global/node_modules/.bin: se sube desde donde está el enlace, no desde su destino.
-  const root = process.env.N_EIN_PI_BIN ? dirname(realpathSync(dirname(process.env.N_EIN_PI_BIN))) : managed;
-  return join(root, "global/node_modules");
+  return join(existsSync(bin) ? dirname(realpathSync(bin)) : managed, "global/node_modules");
 }
 
 export const modules = modulesDir();

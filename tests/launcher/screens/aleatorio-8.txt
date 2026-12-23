@@ -1,0 +1,16 @@
+── 1 {"resize":[80,18]}
+10 filas
+ 0│  n_ein   sesiones  proyecto-de-nombre-largo · feat/una-rama-que-no-cabe-en…
+ 1│
+ 2│  // 003  SESIONES
+ 3│
+ 4│  ▸ Pi 14/12 12:30  corta el aviso en dos líneas  [sesión]
+ 5│    tui 14/12 12:29 mira esto  [nein tui]
+ 6│    Claude 14/12 1… /handoff-pi Vuelve a Pi  [sesión]
+ 7│    Pi 14/12 12:20  sin id  [sesión]
+ 8│
+ 9│  tab vistas · j/k mover · f buscar · enter abrir · t en nein tui · p en Pi · q salir
+── 2 {"key":"up"}
+── 3 {"text":"pi"}
+→ "abre resume-pi:uno"
+sale

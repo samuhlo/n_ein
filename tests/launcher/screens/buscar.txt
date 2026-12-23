@@ -1,0 +1,85 @@
+── 1 {"resize":[100,30]}
+10 filas
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»sesiones  «faint»proyecto-de-nombre-largo · feat/una-rama-que-no-cabe-en-pantallas-estrech…
+ 1│
+ 2│  «yellow»// «structure»003  «concrete»SESIONES
+ 3│
+ 4│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»Pi«/focusBand» «concrete/focusBand+»14/12«/focusBand» «concrete/focusBand+»12:30«/focusBand»  «concrete/focusBand»corta«/focusBand» «concrete/focusBand»el«/focusBand» «concrete/focusBand»aviso«/focusBand» «concrete/focusBand»en«/focusBand» «concrete/focusBand»dos«/focusBand» «concrete/focusBand»líneas«/focusBand»  «faint/focusBand»[sesión]«/focusBand»                                      
+ 5│    «muted»tui 14/12 12:29 «concrete»mira esto  «faint»[nein tui]
+ 6│    «muted»Claude 14/12 1… «concrete»/handoff-pi Vuelve a Pi  «faint»[sesión]
+ 7│    «muted»Pi 14/12 12:20  «concrete»sin id  «faint»[sesión]
+ 8│
+ 9│  «faint»tab vistas · j/k mover · f buscar · enter abrir · t en nein tui · p en Pi · q salir
+── 2 {"key":"f"}
+12 filas
+ 9│  «muted»buscar:
+10│
+11│  «faint»tab vistas · j/k mover · f buscar · enter abrir · t en nein tui · p en Pi · q salir
+── 3 {"text":"CLA"}
+9 filas
+ 4│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»Claude«/focusBand» «concrete/focusBand+»14/12«/focusBand» «concrete/focusBand+»1…«/focusBand» «concrete/focusBand»/handoff-pi«/focusBand» «concrete/focusBand»Vuelve«/focusBand» «concrete/focusBand»a«/focusBand» «concrete/focusBand»Pi«/focusBand»  «faint/focusBand»[sesión]«/focusBand»                                           
+ 5│
+ 6│  «muted»buscar: CLA
+ 7│
+ 8│  «faint»tab vistas · j/k mover · g/G extremos · f buscar · enter abrir · q salir
+── 4 {"key":"backspace"}
+ 6│  «muted»buscar: CL
+── 5 {"key":"enter"}
+ 6│  «muted»filtro: CL
+── 6 {"key":"j"}
+── 7 {"key":"/"}
+12 filas
+ 4│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»Pi«/focusBand» «concrete/focusBand+»14/12«/focusBand» «concrete/focusBand+»12:30«/focusBand»  «concrete/focusBand»corta«/focusBand» «concrete/focusBand»el«/focusBand» «concrete/focusBand»aviso«/focusBand» «concrete/focusBand»en«/focusBand» «concrete/focusBand»dos«/focusBand» «concrete/focusBand»líneas«/focusBand»  «faint/focusBand»[sesión]«/focusBand»                                      
+ 5│    «muted»tui 14/12 12:29 «concrete»mira esto  «faint»[nein tui]
+ 6│    «muted»Claude 14/12 1… «concrete»/handoff-pi Vuelve a Pi  «faint»[sesión]
+ 7│    «muted»Pi 14/12 12:20  «concrete»sin id  «faint»[sesión]
+ 8│
+ 9│  «muted»buscar:
+10│
+11│  «faint»tab vistas · j/k mover · f buscar · enter abrir · t en nein tui · p en Pi · q salir
+── 8 {"text":"zzz"}
+9 filas
+ 4│  «faint»sin resultados
+ 5│
+ 6│  «muted»buscar: zzz
+ 7│
+ 8│  «faint»tab vistas · j/k mover · g/G extremos · f buscar · enter abrir · q salir
+── 9 {"resize":[200,50]}
+── 10 {"resize":[120,34]}
+── 11 {"resize":[80,24]}
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»sesiones  «faint»proyecto-de-nombre-largo · feat/una-rama-que-no-cabe-en…
+── 12 {"resize":[60,21]}
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»sesiones  «faint»proyecto-de-nombre-largo · feat/una…
+── 13 {"resize":[36,30]}
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»sesiones  «faint»proyecto-de-nombr…
+── 14 {"resize":[100,30]}
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»sesiones  «faint»proyecto-de-nombre-largo · feat/una-rama-que-no-cabe-en-pantallas-estrech…
+── 15 {"key":"esc"}
+10 filas
+ 4│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»Pi«/focusBand» «concrete/focusBand+»14/12«/focusBand» «concrete/focusBand+»12:30«/focusBand»  «concrete/focusBand»corta«/focusBand» «concrete/focusBand»el«/focusBand» «concrete/focusBand»aviso«/focusBand» «concrete/focusBand»en«/focusBand» «concrete/focusBand»dos«/focusBand» «concrete/focusBand»líneas«/focusBand»  «faint/focusBand»[sesión]«/focusBand»                                      
+ 5│    «muted»tui 14/12 12:29 «concrete»mira esto  «faint»[nein tui]
+ 6│    «muted»Claude 14/12 1… «concrete»/handoff-pi Vuelve a Pi  «faint»[sesión]
+ 7│    «muted»Pi 14/12 12:20  «concrete»sin id  «faint»[sesión]
+ 8│
+ 9│  «faint»tab vistas · j/k mover · f buscar · enter abrir · t en nein tui · p en Pi · q salir
+── 16 {"key":"f"}
+12 filas
+ 9│  «muted»buscar:
+10│
+11│  «faint»tab vistas · j/k mover · f buscar · enter abrir · t en nein tui · p en Pi · q salir
+── 17 {"text":"pi"}
+11 filas
+ 5│    «muted»Claude 14/12 1… «concrete»/handoff-pi Vuelve a Pi  «faint»[sesión]
+ 6│    «muted»Pi 14/12 12:20  «concrete»sin id  «faint»[sesión]
+ 7│
+ 8│  «muted»buscar: pi
+ 9│
+10│  «faint»tab vistas · j/k mover · f buscar · enter abrir · t en nein tui · p en Pi · q salir
+── 18 {"key":"enter"}
+ 8│  «muted»filtro: pi
+── 19 {"key":"j"}
+ 4│    «muted»Pi 14/12 12:30  «concrete»corta el aviso en dos líneas  «faint»[sesión]
+ 5│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»Claude«/focusBand» «concrete/focusBand+»14/12«/focusBand» «concrete/focusBand+»1…«/focusBand» «concrete/focusBand»/handoff-pi«/focusBand» «concrete/focusBand»Vuelve«/focusBand» «concrete/focusBand»a«/focusBand» «concrete/focusBand»Pi«/focusBand»  «faint/focusBand»[sesión]«/focusBand»                                           
+── 20 {"key":"enter"}
+→ "abre resume-claude:tres"
+sale

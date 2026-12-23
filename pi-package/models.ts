@@ -19,7 +19,7 @@ export type Slot = "principal" | JobClass;
 export type ModelChoice = { model: string; thinking: string };
 // Claude usa el modelo de Claude Code; n_ein solo guarda su esfuerzo, y sin ajuste decide Claude Code.
 export type Profiles = Record<string, Record<string, ModelChoice>>;
-type Settings = { schema: 1; agents: Record<string, ModelChoice>; claude?: { effort: string }; profile?: string; profiles?: Profiles };
+export type Settings = { schema: 1; agents: Record<string, ModelChoice>; claude?: { effort: string }; profile?: string; profiles?: Profiles };
 export type EffectiveModels = {
   version: string;
   principal: ModelChoice;
@@ -75,7 +75,12 @@ export function modelsPath(packageRoot: string, requestedChannel?: string): stri
   return process.env.N_EIN_MODELS_FILE || join(channelDir(packageRoot, requestedChannel), "models.json");
 }
 
-function readSettings(path: string): Settings {
+/** Qué falla en models.json sin decir dónde está: su ruta no cabe en una línea. */
+export const settingsProblem = (error: unknown): string =>
+  (error instanceof Error ? error.message : String(error)).replace(/^(models\.json inválido): .*?(?: \(([^()]+)\))?$/, (_, what: string, where?: string) => (where ? `${what}: ${where}` : what));
+
+/** Lo que el usuario fijó en ese fichero. Sin él no hay ajustes; si no se entiende, falla. */
+export function readSettings(path: string): Settings {
   if (!existsSync(path)) return { schema: 1, agents: {} };
   let value: unknown;
   try { value = JSON.parse(readFileSync(path, "utf8")); } catch { /* sin objeto que leer, se rechaza abajo */ }

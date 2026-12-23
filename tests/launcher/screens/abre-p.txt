@@ -1,0 +1,26 @@
+── 1 {"resize":[100,30]}
+21 filas
+ 0│
+ 1│                            «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       
+ 2│                            «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»   «concrete/tileHigh»▀«/tileHigh»   «» «/tileHigh»       
+ 3│                            «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «» «/tileHigh»       «» «/tileHigh» «concrete/tileHigh»▄▀▀▀▄«/tileHigh» «» «/tileHigh»  «concrete/tileHigh»▀█«/tileHigh»   «» «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» 
+ 4│                            «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «» «/tileLow»       «» «/tileLow» «concrete/tileLow»█▀▀▀▀«/tileLow» «» «/tileLow»   «concrete/tileLow»█«/tileLow»   «» «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» 
+ 5│                            «/tileLow» «concrete/tileLow»▀«/tileLow»   «concrete/tileLow»▀«/tileLow» «» «/tileLow» «yellow/tileLow»▀▀▀▀▀«/tileLow» «» «/tileLow»  «concrete/tileLow»▀▀▀«/tileLow»  «» «/tileLow»  «concrete/tileLow»▀▀▀«/tileLow»  «» «/tileLow» «concrete/tileLow»▀«/tileLow»   «concrete/tileLow»▀«/tileLow» 
+ 6│                            «/tileLow»       «» «/tileLow»       «» «/tileLow»       «» «/tileLow»       «» «/tileLow»       
+ 7│
+ 8│                                      «faint»no hace falta tanto
+ 9│  «muted»proyecto-de-nombre-largo · feat/una-rama-que-no-cabe-en-pantallas-estrechas · 12 sin confir…
+10│
+11│                            «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»Pi«/focusBand»                                    «faint/focusBand»p
+12│                              «faint»Claude Code         no disponible     c
+13│                              «muted»n_ein-tui           «faint»sobre Pi          t
+14│                              «muted»Revisor             «faint»volver a revisar… r
+15│                              «muted»Elegir una sesión   «faint»3 recientes       s
+16│                              «muted»Estado del proyect… «faint»1/3 hechas        e
+17│                              «muted»Encargo y evidencia «faint»vista local       w
+18│
+19│                         «faint»tab vistas · j/k mover · enter abrir · q salir
+20│                                 «faint»n_ein 0.13.0-alpha.5 · preview
+── 2 {"key":"p"}
+→ "abre pi"
+sale

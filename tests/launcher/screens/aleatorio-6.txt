@@ -1,0 +1,162 @@
+── 1 {"resize":[38,24]}
+20 filas
+ 0│
+ 1│
+ 2│
+ 3│
+ 4│
+ 5│
+ 6│
+ 7│
+ 8│
+ 9│
+10│
+11│
+12│
+13│
+14│
+15│
+16│
+17│
+18│
+19│«faint»tab vistas · j/k mover · enter abrir · q salir
+── 2 {"key":"1"}
+21 filas
+ 1│«/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       
+ 2│«/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»   «concrete/tileHigh»▀«/tileHigh»   «» «/tileHigh»       
+ 3│«/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «» «/tileHigh»       «» «/tileHigh» «concrete/tileHigh»▄▀▀▀▄«/tileHigh» «» «/tileHigh»  «concrete/tileHigh»▀█«/tileHigh»   «» «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» 
+ 4│«/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «» «/tileLow»       «» «/tileLow» «concrete/tileLow»█▀▀▀▀«/tileLow» «» «/tileLow»   «concrete/tileLow»█«/tileLow»   «» «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» 
+ 5│«/tileLow» «concrete/tileLow»▀«/tileLow»   «concrete/tileLow»▀«/tileLow» «» «/tileLow» «yellow/tileLow»▀▀▀▀▀«/tileLow» «» «/tileLow»  «concrete/tileLow»▀▀▀«/tileLow»  «» «/tileLow»  «concrete/tileLow»▀▀▀«/tileLow»  «» «/tileLow» «concrete/tileLow»▀«/tileLow»   «concrete/tileLow»▀«/tileLow» 
+ 6│«/tileLow»       «» «/tileLow»       «» «/tileLow»       «» «/tileLow»       «» «/tileLow»       
+ 8│          «faint»no hace falta tanto
+ 9│  «muted»proyecto-de-nombre-largo · feat/una…
+11│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»Pi«/focusBand»                                    «faint/focusBand»p
+12│    «faint»Claude Code         no disponible     c
+13│    «muted»n_ein-tui           «faint»sobre Pi          t
+14│    «muted»Revisor             «faint»volver a revisar… r
+15│    «muted»Elegir una sesión   «faint»3 recientes       s
+16│    «muted»Estado del proyect… «faint»1/3 hechas        e
+17│    «muted»Encargo y evidencia «faint»vista local       w
+20│     «faint»n_ein 0.13.0-alpha.5 · preview
+── 3 {"key":"shift+tab"}
+14 filas
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»sistema  «faint»proyecto-de-nombre…
+ 1│
+ 2│  «yellow»// «structure»004  «concrete»SISTEMA
+ 3│
+ 4│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»paquete«/focusBand»         «concrete/focusBand»0.13.0-…«/focusBand»  «faint/focusBand»[install.json]
+ 5│    «muted»Pi              «concrete»1.10.0  «faint»[runtime Pi de n_ein]
+ 6│    «muted»Claude          «concrete»2.1.356  «faint»[claude del sistema]
+ 7│    «muted»CodeGraph       «concrete»descono…  «faint»[runtime CodeGraph de n_ein]
+ 8│    «muted»puente          «concrete»0.13.4  «faint»[runtime.json]
+ 9│    «muted»doctor          «concrete»integri…  «faint»[n-ein-install]
+10│    «muted»actualizaciones «concrete»enter c…  «faint»[releases preview]
+11│    «muted»versión anteri… «concrete»0.12.0 · …  «faint»[backup]
+12│
+13│  «faint»tab vistas · j/k mover · g/G extremos · f buscar · enter abrir · q salir
+── 4 {"key":"backspace"}
+── 5 {"text":"ma"}
+── 6 {"key":"f"}
+16 filas
+13│  «muted»buscar:
+14│
+15│  «faint»tab vistas · j/k mover · g/G extremos · f buscar · enter abrir · q salir
+── 7 {"key":"1"}
+13 filas
+ 7│    «muted»puente          «concrete»0.13.4  «faint»[runtime.json]
+ 8│    «muted»versión anteri… «concrete»0.12.0 · …  «faint»[backup]
+ 9│
+10│  «muted»buscar: 1
+11│
+12│  «faint»tab vistas · j/k mover · g/G extremos · f buscar · enter abrir · q salir
+── 8 {"key":"e"}
+9 filas
+ 4│  «faint»sin resultados
+ 5│
+ 6│  «muted»buscar: 1e
+ 7│
+ 8│  «faint»tab vistas · j/k mover · g/G extremos · f buscar · enter abrir · q salir
+── 9 {"key":"tab"}
+── 10 {"key":"j"}
+ 6│  «muted»buscar: 1ej
+── 11 {"key":"1"}
+ 6│  «muted»buscar: 1ej1
+── 12 {"key":"f"}
+ 6│  «muted»buscar: 1ej1f
+── 13 {"key":"tab"}
+── 14 {"wait":80}
+── 15 {"resize":[38,22]}
+── 16 {"key":"f"}
+ 6│  «muted»buscar: 1ej1ff
+── 17 {"resize":[100,22]}
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»sistema  «faint»proyecto-de-nombre-largo · feat/una-rama-que-no-cabe-en-pantallas-estrecha…
+── 18 {"wait":2500}
+── 19 {"wait":2500}
+── 20 {"key":"shift+tab"}
+── 21 {"key":"tab"}
+── 22 {"key":"down"}
+── 23 {"wait":80}
+── 24 {"key":"j"}
+ 6│  «muted»buscar: 1ej1ffj
+── 25 {"key":"shift+tab"}
+── 26 {"key":"k"}
+ 6│  «muted»buscar: 1ej1ffjk
+── 27 {"key":"g"}
+ 6│  «muted»buscar: 1ej1ffjkg
+── 28 {"key":"G"}
+ 6│  «muted»buscar: 1ej1ffjkgG
+── 29 {"key":"f"}
+ 6│  «muted»buscar: 1ej1ffjkgGf
+── 30 {"key":"/"}
+ 6│  «muted»buscar: 1ej1ffjkgGf/
+── 31 {"key":"/"}
+ 6│  «muted»buscar: 1ej1ffjkgGf//
+── 32 {"found":{"version":"0.13.0-alpha.6","runtimes":{"pi":"1.11.0"},"pending":{},"maintenance":true,"versions":["0.13.0-alpha.6"]}}
+── 33 {"key":"backspace"}
+ 6│  «muted»buscar: 1ej1ffjkgGf/
+── 34 {"key":"j"}
+ 6│  «muted»buscar: 1ej1ffjkgGf/j
+── 35 {"key":"j"}
+ 6│  «muted»buscar: 1ej1ffjkgGf/jj
+── 36 {"text":"ma"}
+ 6│  «muted»buscar: 1ej1ffjkgGf/jjma
+── 37 {"key":"k"}
+ 6│  «muted»buscar: 1ej1ffjkgGf/jjmak
+── 38 {"key":"up"}
+── 39 {"key":"down"}
+── 40 {"resize":[80,22]}
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»sistema  «faint»proyecto-de-nombre-largo · feat/una-rama-que-no-cabe-en-…
+── 41 {"key":"down"}
+── 42 {"key":"up"}
+── 43 {"key":"tab"}
+── 44 {"resize":[60,12]}
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»sistema  «faint»proyecto-de-nombre-largo · feat/una-…
+── 45 {"key":"/"}
+ 6│  «muted»buscar: 1ej1ffjkgGf/jjmak/
+── 46 {"key":"up"}
+── 47 {"key":"g"}
+ 6│  «muted»buscar: 1ej1ffjkgGf/jjmak/g
+── 48 {"key":"backspace"}
+ 6│  «muted»buscar: 1ej1ffjkgGf/jjmak/
+── 49 {"key":"k"}
+ 6│  «muted»buscar: 1ej1ffjkgGf/jjmak/k
+── 50 {"key":"e"}
+ 6│  «muted»buscar: 1ej1ffjkgGf/jjmak/ke
+── 51 {"key":"s"}
+ 6│  «muted»buscar: 1ej1ffjkgGf/jjmak/kes
+── 52 {"key":"shift+tab"}
+── 53 {"text":"Cla"}
+ 6│  «muted»buscar: 1ej1ffjkgGf/jjmak/kesCla
+── 54 {"key":"e"}
+ 6│  «muted»buscar: 1ej1ffjkgGf/jjmak/kesClae
+── 55 {"key":"e"}
+ 6│  «muted»buscar: 1ej1ffjkgGf/jjmak/kesClaee
+── 56 {"key":"s"}
+ 6│  «muted»buscar: 1ej1ffjkgGf/jjmak/kesClaees
+── 57 {"key":"g"}
+ 6│  «muted»buscar: 1ej1ffjkgGf/jjmak/kesClaeesg
+── 58 {"resize":[60,22]}
+── 59 {"key":"j"}
+ 6│  «muted»buscar: 1ej1ffjkgGf/jjmak/kesClaeesgj
+── 60 {"key":"s"}
+ 6│  «muted»buscar: 1ej1ffjkgGf/jjmak/kesClaeesgjs

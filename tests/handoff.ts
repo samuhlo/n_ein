@@ -151,7 +151,7 @@ try {
   const [,teamFile]=readFileSync(signal,"utf8").trim().split("\n");
   const teamNote=readFileSync(teamFile,"utf8");
   assert.ok(teamNote.includes(task.cwd));assert.ok(teamNote.includes(task.branch));assert.match(teamNote,/partial.ts/);
-  const live=spawn(resolve("dist/n-ein"),["--worker-host","--project",task.cwd,"--","/bin/sh","-c","sleep 30"],{stdio:["pipe","ignore","ignore"]});
+  const live=spawn(resolve("bin/n-ein"),["--worker-host","--project",task.cwd,"--","/bin/sh","-c","sleep 30"],{stdio:["pipe","ignore","ignore"]});
   const closed=new Promise<void>(r=>live.once("close",()=>r()));
   await new Promise(r=>setTimeout(r,100));writeFileSync(signal,"");
   try{await assert.rejects(command.handler("claude",ctx),/exit unconfirmed/);assert.equal(readFileSync(signal,"utf8"),"");}

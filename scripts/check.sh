@@ -32,7 +32,7 @@ export GOMODCACHE="$HOME/.n_ein/dev/go-cache/mod"
 export GOCACHE="$HOME/.n_ein/dev/go-cache/build"
 export GOPATH="$HOME/.n_ein/dev/go-cache/path"
 
-bash -n bin/nein bin/nein-setup bin/n-ein-codegraph tests/codegraph-index.sh bin/n-ein-dev bin/n-ein-claude-dev bin/n-ein-claude-bridge bin/n-ein-prepare-pi bin/n-ein-previewer scripts/check.sh scripts/smoke-package.sh scripts/build-preview.sh scripts/hotfix-preview.sh scripts/verify-hotfix-branch.sh
+bash -n bin/nein bin/nein-setup bin/n-ein bin/n-ein-codegraph tests/codegraph-index.sh bin/n-ein-dev bin/n-ein-claude-dev bin/n-ein-claude-bridge bin/n-ein-prepare-pi bin/n-ein-previewer scripts/check.sh scripts/smoke-package.sh scripts/compile-launcher.sh scripts/build-preview.sh scripts/hotfix-preview.sh scripts/verify-hotfix-branch.sh
 tests/launcher.sh
 tests/handoff-launcher.sh
 tests/reverse-launcher.sh
@@ -79,6 +79,10 @@ bun run tests/session/keys.ts
 bun run tests/session/demo.ts
 bun run tests/session/turn.ts
 bun run tests/session/launcher.ts
+bun run tests/launcher/state.ts
+bun run tests/launcher/screens.ts
+bun run tests/launcher/open.ts
+bun run tests/launcher/worker.ts
 bun run tests/previewer-usage.ts
 bun run tests/previewer-store.ts
 bun run tests/previewer-engine.ts
@@ -100,7 +104,6 @@ bun evals/previewer/security/validate.ts
   GOTOOLCHAIN=local "$go_bin" test -count=1 ./...
   GOTOOLCHAIN=local "$go_bin" vet ./...
   mkdir -p ../dist
-  GOTOOLCHAIN=local "$go_bin" build -o ../dist/n-ein ./cmd/n-ein
   GOTOOLCHAIN=local "$go_bin" build -o ../dist/n-ein-install ./cmd/n-ein-install
 )
 
@@ -130,6 +133,7 @@ if command -v claude >/dev/null 2>&1; then
 else
   printf '[PEND] :: CLAUDE_TEST :: native plugin tests skipped; host unavailable\n'
 fi
+scripts/compile-launcher.sh
 scripts/smoke-package.sh
 
 printf 'checks locales: OK\n'

@@ -257,6 +257,9 @@ func checkRuntime(root string, output io.Writer) error {
 		return fmt.Errorf("versión de Pi incompatible: esperada %s, observada %s", config.Pi.Version, actual)
 	}
 	say(output, "// 001 RUNTIME · Pi %s · Bun disponible · autenticación no comprobada\n", actual)
+	if err := checkLauncher(root); err != nil {
+		return err
+	}
 	if err := checkCodeGraph(config.CodeGraph.Version, output); err != nil {
 		return err
 	}
@@ -268,6 +271,20 @@ func checkRuntime(root string, output io.Writer) error {
 		return err
 	}
 	checkSession(root, output)
+	return nil
+}
+
+// checkLauncher exige que `nein` abra: compilado depende del Bun exacto, y sin él no hay desde dónde volver atrás.
+func checkLauncher(root string) error {
+	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+	defer cancel()
+	cmd := exec.CommandContext(ctx, filepath.Join(root, "bin", "n-ein"), "--root", root, "--project", root, "--view", "sistema", "--once")
+	var stderr bytes.Buffer
+	cmd.Stderr = &stderr
+	data, err := cmd.Output()
+	if err != nil || !bytes.Contains(data, []byte("SISTEMA")) {
+		return fmt.Errorf("el launcher no abre: %v: %s", err, lastLines(stderr.String(), 3))
+	}
 	return nil
 }
 
