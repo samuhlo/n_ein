@@ -28,6 +28,8 @@ El TODO legible con el modo de actividad y la rama, un documento por encargo, la
 
 ## Entrega actual
 
+`0.13.0-alpha.5` es una versión de mantenimiento subida a mano el 23 de diciembre para tener Claude Opus 5.6 y Sonnet 5.6: Pi 1.11.0, puente de Claude 0.13.4 y Claude Code 2.1.356, sin cambios en el código de n_ein ([notas](releases/0.13.0-alpha.5.md)).
+
 `0.13.0-alpha.4` hace que las sesiones de `nein tui` aparezcan entre los agentes de Herdr, como `n_ein-tui`, y da ese mismo nombre a la entrada de la portada que se llamaba «Sesión propia» ([decisión](01-decisiones.md#nein-tui-aparece-en-los-agentes-de-herdr-y-se-llama-n_ein-tui-22-de-diciembre)). Incluye la ampliación del vocabulario de comentarios de las skills. Publicación verificada (adjuntos, attestation y Pages) en su documento de `docs/work/closed/`.
 
 `0.13.0-alpha.3` arregla dos cosas de `nein tui`: en una pantalla grande la conversación ocupa todo el ancho y el carril crece con ella, y la cuota de las suscripciones se ve siempre, con lo que falta para el reinicio de cada ventana, recordada entre sesiones y también sin carril ([guía](guia.md#modelos-por-encargo)). Publicación verificada (adjuntos, attestation y Pages) en su documento de `docs/work/closed/`.
