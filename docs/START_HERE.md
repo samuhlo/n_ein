@@ -2,7 +2,7 @@
 
 ## Qué es n_ein
 
-Herramienta de programación sobre Pi y Claude: calidad, poca fricción, continuidad y coste total razonable. Conserva launcher, instalador, estilo `// NNN`, voz docente, TODO y relevo. Launcher e instalador en Go; código dentro de Pi en TypeScript.
+Herramienta de programación sobre Pi y Claude: calidad, poca fricción, continuidad y coste total razonable. Conserva launcher, instalador, estilo `// NNN`, voz docente, TODO y relevo. Launcher e instalador en Go y código dentro de Pi en TypeScript, con el paso a TypeScript [decidido por fases](01-decisiones.md#de-go-a-typescript-por-fases-23-de-diciembre).
 
 ## Decisión vigente
 

@@ -336,6 +336,18 @@ Samu pidió «guardar perfiles de modelos para cada cosa. Por ejemplo, uno todo 
 
 Comprobado con Pi real por RPC y proveedores simulados; no se ha observado un corte real de cuota. Detalle en [su encargo](work/closed/2026-12-21-perfiles-modelos.md).
 
+### De Go a TypeScript, por fases (23 de diciembre)
+
+Samu pidió valorar de nuevo pasar todo a TypeScript y usar `bun compile`: es su lenguaje principal y el de los agentes con los que trabaja. Con las [medidas](investigacion/2026-12-21-bun-compile-y-tui-en-typescript.md#medidas-del-23-de-diciembre) delante eligió «Todo a TypeScript, por fases» y «Registrar y empezar». Sustituye a [launcher e instalador en Go](02-diseno.md#frontera-entre-lenguajes) y a la [interfaz de sesión en Go](#interfaz-de-sesión-propia-en-go-con-pi-como-motor-11-de-diciembre) a medida que llega cada fase.
+
+- **El motivo es el lenguaje y la duplicación, no el compilador.** El 59 % del producto estaba en Go, que Samu no usa a diario, y documento de trabajo, actividad, recibos, modelos, idioma y títulos existen dos veces.
+- **Orden:** Bun 1.5, `nein tui`, revisor, launcher e instalador. Cada fase deja un producto completo y se decide con la anterior ya en uso.
+- **`nein tui` corre sin compilar**, con Pi dentro del proceso por su SDK. Compilada llevaría una versión de Pi fija en el binario, y Pi cambia cada semana.
+- **El launcher se compilará con `--no-compile-runtime`**, sobre el Bun que n_ein ya fija.
+- **El instalador va el último**, cuando el compilador deje de ser experimental: es donde un fallo hace más daño.
+- **La versión en Go no se retira hasta que la nueva la iguale** y haya hecho encargos reales. Mientras tanto no recibe funciones nuevas, solo arreglos.
+- **Precio aceptado:** más acoplamiento a Pi (piezas que exporta sin documentar) y un solo proceso, así que un fallo del motor cierra también la interfaz. La sesión guardada se puede retomar. Lo que se importa de Pi pasa por un único módulo, comprobado con tipos contra la versión fijada.
+
 ## Recomendaciones de diseño, revisables
 
 El 7 de octubre Samu autorizó implementar y evaluar el reparto temprano y la investigación acotada con el mismo mecanismo de equipo, tras la [auditoría del piloto](../evals/results/2026-10-07-auditoria-paralelismo.md). La lectura puede delegarse sin preparar un encargo de escritura. Se mide por separado el ahorro de contexto y el avance paralelo, conservando checks e integración. Esto amplía el experimento; no demuestra ahorro ni activa por sí solo la preview personal. El estado de implementación y evaluación vive en WORK.md.

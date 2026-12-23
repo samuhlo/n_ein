@@ -2,12 +2,12 @@
 
 Fechas: 21 y 22 de diciembre de 2026. Preguntas de Samu: con el compilador de TypeScript a código máquina de Bun 1.5, ¿qué tal sería pasar todo n_ein de Go a Bun + TypeScript, con qué ventajas e inconvenientes, y se podría migrar sin problemas? Y después: ¿dejar el launcher en Go y pasar el resto?
 
-Estado: investigación con dos pruebas medidas y un prototipo desechable. No decide nada ni autoriza migrar. La decisión de [launcher e instalador en Go](../02-diseno.md#frontera-entre-lenguajes) y la de la [interfaz de sesión en Go](../01-decisiones.md#interfaz-de-sesión-propia-en-go-con-pi-como-motor-11-de-diciembre) siguen vigentes.
+Estado: investigación con dos pruebas medidas y un prototipo desechable, corregida y ampliada el 23 de diciembre ([medidas](#medidas-del-23-de-diciembre)). Ese día Samu decidió [pasar a TypeScript por fases](../01-decisiones.md#de-go-a-typescript-por-fases-23-de-diciembre); lo que sigue es lo que se sabía antes de decidir.
 
 ## Respuesta corta
 
 - **Migrar todo n_ein ahora: no.** El compilador es experimental, tiene días, y en launcher e instalador no mejora lo que Go ya da.
-- **El 70 % de n_ein ya es TypeScript.** En Go quedan cuatro piezas, y solo en una cambia el resultado al pasarla a TS: la interfaz de sesión (`nein tui`).
+- **El 41 % de n_ein es TypeScript** (corregido el 23 de diciembre: el 70 % que decía aquí contaba `node_modules`). En Go hay cuatro piezas, y solo en una cambia el resultado al pasarla a TS: la interfaz de sesión (`nein tui`).
 - **Esa pieza sí gana en TS, y no por el compilador.** Con el SDK de Pi dentro del proceso y `pi-tui`, una interfaz propia reutiliza los componentes de Pi y las extensiones de n_ein que hoy se repintan en Go porque no cruzan el RPC. El prototipo lo comprobó.
 - **«Pasar a TS» y «usar `bun compile`» son dos decisiones.** Todo el TS de n_ein corre hoy con Bun sin compilar.
 
@@ -44,7 +44,7 @@ Medido en el commit `e3af390`, contando líneas con `wc -l`.
 | Resto de `go/internal` | 1.429 |
 | **Total** | **19.173**, más 12.264 de tests |
 
-- TypeScript: 46.756 líneas en `pi-package` y 3.132 en `previewer`.
+- TypeScript: 10.168 líneas en `pi-package` y 3.132 en `previewer`, contando solo archivos versionados.
 - `pi-package` corre dentro de Pi y no se compilaría: `bun compile` no le aporta nada.
 - Binarios de Go en macOS arm64: `n-ein` 14,7 MB y `n-ein-install` 10,6 MB.
 - Bun ya es dependencia en ejecución: `bin/n-ein-work` y `bin/n-ein-previewer` hacen `exec bun archivo.ts`.
@@ -126,15 +126,35 @@ Referencia de hoy: `pi --mode rpc --no-session` contesta su primer `get_state` e
 
 - **Dos copias de Pi.** El banner muestra `pi 1.0.2` sin compilar y `pi 0.0.0` compilado, en vez de 1.10.0. Apunta a que la extensión resuelve otra copia del paquete que la interfaz: en el `node_modules` de la raíz del checkout había una 1.0.2 de octubre.
 - **Color.** El título `// 001` sale en color verdadero sin compilar y en amarillo de 256 colores compilado, en la misma terminal. El build avisó de que no resolvía `supports-color`; no comprobé que sea la causa.
-- **Extensiones interpretadas.** En un binario sin JIT, lo que el cargador de Pi transpila al vuelo se interpreta. Sin medir con las extensiones completas de n_ein.
+- **Extensiones interpretadas.** En un binario sin JIT, lo que el cargador de Pi transpila al vuelo se interpreta. Con 20 extensiones pinta en 117 ms (23 de diciembre); falta medir un encargo largo.
 
 ### Sin probar
 
-Un modelo real, interrumpir y encolar mensajes, compactación, sesiones guardadas, el resto de extensiones de n_ein, Linux y una sesión por SSH.
+Un modelo real, interrumpir y encolar mensajes, compactación, sesiones guardadas, Linux y una sesión por SSH.
+
+## Medidas del 23 de diciembre
+
+macOS arm64, Bun 1.5.0 en una carpeta temporal y Pi 1.10.0. Tiempo hasta pintar en una pseudo-terminal de 140×42; mediana de 10 ejecuciones en el launcher y de 6 en la interfaz. El launcher es una pantalla mínima con `pi-tui` (título y lista), no el de n_ein.
+
+| Qué | Hasta pintar | Memoria pico | Tamaño |
+|---|---|---|---|
+| Launcher mínimo, `bun archivo.ts` (1.3.14) | 47 ms | 65 MB | sin binario |
+| Launcher mínimo, `bun archivo.ts` (1.5) | 36 ms | 36 MB | sin binario |
+| Launcher mínimo, `bun compile --trim` | 13 ms | 21 MB | 56,8 MB |
+| Launcher mínimo, `bun compile --no-compile-runtime` | 15 ms | 22 MB | 7,2 MB |
+| Prototipo con 20 extensiones, Bun 1.3.14 | 388 ms | 221 MB | sin binario |
+| Prototipo con 20 extensiones, Bun 1.5 | 294 ms | 156 MB | sin binario |
+| Prototipo con 20 extensiones, `--aot-allow-code-from-disk` | 117 ms | 79 MB | 119 MB |
+
+- **`--no-compile-runtime`** escribe solo el programa y lo ejecuta un Bun de la misma versión. n_ein ya instala y fija el suyo, así que el tamaño deja de pesar en el launcher.
+- **Extensiones.** Las 20 que `pi-package/package.json` carga además de `team.ts` cargan sin errores sin compilar y con `--aot-allow-code-from-disk`. Sin esa opción fallan 8.
+- **Arranque de hoy.** `bin/n-ein-dev --mode rpc` contesta en 681 ms en un proyecto temporal, sin preparar CodeGraph; Pi con el paquete de n_ein y sin el lanzador, en 223 ms. Queda más por ganar en el lanzador que en el compilador.
+- **Peso de los runtimes.** `~/.n_ein/runtimes` ocupa 2,1 GB.
+- **Trabajo doble.** Desde el 15 de octubre, 35 de los 112 commits que tocan Go tocan también TypeScript de `pi-package` o `previewer`.
 
 ## Lectura por pieza
 
-Es una recomendación, no una decisión.
+La recomendación del 22 de diciembre, anterior a esas medidas. La decisión posterior incluye también launcher e instalador.
 
 | Pieza | Qué ganaría en TS | Lectura |
 |---|---|---|

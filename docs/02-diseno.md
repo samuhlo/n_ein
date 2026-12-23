@@ -384,7 +384,7 @@ Por qué Go, con datos medidos el 29 de septiembre de 2026:
 
 Coste asumido: dos lenguajes. Samu trabaja a diario en TS/Vue; cuando aparezca algo propio de Go, la voz docente lo explica la primera vez.
 
-Revisado el 21 y 22 de diciembre con Bun 1.5 y su compilador a código máquina: la decisión no cambia para launcher e instalador, y queda abierta para la interfaz de sesión. Medidas y prototipo en la [investigación](investigacion/2026-12-21-bun-compile-y-tui-en-typescript.md).
+Desde el 23 de diciembre el destino es un solo lenguaje, TypeScript con Bun, [por fases](01-decisiones.md#de-go-a-typescript-por-fases-23-de-diciembre). Esta frontera sigue describiendo lo que hay en Go hasta que cada fase lo sustituya. Medidas y prototipo en la [investigación](investigacion/2026-12-21-bun-compile-y-tui-en-typescript.md).
 
 ## Reutilización técnica
 
