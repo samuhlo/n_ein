@@ -1,0 +1,164 @@
+── 1 {"resize":[170,14]}
+14 filas
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                                                                                      «faint»proyecto · preview
+ 1│
+ 2│  «muted»/        «faint»comandos, skills y plantillas                                                                                   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 3│  «muted»@        «faint»un fichero del proyecto                                                                                         «structure»│
+ 4│  «muted»ctrl+t   «faint»ver u ocultar el razonamiento                                                                                   «structure»│  «faint»sin documento de trabajo
+ 5│  «muted»ctrl+o   «faint»desplegar la salida de las herramientas                                                                         «structure»│
+ 6│                                                                                                                           «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
+ 7│                                                                                                                           «structure»│
+ 8│                                                                                                                           «structure»│  «faint»sin cambios
+ 9│  «structure»──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────   │
+10│  «yellow»▸ «faint»cuéntame qué necesitas                                                                                                 «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
+11│                                                                                                                           «structure»│  «faint»↓ 5 más
+12│  «faint»enter envía · ? ayuda · ctrl+c salir
+13│
+título n_ein · proyecto
+cursor [4,10]
+── 2 {"event":{"type":"thinking","block":0,"text":"> cita\n"}}
+ 2│  «structure»▏ «faint»cita                                                                                                                   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 3│                                                                                                                           «structure»│
+ 4│                                                                                                                           «structure»│  «faint»sin documento de trabajo
+ 5│                                                                                                                           «structure»│
+10│  «yellow»▸                                                                                                                        «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
+── 3 {"key":"alt+down"}
+── 4 {"key":"ctrl+f"}
+10│  «yellow»▸ «faint»buscar en la conversación                                                                                              «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
+12│  «faint»enter anterior · ↑↓ recorre · esc cierra
+cursor null
+── 5 {"key":"backspace"}
+── 6 {"key":"["}
+10│  «yellow»▸ «concrete»[«/concrete» «»                                                                                                                     «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
+12│  «faint»sin coincidencias · enter anterior · ↑↓ recorre · esc cierra
+── 7 {"key":"["}
+10│  «yellow»▸ «concrete»[[«/concrete» «»                                                                                                                    «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
+── 8 {"event":{"type":"message","stop":"stop","error":"","blocks":[]}}
+── 9 {"event":{"type":"message","stop":"toolUse","error":"","blocks":[]}}
+── 10 {"event":{"type":"text","block":1,"text":"texto suelto que sigue y sigue hasta que no cabe "}}
+ 4│  «concrete»texto suelto que sigue y sigue hasta que no cabe                                                                         «structure»│  «faint»sin documento de trabajo
+── 11 {"key":"ctrl+down"}
+── 12 {"event":{"type":"message","stop":"error","error":"","blocks":[]}}
+ 6│  «removed»× falló                                                                                                                  «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
+── 13 {"text":"/"}
+10│  «yellow»▸ «concrete»[[/«/concrete» «»                                                                                                                   «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
+── 14 {"event":{"type":"text","block":2,"text":"// 003 Título\n"}}
+ 2│  «concrete»texto suelto que sigue y sigue hasta que no cabe                                                                         «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 4│  «removed»× falló                                                                                                                  «muted»┃  «faint»sin documento de trabajo
+ 5│                                                                                                                           «muted»┃
+ 6│  «yellow+»// 003 Título                                                                                                            «muted»┃  «yellow»// «structure»002  «concrete»CAMBIOS
+ 9│  «structure»───────────────────────────────────────────────────────────────────────────────────────────────────── «faint»↑ rueda o re pág   «structure»│
+── 15 {"text":"/"}
+10│  «yellow»▸ «concrete»[[//«/concrete» «»                                                                                                                  «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
+── 16 {"event":{"type":"question","question":{"id":"p1","method":"confirm","title":"¿Sigo?","options":["una — con nota","dos"],"message":"un mensaje"}}}
+ 2│  «structure»───────────────────────────────────────────────────────────────────────────────────────────────────── «faint»↑ rueda o re pág   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 4│  «yellow»// «structure»001  «concrete»DECISIÓN                                                                                                         «structure»│  «faint»sin documento de trabajo
+ 5│                                                                                                                           «structure»│
+ 6│  «concrete»¿Sigo?                                                                                                                   «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
+ 7│  «concrete»un mensaje                                                                                                               «structure»│
+ 9│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»no«/focusBand»                                                                                                                  «»   «structure»│
+10│    «muted»sí                                                                                                                     «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
+12│  «faint»↑↓ mover · enter elegir · esc cancelar · tab plegar
+título ? n_ein · proyecto
+── 17 {"text":" "}
+── 18 {"event":{"type":"toolStart","id":"t1","name":"nein_ask","args":{"path":"go/cmd/n-ein/ui.go","command":"bun test","pattern":"x"}}}
+── 19 {"event":{"type":"toolStart","id":"t2","name":"edit","args":{"path":"notas.md","command":"bun test","pattern":"x"}}}
+── 20 {"event":{"type":"message","stop":"stop","error":"","blocks":[]}}
+── 21 {"text":"línea ñ"}
+── 22 {"event":{"type":"settled","aborted":false}}
+── 23 {"event":{"type":"text","block":2,"text":"- elemento\n"}}
+── 24 {"wait":80}
+── 25 {"key":"pgdown"}
+── 26 {"key":"right"}
+── 27 {"key":"c"}
+── 28 {"key":"?"}
+── 29 {"key":"]"}
+── 30 {"text":"/"}
+── 31 {"event":{"type":"message","stop":"toolUse","error":"","blocks":[]}}
+── 32 {"event":{"type":"settled","aborted":false}}
+── 33 {"event":{"type":"text","block":1,"text":"Un párrafo con **negrita** y `código`. "}}
+── 34 {"event":{"type":"toolStart","id":"t3","name":"write","args":{"path":"notas.md","command":"bun test","pattern":"x"}}}
+── 35 {"event":{"type":"toolStart","id":"t4","name":"bash","args":{"path":"go/cmd/n-ein/ui.go","command":"bun test","pattern":"x"}}}
+── 36 {"key":"alt+t"}
+── 37 {"key":"left"}
+── 38 {"event":{"type":"toolStart","id":"t5","name":"grep","args":{"path":"go/cmd/n-ein/ui.go","command":"bun test","pattern":"x"}}}
+── 39 {"key":"ctrl+n"}
+── 40 {"key":"ctrl+b"}
+── 41 {"key":"pgdown"}
+── 42 {"wait":80}
+── 43 {"key":"right"}
+── 44 {"event":{"type":"toolEnd","id":"t1","name":"bash","output":"","failed":false,"ran":true}}
+── 45 {"key":"h"}
+── 46 {"event":{"type":"toolStart","id":"t6","name":"nein_ask","args":{"path":"go/cmd/n-ein/ui.go","command":"bun test","pattern":"x"}}}
+── 47 {"event":{"type":"toolStart","id":"t7","name":"edit","args":{"path":"docs/guia.md","command":"bun test","pattern":"x"}}}
+── 48 {"event":{"type":"message","stop":"toolUse","error":"","blocks":[]}}
+── 49 {"event":{"type":"toolStart","id":"t8","name":"read","args":{"path":"README.md","command":"bun test","pattern":"x"}}}
+── 50 {"event":{"type":"toolEnd","id":"t2","name":"bash","output":"","failed":false,"ran":true}}
+── 51 {"event":{"type":"toolEnd","id":"t3","name":"bash","output":"una\ndos","failed":true,"ran":true}}
+── 52 {"wait":80}
+── 53 {"wait":160}
+── 54 {"key":"k"}
+── 55 {"event":{"type":"settled","aborted":false}}
+── 56 {"key":"end"}
+── 57 {"key":"right"}
+── 58 {"text":"s"}
+── 59 {"key":"pgup"}
+ 2│  «yellow»▸ «muted»busca     «concrete»x · go/cmd/n-ein/ui.go                                                                                       «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 3│  «yellow»▸ «muted»pregunta                                                                                                               ┃
+ 4│  «yellow»▸ «muted»edita     «concrete»docs/guia.md                                                                                                 «structure»│  «faint»sin documento de trabajo
+ 6│  «structure»────────────────────────────────────────────────────────────────────────────────────────────────────────────────── «faint»↓ 1   «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
+ 7│                                                                                                                           «structure»│
+ 8│  «yellow»// «structure»001  «concrete»DECISIÓN                                                                                                         «structure»│  «faint»sin cambios
+ 9│                                                                                                                           «structure»│
+10│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»no«/focusBand»                                                                                                                  «»   «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
+── 60 {"event":{"type":"message","stop":"stop","error":"","blocks":[]}}
+── 61 {"key":"right"}
+── 62 {"key":"["}
+── 63 {"event":{"type":"text","block":2,"text":"> cita\n"}}
+ 6│  «structure»────────────────────────────────────────────────────────────────────────────────────────────────────────────────── «faint»↓ 3   «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
+── 64 {"event":{"type":"toolEnd","id":"t4","name":"bash","output":"una\ndos","failed":false,"ran":true}}
+── 65 {"key":"ctrl+n"}
+── 66 {"key":"ctrl+p"}
+── 67 {"event":{"type":"thinking","block":2,"text":"> cita\n"}}
+ 6│  «structure»────────────────────────────────────────────────────────────────────────────────────────────────────────────────── «faint»↓ 4   «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
+── 68 {"wheel":-1,"at":[100,8]}
+ 2│                                                                                                                           «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 3│  «removed»× «muted»escribe   notas.md  «faint»· dos                                                                                              «muted»┃
+ 4│  «added»✓ «muted»ejecuta   bun test  «faint»· 2 líneas                                                                                         «structure»│  «faint»sin documento de trabajo
+ 6│  «structure»────────────────────────────────────────────────────────────────────────────────────────────────────────────────── «faint»↓ 7   «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
+── 69 {"event":{"type":"text","block":2,"text":"texto suelto que sigue y sigue hasta que no cabe "}}
+ 6│  «structure»────────────────────────────────────────────────────────────────────────────────────────────────────────────────── «faint»↓ 8   «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
+── 70 {"event":{"type":"text","block":2,"text":"```\n"}}
+── 71 {"event":{"type":"toolStart","id":"t9","name":"edit","args":{"path":"go/cmd/n-ein/ui_test.go","command":"bun test","pattern":"x"}}}
+ 6│  «structure»───────────────────────────────────────────────────────────────────────────────────────────────────────────────── «faint»↓ 10   «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
+── 72 {"event":{"type":"message","stop":"stop","error":"","blocks":[]}}
+── 73 {"text":"/nuevo"}
+── 74 {"event":{"type":"toolStart","id":"t10","name":"nein_ask","args":{"path":"go/cmd/n-ein/ui_test.go","command":"bun test","pattern":"x"}}}
+ 6│  «structure»───────────────────────────────────────────────────────────────────────────────────────────────────────────────── «faint»↓ 11   «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
+── 75 {"event":{"type":"settled","aborted":false}}
+── 76 {"wait":700}
+── 77 {"key":"?"}
+── 78 {"event":{"type":"text","block":1,"text":"// 003 Título\n"}}
+ 6│  «structure»───────────────────────────────────────────────────────────────────────────────────────────────────────────────── «faint»↓ 13   «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
+── 79 {"key":"]"}
+── 80 {"mouse":"press","at":[66,9]}
+── 81 {"mouse":"release","at":[66,9]}
+── 82 {"key":"ctrl+down"}
+ 2│  «structure»───────────────────────────────────────────────────────────────────────────────────────────────────── «faint»↑ rueda o re pág   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 3│                                                                                                                           «structure»│
+ 4│  «yellow»// «structure»001  «concrete»DECISIÓN                                                                                                         «structure»│  «faint»sin documento de trabajo
+ 6│  «concrete»¿Sigo?                                                                                                                   «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
+ 7│  «concrete»un mensaje                                                                                                               «structure»│
+ 8│                                                                                                                           «structure»│  «faint»sin cambios
+ 9│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»no«/focusBand»                                                                                                                  «»   «structure»│
+10│    «muted»sí                                                                                                                     «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
+── 83 {"key":"j"}
+── 84 {"event":{"type":"question","question":{"id":"p2","method":"confirm","title":"¿Sigo?","options":["una — con nota","dos"],"message":"un mensaje"}}}
+ 4│  «yellow»// «structure»001  «concrete»DECISIÓN  «faint»· 1 de 2                                                                                               «structure»│  «faint»sin documento de trabajo
+── 85 {"event":{"type":"text","block":1,"text":"日本語 "}}
+── 86 {"key":"ctrl+o"}
+── 87 {"event":{"type":"toolEnd","id":"t5","name":"bash","output":"una\ndos","failed":false,"ran":true}}
+── 88 {"event":{"type":"toolStart","id":"t11","name":"read","args":{"path":"docs/guia.md","command":"bun test","pattern":"x"}}}
+── 89 {"mouse":"press","at":[65,20]}
+── 90 {"mouse":"drag","at":[85,3]}
+── 91 {"mouse":"release","at":[65,20]}

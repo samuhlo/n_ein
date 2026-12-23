@@ -1,0 +1,100 @@
+── 1 {"resize":[120,30]}
+30 filas
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»revisor                                                                                    «faint»demo · feat/clip
+ 1│
+ 2│  «yellow»// «structure»000  «concrete»REVISIÓN · feat/clip
+ 3│  «muted»head bbbbbbb · base aaaaaaa · gpt-6.2-sol high · 2 revisiones · 0,40 $ · estimado parcial · «muted→https://example.test/pr/1»PR
+ 4│
+ 5│  «faint»qué cambia   «concrete+»hallazgos 4   «faint»cambios 3
+ 6│
+ 7│  «yellow»// «structure»002  «concrete»HALLAZGOS
+ 8│
+ 9│  «muted»vigentes · 2 · seguridad 1
+10│
+11│«yellow/focusBand»▸«/focusBand» «concrete/focusBand+»01«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»alto«/focusBand» «muted/focusBand»·«/focusBand» «yellow/focusBand+»seguridad«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»fallo«/focusBand» «muted/focusBand»·«/focusBand» «concrete/focusBand»ya«/focusBand» «concrete/focusBand»estaba«/focusBand» «concrete/focusBand»antes«/focusBand» «concrete/focusBand»de«/focusBand» «concrete/focusBand»la«/focusBand» «concrete/focusBand»rama«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»nuevo«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»sonda:«/focusBand» «muted/focusBand»fallo«/focusBand» «muted/focusBand»reproducido«/focusBand»                        
+12│     «concrete+»Corta nombres largos sin avisar de que falta texto, y quien lee no sabe que el nombre seguía
+13│     «concrete»Un nombre largo se ve cortado.
+14│     «muted»detectado en: PR 1 · última comprobación: Integración (sigue)
+15│     «faint»text.ts@bbbbbbb:L2 · long.ts@bbbbbbb:L40-L42 · fuera.ts@ccccccc:L9
+16│     «muted»¿es válido?  «concrete+»1 vale  «faint»2 descartar  3 investigar
+17│     «concrete+»[✓] enviar a n_ein
+18│     «muted»motivo: lo veo
+19│
+20│  «concrete+»03 «muted»· medio · pregunta · nuevo
+21│     «concrete+»¿Y con emoji? 👩‍💻 日本語
+22│     «concrete»Un nombre largo se ve cortado.
+23│     «faint»text.ts@ccccccc:L1
+24│     «muted»¿es válido?  «faint»1 vale  2 descartar  3 investigar
+25│     «faint»[ ] enviar a n_ein
+26│
+27│  «faint»↓ 17 líneas más · rueda o ctrl+d/ctrl+u
+28│  «concrete»1 para corregir · a se lo pasa a n_ein, o di «aplica la revisión»
+29│  «faint»j/k mover · 1/2/3 valorar · espacio enviar · m motivo · c cita · a aplicar · ? ayuda
+→ "vista "
+── 2 {"apply":{"target":"claude · w1:p1"}}
+── 3 {"key":"a"}
+28│  «yellow+»¿envío «aplica la revisión» a claude · w1:p1? s/n
+29│  «faint»s enviar · n cancelar
+── 4 {"key":"j"}
+── 5 {"key":"n"}
+28│  «concrete»no se ha enviado nada
+29│  «faint»j/k mover · 1/2/3 valorar · espacio enviar · m motivo · c cita · a aplicar · ? ayuda
+── 6 {"key":"a"}
+28│  «yellow+»¿envío «aplica la revisión» a claude · w1:p1? s/n
+29│  «faint»s enviar · n cancelar
+── 7 {"key":"s"}
+28│  «concrete»enviado a claude: «aplica la revisión»
+29│  «faint»j/k mover · 1/2/3 valorar · espacio enviar · m motivo · c cita · a aplicar · ? ayuda
+→ "entrega aplica la revisión"
+── 8 {"apply":{"code":"busy","detail":"working"}}
+── 9 {"key":"a"}
+28│  «removed»el agente está ocupado (working): espera a que termine · di «aplica la revisión» en n_ein; la he copiado si tu termi…
+→ "copia aplica la revisión"
+── 10 {"apply":{"code":"draft","detail":""}}
+── 11 {"key":"a"}
+28│  «removed»n_ein tiene un mensaje a medio escribir: envíalo o bórralo antes · di «aplica la revisión» en n_ein; la he copiado s…
+→ "copia aplica la revisión"
+── 12 {"apply":{"code":"session","detail":""}}
+── 13 {"key":"a"}
+28│  «removed»n_ein ya está en otra conversación, no en la que pidió esta revisión · di «aplica la revisión» en n_ein; la he copia…
+→ "copia aplica la revisión"
+── 14 {"apply":{"code":"no-origin","detail":""}}
+── 15 {"key":"a"}
+28│  «removed»no sé qué agente pidió esta revisión · di «aplica la revisión» en n_ein; la he copiado si tu terminal lo permite
+→ "copia aplica la revisión"
+── 16 {"apply":{"code":"no-agent","detail":""}}
+── 17 {"key":"a"}
+28│  «removed»en el panel de origen ya no hay un agente · di «aplica la revisión» en n_ein; la he copiado si tu terminal lo permite
+→ "copia aplica la revisión"
+── 18 {"apply":{"code":"elsewhere","detail":"/otra/carpeta"}}
+── 19 {"key":"a"}
+28│  «removed»ese agente trabaja en otra carpeta: /otra/carpeta · di «aplica la revisión» en n_ein; la he copiado si tu terminal l…
+→ "copia aplica la revisión"
+── 20 {"apply":{"code":"branch","detail":"main"}}
+── 21 {"key":"a"}
+28│  «removed»la rama activa es main y la revisión es de otra: vuelve a ella antes de aplicar · di «aplica la revisión» en n_ein; …
+→ "copia aplica la revisión"
+── 22 {"apply":{"code":"gone","detail":"pane w1"}}
+── 23 {"key":"a"}
+28│  «removed»el panel del agente no responde: pane w1 · di «aplica la revisión» en n_ein; la he copiado si tu terminal lo permite
+→ "copia aplica la revisión"
+── 24 {"apply":{"code":"raro","detail":"x"}}
+── 25 {"key":"a"}
+28│  «removed»el panel del agente no responde: x · di «aplica la revisión» en n_ein; la he copiado si tu terminal lo permite
+→ "copia aplica la revisión"
+── 26 {"apply":{"target":"n_ein · w1:p1"}}
+── 27 {"key":"a"}
+28│  «yellow+»¿envío «aplica la revisión» a n_ein · w1:p1? s/n
+29│  «faint»s enviar · n cancelar
+── 28 {"apply":{"code":"no-agent"}}
+── 29 {"key":"y"}
+28│  «removed»en el panel de origen ya no hay un agente · di «aplica la revisión» en n_ein; la he copiado si tu terminal lo permite
+29│  «faint»j/k mover · 1/2/3 valorar · espacio enviar · m motivo · c cita · a aplicar · ? ayuda
+→ "copia aplica la revisión"
+── 30 {"key":"space"}
+17│     «faint»[ ] enviar a n_ein
+28│  «concrete»1 para corregir · a se lo pasa a n_ein, o di «aplica la revisión»
+→ "marca f1 false"
+── 31 {"key":"a"}
+28│  «removed»en el panel de origen ya no hay un agente · di «aplica la revisión» en n_ein; la he copiado si tu terminal lo permite
+→ "copia aplica la revisión"

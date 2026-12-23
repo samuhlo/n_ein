@@ -1,0 +1,26 @@
+── 1 {"resize":[100,30]}
+10 filas
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»sesiones  «faint»proyecto-de-nombre-largo · feat/una-rama-que-no-cabe-en-pantallas-estrech…
+ 1│
+ 2│  «yellow»// «structure»003  «concrete»SESIONES
+ 3│
+ 4│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»Pi«/focusBand» «concrete/focusBand+»14/12«/focusBand» «concrete/focusBand+»12:30«/focusBand»  «concrete/focusBand»corta«/focusBand» «concrete/focusBand»el«/focusBand» «concrete/focusBand»aviso«/focusBand» «concrete/focusBand»en«/focusBand» «concrete/focusBand»dos«/focusBand» «concrete/focusBand»líneas«/focusBand»  «faint/focusBand»[sesión]«/focusBand»                                      
+ 5│    «muted»tui 14/12 12:29 «concrete»mira esto  «faint»[nein tui]
+ 6│    «muted»Claude 14/12 1… «concrete»/handoff-pi Vuelve a Pi  «faint»[sesión]
+ 7│    «muted»Pi 14/12 12:20  «concrete»sin id  «faint»[sesión]
+ 8│
+ 9│  «faint»tab vistas · j/k mover · f buscar · enter abrir · t en nein tui · p en Pi · q salir
+── 2 {"key":"G"}
+ 4│    «muted»Pi 14/12 12:30  «concrete»corta el aviso en dos líneas  «faint»[sesión]
+ 7│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»Pi«/focusBand» «concrete/focusBand+»14/12«/focusBand» «concrete/focusBand+»12:20«/focusBand»  «concrete/focusBand»sin«/focusBand» «concrete/focusBand»id«/focusBand»  «faint/focusBand»[sesión]«/focusBand»                                                            
+── 3 {"key":"p"}
+── 4 {"key":"k"}
+ 6│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»Claude«/focusBand» «concrete/focusBand+»14/12«/focusBand» «concrete/focusBand+»1…«/focusBand» «concrete/focusBand»/handoff-pi«/focusBand» «concrete/focusBand»Vuelve«/focusBand» «concrete/focusBand»a«/focusBand» «concrete/focusBand»Pi«/focusBand»  «faint/focusBand»[sesión]«/focusBand»                                           
+ 7│    «muted»Pi 14/12 12:20  «concrete»sin id  «faint»[sesión]
+── 5 {"key":"p"}
+── 6 {"key":"k"}
+ 5│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»tui«/focusBand» «concrete/focusBand+»14/12«/focusBand» «concrete/focusBand+»12:29«/focusBand» «concrete/focusBand»mira«/focusBand» «concrete/focusBand»esto«/focusBand»  «faint/focusBand»[nein«/focusBand» «faint/focusBand»tui]«/focusBand»                                                       
+ 6│    «muted»Claude 14/12 1… «concrete»/handoff-pi Vuelve a Pi  «faint»[sesión]
+── 7 {"key":"p"}
+→ "abre resume-pi:dos"
+sale

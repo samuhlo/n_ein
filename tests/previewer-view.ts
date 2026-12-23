@@ -1,17 +1,16 @@
-// [CHECK] La vista que pinta la TUI y el canal stdio que la sirve.
+// [CHECK] La vista que pinta la TUI y lo que le pide al almacén.
 // Heredan lo que comprobaban los tests de la web: orden, marcas, evidencia,
 // reglas de selección, idioma del consumo y lectura coherente de SQLite.
 import { strict as assert } from "node:assert";
-import { execFileSync, spawn } from "node:child_process";
+import { execFileSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, realpathSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import type { Finding } from "../previewer/src/finding.ts";
 import { marksFor, rowMarks, splitDiff } from "../previewer/src/diff.ts";
 import { ReviewStore, runDirOf } from "../previewer/src/store.ts";
-import { buildView, type ViewModel } from "../previewer/src/view-model.ts";
-import { createDispatcher, respond } from "../previewer/src/stdio.ts";
-import { assertInFixture } from "./previewer-contract.ts";
+import { buildView } from "../previewer/src/view-model.ts";
+import { ReviewData } from "../previewer/src/data.ts";
 
 const root = resolve(import.meta.dir, "..");
 const scratch = realpathSync(mkdtempSync(join(tmpdir(), "nein-previewer-view-")));
@@ -131,7 +130,6 @@ assert.ok(view);
   assert.deepEqual(view.picked, 0);
   assert.match(view.version, new RegExp(`^${first.id}:done,${second.id}:done\\|`));
   assert.match(buildView(store, session.id, { packageRoot: root, lang: "en" })!.runs.usage, /^0\.40 \$ · estimated partial$/);
-  assertInFixture(view, "vista del balance");
 }
 
 // --- Vista histórica: la primera revisión, de solo lectura --------------------------------
@@ -146,51 +144,35 @@ assert.ok(view);
   assert.equal(old.findings.every((item) => !item.canPick), true, "la evidencia histórica no se selecciona");
   assert.equal(buildView(store, session.id, { packageRoot: root, lang: "es", run: "not-in-this-session" }), null);
   assert.equal(buildView(store, "nope", { packageRoot: root, lang: "es" }), null);
-  assertInFixture(old, "vista histórica");
 }
 
-// --- Despachador: valorar, seleccionar y versión ---------------------------------------------
+// --- Lo que pide la TUI: valorar, seleccionar, versión y progreso ----------------------------
 {
-  const dispatch = createDispatcher({ packageRoot: root, store, lang: "es" });
-  const ok = async (request: Record<string, unknown>): Promise<unknown> => {
-    const response = await dispatch({ id: 1, ...request });
-    assert.equal(response.ok, true, `${String(request.op)}: ${response.ok ? "" : response.error}`);
-    return response.ok ? response.result : null;
-  };
-  const fails = async (request: Record<string, unknown>, error: RegExp): Promise<void> => {
-    const response = await dispatch({ id: 2, ...request });
-    assert.equal(response.ok, false, String(request.op));
-    assert.match(response.ok ? "" : response.error, error);
-  };
-  const version = async (): Promise<string> => ((await ok({ op: "version", session: session.id })) as { version: string }).version;
-
-  assert.equal(((await ok({ op: "view", session: session.id })) as ViewModel).session.id, session.id);
-  await fails({ op: "view", session: "nope" }, /sesión desconocida/);
-  await fails({ op: "rate", finding: evil.id, verdict: "quizá" }, /valoración desconocida/);
-  await fails({ op: "rate", finding: "nope", verdict: "vale" }, /hallazgo desconocido/);
-  const before = await version();
-  const rated = (await ok({ op: "rate", finding: evil.id, verdict: "vale", reason: "x".repeat(600) })) as ViewModel;
+  const data = new ReviewData(store, root, "es");
+  assert.equal(data.view(session.id).session.id, session.id);
+  assert.throws(() => data.view("nope"), /sesión desconocida/);
+  assert.throws(() => data.version("nope"), /sesión desconocida/);
+  assert.throws(() => data.rate("nope", "vale", ""), /hallazgo desconocido/);
+  const before = data.version(session.id);
+  const rated = data.rate(evil.id, "vale", "x".repeat(600));
   assert.equal(rated.findings[0]?.rating?.reason?.length, 500, "el motivo se recorta a 500");
   assert.equal(store.finding(evil.id)?.rating?.verdict, "vale");
-  const rateVersion = await version();
+  const rateVersion = data.version(session.id);
   assert.notEqual(rateVersion, before, "una valoración cambia la versión");
-  await fails({ op: "select", finding: plain.id, selected: true }, /descartado/);
-  await fails({ op: "select", finding: fixed.id, selected: true }, /resuelto/);
-  await fails({ op: "select", finding: evil.id, selected: "sí" }, /selected/);
-  const picked = (await ok({ op: "select", finding: evil.id, selected: true })) as ViewModel;
-  assert.equal(picked.picked, 1);
+  assert.throws(() => data.select(plain.id, true), /descartado/);
+  assert.throws(() => data.select(fixed.id, true), /resuelto/);
+  assert.equal(data.select(evil.id, true).picked, 1);
   assert.equal(store.selection(session.id).length, 1);
-  const pickVersion = await version();
+  const pickVersion = data.version(session.id);
   assert.notEqual(pickVersion, rateVersion, "una selección también");
-  await ok({ op: "select", finding: evil.id, selected: false });
-  assert.notEqual(await version(), pickVersion, "y quitarla");
-  await ok({ op: "select", finding: evil.id, selected: true });
-  const historic = (await ok({ op: "view", session: session.id, run: first.id })) as ViewModel;
-  assert.equal(historic.historical, true, "una actualización histórica sigue siendo histórica");
-  await fails({ op: "view", session: session.id, run: "nope" }, /revisión desconocida/);
+  data.select(evil.id, false);
+  assert.notEqual(data.version(session.id), pickVersion, "y quitarla");
+  data.select(evil.id, true);
+  assert.equal(data.view(session.id, first.id).historical, true, "una actualización histórica sigue siendo histórica");
+  assert.throws(() => data.view(session.id, "nope"), /revisión desconocida/);
 
-  assert.deepEqual(await ok({ op: "find", project: join(repo, ".") }), { session: session.id, name: "feat/clip", repo });
-  assert.deepEqual(await ok({ op: "find", project: repo, chain: "sin-cadena" }), { session: null, name: "cadena sin-cadena", repo });
+  assert.deepEqual(data.find(join(repo, ".")), { session: session.id, name: "feat/clip", repo });
+  assert.deepEqual(data.find(repo, "sin-cadena"), { session: null, name: "cadena sin-cadena", repo });
   // Progreso de una revisión: la última herramienta que usó el revisor, leída del final de su registro.
   const running = store.startRun({ sessionId: session.id, baseSha, headSha, model: "m/x", thinking: "high" });
   mkdirSync(runDirOf(root, running.id), { recursive: true });
@@ -200,17 +182,12 @@ assert.ok(view);
     JSON.stringify({ type: "tool_execution_start", toolName: "bash", args: { command: "bun test tests/clip.test.ts" } }),
     "{roto",
   ].join("\n"));
-  const progress = (await ok({ op: "progress", run: running.id })) as { status: string; started: string; activity: string | null };
-  assert.deepEqual([progress.status, progress.started, progress.activity], ["running", running.started, "bash · bun test tests/clip.test.ts"]);
+  assert.deepEqual(data.progress(running.id), { status: "running", started: running.started, activity: "bash · bun test tests/clip.test.ts" });
   const quiet = store.startRun({ sessionId: session.id, baseSha, headSha, model: "m/x", thinking: "high" });
-  assert.equal(((await ok({ op: "progress", run: quiet.id })) as { activity: string | null }).activity, null, "sin registro todavía no hay actividad");
-  await fails({ op: "progress", run: "nope" }, /revisión desconocida/);
+  assert.equal(data.progress(quiet.id).activity, null, "sin registro todavía no hay actividad");
+  assert.throws(() => data.progress("nope"), /revisión desconocida/);
   store.finishRun(running.id, { status: "cancelled" });
   store.finishRun(quiet.id, { status: "cancelled" });
-  await fails({ op: "nada" }, /operación desconocida/);
-  assert.deepEqual(await respond(dispatch, "{no es json"), { id: null, ok: false, error: "petición ilegible" });
-  assert.deepEqual(await respond(dispatch, JSON.stringify({ id: 7, op: "version", session: session.id })),
-    { id: 7, ok: true, result: { version: await version() } });
 }
 
 // --- Una revisión que termina mientras se lee no mezcla su informe con el diff anterior ------
@@ -237,27 +214,5 @@ assert.ok(view);
   writer.close();
 }
 store.close();
-
-// --- El proceso real responde por líneas y se cierra con su entrada -------------------------
-{
-  const child = spawn(join(root, "bin/n-ein-previewer"), ["serve", "--stdio"], { env: process.env, stdio: ["pipe", "pipe", "pipe"] });
-  const lines: string[] = [];
-  let buffer = "";
-  child.stdout.on("data", (chunk: Buffer) => {
-    buffer += chunk.toString("utf8");
-    const parts = buffer.split("\n");
-    buffer = parts.pop() ?? "";
-    lines.push(...parts);
-  });
-  child.stdin.write(`${JSON.stringify({ id: 1, op: "find", project: repo })}\n`);
-  child.stdin.write(`${JSON.stringify({ id: 2, op: "view", session: session.id })}\n`);
-  child.stdin.end();
-  const code = await new Promise<number | null>((done) => child.once("close", done));
-  assert.equal(code, 0);
-  const [found, shown] = lines.map((line) => JSON.parse(line));
-  assert.deepEqual(found, { id: 1, ok: true, result: { session: session.id, name: "feat/clip", repo } });
-  assert.equal(shown.ok, true);
-  assert.equal(shown.result.findings.length, 3);
-}
 
 console.log("previewer view: OK");

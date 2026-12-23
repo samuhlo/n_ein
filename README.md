@@ -142,7 +142,10 @@ En Claude, `/nein-comandos` ofrece el buscador nativo; `/nein-estado`, `/nein-se
 ```text
 n_ein/
 ├── bin/          # nein, nein-setup y lanzadores de desarrollo
-├── go/           # launcher (n-ein) e instalador (n-ein-install)
+├── go/           # instalador (n-ein-install)
+├── launcher/     # la portada y sus vistas (nein)
+├── session/      # la interfaz de sesión (nein tui)
+├── previewer/    # el revisor (nein previewer)
 ├── pi-package/   # lo que corre en Pi: extensiones, flujo, persona, tema y skills
 ├── scripts/      # checks, build de candidatos y hotfix
 ├── tests/        # pruebas deterministas de shell, Bun y Go
@@ -153,8 +156,8 @@ n_ein/
 | LAYER | TECH |
 | :--- | :--- |
 | **Runtime** | Pi Coding Agent |
-| **Launcher e instalador** | Go 1.27 |
-| **Dentro de Pi** | TypeScript + Bun |
+| **Launcher, sesión, revisor y dentro de Pi** | TypeScript + Bun |
+| **Instalador** | Go 1.27 |
 | **Índice de código** | CodeGraph |
 | **Delivery** | GitHub Actions · releases preview |
 
@@ -163,7 +166,7 @@ n_ein/
 ## // 07_ DESARROLLO
 
 ```bash
-(cd go && go build -o ../dist/n-ein-install ./cmd/n-ein-install && go build -o ../dist/n-ein ./cmd/n-ein)
+(cd go && go build -o ../dist/n-ein-install ./cmd/n-ein-install)
 ./dist/n-ein-install runtime --source .
 ./bin/n-ein-dev
 ```

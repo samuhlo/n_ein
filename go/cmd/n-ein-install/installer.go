@@ -110,6 +110,24 @@ func protectTarget(target string) error {
 	return nil
 }
 
+// launcherProgram es el launcher compilado y su sitio en el paquete, que dice con qué Bun se abre
+// (bin/n-ein). Sin un Bun fijado no hay ninguno: corre su código. Un candidato ya empaquetado lo trae en su sitio.
+func launcherProgram(source string) (from, rel string, err error) {
+	pins, err := dependencyPins(source)
+	if err != nil || pins["bun"].Version == "" {
+		return "", "", err
+	}
+	name := "launcher-" + pins["bun"].Version + ".aot"
+	from, rel = filepath.Join(source, "dist", name), "launcher/"+name
+	if _, err := os.Stat(from); errors.Is(err, os.ErrNotExist) {
+		from = filepath.Join(source, "launcher", name)
+	}
+	if _, err := os.Stat(from); err != nil {
+		return "", "", fmt.Errorf("falta el launcher compilado: %w; fix: scripts/compile-launcher.sh", err)
+	}
+	return from, rel, nil
+}
+
 // [DATA] El paquete contiene solo superficies ejecutables; las fuentes históricas quedan fuera.
 func collect(source, self string) ([]sourceFile, error) {
 	var files []sourceFile
@@ -125,7 +143,7 @@ func collect(source, self string) ([]sourceFile, error) {
 		return nil
 	}
 	for _, rel := range []string{
-		"brand.json", "runtime.json", "bin/nein", "bin/nein-setup", "bin/n-ein-dev", "bin/n-ein-claude-dev", "bin/n-ein-claude-bridge", "bin/n-ein-prepare-pi", "bin/n-ein-codegraph", "bin/n-ein-todo", "bin/n-ein-previewer", "bin/n-ein-work",
+		"brand.json", "runtime.json", "bin/nein", "bin/nein-setup", "bin/n-ein", "bin/n-ein-dev", "bin/n-ein-claude-dev", "bin/n-ein-claude-bridge", "bin/n-ein-prepare-pi", "bin/n-ein-codegraph", "bin/n-ein-todo", "bin/n-ein-previewer", "bin/n-ein-work",
 		"pi-runtime/package.json", "pi-runtime/bun.lock", "claude-runtime/package.json", "claude-runtime/bun.lock", "claude-bridge-runtime/package.json", "claude-bridge-runtime/bun.lock", "pi-package/package.json", "pi-package/persona.md", "pi-package/pi-only.md", "pi-package/flow.md", "pi-package/models.ts", "pi-package/router.ts", "pi-package/lang.ts", "pi-package/memory.ts", "pi-package/connectors.ts", "pi-package/resume.ts", "pi-package/NOTICE.md", "pi-package/doctor-provider.ts",
 	} {
 		if err := add(filepath.Join(source, rel), rel); err != nil {
@@ -135,14 +153,14 @@ func collect(source, self string) ([]sourceFile, error) {
 	if err := add(self, "bin/n-ein-install"); err != nil {
 		return nil, err
 	}
-	launcher := filepath.Join(source, "dist", "n-ein")
-	if _, err := os.Stat(launcher); errors.Is(err, os.ErrNotExist) {
-		launcher = filepath.Join(source, "bin", "n-ein")
-	}
-	if err := add(launcher, "bin/n-ein"); err != nil {
+	if program, rel, err := launcherProgram(source); err != nil {
 		return nil, err
+	} else if program != "" {
+		if err := add(program, rel); err != nil {
+			return nil, err
+		}
 	}
-	for _, rel := range []string{"pi-package/workspace", "pi-package/extensions", "pi-package/themes", "pi-package/agents", "pi-package/claude-plugin", "previewer/src", "previewer/agent"} {
+	for _, rel := range []string{"pi-package/workspace", "pi-package/extensions", "pi-package/themes", "pi-package/agents", "pi-package/claude-plugin", "session/src", "launcher/src", "previewer/src", "previewer/agent"} {
 		if err := walkFiles(filepath.Join(source, rel), source, add); err != nil {
 			return nil, err
 		}

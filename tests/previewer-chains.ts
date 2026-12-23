@@ -8,7 +8,6 @@ import { planChain, reviewChain, ChainStore } from "../previewer/src/chains.ts";
 import { ReviewStore } from "../previewer/src/store.ts";
 import { handoffBrief } from "../previewer/src/handoff.ts";
 import { buildView } from "../previewer/src/view-model.ts";
-import { assertInFixture } from "./previewer-contract.ts";
 
 const root = resolve(import.meta.dir, "..");
 const area = realpathSync(mkdtempSync(join(tmpdir(), "nein-chain-")));
@@ -110,7 +109,6 @@ assert.throws(() => store.findings(completed.session.id, "another-session"), /hi
   assert.deepEqual(balance.findings[0]?.history.map(event => [event.stage, event.outcome]).slice(0, 1), [["PR 1", "detected"]], "detectado en PR 1");
   assert.equal(balance.findings[0]?.history[0]?.runId, firstRun, "cada paso del historial lleva a su revisión");
   assert.equal(balance.chain?.stages.at(-1)?.kind, "integration");
-  assertInFixture(balance, "balance de cadena");
   const stage = buildView(store, completed.session.id, { packageRoot: root, lang: "es", run: firstRun })!;
   assert.deepEqual([stage.historical, stage.run?.headSha, stage.reviewLabel?.name], [true, one, "PR 1"]);
   assert.equal(stage.findings.every(item => !item.canPick), true, "un tramo histórico es de solo lectura");

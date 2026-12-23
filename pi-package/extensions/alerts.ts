@@ -1,6 +1,6 @@
 // =============================================================================
 // [FLOW] AVISOS DE LA SESIÓN INTERACTIVA
-// Pi emite los mismos eventos en su terminal y detrás de nein tui. Los procesos
+// Pi emite los mismos eventos en su terminal y dentro de nein tui. Los procesos
 // sin interfaz y los Pi hijos no son dueños del panel de Herdr.
 // =============================================================================
 import { spawn } from "node:child_process";
@@ -61,9 +61,9 @@ function herdr(ctx: ExtensionContext, reason: string): Panel | undefined {
     await request(path, "notification.show", { title: state === "blocked" ? waiting : finished, sound: "none" });
   };
   if (ctx.mode === "rpc") {
-    // BLINDAJE -> Detrás de nein tui Pi corre fuera del grupo en primer plano del panel: Herdr no
-    // ve su proceso y descarta el origen oficial herdr:pi. Un origen propio no depende del proceso,
-    // así que tampoco se borra solo: se suelta al cerrar.
+    // BLINDAJE -> En nein tui no hay un proceso `pi` en primer plano del panel, y Herdr descarta sin él
+    // el origen oficial herdr:pi. Un origen propio no depende del proceso, así que tampoco se borra
+    // solo: se suelta al cerrar.
     const identity = { pane_id: pane, source: "custom:n_ein", agent: "n_ein-tui" };
     return {
       report: async (state, notify) => {

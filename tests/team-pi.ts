@@ -7,7 +7,6 @@ import {
   readFileSync,
   readdirSync,
   statSync,
-  existsSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
@@ -16,9 +15,7 @@ const sourceRepo = resolve(".");
 const repo = process.env.N_EIN_PRODUCT_ROOT || sourceRepo,
   area = mkdtempSync(join(tmpdir(), "nein-team-pi-")),
   cwd = join(area, "project");
-const host = existsSync(join(repo, "bin/n-ein"))
-  ? join(repo, "bin/n-ein")
-  : join(repo, "dist/n-ein");
+const host = join(repo, "bin/n-ein");
 mkdirSync(cwd);
 const git = (...args: string[]) =>
   execFileSync("git", args, { cwd, encoding: "utf8" }).trim();

@@ -1,5 +1,5 @@
 {
-  "nota": "Líneas de una respuesta y el título de sección que son, o null si no lo son. Lo leen go/internal/tui y tests/brand.ts: las dos interfaces reconocen lo mismo.",
+  "nota": "Líneas de una respuesta y el título de sección que son, o null si no lo son.",
   "casos": [
     { "linea": "// 001 Qué cambia", "titulo": "// 001 Qué cambia" },
     { "linea": "// 01 Punto de partida", "titulo": "// 01 Punto de partida" },

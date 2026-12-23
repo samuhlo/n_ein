@@ -5,8 +5,8 @@
 // el launcher y viven en lang.json del canal, fuera del código instalado.
 // =============================================================================
 
-import { existsSync, readFileSync } from "node:fs";
-import { join } from "node:path";
+import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
 import { channelDir } from "./models.ts";
 
 export const CHAT = ["es", "en"] as const;
@@ -23,6 +23,13 @@ export function loadLang(packageRoot: string, requestedChannel?: string): Lang {
   const value = JSON.parse(readFileSync(path, "utf8"));
   if (!CHAT.includes(value?.chat) || !ARTIFACTS.includes(value?.artifacts)) throw new Error(`lang.json inválido: ${path}`);
   return { chat: value.chat, artifacts: value.artifacts };
+}
+
+export function saveLang(packageRoot: string, requestedChannel: string | undefined, lang: Lang): void {
+  const path = langPath(packageRoot, requestedChannel), temporary = `${path}.${process.pid}.tmp`;
+  mkdirSync(dirname(path), { recursive: true, mode: 0o700 });
+  writeFileSync(temporary, `${JSON.stringify(lang, null, 2)}\n`, { mode: 0o600 });
+  renameSync(temporary, path);
 }
 
 const NAME = { es: "Spanish", en: "English" } as const;

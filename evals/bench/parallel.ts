@@ -64,13 +64,17 @@ execFileSync(
   { cwd: repo },
 );
 execFileSync("tar", ["-xf", archive, "-C", product]);
-mkdirSync(join(product, "dist"));
-execFileSync(
-  process.env.N_EIN_GO_BIN ||
-    join(homedir(), ".n_ein/dev/toolchain/go1.27.1/go/bin/go"),
-  ["build", "-o", join(product, "dist/n-ein"), "./cmd/n-ein"],
-  { cwd: join(product, "go"), env: { ...process.env, GOTOOLCHAIN: "local" } },
-);
+// Una revisión anterior al launcher en TypeScript lo lleva en Go y hay que compilarlo.
+const compiled = existsSync(join(product, "go/cmd/n-ein"));
+if (compiled) {
+  mkdirSync(join(product, "dist"));
+  execFileSync(
+    process.env.N_EIN_GO_BIN ||
+      join(homedir(), ".n_ein/dev/toolchain/go1.27.1/go/bin/go"),
+    ["build", "-o", join(product, "dist/n-ein"), "./cmd/n-ein"],
+    { cwd: join(product, "go"), env: { ...process.env, GOTOOLCHAIN: "local" } },
+  );
+}
 if (conversation) {
   writeFileSync(
     join(project, "nota-evaluacion.md"),
@@ -238,7 +242,7 @@ for (const currentPrompt of prompts) {
     turnTexts: string[] = [];
   if (conversation && turns.length === 3) codeBeforeTypo = codeDiff();
   const child = spawn(
-    join(product, "dist/n-ein"),
+    join(product, compiled ? "dist/n-ein" : "bin/n-ein"),
     [
       "--root",
       product,

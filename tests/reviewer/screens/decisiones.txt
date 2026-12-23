@@ -1,0 +1,208 @@
+── 1 {"resize":[100,40]}
+40 filas
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»revisor                                                                «faint»demo · feat/clip
+ 1│
+ 2│  «yellow»// «structure»000  «concrete»REVISIÓN · feat/clip
+ 3│  «muted»head bbbbbbb · base aaaaaaa · gpt-6.2-sol high · 2 revisiones · 0,40 $ · estimado parcial · «muted→https://example.test/pr/1»PR
+ 4│
+ 5│  «faint»qué cambia   «concrete+»hallazgos 4   «faint»cambios 3
+ 6│
+ 7│  «yellow»// «structure»002  «concrete»HALLAZGOS
+ 8│
+ 9│  «muted»vigentes · 2 · seguridad 1
+10│
+11│«yellow/focusBand»▸«/focusBand» «concrete/focusBand+»01«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»alto«/focusBand» «muted/focusBand»·«/focusBand» «yellow/focusBand+»seguridad«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»fallo«/focusBand» «muted/focusBand»·«/focusBand» «concrete/focusBand»ya«/focusBand» «concrete/focusBand»estaba«/focusBand» «concrete/focusBand»antes«/focusBand» «concrete/focusBand»de«/focusBand» «concrete/focusBand»la«/focusBand» «concrete/focusBand»rama«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»nuevo«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»sonda:«/focusBand» «muted/focusBand»fallo«/focusBand» «muted/focusBand»reproducido«/focusBand»    
+12│     «concrete+»Corta nombres largos sin avisar de que falta texto, y quien lee no sabe que el nombre seguía
+13│     «concrete»Un nombre largo se ve cortado.
+14│     «muted»detectado en: PR 1 · última comprobación: Integración (sigue)
+15│     «faint»text.ts@bbbbbbb:L2 · long.ts@bbbbbbb:L40-L42 · fuera.ts@ccccccc:L9
+16│     «muted»¿es válido?  «concrete+»1 vale  «faint»2 descartar  3 investigar
+17│     «concrete+»[✓] enviar a n_ein
+18│     «muted»motivo: lo veo
+19│
+20│  «concrete+»03 «muted»· medio · pregunta · nuevo
+21│     «concrete+»¿Y con emoji? 👩‍💻 日本語
+22│     «concrete»Un nombre largo se ve cortado.
+23│     «faint»text.ts@ccccccc:L1
+24│     «muted»¿es válido?  «faint»1 vale  2 descartar  3 investigar
+25│     «faint»[ ] enviar a n_ein
+26│
+27│  «muted»sin comprobar en la última revisión · 1
+28│
+29│  «concrete+»02 «muted»· bajo · olor · sin comprobar · sonda: resultado inconcluso
+30│     «concrete+»Sin elegir
+31│     «concrete»Algo menor.
+32│     «muted»Sonda histórica sin resultado explícito de la condición comprobada.
+33│     «muted»¿es válido?  «faint»1 vale  «concrete+»2 descartar  «faint»3 investigar
+34│     «faint»— no se envía
+35│
+36│  «muted»resueltos · 1 · plegado · enter abre
+37│  «faint»↓ 7 líneas más · rueda o ctrl+d/ctrl+u
+38│  «concrete»1 para corregir · a se lo pasa a n_ein, o di «aplica la revisión»
+39│  «faint»j/k mover · 1/2/3 valorar · espacio enviar · m motivo · c cita · a aplicar · ? ayuda
+→ "vista "
+── 2 {"key":"2"}
+16│     «muted»¿es válido?  «faint»1 vale  «concrete+»2 descartar  «faint»3 investigar
+17│     «faint»— no se envía
+→ "valora f1 descartar «lo veo»"
+── 3 {"key":"space"}
+38│  «concrete»lo descartado no se envía a corregir
+── 4 {"key":"1"}
+16│     «muted»¿es válido?  «concrete+»1 vale  «faint»2 descartar  3 investigar
+17│     «faint»[ ] enviar a n_ein
+38│  «concrete»1 para corregir · a se lo pasa a n_ein, o di «aplica la revisión»
+→ "valora f1 vale «lo veo»"
+── 5 {"key":"x"}
+17│     «concrete+»[✓] enviar a n_ein
+38│  «concrete»2 para corregir · a se lo pasa a n_ein, o di «aplica la revisión»
+→ "marca f1 true"
+── 6 {"key":"space"}
+17│     «faint»[ ] enviar a n_ein
+38│  «concrete»1 para corregir · a se lo pasa a n_ein, o di «aplica la revisión»
+→ "marca f1 false"
+── 7 {"key":"m"}
+38│  «muted»motivo: «concrete»lo veo«yellow»█
+39│  «faint»enter guardar · esc cancelar
+── 8 {"text":" y más"}
+38│  «muted»motivo: «concrete»lo veo y más«yellow»█
+── 9 {"paste":"una\nlínea \u001b[31mroja"}
+38│  «muted»motivo: «concrete»lo veo y másuna línea roja«yellow»█
+── 10 {"key":"backspace"}
+38│  «muted»motivo: «concrete»lo veo y másuna línea roj«yellow»█
+── 11 {"key":"enter"}
+18│     «muted»motivo: lo veo y másuna línea roj
+38│  «concrete»motivo guardado
+39│  «faint»j/k mover · 1/2/3 valorar · espacio enviar · m motivo · c cita · a aplicar · ? ayuda
+→ "valora f1 vale «lo veo y másuna línea roj»"
+── 12 {"key":"m"}
+38│  «muted»motivo: «concrete»lo veo y másuna línea roj«yellow»█
+39│  «faint»enter guardar · esc cancelar
+── 13 {"key":"ctrl+u"}
+38│  «muted»motivo: «yellow»█
+── 14 {"text":"otro motivo"}
+38│  «muted»motivo: «concrete»otro motivo«yellow»█
+── 15 {"key":"esc"}
+38│  «concrete»1 para corregir · a se lo pasa a n_ein, o di «aplica la revisión»
+39│  «faint»j/k mover · 1/2/3 valorar · espacio enviar · m motivo · c cita · a aplicar · ? ayuda
+── 16 {"key":"j"}
+11│  «concrete+»01 «muted»· alto · «yellow+»seguridad «muted»· fallo · «concrete»ya estaba antes de la rama «muted»· nuevo · sonda: fallo reproducido
+20│«yellow/focusBand»▸«/focusBand» «concrete/focusBand+»03«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»medio«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»pregunta«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»nuevo«/focusBand»                                                                    
+── 17 {"key":"3"}
+24│     «muted»¿es válido?  «faint»1 vale  2 descartar  «concrete+»3 investigar
+→ "valora f3 investigar «»"
+── 18 {"key":"m"}
+38│  «muted»motivo: «yellow»█
+39│  «faint»enter guardar · esc cancelar
+── 19 {"text":"sin valorar ñ 日"}
+38│  «muted»motivo: «concrete»sin valorar ñ 日«yellow»█
+── 20 {"key":"enter"}
+26│     «muted»motivo: sin valorar ñ 日
+27│
+28│  «muted»sin comprobar en la última revisión · 1
+29│
+30│  «concrete+»02 «muted»· bajo · olor · sin comprobar · sonda: resultado inconcluso
+31│     «concrete+»Sin elegir
+32│     «concrete»Algo menor.
+33│     «muted»Sonda histórica sin resultado explícito de la condición comprobada.
+34│     «muted»¿es válido?  «faint»1 vale  «concrete+»2 descartar  «faint»3 investigar
+35│     «faint»— no se envía
+36│
+37│  «faint»↓ 8 líneas más · rueda o ctrl+d/ctrl+u
+38│  «concrete»motivo guardado
+39│  «faint»j/k mover · 1/2/3 valorar · espacio enviar · m motivo · c cita · a aplicar · ? ayuda
+→ "valora f3 investigar «sin valorar ñ 日»"
+── 21 {"key":"1"}
+24│     «muted»¿es válido?  «concrete+»1 vale  «faint»2 descartar  3 investigar
+38│  «concrete»1 para corregir · a se lo pasa a n_ein, o di «aplica la revisión»
+→ "valora f3 vale «sin valorar ñ 日»"
+── 22 {"key":"G"}
+ 9│     «faint»[ ] enviar a n_ein
+10│     «muted»motivo: lo veo y másuna línea roj
+11│
+12│  «concrete+»03 «muted»· medio · pregunta · nuevo
+13│     «concrete+»¿Y con emoji? 👩‍💻 日本語
+14│     «concrete»Un nombre largo se ve cortado.
+15│     «faint»text.ts@ccccccc:L1
+18│     «muted»motivo: sin valorar ñ 日
+20│  «muted»sin comprobar en la última revisión · 1
+21│
+22│  «concrete+»02 «muted»· bajo · olor · sin comprobar · sonda: resultado inconcluso
+23│     «concrete+»Sin elegir
+24│     «concrete»Algo menor.
+25│     «muted»Sonda histórica sin resultado explícito de la condición comprobada.
+26│     «muted»¿es válido?  «faint»1 vale  «concrete+»2 descartar  «faint»3 investigar
+27│     «faint»— no se envía
+28│
+29│  «muted»resueltos · 1 · plegado · enter abre
+30│
+31│«yellow/focusBand»▸«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»pendiente:«/focusBand» «muted/focusBand»no«/focusBand» «muted/focusBand»hay«/focusBand» «muted/focusBand»tests«/focusBand»                                                                        
+32│  «muted»· pendiente: falta mirar el modo claro en una pantalla real, que aquí no se puede abrir por falta
+33│  «muted»de permisos del sistema
+34│  «faint»· omitido por la suite (esperado): e2e de Windows
+35│  «faint»· apartados: 1 (sin citas válidas o mal formados)
+36│     «faint»sin citas: el título decía otra cosa
+37│  «faint»↑ 8 líneas más · rueda o ctrl+d/ctrl+u
+── 23 {"key":"k"}
+29│«yellow/focusBand»▸«/focusBand» «muted/focusBand»resueltos«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»1«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»plegado«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»enter«/focusBand» «muted/focusBand»abre«/focusBand»                                                             
+31│  «muted»· pendiente: no hay tests
+── 24 {"key":"enter"}
+29│«yellow/focusBand»▸«/focusBand» «muted/focusBand»resueltos«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»1«/focusBand»                                                                                    
+31│  «concrete+»04 «muted»· alto · «yellow+»seguridad «muted»· riesgo · resuelto
+32│     «concrete+»Arreglado
+33│     «concrete»Ya no corta.
+34│     «muted»ya no corta
+35│     «muted»¿es válido?  «faint»1 vale  2 descartar  3 investigar
+36│     «faint»— no se envía
+37│  «faint»↑ 8 · ↓ 7 líneas más · rueda o ctrl+d/ctrl+u
+── 25 {"key":"j"}
+29│  «muted»resueltos · 1
+31│«yellow/focusBand»▸«/focusBand» «concrete/focusBand+»04«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»alto«/focusBand» «muted/focusBand»·«/focusBand» «yellow/focusBand+»seguridad«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»riesgo«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»resuelto«/focusBand»                                                        
+── 26 {"key":"1"}
+35│     «muted»¿es válido?  «concrete+»1 vale  «faint»2 descartar  3 investigar
+38│  «muted»espacio marca «enviar a n_ein» en lo que quieras corregir
+→ "valora f4 vale «»"
+── 27 {"key":"space"}
+38│  «concrete»lo resuelto ya no se envía
+── 28 {"key":"c"}
+ 5│  «faint»qué cambia   hallazgos 4   «concrete+»cambios 3
+ 7│  «yellow»// «structure»003  «concrete»CAMBIOS
+ 9│  «concrete+»text.ts  «muted»+1 −1 · 1 ▸
+10│  «structure»@@ export function clip
+11│«yellow/focusBand»▸«/focusBand»      «structure/focusBand»1«/focusBand»     «structure/focusBand»1«/focusBand»   «muted/focusBand»export«/focusBand» «muted/focusBand»function«/focusBand» «muted/focusBand»clip(text:«/focusBand» «muted/focusBand»string):«/focusBand» «muted/focusBand»string«/focusBand» «muted/focusBand»{«/focusBand»                                      
+12│       «structure»2       «removed»−   return text;
+13│  «yellow»▏          «structure»2 «added»+   return text.slice(0, 3); // 日本語 con una línea que sigue hasta que ya…  «concrete+»▸ 01
+14│       «structure»3     3   «muted»}    // tab
+15│
+16│  «concrete+»long.ts  «muted»+80 −0 «faint»· plegado · enter abre
+17│
+18│  «concrete+»imagen.png  «muted»+0 −0
+19│    «faint»sin líneas de texto que mostrar
+20│
+22│
+23│
+24│
+25│
+26│
+27│
+29│
+31│
+32│
+33│
+34│
+35│
+36│
+37│
+38│  «muted»espacio marca «enviar a n_ein» en lo que quieras corregir
+39│  «faint»enter abrir · n/N marcas · ]/[ archivos · ctrl+o volver · ? ayuda
+── 29 {"fail":"la base está bloqueada"}
+── 30 {"key":"g"}
+ 9│«yellow/focusBand»▸«/focusBand» «concrete/focusBand+»text.ts«/focusBand»  «muted/focusBand»+1«/focusBand» «muted/focusBand»−1«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»1«/focusBand» «muted/focusBand»▸«/focusBand»                                                                             
+11│       «structure»1     1   «muted»export function clip(text: string): string {
+── 31 {"key":"2"}
+── 32 {"key":"r"}
+38│  «removed»la base está bloqueada
+→ "vista "
+── 33 {"fail":""}
+── 34 {"key":"r"}
+38│  «muted»espacio marca «enviar a n_ein» en lo que quieras corregir
+→ "vista "

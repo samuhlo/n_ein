@@ -1,0 +1,208 @@
+── 1 {"resize":[120,34]}
+34 filas
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                                    «faint»proyecto · preview
+ 1│
+ 2│  «yellow»2) «concrete»segundo                                                                       «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 3│                                                                                   «structure»│
+ 4│  «yellow»▏ «muted»una cita que también es lo bastante larga como para ocupar más de una línea    «structure»│  «muted»el aviso de versión nueva cabe
+ 5│  «yellow»▏ «muted»en ochenta columnas de ancho                                                   «structure»│  «muted»en 80 columnas sin mover el menú
+ 6│                                                                                   «structure»│
+ 7│  «structure»┌─ «faint»go                                                                            «structure»│  ✓ T1 reproducir en 80 columnas
+ 8│  «structure»│ «yellow»func «concrete»notice«syntaxPunct»(«concrete»parts «syntaxPunct»[]«syntaxType»string«syntaxPunct», «concrete»width «syntaxType»int«syntaxPunct») []«syntaxType»string «syntaxPunct»{                              «structure»│  ✓ T2 test del recorte
+ 9│  «structure»│     «syntaxComment»// Parte por los separadores, sin cortar una palabra. /* no */             «structure»│  «yellow»▸ «concrete»T3 partir el aviso por sus se…
+10│  «structure»│     «yellow»return «concrete»wrapParts«syntaxPunct»(«concrete»parts«syntaxPunct», «added»" · "«syntaxPunct», «yellowDim»0x1F«syntaxPunct»-«yellowDim»4«syntaxPunct») «syntaxComment»// fin                              «structure»│    «faint»T4 notas de versión
+11│  «structure»│ «syntaxPunct»}                                                                              «structure»│    «muted»T6 revisar en Herdr y por ssh
+12│                                                                                   «structure»│
+13│  «structure»┌─ «faint»diff                                                                          «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
+14│  «structure»│ «faint»@@ -1 +1 @@                                                                    «muted»┃
+15│  «structure»│ «removed»-antes                                                                         «muted»┃  go/cmd/n-ein/ui.go       «added»+9   «removed»−3
+16│  «structure»│ «added»+después                                                                       «muted»┃  go/cmd/n-ein/ui_test.go «added»+14
+17│                                                                                   «muted»┃  …pa/notas-de-version.md«added»+120«removed»−1040
+18│  «concrete+»ancho «structure»│ «concrete+»líneas «structure»│ «concrete+»qué hace el menú en cada caso, contado con detalle              «muted»┃  imagen.png
+19│  «structure»──────┼────────┼──────────────────────────────────────────────────────────────   «muted»┃
+20│  «concrete»120   «structure»│ «concrete»1      «structure»│ «concrete»se queda en la «concrete+»fila 9 «concrete»porque el alto se reserva antes de        «muted»┃  «yellow»// «structure»003  «concrete»SESIÓN
+21│        «structure»│        │ «concrete»pintar                                                          «muted»┃
+22│  «structure»──────┼────────┼──────────────────────────────────────────────────────────────   «muted»┃  «faint»modelo    «muted»auto · medium
+23│  «concrete»80    «structure»│ «concrete»2      «structure»│ «concrete»fila 9 | igual                                                  «muted»┃  «faint»rama      «muted»feat/aviso-80col
+24│                                                                                   «muted»┃
+25│  «structure»──────────────────────────────────────────────────────────────────────────────   «muted»┃  «faint»contexto   «muted»38% ━━━━«structure»━━━━━━
+26│  «concrete»日本語のテキストも幅を守る。 Fin.                                                «muted»┃
+27│                                                                                   «structure»│
+28│                                                                                   «structure»│
+29│  «structure»───────────────────────────────────────────────────────────── «faint»↑ rueda o re pág   «structure»│
+30│  «yellow»▸                                                                                «structure»│
+31│                                                                                   «structure»│
+32│  «faint»enter envía · tab bloques · ? ayuda · ctrl+c salir
+33│
+título n_ein · proyecto
+cursor [4,30]
+── 2 {"wait":80}
+── 3 {"key":"home"}
+ 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»antes«/tileCard»                                                                       «»   «muted»┃  «yellow»// «structure»001  «concrete»ENCARGO
+ 3│                                                                                   «muted»┃
+ 4│  «added»✓ «muted»5 herramientas   «faint»1 lee · 1 skill · 1 busca · 1 edita · 1 ejecuta               «muted»┃  el aviso de versión nueva cabe
+ 5│  «removed»× «muted»ejecuta   false  «faint»· salió con código 1                                          «muted»┃  en 80 columnas sin mover el menú
+ 6│  «added»✓ «muted»6 herramientas   «faint»1 escribe · 1 pregunta · 1 explora · 1 context7 · get docs…   «muted»┃
+ 7│  «removed»× «muted»ejecuta   rm -rf /  «faint»· no ejecutado                                             «muted»┃  «structure»✓ T1 reproducir en 80 columnas
+ 8│  «added»✓ «muted»proceso   bun test  «faint»· listo                                                    «muted»┃  «structure»✓ T2 test del recorte
+ 9│                                                                                   «muted»┃  «yellow»▸ «concrete»T3 partir el aviso por sus se…
+10│  «yellow+»// 001 Qué cambia                                                                «muted»┃    «faint»T4 notas de versión
+11│                                                                                   «muted»┃    T6 revisar en Herdr y por ssh
+12│  «concrete»El aviso ya no se corta en 80 columnas: «yellow»wrapParts «concrete»lo parte por sus separadores   «muted»┃
+13│  «concrete»y la «concrete+»segunda línea «concrete»va con la misma sangría. Mira «yellowDim»la guía «faint»(docs/guia.md) «concrete»o        «muted»┃  «yellow»// «structure»002  «concrete»CAMBIOS
+14│  «concrete»https://ejemplo.org/una/direccion/muy/larga/que/no/cabe/en/ningun/sitio/estrec   «muted»┃
+15│  «concrete»ho.                                                                              «structure»│  «muted»go/cmd/n-ein/ui.go       «added»+9   «removed»−3
+16│                                                                                   «structure»│  «muted»go/cmd/n-ein/ui_test.go «added»+14
+17│  «yellow+»// 002 Sin marca de título                                                       «structure»│  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
+18│                                                                                   «structure»│  «muted»imagen.png
+19│  «yellow»· «concrete»el corte cae siempre en «yellow»· «concrete», nunca a media palabra, y si la línea del           «structure»│
+20│    «concrete»elemento es larga sigue con sangría                                            «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
+21│    «yellow»· «concrete»un nivel más, con énfasis y otro y un_nombre_con_guiones                     «structure»│
+22│  «yellow»1. «concrete»primero                                                                       «structure»│  «faint»modelo    «muted»auto · medium
+23│  «yellow»2) «concrete»segundo                                                                       «structure»│  «faint»rama      «muted»feat/aviso-80col
+24│                                                                                   «structure»│
+25│  «yellow»▏ «muted»una cita que también es lo bastante larga como para ocupar más de una línea    «structure»│  «faint»contexto   «muted»38% ━━━━«structure»━━━━━━
+26│  «yellow»▏ «muted»en ochenta columnas de ancho                                                   «structure»│
+29│  «structure»───────────────────────────────────────────────────────────────────────── «faint»↓ 21   «structure»│
+── 4 {"key":"tab"}
+ 2│«yellow/focusBand»▸«/focusBand» «yellow/focusBand+»//«/focusBand» «yellow/focusBand+»001«/focusBand» «yellow/focusBand+»Qué«/focusBand» «yellow/focusBand+»cambia«/focusBand»                                                             «»   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 3│                                                                                   «structure»│
+ 4│  «concrete»El aviso ya no se corta en 80 columnas: «yellow»wrapParts «concrete»lo parte por sus separadores   «structure»│  «muted»el aviso de versión nueva cabe
+ 5│  «concrete»y la «concrete+»segunda línea «concrete»va con la misma sangría. Mira «yellowDim»la guía «faint»(docs/guia.md) «concrete»o        «structure»│  «muted»en 80 columnas sin mover el menú
+ 6│  «concrete»https://ejemplo.org/una/direccion/muy/larga/que/no/cabe/en/ningun/sitio/estrec   «muted»┃
+ 7│  «concrete»ho.                                                                              «muted»┃  «structure»✓ T1 reproducir en 80 columnas
+ 8│                                                                                   «muted»┃  «structure»✓ T2 test del recorte
+ 9│  «yellow+»// 002 Sin marca de título                                                       «muted»┃  «yellow»▸ «concrete»T3 partir el aviso por sus se…
+10│                                                                                   «muted»┃    «faint»T4 notas de versión
+11│  «yellow»· «concrete»el corte cae siempre en «yellow»· «concrete», nunca a media palabra, y si la línea del           «muted»┃    T6 revisar en Herdr y por ssh
+12│    «concrete»elemento es larga sigue con sangría                                            «muted»┃
+13│    «yellow»· «concrete»un nivel más, con énfasis y otro y un_nombre_con_guiones                     «muted»┃  «yellow»// «structure»002  «concrete»CAMBIOS
+14│  «yellow»1. «concrete»primero                                                                       «muted»┃
+15│  «yellow»2) «concrete»segundo                                                                       «muted»┃  go/cmd/n-ein/ui.go       «added»+9   «removed»−3
+16│                                                                                   «muted»┃  go/cmd/n-ein/ui_test.go «added»+14
+17│  «yellow»▏ «muted»una cita que también es lo bastante larga como para ocupar más de una línea    ┃  …pa/notas-de-version.md«added»+120«removed»−1040
+18│  «yellow»▏ «muted»en ochenta columnas de ancho                                                   ┃  imagen.png
+19│                                                                                   «structure»│
+20│  «structure»┌─ «faint»go                                                                            «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
+21│  «structure»│ «yellow»func «concrete»notice«syntaxPunct»(«concrete»parts «syntaxPunct»[]«syntaxType»string«syntaxPunct», «concrete»width «syntaxType»int«syntaxPunct») []«syntaxType»string «syntaxPunct»{                              «structure»│
+22│  «structure»│     «syntaxComment»// Parte por los separadores, sin cortar una palabra. /* no */             «structure»│  «faint»modelo    «muted»auto · medium
+23│  «structure»│     «yellow»return «concrete»wrapParts«syntaxPunct»(«concrete»parts«syntaxPunct», «added»" · "«syntaxPunct», «yellowDim»0x1F«syntaxPunct»-«yellowDim»4«syntaxPunct») «syntaxComment»// fin                              «structure»│  «faint»rama      «muted»feat/aviso-80col
+24│  «structure»│ «syntaxPunct»}                                                                              «structure»│
+25│                                                                                   «structure»│  «faint»contexto   «muted»38% ━━━━«structure»━━━━━━
+26│  «structure»┌─ «faint»diff                                                                          «structure»│
+29│  «structure»───────────────────────────────────────────────────────────────────────── «faint»↓ 13   «structure»│
+30│  «structure»▸                                                                                │
+32│  «faint»j/k mueve · y copia · c código · tab vuelve · enter despliega · ← pliega · ctrl+c salir
+cursor null
+── 5 {"key":"g"}
+ 2│«yellow/focusBand»▸«/focusBand» «added/focusBand»✓«/focusBand» «muted/focusBand»5«/focusBand» «muted/focusBand»herramientas«/focusBand»   «faint/focusBand»1«/focusBand» «faint/focusBand»lee«/focusBand» «faint/focusBand»·«/focusBand» «faint/focusBand»1«/focusBand» «faint/focusBand»skill«/focusBand» «faint/focusBand»·«/focusBand» «faint/focusBand»1«/focusBand» «faint/focusBand»busca«/focusBand» «faint/focusBand»·«/focusBand» «faint/focusBand»1«/focusBand» «faint/focusBand»edita«/focusBand» «faint/focusBand»·«/focusBand» «faint/focusBand»1«/focusBand» «faint/focusBand»ejecuta«/focusBand»            «»   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 3│  «removed»× «muted»ejecuta   false  «faint»· salió con código 1                                          «muted»┃
+ 4│  «added»✓ «muted»6 herramientas   «faint»1 escribe · 1 pregunta · 1 explora · 1 context7 · get docs…   «muted»┃  el aviso de versión nueva cabe
+ 5│  «removed»× «muted»ejecuta   rm -rf /  «faint»· no ejecutado                                             «muted»┃  en 80 columnas sin mover el menú
+ 6│  «added»✓ «muted»proceso   bun test  «faint»· listo                                                    «muted»┃
+ 7│                                                                                   «muted»┃  «structure»✓ T1 reproducir en 80 columnas
+ 8│  «yellow+»// 001 Qué cambia                                                                «muted»┃  «structure»✓ T2 test del recorte
+ 9│                                                                                   «muted»┃  «yellow»▸ «concrete»T3 partir el aviso por sus se…
+10│  «concrete»El aviso ya no se corta en 80 columnas: «yellow»wrapParts «concrete»lo parte por sus separadores   «muted»┃    «faint»T4 notas de versión
+11│  «concrete»y la «concrete+»segunda línea «concrete»va con la misma sangría. Mira «yellowDim»la guía «faint»(docs/guia.md) «concrete»o        «muted»┃    T6 revisar en Herdr y por ssh
+12│  «concrete»https://ejemplo.org/una/direccion/muy/larga/que/no/cabe/en/ningun/sitio/estrec   «muted»┃
+13│  «concrete»ho.                                                                              «muted»┃  «yellow»// «structure»002  «concrete»CAMBIOS
+14│                                                                                   «muted»┃
+15│  «yellow+»// 002 Sin marca de título                                                       «muted»┃  go/cmd/n-ein/ui.go       «added»+9   «removed»−3
+16│                                                                                   «structure»│  «muted»go/cmd/n-ein/ui_test.go «added»+14
+17│  «yellow»· «concrete»el corte cae siempre en «yellow»· «concrete», nunca a media palabra, y si la línea del           «structure»│  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
+18│    «concrete»elemento es larga sigue con sangría                                            «structure»│  «muted»imagen.png
+19│    «yellow»· «concrete»un nivel más, con énfasis y otro y un_nombre_con_guiones                     «structure»│
+20│  «yellow»1. «concrete»primero                                                                       «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
+21│  «yellow»2) «concrete»segundo                                                                       «structure»│
+22│                                                                                   «structure»│  «faint»modelo    «muted»auto · medium
+23│  «yellow»▏ «muted»una cita que también es lo bastante larga como para ocupar más de una línea    «structure»│  «faint»rama      «muted»feat/aviso-80col
+24│  «yellow»▏ «muted»en ochenta columnas de ancho                                                   «structure»│
+26│  «structure»┌─ «faint»go                                                                            «structure»│
+29│  «structure»───────────────────────────────────────────────────────────────────────── «faint»↓ 19   «structure»│
+── 6 {"key":"enter"}
+ 2│«yellow/focusBand»▸«/focusBand» «added/focusBand»✓«/focusBand» «muted/focusBand»lee«/focusBand»       «muted/focusBand»go/cmd/n-ein/ui.go:30-89«/focusBand»  «faint/focusBand»·«/focusBand» «faint/focusBand»4«/focusBand» «faint/focusBand»líneas«/focusBand»                              «»   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 3│  «added»✓ «muted»skill     tdd  «faint»· cargada                                                       «muted»┃
+ 4│  «added»✓ «muted»busca     wrapParts · go  «faint»· 2 resultados                                       «muted»┃  el aviso de versión nueva cabe
+ 5│  «added»✓ «muted»edita     go/ui.go  «faint»· +1 −1                                                    «muted»┃  en 80 columnas sin mover el menú
+ 6│  «added»✓ «muted»ejecuta   cd go && go test ./cmd/n-ein -run TestHome  «faint»· 60 líneas              «muted»┃
+ 7│  «removed»× «muted»ejecuta   false  «faint»· salió con código 1                                          «muted»┃  «structure»✓ T1 reproducir en 80 columnas
+ 8│  «added»✓ «muted»6 herramientas   «faint»1 escribe · 1 pregunta · 1 explora · 1 context7 · get docs…   «muted»┃  «structure»✓ T2 test del recorte
+ 9│  «removed»× «muted»ejecuta   rm -rf /  «faint»· no ejecutado                                             «muted»┃  «yellow»▸ «concrete»T3 partir el aviso por sus se…
+10│  «added»✓ «muted»proceso   bun test  «faint»· listo                                                    «muted»┃    «faint»T4 notas de versión
+11│                                                                                   «muted»┃    T6 revisar en Herdr y por ssh
+12│  «yellow+»// 001 Qué cambia                                                                «muted»┃
+13│                                                                                   «muted»┃  «yellow»// «structure»002  «concrete»CAMBIOS
+14│  «concrete»El aviso ya no se corta en 80 columnas: «yellow»wrapParts «concrete»lo parte por sus separadores   «muted»┃
+15│  «concrete»y la «concrete+»segunda línea «concrete»va con la misma sangría. Mira «yellowDim»la guía «faint»(docs/guia.md) «concrete»o        «structure»│  «muted»go/cmd/n-ein/ui.go       «added»+9   «removed»−3
+16│  «concrete»https://ejemplo.org/una/direccion/muy/larga/que/no/cabe/en/ningun/sitio/estrec   «structure»│  «muted»go/cmd/n-ein/ui_test.go «added»+14
+17│  «concrete»ho.                                                                              «structure»│  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
+18│                                                                                   «structure»│  «muted»imagen.png
+19│  «yellow+»// 002 Sin marca de título                                                       «structure»│
+20│                                                                                   «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
+21│  «yellow»· «concrete»el corte cae siempre en «yellow»· «concrete», nunca a media palabra, y si la línea del           «structure»│
+22│    «concrete»elemento es larga sigue con sangría                                            «structure»│  «faint»modelo    «muted»auto · medium
+23│    «yellow»· «concrete»un nivel más, con énfasis y otro y un_nombre_con_guiones                     «structure»│  «faint»rama      «muted»feat/aviso-80col
+24│  «yellow»1. «concrete»primero                                                                       «structure»│
+25│  «yellow»2) «concrete»segundo                                                                       «structure»│  «faint»contexto   «muted»38% ━━━━«structure»━━━━━━
+26│                                                                                   «structure»│
+29│  «structure»───────────────────────────────────────────────────────────────────────── «faint»↓ 23   «structure»│
+── 7 {"key":"enter"}
+ 3│    «structure»│ «yellow»package «concrete»main «syntaxComment»// x                                                            «muted»┃
+ 4│    «structure»│                                                                              «muted»┃  el aviso de versión nueva cabe
+ 5│    «structure»│ «yellow»const «concrete»a «syntaxPunct»= «added»"b\"c" «syntaxComment»/* abre                                                     «muted»┃  en 80 columnas sin mover el menú
+ 6│    «structure»│ «syntaxComment»sigue */ «syntaxPunct»+ «yellowDim»12                                                                «muted»┃
+ 7│  «added»✓ «muted»4 herramientas   «faint»1 skill · 1 busca · 1 edita · 1 ejecuta                       «muted»┃  «structure»✓ T1 reproducir en 80 columnas
+ 8│  «removed»× «muted»ejecuta   false  «faint»· salió con código 1                                          «muted»┃  «structure»✓ T2 test del recorte
+ 9│  «added»✓ «muted»6 herramientas   «faint»1 escribe · 1 pregunta · 1 explora · 1 context7 · get docs…   «muted»┃  «yellow»▸ «concrete»T3 partir el aviso por sus se…
+10│  «removed»× «muted»ejecuta   rm -rf /  «faint»· no ejecutado                                             «muted»┃    «faint»T4 notas de versión
+11│  «added»✓ «muted»proceso   bun test  «faint»· listo                                                    «muted»┃    T6 revisar en Herdr y por ssh
+12│                                                                                   «muted»┃
+13│  «yellow+»// 001 Qué cambia                                                                «muted»┃  «yellow»// «structure»002  «concrete»CAMBIOS
+14│                                                                                   «muted»┃
+15│  «concrete»El aviso ya no se corta en 80 columnas: «yellow»wrapParts «concrete»lo parte por sus separadores   «structure»│  «muted»go/cmd/n-ein/ui.go       «added»+9   «removed»−3
+16│  «concrete»y la «concrete+»segunda línea «concrete»va con la misma sangría. Mira «yellowDim»la guía «faint»(docs/guia.md) «concrete»o        «structure»│  «muted»go/cmd/n-ein/ui_test.go «added»+14
+17│  «concrete»https://ejemplo.org/una/direccion/muy/larga/que/no/cabe/en/ningun/sitio/estrec   «structure»│  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
+18│  «concrete»ho.                                                                              «structure»│  «muted»imagen.png
+19│                                                                                   «structure»│
+20│  «yellow+»// 002 Sin marca de título                                                       «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
+21│                                                                                   «structure»│
+22│  «yellow»· «concrete»el corte cae siempre en «yellow»· «concrete», nunca a media palabra, y si la línea del           «structure»│  «faint»modelo    «muted»auto · medium
+23│    «concrete»elemento es larga sigue con sangría                                            «structure»│  «faint»rama      «muted»feat/aviso-80col
+24│    «yellow»· «concrete»un nivel más, con énfasis y otro y un_nombre_con_guiones                     «structure»│
+25│  «yellow»1. «concrete»primero                                                                       «structure»│  «faint»contexto   «muted»38% ━━━━«structure»━━━━━━
+26│  «yellow»2) «concrete»segundo                                                                       «structure»│
+29│  «structure»───────────────────────────────────────────────────────────────────────── «faint»↓ 24   «structure»│
+── 8 {"key":"h"}
+── 9 {"key":"ctrl+t"}
+── 10 {"key":"end"}
+ 2│  «yellow»2) «concrete»segundo                                                                       «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 3│                                                                                   «structure»│
+ 4│  «yellow»▏ «muted»una cita que también es lo bastante larga como para ocupar más de una línea    «structure»│  «muted»el aviso de versión nueva cabe
+ 5│  «yellow»▏ «muted»en ochenta columnas de ancho                                                   «structure»│  «muted»en 80 columnas sin mover el menú
+ 6│                                                                                   «structure»│
+ 7│  «structure»┌─ «faint»go                                                                            «structure»│  ✓ T1 reproducir en 80 columnas
+ 8│  «structure»│ «yellow»func «concrete»notice«syntaxPunct»(«concrete»parts «syntaxPunct»[]«syntaxType»string«syntaxPunct», «concrete»width «syntaxType»int«syntaxPunct») []«syntaxType»string «syntaxPunct»{                              «structure»│  ✓ T2 test del recorte
+ 9│  «structure»│     «syntaxComment»// Parte por los separadores, sin cortar una palabra. /* no */             «structure»│  «yellow»▸ «concrete»T3 partir el aviso por sus se…
+10│  «structure»│     «yellow»return «concrete»wrapParts«syntaxPunct»(«concrete»parts«syntaxPunct», «added»" · "«syntaxPunct», «yellowDim»0x1F«syntaxPunct»-«yellowDim»4«syntaxPunct») «syntaxComment»// fin                              «structure»│    «faint»T4 notas de versión
+11│  «structure»│ «syntaxPunct»}                                                                              «structure»│    «muted»T6 revisar en Herdr y por ssh
+12│                                                                                   «structure»│
+13│  «structure»┌─ «faint»diff                                                                          «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
+14│  «structure»│ «faint»@@ -1 +1 @@                                                                    «structure»│
+15│  «structure»│ «removed»-antes                                                                         «muted»┃  go/cmd/n-ein/ui.go       «added»+9   «removed»−3
+16│  «structure»│ «added»+después                                                                       «muted»┃  go/cmd/n-ein/ui_test.go «added»+14
+17│                                                                                   «muted»┃  …pa/notas-de-version.md«added»+120«removed»−1040
+18│  «concrete+»ancho «structure»│ «concrete+»líneas «structure»│ «concrete+»qué hace el menú en cada caso, contado con detalle              «muted»┃  imagen.png
+19│  «structure»──────┼────────┼──────────────────────────────────────────────────────────────   «muted»┃
+20│  «concrete»120   «structure»│ «concrete»1      «structure»│ «concrete»se queda en la «concrete+»fila 9 «concrete»porque el alto se reserva antes de        «muted»┃  «yellow»// «structure»003  «concrete»SESIÓN
+21│        «structure»│        │ «concrete»pintar                                                          «muted»┃
+22│  «structure»──────┼────────┼──────────────────────────────────────────────────────────────   «muted»┃  «faint»modelo    «muted»auto · medium
+23│  «concrete»80    «structure»│ «concrete»2      «structure»│ «concrete»fila 9 | igual                                                  «muted»┃  «faint»rama      «muted»feat/aviso-80col
+24│                                                                                   «muted»┃
+25│  «structure»──────────────────────────────────────────────────────────────────────────────   «muted»┃  «faint»contexto   «muted»38% ━━━━«structure»━━━━━━
+26│  «concrete»日本語のテキストも幅を守る。 Fin.                                                «muted»┃
+29│  «structure»───────────────────────────────────────────────────────────── «faint»↑ rueda o re pág   «structure»│
+── 11 {"key":"esc"}
+30│  «yellow»▸                                                                                «structure»│
+32│  «faint»enter envía · tab bloques · ? ayuda · ctrl+c salir
+cursor [4,30]

@@ -34,8 +34,11 @@ for platform in ['darwin-arm64', 'linux-amd64']:
         assert installer.with_name(installer_name + '.sha256').read_text().split() == [digest, installer_name]
         manifests.append(records)
 assert manifests[0].keys() == manifests[1].keys(), 'different payloads between platforms'
+# El instalador y el launcher compilado son de cada plataforma: iguales, uno de los paquetes llevaría el del otro.
+programs = [path for path in manifests[0] if path.startswith('launcher/') and path.endswith('.aot')]
+assert len(programs) == 1, f'one compiled launcher expected: {programs}'
 for path in manifests[0]:
-    if path not in ['bin/n-ein', 'bin/n-ein-install']:
-        assert manifests[0][path] == manifests[1][path], path
+    same = manifests[0][path] == manifests[1][path]
+    assert same != (path in ['bin/n-ein-install', *programs]), path
 assert f'bootstrap_tag="v{args.version}"' in (args.directory / 'install.sh').read_text()
 print('Release assets: same source, payload, hashes, modes and matching bootstrap installers: OK')

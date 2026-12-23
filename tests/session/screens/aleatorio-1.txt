@@ -1,0 +1,329 @@
+── 1 {"resize":[112,24]}
+24 filas
+ 0│  n_ein   session                                                                           proyecto · preview
+ 1│
+ 2│                                                                           │  // 001  JOB
+ 3│                             ▀                                             │
+ 4│   █▀▀▀▄           ▄▀▀▀▄    ▀█     █▀▀▀▄                                   │  el aviso de versión nueva cabe
+ 5│   █   █           █▀▀▀▀     █     █   █                                   │  en 80 columnas sin mover el menú
+ 6│   ▀   ▀   ▀▀▀▀▀    ▀▀▀     ▀▀▀    ▀   ▀                                   │
+ 7│                                                                           │  ▸ T10 tarea número 10 con un tí…
+ 8│                                                                           │  … 23 more · alt+t
+ 9│  /        commands, skills and templates                                  │
+10│  @        a file of the project                                           │  // 002  CHANGES
+11│  ctrl+t   show or hide the thinking                                       │
+12│  ctrl+o   unfold the output of the tools                                  │  src/modulo-0/fichero.ts
+13│                                                                           │  src/modulo-1/fichero.ts  +3   −1
+14│                                                                           │  … 13 more
+15│                                                                           │
+16│                                                                           │  // 003  SESSION
+17│                                                                           │
+18│                                                                           │  model     auto · medium
+19│  ──────────────────────────────────────────────────────────────────────   │  branch    feat/aviso-80col
+20│  ▸ tell me what you need                                                  │
+21│                                                                           │  context    38% ━━━━──────
+22│  enter sends · ? help · ctrl+c quit
+23│
+título n_ein · proyecto
+cursor [4,20]
+── 2 {"key":"G"}
+20│  ▸ G                                                                      │
+cursor [5,20]
+── 3 {"event":{"type":"settled","aborted":false}}
+── 4 {"text":" "}
+cursor [6,20]
+── 5 {"event":{"type":"toolStart","id":"t1","name":"grep","args":{"path":"go/cmd/n-ein/ui.go","command":"bun test","pattern":"x"}}}
+ 2│  ▸ searches  x · go/cmd/n-ein/ui.go                                       │  // 001  JOB
+ 3│                                                                           │
+ 4│                                                                           │  el aviso de versión nueva cabe
+ 5│                                                                           │  en 80 columnas sin mover el menú
+ 6│                                                                           │
+ 9│                                                                           │
+10│                                                                           │  // 002  CHANGES
+11│                                                                           │
+12│                                                                           │  src/modulo-0/fichero.ts
+22│  enter sends · tab blocks · ? help · ctrl+c quit
+── 6 {"event":{"type":"text","block":0,"text":"| a | b |\n|---|---|\n| 1 | dos y más |\n"}}
+ 4│  a │ b                                                                    │  el aviso de versión nueva cabe
+ 5│  ──┼──────────                                                            │  en 80 columnas sin mover el menú
+ 6│  1 │ dos y más                                                            │
+── 7 {"resize":[170,24]}
+ 0│  n_ein   session                                                                                                                                     proyecto · preview
+ 2│  ▸ searches  x · go/cmd/n-ein/ui.go                                                                                       │  // 001  JOB
+ 3│                                                                                                                           │
+ 4│  a │ b                                                                                                                    │  el aviso de versión nueva cabe en 80
+ 5│  ──┼──────────                                                                                                            │  columnas sin mover el menú
+ 6│  1 │ dos y más                                                                                                            │
+ 7│                                                                                                                           │  ▸ T10 tarea número 10 con un título que p…
+ 8│                                                                                                                           │  … 23 more · alt+t
+ 9│                                                                                                                           │
+10│                                                                                                                           │  // 002  CHANGES
+11│                                                                                                                           │
+12│                                                                                                                           │  src/modulo-0/fichero.ts
+13│                                                                                                                           │  src/modulo-1/fichero.ts            +3   −1
+14│                                                                                                                           │  … 13 more
+15│                                                                                                                           │
+16│                                                                                                                           │  // 003  SESSION
+17│                                                                                                                           │
+18│                                                                                                                           │  model     auto · medium
+19│  ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────   │  branch    feat/aviso-80col
+20│  ▸ G                                                                                                                      │
+21│                                                                                                                           │  context    38% ━━━━──────
+── 8 {"mouse":"press","at":[58,20]}
+── 9 {"mouse":"release","at":[58,20]}
+── 10 {"key":"enter"}
+ 8│  ▏ G                                                                                                                      │  … 23 more · alt+t
+17│   a   thinking…  0 s · esc interrupts                                                                                     │
+20│  ▸ type to redirect ein · enter queues it                                                                                 │
+22│  enter queues · esc interrupts · tab blocks · ? help · ctrl+c quit
+título ▸ n_ein · proyecto · thinking
+cursor [4,20]
+→ "encargo G"
+── 11 {"event":{"type":"toolStart","id":"t2","name":"nein_ask","args":{"path":"go/cmd/n-ein/ui_test.go","command":"bun test","pattern":"x"}}}
+10│  ▸ asks                                                                                                                   │  // 002  CHANGES
+17│   a   asking…  0 s · esc interrupts                                                                                       │
+título ▸ n_ein · proyecto · asking
+── 12 {"event":{"type":"toolStart","id":"t3","name":"bash","args":{"path":"src/ñandú/índice.ts","command":"bun test","pattern":"x"}}}
+11│  ▸ runs      bun test                                                                                                     │
+17│   a   testing…  0 s · esc interrupts                                                                                      │
+título ▸ n_ein · proyecto · testing
+── 13 {"text":"línea ñ"}
+20│  ▸ línea ñ                                                                                                                │
+cursor [11,20]
+── 14 {"survey":{"doc":true,"objective":"el aviso de versión nueva cabe en 80 columnas sin mover el menú","tasks":[{"state":"done","text":"T1 · reproducir en 80 columnas — test rojo"},{"state":"done","text":"T2 · test del recorte — verde"},{"state":"open","text":"T3 · partir el aviso por sus separadores sin cortar ninguna palabra — lo que entrega. Blocked by: T2."},{"state":"waiting","text":"T4 · notas de versión — espera: Samu"},{"state":"dropped","text":"T5 · otra cosa — descartada: no hace falta"},{"state":"open","text":"T6 · revisar en **Herdr** y por `ssh`"}],"changes":[{"path":"go/cmd/n-ein/ui.go","added":9,"removed":3},{"path":"go/cmd/n-ein/ui_test.go","added":14,"removed":0},{"path":"docs/una/carpeta/bastante/larga/para/que/no/quepa/notas-de-version.md","added":120,"removed":1040},{"path":"imagen.png","added":0,"removed":0}],"branch":"feat/aviso-80col","stats":{"session":"s-1","model":"nein/auto","thinking":"medium","contextPercent":38.2,"output":0}}}
+ 7│                                                                                                                           │  ▸ T3 partir el aviso por sus separadores …
+ 8│  ▏ G                                                                                                                      │  … 4 more · alt+t
+12│                                                                                                                           │  go/cmd/n-ein/ui.go                 +9   −3
+13│                                                                                                                           │  go/cmd/n-ein/ui_test.go           +14
+14│                                                                                                                           │  … 2 more
+── 15 {"key":"]"}
+20│  ▸ línea ñ]                                                                                                               │
+cursor [12,20]
+── 16 {"event":{"type":"message","stop":"stop","error":"","blocks":[]}}
+17│   a   thinking…  0 s · esc interrupts                                                                                     │
+título ▸ n_ein · proyecto · thinking
+── 17 {"resize":[120,45]}
+45 filas
+ 0│  n_ein   session                                                                                   proyecto · preview
+ 2│  ▸ searches  x · go/cmd/n-ein/ui.go                                               │  // 001  JOB
+ 3│                                                                                   │
+ 4│  a │ b                                                                            │  el aviso de versión nueva cabe
+ 5│  ──┼──────────                                                                    │  en 80 columnas sin mover el menú
+ 6│  1 │ dos y más                                                                    │
+ 7│                                                                                   │  ✓ T1 reproducir en 80 columnas
+ 8│  ▏ G                                                                              │  ✓ T2 test del recorte
+ 9│                                                                                   │  ▸ T3 partir el aviso por sus se…
+10│  ▸ asks                                                                           │    T4 notas de versión
+11│  ▸ runs      bun test                                                             │    T6 revisar en Herdr y por ssh
+12│                                                                                   │
+13│                                                                                   │  // 002  CHANGES
+14│                                                                                   │
+15│                                                                                   │  go/cmd/n-ein/ui.go       +9   −3
+16│                                                                                   │  go/cmd/n-ein/ui_test.go +14
+17│                                                                                   │  …pa/notas-de-version.md+120−1040
+18│                                                                                   │  imagen.png
+19│                                                                                   │
+20│                                                                                   │  // 003  SESSION
+21│                                                                                   │
+22│                                                                                   │  model     auto · medium
+23│                                                                                   │  branch    feat/aviso-80col
+24│                                                                                   │
+25│                                                                                   │  context    38% ━━━━──────
+26│                                                                                   │
+27│                                                                                   │
+28│                                                                                   │
+29│                                                                                   │
+30│                                                                                   │
+31│                                                                                   │
+32│                                                                                   │
+33│                                                                                   │
+34│                                                                                   │
+35│                                                                                   │
+36│                                                                                   │
+37│                                                                                   │
+38│   a   thinking…  0 s · esc interrupts                                             │
+39│                                                                                   │
+40│  ──────────────────────────────────────────────────────────────────────────────   │
+41│  ▸ línea ñ]                                                                       │
+42│                                                                                   │
+43│  enter queues · esc interrupts · tab blocks · ? help · ctrl+c quit
+44│
+cursor [12,41]
+── 18 {"event":{"type":"thinking","block":0,"text":"\n\n"}}
+── 19 {"event":{"type":"question","question":{"id":"p1","method":"input","title":"Comando destructivo","options":["una — con nota","dos"],"message":"un mensaje"}}}
+35│  ──────────────────────────────────────────────────────────────────────────────   │
+37│  // 001  COMANDO DESTRUCTIVO                                                      │
+38│                                                                                   │
+39│  un mensaje                                                                       │
+40│                                                                                   │
+41│  ▸ █                                                                              │
+43│  enter answers · esc cancel · tab fold
+título ? n_ein · proyecto
+cursor null
+── 20 {"key":"j"}
+── 21 {"text":"s"}
+── 22 {"key":"tab"}
+35│                                                                                   │
+37│                                                                                   │
+39│                                                                                   │
+41│                                                                                   │
+43│
+44│  tab open · Comando destructivo
+── 23 {"event":{"type":"toolStart","id":"t4","name":"nein_ask","args":{"path":"src/ñandú/índice.ts","command":"bun test","pattern":"x"}}}
+12│  ▸ asks                                                                           │
+── 24 {"event":{"type":"message","stop":"error","error":"","blocks":[]}}
+13│  × failed                                                                         │  // 002  CHANGES
+── 25 {"text":"/sesiones"}
+── 26 {"event":{"type":"toolEnd","id":"t1","name":"bash","output":"","failed":false,"ran":true}}
+ 2│  ✓ searches  x · go/cmd/n-ein/ui.go  · no results                                 │  // 001  JOB
+── 27 {"event":{"type":"text","block":0,"text":"> cita\n"}}
+15│  ▏ cita                                                                           │  go/cmd/n-ein/ui.go       +9   −3
+── 28 {"key":"]"}
+── 29 {"wheel":1,"at":[10,8]}
+── 30 {"event":{"type":"question","question":{"id":"p2","method":"select","title":"PERFIL","options":["una — con nota","dos"],"message":"un mensaje"}}}
+── 31 {"key":"ctrl+up"}
+── 32 {"event":{"type":"thinking","block":0,"text":"```ts\nconst a = 1; // x\n"}}
+16│  ┌─ ts                                                                            │  go/cmd/n-ein/ui_test.go +14
+17│  │ const a = 1; // x                                                              │  …pa/notas-de-version.md+120−1040
+── 33 {"key":"k"}
+── 34 {"text":"/sesiones"}
+── 35 {"key":"backspace"}
+── 36 {"event":{"type":"message","stop":"stop","error":"","blocks":[]}}
+── 37 {"mouse":"press","at":[38,26]}
+── 38 {"mouse":"release","at":[38,26]}
+── 39 {"event":{"type":"toolEnd","id":"t2","name":"bash","output":"línea 1\nlínea 2\nlínea 3\nlínea 4\nlínea 5\nlínea 6\nlínea 7\nlínea 8\nlínea 9\nlínea 10\nlínea 11\nlínea 12\nlínea 13\nlínea 14\nlínea 15\nlínea 16\nlínea 17\nlínea 18\nlínea 19\nlínea 20\nlínea 21\nlínea 22\nlínea 23\nlínea 24\nlínea 25\nlínea 26\nlínea 27\nlínea 28\nlínea 29\nlínea 30\nlínea 31\nlínea 32\nlínea 33\nlínea 34\nlínea 35\nlínea 36\nlínea 37\nlínea 38\nlínea 39\nlínea 40\nlínea 41\nlínea 42\nlínea 43\nlínea 44\nlínea 45\nlínea 46\nlínea 47\nlínea 48\nlínea 49\nlínea 50","failed":false,"ran":true}}
+10│  ✓ asks        · no answer                                                        │    T4 notas de versión
+── 40 {"event":{"type":"text","block":0,"text":"```\n"}}
+19│  │                                                                                │
+── 41 {"event":{"type":"text","block":0,"text":"```\n"}}
+19│                                                                                   │
+── 42 {"key":"tab"}
+35│  ──────────────────────────────────────────────────────────────────────────────   │
+37│  // 001  COMANDO DESTRUCTIVO  · 1 of 2                                            │
+39│  un mensaje                                                                       │
+41│  ▸ █                                                                              │
+43│  enter answers · esc cancel · tab fold
+44│
+── 43 {"key":"tab"}
+35│                                                                                   │
+37│                                                                                   │
+39│                                                                                   │
+41│                                                                                   │
+43│
+44│  tab open · Comando destructivo
+── 44 {"event":{"type":"text","block":0,"text":"Un párrafo con **negrita** y `código`. "}}
+19│  Un párrafo con negrita y `código`.                                               │
+── 45 {"event":{"type":"toolEnd","id":"t3","name":"bash","output":"","failed":false,"ran":true}}
+11│  ✓ runs      bun test  · no output                                                │    T6 revisar en Herdr y por ssh
+── 46 {"event":{"type":"message","stop":"stop","error":"","blocks":[]}}
+── 47 {"event":{"type":"toolStart","id":"t5","name":"bash","args":{"path":"go/cmd/n-ein/ui_test.go","command":"bun test","pattern":"x"}}}
+21│  ▸ runs      bun test                                                             │
+── 48 {"survey":{"doc":true,"objective":"el aviso de versión nueva cabe en 80 columnas sin mover el menú","tasks":[{"state":"done","text":"T1 · tarea número 1 con un título que pide más de una línea en el carril — detalle"},{"state":"done","text":"T2 · tarea número 2 con un título que pide más de una línea en el carril — detalle"},{"state":"done","text":"T3 · tarea número 3 con un título que pide más de una línea en el carril — detalle"},{"state":"done","text":"T4 · tarea número 4 con un título que pide más de una línea en el carril — detalle"},{"state":"done","text":"T5 · tarea número 5 con un título que pide más de una línea en el carril — detalle"},{"state":"done","text":"T6 · tarea número 6 con un título que pide más de una línea en el carril — detalle"},{"state":"done","text":"T7 · tarea número 7 con un título que pide más de una línea en el carril — detalle"},{"state":"done","text":"T8 · tarea número 8 con un título que pide más de una línea en el carril — detalle"},{"state":"done","text":"T9 · tarea número 9 con un título que pide más de una línea en el carril — detalle"},{"state":"open","text":"T10 · tarea número 10 con un título que pide más de una línea en el carril — detalle"},{"state":"open","text":"T11 · tarea número 11 con un título que pide más de una línea en el carril — detalle"},{"state":"open","text":"T12 · tarea número 12 con un título que pide más de una línea en el carril — detalle"},{"state":"open","text":"T13 · tarea número 13 con un título que pide más de una línea en el carril — detalle"},{"state":"open","text":"T14 · tarea número 14 con un título que pide más de una línea en el carril — detalle"},{"state":"open","text":"T15 · tarea número 15 con un título que pide más de una línea en el carril — detalle"},{"state":"open","text":"T16 · tarea número 16 con un título que pide más de una línea en el carril — detalle"},{"state":"open","text":"T17 · tarea número 17 con un título que pide más de una línea en el carril — detalle"},{"state":"open","text":"T18 · tarea número 18 con un título que pide más de una línea en el carril — detalle"},{"state":"open","text":"T19 · tarea número 19 con un título que pide más de una línea en el carril — detalle"},{"state":"open","text":"T20 · tarea número 20 con un título que pide más de una línea en el carril — detalle"},{"state":"open","text":"T21 · tarea número 21 con un título que pide más de una línea en el carril — detalle"},{"state":"open","text":"T22 · tarea número 22 con un título que pide más de una línea en el carril — detalle"},{"state":"open","text":"T23 · tarea número 23 con un título que pide más de una línea en el carril — detalle"},{"state":"open","text":"T24 · tarea número 24 con un título que pide más de una línea en el carril — detalle"}],"changes":[{"path":"src/modulo-0/fichero.ts","added":0,"removed":0},{"path":"src/modulo-1/fichero.ts","added":3,"removed":1},{"path":"src/modulo-2/fichero.ts","added":6,"removed":2},{"path":"src/modulo-3/fichero.ts","added":9,"removed":3},{"path":"src/modulo-4/fichero.ts","added":12,"removed":4},{"path":"src/modulo-5/fichero.ts","added":15,"removed":5},{"path":"src/modulo-6/fichero.ts","added":18,"removed":6},{"path":"src/modulo-7/fichero.ts","added":21,"removed":7},{"path":"src/modulo-8/fichero.ts","added":24,"removed":8},{"path":"src/modulo-9/fichero.ts","added":27,"removed":9},{"path":"src/modulo-10/fichero.ts","added":30,"removed":10},{"path":"src/modulo-11/fichero.ts","added":33,"removed":11},{"path":"src/modulo-12/fichero.ts","added":36,"removed":12},{"path":"src/modulo-13/fichero.ts","added":39,"removed":13},{"path":"src/modulo-14/fichero.ts","added":42,"removed":14}],"branch":"feat/aviso-80col","stats":{"session":"s-1","model":"nein/auto","thinking":"medium","contextPercent":38.2,"output":0}}}
+ 7│                                                                                   │  ✓ T1 tarea número 1 con un títu…
+ 8│  ▏ G                                                                              │  ✓ T2 tarea número 2 con un títu…
+ 9│                                                                                   │  ✓ T3 tarea número 3 con un títu…
+10│  ✓ asks        · no answer                                                        │  ✓ T4 tarea número 4 con un títu…
+11│  ✓ runs      bun test  · no output                                                │  ✓ T5 tarea número 5 con un títu…
+12│  ▸ asks                                                                           │  ✓ T6 tarea número 6 con un títu…
+13│  × failed                                                                         │  ✓ T7 tarea número 7 con un títu…
+14│                                                                                   │  ✓ T8 tarea número 8 con un títu…
+15│  ▏ cita                                                                           │  ✓ T9 tarea número 9 con un títu…
+16│  ┌─ ts                                                                            │  ▸ T10 tarea número 10 con un tí…
+17│  │ const a = 1; // x                                                              │    T11 tarea número 11 con un tí…
+18│                                                                                   │    T12 tarea número 12 con un tí…
+19│  Un párrafo con negrita y `código`.                                               │    T13 tarea número 13 con un tí…
+20│                                                                                   │    T14 tarea número 14 con un tí…
+21│  ▸ runs      bun test                                                             │    T15 tarea número 15 con un tí…
+22│                                                                                   │    T16 tarea número 16 con un tí…
+23│                                                                                   │    T17 tarea número 17 con un tí…
+24│                                                                                   │    T18 tarea número 18 con un tí…
+25│                                                                                   │    T19 tarea número 19 con un tí…
+26│                                                                                   │    T20 tarea número 20 con un tí…
+27│                                                                                   │    T21 tarea número 21 con un tí…
+28│                                                                                   │    T22 tarea número 22 con un tí…
+29│                                                                                   │  … 2 more · alt+t
+31│                                                                                   │  // 002  CHANGES
+33│                                                                                   │  src/modulo-0/fichero.ts
+34│                                                                                   │  src/modulo-1/fichero.ts  +3   −1
+35│                                                                                   │  … 13 more
+37│                                                                                   │  // 003  SESSION
+39│                                                                                   │  model     auto · medium
+40│                                                                                   │  branch    feat/aviso-80col
+42│                                                                                   │  context    38% ━━━━──────
+── 49 {"key":"]"}
+── 50 {"wait":2500}
+── 51 {"key":"ctrl+up"}
+── 52 {"event":{"type":"thinking","block":2,"text":"texto suelto que sigue y sigue hasta que no cabe "}}
+23│  texto suelto que sigue y sigue hasta que no cabe                                 │    T17 tarea número 17 con un tí…
+── 53 {"event":{"type":"text","block":2,"text":"\n\n"}}
+── 54 {"text":"@ui"}
+── 55 {"event":{"type":"thinking","block":2,"text":"日本語 "}}
+25│  日本語                                                                           │    T19 tarea número 19 con un tí…
+── 56 {"key":"c"}
+── 57 {"key":"enter"}
+── 58 {"text":"n"}
+── 59 {"event":{"type":"text","block":2,"text":"\n\n"}}
+── 60 {"key":"?"}
+── 61 {"key":"G"}
+── 62 {"text":"hola"}
+── 63 {"wait":80}
+── 64 {"wheel":-1,"at":[10,8]}
+── 65 {"event":{"type":"settled","aborted":false}}
+27│  ✓ 2 s · 4 tools · ctx 38%                                                        │    T21 tarea número 21 con un tí…
+── 66 {"key":"j"}
+── 67 {"text":"/mod"}
+── 68 {"key":"G"}
+── 69 {"wait":2500}
+── 70 {"event":{"type":"settled","aborted":true}}
+29│  · interrupted                                                                    │  … 2 more · alt+t
+── 71 {"key":"shift+enter"}
+── 72 {"event":{"type":"toolEnd","id":"t4","name":"bash","output":"","failed":false,"ran":true}}
+10│  ✓ 3 tools   2 asks · 1 runs  · 5 s                                               │  ✓ T4 tarea número 4 con un títu…
+11│  × failed                                                                         │  ✓ T5 tarea número 5 con un títu…
+12│                                                                                   │  ✓ T6 tarea número 6 con un títu…
+13│  ▏ cita                                                                           │  ✓ T7 tarea número 7 con un títu…
+14│  ┌─ ts                                                                            │  ✓ T8 tarea número 8 con un títu…
+15│  │ const a = 1; // x                                                              │  ✓ T9 tarea número 9 con un títu…
+16│                                                                                   │  ▸ T10 tarea número 10 con un tí…
+17│  Un párrafo con negrita y `código`.                                               │    T11 tarea número 11 con un tí…
+19│  ▸ runs      bun test                                                             │    T13 tarea número 13 con un tí…
+21│  texto suelto que sigue y sigue hasta que no cabe                                 │    T15 tarea número 15 con un tí…
+23│  日本語                                                                           │    T17 tarea número 17 con un tí…
+25│  ✓ 2 s · 4 tools · ctx 38%                                                        │    T19 tarea número 19 con un tí…
+27│  · interrupted                                                                    │    T21 tarea número 21 con un tí…
+29│                                                                                   │  … 2 more · alt+t
+── 73 {"text":" "}
+── 74 {"text":"hola"}
+── 75 {"key":"ctrl+b"}
+── 76 {"key":"?"}
+── 77 {"text":"/sesiones"}
+── 78 {"key":"home"}
+── 79 {"event":{"type":"toolStart","id":"t6","name":"read","args":{"path":"notas.md","command":"bun test","pattern":"x"}}}
+28│  ▸ reads     notas.md                                                             │    T22 tarea número 22 con un tí…
+── 80 {"key":"ctrl+down"}
+── 81 {"key":"ctrl+b"}
+── 82 {"key":"ctrl+p"}
+── 83 {"key":"shift+up"}
+── 84 {"wait":700}
+── 85 {"key":"pgup"}
+── 86 {"event":{"type":"toolEnd","id":"t5","name":"bash","output":"una\ndos","failed":false,"ran":true}}
+19│  ✓ runs      bun test  · 2 lines                                                  │    T13 tarea número 13 con un tí…
+── 87 {"wheel":-1,"at":[10,8]}
+── 88 {"event":{"type":"text","block":2,"text":"| a | b |\n|---|---|\n| 1 | dos y más |\n"}}
+25│  a │ b                                                                            │    T19 tarea número 19 con un tí…
+26│  ──┼──────────                                                                    │    T20 tarea número 20 con un tí…
+27│  1 │ dos y más                                                                    │    T21 tarea número 21 con un tí…
+28│                                                                                   │    T22 tarea número 22 con un tí…
+29│  ✓ 2 s · 4 tools · ctx 38%                                                        │  … 2 more · alt+t
+31│  · interrupted                                                                    │  // 002  CHANGES
+32│  ▸ reads     notas.md                                                             │
+── 89 {"event":{"type":"toolStart","id":"t7","name":"edit","args":{"path":"go/cmd/n-ein/ui_test.go","command":"bun test","pattern":"x"}}}
+33│  ▸ edits     go/cmd/n-ein/ui_test.go                                              │  src/modulo-0/fichero.ts
+── 90 {"event":{"type":"text","block":2,"text":"// 003 Título\n"}}
+28│  // 003 Título                                                                    │    T22 tarea número 22 con un tí…
+29│                                                                                   │  … 2 more · alt+t
+30│  ✓ 2 s · 4 tools · ctx 38%                                                        │
+31│                                                                                   │  // 002  CHANGES
+32│  · interrupted                                                                    │
+33│  ▸ reads     notas.md                                                             │  src/modulo-0/fichero.ts
+34│  ▸ edits     go/cmd/n-ein/ui_test.go                                              │  src/modulo-1/fichero.ts  +3   −1

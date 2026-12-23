@@ -40,11 +40,7 @@ export class TeamManager {
   private activity = new Map<string, string>();
   constructor(readonly options: TeamOptions) {
     this.store = new TeamStore(options.cwd);
-    this.host =
-      options.host ??
-      (existsSync(join(options.root, "bin/n-ein"))
-        ? join(options.root, "bin/n-ein")
-        : join(options.root, "dist/n-ein"));
+    this.host = options.host ?? join(options.root, "bin/n-ein");
   }
   get isClosing() {
     return this.closing;

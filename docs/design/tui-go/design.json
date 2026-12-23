@@ -25,7 +25,7 @@
   "implementation": {
     "file": "02-puesto.html",
     "status": "implemented",
-    "note": "Implementada como nein tui en go/internal/tui sobre go/internal/engine (Pi por RPC). Es una interfaz de terminal: no tiene URL de vista previa."
+    "note": "Implementada como nein tui en Go el 11 de diciembre; desde el 23, en session/src con Pi dentro. Es una interfaz de terminal: no tiene URL de vista previa."
   },
   "acceptance": {
     "file": "02-puesto.html",

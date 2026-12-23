@@ -1,0 +1,81 @@
+── 1 {"resize":[100,40]}
+40 filas
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»revisor                                                                «faint»demo · feat/clip
+ 1│
+ 2│  «yellow»// «structure»000  «concrete»REVISIÓN · feat/clip
+ 3│  «muted»head bbbbbbb · base aaaaaaa · gpt-6.2-sol high · 2 revisiones · 0,40 $ · estimado parcial · «muted→https://example.test/pr/1»PR
+ 4│
+ 5│  «faint»qué cambia   «concrete+»hallazgos 4   «faint»cambios 3
+ 6│
+ 7│  «yellow»// «structure»002  «concrete»HALLAZGOS
+ 8│
+ 9│  «muted»vigentes · 2 · seguridad 1
+10│
+11│«yellow/focusBand»▸«/focusBand» «concrete/focusBand+»01«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»alto«/focusBand» «muted/focusBand»·«/focusBand» «yellow/focusBand+»seguridad«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»fallo«/focusBand» «muted/focusBand»·«/focusBand» «concrete/focusBand»ya«/focusBand» «concrete/focusBand»estaba«/focusBand» «concrete/focusBand»antes«/focusBand» «concrete/focusBand»de«/focusBand» «concrete/focusBand»la«/focusBand» «concrete/focusBand»rama«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»nuevo«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»sonda:«/focusBand» «muted/focusBand»fallo«/focusBand» «muted/focusBand»reproducido«/focusBand»    
+12│     «concrete+»Corta nombres largos sin avisar de que falta texto, y quien lee no sabe que el nombre seguía
+13│     «concrete»Un nombre largo se ve cortado.
+14│     «muted»detectado en: PR 1 · última comprobación: Integración (sigue)
+15│     «faint»text.ts@bbbbbbb:L2 · long.ts@bbbbbbb:L40-L42 · fuera.ts@ccccccc:L9
+16│     «muted»¿es válido?  «faint»1 vale  2 descartar  3 investigar
+17│     «concrete+»[✓] enviar a n_ein
+18│
+19│  «concrete+»03 «muted»· medio · pregunta · nuevo
+20│     «concrete+»¿Y con emoji? 👩‍💻 日本語
+21│     «concrete»Un nombre largo se ve cortado.
+22│     «faint»text.ts@ccccccc:L1
+23│     «muted»¿es válido?  «faint»1 vale  2 descartar  3 investigar
+24│     «faint»[ ] enviar a n_ein
+25│
+26│  «muted»sin comprobar en la última revisión · 1
+27│
+28│  «concrete+»02 «muted»· bajo · olor · sin comprobar · sonda: resultado inconcluso
+29│     «concrete+»Sin elegir
+30│     «concrete»Algo menor.
+31│     «muted»Sonda histórica sin resultado explícito de la condición comprobada.
+32│     «muted»¿es válido?  «faint»1 vale  2 descartar  3 investigar
+33│     «faint»— no se envía
+34│
+35│  «muted»resueltos · 1 · plegado · enter abre
+36│
+37│  «faint»↓ 6 líneas más · rueda o ctrl+d/ctrl+u
+38│  «concrete»1 para corregir · a se lo pasa a n_ein, o di «aplica la revisión»
+39│  «faint»j/k mover · 1/2/3 valorar · espacio enviar · m motivo · c cita · a aplicar · ? ayuda
+→ "vista "
+── 2 {"key":"m"}
+38│  «muted»motivo: «yellow»█
+39│  «faint»enter guardar · esc cancelar
+── 3 {"text":"luego lo miro"}
+38│  «muted»motivo: «concrete»luego lo miro«yellow»█
+── 4 {"key":"enter"}
+18│     «muted»motivo: luego lo miro
+19│
+20│  «concrete+»03 «muted»· medio · pregunta · nuevo
+21│     «concrete+»¿Y con emoji? 👩‍💻 日本語
+22│     «concrete»Un nombre largo se ve cortado.
+23│     «faint»text.ts@ccccccc:L1
+24│     «muted»¿es válido?  «faint»1 vale  2 descartar  3 investigar
+25│     «faint»[ ] enviar a n_ein
+26│
+27│  «muted»sin comprobar en la última revisión · 1
+28│
+29│  «concrete+»02 «muted»· bajo · olor · sin comprobar · sonda: resultado inconcluso
+30│     «concrete+»Sin elegir
+31│     «concrete»Algo menor.
+32│     «muted»Sonda histórica sin resultado explícito de la condición comprobada.
+33│     «muted»¿es válido?  «faint»1 vale  2 descartar  3 investigar
+34│     «faint»— no se envía
+35│
+36│  «muted»resueltos · 1 · plegado · enter abre
+37│  «faint»↓ 7 líneas más · rueda o ctrl+d/ctrl+u
+38│  «concrete»motivo guardado para cuando valores: 1 vale · 2 descartar · 3 investigar
+39│  «faint»j/k mover · 1/2/3 valorar · espacio enviar · m motivo · c cita · a aplicar · ? ayuda
+── 5 {"key":"m"}
+38│  «muted»motivo: «concrete»luego lo miro«yellow»█
+39│  «faint»enter guardar · esc cancelar
+── 6 {"key":"esc"}
+38│  «concrete»1 para corregir · a se lo pasa a n_ein, o di «aplica la revisión»
+39│  «faint»j/k mover · 1/2/3 valorar · espacio enviar · m motivo · c cita · a aplicar · ? ayuda
+── 7 {"key":"2"}
+16│     «muted»¿es válido?  «faint»1 vale  «concrete+»2 descartar  «faint»3 investigar
+17│     «faint»— no se envía
+→ "valora f1 descartar «luego lo miro»"

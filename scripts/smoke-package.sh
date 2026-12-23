@@ -11,9 +11,6 @@ export N_EIN_MODELS_FILE="$test_dir/models.json"
 export N_EIN_LANG_FILE="$test_dir/lang.json"
 export N_EIN_PREFERENCES_FILE="$test_dir/preferences.md"
 export N_EIN_SYSTEM_TMPDIR="$test_dir"
-# Una sesión abierta desde n_ein exporta N_EIN_ROOT, y el launcher lo antepone a su ubicación:
-# sin quitarlo, `bin/n-ein` probaría el paquete instalado del usuario en vez del candidato.
-unset N_EIN_ROOT
 
 candidate="$test_dir/candidate"
 target="$test_dir/installations/preview"
@@ -42,18 +39,30 @@ bun -e '
   finally {live.close();}
 ' "$target" "$project"
 "$target/bin/n-ein" --project "$project" work status --json > "$test_dir/work-status.json"
-# El canal de la TUI responde desde la instalación, sin sesiones ni modelo.
-printf '{"id":1,"op":"version","session":"smoke"}\n' | "$target/bin/n-ein-previewer" serve --stdio > "$test_dir/previewer-stdio"
-rg -q '"error":"sesión desconocida"' "$test_dir/previewer-stdio"
+# La TUI del revisor abre, valora y sale desde la instalación, sin modelo.
+N_EIN_PRODUCT_ROOT="$target" bun run "$repo_dir/tests/reviewer/open.ts" > /dev/null
 # `nein previewer` llega al revisor instalado; su diagnóstico es el que muestra doctor --runtime.
 "$target/bin/n-ein" --project "$project" previewer check > "$test_dir/previewer-check"
 rg -q '^// 003 REVISOR · .* · TUI lista$' "$test_dir/previewer-check"
+# El launcher instalado abre su portada y cada cosa, sin checkout alrededor.
+N_EIN_PRODUCT_ROOT="$target" bun run "$repo_dir/tests/launcher/open.ts" > /dev/null
+# Con el Bun que n_ein instala abre el programa compilado, que hace lo mismo.
+bun_version="$(bun -e 'console.log((await Bun.file(process.argv[1]).json()).bun.version)' "$target/runtime.json")"
+own_bun="$HOME/.n_ein/runtimes/bun/$bun_version/bin"
+if [[ -x "$own_bun/bun" ]]; then
+  PATH="$own_bun:$PATH" bash -x "$target/bin/n-ein" --help 2>&1 | rg -q -- '--aot-program-file .*/launcher-'
+  PATH="$own_bun:$PATH" N_EIN_PRODUCT_ROOT="$target" bun run "$repo_dir/tests/launcher/open.ts" > /dev/null
+else
+  printf '[PEND] :: LAUNCHER_AOT :: el Bun gestionado %s no está instalado\n' "$bun_version"
+fi
 # `nein tui` existe en el launcher instalado y no se abre a ciegas sin una terminal delante.
 if "$target/bin/n-ein" --project "$project" tui < /dev/null > /dev/null 2> "$test_dir/tui-err"; then
   printf 'nein tui debía negarse sin terminal.\n' >&2
   exit 1
 fi
 rg -q 'nein tui necesita una terminal' "$test_dir/tui-err"
+# La interfaz de sesión abre, responde y se retoma desde el paquete instalado.
+N_EIN_PRODUCT_ROOT="$target" bun run "$repo_dir/tests/session/launcher.ts" > /dev/null
 
 # La ruta nueva también funciona desde el paquete, antes de crear sesiones o llamar al modelo.
 git init -q -b main "$project"

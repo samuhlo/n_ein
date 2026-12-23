@@ -182,6 +182,8 @@ Detalle en [diseño](02-diseno.md#documento-de-trabajo).
 
 ### p_reviewer en la terminal (3 de diciembre)
 
+Desde el 23 de diciembre la TUI está en TypeScript, en el mismo proceso que el almacén ([decisión](#de-go-a-typescript-por-fases-23-de-diciembre)): de aquí siguen vigentes el producto y su comportamiento, no el lenguaje ni el canal `serve --stdio`.
+
 Samu trabaja casi siempre por SSH en el Mac mini, dentro de Herdr, y la web del revisor le resultaba incómoda: escuchaba en 127.0.0.1 con un puerto aleatorio y solo aceptaba ese nombre, así que por SSH pedía un túnel que caducaba con cada arranque. Pidió el revisor en Go, con la estética y las teclas del launcher, abierto en una pestaña de Herdr, y mejor comunicación con n_ein. Tras el plan respondió «1 1 Si 2 recomendacion 3 recomendacion. Hazlo». Decisiones:
 
 - **Go pinta, TS sigue siendo dueño de los datos.** La TUI (`go/internal/reviewer`) habla por JSON en líneas con `n-ein-previewer serve --stdio`; TS conserva el almacén, su esquema, la composición de la vista, el motor y el traspaso. Descartados: que Go leyera SQLite (dependencia nueva y reglas duplicadas) y reutilizar la API HTTP (mantenía el puerto y el token).
@@ -192,6 +194,8 @@ Samu trabaja casi siempre por SSH en el Mac mini, dentro de Herdr, y la web del 
 Detalle en la [guía](guia.md) y en [su encargo](work/closed/2026-12-03-revisor-terminal.md).
 
 ### Interfaz de sesión propia en Go, con Pi como motor (11 de diciembre)
+
+Desde el 23 de diciembre la interfaz está en TypeScript con Pi dentro ([decisión](#de-go-a-typescript-por-fases-23-de-diciembre)): de aquí siguen vigentes el producto y su comportamiento, no el lenguaje, el RPC ni el relevo por fichero.
 
 Samu preguntó el 10 de diciembre si merecía la pena un harness propio «totalmente controlado por mi», en Rust o Go. Tras la [investigación](investigacion/2026-12-10-pi-bajo-tui-go.md) eligió empezar por la interfaz: «lo hariamso con Go y bubble tea, y dejariamos una interfaz chula acorde con nein», con Pi por debajo «como primera aproximacion», sin quitar Pi ni Claude: «este seria como el main agent, y los otros estan ahi para quien los prefiera». De las [tres maquetas](design/tui-go/) eligió la B el 11 de diciembre. Decisiones:
 
@@ -335,6 +339,24 @@ Samu pidió «guardar perfiles de modelos para cada cosa. Por ejemplo, uno todo 
 - Fuera: perfiles con pin por repositorio (ya descartados el 3 de noviembre) y `nein claude`, que tiene su propio sistema de límites.
 
 Comprobado con Pi real por RPC y proveedores simulados; no se ha observado un corte real de cuota. Detalle en [su encargo](work/closed/2026-12-21-perfiles-modelos.md).
+
+### De Go a TypeScript, por fases (23 de diciembre)
+
+Samu pidió valorar de nuevo pasar todo a TypeScript y usar `bun compile`: es su lenguaje principal y el de los agentes con los que trabaja. Con las [medidas](investigacion/2026-12-21-bun-compile-y-tui-en-typescript.md#medidas-del-23-de-diciembre) delante eligió «Todo a TypeScript, por fases» y «Registrar y empezar». Sustituye a [launcher e instalador en Go](02-diseno.md#frontera-entre-lenguajes) y a la [interfaz de sesión en Go](#interfaz-de-sesión-propia-en-go-con-pi-como-motor-11-de-diciembre) a medida que llega cada fase.
+
+- **El motivo es el lenguaje y la duplicación, no el compilador.** El 59 % del producto estaba en Go, que Samu no usa a diario, y documento de trabajo, actividad, recibos, modelos, idioma y títulos existen dos veces.
+- **Orden:** Bun 1.5, `nein tui`, revisor, launcher e instalador. Cada fase deja un producto completo y se decide con la anterior ya en uso.
+- **`nein tui` corre sin compilar**, con Pi dentro del proceso por su SDK. Compilada llevaría una versión de Pi fija en el binario, y Pi cambia cada semana.
+- **El launcher se compila con `--no-compile-runtime`**, sobre el Bun que n_ein ya fija.
+- **El instalador va el último**, cuando el compilador deje de ser experimental: es donde un fallo hace más daño.
+- **La versión en Go no se retira hasta que la nueva la iguale** y haya hecho encargos reales. Mientras tanto no recibe funciones nuevas, solo arreglos.
+- **Precio aceptado:** más acoplamiento a Pi (piezas que exporta sin documentar) y un solo proceso, así que un fallo del motor cierra también la interfaz. La sesión guardada se puede retomar. Lo que se importa de Pi pasa por dos módulos pequeños, comprobados con tipos contra la versión fijada.
+- **`nein tui` en TypeScript es un port, no otra interfaz.** Samu pidió que quedara «totalmente igual que esta ahora con Go», así que pinta lo mismo celda a celda y no usa los componentes de Pi. Lo que sí deja de estar duplicado son las reglas: documento de trabajo, recibos, actividad y modelos salen de los núcleos que ya compartían Pi y Claude.
+- **El carril sigue al agente a otro worktree** (solo en la nueva). Samu abrió la sesión en una carpeta mientras el trabajo iba en otro worktree y el carril decía «sin documento de trabajo». Se sigue por lo que edita y por dónde ejecuta; leer fuera no cuenta, porque se lee de muchos sitios.
+- **La interfaz en Go se retiró el mismo 23 de diciembre**, sin esperar a los encargos reales: Samu prefirió probarla al sacar versión («Me fio de ti, ya probare todo cuando saquemos version»). Salió tras comparar 271.095 pantallas sin una diferencia, y las de los guiones quedaron guardadas como referencia. Con ella se fueron el motor por RPC, su sesión grabada, la escritura de `models.json` desde Go y `N_EIN_HANDOFF_OUT`. Volver atrás es instalar la versión anterior.
+- **El revisor, igual** (23 de diciembre): un port de la TUI de Go, comparado con ella pantalla a pantalla antes de retirarla. Lee el almacén en su propio proceso, así que `serve --stdio` desaparece, y `bin/n-ein-previewer open` la abre sin depender de un launcher compilado: era la única pieza de TypeScript que llamaba a un binario de Go para enseñarse.
+- **El launcher, igual** (23 de diciembre), y compilado como estaba decidido. Con él funcionando se midió otra vez hasta ver el menú: 145 ms compilado, 154 sin compilar y 822 el de Go; lo que tardaba era preguntar a Git, Pi, Claude y CodeGraph uno detrás de otro y leer enteras las sesiones de otros proyectos. Con esas cifras Samu mantuvo compilarlo. El precio: el programa solo lo abre el Bun que lo compiló, así que el paquete lleva también el código, `bin/n-ein` recurre a él con cualquier otro y `doctor --runtime` exige que abra.
+- **En Go queda el instalador,** la última fase: no puede depender de lo que instala.
 
 ## Recomendaciones de diseño, revisables
 

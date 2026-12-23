@@ -32,7 +32,7 @@ Los resultados llegan por eventos, sin consultar al modelo para refrescar la pan
 Con Bun y Go 1.27.1, instala una vez el Pi fijado dentro de `~/.n_ein` y arranca:
 
 ```sh
-(cd go && go build -o ../dist/n-ein-install ./cmd/n-ein-install && go build -o ../dist/n-ein ./cmd/n-ein)
+(cd go && go build -o ../dist/n-ein-install ./cmd/n-ein-install)
 ./dist/n-ein-install runtime --source .
 ./bin/n-ein-dev
 ```
@@ -59,7 +59,7 @@ El contexto de origen y el plan están en [docs/START_HERE.md](START_HERE.md). L
 
 ### Checks locales y evaluaciones
 
-`./scripts/check.sh` instala las dependencias de `bun.lock`, ejecuta los checks locales deterministas de shell, Bun y Go (incluida una sesión entera de `nein tui` contra el Pi fijado, con un proveedor de prueba y sin modelo), compila los dos binarios y prueba un paquete instalado fuera del checkout; las evaluaciones con modelos reales se lanzan por separado. El [workflow de GitHub](../.github/workflows/check.yml) ejecuta ese mismo recorrido sin credenciales ni llamadas a modelos.
+`./scripts/check.sh` instala las dependencias de `bun.lock`, ejecuta los checks locales deterministas de shell, Bun y Go (incluida una sesión entera de `nein tui` contra el Pi fijado, con un proveedor de prueba y sin modelo), compila el instalador y el launcher y prueba un paquete instalado fuera del checkout; las evaluaciones con modelos reales se lanzan por separado. El [workflow de GitHub](../.github/workflows/check.yml) ejecuta ese mismo recorrido sin credenciales ni llamadas a modelos.
 
 El [primer caso de regresión](../evals/results/2026-09-29-first-session.md) ya pasó con Sol high y, en una sesión directa separada, con Luna high.
 La [continuación SQLSTATE](../evals/results/2026-09-29-sqlstate.md) probó TDD ya elegido, delegación a Luna, regresión roja y verde, y un arreglo posterior en sesión nueva sin repetir la entrevista.
@@ -167,15 +167,17 @@ También hay una **release de hotfix desde rama** para compartir una corrección
 
 ### Desde el checkout
 
-Con Go 1.27.1, construye el instalador separado y mira el plan antes de escribir:
+Con Go 1.27.1, construye el instalador y, con el Bun que instala, compila el launcher; mira el plan antes de escribir:
 
 ```sh
 mkdir -p dist
-(cd go && go build -o ../dist/n-ein-install ./cmd/n-ein-install && go build -o ../dist/n-ein ./cmd/n-ein)
+(cd go && go build -o ../dist/n-ein-install ./cmd/n-ein-install)
+./dist/n-ein-install runtime --source .
+./scripts/compile-launcher.sh
 ./dist/n-ein-install install --source . --channel preview --dry-run
 ./dist/n-ein-install install --source . --channel preview
 ./dist/n-ein-install doctor --channel preview --runtime
-./dist/n-ein --project . --once
+./bin/n-ein --project . --once
 ```
 
 La instalación directa desde `.` sirve para desarrollo. Para probar y promover exactamente el mismo paquete local, crea un candidato nuevo y úsalo como fuente en ambos canales:
@@ -186,9 +188,9 @@ La instalación directa desde `.` sirve para desarrollo. Para probar y promover 
 ./dist/candidato-1/bin/n-ein-install install --source dist/candidato-1 --channel stable
 ```
 
-El código va a `~/.n_ein/installations/<canal>`; Pi y Claude guardan credenciales y sesiones en `~/.n_ein/<canal>/`, fuera del árbol gestionado. `doctor` comprueba hashes y modos; con `--runtime` comprueba además que Bun está disponible, que el Pi gestionado (o `N_EIN_PI_BIN`) tiene la versión de `runtime.json` y que arranca con las extensiones de n_ein y un proveedor local, sin red y sin probar la autenticación; también pregunta al revisor instalado qué aislamiento tendrían sus sondas y si su TUI está lista (su vista responde y el paquete trae el launcher que la abre). La vista Sistema usa ese diagnóstico ampliado. `install` y `update` rechazan directorios existentes que no sean instalaciones n_ein; una instalación identificada se puede reparar aunque un archivo esté dañado. `update --source`, `restore` y `uninstall` crean o conservan backups del código sin borrar esos datos. El [ensayo del instalador](../evals/results/2026-09-29-installer.md) verificó la promoción de un candidato en destinos temporales; las releases remotas se distribuyen en el canal preview.
+El código va a `~/.n_ein/installations/<canal>`; Pi y Claude guardan credenciales y sesiones en `~/.n_ein/<canal>/`, fuera del árbol gestionado. `doctor` comprueba hashes y modos; con `--runtime` comprueba además que Bun está disponible, que el launcher abre con él, que el Pi gestionado (o `N_EIN_PI_BIN`) tiene la versión de `runtime.json` y que arranca con las extensiones de n_ein y un proveedor local, sin red y sin probar la autenticación; también pregunta al revisor instalado qué aislamiento tendrían sus sondas y si su TUI está lista (su vista responde y carga con este Pi). La vista Sistema usa ese diagnóstico ampliado. `install` y `update` rechazan directorios existentes que no sean instalaciones n_ein; una instalación identificada se puede reparar aunque un archivo esté dañado. `update --source`, `restore` y `uninstall` crean o conservan backups del código sin borrar esos datos. El [ensayo del instalador](../evals/results/2026-09-29-installer.md) verificó la promoción de un candidato en destinos temporales; las releases remotas se distribuyen en el canal preview.
 
-`nein` (o `n-ein`) abre la portada: la marca 004 Panel, el contexto del proyecto y el menú para abrir Pi (`p`), Claude Code (`c`), n_ein-tui (`t`), el revisor (`r`), elegir una sesión (`s`) o ver el estado (`e`). `tab` recorre Estado, Configuración, Sesiones y Sistema; `j/k`, `g/G`, `f` o `/`, `enter` y `q` conservan los atajos de Ein; cualquier tecla salta la apertura y `--no-intro` la omite. `--once` o una salida sin TTY pintan una vez y salen con 0; `--view sesiones` permite inspeccionar otra vista en scripts. En la TUI, la portada abre Pi, Claude o n_ein-tui, Sesiones reanuda una sesión del proyecto y Sistema ejecuta `doctor --runtime` sobre el paquete instalado. Una sesión de Pi se reabre donde se usó por última vez: las que abrió `nein tui` aparecen como `tui` y `enter` las reabre ahí; las demás, en Pi. `t` la abre en `nein tui` y `p` en Pi, se usase donde se usase. En Sistema, `enter` sobre «actualizaciones» pregunta ahora mismo si hay versión nueva, sin esperar a la comprobación automática, que se hace como mucho cada seis horas. La portada y Sistema respetan `N_EIN_PI_BIN` y `N_EIN_CLAUDE_BIN`; la portada no ofrece abrir Pi si su versión difiere de la fijada. La [prueba del launcher](../evals/results/2026-09-29-launcher.md) incluye el binario instalado fuera del checkout y sesiones reales de Pi y Claude abiertas y reanudadas desde el binario Go de desarrollo. Configuración cambia el idioma sin salir de la TUI; los modelos se eligen en Pi con `/nein:models`. Con versión nueva, la portada ofrece `u Actualizar` y dice qué runtimes trae; Sistema marca cada runtime que cambia y ofrece volver a la versión anterior con confirmación.
+`nein` (o `n-ein`) abre la portada: la marca 004 Panel, el contexto del proyecto y el menú para abrir Pi (`p`), Claude Code (`c`), n_ein-tui (`t`), el revisor (`r`), elegir una sesión (`s`) o ver el estado (`e`). `tab` recorre Estado, Configuración, Sesiones y Sistema; `j/k`, `g/G`, `f` o `/`, `enter` y `q` conservan los atajos de Ein; cualquier tecla salta la apertura y `--no-intro` la omite. `--once` o una salida sin TTY pintan una vez y salen con 0; `--view sesiones` permite inspeccionar otra vista en scripts. En la TUI, la portada abre Pi, Claude o n_ein-tui, Sesiones reanuda una sesión del proyecto y Sistema ejecuta `doctor --runtime` sobre el paquete instalado. Una sesión de Pi se reabre donde se usó por última vez: las que abrió `nein tui` aparecen como `tui` y `enter` las reabre ahí; las demás, en Pi. `t` la abre en `nein tui` y `p` en Pi, se usase donde se usase. En Sistema, `enter` sobre «actualizaciones» pregunta ahora mismo si hay versión nueva, sin esperar a la comprobación automática, que se hace como mucho cada diez minutos. La portada y Sistema respetan `N_EIN_PI_BIN` y `N_EIN_CLAUDE_BIN`; la portada no ofrece abrir Pi si su versión difiere de la fijada. La [prueba del launcher](../evals/results/2026-09-29-launcher.md) incluye el binario instalado fuera del checkout y sesiones reales de Pi y Claude abiertas y reanudadas desde el launcher de entonces, en Go. Configuración cambia el idioma sin salir de la TUI; los modelos se eligen en Pi con `/nein:models`. Con versión nueva, la portada ofrece `u Actualizar` y dice qué runtimes trae; Sistema marca cada runtime que cambia y ofrece volver a la versión anterior con confirmación.
 
 El revisor (p_reviewer) revisa la rama actual contra su base y enseña el resultado en una TUI con la estética del launcher: el recorrido del cambio, los hallazgos demostrados y el diff. En la portada, «Revisor» abre la revisión si el head ya está revisado y propone revisar si no lo está; nunca revisa sin que se elija, porque cuesta modelo y unos minutos. Desde la terminal, `nein previewer` abre la revisión de la rama (`--chain NOMBRE`, la de una cadena) y `nein previewer review` la hace; `nein previewer --once` la escribe una vez, sin color, para un script o una terminal sin TUI. Cuando lo pide el agente o un comando de Pi o Claude, que no tienen una terminal libre, el revisor se abre en una pestaña nueva de Herdr con foco, o enfoca la que ya enseñaba esa rama; fuera de Herdr dice qué escribir. Nunca abre ventanas: por SSH aparecerían en la otra máquina.
 
@@ -225,6 +227,8 @@ Claude conserva sus tareas en segundo plano y avisos nativos; la paleta expone `
 ## n_ein-tui
 
 `nein tui` (o `t` en la portada) abre la interfaz de sesión de n_ein: la misma sesión de Pi, con sus modelos, herramientas y extensiones, pintada por n_ein. `nein tui --continue` sigue la última sesión del proyecto y `nein tui --session ID` abre una concreta; lo que hagas aquí se continúa desde la TUI de Pi y al revés. Necesita una terminal de al menos 40×10. Es una entrada más: `nein` sigue abriendo Pi y Claude.
+
+Está escrita en TypeScript y lleva Pi dentro del proceso ([decisión](01-decisiones.md#de-go-a-typescript-por-fases-23-de-diciembre)). El carril sigue al **worktree** donde trabaja el agente: si edita un fichero de otro worktree del repositorio, o ejecuta allí (`cd`, `git -C`), el encargo, la rama, los cambios y el diff pasan a ser los de allí, y la fila `worktree` dice cuál es; leer un fichero de otro worktree no cuenta. En el árbol principal no se nombra ninguno.
 
 | Tecla | Qué hace |
 |---|---|

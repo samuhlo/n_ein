@@ -1,0 +1,22 @@
+── 1 {"resize":[100,34]}
+14 filas
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»sistema  «faint»proyecto-de-nombre-largo · feat/una-rama-que-no-cabe-en-pantallas-estrecha…
+ 1│
+ 2│  «yellow»// «structure»004  «concrete»SISTEMA
+ 3│
+ 4│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»paquete«/focusBand»         «concrete/focusBand»0.13.0-alpha.5«/focusBand»  «faint/focusBand»[install.json]«/focusBand»                                              
+ 5│    «muted»Pi              «concrete»1.10.0  «faint»[runtime Pi de n_ein]
+ 6│    «muted»Claude          «concrete»2.1.356  «faint»[claude del sistema]
+ 7│    «muted»CodeGraph       «concrete»desconocido  «faint»[runtime CodeGraph de n_ein]
+ 8│    «muted»puente          «concrete»0.13.4  «faint»[runtime.json]
+ 9│    «muted»doctor          «concrete»integridad y runtimes  «faint»[n-ein-install]
+10│    «muted»actualizaciones «concrete»enter comprueba ahora  «faint»[releases preview]
+11│    «muted»versión anteri… «concrete»0.12.0 · enter para volver  «faint»[backup]
+12│
+13│  «faint»tab vistas · j/k mover · g/G extremos · f buscar · enter abrir · q salir
+── 2 {"found":{"version":"","runtimes":{},"pending":{"pi":{"version":"1.12.0","kind":"blocked"},"claude":{"version":"2.1.300","kind":"review"},"claudeBridge":{"version":"0.15.0","kind":"review"}},"maintenance":false,"versions":[]}}
+16 filas
+12│    «muted»pendiente       «concrete»Pi 1.12.0 · necesita adaptar n_ein  «faint»[issues runtimes]
+13│    «muted»pendiente       «concrete»puente 0.15.0 · espera tu revisión del código  «faint»[issues runtimes]
+14│
+15│  «faint»tab vistas · j/k mover · g/G extremos · f buscar · enter abrir · q salir

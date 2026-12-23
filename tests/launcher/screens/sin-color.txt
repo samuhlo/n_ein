@@ -1,0 +1,187 @@
+── 1 {"resize":[200,50]}
+21 filas
+ 0│
+ 1│
+ 2│                                                       ▀
+ 3│                             █▀▀▀▄           ▄▀▀▀▄    ▀█     █▀▀▀▄
+ 4│                             █   █           █▀▀▀▀     █     █   █
+ 5│                             ▀   ▀   ▀▀▀▀▀    ▀▀▀     ▀▀▀    ▀   ▀
+ 6│
+ 7│
+ 8│                                      no hace falta tanto
+ 9│  proyecto-de-nombre-largo · feat/una-rama-que-no-cabe-en-pantallas-estrechas · 12 sin confir…
+10│
+11│                            ▸ Pi                                    p
+12│                              Claude Code         no disponible     c
+13│                              n_ein-tui           sobre Pi          t
+14│                              Revisor             volver a revisar… r
+15│                              Elegir una sesión   3 recientes       s
+16│                              Estado del proyect… 1/3 hechas        e
+17│                              Encargo y evidencia vista local       w
+18│
+19│                         tab vistas · j/k mover · enter abrir · q salir
+20│                                 n_ein 0.13.0-alpha.5 · preview
+── 2 {"resize":[120,34]}
+── 3 {"resize":[80,24]}
+ 2│                                              ▀
+ 3│                    █▀▀▀▄           ▄▀▀▀▄    ▀█     █▀▀▀▄
+ 4│                    █   █           █▀▀▀▀     █     █   █
+ 5│                    ▀   ▀   ▀▀▀▀▀    ▀▀▀     ▀▀▀    ▀   ▀
+ 8│                             no hace falta tanto
+ 9│  proyecto-de-nombre-largo · feat/una-rama-que-no-cabe-en-pantallas-estrech…
+11│                   ▸ Pi                                    p
+12│                     Claude Code         no disponible     c
+13│                     n_ein-tui           sobre Pi          t
+14│                     Revisor             volver a revisar… r
+15│                     Elegir una sesión   3 recientes       s
+16│                     Estado del proyect… 1/3 hechas        e
+17│                     Encargo y evidencia vista local       w
+19│                tab vistas · j/k mover · enter abrir · q salir
+20│                        n_ein 0.13.0-alpha.5 · preview
+── 4 {"resize":[60,21]}
+16 filas
+ 1│                          n_ein
+ 2│
+ 3│                   no hace falta tanto
+ 4│  proyecto-de-nombre-largo · feat/una-rama-que-no-cabe-…
+ 5│
+ 6│         ▸ Pi                                    p
+ 7│           Claude Code         no disponible     c
+ 8│           n_ein-tui           sobre Pi          t
+ 9│           Revisor             volver a revisar… r
+10│           Elegir una sesión   3 recientes       s
+11│           Estado del proyect… 1/3 hechas        e
+12│           Encargo y evidencia vista local       w
+13│
+14│      tab vistas · j/k mover · enter abrir · q salir
+15│              n_ein 0.13.0-alpha.5 · preview
+── 5 {"resize":[36,30]}
+21 filas
+ 1│
+ 2│                           ▀
+ 3│ █▀▀▀▄           ▄▀▀▀▄    ▀█     █▀▀▀▄
+ 4│ █   █           █▀▀▀▀     █     █   █
+ 5│ ▀   ▀   ▀▀▀▀▀    ▀▀▀     ▀▀▀    ▀   ▀
+ 6│
+ 7│
+ 8│          no hace falta tanto
+ 9│  proyecto-de-nombre-largo · feat/una…
+10│
+11│  ▸ Pi                                    p
+12│    Claude Code         no disponible     c
+13│    n_ein-tui           sobre Pi          t
+14│    Revisor             volver a revisar… r
+15│    Elegir una sesión   3 recientes       s
+16│    Estado del proyect… 1/3 hechas        e
+17│    Encargo y evidencia vista local       w
+18│
+19│tab vistas · j/k mover · enter abrir · q salir
+20│     n_ein 0.13.0-alpha.5 · preview
+── 6 {"resize":[100,30]}
+ 2│                                                       ▀
+ 3│                             █▀▀▀▄           ▄▀▀▀▄    ▀█     █▀▀▀▄
+ 4│                             █   █           █▀▀▀▀     █     █   █
+ 5│                             ▀   ▀   ▀▀▀▀▀    ▀▀▀     ▀▀▀    ▀   ▀
+ 8│                                      no hace falta tanto
+ 9│  proyecto-de-nombre-largo · feat/una-rama-que-no-cabe-en-pantallas-estrechas · 12 sin confir…
+11│                            ▸ Pi                                    p
+12│                              Claude Code         no disponible     c
+13│                              n_ein-tui           sobre Pi          t
+14│                              Revisor             volver a revisar… r
+15│                              Elegir una sesión   3 recientes       s
+16│                              Estado del proyect… 1/3 hechas        e
+17│                              Encargo y evidencia vista local       w
+19│                         tab vistas · j/k mover · enter abrir · q salir
+20│                                 n_ein 0.13.0-alpha.5 · preview
+── 7 {"key":"tab"}
+9 filas
+ 0│  n_ein   estado  proyecto-de-nombre-largo · feat/una-rama-que-no-cabe-en-pantallas-estrechas…
+ 2│  // 001  ESTADO
+ 3│
+ 4│  ▸ proyecto        /Users/samu/Documents/01_Proyectos/uno/con/una/ruta/que/no/cabe/en/o…  [cwd]
+ 5│    rama            main  [Git]
+ 6│    comprobación    sin comprobaciones  [docs/work/2026-12-23-un-encargo-de-nombre-largo.md]
+ 8│  tab vistas · j/k mover · g/G extremos · f buscar · enter abrir · q salir
+── 8 {"resize":[200,50]}
+── 9 {"resize":[120,34]}
+── 10 {"resize":[80,24]}
+ 0│  n_ein   estado  proyecto-de-nombre-largo · feat/una-rama-que-no-cabe-en-p…
+ 4│  ▸ proyecto        /Users/samu/Documents/01_Proyectos/uno/con/una/rut…  [cwd]
+ 6│    comprobación    sin com…  [docs/work/2026-12-23-un-encargo-de-nombre-largo.md]
+── 11 {"resize":[60,21]}
+ 0│  n_ein   estado  proyecto-de-nombre-largo · feat/una-r…
+ 4│  ▸ proyecto        /Users/samu/Documents/01_Proye…  [cwd]
+── 12 {"resize":[36,30]}
+ 0│  n_ein   estado  proyecto-de-nombre-…
+ 4│  ▸ proyecto        /Users/samu/…  [cwd]
+── 13 {"resize":[100,30]}
+ 0│  n_ein   estado  proyecto-de-nombre-largo · feat/una-rama-que-no-cabe-en-pantallas-estrechas…
+ 4│  ▸ proyecto        /Users/samu/Documents/01_Proyectos/uno/con/una/ruta/que/no/cabe/en/o…  [cwd]
+ 6│    comprobación    sin comprobaciones  [docs/work/2026-12-23-un-encargo-de-nombre-largo.md]
+── 14 {"key":"tab"}
+ 0│  n_ein   configuración  proyecto-de-nombre-largo · feat/una-rama-que-no-cabe-en-pantallas-es…
+ 2│  // 002  CONFIGURACIÓN
+ 4│  ▸ principal       nein/auto · medium  [runtime.json]
+ 5│    editar          abrir Pi y usar /nein:models  [Pi]
+ 6│    canal           preview  [.n-ein-channel]
+── 15 {"key":"tab"}
+10 filas
+ 0│  n_ein   sesiones  proyecto-de-nombre-largo · feat/una-rama-que-no-cabe-en-pantallas-estrech…
+ 2│  // 003  SESIONES
+ 4│  ▸ Pi 14/12 12:30  corta el aviso en dos líneas  [sesión]
+ 5│    tui 14/12 12:29 mira esto  [nein tui]
+ 6│    Claude 14/12 1… /handoff-pi Vuelve a Pi  [sesión]
+ 7│    Pi 14/12 12:20  sin id  [sesión]
+ 8│
+ 9│  tab vistas · j/k mover · f buscar · enter abrir · t en nein tui · p en Pi · q salir
+── 16 {"resize":[200,50]}
+── 17 {"resize":[120,34]}
+── 18 {"resize":[80,24]}
+ 0│  n_ein   sesiones  proyecto-de-nombre-largo · feat/una-rama-que-no-cabe-en…
+── 19 {"resize":[60,21]}
+ 0│  n_ein   sesiones  proyecto-de-nombre-largo · feat/una…
+── 20 {"resize":[36,30]}
+ 0│  n_ein   sesiones  proyecto-de-nombr…
+ 4│  ▸ Pi 14/12 12:30  corta el …  [sesión]
+ 5│    tui 14/12 12:29 mira es…  [nein tui]
+ 6│    Claude 14/12 1… /handoff-…  [sesión]
+── 21 {"resize":[100,30]}
+ 0│  n_ein   sesiones  proyecto-de-nombre-largo · feat/una-rama-que-no-cabe-en-pantallas-estrech…
+ 4│  ▸ Pi 14/12 12:30  corta el aviso en dos líneas  [sesión]
+ 5│    tui 14/12 12:29 mira esto  [nein tui]
+ 6│    Claude 14/12 1… /handoff-pi Vuelve a Pi  [sesión]
+── 22 {"key":"tab"}
+14 filas
+ 0│  n_ein   sistema  proyecto-de-nombre-largo · feat/una-rama-que-no-cabe-en-pantallas-estrecha…
+ 2│  // 004  SISTEMA
+ 4│  ▸ paquete         0.13.0-alpha.5  [install.json]
+ 5│    Pi              1.10.0  [runtime Pi de n_ein]
+ 6│    Claude          2.1.356  [claude del sistema]
+ 7│    CodeGraph       desconocido  [runtime CodeGraph de n_ein]
+ 8│    puente          0.13.4  [runtime.json]
+ 9│    doctor          integridad y runtimes  [n-ein-install]
+10│    actualizaciones enter comprueba ahora  [releases preview]
+11│    versión anteri… 0.12.0 · enter para volver  [backup]
+12│
+13│  tab vistas · j/k mover · g/G extremos · f buscar · enter abrir · q salir
+── 23 {"resize":[200,50]}
+── 24 {"resize":[120,34]}
+── 25 {"resize":[80,24]}
+ 0│  n_ein   sistema  proyecto-de-nombre-largo · feat/una-rama-que-no-cabe-en-…
+── 26 {"resize":[60,21]}
+ 0│  n_ein   sistema  proyecto-de-nombre-largo · feat/una-…
+ 7│    CodeGraph       descono…  [runtime CodeGraph de n_ein]
+10│    actualizaciones enter comprueba a…  [releases preview]
+── 27 {"resize":[36,30]}
+ 0│  n_ein   sistema  proyecto-de-nombre…
+ 4│  ▸ paquete         0.13.0-…  [install.json]
+ 9│    doctor          integri…  [n-ein-install]
+10│    actualizaciones enter c…  [releases preview]
+11│    versión anteri… 0.12.0 · …  [backup]
+── 28 {"resize":[100,30]}
+ 0│  n_ein   sistema  proyecto-de-nombre-largo · feat/una-rama-que-no-cabe-en-pantallas-estrecha…
+ 4│  ▸ paquete         0.13.0-alpha.5  [install.json]
+ 7│    CodeGraph       desconocido  [runtime CodeGraph de n_ein]
+ 9│    doctor          integridad y runtimes  [n-ein-install]
+10│    actualizaciones enter comprueba ahora  [releases preview]
+11│    versión anteri… 0.12.0 · enter para volver  [backup]

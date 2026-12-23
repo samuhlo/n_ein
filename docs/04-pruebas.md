@@ -48,7 +48,7 @@ La aceptación reserva comprobaciones de comportamiento y de alcance: parser int
 
 1. **Deterministas rápidas:** lógica, parsing limitado, permisos/configuración, identidad de evidencia, cancelación y persistencia. Ejecutadas regularmente y en CI donde proceda.
 2. **Integración real del runtime:** carga de extensión, payload aceptado por la versión instalada, eventos y terminación. Puede usar un proveedor controlado para probar transporte; eso no acredita calidad de modelos. Se repite al subir la versión de Pi, porque su API de extensiones cambia con frecuencia (0.87 rompió varios eventos).
-3. **Artefacto instalado:** desde paquete limpio, fuera del source tree y sin resolver dependencias accidentalmente desde el workspace. Incluye los binarios Go del launcher y el instalador.
+3. **Artefacto instalado:** desde paquete limpio, fuera del source tree y sin resolver dependencias accidentalmente desde el workspace. Incluye el instalador y el launcher compilado.
 4. **Evaluaciones con modelos reales:** tareas representativas, resultados reservados y costes completos. Manuales o programadas con límites configurados; no en cada cambio documental.
 5. **Uso supervisado:** proyectos reales, registrando rescates y defectos posteriores. Complementa el corpus, no permite declarar éxito sin comprobar.
 
@@ -106,6 +106,18 @@ Los tres tarballs contienen la evidencia previa preservada. Sus hashes se verifi
 ## Runtimes al día
 
 `tests/runtimes.ts` cubre la selección (cuarentena, peer del puente, etiqueta `stable`, bloqueos, sin bajadas), los issues del vigía y su vuelta como estado, la revisión de red del puente con tarballs locales, el resumen de novedades de cada programa con sus fuentes servidas en local y la marca del código de n_ein, `apply`, los tags, la guarda y las invocaciones del CLI que usa `runtimes.yml`. Los tests de Go cubren el aviso con los runtimes de la versión nueva (versión de origen, «solo programas base» según la marca de las notas, líneas que caben en una pantalla estrecha), las novedades de cada versión publicada desde la instalada, lo pendiente del vigía en Sistema, «versión anterior» con confirmación, la restauración automática, el arranque de Pi en `doctor` y la limpieza. Los tests de Pi leen su versión de `runtime.json` (`tests/pi-runtime.ts`), así una subida no exige tocarlos. El vigía real se comprueba disparándolo en GitHub.
+
+## Interfaz de sesión
+
+`tests/session/screens.ts` ejecuta guiones de teclas, eventos y tamaños y compara cada pantalla con las guardadas en `tests/session/screens/`: letra, color, fondo y negrita de cada celda, cursor, título y lo que se pide a Pi. Las primeras salieron el 23 de diciembre iguales a las de la interfaz en Go (3.017 guiones y 271.095 pantallas sin una diferencia, con los aleatorios). Un cambio visual querido se guarda con `--update` y se revisa en el diff. También mide el movimiento: 40 celdas por fotograma como mucho. `turn.ts` hace turnos enteros con Pi real dentro del proceso y un proveedor de prueba, `launcher.ts` la abre desde `bin/n-ein-dev` en una pseudo-terminal, `keys.ts` cubre lo que llega de la terminal y `demo.ts`, la demo.
+
+## Revisor
+
+`tests/reviewer/screens.ts` compara las pantallas de la TUI y su salida de una vez con las guardadas en `tests/reviewer/screens/`, con los mismos medios que la interfaz de sesión; las primeras salieron iguales a las de Go. `reach.ts` cubre lo que toca fuera: Herdr, el registro de quién pidió la revisión, la entrega por el socket de `nein tui` y sus negativas, el editor y la revisión en segundo plano. `open.ts` la abre en una pseudo-terminal contra un almacén real, también desde el paquete instalado.
+
+## Launcher
+
+`tests/launcher/screens.ts` compara la portada y las vistas con las guardadas en `tests/launcher/screens/`; las primeras salieron iguales a las de Go. `state.ts` lee siete proyectos de mentira (en marcha, instalado, con ajustes rotos…) y compara cada fila y su fuente, y prueba el aviso de versión contra un GitHub local. `open.ts` lo abre en una pseudo-terminal y elige cada cosa; el smoke lo repite instalado, con el programa compilado y con su código. `worker.ts` y `agents-*.ts` cubren los trabajadores y el bloqueo del árbol con procesos reales.
 
 ## Experiencia del encargo
 

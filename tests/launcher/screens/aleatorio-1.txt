@@ -1,0 +1,146 @@
+── 1 {"resize":[80,24]}
+10 filas
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»sesiones  «faint»proyecto-de-nombre-largo · feat/una-rama-que-no-cabe-en…
+ 1│
+ 2│  «yellow»// «structure»003  «concrete»SESIONES
+ 3│
+ 4│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»Pi«/focusBand» «concrete/focusBand+»14/12«/focusBand» «concrete/focusBand+»12:30«/focusBand»  «concrete/focusBand»corta«/focusBand» «concrete/focusBand»el«/focusBand» «concrete/focusBand»aviso«/focusBand» «concrete/focusBand»en«/focusBand» «concrete/focusBand»dos«/focusBand» «concrete/focusBand»líneas«/focusBand»  «faint/focusBand»[sesión]«/focusBand»                    
+ 5│    «muted»tui 14/12 12:29 «concrete»mira esto  «faint»[nein tui]
+ 6│    «muted»Claude 14/12 1… «concrete»/handoff-pi Vuelve a Pi  «faint»[sesión]
+ 7│    «muted»Pi 14/12 12:20  «concrete»sin id  «faint»[sesión]
+ 8│
+ 9│  «faint»tab vistas · j/k mover · f buscar · enter abrir · t en nein tui · p en Pi · q salir
+── 2 {"key":"up"}
+── 3 {"key":"f"}
+12 filas
+ 9│  «muted»buscar:
+10│
+11│  «faint»tab vistas · j/k mover · f buscar · enter abrir · t en nein tui · p en Pi · q salir
+── 4 {"key":"j"}
+9 filas
+ 4│  «faint»sin resultados
+ 5│
+ 6│  «muted»buscar: j
+ 7│
+ 8│  «faint»tab vistas · j/k mover · g/G extremos · f buscar · enter abrir · q salir
+── 5 {"key":"/"}
+ 6│  «muted»buscar: j/
+── 6 {"resize":[160,22]}
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»sesiones  «faint»proyecto-de-nombre-largo · feat/una-rama-que-no-cabe-en-pantallas-estrech…
+── 7 {"found":{"version":"0.13.0-alpha.6","runtimes":{"pi":"1.11.0"},"pending":{},"maintenance":true,"versions":["0.13.0-alpha.6"]}}
+── 8 {"key":"g"}
+ 6│  «muted»buscar: j/g
+── 9 {"key":"e"}
+ 6│  «muted»buscar: j/ge
+── 10 {"key":"g"}
+ 6│  «muted»buscar: j/geg
+── 11 {"resize":[80,22]}
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»sesiones  «faint»proyecto-de-nombre-largo · feat/una-rama-que-no-cabe-en…
+── 12 {"key":"/"}
+ 6│  «muted»buscar: j/geg/
+── 13 {"text":"pi"}
+ 6│  «muted»buscar: j/geg/pi
+── 14 {"key":"backspace"}
+ 6│  «muted»buscar: j/geg/p
+── 15 {"text":"z"}
+ 6│  «muted»buscar: j/geg/pz
+── 16 {"wait":80}
+── 17 {"wait":2500}
+── 18 {"key":"tab"}
+── 19 {"key":"j"}
+ 6│  «muted»buscar: j/geg/pzj
+── 20 {"key":"backspace"}
+ 6│  «muted»buscar: j/geg/pz
+── 21 {"text":"ma"}
+ 6│  «muted»buscar: j/geg/pzma
+── 22 {"key":"down"}
+── 23 {"key":"down"}
+── 24 {"key":"backspace"}
+ 6│  «muted»buscar: j/geg/pzm
+── 25 {"key":"1"}
+ 6│  «muted»buscar: j/geg/pzm1
+── 26 {"key":"up"}
+── 27 {"key":"k"}
+ 6│  «muted»buscar: j/geg/pzm1k
+── 28 {"text":"z"}
+ 6│  «muted»buscar: j/geg/pzm1kz
+── 29 {"text":"Cla"}
+ 6│  «muted»buscar: j/geg/pzm1kzCla
+── 30 {"key":"tab"}
+── 31 {"text":"pi"}
+ 6│  «muted»buscar: j/geg/pzm1kzClapi
+── 32 {"key":"j"}
+ 6│  «muted»buscar: j/geg/pzm1kzClapij
+── 33 {"key":"shift+tab"}
+── 34 {"wait":2500}
+── 35 {"key":"shift+tab"}
+── 36 {"key":"shift+tab"}
+── 37 {"key":"f"}
+ 6│  «muted»buscar: j/geg/pzm1kzClapijf
+── 38 {"key":"j"}
+ 6│  «muted»buscar: j/geg/pzm1kzClapijfj
+── 39 {"key":"/"}
+ 6│  «muted»buscar: j/geg/pzm1kzClapijfj/
+── 40 {"key":"j"}
+ 6│  «muted»buscar: j/geg/pzm1kzClapijfj/j
+── 41 {"key":"G"}
+ 6│  «muted»buscar: j/geg/pzm1kzClapijfj/jG
+── 42 {"resize":[100,12]}
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»sesiones  «faint»proyecto-de-nombre-largo · feat/una-rama-que-no-cabe-en-pantallas-estrech…
+── 43 {"key":"enter"}
+ 6│  «muted»filtro: j/geg/pzm1kzClapijfj/jG
+── 44 {"key":"shift+tab"}
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»configuración  «faint»proyecto-de-nombre-largo · feat/una-rama-que-no-cabe-en-pantallas-es…
+ 2│  «yellow»// «structure»002  «concrete»CONFIGURACIÓN
+ 4│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»principal«/focusBand»       «concrete/focusBand»nein/auto«/focusBand» «concrete/focusBand»·«/focusBand» «concrete/focusBand»medium«/focusBand»  «faint/focusBand»[runtime.json]«/focusBand»                                          
+ 5│    «muted»editar          «concrete»abrir Pi y usar /nein:models  «faint»[Pi]
+ 6│    «muted»canal           «concrete»preview  «faint»[.n-ein-channel]
+── 45 {"resize":[38,34]}
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»configuración  «faint»proyecto-de-…
+ 4│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»principal«/focusBand»       «concrete/focusBand»nein/au…«/focusBand»  «faint/focusBand»[runtime.json]
+ 5│    «muted»editar          «concrete»abrir Pi y us…  «faint»[Pi]
+── 46 {"key":"down"}
+ 4│    «muted»principal       «concrete»nein/au…  «faint»[runtime.json]
+ 5│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»editar«/focusBand»          «concrete/focusBand»abrir«/focusBand» «concrete/focusBand»Pi«/focusBand» «concrete/focusBand»y«/focusBand» «concrete/focusBand»us…«/focusBand»  «faint/focusBand»[Pi]
+── 47 {"key":"k"}
+ 4│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»principal«/focusBand»       «concrete/focusBand»nein/au…«/focusBand»  «faint/focusBand»[runtime.json]
+ 5│    «muted»editar          «concrete»abrir Pi y us…  «faint»[Pi]
+── 48 {"key":"/"}
+11 filas
+ 8│  «muted»buscar:
+ 9│
+10│  «faint»tab vistas · j/k mover · g/G extremos · f buscar · enter abrir · q salir
+── 49 {"wait":2500}
+── 50 {"key":"j"}
+9 filas
+ 4│  «faint»sin resultados
+ 5│
+ 6│  «muted»buscar: j
+ 8│  «faint»tab vistas · j/k mover · g/G extremos · f buscar · enter abrir · q salir
+── 51 {"key":"backspace"}
+11 filas
+ 4│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»principal«/focusBand»       «concrete/focusBand»nein/au…«/focusBand»  «faint/focusBand»[runtime.json]
+ 5│    «muted»editar          «concrete»abrir Pi y us…  «faint»[Pi]
+ 6│    «muted»canal           «concrete»preview  «faint»[.n-ein-channel]
+ 8│  «muted»buscar:
+ 9│
+10│  «faint»tab vistas · j/k mover · g/G extremos · f buscar · enter abrir · q salir
+── 52 {"key":"k"}
+9 filas
+ 4│  «faint»sin resultados
+ 5│
+ 6│  «muted»buscar: k
+ 8│  «faint»tab vistas · j/k mover · g/G extremos · f buscar · enter abrir · q salir
+── 53 {"key":"j"}
+ 6│  «muted»buscar: kj
+── 54 {"key":"j"}
+ 6│  «muted»buscar: kjj
+── 55 {"key":"1"}
+ 6│  «muted»buscar: kjj1
+── 56 {"key":"up"}
+── 57 {"key":"tab"}
+── 58 {"key":"g"}
+ 6│  «muted»buscar: kjj1g
+── 59 {"key":"1"}
+ 6│  «muted»buscar: kjj1g1
+── 60 {"wait":80}

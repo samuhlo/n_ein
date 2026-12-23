@@ -1,0 +1,34 @@
+{"name":"proyecto-ñ","branch":"main","changes":"limpio","channel":"dev","version":"desconocido","runtimes":{"pi":"1.11.0","claude":"2.1.356","claudeBridge":"0.13.4","codegraph":"1.6.1"}}
+p Pi · no disponible → 
+c Claude Code · no disponible → 
+t n_ein-tui · no disponible → 
+r Revisor · sin hallazgos → previewer:open
+s Elegir una sesión · sin sesiones → view:3
+e Estado del proyecto · sin documento → view:1
+w Encargo y evidencia · vista local → work:open
+ESTADO · proyecto · $PROYECTO [cwd] → 
+ESTADO · rama · main [Git] → 
+ESTADO · cambios · limpio [Git] → 
+ESTADO · objetivo · sin documento [documento de trabajo] → 
+ESTADO · tareas · sin documento [documento de trabajo] → 
+ESTADO · siguiente · sin documento [documento de trabajo] → 
+ESTADO · comprobación · desconocida [documento de trabajo] → 
+ESTADO · índice · se creará al abrir Pi o Claude [CodeGraph] → 
+CONFIGURACIÓN · principal · nein/auto · medium [runtime.json] → 
+CONFIGURACIÓN · mecánico · openai-codex/gpt-6-luna · high [runtime.json] → 
+CONFIGURACIÓN · ordinario · openai-codex/gpt-6.2-sol · medium [runtime.json] → 
+CONFIGURACIÓN · riesgo · openai-codex/gpt-6.2-sol · high [runtime.json] → 
+CONFIGURACIÓN · abierto · desconocido · desconocido [runtime.json] → 
+CONFIGURACIÓN · claude · modelo de Claude Code · esfuerzo por defecto [Claude Code] → 
+CONFIGURACIÓN · editar · abrir Pi y usar /nein:models [Pi] → 
+CONFIGURACIÓN · conversación · español · enter cambia [por defecto] → cycle:chat
+CONFIGURACIÓN · artefactos · el del proyecto · enter cambia [por defecto] → cycle:artifacts
+CONFIGURACIÓN · canal · dev [.n-ein-channel] → 
+SESIONES · recientes · sin sesiones [sesiones] → 
+SISTEMA · paquete · desconocido [install.json] → 
+SISTEMA · Pi · desconocido [runtime Pi de n_ein] → 
+SISTEMA · Claude · desconocido [su Claude] → 
+SISTEMA · CodeGraph · desconocido [runtime CodeGraph de n_ein] → 
+SISTEMA · puente · 0.13.4 [runtime.json] → 
+SISTEMA · doctor · sin instalación [n-ein-install] → 
+SISTEMA · actualizaciones · desconocido [sin remoto] → 

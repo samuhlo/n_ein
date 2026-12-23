@@ -1,0 +1,13 @@
+── 1 {"resize":[80,24]}
+3 filas
+ 0│
+ 1│  «concrete»n«yellow»_«concrete»ein   «muted»previewer.db usa el esquema 9
+ 2│
+→ "vista "
+── 2 {"key":"j"}
+── 3 {"tick":true}
+── 4 {"wheel":1}
+── 5 {"click":[3,5]}
+── 6 {"paste":"x"}
+── 7 {"key":"q"}
+sale

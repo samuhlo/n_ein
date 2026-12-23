@@ -32,7 +32,7 @@ try {
       "--exact",
       "--dev",
       "typescript@5.9.3",
-      "@types/bun@1.3.14",
+      "@types/bun@1.5.0",
     ],
     { stdio: "pipe" },
   );
@@ -43,6 +43,7 @@ try {
       "@earendil-works/pi-tui",
     ].map((name) => [name, [join(modules, name, "dist/index.d.ts")]]),
   );
+  paths["@earendil-works/pi-ai/models"] = [join(modules, "@earendil-works/pi-ai/dist/models.d.ts")];
   paths.typebox = [join(root, "node_modules/typebox")];
   writeFileSync(
     join(area, "tsconfig.json"),
@@ -69,7 +70,13 @@ try {
         join(root, "pi-package/extensions/receipts.ts"),
         join(root, "pi-package/extensions/tools-view.ts"),
         join(root, "pi-package/extensions/codegraph.ts"),
-        join(root, "previewer/src/*.ts"),
+        join(root, "session/src/*.ts"),
+        join(root, "tests/screens.ts"),
+        join(root, "tests/session/*.ts"),
+        join(root, "previewer/src/**/*.ts"),
+        join(root, "launcher/src/*.ts"),
+        join(root, "tests/launcher/*.ts"),
+        join(root, "tests/reviewer/*.ts"),
         join(root, "previewer/agent/*.ts"),
         join(root, "evals/previewer/**/*.ts"),
         join(root, "scripts/runtimes/*.ts"),

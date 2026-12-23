@@ -13,8 +13,9 @@ import (
 
 // =============================================================================
 // MARCA EN TERMINAL
-// La escala de STYLE (Ein) y el logo 004 Panel: un tablero de estación cuyas
-// palas giran hasta asentarse en n_ein. El amarillo es solo la pala del `_`.
+// La escala de STYLE (Ein) y la marca pequeña del instalador: un tablero de
+// estación cuyas palas giran hasta asentarse en n_ein. El amarillo es solo la
+// pala del `_`. El resto de n_ein la pinta desde pi-package/extensions/brand.ts.
 // =============================================================================
 
 // Los cuatro primeros duplican brand.json; brand_test.go obliga a que coincidan.
@@ -25,20 +26,9 @@ const (
 	Muted     = "#9A9A9A" // gris de cuerpo: claves y metadatos
 	Faint     = "#5A5A5A" // rutas, notas, atajos
 	Structure = "#3A3A3A" // reglas, números de sección, hecho
-	FocusBand = "#1F1A0F" // yellow α 0.08: la banda de foco es cálida
 	TileHigh  = "#1A1A1A"
 	TileLow   = "#141414"
 	TileCard  = "#161616"
-	// Added y Removed tiñen el diff del revisor; duplican green y red del tema ein de Pi.
-	Added   = "#A3B86C"
-	Removed = "#D96C5F"
-	// Los siguientes duplican también el tema ein de Pi (pi-package/themes/ein.json), para que la
-	// respuesta y el código se lean con los mismos colores en nein tui: enlaces y números, y los
-	// comentarios, tipos y signos del resaltado de código.
-	YellowDim     = "#D9B15C"
-	SyntaxComment = "#6E6860"
-	SyntaxType    = "#C9B98F"
-	SyntaxPunct   = "#8E8788"
 )
 
 // IntroSeconds es la apertura completa del Panel; después, la marca es estática.
@@ -80,40 +70,13 @@ func (p Painter) Bg(hex, text string) string {
 	return fmt.Sprintf("\x1b[48;2;%d;%d;%dm%s\x1b[49m", r, g, b, text)
 }
 
-func (p Painter) Bold(text string) string {
-	if !p.Color || text == "" {
-		return text
-	}
-	return "\x1b[1m" + text + "\x1b[22m"
-}
-
 // Heading pinta `// NNN  TÍTULO` según STYLE // 002 regla 4: `//` en acento, número en estructura.
 func (p Painter) Heading(number int, title string) string {
 	return p.Fg(Yellow, "//") + " " + p.Fg(Structure, fmt.Sprintf("%03d", number)) + "  " + p.Fg(Concrete, title)
 }
 
-// Wordmark es la forma de una línea: el `_` es el gesto de marca.
-func (p Painter) Wordmark() string {
-	return p.Fg(Concrete, "n") + p.Fg(Yellow, "_") + p.Fg(Concrete, "ein")
-}
-
-// Letras de 5 × 7 píxeles (la i mide 3); un píxel es una celda de ancho y media de alto.
-var font = map[rune][7]string{
-	'n': {".....", ".....", "####.", "#...#", "#...#", "#...#", "#...#"},
-	'e': {".....", ".....", ".###.", "#...#", "#####", "#....", ".###."},
-	'i': {".#.", "...", "##.", ".#.", ".#.", ".#.", "###"},
-	'_': {".....", ".....", ".....", ".....", ".....", ".....", "#####"},
-	'o': {".....", ".....", ".###.", "#...#", "#...#", "#...#", ".###."},
-	'a': {".....", ".....", ".###.", "....#", ".####", "#...#", ".####"},
-	's': {".....", ".....", ".####", "#....", ".###.", "....#", "####."},
-	't': {".#...", ".#...", "####.", ".#...", ".#...", ".#...", "..##."},
-	'r': {".....", ".....", "#.##.", "##..#", "#....", "#....", "#...."},
-	'u': {".....", ".....", "#...#", "#...#", "#...#", "#...#", ".####"},
-}
-
 var (
 	word     = []rune("n_ein")
-	flapPool = []rune("aostrunei_")
 	alphabet = []rune("abcdefghijklmnopqrstuvwxyz")
 )
 
@@ -126,14 +89,14 @@ func hash(x, y, seed int) float64 {
 }
 
 // flapState dice si la pala k ya apareció, qué letra muestra y si está asentada.
-func flapState(k int, t float64, pool []rune) (visible bool, letter rune, settled bool) {
+func flapState(k int, t float64) (visible bool, letter rune, settled bool) {
 	if t <= 0.1+0.06*float64(k) {
 		return false, 0, false
 	}
 	if t >= 0.55+0.3*float64(k) {
 		return true, word[k], true
 	}
-	return true, pool[int(hash(k, int(t*16), 5)*float64(len(pool)))], false
+	return true, alphabet[int(hash(k, int(t*16), 5)*float64(len(alphabet)))], false
 }
 
 func (p Painter) letterColor(letter rune, settled bool) string {
@@ -147,97 +110,14 @@ func (p Painter) letterColor(letter rune, settled bool) string {
 	}
 }
 
-const (
-	tileWidth  = 7
-	tileHeight = 6
-	tileGap    = 1
-	// LargeWidth es el ancho del Panel grande en celdas; LargeHeight, su alto.
-	LargeWidth  = 5*tileWidth + 4*tileGap
-	LargeHeight = tileHeight
-	// SmallWidth es el ancho de la marca pequeña del instalador.
-	SmallWidth = 19
-)
-
-// Large devuelve las seis filas del Panel en el instante t (segundos desde la apertura).
-// Cada celda combina dos píxeles verticales con medios bloques sobre el fondo de la pala.
-func (p Painter) Large(t float64) []string {
-	type cell struct {
-		top, bottom bool
-		bg, fg      string
-		tile        bool
-	}
-	grid := make([][]cell, LargeHeight)
-	for y := range grid {
-		grid[y] = make([]cell, LargeWidth)
-	}
-	for k := range word {
-		visible, letter, settled := flapState(k, t, flapPool)
-		if !visible {
-			continue
-		}
-		left := k * (tileWidth + tileGap)
-		for y := 0; y < tileHeight; y++ {
-			bg := TileHigh
-			if y >= tileHeight/2 {
-				bg = TileLow
-			}
-			for x := 0; x < tileWidth; x++ {
-				grid[y][left+x] = cell{bg: bg, tile: true}
-			}
-		}
-		glyph := font[letter]
-		offset := left + (tileWidth-len(glyph[0]))/2
-		color := p.letterColor(letter, settled)
-		for gy, line := range glyph {
-			for gx, pixel := range line {
-				if pixel != '#' {
-					continue
-				}
-				// La letra empieza dos píxeles por debajo del borde: queda centrada en la pala.
-				py := gy + 2
-				target := &grid[py/2][offset+gx]
-				target.fg = color
-				if py%2 == 0 {
-					target.top = true
-				} else {
-					target.bottom = true
-				}
-			}
-		}
-	}
-	lines := make([]string, LargeHeight)
-	for y, row := range grid {
-		var builder strings.Builder
-		for _, c := range row {
-			glyph := " "
-			switch {
-			case c.top && c.bottom:
-				glyph = "█"
-			case c.top:
-				glyph = "▀"
-			case c.bottom:
-				glyph = "▄"
-			}
-			if !p.Color {
-				builder.WriteString(glyph)
-				continue
-			}
-			if c.tile {
-				builder.WriteString(p.Bg(c.bg, p.Fg(c.fg, glyph)))
-			} else {
-				builder.WriteString(glyph)
-			}
-		}
-		lines[y] = strings.TrimRight(builder.String(), " ")
-	}
-	return lines
-}
+// SmallWidth es el ancho de la marca pequeña del instalador.
+const SmallWidth = 19
 
 // Small devuelve las tres filas de la marca pequeña: palas de 3 × 3 con la letra en texto.
 func (p Painter) Small(t float64) []string {
 	lines := make([]string, 3)
 	for k := range word {
-		visible, letter, settled := flapState(k, t, alphabet)
+		visible, letter, settled := flapState(k, t)
 		for y := 0; y < 3; y++ {
 			if k > 0 {
 				lines[y] += " "

@@ -1,0 +1,594 @@
+── 1 {"resize":[120,34]}
+34 filas
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                                    «faint»proyecto · preview
+ 1│
+ 2│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «»                                          «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 3│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»   «concrete/tileHigh»▀«/tileHigh»   «» «/tileHigh»       «»                                          «structure»│
+ 4│  «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «» «/tileHigh»       «» «/tileHigh» «concrete/tileHigh»▄▀▀▀▄«/tileHigh» «» «/tileHigh»  «concrete/tileHigh»▀█«/tileHigh»   «» «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «»                                          «structure»│  «muted»el aviso de versión nueva cabe
+ 5│  «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «» «/tileLow»       «» «/tileLow» «concrete/tileLow»█▀▀▀▀«/tileLow» «» «/tileLow»   «concrete/tileLow»█«/tileLow»   «» «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «»                                          «structure»│  «muted»en 80 columnas sin mover el menú
+ 6│  «/tileLow» «concrete/tileLow»▀«/tileLow»   «concrete/tileLow»▀«/tileLow» «» «/tileLow» «yellow/tileLow»▀▀▀▀▀«/tileLow» «» «/tileLow»  «concrete/tileLow»▀▀▀«/tileLow»  «» «/tileLow»  «concrete/tileLow»▀▀▀«/tileLow»  «» «/tileLow» «concrete/tileLow»▀«/tileLow»   «concrete/tileLow»▀«/tileLow» «»                                          «structure»│
+ 7│  «/tileLow»       «» «/tileLow»       «» «/tileLow»       «» «/tileLow»       «» «/tileLow»       «»                                          «structure»│  ✓ T1 reproducir en 80 columnas
+ 8│                                                                                   «structure»│  ✓ T2 test del recorte
+ 9│  «muted»/        «faint»comandos, skills y plantillas                                           «structure»│  «yellow»▸ «concrete»T3 partir el aviso por sus se…
+10│  «muted»@        «faint»un fichero del proyecto                                                 «structure»│    «faint»T4 notas de versión
+11│  «muted»ctrl+t   «faint»ver u ocultar el razonamiento                                           «structure»│    «muted»T6 revisar en Herdr y por ssh
+12│  «muted»ctrl+o   «faint»desplegar la salida de las herramientas                                 «structure»│
+13│                                                                                   «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
+14│                                                                                   «structure»│
+15│                                                                                   «structure»│  «muted»go/cmd/n-ein/ui.go       «added»+9   «removed»−3
+16│                                                                                   «structure»│  «muted»go/cmd/n-ein/ui_test.go «added»+14
+17│                                                                                   «structure»│  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
+18│                                                                                   «structure»│  «muted»imagen.png
+19│                                                                                   «structure»│
+20│                                                                                   «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
+21│                                                                                   «structure»│
+22│                                                                                   «structure»│  «faint»modelo    «muted»auto · medium
+23│                                                                                   «structure»│  «faint»rama      «muted»feat/aviso-80col
+24│                                                                                   «structure»│
+25│                                                                                   «structure»│  «faint»contexto   «muted»38% ━━━━«structure»━━━━━━
+26│                                                                                   «structure»│
+27│                                                                                   «structure»│
+28│                                                                                   «structure»│
+29│  «structure»──────────────────────────────────────────────────────────────────────────────   │
+30│  «yellow»▸ «faint»cuéntame qué necesitas                                                         «structure»│
+31│                                                                                   «structure»│
+32│  «faint»enter envía · ? ayuda · ctrl+c salir
+33│
+título n_ein · proyecto
+cursor [4,30]
+── 2 {"key":"tab"}
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»cambios                                                                                   «faint»proyecto · preview
+ 2│  «concrete+»go/cmd/n-ein/ui.go   «added»+9 «removed»−3   «faint»1 de 4                                              «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 3│                                                                                   «structure»│
+ 4│  «faint»@@ func notice(parts []string) string {                                          «structure»│  «muted»el aviso de versión nueva cabe
+ 5│«yellow/focusBand»▸«/focusBand»   «faint/focusBand»38«/focusBand»     «muted/focusBand»if«/focusBand» «muted/focusBand»len(parts)«/focusBand» «muted/focusBand»==«/focusBand» «muted/focusBand»0«/focusBand» «muted/focusBand»{«/focusBand»                                                 «»   «structure»│  «muted»en 80 columnas sin mover el menú
+ 6│    «faint»39       «muted»return ""                                                             «structure»│
+ 7│    «faint»40     «muted»}                                                                       «structure»│  ✓ T1 reproducir en 80 columnas
+ 8│    «faint»41 «removed»−   return center(strings.Join(parts, " · "), width)                        «structure»│  ✓ T2 test del recorte
+ 9│    «faint»41 «added»+   // Parte por los separadores.                                           «structure»│  «yellow»▸ «concrete»T3 partir el aviso por sus se…
+10│    «faint»42 «added»+   return wrapParts(parts, " · ", width-4)                                 «structure»│    «faint»T4 notas de versión
+11│    «faint»43   «muted»}                                                                         «structure»│    «muted»T6 revisar en Herdr y por ssh
+12│  «faint»@@ 92                                                                            «structure»│
+13│    «faint»92   «muted»func otra() {                                                             «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
+14│    «faint»93 «added»+   linea0 := "una línea añadida bastante larga para que haya que recort…   «structure»│
+15│    «faint»94 «added»+   linea1 := "una línea añadida bastante larga para que haya que recort…   «structure»│«yellow/focusBand»▸«/focusBand» «muted/focusBand»go/cmd/n-ein/ui.go«/focusBand»       «added/focusBand»+9«/focusBand»   «removed/focusBand»−3
+16│    «faint»95 «added»+   linea2 := "una línea añadida bastante larga para que haya que recort…   «structure»│  «muted»go/cmd/n-ein/ui_test.go «added»+14
+17│    «faint»96 «added»+   linea3 := "una línea añadida bastante larga para que haya que recort…   «structure»│  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
+18│    «faint»97 «added»+   linea4 := "una línea añadida bastante larga para que haya que recort…   «structure»│  «muted»imagen.png
+19│    «faint»98 «added»+   linea5 := "una línea añadida bastante larga para que haya que recort…   «structure»│
+20│    «faint»99 «added»+   linea6 := "una línea añadida bastante larga para que haya que recort…   «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
+21│   «faint»100 «added»+   linea7 := "una línea añadida bastante larga para que haya que recort…   «structure»│
+22│   «faint»101 «added»+   linea8 := "una línea añadida bastante larga para que haya que recort…   «structure»│  «faint»modelo    «muted»auto · medium
+23│   «faint»102 «added»+   linea9 := "una línea añadida bastante larga para que haya que recort…   «structure»│  «faint»rama      «muted»feat/aviso-80col
+24│   «faint»103 «added»+   linea10 := "una línea añadida bastante larga para que haya que recor…   «structure»│
+25│   «faint»104 «added»+   linea11 := "una línea añadida bastante larga para que haya que recor…   «structure»│  «faint»contexto   «muted»38% ━━━━«structure»━━━━━━
+26│   «faint»105 «added»+   linea12 := "una línea añadida bastante larga para que haya que recor…   «structure»│
+30│    «faint»la conversación sigue debajo · esc vuelve a ella                               «structure»│
+32│  «faint»j/k fichero · ↑↓ línea · enter abre en $EDITOR · c comenta la línea · esc conversación
+cursor null
+── 3 {"resize":[200,50]}
+50 filas
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»cambios                                                                                                                                                                   «faint»proyecto · preview
+ 2│  «concrete+»go/cmd/n-ein/ui.go   «added»+9 «removed»−3   «faint»1 de 4                                                                                                            «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 3│                                                                                                                                                 «structure»│
+ 4│  «faint»@@ func notice(parts []string) string {                                                                                                        «structure»│  «muted»el aviso de versión nueva cabe en 80 columnas sin
+ 5│«yellow/focusBand»▸«/focusBand»   «faint/focusBand»38«/focusBand»     «muted/focusBand»if«/focusBand» «muted/focusBand»len(parts)«/focusBand» «muted/focusBand»==«/focusBand» «muted/focusBand»0«/focusBand» «muted/focusBand»{«/focusBand»                                                                                                               «»   «structure»│  «muted»mover el menú
+ 6│    «faint»39       «muted»return ""                                                                                                                           «structure»│
+ 7│    «faint»40     «muted»}                                                                                                                                     «structure»│  ✓ T1 reproducir en 80 columnas
+ 8│    «faint»41 «removed»−   return center(strings.Join(parts, " · "), width)                                                                                      «structure»│  ✓ T2 test del recorte
+ 9│    «faint»41 «added»+   // Parte por los separadores.                                                                                                         «structure»│  «yellow»▸ «concrete»T3 partir el aviso por sus separadores sin cort…
+10│    «faint»42 «added»+   return wrapParts(parts, " · ", width-4)                                                                                               «structure»│    «faint»T4 notas de versión
+11│    «faint»43   «muted»}                                                                                                                                       «structure»│    «muted»T6 revisar en Herdr y por ssh
+12│  «faint»@@ 92                                                                                                                                          «structure»│
+13│    «faint»92   «muted»func otra() {                                                                                                                           «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
+14│    «faint»93 «added»+   linea0 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                         «structure»│
+15│    «faint»94 «added»+   linea1 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                         «structure»│«yellow/focusBand»▸«/focusBand» «muted/focusBand»go/cmd/n-ein/ui.go«/focusBand»                         «added/focusBand»+9«/focusBand»   «removed/focusBand»−3
+16│    «faint»95 «added»+   linea2 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                         «structure»│  «muted»go/cmd/n-ein/ui_test.go                   «added»+14
+17│    «faint»96 «added»+   linea3 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                         «structure»│  «muted»…ga/para/que/no/quepa/notas-de-version.md«added»+120«removed»−1040
+18│    «faint»97 «added»+   linea4 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                         «structure»│  «muted»imagen.png
+19│    «faint»98 «added»+   linea5 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                         «structure»│
+20│    «faint»99 «added»+   linea6 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                         «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
+21│   «faint»100 «added»+   linea7 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                         «structure»│
+22│   «faint»101 «added»+   linea8 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                         «structure»│  «faint»modelo    «muted»auto · medium
+23│   «faint»102 «added»+   linea9 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                         «structure»│  «faint»rama      «muted»feat/aviso-80col
+24│   «faint»103 «added»+   linea10 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                        «structure»│
+25│   «faint»104 «added»+   linea11 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                        «structure»│  «faint»contexto   «muted»38% ━━━━«structure»━━━━━━
+26│   «faint»105 «added»+   linea12 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                        «structure»│
+27│   «faint»106 «added»+   linea13 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                        «structure»│
+28│   «faint»107 «added»+   linea14 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                        «structure»│
+29│   «faint»108 «added»+   linea15 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                        «structure»│
+30│   «faint»109 «added»+   linea16 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                        «structure»│
+31│   «faint»110 «added»+   linea17 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                        «structure»│
+32│   «faint»111 «added»+   linea18 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                        «structure»│
+33│   «faint»112 «added»+   linea19 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                        «structure»│
+34│   «faint»113 «added»+   linea20 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                        «structure»│
+35│   «faint»114 «added»+   linea21 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                        «structure»│
+36│   «faint»115 «added»+   linea22 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                        «structure»│
+37│   «faint»116 «added»+   linea23 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                        «structure»│
+38│   «faint»117 «added»+   linea24 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                        «structure»│
+39│   «faint»118 «added»+   linea25 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                        «structure»│
+40│   «faint»119 «added»+   linea26 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                        «structure»│
+41│   «faint»120 «added»+   linea27 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                        «structure»│
+42│   «faint»121 «added»+   linea28 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                        «structure»│
+43│                                                                                                                                                 «structure»│
+44│                                                                                                                                                 «structure»│
+45│  «structure»────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────   │
+46│    «faint»la conversación sigue debajo · esc vuelve a ella                                                                                             «structure»│
+47│                                                                                                                                                 «structure»│
+48│  «faint»j/k fichero · ↑↓ línea · enter abre en $EDITOR · c comenta la línea · esc conversación
+49│
+── 4 {"resize":[120,34]}
+34 filas
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»cambios                                                                                   «faint»proyecto · preview
+ 2│  «concrete+»go/cmd/n-ein/ui.go   «added»+9 «removed»−3   «faint»1 de 4                                              «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 3│                                                                                   «structure»│
+ 4│  «faint»@@ func notice(parts []string) string {                                          «structure»│  «muted»el aviso de versión nueva cabe
+ 5│«yellow/focusBand»▸«/focusBand»   «faint/focusBand»38«/focusBand»     «muted/focusBand»if«/focusBand» «muted/focusBand»len(parts)«/focusBand» «muted/focusBand»==«/focusBand» «muted/focusBand»0«/focusBand» «muted/focusBand»{«/focusBand»                                                 «»   «structure»│  «muted»en 80 columnas sin mover el menú
+ 6│    «faint»39       «muted»return ""                                                             «structure»│
+ 7│    «faint»40     «muted»}                                                                       «structure»│  ✓ T1 reproducir en 80 columnas
+ 8│    «faint»41 «removed»−   return center(strings.Join(parts, " · "), width)                        «structure»│  ✓ T2 test del recorte
+ 9│    «faint»41 «added»+   // Parte por los separadores.                                           «structure»│  «yellow»▸ «concrete»T3 partir el aviso por sus se…
+10│    «faint»42 «added»+   return wrapParts(parts, " · ", width-4)                                 «structure»│    «faint»T4 notas de versión
+11│    «faint»43   «muted»}                                                                         «structure»│    «muted»T6 revisar en Herdr y por ssh
+12│  «faint»@@ 92                                                                            «structure»│
+13│    «faint»92   «muted»func otra() {                                                             «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
+14│    «faint»93 «added»+   linea0 := "una línea añadida bastante larga para que haya que recort…   «structure»│
+15│    «faint»94 «added»+   linea1 := "una línea añadida bastante larga para que haya que recort…   «structure»│«yellow/focusBand»▸«/focusBand» «muted/focusBand»go/cmd/n-ein/ui.go«/focusBand»       «added/focusBand»+9«/focusBand»   «removed/focusBand»−3
+16│    «faint»95 «added»+   linea2 := "una línea añadida bastante larga para que haya que recort…   «structure»│  «muted»go/cmd/n-ein/ui_test.go «added»+14
+17│    «faint»96 «added»+   linea3 := "una línea añadida bastante larga para que haya que recort…   «structure»│  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
+18│    «faint»97 «added»+   linea4 := "una línea añadida bastante larga para que haya que recort…   «structure»│  «muted»imagen.png
+19│    «faint»98 «added»+   linea5 := "una línea añadida bastante larga para que haya que recort…   «structure»│
+20│    «faint»99 «added»+   linea6 := "una línea añadida bastante larga para que haya que recort…   «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
+21│   «faint»100 «added»+   linea7 := "una línea añadida bastante larga para que haya que recort…   «structure»│
+22│   «faint»101 «added»+   linea8 := "una línea añadida bastante larga para que haya que recort…   «structure»│  «faint»modelo    «muted»auto · medium
+23│   «faint»102 «added»+   linea9 := "una línea añadida bastante larga para que haya que recort…   «structure»│  «faint»rama      «muted»feat/aviso-80col
+24│   «faint»103 «added»+   linea10 := "una línea añadida bastante larga para que haya que recor…   «structure»│
+25│   «faint»104 «added»+   linea11 := "una línea añadida bastante larga para que haya que recor…   «structure»│  «faint»contexto   «muted»38% ━━━━«structure»━━━━━━
+26│   «faint»105 «added»+   linea12 := "una línea añadida bastante larga para que haya que recor…   «structure»│
+27│                                                                                   «structure»│
+28│                                                                                   «structure»│
+29│  «structure»──────────────────────────────────────────────────────────────────────────────   │
+30│    «faint»la conversación sigue debajo · esc vuelve a ella                               «structure»│
+31│                                                                                   «structure»│
+32│  «faint»j/k fichero · ↑↓ línea · enter abre en $EDITOR · c comenta la línea · esc conversación
+33│
+── 5 {"resize":[110,30]}
+30 filas
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»cambios                                                                         «faint»proyecto · preview
+ 2│  «concrete+»go/cmd/n-ein/ui.go   «added»+9 «removed»−3   «faint»1 de 4                                    «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 3│                                                                         «structure»│
+ 4│  «faint»@@ func notice(parts []string) string {                                «structure»│  «muted»el aviso de versión nueva cabe
+ 5│«yellow/focusBand»▸«/focusBand»   «faint/focusBand»38«/focusBand»     «muted/focusBand»if«/focusBand» «muted/focusBand»len(parts)«/focusBand» «muted/focusBand»==«/focusBand» «muted/focusBand»0«/focusBand» «muted/focusBand»{«/focusBand»                                       «»   «structure»│  «muted»en 80 columnas sin mover el menú
+ 6│    «faint»39       «muted»return ""                                                   «structure»│
+ 7│    «faint»40     «muted»}                                                             «structure»│  ✓ T1 reproducir en 80 columnas
+ 8│    «faint»41 «removed»−   return center(strings.Join(parts, " · "), width)              «structure»│  ✓ T2 test del recorte
+ 9│    «faint»41 «added»+   // Parte por los separadores.                                 «structure»│  «yellow»▸ «concrete»T3 partir el aviso por sus se…
+10│    «faint»42 «added»+   return wrapParts(parts, " · ", width-4)                       «structure»│    «faint»T4 notas de versión
+11│    «faint»43   «muted»}                                                               «structure»│    «muted»T6 revisar en Herdr y por ssh
+12│  «faint»@@ 92                                                                  «structure»│
+13│    «faint»92   «muted»func otra() {                                                   «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
+14│    «faint»93 «added»+   linea0 := "una línea añadida bastante larga para que haya …   «structure»│
+15│    «faint»94 «added»+   linea1 := "una línea añadida bastante larga para que haya …   «structure»│«yellow/focusBand»▸«/focusBand» «muted/focusBand»go/cmd/n-ein/ui.go«/focusBand»       «added/focusBand»+9«/focusBand»   «removed/focusBand»−3
+16│    «faint»95 «added»+   linea2 := "una línea añadida bastante larga para que haya …   «structure»│  «muted»go/cmd/n-ein/ui_test.go «added»+14
+17│    «faint»96 «added»+   linea3 := "una línea añadida bastante larga para que haya …   «structure»│  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
+18│    «faint»97 «added»+   linea4 := "una línea añadida bastante larga para que haya …   «structure»│  «muted»imagen.png
+19│    «faint»98 «added»+   linea5 := "una línea añadida bastante larga para que haya …   «structure»│
+20│    «faint»99 «added»+   linea6 := "una línea añadida bastante larga para que haya …   «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
+21│   «faint»100 «added»+   linea7 := "una línea añadida bastante larga para que haya …   «structure»│
+22│   «faint»101 «added»+   linea8 := "una línea añadida bastante larga para que haya …   «structure»│  «faint»modelo    «muted»auto · medium
+23│                                                                         «structure»│  «faint»rama      «muted»feat/aviso-80col
+24│                                                                         «structure»│
+25│  «structure»────────────────────────────────────────────────────────────────────   │  «faint»contexto   «muted»38% ━━━━«structure»━━━━━━
+26│    «faint»la conversación sigue debajo · esc vuelve a ella                     «structure»│
+27│                                                                         «structure»│
+28│  «faint»j/k fichero · ↑↓ línea · enter abre en $EDITOR · c comenta la línea · esc conversación
+29│
+── 6 {"resize":[109,30]}
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»cambios                                                                        «faint»proyecto · preview
+ 2│  «concrete+»go/cmd/n-ein/ui.go   «added»+9 «removed»−3   «faint»1 de 4
+ 3│
+ 4│  «faint»@@ func notice(parts []string) string {
+ 5│«yellow/focusBand»▸«/focusBand»   «faint/focusBand»38«/focusBand»     «muted/focusBand»if«/focusBand» «muted/focusBand»len(parts)«/focusBand» «muted/focusBand»==«/focusBand» «muted/focusBand»0«/focusBand» «muted/focusBand»{«/focusBand»                                                                            
+ 6│    «faint»39       «muted»return ""
+ 7│    «faint»40     «muted»}
+ 8│    «faint»41 «removed»−   return center(strings.Join(parts, " · "), width)
+ 9│    «faint»41 «added»+   // Parte por los separadores.
+10│    «faint»42 «added»+   return wrapParts(parts, " · ", width-4)
+11│    «faint»43   «muted»}
+12│  «faint»@@ 92
+13│    «faint»92   «muted»func otra() {
+14│    «faint»93 «added»+   linea0 := "una línea añadida bastante larga para que haya que recortarla en una terminal de och…
+15│    «faint»94 «added»+   linea1 := "una línea añadida bastante larga para que haya que recortarla en una terminal de och…
+16│    «faint»95 «added»+   linea2 := "una línea añadida bastante larga para que haya que recortarla en una terminal de och…
+17│    «faint»96 «added»+   linea3 := "una línea añadida bastante larga para que haya que recortarla en una terminal de och…
+18│    «faint»97 «added»+   linea4 := "una línea añadida bastante larga para que haya que recortarla en una terminal de och…
+19│    «faint»98 «added»+   linea5 := "una línea añadida bastante larga para que haya que recortarla en una terminal de och…
+20│    «faint»99 «added»+   linea6 := "una línea añadida bastante larga para que haya que recortarla en una terminal de och…
+21│   «faint»100 «added»+   linea7 := "una línea añadida bastante larga para que haya que recortarla en una terminal de och…
+22│
+23│
+24│  «structure»─────────────────────────────────────────────────────────────────────────────────────────────────────────
+25│    «faint»la conversación sigue debajo · esc vuelve a ella
+26│
+27│  «faint»j/k fichero · ↑↓ línea · enter abre en $EDITOR · c comenta la línea · esc conversación
+28│  «muted»2/5 «yellow»▸ «muted»T3 partir el aviso por sus separadores sin cortar ninguna palabra  «faint»·  4 cambios  ·  auto medium
+── 7 {"resize":[80,24]}
+24 filas
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»cambios                                           «faint»proyecto · preview
+ 5│«yellow/focusBand»▸«/focusBand»   «faint/focusBand»38«/focusBand»     «muted/focusBand»if«/focusBand» «muted/focusBand»len(parts)«/focusBand» «muted/focusBand»==«/focusBand» «muted/focusBand»0«/focusBand» «muted/focusBand»{«/focusBand»                                               
+14│    «faint»93 «added»+   linea0 := "una línea añadida bastante larga para que haya que reco…
+15│    «faint»94 «added»+   linea1 := "una línea añadida bastante larga para que haya que reco…
+16│
+17│
+18│  «structure»────────────────────────────────────────────────────────────────────────────
+19│    «faint»la conversación sigue debajo · esc vuelve a ella
+20│
+21│  «faint»j/k fichero · ↑↓ línea · enter abre en $EDITOR · c comenta la línea
+22│  «muted»2/5 «yellow»▸ «muted»T3 partir el aviso por sus separadores sin cortar ninguna palabra
+── 8 {"resize":[60,20]}
+20 filas
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»cambios                       «faint»proyecto · preview
+ 5│«yellow/focusBand»▸«/focusBand»   «faint/focusBand»38«/focusBand»     «muted/focusBand»if«/focusBand» «muted/focusBand»len(parts)«/focusBand» «muted/focusBand»==«/focusBand» «muted/focusBand»0«/focusBand» «muted/focusBand»{«/focusBand»                           
+ 8│    «faint»41 «removed»−   return center(strings.Join(parts, " · "), widt…
+12│
+13│
+14│  «structure»────────────────────────────────────────────────────────
+15│    «faint»la conversación sigue debajo · esc vuelve a ella
+17│  «faint»j/k fichero · ↑↓ línea · enter abre en $EDITOR
+18│  «muted»2/5 «yellow»▸ «muted»T3 partir el aviso por sus separadores sin cortar…
+19│
+── 9 {"resize":[40,10]}
+10 filas
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»cambios   «faint»proyecto · preview
+ 2│
+ 4│  «structure»────────────────────────────────────
+ 5│    «faint»la conversación sigue debajo · es…
+ 6│
+ 7│  «faint»j/k fichero · ↑↓ línea
+ 8│  «muted»2/5 «yellow»▸ «muted»T3 partir el aviso por sus se…
+ 9│
+── 10 {"resize":[39,10]}
+ 0│
+ 1│  terminal demasiado pequeña
+ 2│  40×10
+ 4│
+ 5│
+ 7│
+ 8│
+── 11 {"resize":[120,34]}
+34 filas
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»cambios                                                                                   «faint»proyecto · preview
+ 1│
+ 2│  «concrete+»go/cmd/n-ein/ui.go   «added»+9 «removed»−3   «faint»1 de 4                                              «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 3│                                                                                   «structure»│
+ 4│  «faint»@@ func notice(parts []string) string {                                          «structure»│  «muted»el aviso de versión nueva cabe
+ 5│«yellow/focusBand»▸«/focusBand»   «faint/focusBand»38«/focusBand»     «muted/focusBand»if«/focusBand» «muted/focusBand»len(parts)«/focusBand» «muted/focusBand»==«/focusBand» «muted/focusBand»0«/focusBand» «muted/focusBand»{«/focusBand»                                                 «»   «structure»│  «muted»en 80 columnas sin mover el menú
+ 6│    «faint»39       «muted»return ""                                                             «structure»│
+ 7│    «faint»40     «muted»}                                                                       «structure»│  ✓ T1 reproducir en 80 columnas
+ 8│    «faint»41 «removed»−   return center(strings.Join(parts, " · "), width)                        «structure»│  ✓ T2 test del recorte
+ 9│    «faint»41 «added»+   // Parte por los separadores.                                           «structure»│  «yellow»▸ «concrete»T3 partir el aviso por sus se…
+10│    «faint»42 «added»+   return wrapParts(parts, " · ", width-4)                                 «structure»│    «faint»T4 notas de versión
+11│    «faint»43   «muted»}                                                                         «structure»│    «muted»T6 revisar en Herdr y por ssh
+12│  «faint»@@ 92                                                                            «structure»│
+13│    «faint»92   «muted»func otra() {                                                             «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
+14│    «faint»93 «added»+   linea0 := "una línea añadida bastante larga para que haya que recort…   «structure»│
+15│    «faint»94 «added»+   linea1 := "una línea añadida bastante larga para que haya que recort…   «structure»│«yellow/focusBand»▸«/focusBand» «muted/focusBand»go/cmd/n-ein/ui.go«/focusBand»       «added/focusBand»+9«/focusBand»   «removed/focusBand»−3
+16│    «faint»95 «added»+   linea2 := "una línea añadida bastante larga para que haya que recort…   «structure»│  «muted»go/cmd/n-ein/ui_test.go «added»+14
+17│    «faint»96 «added»+   linea3 := "una línea añadida bastante larga para que haya que recort…   «structure»│  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
+18│    «faint»97 «added»+   linea4 := "una línea añadida bastante larga para que haya que recort…   «structure»│  «muted»imagen.png
+19│    «faint»98 «added»+   linea5 := "una línea añadida bastante larga para que haya que recort…   «structure»│
+20│    «faint»99 «added»+   linea6 := "una línea añadida bastante larga para que haya que recort…   «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
+21│   «faint»100 «added»+   linea7 := "una línea añadida bastante larga para que haya que recort…   «structure»│
+22│   «faint»101 «added»+   linea8 := "una línea añadida bastante larga para que haya que recort…   «structure»│  «faint»modelo    «muted»auto · medium
+23│   «faint»102 «added»+   linea9 := "una línea añadida bastante larga para que haya que recort…   «structure»│  «faint»rama      «muted»feat/aviso-80col
+24│   «faint»103 «added»+   linea10 := "una línea añadida bastante larga para que haya que recor…   «structure»│
+25│   «faint»104 «added»+   linea11 := "una línea añadida bastante larga para que haya que recor…   «structure»│  «faint»contexto   «muted»38% ━━━━«structure»━━━━━━
+26│   «faint»105 «added»+   linea12 := "una línea añadida bastante larga para que haya que recor…   «structure»│
+27│                                                                                   «structure»│
+28│                                                                                   «structure»│
+29│  «structure»──────────────────────────────────────────────────────────────────────────────   │
+30│    «faint»la conversación sigue debajo · esc vuelve a ella                               «structure»│
+31│                                                                                   «structure»│
+32│  «faint»j/k fichero · ↑↓ línea · enter abre en $EDITOR · c comenta la línea · esc conversación
+33│
+── 12 {"key":"down"}
+ 5│    «faint»38     «muted»if len(parts) == 0 {                                                    «structure»│  «muted»en 80 columnas sin mover el menú
+ 6│«yellow/focusBand»▸«/focusBand»   «faint/focusBand»39«/focusBand»       «muted/focusBand»return«/focusBand» «muted/focusBand»""«/focusBand»                                                          «»   «structure»│
+── 13 {"key":"down"}
+ 6│    «faint»39       «muted»return ""                                                             «structure»│
+ 7│«yellow/focusBand»▸«/focusBand»   «faint/focusBand»40«/focusBand»     «muted/focusBand»}«/focusBand»                                                                    «»   «structure»│  ✓ T1 reproducir en 80 columnas
+── 14 {"key":"down"}
+ 7│    «faint»40     «muted»}                                                                       «structure»│  ✓ T1 reproducir en 80 columnas
+ 8│«yellow/focusBand»▸«/focusBand»   «faint/focusBand»41«/focusBand» «removed/focusBand»−«/focusBand»   «removed/focusBand»return«/focusBand» «removed/focusBand»center(strings.Join(parts,«/focusBand» «removed/focusBand»"«/focusBand» «removed/focusBand»·«/focusBand» «removed/focusBand»"),«/focusBand» «removed/focusBand»width)«/focusBand»                     «»   «structure»│  ✓ T2 test del recorte
+── 15 {"key":"down"}
+ 8│    «faint»41 «removed»−   return center(strings.Join(parts, " · "), width)                        «structure»│  ✓ T2 test del recorte
+ 9│«yellow/focusBand»▸«/focusBand»   «faint/focusBand»41«/focusBand» «added/focusBand»+«/focusBand»   «added/focusBand»//«/focusBand» «added/focusBand»Parte«/focusBand» «added/focusBand»por«/focusBand» «added/focusBand»los«/focusBand» «added/focusBand»separadores.«/focusBand»                                        «»   «structure»│  «yellow»▸ «concrete»T3 partir el aviso por sus se…
+── 16 {"key":"down"}
+ 9│    «faint»41 «added»+   // Parte por los separadores.                                           «structure»│  «yellow»▸ «concrete»T3 partir el aviso por sus se…
+10│«yellow/focusBand»▸«/focusBand»   «faint/focusBand»42«/focusBand» «added/focusBand»+«/focusBand»   «added/focusBand»return«/focusBand» «added/focusBand»wrapParts(parts,«/focusBand» «added/focusBand»"«/focusBand» «added/focusBand»·«/focusBand» «added/focusBand»",«/focusBand» «added/focusBand»width-4)«/focusBand»                              «»   «structure»│    «faint»T4 notas de versión
+── 17 {"key":"pgdown"}
+10│    «faint»42 «added»+   return wrapParts(parts, " · ", width-4)                                 «structure»│    «faint»T4 notas de versión
+22│«yellow/focusBand»▸«/focusBand»  «faint/focusBand»101«/focusBand» «added/focusBand»+«/focusBand»   «added/focusBand»linea8«/focusBand» «added/focusBand»:=«/focusBand» «added/focusBand»"una«/focusBand» «added/focusBand»línea«/focusBand» «added/focusBand»añadida«/focusBand» «added/focusBand»bastante«/focusBand» «added/focusBand»larga«/focusBand» «added/focusBand»para«/focusBand» «added/focusBand»que«/focusBand» «added/focusBand»haya«/focusBand» «added/focusBand»que«/focusBand» «added/focusBand»recort…«»   «structure»│  «faint»modelo    «muted»auto · medium
+── 18 {"key":"pgdown"}
+ 4│    «faint»43   «muted»}                                                                         «structure»│  «muted»el aviso de versión nueva cabe
+ 5│  «faint»@@ 92                                                                            «structure»│  «muted»en 80 columnas sin mover el menú
+ 6│    «faint»92   «muted»func otra() {                                                             «structure»│
+ 7│    «faint»93 «added»+   linea0 := "una línea añadida bastante larga para que haya que recort…   «structure»│  ✓ T1 reproducir en 80 columnas
+ 8│    «faint»94 «added»+   linea1 := "una línea añadida bastante larga para que haya que recort…   «structure»│  ✓ T2 test del recorte
+ 9│    «faint»95 «added»+   linea2 := "una línea añadida bastante larga para que haya que recort…   «structure»│  «yellow»▸ «concrete»T3 partir el aviso por sus se…
+10│    «faint»96 «added»+   linea3 := "una línea añadida bastante larga para que haya que recort…   «structure»│    «faint»T4 notas de versión
+11│    «faint»97 «added»+   linea4 := "una línea añadida bastante larga para que haya que recort…   «structure»│    «muted»T6 revisar en Herdr y por ssh
+12│    «faint»98 «added»+   linea5 := "una línea añadida bastante larga para que haya que recort…   «structure»│
+13│    «faint»99 «added»+   linea6 := "una línea añadida bastante larga para que haya que recort…   «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
+14│   «faint»100 «added»+   linea7 := "una línea añadida bastante larga para que haya que recort…   «structure»│
+15│   «faint»101 «added»+   linea8 := "una línea añadida bastante larga para que haya que recort…   «structure»│«yellow/focusBand»▸«/focusBand» «muted/focusBand»go/cmd/n-ein/ui.go«/focusBand»       «added/focusBand»+9«/focusBand»   «removed/focusBand»−3
+16│   «faint»102 «added»+   linea9 := "una línea añadida bastante larga para que haya que recort…   «structure»│  «muted»go/cmd/n-ein/ui_test.go «added»+14
+17│   «faint»103 «added»+   linea10 := "una línea añadida bastante larga para que haya que recor…   «structure»│  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
+18│   «faint»104 «added»+   linea11 := "una línea añadida bastante larga para que haya que recor…   «structure»│  «muted»imagen.png
+19│   «faint»105 «added»+   linea12 := "una línea añadida bastante larga para que haya que recor…   «structure»│
+20│   «faint»106 «added»+   linea13 := "una línea añadida bastante larga para que haya que recor…   «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
+21│   «faint»107 «added»+   linea14 := "una línea añadida bastante larga para que haya que recor…   «structure»│
+22│   «faint»108 «added»+   linea15 := "una línea añadida bastante larga para que haya que recor…   «structure»│  «faint»modelo    «muted»auto · medium
+23│   «faint»109 «added»+   linea16 := "una línea añadida bastante larga para que haya que recor…   «structure»│  «faint»rama      «muted»feat/aviso-80col
+24│   «faint»110 «added»+   linea17 := "una línea añadida bastante larga para que haya que recor…   «structure»│
+25│   «faint»111 «added»+   linea18 := "una línea añadida bastante larga para que haya que recor…   «structure»│  «faint»contexto   «muted»38% ━━━━«structure»━━━━━━
+26│«yellow/focusBand»▸«/focusBand»  «faint/focusBand»112«/focusBand» «added/focusBand»+«/focusBand»   «added/focusBand»linea19«/focusBand» «added/focusBand»:=«/focusBand» «added/focusBand»"una«/focusBand» «added/focusBand»línea«/focusBand» «added/focusBand»añadida«/focusBand» «added/focusBand»bastante«/focusBand» «added/focusBand»larga«/focusBand» «added/focusBand»para«/focusBand» «added/focusBand»que«/focusBand» «added/focusBand»haya«/focusBand» «added/focusBand»que«/focusBand» «added/focusBand»recor…«»   «structure»│
+── 19 {"key":"pgdown"}
+ 4│   «faint»101 «added»+   linea8 := "una línea añadida bastante larga para que haya que recort…   «structure»│  «muted»el aviso de versión nueva cabe
+ 5│   «faint»102 «added»+   linea9 := "una línea añadida bastante larga para que haya que recort…   «structure»│  «muted»en 80 columnas sin mover el menú
+ 6│   «faint»103 «added»+   linea10 := "una línea añadida bastante larga para que haya que recor…   «structure»│
+ 7│   «faint»104 «added»+   linea11 := "una línea añadida bastante larga para que haya que recor…   «structure»│  ✓ T1 reproducir en 80 columnas
+ 8│   «faint»105 «added»+   linea12 := "una línea añadida bastante larga para que haya que recor…   «structure»│  ✓ T2 test del recorte
+ 9│   «faint»106 «added»+   linea13 := "una línea añadida bastante larga para que haya que recor…   «structure»│  «yellow»▸ «concrete»T3 partir el aviso por sus se…
+10│   «faint»107 «added»+   linea14 := "una línea añadida bastante larga para que haya que recor…   «structure»│    «faint»T4 notas de versión
+11│   «faint»108 «added»+   linea15 := "una línea añadida bastante larga para que haya que recor…   «structure»│    «muted»T6 revisar en Herdr y por ssh
+12│   «faint»109 «added»+   linea16 := "una línea añadida bastante larga para que haya que recor…   «structure»│
+13│   «faint»110 «added»+   linea17 := "una línea añadida bastante larga para que haya que recor…   «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
+14│   «faint»111 «added»+   linea18 := "una línea añadida bastante larga para que haya que recor…   «structure»│
+15│   «faint»112 «added»+   linea19 := "una línea añadida bastante larga para que haya que recor…   «structure»│«yellow/focusBand»▸«/focusBand» «muted/focusBand»go/cmd/n-ein/ui.go«/focusBand»       «added/focusBand»+9«/focusBand»   «removed/focusBand»−3
+16│   «faint»113 «added»+   linea20 := "una línea añadida bastante larga para que haya que recor…   «structure»│  «muted»go/cmd/n-ein/ui_test.go «added»+14
+17│   «faint»114 «added»+   linea21 := "una línea añadida bastante larga para que haya que recor…   «structure»│  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
+18│   «faint»115 «added»+   linea22 := "una línea añadida bastante larga para que haya que recor…   «structure»│  «muted»imagen.png
+19│   «faint»116 «added»+   linea23 := "una línea añadida bastante larga para que haya que recor…   «structure»│
+20│   «faint»117 «added»+   linea24 := "una línea añadida bastante larga para que haya que recor…   «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
+21│   «faint»118 «added»+   linea25 := "una línea añadida bastante larga para que haya que recor…   «structure»│
+22│   «faint»119 «added»+   linea26 := "una línea añadida bastante larga para que haya que recor…   «structure»│  «faint»modelo    «muted»auto · medium
+23│   «faint»120 «added»+   linea27 := "una línea añadida bastante larga para que haya que recor…   «structure»│  «faint»rama      «muted»feat/aviso-80col
+24│   «faint»121 «added»+   linea28 := "una línea añadida bastante larga para que haya que recor…   «structure»│
+25│   «faint»122 «added»+   linea29 := "una línea añadida bastante larga para que haya que recor…   «structure»│  «faint»contexto   «muted»38% ━━━━«structure»━━━━━━
+26│«yellow/focusBand»▸«/focusBand»  «faint/focusBand»123«/focusBand»   «muted/focusBand»}«/focusBand»                                                                      «»   «structure»│
+── 20 {"key":"up"}
+ 4│   «faint»100 «added»+   linea7 := "una línea añadida bastante larga para que haya que recort…   «structure»│  «muted»el aviso de versión nueva cabe
+ 5│   «faint»101 «added»+   linea8 := "una línea añadida bastante larga para que haya que recort…   «structure»│  «muted»en 80 columnas sin mover el menú
+ 6│   «faint»102 «added»+   linea9 := "una línea añadida bastante larga para que haya que recort…   «structure»│
+ 7│   «faint»103 «added»+   linea10 := "una línea añadida bastante larga para que haya que recor…   «structure»│  ✓ T1 reproducir en 80 columnas
+ 8│   «faint»104 «added»+   linea11 := "una línea añadida bastante larga para que haya que recor…   «structure»│  ✓ T2 test del recorte
+ 9│   «faint»105 «added»+   linea12 := "una línea añadida bastante larga para que haya que recor…   «structure»│  «yellow»▸ «concrete»T3 partir el aviso por sus se…
+10│   «faint»106 «added»+   linea13 := "una línea añadida bastante larga para que haya que recor…   «structure»│    «faint»T4 notas de versión
+11│   «faint»107 «added»+   linea14 := "una línea añadida bastante larga para que haya que recor…   «structure»│    «muted»T6 revisar en Herdr y por ssh
+12│   «faint»108 «added»+   linea15 := "una línea añadida bastante larga para que haya que recor…   «structure»│
+13│   «faint»109 «added»+   linea16 := "una línea añadida bastante larga para que haya que recor…   «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
+14│   «faint»110 «added»+   linea17 := "una línea añadida bastante larga para que haya que recor…   «structure»│
+15│   «faint»111 «added»+   linea18 := "una línea añadida bastante larga para que haya que recor…   «structure»│«yellow/focusBand»▸«/focusBand» «muted/focusBand»go/cmd/n-ein/ui.go«/focusBand»       «added/focusBand»+9«/focusBand»   «removed/focusBand»−3
+16│   «faint»112 «added»+   linea19 := "una línea añadida bastante larga para que haya que recor…   «structure»│  «muted»go/cmd/n-ein/ui_test.go «added»+14
+17│   «faint»113 «added»+   linea20 := "una línea añadida bastante larga para que haya que recor…   «structure»│  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
+18│   «faint»114 «added»+   linea21 := "una línea añadida bastante larga para que haya que recor…   «structure»│  «muted»imagen.png
+19│   «faint»115 «added»+   linea22 := "una línea añadida bastante larga para que haya que recor…   «structure»│
+20│   «faint»116 «added»+   linea23 := "una línea añadida bastante larga para que haya que recor…   «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
+21│   «faint»117 «added»+   linea24 := "una línea añadida bastante larga para que haya que recor…   «structure»│
+22│   «faint»118 «added»+   linea25 := "una línea añadida bastante larga para que haya que recor…   «structure»│  «faint»modelo    «muted»auto · medium
+23│   «faint»119 «added»+   linea26 := "una línea añadida bastante larga para que haya que recor…   «structure»│  «faint»rama      «muted»feat/aviso-80col
+24│   «faint»120 «added»+   linea27 := "una línea añadida bastante larga para que haya que recor…   «structure»│
+25│   «faint»121 «added»+   linea28 := "una línea añadida bastante larga para que haya que recor…   «structure»│  «faint»contexto   «muted»38% ━━━━«structure»━━━━━━
+26│«yellow/focusBand»▸«/focusBand»  «faint/focusBand»122«/focusBand» «added/focusBand»+«/focusBand»   «added/focusBand»linea29«/focusBand» «added/focusBand»:=«/focusBand» «added/focusBand»"una«/focusBand» «added/focusBand»línea«/focusBand» «added/focusBand»añadida«/focusBand» «added/focusBand»bastante«/focusBand» «added/focusBand»larga«/focusBand» «added/focusBand»para«/focusBand» «added/focusBand»que«/focusBand» «added/focusBand»haya«/focusBand» «added/focusBand»que«/focusBand» «added/focusBand»recor…«»   «structure»│
+── 21 {"key":"j"}
+ 2│  «concrete+»go/cmd/n-ein/ui_test.go   «added»+14   «faint»2 de 4                                           «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 4│  «faint»@@ func notice(parts []string) string {                                          «structure»│  «muted»el aviso de versión nueva cabe
+ 5│«yellow/focusBand»▸«/focusBand»   «faint/focusBand»38«/focusBand»     «muted/focusBand»if«/focusBand» «muted/focusBand»len(parts)«/focusBand» «muted/focusBand»==«/focusBand» «muted/focusBand»0«/focusBand» «muted/focusBand»{«/focusBand»                                                 «»   «structure»│  «muted»en 80 columnas sin mover el menú
+ 6│    «faint»39       «muted»return ""                                                             «structure»│
+ 7│    «faint»40     «muted»}                                                                       «structure»│  ✓ T1 reproducir en 80 columnas
+ 8│    «faint»41 «removed»−   return center(strings.Join(parts, " · "), width)                        «structure»│  ✓ T2 test del recorte
+ 9│    «faint»41 «added»+   // Parte por los separadores.                                           «structure»│  «yellow»▸ «concrete»T3 partir el aviso por sus se…
+10│    «faint»42 «added»+   return wrapParts(parts, " · ", width-4)                                 «structure»│    «faint»T4 notas de versión
+11│    «faint»43   «muted»}                                                                         «structure»│    «muted»T6 revisar en Herdr y por ssh
+12│  «faint»@@ 92                                                                            «structure»│
+13│    «faint»92   «muted»func otra() {                                                             «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
+14│    «faint»93 «added»+   linea0 := "una línea añadida bastante larga para que haya que recort…   «structure»│
+15│    «faint»94 «added»+   linea1 := "una línea añadida bastante larga para que haya que recort…   «structure»│  «muted»go/cmd/n-ein/ui.go       «added»+9   «removed»−3
+16│    «faint»95 «added»+   linea2 := "una línea añadida bastante larga para que haya que recort…   «structure»│«yellow/focusBand»▸«/focusBand» «muted/focusBand»go/cmd/n-ein/ui_test.go«/focusBand» «added/focusBand»+14«/focusBand»     
+17│    «faint»96 «added»+   linea3 := "una línea añadida bastante larga para que haya que recort…   «structure»│  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
+18│    «faint»97 «added»+   linea4 := "una línea añadida bastante larga para que haya que recort…   «structure»│  «muted»imagen.png
+19│    «faint»98 «added»+   linea5 := "una línea añadida bastante larga para que haya que recort…   «structure»│
+20│    «faint»99 «added»+   linea6 := "una línea añadida bastante larga para que haya que recort…   «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
+21│   «faint»100 «added»+   linea7 := "una línea añadida bastante larga para que haya que recort…   «structure»│
+22│   «faint»101 «added»+   linea8 := "una línea añadida bastante larga para que haya que recort…   «structure»│  «faint»modelo    «muted»auto · medium
+23│   «faint»102 «added»+   linea9 := "una línea añadida bastante larga para que haya que recort…   «structure»│  «faint»rama      «muted»feat/aviso-80col
+24│   «faint»103 «added»+   linea10 := "una línea añadida bastante larga para que haya que recor…   «structure»│
+25│   «faint»104 «added»+   linea11 := "una línea añadida bastante larga para que haya que recor…   «structure»│  «faint»contexto   «muted»38% ━━━━«structure»━━━━━━
+26│   «faint»105 «added»+   linea12 := "una línea añadida bastante larga para que haya que recor…   «structure»│
+── 22 {"key":"j"}
+ 2│  «concrete+»docs/una/carpeta/bastante/larga/para/que/no/quepa/not…   «added»+120 «removed»−1040   «faint»3 de 4     «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+16│    «faint»95 «added»+   linea2 := "una línea añadida bastante larga para que haya que recort…   «structure»│  «muted»go/cmd/n-ein/ui_test.go «added»+14
+17│    «faint»96 «added»+   linea3 := "una línea añadida bastante larga para que haya que recort…   «structure»│«yellow/focusBand»▸«/focusBand» «muted/focusBand»…pa/notas-de-version.md«added/focusBand»+120«removed/focusBand»−1040
+── 23 {"key":"k"}
+ 2│  «concrete+»go/cmd/n-ein/ui_test.go   «added»+14   «faint»2 de 4                                           «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+16│    «faint»95 «added»+   linea2 := "una línea añadida bastante larga para que haya que recort…   «structure»│«yellow/focusBand»▸«/focusBand» «muted/focusBand»go/cmd/n-ein/ui_test.go«/focusBand» «added/focusBand»+14«/focusBand»     
+17│    «faint»96 «added»+   linea3 := "una línea añadida bastante larga para que haya que recort…   «structure»│  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
+── 24 {"key":"c"}
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                                    «faint»proyecto · preview
+ 2│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «»                                          «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 3│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»   «concrete/tileHigh»▀«/tileHigh»   «» «/tileHigh»       «»                                          «structure»│
+ 4│  «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «» «/tileHigh»       «» «/tileHigh» «concrete/tileHigh»▄▀▀▀▄«/tileHigh» «» «/tileHigh»  «concrete/tileHigh»▀█«/tileHigh»   «» «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «»                                          «structure»│  «muted»el aviso de versión nueva cabe
+ 5│  «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «» «/tileLow»       «» «/tileLow» «concrete/tileLow»█▀▀▀▀«/tileLow» «» «/tileLow»   «concrete/tileLow»█«/tileLow»   «» «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «»                                          «structure»│  «muted»en 80 columnas sin mover el menú
+ 6│  «/tileLow» «concrete/tileLow»▀«/tileLow»   «concrete/tileLow»▀«/tileLow» «» «/tileLow» «yellow/tileLow»▀▀▀▀▀«/tileLow» «» «/tileLow»  «concrete/tileLow»▀▀▀«/tileLow»  «» «/tileLow»  «concrete/tileLow»▀▀▀«/tileLow»  «» «/tileLow» «concrete/tileLow»▀«/tileLow»   «concrete/tileLow»▀«/tileLow» «»                                          «structure»│
+ 7│  «/tileLow»       «» «/tileLow»       «» «/tileLow»       «» «/tileLow»       «» «/tileLow»       «»                                          «structure»│  ✓ T1 reproducir en 80 columnas
+ 8│                                                                                   «structure»│  ✓ T2 test del recorte
+ 9│  «muted»/        «faint»comandos, skills y plantillas                                           «structure»│  «yellow»▸ «concrete»T3 partir el aviso por sus se…
+10│  «muted»@        «faint»un fichero del proyecto                                                 «structure»│    «faint»T4 notas de versión
+11│  «muted»ctrl+t   «faint»ver u ocultar el razonamiento                                           «structure»│    «muted»T6 revisar en Herdr y por ssh
+12│  «muted»ctrl+o   «faint»desplegar la salida de las herramientas                                 «structure»│
+13│                                                                                   «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
+14│                                                                                   «structure»│
+15│                                                                                   «structure»│  «muted»go/cmd/n-ein/ui.go       «added»+9   «removed»−3
+16│                                                                                   «structure»│  «muted»go/cmd/n-ein/ui_test.go «added»+14
+17│                                                                                   «structure»│  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
+18│                                                                                   «structure»│  «muted»imagen.png
+19│                                                                                   «structure»│
+20│                                                                                   «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
+21│                                                                                   «structure»│
+22│                                                                                   «structure»│  «faint»modelo    «muted»auto · medium
+23│                                                                                   «structure»│  «faint»rama      «muted»feat/aviso-80col
+24│                                                                                   «structure»│
+25│                                                                                   «structure»│  «faint»contexto   «muted»38% ━━━━«structure»━━━━━━
+26│                                                                                   «structure»│
+28│  «structure»──────────────────────────────────────────────────────────────────────────────   │
+29│  «yellow»▸ «concrete»go/cmd/n-ein/ui_test.go:38 `if len(parts) == 0 {`                              «structure»│
+30│                                                                                   «structure»│
+32│  «faint»enter envía · ? ayuda · ctrl+c salir
+cursor [4,30]
+── 25 {"key":"tab"}
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»cambios                                                                                   «faint»proyecto · preview
+ 2│  «concrete+»go/cmd/n-ein/ui_test.go   «added»+14   «faint»2 de 4                                           «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 3│                                                                                   «structure»│
+ 4│  «faint»@@ func notice(parts []string) string {                                          «structure»│  «muted»el aviso de versión nueva cabe
+ 5│    «faint»38     «muted»if len(parts) == 0 {                                                    «structure»│  «muted»en 80 columnas sin mover el menú
+ 6│    «faint»39       «muted»return ""                                                             «structure»│
+ 7│    «faint»40     «muted»}                                                                       «structure»│  ✓ T1 reproducir en 80 columnas
+ 8│    «faint»41 «removed»−   return center(strings.Join(parts, " · "), width)                        «structure»│  ✓ T2 test del recorte
+ 9│    «faint»41 «added»+   // Parte por los separadores.                                           «structure»│  «yellow»▸ «concrete»T3 partir el aviso por sus se…
+10│    «faint»42 «added»+   return wrapParts(parts, " · ", width-4)                                 «structure»│    «faint»T4 notas de versión
+11│    «faint»43   «muted»}                                                                         «structure»│    «muted»T6 revisar en Herdr y por ssh
+12│  «faint»@@ 92                                                                            «structure»│
+13│    «faint»92   «muted»func otra() {                                                             «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
+14│    «faint»93 «added»+   linea0 := "una línea añadida bastante larga para que haya que recort…   «structure»│
+15│    «faint»94 «added»+   linea1 := "una línea añadida bastante larga para que haya que recort…   «structure»│  «muted»go/cmd/n-ein/ui.go       «added»+9   «removed»−3
+16│    «faint»95 «added»+   linea2 := "una línea añadida bastante larga para que haya que recort…   «structure»│«yellow/focusBand»▸«/focusBand» «muted/focusBand»go/cmd/n-ein/ui_test.go«/focusBand» «added/focusBand»+14«/focusBand»     
+17│    «faint»96 «added»+   linea3 := "una línea añadida bastante larga para que haya que recort…   «structure»│  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
+18│    «faint»97 «added»+   linea4 := "una línea añadida bastante larga para que haya que recort…   «structure»│  «muted»imagen.png
+19│    «faint»98 «added»+   linea5 := "una línea añadida bastante larga para que haya que recort…   «structure»│
+20│    «faint»99 «added»+   linea6 := "una línea añadida bastante larga para que haya que recort…   «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
+21│   «faint»100 «added»+   linea7 := "una línea añadida bastante larga para que haya que recort…   «structure»│
+22│   «faint»101 «added»+   linea8 := "una línea añadida bastante larga para que haya que recort…   «structure»│  «faint»modelo    «muted»auto · medium
+23│   «faint»102 «added»+   linea9 := "una línea añadida bastante larga para que haya que recort…   «structure»│  «faint»rama      «muted»feat/aviso-80col
+24│   «faint»103 «added»+   linea10 := "una línea añadida bastante larga para que haya que recor…   «structure»│
+25│   «faint»104 «added»+   linea11 := "una línea añadida bastante larga para que haya que recor…   «structure»│  «faint»contexto   «muted»38% ━━━━«structure»━━━━━━
+26│   «faint»105 «added»+   linea12 := "una línea añadida bastante larga para que haya que recor…   «structure»│
+28│                                                                                   «structure»│
+29│  «structure»──────────────────────────────────────────────────────────────────────────────   │
+30│    «faint»la conversación sigue debajo · esc vuelve a ella                               «structure»│
+32│  «faint»j/k fichero · ↑↓ línea · enter abre en $EDITOR · c comenta la línea · esc conversación
+cursor null
+── 26 {"key":"down"}
+ 5│«yellow/focusBand»▸«/focusBand»   «faint/focusBand»38«/focusBand»     «muted/focusBand»if«/focusBand» «muted/focusBand»len(parts)«/focusBand» «muted/focusBand»==«/focusBand» «muted/focusBand»0«/focusBand» «muted/focusBand»{«/focusBand»                                                 «»   «structure»│  «muted»en 80 columnas sin mover el menú
+── 27 {"key":"c"}
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                                    «faint»proyecto · preview
+ 2│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «»                                          «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 3│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»   «concrete/tileHigh»▀«/tileHigh»   «» «/tileHigh»       «»                                          «structure»│
+ 4│  «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «» «/tileHigh»       «» «/tileHigh» «concrete/tileHigh»▄▀▀▀▄«/tileHigh» «» «/tileHigh»  «concrete/tileHigh»▀█«/tileHigh»   «» «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «»                                          «structure»│  «muted»el aviso de versión nueva cabe
+ 5│  «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «» «/tileLow»       «» «/tileLow» «concrete/tileLow»█▀▀▀▀«/tileLow» «» «/tileLow»   «concrete/tileLow»█«/tileLow»   «» «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «»                                          «structure»│  «muted»en 80 columnas sin mover el menú
+ 6│  «/tileLow» «concrete/tileLow»▀«/tileLow»   «concrete/tileLow»▀«/tileLow» «» «/tileLow» «yellow/tileLow»▀▀▀▀▀«/tileLow» «» «/tileLow»  «concrete/tileLow»▀▀▀«/tileLow»  «» «/tileLow»  «concrete/tileLow»▀▀▀«/tileLow»  «» «/tileLow» «concrete/tileLow»▀«/tileLow»   «concrete/tileLow»▀«/tileLow» «»                                          «structure»│
+ 7│  «/tileLow»       «» «/tileLow»       «» «/tileLow»       «» «/tileLow»       «» «/tileLow»       «»                                          «structure»│  ✓ T1 reproducir en 80 columnas
+ 8│                                                                                   «structure»│  ✓ T2 test del recorte
+ 9│  «muted»/        «faint»comandos, skills y plantillas                                           «structure»│  «yellow»▸ «concrete»T3 partir el aviso por sus se…
+10│  «muted»@        «faint»un fichero del proyecto                                                 «structure»│    «faint»T4 notas de versión
+11│  «muted»ctrl+t   «faint»ver u ocultar el razonamiento                                           «structure»│    «muted»T6 revisar en Herdr y por ssh
+12│  «muted»ctrl+o   «faint»desplegar la salida de las herramientas                                 «structure»│
+13│                                                                                   «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
+14│                                                                                   «structure»│
+15│                                                                                   «structure»│  «muted»go/cmd/n-ein/ui.go       «added»+9   «removed»−3
+16│                                                                                   «structure»│  «muted»go/cmd/n-ein/ui_test.go «added»+14
+17│                                                                                   «structure»│  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
+18│                                                                                   «structure»│  «muted»imagen.png
+19│                                                                                   «structure»│
+20│                                                                                   «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
+21│                                                                                   «structure»│
+22│                                                                                   «structure»│  «faint»modelo    «muted»auto · medium
+23│                                                                                   «structure»│  «faint»rama      «muted»feat/aviso-80col
+24│                                                                                   «structure»│
+25│                                                                                   «structure»│  «faint»contexto   «muted»38% ━━━━«structure»━━━━━━
+26│                                                                                   «structure»│
+27│  «structure»──────────────────────────────────────────────────────────────────────────────   │
+28│  «yellow»▸ «concrete»go/cmd/n-ein/ui_test.go:38 `if len(parts) == 0 {`                              «structure»│
+29│    «concrete»go/cmd/n-ein/ui_test.go:38 `if len(parts) == 0 {`                              «structure»│
+30│                                                                                   «structure»│
+32│  «faint»enter envía · ? ayuda · ctrl+c salir
+cursor [4,30]
+── 28 {"key":"tab"}
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»cambios                                                                                   «faint»proyecto · preview
+ 2│  «concrete+»go/cmd/n-ein/ui_test.go   «added»+14   «faint»2 de 4                                           «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 3│                                                                                   «structure»│
+ 4│  «faint»@@ func notice(parts []string) string {                                          «structure»│  «muted»el aviso de versión nueva cabe
+ 5│    «faint»38     «muted»if len(parts) == 0 {                                                    «structure»│  «muted»en 80 columnas sin mover el menú
+ 6│    «faint»39       «muted»return ""                                                             «structure»│
+ 7│    «faint»40     «muted»}                                                                       «structure»│  ✓ T1 reproducir en 80 columnas
+ 8│    «faint»41 «removed»−   return center(strings.Join(parts, " · "), width)                        «structure»│  ✓ T2 test del recorte
+ 9│    «faint»41 «added»+   // Parte por los separadores.                                           «structure»│  «yellow»▸ «concrete»T3 partir el aviso por sus se…
+10│    «faint»42 «added»+   return wrapParts(parts, " · ", width-4)                                 «structure»│    «faint»T4 notas de versión
+11│    «faint»43   «muted»}                                                                         «structure»│    «muted»T6 revisar en Herdr y por ssh
+12│  «faint»@@ 92                                                                            «structure»│
+13│    «faint»92   «muted»func otra() {                                                             «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
+14│    «faint»93 «added»+   linea0 := "una línea añadida bastante larga para que haya que recort…   «structure»│
+15│    «faint»94 «added»+   linea1 := "una línea añadida bastante larga para que haya que recort…   «structure»│  «muted»go/cmd/n-ein/ui.go       «added»+9   «removed»−3
+16│    «faint»95 «added»+   linea2 := "una línea añadida bastante larga para que haya que recort…   «structure»│«yellow/focusBand»▸«/focusBand» «muted/focusBand»go/cmd/n-ein/ui_test.go«/focusBand» «added/focusBand»+14«/focusBand»     
+17│    «faint»96 «added»+   linea3 := "una línea añadida bastante larga para que haya que recort…   «structure»│  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
+18│    «faint»97 «added»+   linea4 := "una línea añadida bastante larga para que haya que recort…   «structure»│  «muted»imagen.png
+19│    «faint»98 «added»+   linea5 := "una línea añadida bastante larga para que haya que recort…   «structure»│
+20│    «faint»99 «added»+   linea6 := "una línea añadida bastante larga para que haya que recort…   «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
+21│   «faint»100 «added»+   linea7 := "una línea añadida bastante larga para que haya que recort…   «structure»│
+22│   «faint»101 «added»+   linea8 := "una línea añadida bastante larga para que haya que recort…   «structure»│  «faint»modelo    «muted»auto · medium
+23│   «faint»102 «added»+   linea9 := "una línea añadida bastante larga para que haya que recort…   «structure»│  «faint»rama      «muted»feat/aviso-80col
+24│   «faint»103 «added»+   linea10 := "una línea añadida bastante larga para que haya que recor…   «structure»│
+25│   «faint»104 «added»+   linea11 := "una línea añadida bastante larga para que haya que recor…   «structure»│  «faint»contexto   «muted»38% ━━━━«structure»━━━━━━
+26│   «faint»105 «added»+   linea12 := "una línea añadida bastante larga para que haya que recor…   «structure»│
+27│                                                                                   «structure»│
+28│                                                                                   «structure»│
+29│  «structure»──────────────────────────────────────────────────────────────────────────────   │
+30│    «faint»la conversación sigue debajo · esc vuelve a ella                               «structure»│
+32│  «faint»j/k fichero · ↑↓ línea · enter abre en $EDITOR · c comenta la línea · esc conversación
+cursor null
+── 29 {"survey":{"doc":true,"objective":"el aviso de versión nueva cabe en 80 columnas sin mover el menú","tasks":[{"state":"done","text":"T1 · reproducir en 80 columnas — test rojo"},{"state":"done","text":"T2 · test del recorte — verde"},{"state":"open","text":"T3 · partir el aviso por sus separadores sin cortar ninguna palabra — lo que entrega. Blocked by: T2."},{"state":"waiting","text":"T4 · notas de versión — espera: Samu"},{"state":"dropped","text":"T5 · otra cosa — descartada: no hace falta"},{"state":"open","text":"T6 · revisar en **Herdr** y por `ssh`"}],"changes":[{"path":"go/cmd/n-ein/ui_test.go","added":14,"removed":0},{"path":"docs/una/carpeta/bastante/larga/para/que/no/quepa/notas-de-version.md","added":120,"removed":1040},{"path":"imagen.png","added":0,"removed":0}],"branch":"feat/aviso-80col","stats":{"session":"s-1","model":"nein/auto","thinking":"medium","contextPercent":38.2,"output":0}}}
+ 2│  «concrete+»go/cmd/n-ein/ui_test.go   «added»+14   «faint»1 de 3                                           «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+15│    «faint»94 «added»+   linea1 := "una línea añadida bastante larga para que haya que recort…   «structure»│«yellow/focusBand»▸«/focusBand» «muted/focusBand»go/cmd/n-ein/ui_test.go«/focusBand» «added/focusBand»+14«/focusBand»     
+16│    «faint»95 «added»+   linea2 := "una línea añadida bastante larga para que haya que recort…   «structure»│  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
+17│    «faint»96 «added»+   linea3 := "una línea añadida bastante larga para que haya que recort…   «structure»│  «muted»imagen.png
+18│    «faint»97 «added»+   linea4 := "una línea añadida bastante larga para que haya que recort…   «structure»│
+19│    «faint»98 «added»+   linea5 := "una línea añadida bastante larga para que haya que recort…   «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
+20│    «faint»99 «added»+   linea6 := "una línea añadida bastante larga para que haya que recort…   «structure»│
+21│   «faint»100 «added»+   linea7 := "una línea añadida bastante larga para que haya que recort…   «structure»│  «faint»modelo    «muted»auto · medium
+22│   «faint»101 «added»+   linea8 := "una línea añadida bastante larga para que haya que recort…   «structure»│  «faint»rama      «muted»feat/aviso-80col
+23│   «faint»102 «added»+   linea9 := "una línea añadida bastante larga para que haya que recort…   «structure»│
+24│   «faint»103 «added»+   linea10 := "una línea añadida bastante larga para que haya que recor…   «structure»│  «faint»contexto   «muted»38% ━━━━«structure»━━━━━━
+25│   «faint»104 «added»+   linea11 := "una línea añadida bastante larga para que haya que recor…   «structure»│
+── 30 {"survey":{"doc":true,"objective":"el aviso de versión nueva cabe en 80 columnas sin mover el menú","tasks":[{"state":"done","text":"T1 · reproducir en 80 columnas — test rojo"},{"state":"done","text":"T2 · test del recorte — verde"},{"state":"open","text":"T3 · partir el aviso por sus separadores sin cortar ninguna palabra — lo que entrega. Blocked by: T2."},{"state":"waiting","text":"T4 · notas de versión — espera: Samu"},{"state":"dropped","text":"T5 · otra cosa — descartada: no hace falta"},{"state":"open","text":"T6 · revisar en **Herdr** y por `ssh`"}],"changes":[],"branch":"feat/aviso-80col","stats":{"session":"s-1","model":"nein/auto","thinking":"medium","contextPercent":38.2,"output":0}}}
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                                    «faint»proyecto · preview
+ 2│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «»                                          «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 3│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»   «concrete/tileHigh»▀«/tileHigh»   «» «/tileHigh»       «»                                          «structure»│
+ 4│  «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «» «/tileHigh»       «» «/tileHigh» «concrete/tileHigh»▄▀▀▀▄«/tileHigh» «» «/tileHigh»  «concrete/tileHigh»▀█«/tileHigh»   «» «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «»                                          «structure»│  «muted»el aviso de versión nueva cabe
+ 5│  «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «» «/tileLow»       «» «/tileLow» «concrete/tileLow»█▀▀▀▀«/tileLow» «» «/tileLow»   «concrete/tileLow»█«/tileLow»   «» «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «»                                          «structure»│  «muted»en 80 columnas sin mover el menú
+ 6│  «/tileLow» «concrete/tileLow»▀«/tileLow»   «concrete/tileLow»▀«/tileLow» «» «/tileLow» «yellow/tileLow»▀▀▀▀▀«/tileLow» «» «/tileLow»  «concrete/tileLow»▀▀▀«/tileLow»  «» «/tileLow»  «concrete/tileLow»▀▀▀«/tileLow»  «» «/tileLow» «concrete/tileLow»▀«/tileLow»   «concrete/tileLow»▀«/tileLow» «»                                          «structure»│
+ 7│  «/tileLow»       «» «/tileLow»       «» «/tileLow»       «» «/tileLow»       «» «/tileLow»       «»                                          «structure»│  ✓ T1 reproducir en 80 columnas
+ 8│                                                                                   «structure»│  ✓ T2 test del recorte
+ 9│  «muted»/        «faint»comandos, skills y plantillas                                           «structure»│  «yellow»▸ «concrete»T3 partir el aviso por sus se…
+10│  «muted»@        «faint»un fichero del proyecto                                                 «structure»│    «faint»T4 notas de versión
+11│  «muted»ctrl+t   «faint»ver u ocultar el razonamiento                                           «structure»│    «muted»T6 revisar en Herdr y por ssh
+12│  «muted»ctrl+o   «faint»desplegar la salida de las herramientas                                 «structure»│
+13│                                                                                   «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
+14│                                                                                   «structure»│
+15│                                                                                   «structure»│  «faint»sin cambios
+16│                                                                                   «structure»│
+17│                                                                                   «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
+18│                                                                                   «structure»│
+19│                                                                                   «structure»│  «faint»modelo    «muted»auto · medium
+20│                                                                                   «structure»│  «faint»rama      «muted»feat/aviso-80col
+21│                                                                                   «structure»│
+22│                                                                                   «structure»│  «faint»contexto   «muted»38% ━━━━«structure»━━━━━━
+23│                                                                                   «structure»│
+24│                                                                                   «structure»│
+25│                                                                                   «structure»│
+26│                                                                                   «structure»│
+27│  «structure»──────────────────────────────────────────────────────────────────────────────   │
+28│  «yellow»▸ «concrete»go/cmd/n-ein/ui_test.go:38 `if len(parts) == 0 {`                              «structure»│
+29│    «concrete»go/cmd/n-ein/ui_test.go:38 `if len(parts) == 0 {`                              «structure»│
+30│                                                                                   «structure»│
+32│  «faint»enter envía · ? ayuda · ctrl+c salir
+cursor [4,30]

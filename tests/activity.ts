@@ -3,8 +3,7 @@ import { readFileSync } from "node:fs";
 import { activityOf, ACTIVITY_EVENT } from "../pi-package/claude-plugin/hooks/activity-core.ts";
 import registerActivity from "../pi-package/extensions/activity.ts";
 
-// [CORE] Qué hace el agente, por la herramienta que usa: los nombres de Claude y los de Pi. Los casos son
-// un fichero común con la tabla de Go de nein tui (go/internal/tui/activity.go), para que no se separen.
+// [CORE] Qué hace el agente, por la herramienta que usa: los nombres de Claude y los de Pi.
 const cases: Array<[string, Record<string, unknown>, string]> = JSON.parse(readFileSync(new URL("./fixtures/activity-cases.json", import.meta.url), "utf8"));
 for (const [tool, input, expected] of cases) assert.equal(activityOf(tool, input), expected, `${tool} ${JSON.stringify(input)}`);
 

@@ -4,12 +4,13 @@ import { resolve } from "node:path";
 import { COLORS, INTRO_SECONDS, LARGE_HEIGHT, panelLarge, painter, sectionHeading, withSectionHeadings } from "../pi-package/extensions/brand.ts";
 import { smallRuns } from "../pi-package/claude-plugin/hooks/brand-core.ts";
 import registerHeadings from "../pi-package/extensions/headings.ts";
+import { C } from "../session/src/paint.ts";
 
 const root = resolve(import.meta.dir, "..");
 const mono = painter(false);
 const final = panelLarge(mono, INTRO_SECONDS);
 assert.equal(final.length, LARGE_HEIGHT);
-// El contrato con go/internal/brand: los dos Panel asentados son idénticos.
+// El Panel asentado, tal como se diseñó.
 assert.equal(final.join("\n") + "\n", readFileSync(resolve(root, "tests/fixtures/panel-final.txt"), "utf8"));
 assert.equal(panelLarge(mono, 0).join(""), "", "en t=0 no hay palas");
 assert.notEqual(panelLarge(mono, 1).join("\n"), final.join("\n"), "a mitad de apertura las palas aún giran");
@@ -25,7 +26,14 @@ assert.equal(smallText(0).join(""), "", "en t=0 la marca pequeña no tiene palas
 assert.equal(smallText(INTRO_SECONDS)[1], " n   _   e   i   n", "la marca pequeña se asienta en n_ein");
 assert.equal(smallRuns(INTRO_SECONDS)[0]!.filter((run) => run.bg).length, 5, "cinco palas con fondo");
 
-// Los títulos de sección sin su marca de Markdown: los mismos casos que lee go/internal/tui.
+// La sesión y el revisor pintan diffs y código con los tonos del tema ein de Pi.
+const ein = JSON.parse(readFileSync(resolve(root, "pi-package/themes/ein.json"), "utf8")) as { vars: Record<string, string>; colors: Record<string, string> };
+const theme = { ...ein.colors, ...ein.vars };
+for (const [own, name] of Object.entries({ added: "green", removed: "red", yellowDim: "yellowDim", syntaxComment: "syntaxComment", syntaxType: "syntaxType", syntaxPunct: "syntaxPunctuation" } as const)) {
+  assert.equal(C[own as keyof typeof C].toUpperCase(), theme[name]?.toUpperCase(), `${own} y ${name} de ein.json`);
+}
+
+// Los títulos de sección sin su marca de Markdown.
 const shared = JSON.parse(readFileSync(resolve(root, "tests/fixtures/section-headings.json"), "utf8")).casos as { linea: string; titulo: string | null }[];
 assert.ok(shared.length > 0);
 for (const { linea, titulo } of shared) assert.equal(sectionHeading(linea) ?? null, titulo, linea);
@@ -53,4 +61,4 @@ assert.equal(transformers.length, 1);
 assert.deepEqual(transformers[0]!.options, { messageTypes: ["assistant"] });
 assert.equal(transformers[0]!.run("Hecho.\n\n// 001 Qué cambia\n\nTexto.", { messageType: "assistant", isStreaming: false }), "Hecho.\n\n## // 001 Qué cambia\n\nTexto.");
 
-console.log("brand: el Panel de Pi coincide con el de Go; títulos de sección reconocidos");
+console.log("brand: el Panel asentado es el diseñado; títulos de sección reconocidos");

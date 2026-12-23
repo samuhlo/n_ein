@@ -1,0 +1,40 @@
+{"name":"proyecto-ñ","branch":"feat/x","changes":"2 sin confirmar","channel":"dev","version":"checkout de desarrollo","runtimes":{"pi":"1.11.0","claude":"2.1.356","claudeBridge":"0.13.4","codegraph":"1.6.1"}}
+p Pi ·  → pi
+c Claude Code ·  → claude
+t n_ein-tui · sobre Pi → tui
+r Revisor · 2 vigentes → previewer:open
+s Elegir una sesión · 7 recientes → view:3
+e Estado del proyecto · 1/3 hechas → view:1
+w Encargo y evidencia · vista local → work:open
+ESTADO · proyecto · $PROYECTO [cwd] → 
+ESTADO · rama · feat/x [Git] → 
+ESTADO · cambios · 2 rutas con cambios [Git] → 
+ESTADO · objetivo · que el aviso quepa en 80 columnas. [docs/work/2026-12-23-x.md] → 
+ESTADO · tareas · 1/3 hechas [docs/work/2026-12-23-x.md] → 
+ESTADO · siguiente · T2 · Partir el aviso por sus separadores [docs/work/2026-12-23-x.md] → 
+ESTADO · comprobación · consignada · vigencia desconocida [docs/work/2026-12-23-x.md] → 
+ESTADO · índice · presente · sincroniza al abrir [CodeGraph] → 
+CONFIGURACIÓN · principal · a/b · low [models.json] → 
+CONFIGURACIÓN · mecánico · openai-codex/gpt-6-luna · high [runtime.json] → 
+CONFIGURACIÓN · ordinario · openai-codex/gpt-6.2-sol · medium [runtime.json] → 
+CONFIGURACIÓN · riesgo · openai-codex/gpt-6.2-sol · high [runtime.json] → 
+CONFIGURACIÓN · abierto · c/d · max [models.json] → 
+CONFIGURACIÓN · claude · modelo de Claude Code · max [models.json] → 
+CONFIGURACIÓN · editar · abrir Pi y usar /nein:models [Pi] → pi
+CONFIGURACIÓN · conversación · inglés · enter cambia [lang.json] → cycle:chat
+CONFIGURACIÓN · artefactos · español · enter cambia [lang.json] → cycle:artifacts
+CONFIGURACIÓN · canal · dev [.n-ein-channel] → 
+SESIONES · tui 14/12 12:30 · corta el aviso en dos líneas y sigue con el resto del encargo ... [nein tui] → resume-tui:11111111-1111-4111-8111-111111111111
+SESIONES · Pi 14/12 12:29 · acabar el instalador · 2 de 3 · resumen antiguo [sesión] → resume-pi:22222222-1111-4111-8111-222222222222
+SESIONES · Pi 14/12 12:28 · sin id [sesión] → 
+SESIONES · Pi 14/12 12:27 · el primero [sesión] → resume-pi:33333333-1111-4111-8111-333333333333
+SESIONES · Claude 14/12 12:26 · /handoff-pi Vuelve a Pi [sesión] → resume-claude:44444444-1111-4111-8111-444444444444
+SESIONES · Claude 14/12 12:25 · hola Claude [sesión] → resume-claude:55555555-1111-4111-8111-555555555555
+SESIONES · Pi 14/12 12:01 · la más vieja [sesión] → resume-pi:77777777-1111-4111-8111-777777777777
+SISTEMA · paquete · checkout de desarrollo [install.json] → 
+SISTEMA · Pi · 1.11.0 [N_EIN_PI_BIN] → 
+SISTEMA · Claude · 2.1.356 (Claude Code) [N_EIN_CLAUDE_BIN] → 
+SISTEMA · CodeGraph · 1.6.1 [N_EIN_CODEGRAPH_BIN] → 
+SISTEMA · puente · 0.13.4 [runtime.json] → 
+SISTEMA · doctor · sin instalación [n-ein-install] → 
+SISTEMA · actualizaciones · desconocido [sin remoto] → 

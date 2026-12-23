@@ -84,13 +84,12 @@ func sourceFixture(t *testing.T) (source, self, target, data string) {
 	target = filepath.Join(root, "installations", "preview")
 	data = filepath.Join(root, "user-data")
 	self = writeFixture(t, root, "self-binary", "installer", 0o755)
-	writeFixture(t, source, "dist/n-ein", "launcher", 0o755)
-	for _, rel := range []string{"bin/nein", "bin/nein-setup", "bin/n-ein-dev", "bin/n-ein-claude-dev", "bin/n-ein-claude-bridge", "bin/n-ein-prepare-pi", "bin/n-ein-codegraph", "bin/n-ein-todo", "bin/n-ein-previewer", "bin/n-ein-work"} {
+	for _, rel := range []string{"bin/nein", "bin/nein-setup", "bin/n-ein", "bin/n-ein-dev", "bin/n-ein-claude-dev", "bin/n-ein-claude-bridge", "bin/n-ein-prepare-pi", "bin/n-ein-codegraph", "bin/n-ein-todo", "bin/n-ein-previewer", "bin/n-ein-work"} {
 		writeFixture(t, source, rel, "#!/bin/sh\nexit 0\n", 0o755)
 	}
 	// El Pi de doctor: responde como el proveedor local salvo que la prueba pida una extensión rota.
-	writeFixture(t, source, "bin/n-ein-dev", "#!/bin/sh\nif [ -n \"$N_EIN_TEST_PI_FAIL\" ]; then echo 'extensión rota' >&2; exit 1; fi\nif [ -f \"$N_EIN_MODELS_FILE\" ]; then echo 'models.json inválido' >&2; exit 64; fi\nif [ -f \"$N_EIN_PI_EXTENSIONS_FILE\" ]; then echo 'extensión personal' >&2; exit 1; fi\ncase \"$N_EIN_SYSTEM_TMPDIR\" in */n-ein-doctor-*) ;; *) echo 'temporal real' >&2; exit 1 ;; esac\nif [ \"$2\" = rpc ]; then if [ -z \"$N_EIN_TEST_RPC_FAIL\" ]; then cat >/dev/null; printf '{\"id\":\"doctor\",\"type\":\"response\",\"command\":\"get_state\",\"success\":true,\"data\":{}}\\n'; fi; exit 0; fi\nprintf '{\"text\":\"nein-doctor-ok codegraph_explore\"}\\n'\n", 0o755)
-	writeFixture(t, source, "bin/n-ein-previewer", "#!/bin/sh\n[ \"$1\" = check ] || exit 64\nif [ -n \"$N_EIN_TEST_PREVIEWER_FAIL\" ]; then echo 'falta el launcher que abre la TUI' >&2; exit 1; fi\necho '// 003 REVISOR · aislamiento sandbox-exec · TUI lista'\n", 0o755)
+	writeFixture(t, source, "bin/n-ein-dev", "#!/bin/sh\nif [ -n \"$N_EIN_TEST_PI_FAIL\" ]; then echo 'extensión rota' >&2; exit 1; fi\nif [ -f \"$N_EIN_MODELS_FILE\" ]; then echo 'models.json inválido' >&2; exit 64; fi\nif [ -f \"$N_EIN_PI_EXTENSIONS_FILE\" ]; then echo 'extensión personal' >&2; exit 1; fi\ncase \"$N_EIN_SYSTEM_TMPDIR\" in */n-ein-doctor-*) ;; *) echo 'temporal real' >&2; exit 1 ;; esac\nif [ \"$N_EIN_SESSION_APP\" = nein ]; then if [ -n \"$N_EIN_TEST_SESSION_FAIL\" ]; then echo 'falta una pieza de Pi' >&2; exit 70; fi; [ \"$1\" = --check ]; exit; fi\nprintf '{\"text\":\"nein-doctor-ok codegraph_explore\"}\\n'\n", 0o755)
+	writeFixture(t, source, "bin/n-ein-previewer", "#!/bin/sh\n[ \"$1\" = check ] || exit 64\nif [ -n \"$N_EIN_TEST_PREVIEWER_FAIL\" ]; then echo 'la vista del revisor no responde' >&2; exit 1; fi\necho '// 003 REVISOR · aislamiento sandbox-exec · TUI lista'\n", 0o755)
 	writeFixture(t, source, "brand.json", `{"colors":{"yellow":"#FFCA40"}}`, 0o644)
 	key, hash := fakeCodeGraphRelease(t, "1.6.1")
 	writeFixture(t, source, "runtime.json", fmt.Sprintf(`{"schema":1,"pi":{"version":"0.87.1","model":"openai-codex/gpt-6-sol","thinking":"high"},"claude":{"version":"2.1.302"},"claudeBridge":{"version":"0.9.3"},"worker":{"model":"openai-codex/gpt-6-luna","thinking":"high"},"codegraph":{"version":"1.6.1","sha256":{%q:%q}}}`, key, hash), 0o644)
@@ -120,6 +119,9 @@ func sourceFixture(t *testing.T) (source, self, target, data string) {
 	writeFixture(t, source, "pi-package/claude-plugin/hooks/register.tsx", "export const register = () => {}\n", 0o644)
 	writeFixture(t, source, "pi-package/skills/intent/SKILL.md", "# Intent\n", 0o644)
 	writeFixture(t, source, "pi-package/workspace/cli.ts", "export {}\n", 0o644)
+	writeFixture(t, source, "session/src/main.ts", "export {}\n", 0o644)
+	writeFixture(t, source, "launcher/src/main.ts", "export {}\n", 0o644)
+	writeFixture(t, source, "bin/n-ein", "#!/bin/sh\nif [ -n \"$N_EIN_TEST_LAUNCHER_FAIL\" ]; then echo 'otro Bun' >&2; exit 1; fi\necho '// 004  SISTEMA'\n", 0o755)
 	writeFixture(t, source, "previewer/src/cli.ts", "export {}\n", 0o644)
 	writeFixture(t, source, "previewer/agent/reviewer.md", "# Reviewer\n", 0o644)
 	writeFixture(t, source, "pi-package/skills/synced/foreign.txt", "generated cache\n", 0o644)
@@ -335,6 +337,29 @@ func TestProtectedTargetsWithSymlinkedHome(t *testing.T) {
 	}
 }
 
+// El launcher compilado viaja con su código y con el nombre del Bun que lo abre; sin compilar no hay paquete.
+func TestPackageCarriesTheCompiledLauncher(t *testing.T) {
+	source, self, _, _ := sourceFixture(t)
+	output := filepath.Join(filepath.Dir(source), "candidate")
+	data, err := os.ReadFile(filepath.Join(source, "runtime.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	writeFixture(t, source, "runtime.json", strings.Replace(string(data), `{"schema":1,`, `{"schema":1,"bun":{"version":"1.5.0"},`, 1), 0o644)
+	if _, err := call(t, self, "package", "--source", source, "--output", output); err == nil || !strings.Contains(err.Error(), "compile-launcher.sh") {
+		t.Fatalf("se empaquetó sin compilar el launcher: %v", err)
+	}
+	writeFixture(t, source, "dist/launcher-1.5.0.aot", "programa", 0o644)
+	if _, err := call(t, self, "package", "--source", source, "--output", output); err != nil {
+		t.Fatal(err)
+	}
+	for _, rel := range []string{"launcher/launcher-1.5.0.aot", "launcher/src/main.ts", "bin/n-ein"} {
+		if _, err := os.Stat(filepath.Join(output, rel)); err != nil {
+			t.Fatalf("falta en el paquete: %v", err)
+		}
+	}
+}
+
 func TestDoctorRuntimeSeparatesPackageAndDependencies(t *testing.T) {
 	source, self, target, _ := sourceFixture(t)
 	if _, err := call(t, self, "install", "--source", source, "--target", target); err != nil {
@@ -347,28 +372,33 @@ func TestDoctorRuntimeSeparatesPackageAndDependencies(t *testing.T) {
 	t.Setenv("N_EIN_PI_BIN", pi)
 	codegraph := writeFixture(t, bin, "codegraph", "#!/bin/sh\nprintf '1.6.1\\n'\n", 0o755)
 	t.Setenv("N_EIN_CODEGRAPH_BIN", codegraph)
-	if output, err := call(t, self, "doctor", "--target", target, "--runtime"); err != nil || !strings.Contains(output, "Pi 0.87.1") || !strings.Contains(output, "CODEGRAPH · 1.6.1") || !strings.Contains(output, "REVISOR · aislamiento sandbox-exec") || !strings.Contains(output, "PUENTE · 0.9.3") || !strings.Contains(output, "EXTENSIONES · Pi carga n_ein") || !strings.Contains(output, "SESIÓN · Pi responde por RPC · nein tui lista") {
+	if output, err := call(t, self, "doctor", "--target", target, "--runtime"); err != nil || !strings.Contains(output, "Pi 0.87.1") || !strings.Contains(output, "CODEGRAPH · 1.6.1") || !strings.Contains(output, "REVISOR · aislamiento sandbox-exec") || !strings.Contains(output, "PUENTE · 0.9.3") || !strings.Contains(output, "EXTENSIONES · Pi carga n_ein") || !strings.Contains(output, "SESIÓN · nein tui abre con este Pi") {
 		t.Fatalf("doctor de runtime: %s %v", output, err)
 	}
-	// n_ein-tui es una entrada más: si Pi no responde por RPC se dice, y la instalación sigue sana.
-	t.Setenv("N_EIN_TEST_RPC_FAIL", "1")
-	if output, err := call(t, self, "doctor", "--target", target, "--runtime"); err != nil || !strings.Contains(output, "SESIÓN · Pi no responde por RPC: nein tui no disponible") {
-		t.Fatalf("doctor sin RPC: %s %v", output, err)
+	// n_ein-tui es una entrada más: si no abre se dice por qué, y la instalación sigue sana.
+	t.Setenv("N_EIN_TEST_SESSION_FAIL", "1")
+	if output, err := call(t, self, "doctor", "--target", target, "--runtime"); err != nil || !strings.Contains(output, "SESIÓN · nein tui no disponible (falta una pieza de Pi)") {
+		t.Fatalf("doctor sin interfaz: %s %v", output, err)
 	}
-	t.Setenv("N_EIN_TEST_RPC_FAIL", "")
+	t.Setenv("N_EIN_TEST_SESSION_FAIL", "")
 	// Los ajustes personales no deciden si una instalación sana pasa doctor.
 	t.Setenv("N_EIN_MODELS_FILE", writeFixture(t, t.TempDir(), "models.json", "{roto", 0o600))
 	t.Setenv("N_EIN_PI_EXTENSIONS_FILE", writeFixture(t, t.TempDir(), "pi-extensions", "/ruta/rota.ts\n", 0o600))
 	if output, err := call(t, self, "doctor", "--target", target, "--runtime"); err != nil || !strings.Contains(output, "EXTENSIONES") {
 		t.Fatalf("doctor leyó los ajustes del usuario: %v", err)
 	}
+	t.Setenv("N_EIN_TEST_LAUNCHER_FAIL", "1")
+	if _, err := call(t, self, "doctor", "--target", target, "--runtime"); err == nil || !strings.Contains(err.Error(), "el launcher no abre") || !strings.Contains(err.Error(), "otro Bun") {
+		t.Fatalf("doctor aceptó un launcher que no abre: %v", err)
+	}
+	t.Setenv("N_EIN_TEST_LAUNCHER_FAIL", "")
 	t.Setenv("N_EIN_TEST_PI_FAIL", "1")
 	if _, err := call(t, self, "doctor", "--target", target, "--runtime"); err == nil || !strings.Contains(err.Error(), "Pi no arranca con las extensiones de n_ein") || !strings.Contains(err.Error(), "extensión rota") {
 		t.Fatalf("doctor aceptó un Pi que no carga n_ein: %v", err)
 	}
 	t.Setenv("N_EIN_TEST_PI_FAIL", "")
 	t.Setenv("N_EIN_TEST_PREVIEWER_FAIL", "1")
-	if _, err := call(t, self, "doctor", "--target", target, "--runtime"); err == nil || !strings.Contains(err.Error(), "falta el launcher que abre la TUI") {
+	if _, err := call(t, self, "doctor", "--target", target, "--runtime"); err == nil || !strings.Contains(err.Error(), "la vista del revisor no responde") {
 		t.Fatalf("doctor aceptó un revisor roto: %v", err)
 	}
 	t.Setenv("N_EIN_TEST_PREVIEWER_FAIL", "")

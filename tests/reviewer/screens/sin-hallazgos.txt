@@ -1,0 +1,132 @@
+── 1 {"resize":[200,50]}
+50 filas
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»revisor                                                                                                                             «faint»demo · feat/clip
+ 1│
+ 2│  «yellow»// «structure»000  «concrete»REVISIÓN · feat/clip
+ 3│  «muted»head bbbbbbb · base aaaaaaa · gpt-6.2-sol · 2 revisiones · 0,40 $ · estimado parcial
+ 4│
+ 5│  «concrete+»qué cambia   «faint»hallazgos 0   cambios 3
+ 6│
+ 7│  «yellow»// «structure»001  «concrete»QUÉ CAMBIA
+ 8│
+ 9│
+10│
+11│
+12│
+13│
+14│
+15│
+16│
+17│
+18│
+19│
+20│
+21│
+22│
+23│
+24│
+25│
+26│
+27│
+28│
+29│
+30│
+31│
+32│
+33│
+34│
+35│
+36│
+37│
+38│
+39│
+40│
+41│
+42│
+43│
+44│
+45│
+46│
+47│
+48│  «muted»espacio marca «enviar a n_ein» en lo que quieras corregir
+49│  «faint»tab vistas · j/k mover · enter abrir · / filtrar · ? ayuda · q salir
+→ "vista "
+── 2 {"resize":[120,34]}
+34 filas
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»revisor                                                                                    «faint»demo · feat/clip
+32│  «muted»espacio marca «enviar a n_ein» en lo que quieras corregir
+33│  «faint»tab vistas · j/k mover · enter abrir · / filtrar · ? ayuda · q salir
+── 3 {"resize":[80,24]}
+24 filas
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»revisor                                            «faint»demo · feat/clip
+ 3│  «muted»head bbbbbbb · base aaaaaaa · gpt-6.2-sol · 2 revisiones · 0,40 $ · estimado…
+22│  «muted»espacio marca «enviar a n_ein» en lo que quieras corregir
+23│  «faint»tab vistas · j/k mover · enter abrir · / filtrar · ? ayuda · q salir
+── 4 {"resize":[60,20]}
+20 filas
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»revisor                        «faint»demo · feat/clip
+ 3│  «muted»head bbbbbbb · base aaaaaaa · gpt-6.2-sol · 2 revisiones…
+18│  «muted»espacio marca «enviar a n_ein» en lo que quieras corregir
+19│  «faint»tab vistas · j/k mover · enter abrir · / filtrar · ? ayu…
+── 5 {"resize":[38,14]}
+15 filas
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»revisor     «faint»demo · feat/clip
+ 3│  «muted»head bbbbbbb · base aaaaaaa · gpt-6.2…
+13│  «muted»espacio marca «enviar a n_ein» en lo …
+14│  «faint»tab vistas · j/k mover · enter abrir …
+── 6 {"resize":[100,30]}
+30 filas
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»revisor                                                                «faint»demo · feat/clip
+ 3│  «muted»head bbbbbbb · base aaaaaaa · gpt-6.2-sol · 2 revisiones · 0,40 $ · estimado parcial
+13│
+14│
+15│
+16│
+17│
+18│
+19│
+20│
+21│
+22│
+23│
+24│
+25│
+26│
+27│
+28│  «muted»espacio marca «enviar a n_ein» en lo que quieras corregir
+29│  «faint»tab vistas · j/k mover · enter abrir · / filtrar · ? ayuda · q salir
+── 7 {"key":"j"}
+── 8 {"key":"tab"}
+ 5│  «faint»qué cambia   «concrete+»hallazgos 0   «faint»cambios 3
+ 7│  «yellow»// «structure»002  «concrete»HALLAZGOS
+ 9│  «concrete»esta revisión no encontró fallos.
+29│  «faint»j/k mover · 1/2/3 valorar · espacio enviar · m motivo · c cita · a aplicar · ? ayuda
+── 9 {"key":"j"}
+── 10 {"key":"enter"}
+── 11 {"key":"1"}
+── 12 {"key":"o"}
+28│  «concrete»aquí no hay un archivo que abrir
+── 13 {"key":"a"}
+28│  «concrete»no hay nada marcado: espacio marca lo que quieras corregir
+── 14 {"key":"tab"}
+ 5│  «faint»qué cambia   hallazgos 0   «concrete+»cambios 3
+ 7│  «yellow»// «structure»003  «concrete»CAMBIOS
+ 9│«yellow/focusBand»▸«/focusBand» «concrete/focusBand+»text.ts«/focusBand»  «muted/focusBand»+1«/focusBand» «muted/focusBand»−1«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»1«/focusBand» «muted/focusBand»▸«/focusBand»                                                                             
+10│  «structure»@@ export function clip
+11│       «structure»1     1   «muted»export function clip(text: string): string {
+12│       «structure»2       «removed»−   return text;
+13│  «yellow»▏          «structure»2 «added»+   return text.slice(0, 3); // 日本語 con una línea que sigue hasta que ya…  «concrete+»▸ 01
+14│       «structure»3     3   «muted»}    // tab
+16│  «concrete+»long.ts  «muted»+80 −0 «faint»· plegado · enter abre
+18│  «concrete+»imagen.png  «muted»+0 −0
+19│    «faint»sin líneas de texto que mostrar
+28│  «muted»espacio marca «enviar a n_ein» en lo que quieras corregir
+29│  «faint»enter abrir · n/N marcas · ]/[ archivos · ctrl+o volver · ? ayuda
+── 15 {"key":"n"}
+ 9│  «concrete+»text.ts  «muted»+1 −1 · 1 ▸
+13│«yellow/focusBand»▸«/focusBand» «yellow/focusBand»▏«/focusBand»          «structure/focusBand»2«/focusBand» «added/focusBand»+«/focusBand»   «added/focusBand»return«/focusBand» «added/focusBand»text.slice(0,«/focusBand» «added/focusBand»3);«/focusBand» «added/focusBand»//«/focusBand» «added/focusBand»日本語«/focusBand» «added/focusBand»con«/focusBand» «added/focusBand»una«/focusBand» «added/focusBand»línea«/focusBand» «added/focusBand»que«/focusBand» «added/focusBand»sigue«/focusBand» «added/focusBand»hasta«/focusBand» «added/focusBand»que«/focusBand» «added/focusBand»ya…«/focusBand»  «concrete/focusBand+»▸«/focusBand» «concrete/focusBand+»01«/focusBand»  
+── 16 {"key":"]"}
+13│  «yellow»▏          «structure»2 «added»+   return text.slice(0, 3); // 日本語 con una línea que sigue hasta que ya…  «concrete+»▸ 01
+16│«yellow/focusBand»▸«/focusBand» «concrete/focusBand+»long.ts«/focusBand»  «muted/focusBand»+80«/focusBand» «muted/focusBand»−0«/focusBand» «faint/focusBand»·«/focusBand» «faint/focusBand»plegado«/focusBand» «faint/focusBand»·«/focusBand» «faint/focusBand»enter«/focusBand» «faint/focusBand»abre«/focusBand»                                                           
+── 17 {"key":"q"}
+sale

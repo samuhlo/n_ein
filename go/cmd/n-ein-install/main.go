@@ -257,6 +257,9 @@ func checkRuntime(root string, output io.Writer) error {
 		return fmt.Errorf("versión de Pi incompatible: esperada %s, observada %s", config.Pi.Version, actual)
 	}
 	say(output, "// 001 RUNTIME · Pi %s · Bun disponible · autenticación no comprobada\n", actual)
+	if err := checkLauncher(root); err != nil {
+		return err
+	}
 	if err := checkCodeGraph(config.CodeGraph.Version, output); err != nil {
 		return err
 	}
@@ -271,11 +274,26 @@ func checkRuntime(root string, output io.Writer) error {
 	return nil
 }
 
-// checkSession informa sin exigir: n_ein-tui (`nein tui`) habla con Pi por RPC. Si esta
-// versión de Pi no responde así, Pi y Claude se siguen abriendo con sus interfaces.
+// checkLauncher exige que `nein` abra: compilado depende del Bun exacto, y sin él no hay desde dónde volver atrás.
+func checkLauncher(root string) error {
+	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+	defer cancel()
+	cmd := exec.CommandContext(ctx, filepath.Join(root, "bin", "n-ein"), "--root", root, "--project", root, "--view", "sistema", "--once")
+	var stderr bytes.Buffer
+	cmd.Stderr = &stderr
+	data, err := cmd.Output()
+	if err != nil || !bytes.Contains(data, []byte("SISTEMA")) {
+		return fmt.Errorf("el launcher no abre: %v: %s", err, lastLines(stderr.String(), 3))
+	}
+	return nil
+}
+
+// checkSession informa sin exigir: n_ein-tui (`nein tui`) lleva Pi dentro. Si con esta versión de Pi
+// no abre, Pi y Claude se siguen abriendo con sus interfaces. Los paquetes con la interfaz en Go no
+// tienen esta comprobación.
 func checkSession(root string, output io.Writer) {
 	launcher := filepath.Join(root, "bin", "n-ein-dev")
-	if !executable(launcher) {
+	if _, err := os.Stat(filepath.Join(root, "session", "src", "main.ts")); err != nil || !executable(launcher) {
 		return
 	}
 	area, err := os.MkdirTemp("", "n-ein-doctor-")
@@ -285,22 +303,21 @@ func checkSession(root string, output io.Writer) {
 	defer os.RemoveAll(area)
 	ctx, cancel := context.WithTimeout(context.Background(), 60*time.Second)
 	defer cancel()
-	cmd := exec.CommandContext(ctx, launcher, "--mode", "rpc", "--no-session")
+	cmd := exec.CommandContext(ctx, launcher, "--check", "--no-session")
 	cmd.Dir = area
-	// Una orden y el final de la entrada: Pi contesta y se cierra, sin sesión ni modelo.
-	cmd.Stdin = strings.NewReader(`{"id":"doctor","type":"get_state"}` + "\n")
-	cmd.Env = append(os.Environ(),
+	cmd.Env = append(os.Environ(), "N_EIN_SESSION_APP=nein",
 		"N_EIN_AGENT_DIR="+filepath.Join(area, "agent"), "N_EIN_CLAUDE_DIR="+filepath.Join(area, "claude"),
 		"N_EIN_MODELS_FILE="+filepath.Join(area, "models.json"), "N_EIN_LANG_FILE="+filepath.Join(area, "lang.json"),
 		"N_EIN_PREFERENCES_FILE="+filepath.Join(area, "preferences.md"),
 		"N_EIN_PI_EXTENSIONS_FILE="+filepath.Join(area, "pi-extensions"),
 		"N_EIN_SYSTEM_TMPDIR="+area, "PI_OFFLINE=1")
-	data, _ := cmd.Output()
-	if bytes.Contains(data, []byte(`"command":"get_state","success":true`)) {
-		say(output, "// 006 SESIÓN · Pi responde por RPC · nein tui lista\n")
+	var stderr bytes.Buffer
+	cmd.Stderr = &stderr
+	if cmd.Run() == nil {
+		say(output, "// 006 SESIÓN · nein tui abre con este Pi\n")
 		return
 	}
-	say(output, "// 006 SESIÓN · Pi no responde por RPC: nein tui no disponible; Pi y Claude se abren igual\n")
+	say(output, "// 006 SESIÓN · nein tui no disponible (%s); Pi y Claude se abren igual\n", lastLines(stderr.String(), 2))
 }
 
 // checkPiExtensions arranca el Pi instalado con las extensiones de n_ein y un proveedor local:

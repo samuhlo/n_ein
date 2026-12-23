@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# [FLOW] EL LAUNCHER DEL PAQUETE
+# Portada, vistas y órdenes. `nein`, en el PATH, llega aquí con su instalación.
+repo_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)"
+# El paquete instalado encuentra sus dependencias sin pedir cambios globales de PATH.
+if [[ -x "$repo_dir/bin/n-ein-install" ]]; then
+  runtime_path="$("$repo_dir/bin/n-ein-install" runtime-path --source "$repo_dir")" || exit 69
+  export PATH="$runtime_path"
+fi
+bun_bin="$(command -v bun || true)"
+if [[ -z "$bun_bin" ]]; then
+  printf '[ERR] :: BUN_MISSING :: required: runtime.json | fix: %s/bin/nein-setup\n' "$repo_dir" >&2
+  exit 69
+fi
+# BLINDAJE -> El programa compilado solo lo abre el Bun que lo compiló: el gestionado de esa versión. Con
+# otro Bun, o en un checkout, corre el mismo código sin compilar.
+managed="${bun_bin#*/runtimes/bun/}"
+program="$repo_dir/launcher/launcher-${managed%/bin/bun}.aot"
+if [[ "$managed" != "$bun_bin" && -f "$program" ]]; then exec "$bun_bin" --aot-program-file "$program" "$repo_dir" "$@"; fi
+exec "$bun_bin" "$repo_dir/launcher/src/main.ts" "$repo_dir" "$@"

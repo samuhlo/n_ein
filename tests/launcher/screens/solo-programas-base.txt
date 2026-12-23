@@ -1,0 +1,151 @@
+── 1 {"resize":[100,34]}
+21 filas
+ 0│
+ 1│                            «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       
+ 2│                            «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»   «concrete/tileHigh»▀«/tileHigh»   «» «/tileHigh»       
+ 3│                            «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «» «/tileHigh»       «» «/tileHigh» «concrete/tileHigh»▄▀▀▀▄«/tileHigh» «» «/tileHigh»  «concrete/tileHigh»▀█«/tileHigh»   «» «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» 
+ 4│                            «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «» «/tileLow»       «» «/tileLow» «concrete/tileLow»█▀▀▀▀«/tileLow» «» «/tileLow»   «concrete/tileLow»█«/tileLow»   «» «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» 
+ 5│                            «/tileLow» «concrete/tileLow»▀«/tileLow»   «concrete/tileLow»▀«/tileLow» «» «/tileLow» «yellow/tileLow»▀▀▀▀▀«/tileLow» «» «/tileLow»  «concrete/tileLow»▀▀▀«/tileLow»  «» «/tileLow»  «concrete/tileLow»▀▀▀«/tileLow»  «» «/tileLow» «concrete/tileLow»▀«/tileLow»   «concrete/tileLow»▀«/tileLow» 
+ 6│                            «/tileLow»       «» «/tileLow»       «» «/tileLow»       «» «/tileLow»       «» «/tileLow»       
+ 7│
+ 8│                                      «faint»no hace falta tanto
+ 9│  «muted»proyecto-de-nombre-largo · feat/una-rama-que-no-cabe-en-pantallas-estrechas · 12 sin confir…
+10│
+11│                            «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»Pi«/focusBand»                                    «faint/focusBand»p
+12│                              «faint»Claude Code         no disponible     c
+13│                              «muted»n_ein-tui           «faint»sobre Pi          t
+14│                              «muted»Revisor             «faint»volver a revisar… r
+15│                              «muted»Elegir una sesión   «faint»3 recientes       s
+16│                              «muted»Estado del proyect… «faint»1/3 hechas        e
+17│                              «muted»Encargo y evidencia «faint»vista local       w
+18│
+19│                         «faint»tab vistas · j/k mover · enter abrir · q salir
+20│                                 «faint»n_ein 0.13.0-alpha.5 · preview
+── 2 {"found":{"version":"0.13.0-alpha.6","runtimes":{"pi":"1.11.0"},"pending":{},"maintenance":true,"versions":["0.13.0-alpha.6"]}}
+26 filas
+11│       «yellow+»▲ nueva versión 0.13.0-alpha.6 · solo programas base «faint»· u actualizar · n novedades
+12│                                       «muted»Pi 1.10.0 → 1.11.0
+13│
+14│                              «muted»Actualizar          «faint»→ 0.13.0-alpha.6  u
+15│                              «muted»Novedades           «faint»qué trae          n
+16│                            «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»Pi«/focusBand»                                    «faint/focusBand»p
+17│                              «faint»Claude Code         no disponible     c
+18│                              «muted»n_ein-tui           «faint»sobre Pi          t
+19│                              «muted»Revisor             «faint»volver a revisar… r
+20│                              «muted»Elegir una sesión   «faint»3 recientes       s
+21│                              «muted»Estado del proyect… «faint»1/3 hechas        e
+22│                              «muted»Encargo y evidencia «faint»vista local       w
+23│
+24│                         «faint»tab vistas · j/k mover · enter abrir · q salir
+25│                                 «faint»n_ein 0.13.0-alpha.5 · preview
+── 3 {"wait":80}
+── 4 {"wait":80}
+── 5 {"wait":80}
+── 6 {"wait":80}
+11│
+── 7 {"resize":[200,50]}
+── 8 {"resize":[120,34]}
+── 9 {"resize":[80,24]}
+27 filas
+ 1│                   «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       
+ 2│                   «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»   «concrete/tileHigh»▀«/tileHigh»   «» «/tileHigh»       
+ 3│                   «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «» «/tileHigh»       «» «/tileHigh» «concrete/tileHigh»▄▀▀▀▄«/tileHigh» «» «/tileHigh»  «concrete/tileHigh»▀█«/tileHigh»   «» «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» 
+ 4│                   «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «» «/tileLow»       «» «/tileLow» «concrete/tileLow»█▀▀▀▀«/tileLow» «» «/tileLow»   «concrete/tileLow»█«/tileLow»   «» «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» 
+ 5│                   «/tileLow» «concrete/tileLow»▀«/tileLow»   «concrete/tileLow»▀«/tileLow» «» «/tileLow» «yellow/tileLow»▀▀▀▀▀«/tileLow» «» «/tileLow»  «concrete/tileLow»▀▀▀«/tileLow»  «» «/tileLow»  «concrete/tileLow»▀▀▀«/tileLow»  «» «/tileLow» «concrete/tileLow»▀«/tileLow»   «concrete/tileLow»▀«/tileLow» 
+ 6│                   «/tileLow»       «» «/tileLow»       «» «/tileLow»       «» «/tileLow»       «» «/tileLow»       
+ 8│                             «faint»no hace falta tanto
+ 9│  «muted»proyecto-de-nombre-largo · feat/una-rama-que-no-cabe-en-pantallas-estrech…
+12│                              «muted»Pi 1.10.0 → 1.11.0
+13│                          «faint»u actualizar · n novedades
+14│
+15│                     «muted»Actualizar          «faint»→ 0.13.0-alpha.6  u
+16│                     «muted»Novedades           «faint»qué trae          n
+17│                   «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»Pi«/focusBand»                                    «faint/focusBand»p
+18│                     «faint»Claude Code         no disponible     c
+19│                     «muted»n_ein-tui           «faint»sobre Pi          t
+20│                     «muted»Revisor             «faint»volver a revisar… r
+21│                     «muted»Elegir una sesión   «faint»3 recientes       s
+22│                     «muted»Estado del proyect… «faint»1/3 hechas        e
+23│                     «muted»Encargo y evidencia «faint»vista local       w
+24│
+25│                «faint»tab vistas · j/k mover · enter abrir · q salir
+26│                        «faint»n_ein 0.13.0-alpha.5 · preview
+── 10 {"resize":[60,21]}
+22 filas
+ 1│                          «concrete»n«yellow»_«concrete»ein
+ 2│
+ 3│                   «faint»no hace falta tanto
+ 4│  «muted»proyecto-de-nombre-largo · feat/una-rama-que-no-cabe-…
+ 5│
+ 6│
+ 7│                    «muted»Pi 1.10.0 → 1.11.0
+ 8│                «faint»u actualizar · n novedades
+ 9│
+10│           «muted»Actualizar          «faint»→ 0.13.0-alpha.6  u
+11│           «muted»Novedades           «faint»qué trae          n
+12│         «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»Pi«/focusBand»                                    «faint/focusBand»p
+13│           «faint»Claude Code         no disponible     c
+14│           «muted»n_ein-tui           «faint»sobre Pi          t
+15│           «muted»Revisor             «faint»volver a revisar… r
+16│           «muted»Elegir una sesión   «faint»3 recientes       s
+17│           «muted»Estado del proyect… «faint»1/3 hechas        e
+18│           «muted»Encargo y evidencia «faint»vista local       w
+19│
+20│      «faint»tab vistas · j/k mover · enter abrir · q salir
+21│              «faint»n_ein 0.13.0-alpha.5 · preview
+── 11 {"resize":[36,30]}
+28 filas
+ 1│«/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       
+ 2│«/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»   «concrete/tileHigh»▀«/tileHigh»   «» «/tileHigh»       
+ 3│«/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «» «/tileHigh»       «» «/tileHigh» «concrete/tileHigh»▄▀▀▀▄«/tileHigh» «» «/tileHigh»  «concrete/tileHigh»▀█«/tileHigh»   «» «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» 
+ 4│«/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «» «/tileLow»       «» «/tileLow» «concrete/tileLow»█▀▀▀▀«/tileLow» «» «/tileLow»   «concrete/tileLow»█«/tileLow»   «» «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» 
+ 5│«/tileLow» «concrete/tileLow»▀«/tileLow»   «concrete/tileLow»▀«/tileLow» «» «/tileLow» «yellow/tileLow»▀▀▀▀▀«/tileLow» «» «/tileLow»  «concrete/tileLow»▀▀▀«/tileLow»  «» «/tileLow»  «concrete/tileLow»▀▀▀«/tileLow»  «» «/tileLow» «concrete/tileLow»▀«/tileLow»   «concrete/tileLow»▀«/tileLow» 
+ 6│«/tileLow»       «» «/tileLow»       «» «/tileLow»       «» «/tileLow»       «» «/tileLow»       
+ 7│
+ 8│          «faint»no hace falta tanto
+ 9│  «muted»proyecto-de-nombre-largo · feat/una…
+10│
+11│
+12│          «muted»solo programas base
+13│           «muted»Pi 1.10.0 → 1.11.0
+14│       «faint»u actualizar · n novedades
+15│
+16│    «muted»Actualizar          «faint»→ 0.13.0-alpha.6  u
+17│    «muted»Novedades           «faint»qué trae          n
+18│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»Pi«/focusBand»                                    «faint/focusBand»p
+19│    «faint»Claude Code         no disponible     c
+20│    «muted»n_ein-tui           «faint»sobre Pi          t
+21│    «muted»Revisor             «faint»volver a revisar… r
+22│    «muted»Elegir una sesión   «faint»3 recientes       s
+23│    «muted»Estado del proyect… «faint»1/3 hechas        e
+24│    «muted»Encargo y evidencia «faint»vista local       w
+25│
+26│«faint»tab vistas · j/k mover · enter abrir · q salir
+27│     «faint»n_ein 0.13.0-alpha.5 · preview
+── 12 {"resize":[100,30]}
+26 filas
+ 1│                            «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       
+ 2│                            «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»   «concrete/tileHigh»▀«/tileHigh»   «» «/tileHigh»       
+ 3│                            «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «» «/tileHigh»       «» «/tileHigh» «concrete/tileHigh»▄▀▀▀▄«/tileHigh» «» «/tileHigh»  «concrete/tileHigh»▀█«/tileHigh»   «» «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» 
+ 4│                            «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «» «/tileLow»       «» «/tileLow» «concrete/tileLow»█▀▀▀▀«/tileLow» «» «/tileLow»   «concrete/tileLow»█«/tileLow»   «» «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» 
+ 5│                            «/tileLow» «concrete/tileLow»▀«/tileLow»   «concrete/tileLow»▀«/tileLow» «» «/tileLow» «yellow/tileLow»▀▀▀▀▀«/tileLow» «» «/tileLow»  «concrete/tileLow»▀▀▀«/tileLow»  «» «/tileLow»  «concrete/tileLow»▀▀▀«/tileLow»  «» «/tileLow» «concrete/tileLow»▀«/tileLow»   «concrete/tileLow»▀«/tileLow» 
+ 6│                            «/tileLow»       «» «/tileLow»       «» «/tileLow»       «» «/tileLow»       «» «/tileLow»       
+ 8│                                      «faint»no hace falta tanto
+ 9│  «muted»proyecto-de-nombre-largo · feat/una-rama-que-no-cabe-en-pantallas-estrechas · 12 sin confir…
+12│                                       «muted»Pi 1.10.0 → 1.11.0
+13│
+14│                              «muted»Actualizar          «faint»→ 0.13.0-alpha.6  u
+15│                              «muted»Novedades           «faint»qué trae          n
+16│                            «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»Pi«/focusBand»                                    «faint/focusBand»p
+17│                              «faint»Claude Code         no disponible     c
+18│                              «muted»n_ein-tui           «faint»sobre Pi          t
+19│                              «muted»Revisor             «faint»volver a revisar… r
+20│                              «muted»Elegir una sesión   «faint»3 recientes       s
+21│                              «muted»Estado del proyect… «faint»1/3 hechas        e
+22│                              «muted»Encargo y evidencia «faint»vista local       w
+23│
+24│                         «faint»tab vistas · j/k mover · enter abrir · q salir
+25│                                 «faint»n_ein 0.13.0-alpha.5 · preview
+── 13 {"key":"n"}
+→ "abre notes"
+sale

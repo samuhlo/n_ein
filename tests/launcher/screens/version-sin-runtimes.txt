@@ -1,0 +1,138 @@
+── 1 {"resize":[100,34]}
+14 filas
+ 0│  n_ein   sistema  proyecto-de-nombre-largo · feat/una-rama-que-no-cabe-en-pantallas-estrecha…
+ 1│
+ 2│  // 004  SISTEMA
+ 3│
+ 4│  ▸ paquete         0.13.0-alpha.5  [install.json]
+ 5│    Pi              1.10.0  [runtime Pi de n_ein]
+ 6│    Claude          2.1.356  [claude del sistema]
+ 7│    CodeGraph       desconocido  [runtime CodeGraph de n_ein]
+ 8│    puente          0.13.4  [runtime.json]
+ 9│    doctor          integridad y runtimes  [n-ein-install]
+10│    actualizaciones enter comprueba ahora  [releases preview]
+11│    versión anteri… 0.12.0 · enter para volver  [backup]
+12│
+13│  tab vistas · j/k mover · g/G extremos · f buscar · enter abrir · q salir
+── 2 {"found":{"version":"0.14.0-alpha.1","runtimes":{},"pending":{},"maintenance":false,"versions":["0.14.0-alpha.1","0.13.0"]}}
+10│    actualizaciones 0.14.0-alpha.1 disponible · u en la portada  [releases preview]
+── 3 {"key":"tab"}
+25 filas
+ 0│
+ 2│                                                       ▀
+ 3│                             █▀▀▀▄           ▄▀▀▀▄    ▀█     █▀▀▀▄
+ 4│                             █   █           █▀▀▀▀     █     █   █
+ 5│                             ▀   ▀   ▀▀▀▀▀    ▀▀▀     ▀▀▀    ▀   ▀
+ 6│
+ 7│
+ 8│                                      no hace falta tanto
+ 9│  proyecto-de-nombre-largo · feat/una-rama-que-no-cabe-en-pantallas-estrechas · 12 sin confir…
+10│
+11│                  ▲ nueva versión 0.14.0-alpha.1 · u actualizar · n novedades
+13│                            ▸ Actualizar          → 0.14.0-alpha.1  u
+14│                              Novedades           qué trae          n
+15│                              Pi                                    p
+16│                              Claude Code         no disponible     c
+17│                              n_ein-tui           sobre Pi          t
+18│                              Revisor             volver a revisar… r
+19│                              Elegir una sesión   3 recientes       s
+20│                              Estado del proyect… 1/3 hechas        e
+21│                              Encargo y evidencia vista local       w
+22│
+23│                         tab vistas · j/k mover · enter abrir · q salir
+24│                                 n_ein 0.13.0-alpha.5 · preview
+── 4 {"resize":[200,50]}
+── 5 {"resize":[120,34]}
+── 6 {"resize":[80,24]}
+ 2│                                              ▀
+ 3│                    █▀▀▀▄           ▄▀▀▀▄    ▀█     █▀▀▀▄
+ 4│                    █   █           █▀▀▀▀     █     █   █
+ 5│                    ▀   ▀   ▀▀▀▀▀    ▀▀▀     ▀▀▀    ▀   ▀
+ 8│                             no hace falta tanto
+ 9│  proyecto-de-nombre-largo · feat/una-rama-que-no-cabe-en-pantallas-estrech…
+11│         ▲ nueva versión 0.14.0-alpha.1 · u actualizar · n novedades
+13│                   ▸ Actualizar          → 0.14.0-alpha.1  u
+14│                     Novedades           qué trae          n
+15│                     Pi                                    p
+16│                     Claude Code         no disponible     c
+17│                     n_ein-tui           sobre Pi          t
+18│                     Revisor             volver a revisar… r
+19│                     Elegir una sesión   3 recientes       s
+20│                     Estado del proyect… 1/3 hechas        e
+21│                     Encargo y evidencia vista local       w
+23│                tab vistas · j/k mover · enter abrir · q salir
+24│                        n_ein 0.13.0-alpha.5 · preview
+── 7 {"resize":[60,21]}
+21 filas
+ 1│                          n_ein
+ 2│
+ 3│                   no hace falta tanto
+ 4│  proyecto-de-nombre-largo · feat/una-rama-que-no-cabe-…
+ 5│
+ 6│              ▲ nueva versión 0.14.0-alpha.1
+ 7│                u actualizar · n novedades
+ 8│
+ 9│         ▸ Actualizar          → 0.14.0-alpha.1  u
+10│           Novedades           qué trae          n
+11│           Pi                                    p
+12│           Claude Code         no disponible     c
+13│           n_ein-tui           sobre Pi          t
+14│           Revisor             volver a revisar… r
+15│           Elegir una sesión   3 recientes       s
+16│           Estado del proyect… 1/3 hechas        e
+17│           Encargo y evidencia vista local       w
+18│
+19│      tab vistas · j/k mover · enter abrir · q salir
+20│              n_ein 0.13.0-alpha.5 · preview
+── 8 {"resize":[36,30]}
+26 filas
+ 1│
+ 2│                           ▀
+ 3│ █▀▀▀▄           ▄▀▀▀▄    ▀█     █▀▀▀▄
+ 4│ █   █           █▀▀▀▀     █     █   █
+ 5│ ▀   ▀   ▀▀▀▀▀    ▀▀▀     ▀▀▀    ▀   ▀
+ 6│
+ 7│
+ 8│          no hace falta tanto
+ 9│  proyecto-de-nombre-largo · feat/una…
+10│
+11│     ▲ nueva versión 0.14.0-alpha.1
+12│       u actualizar · n novedades
+13│
+14│  ▸ Actualizar          → 0.14.0-alpha.1  u
+15│    Novedades           qué trae          n
+16│    Pi                                    p
+17│    Claude Code         no disponible     c
+18│    n_ein-tui           sobre Pi          t
+19│    Revisor             volver a revisar… r
+20│    Elegir una sesión   3 recientes       s
+21│    Estado del proyect… 1/3 hechas        e
+22│    Encargo y evidencia vista local       w
+23│
+24│tab vistas · j/k mover · enter abrir · q salir
+25│     n_ein 0.13.0-alpha.5 · preview
+── 9 {"resize":[100,30]}
+25 filas
+ 2│                                                       ▀
+ 3│                             █▀▀▀▄           ▄▀▀▀▄    ▀█     █▀▀▀▄
+ 4│                             █   █           █▀▀▀▀     █     █   █
+ 5│                             ▀   ▀   ▀▀▀▀▀    ▀▀▀     ▀▀▀    ▀   ▀
+ 8│                                      no hace falta tanto
+ 9│  proyecto-de-nombre-largo · feat/una-rama-que-no-cabe-en-pantallas-estrechas · 12 sin confir…
+11│                  ▲ nueva versión 0.14.0-alpha.1 · u actualizar · n novedades
+12│
+13│                            ▸ Actualizar          → 0.14.0-alpha.1  u
+14│                              Novedades           qué trae          n
+15│                              Pi                                    p
+16│                              Claude Code         no disponible     c
+17│                              n_ein-tui           sobre Pi          t
+18│                              Revisor             volver a revisar… r
+19│                              Elegir una sesión   3 recientes       s
+20│                              Estado del proyect… 1/3 hechas        e
+21│                              Encargo y evidencia vista local       w
+22│
+23│                         tab vistas · j/k mover · enter abrir · q salir
+24│                                 n_ein 0.13.0-alpha.5 · preview
+── 10 {"key":"u"}
+→ "abre update"
+sale

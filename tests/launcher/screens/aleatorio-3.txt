@@ -1,0 +1,164 @@
+── 1 {"resize":[60,24]}
+10 filas
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»sesiones  «faint»proyecto-de-nombre-largo · feat/una…
+ 1│
+ 2│  «yellow»// «structure»003  «concrete»SESIONES
+ 3│
+ 4│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»Pi«/focusBand» «concrete/focusBand+»14/12«/focusBand» «concrete/focusBand+»12:30«/focusBand»  «concrete/focusBand»corta«/focusBand» «concrete/focusBand»el«/focusBand» «concrete/focusBand»aviso«/focusBand» «concrete/focusBand»en«/focusBand» «concrete/focusBand»dos«/focusBand» «concrete/focusBand»líneas«/focusBand»  «faint/focusBand»[sesión]
+ 5│    «muted»tui 14/12 12:29 «concrete»mira esto  «faint»[nein tui]
+ 6│    «muted»Claude 14/12 1… «concrete»/handoff-pi Vuelve a Pi  «faint»[sesión]
+ 7│    «muted»Pi 14/12 12:20  «concrete»sin id  «faint»[sesión]
+ 8│
+ 9│  «faint»tab vistas · j/k mover · f buscar · enter abrir · t en nein tui · p en Pi · q salir
+── 2 {"key":"k"}
+── 3 {"key":"backspace"}
+── 4 {"key":"tab"}
+14 filas
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»sistema  «faint»proyecto-de-nombre-largo · feat/una-…
+ 2│  «yellow»// «structure»004  «concrete»SISTEMA
+ 4│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»paquete«/focusBand»         «concrete/focusBand»0.13.0-alpha.5«/focusBand»  «faint/focusBand»[install.json]«/focusBand»        
+ 5│    «muted»Pi              «concrete»1.10.0  «faint»[runtime Pi de n_ein]
+ 6│    «muted»Claude          «concrete»2.1.356  «faint»[claude del sistema]
+ 7│    «muted»CodeGraph       «concrete»descono…  «faint»[runtime CodeGraph de n_ein]
+ 8│    «muted»puente          «concrete»0.13.4  «faint»[runtime.json]
+ 9│    «muted»doctor          «concrete»integridad y runtimes  «faint»[n-ein-install]
+10│    «muted»actualizaciones «concrete»enter comprueba a…  «faint»[releases preview]
+11│    «muted»versión anteri… «concrete»0.12.0 · enter para volver  «faint»[backup]
+12│
+13│  «faint»tab vistas · j/k mover · g/G extremos · f buscar · enter abrir · q salir
+── 5 {"key":"e"}
+── 6 {"wait":300}
+── 7 {"key":"s"}
+── 8 {"key":"f"}
+16 filas
+13│  «muted»buscar:
+14│
+15│  «faint»tab vistas · j/k mover · g/G extremos · f buscar · enter abrir · q salir
+── 9 {"key":"shift+tab"}
+── 10 {"key":"backspace"}
+── 11 {"key":"up"}
+── 12 {"found":{"version":"0.14.0-alpha.1","runtimes":{"pi":"1.11.0","claude":"2.1.356","codegraph":"1.7.0","claudeBridge":"0.14.0"},"pending":{"pi":{"version":"1.12.0","kind":"blocked"},"claude":{"version":"2.1.300","kind":"review"},"claudeBridge":{"version":"0.15.0","kind":"review"}},"maintenance":false,"versions":["0.14.0-alpha.1","0.13.0"]}}
+18 filas
+ 5│    «muted»Pi              «concrete»1.10.0 → 1.11.…  «faint»[runtime Pi de n_ein]
+ 8│    «muted»puente          «concrete»0.13.4 → 0.14.0 con u  «faint»[runtime.json]
+10│    «muted»actualizaciones «concrete»0.14.0-alpha.1 di…  «faint»[releases preview]
+12│    «muted»pendiente       «concrete»Pi 1.12.0 · necesi…  «faint»[issues runtimes]
+13│    «muted»pendiente       «concrete»puente 0.15.0 · es…  «faint»[issues runtimes]
+15│  «muted»buscar:
+16│
+17│  «faint»tab vistas · j/k mover · g/G extremos · f buscar · enter abrir · q salir
+── 13 {"key":"/"}
+9 filas
+ 4│  «faint»sin resultados
+ 5│
+ 6│  «muted»buscar: /
+ 7│
+ 8│  «faint»tab vistas · j/k mover · g/G extremos · f buscar · enter abrir · q salir
+── 14 {"key":"backspace"}
+18 filas
+ 4│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»paquete«/focusBand»         «concrete/focusBand»0.13.0-alpha.5«/focusBand»  «faint/focusBand»[install.json]«/focusBand»        
+ 5│    «muted»Pi              «concrete»1.10.0 → 1.11.…  «faint»[runtime Pi de n_ein]
+ 6│    «muted»Claude          «concrete»2.1.356  «faint»[claude del sistema]
+ 7│    «muted»CodeGraph       «concrete»descono…  «faint»[runtime CodeGraph de n_ein]
+ 8│    «muted»puente          «concrete»0.13.4 → 0.14.0 con u  «faint»[runtime.json]
+ 9│    «muted»doctor          «concrete»integridad y runtimes  «faint»[n-ein-install]
+10│    «muted»actualizaciones «concrete»0.14.0-alpha.1 di…  «faint»[releases preview]
+11│    «muted»versión anteri… «concrete»0.12.0 · enter para volver  «faint»[backup]
+12│    «muted»pendiente       «concrete»Pi 1.12.0 · necesi…  «faint»[issues runtimes]
+13│    «muted»pendiente       «concrete»puente 0.15.0 · es…  «faint»[issues runtimes]
+14│
+15│  «muted»buscar:
+16│
+17│  «faint»tab vistas · j/k mover · g/G extremos · f buscar · enter abrir · q salir
+── 15 {"key":"g"}
+12 filas
+ 4│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»CodeGraph«/focusBand»       «concrete/focusBand»descono…«/focusBand»  «faint/focusBand»[runtime«/focusBand» «faint/focusBand»CodeGraph«/focusBand» «faint/focusBand»de«/focusBand» «faint/focusBand»n_ein]
+ 5│    «muted»doctor          «concrete»integridad y runtimes  «faint»[n-ein-install]
+ 6│    «muted»actualizaciones «concrete»0.14.0-alpha.1 di…  «faint»[releases preview]
+ 7│    «muted»pendiente       «concrete»puente 0.15.0 · es…  «faint»[issues runtimes]
+ 8│
+ 9│  «muted»buscar: g
+10│
+11│  «faint»tab vistas · j/k mover · g/G extremos · f buscar · enter abrir · q salir
+── 16 {"key":"up"}
+── 17 {"key":"1"}
+9 filas
+ 4│  «faint»sin resultados
+ 5│
+ 6│  «muted»buscar: g1
+ 7│
+ 8│  «faint»tab vistas · j/k mover · g/G extremos · f buscar · enter abrir · q salir
+── 18 {"text":"pi"}
+ 6│  «muted»buscar: g1pi
+── 19 {"key":"/"}
+ 6│  «muted»buscar: g1pi/
+── 20 {"key":"s"}
+ 6│  «muted»buscar: g1pi/s
+── 21 {"key":"down"}
+── 22 {"key":"e"}
+ 6│  «muted»buscar: g1pi/se
+── 23 {"key":"shift+tab"}
+── 24 {"key":"backspace"}
+ 6│  «muted»buscar: g1pi/s
+── 25 {"key":"1"}
+ 6│  «muted»buscar: g1pi/s1
+── 26 {"key":"G"}
+ 6│  «muted»buscar: g1pi/s1G
+── 27 {"key":"G"}
+ 6│  «muted»buscar: g1pi/s1GG
+── 28 {"key":"s"}
+ 6│  «muted»buscar: g1pi/s1GGs
+── 29 {"text":"Cla"}
+ 6│  «muted»buscar: g1pi/s1GGsCla
+── 30 {"key":"k"}
+ 6│  «muted»buscar: g1pi/s1GGsClak
+── 31 {"key":"shift+tab"}
+── 32 {"key":"e"}
+ 6│  «muted»buscar: g1pi/s1GGsClake
+── 33 {"key":"backspace"}
+ 6│  «muted»buscar: g1pi/s1GGsClak
+── 34 {"key":"j"}
+ 6│  «muted»buscar: g1pi/s1GGsClakj
+── 35 {"key":"s"}
+ 6│  «muted»buscar: g1pi/s1GGsClakjs
+── 36 {"key":"1"}
+ 6│  «muted»buscar: g1pi/s1GGsClakjs1
+── 37 {"wait":300}
+── 38 {"wait":300}
+── 39 {"key":"s"}
+ 6│  «muted»buscar: g1pi/s1GGsClakjs1s
+── 40 {"key":"G"}
+ 6│  «muted»buscar: g1pi/s1GGsClakjs1sG
+── 41 {"resize":[60,34]}
+── 42 {"key":"j"}
+ 6│  «muted»buscar: g1pi/s1GGsClakjs1sGj
+── 43 {"resize":[38,22]}
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»sistema  «faint»proyecto-de-nombre…
+── 44 {"key":"j"}
+ 6│  «muted»buscar: g1pi/s1GGsClakjs1sGjj
+── 45 {"wait":80}
+── 46 {"key":"s"}
+ 6│  «muted»buscar: g1pi/s1GGsClakjs1sGjjs
+── 47 {"key":"/"}
+ 6│  «muted»buscar: g1pi/s1GGsClakjs1sGjjs/
+── 48 {"key":"g"}
+ 6│  «muted»buscar: g1pi/s1GGsClakjs1sGjjs/g
+── 49 {"key":"up"}
+── 50 {"wait":2500}
+── 51 {"resize":[60,12]}
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»sistema  «faint»proyecto-de-nombre-largo · feat/una-…
+── 52 {"key":"shift+tab"}
+── 53 {"key":"1"}
+ 6│  «muted»buscar: g1pi/s1GGsClakjs1sGjjs/g1
+── 54 {"key":"/"}
+ 6│  «muted»buscar: g1pi/s1GGsClakjs1sGjjs/g1/
+── 55 {"key":"k"}
+ 6│  «muted»buscar: g1pi/s1GGsClakjs1sGjjs/g1/k
+── 56 {"key":"down"}
+── 57 {"key":"k"}
+ 6│  «muted»buscar: g1pi/s1GGsClakjs1sGjjs/g1/kk
+── 58 {"wait":300}
+── 59 {"key":"/"}
+ 6│  «muted»buscar: g1pi/s1GGsClakjs1sGjjs/g1/kk/
+── 60 {"key":"j"}
+ 6│  «muted»buscar: g1pi/s1GGsClakjs1sGjjs/g1/kk/j

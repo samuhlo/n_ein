@@ -1,0 +1,363 @@
+── 1 {"resize":[104,30]}
+30 filas
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                    «faint»proyecto · preview
+ 1│
+ 2│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       
+ 3│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»   «concrete/tileHigh»▀«/tileHigh»   «» «/tileHigh»       
+ 4│  «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «» «/tileHigh»       «» «/tileHigh» «concrete/tileHigh»▄▀▀▀▄«/tileHigh» «» «/tileHigh»  «concrete/tileHigh»▀█«/tileHigh»   «» «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» 
+ 5│  «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «» «/tileLow»       «» «/tileLow» «concrete/tileLow»█▀▀▀▀«/tileLow» «» «/tileLow»   «concrete/tileLow»█«/tileLow»   «» «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» 
+ 6│  «/tileLow» «concrete/tileLow»▀«/tileLow»   «concrete/tileLow»▀«/tileLow» «» «/tileLow» «yellow/tileLow»▀▀▀▀▀«/tileLow» «» «/tileLow»  «concrete/tileLow»▀▀▀«/tileLow»  «» «/tileLow»  «concrete/tileLow»▀▀▀«/tileLow»  «» «/tileLow» «concrete/tileLow»▀«/tileLow»   «concrete/tileLow»▀«/tileLow» 
+ 7│  «/tileLow»       «» «/tileLow»       «» «/tileLow»       «» «/tileLow»       «» «/tileLow»       
+ 8│
+ 9│  «muted»/        «faint»comandos, skills y plantillas
+10│  «muted»@        «faint»un fichero del proyecto
+11│  «muted»ctrl+t   «faint»ver u ocultar el razonamiento
+12│  «muted»ctrl+o   «faint»desplegar la salida de las herramientas
+13│
+14│
+15│
+16│
+17│
+18│
+19│
+20│
+21│
+22│
+23│
+24│  «structure»────────────────────────────────────────────────────────────────────────────────────────────────────
+25│  «yellow»▸ «faint»cuéntame qué necesitas
+26│
+27│  «faint»enter envía · ? ayuda · ctrl+c salir
+28│  «muted»2/5 «yellow»▸ «muted»T3 partir el aviso por sus separadores sin cortar ninguna palabra  «faint»·  4 cambios
+29│
+título n_ein · proyecto
+cursor [4,25]
+── 2 {"reject":"No model selected"}
+── 3 {"text":"hola"}
+25│  «yellow»▸ «concrete»hola
+cursor [8,25]
+── 4 {"key":"enter"}
+ 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»hola«/tileCard»                                                                                              
+ 3│
+ 4│  «removed»× Pi no aceptó el encargo: No model selected
+ 5│
+ 6│
+ 7│
+ 9│
+10│
+11│
+12│
+25│  «yellow»▸
+cursor [4,25]
+→ "encargo hola"
+── 5 {"text":"/sesiones"}
+23│  «structure»────────────────────────────────────────────────────────────────────────────────────────────────────
+24│  «yellow»▸ «concrete»/sesiones
+25│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»/sesiones«/focusBand»  «faint/focusBand»otra«/focusBand» «faint/focusBand»sesión«/focusBand» «faint/focusBand»guardada«/focusBand» «faint/focusBand»de«/focusBand» «faint/focusBand»este«/focusBand» «faint/focusBand»proyecto«/focusBand»                                                  
+27│  «faint»↑↓ elegir · tab completa · enter ejecuta · esc cierra
+cursor [13,24]
+── 6 {"key":"enter"}
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»sesiones                                                                  «faint»proyecto · preview
+ 2│  «yellow»// «structure»001  «concrete»SESIONES  «faint»1 de 2
+ 4│«yellow/focusBand»▸«/focusBand» «concrete/focusBand»11/12«/focusBand» «concrete/focusBand»14:40«/focusBand»  «faint/focusBand»la«/focusBand» «faint/focusBand»abierta«/focusBand» «faint/focusBand»·«/focusBand» «faint/focusBand»abierta«/focusBand»                                                                   
+ 5│  «muted»10/12 10:53  «faint»otra
+23│
+24│  «structure»────────────────────────────────────────────────────────────────────────────────────────────────────
+25│  «yellow»▸ «faint»escribe para filtrar
+27│  «faint»↑↓ mover · enter elige · esc vuelve
+cursor null
+── 7 {"key":"down"}
+ 2│  «yellow»// «structure»001  «concrete»SESIONES  «faint»2 de 2
+ 4│  «muted»11/12 14:40  «faint»la abierta · abierta
+ 5│«yellow/focusBand»▸«/focusBand» «concrete/focusBand»10/12«/focusBand» «concrete/focusBand»10:53«/focusBand»  «faint/focusBand»otra«/focusBand»                                                                                   
+── 8 {"key":"enter"}
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                    «faint»proyecto · preview
+ 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»hola«/tileCard»                                                                                              
+ 4│  «removed»× Pi no aceptó el encargo: No model selected
+ 5│  «removed»× No model selected
+25│  «yellow»▸
+27│  «faint»enter envía · ? ayuda · ctrl+c salir
+cursor [4,25]
+── 9 {"text":"/modelos"}
+23│  «structure»────────────────────────────────────────────────────────────────────────────────────────────────────
+24│  «yellow»▸ «concrete»/modelos
+25│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»/modelos«/focusBand»  «faint/focusBand»modelos«/focusBand» «faint/focusBand»de«/focusBand» «faint/focusBand»la«/focusBand» «faint/focusBand»sesión«/focusBand» «faint/focusBand»y«/focusBand» «faint/focusBand»de«/focusBand» «faint/focusBand»cada«/focusBand» «faint/focusBand»clase«/focusBand»                                                    
+27│  «faint»↑↓ elegir · tab completa · enter ejecuta · esc cierra
+cursor [12,24]
+── 10 {"key":"enter"}
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»modelos                                                                   «faint»proyecto · preview
+ 2│  «yellow»// «structure»001  «concrete»MODELOS  «faint»perfil «concrete»paquete   «faint»p cambia · g guarda como
+ 4│  «faint»uso          modelo                                                   esfuerzo             origen
+ 5│«yellow/focusBand»▸«/focusBand» «concrete/focusBand+»sesión«/focusBand»       «concrete/focusBand»nein/auto«/focusBand»                                                «concrete/focusBand»▰▰▰▰«structure/focusBand»▱▱▱«/focusBand» «concrete/focusBand»medium«/focusBand»       «faint/focusBand»ahora«/focusBand»    
+ 6│  «muted»principal    «concrete»nein/auto                                                ▰▰▰▰«structure»▱▱▱ «concrete»medium       «faint»paquete
+ 7│  «muted»mecánico     «concrete»openai-codex/gpt-6-luna                                  ▰▰▰▰▰«structure»▱▱ «concrete»high         «faint»paquete
+ 8│  «muted»ordinario    «concrete»openai-codex/gpt-6.2-sol                                 ▰▰▰▰«structure»▱▱▱ «concrete»medium       «faint»paquete
+ 9│  «muted»riesgo       «concrete»openai-codex/gpt-6.2-sol                                 ▰▰▰▰▰«structure»▱▱ «concrete»high         «faint»paquete
+10│  «muted»abierto      «concrete»openai-codex/gpt-6.2-sol                                 ▰▰▰▰▰«structure»▱▱ «concrete»high         «faint»paquete
+11│  «muted»claude       «faint»el de Claude Code                                        «structure»▱▱▱▱▱   «concrete»por defecto  «faint»claude
+23│
+24│  «structure»────────────────────────────────────────────────────────────────────────────────────────────────────
+25│    «faint»el modelo de esta conversación · cambia al guardar y no se guarda para otras
+27│  «faint»↑↓ mover · enter modelo · e esfuerzo · r restablece · s guarda · esc cierra
+cursor null
+── 11 {"key":"enter"}
+ 2│  «yellow»// «structure»002  «concrete»MODELO  «faint»para sesión · 1 de 5
+ 4│«yellow/focusBand»▸«/focusBand» «faint/focusBand»nein/«concrete/focusBand+»auto«/focusBand»                      «muted/focusBand»n_ein«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»un«/focusBand» «muted/focusBand»modelo«/focusBand» «muted/focusBand»por«/focusBand» «muted/focusBand»encargo«/focusBand»   «faint/focusBand»272K«/focusBand»  «faint/focusBand»actual«/focusBand»                         
+ 5│  «faint»openai-codex/«concrete»gpt-6-luna        «muted»GPT-6 Luna                      «faint»272K
+ 6│  «faint»openai-codex/«concrete»gpt-6.2-sol       «muted»GPT-6.2 Sol                     «faint»500K
+ 7│  «faint»claude-bridge/«concrete»claude-opus-5-5  «muted»Claude Opus 5.5 1M                «faint»1M
+ 8│  «faint»local/«concrete»eco                      «muted»Eco                              «faint»32K
+ 9│
+10│
+11│
+25│  «yellow»▸ «faint»escribe para filtrar
+27│  «faint»↑↓ mover · enter elige · esc vuelve
+── 12 {"text":"luna"}
+ 2│  «yellow»// «structure»002  «concrete»MODELO  «faint»para sesión · 1 de 1
+ 4│«yellow/focusBand»▸«/focusBand» «faint/focusBand»openai-codex/«concrete/focusBand+»gpt-6-luna«/focusBand»  «muted/focusBand»GPT-6«/focusBand» «muted/focusBand»Luna«/focusBand»   «faint/focusBand»272K«/focusBand»                                                          
+ 5│
+ 6│
+ 7│
+ 8│
+25│  «yellow»▸ «concrete»luna«/concrete» 
+── 13 {"key":"enter"}
+ 2│  «yellow»// «structure»001  «concrete»MODELOS  «faint»perfil «concrete»paquete   «faint»p cambia · g guarda como
+ 4│  «faint»uso          modelo                                                   esfuerzo             origen
+ 5│«yellow/focusBand»▸«/focusBand» «concrete/focusBand+»sesión«/focusBand»       «concrete/focusBand»openai-codex/gpt-6-luna«/focusBand»                                  «concrete/focusBand»▰▰▰▰«structure/focusBand»▱▱▱«/focusBand» «concrete/focusBand»medium«/focusBand»       «faint/focusBand»ahora«/focusBand»   «yellow/focusBand»•
+ 6│  «muted»principal    «concrete»nein/auto                                                ▰▰▰▰«structure»▱▱▱ «concrete»medium       «faint»paquete
+ 7│  «muted»mecánico     «concrete»openai-codex/gpt-6-luna                                  ▰▰▰▰▰«structure»▱▱ «concrete»high         «faint»paquete
+ 8│  «muted»ordinario    «concrete»openai-codex/gpt-6.2-sol                                 ▰▰▰▰«structure»▱▱▱ «concrete»medium       «faint»paquete
+ 9│  «muted»riesgo       «concrete»openai-codex/gpt-6.2-sol                                 ▰▰▰▰▰«structure»▱▱ «concrete»high         «faint»paquete
+10│  «muted»abierto      «concrete»openai-codex/gpt-6.2-sol                                 ▰▰▰▰▰«structure»▱▱ «concrete»high         «faint»paquete
+11│  «muted»claude       «faint»el de Claude Code                                        «structure»▱▱▱▱▱   «concrete»por defecto  «faint»claude
+25│    «faint»el modelo de esta conversación · cambia al guardar y no se guarda para otras
+27│  «faint»↑↓ mover · enter modelo · e esfuerzo · r restablece · s guarda · esc cierra
+── 14 {"key":"s"}
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                    «faint»proyecto · preview
+ 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»hola«/tileCard»                                                                                              
+ 4│  «removed»× Pi no aceptó el encargo: No model selected
+ 5│  «removed»× No model selected
+ 6│  «removed»× No model selected
+ 7│
+ 8│
+ 9│
+10│
+11│
+25│  «yellow»▸
+27│  «faint»enter envía · ? ayuda · ctrl+c salir
+cursor [4,25]
+── 15 {"key":"esc"}
+── 16 {"reject":""}
+── 17 {"text":"sigue"}
+25│  «yellow»▸ «concrete»sigue
+cursor [9,25]
+── 18 {"key":"enter"}
+ 8│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»sigue«/tileCard»                                                                                             
+22│  «/tileCard» «yellow/tileCard»a«/tileCard» «»  «concrete»thinking…  «faint»0 s · esc interrumpe
+25│  «concrete»▸ «faint»escribe para redirigir a ein · enter lo encola
+27│  «faint»enter encola · esc interrumpe · ? ayuda · ctrl+c salir
+título ▸ n_ein · proyecto · thinking
+cursor [4,25]
+→ "encargo sigue"
+── 19 {"event":{"type":"user","text":"sigue"}}
+── 20 {"reject":"cola cerrada"}
+── 21 {"text":"y esto"}
+25│  «concrete»▸ y esto
+cursor [10,25]
+── 22 {"key":"enter"}
+10│  «removed»× cola cerrada
+25│  «concrete»▸ «faint»escribe para redirigir a ein · enter lo encola
+cursor [4,25]
+→ "cola y esto"
+── 23 {"reject":""}
+── 24 {"text":"/sesiones"}
+21│  «/tileCard» «yellow/tileCard»a«/tileCard» «»  «concrete»thinking…  «faint»0 s · esc interrumpe
+22│
+23│  «structure»────────────────────────────────────────────────────────────────────────────────────────────────────
+24│  «concrete»▸ /sesiones
+25│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»/sesiones«/focusBand»  «faint/focusBand»otra«/focusBand» «faint/focusBand»sesión«/focusBand» «faint/focusBand»guardada«/focusBand» «faint/focusBand»de«/focusBand» «faint/focusBand»este«/focusBand» «faint/focusBand»proyecto«/focusBand»                                                  
+27│  «faint»↑↓ elegir · tab completa · enter ejecuta · esc cierra
+cursor [13,24]
+── 25 {"key":"enter"}
+21│
+22│  «/tileCard» «yellow/tileCard»a«/tileCard» «»  «concrete»thinking…  «faint»0 s · esc interrumpe   «yellow»? ein está trabajando: interrumpe antes con esc
+23│
+24│  «structure»────────────────────────────────────────────────────────────────────────────────────────────────────
+25│  «concrete»▸ «faint»escribe para redirigir a ein · enter lo encola
+27│  «faint»enter encola · esc interrumpe · ? ayuda · ctrl+c salir
+cursor [4,25]
+── 26 {"event":{"type":"settled","aborted":false}}
+12│  «structure»✓ «faint»0 s · ctx 38%
+22│  «yellow»? ein está trabajando: interrumpe antes con esc
+25│  «yellow»▸
+27│  «faint»enter envía · ? ayuda · ctrl+c salir
+título n_ein · proyecto
+── 27 {"keep":true}
+── 28 {"text":"/nuevo"}
+21│  «yellow»? ein está trabajando: interrumpe antes con esc
+22│
+23│  «structure»────────────────────────────────────────────────────────────────────────────────────────────────────
+24│  «yellow»▸ «concrete»/nuevo
+25│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»/nuevo«/focusBand»  «faint/focusBand»empieza«/focusBand» «faint/focusBand»una«/focusBand» «faint/focusBand»conversación«/focusBand» «faint/focusBand»nueva«/focusBand»                                                            
+27│  «faint»↑↓ elegir · tab completa · enter ejecuta · esc cierra
+cursor [10,24]
+── 29 {"key":"enter"}
+21│
+22│  «yellow»? una extensión impidió empezar una sesión nueva
+23│
+24│  «structure»────────────────────────────────────────────────────────────────────────────────────────────────────
+25│  «yellow»▸
+27│  «faint»enter envía · ? ayuda · ctrl+c salir
+cursor [4,25]
+── 30 {"text":"/sesiones"}
+21│  «yellow»? una extensión impidió empezar una sesión nueva
+22│
+23│  «structure»────────────────────────────────────────────────────────────────────────────────────────────────────
+24│  «yellow»▸ «concrete»/sesiones
+25│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»/sesiones«/focusBand»  «faint/focusBand»otra«/focusBand» «faint/focusBand»sesión«/focusBand» «faint/focusBand»guardada«/focusBand» «faint/focusBand»de«/focusBand» «faint/focusBand»este«/focusBand» «faint/focusBand»proyecto«/focusBand»                                                  
+27│  «faint»↑↓ elegir · tab completa · enter ejecuta · esc cierra
+cursor [13,24]
+── 31 {"key":"enter"}
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»sesiones                                                                  «faint»proyecto · preview
+ 2│  «yellow»// «structure»001  «concrete»SESIONES  «faint»1 de 2
+ 4│«yellow/focusBand»▸«/focusBand» «concrete/focusBand»11/12«/focusBand» «concrete/focusBand»14:40«/focusBand»  «faint/focusBand»la«/focusBand» «faint/focusBand»abierta«/focusBand» «faint/focusBand»·«/focusBand» «faint/focusBand»abierta«/focusBand»                                                                   
+ 5│  «muted»10/12 10:53  «faint»otra
+ 6│
+ 8│
+10│
+12│
+21│
+22│  «yellow»? una extensión impidió empezar una sesión nueva
+23│
+24│  «structure»────────────────────────────────────────────────────────────────────────────────────────────────────
+25│  «yellow»▸ «faint»escribe para filtrar
+27│  «faint»↑↓ mover · enter elige · esc vuelve
+cursor null
+── 32 {"key":"down"}
+ 2│  «yellow»// «structure»001  «concrete»SESIONES  «faint»2 de 2
+ 4│  «muted»11/12 14:40  «faint»la abierta · abierta
+ 5│«yellow/focusBand»▸«/focusBand» «concrete/focusBand»10/12«/focusBand» «concrete/focusBand»10:53«/focusBand»  «faint/focusBand»otra«/focusBand»                                                                                   
+── 33 {"key":"enter"}
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                    «faint»proyecto · preview
+ 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»hola«/tileCard»                                                                                              
+ 4│  «removed»× Pi no aceptó el encargo: No model selected
+ 5│  «removed»× No model selected
+ 6│  «removed»× No model selected
+ 8│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»sigue«/tileCard»                                                                                             
+10│  «removed»× cola cerrada
+12│  «structure»✓ «faint»0 s · ctx 38%
+22│  «yellow»? una extensión impidió cambiar de sesión
+25│  «yellow»▸
+27│  «faint»enter envía · ? ayuda · ctrl+c salir
+cursor [4,25]
+── 34 {"keep":false}
+── 35 {"text":"/modelos"}
+21│  «yellow»? una extensión impidió cambiar de sesión
+22│
+23│  «structure»────────────────────────────────────────────────────────────────────────────────────────────────────
+24│  «yellow»▸ «concrete»/modelos
+25│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»/modelos«/focusBand»  «faint/focusBand»modelos«/focusBand» «faint/focusBand»de«/focusBand» «faint/focusBand»la«/focusBand» «faint/focusBand»sesión«/focusBand» «faint/focusBand»y«/focusBand» «faint/focusBand»de«/focusBand» «faint/focusBand»cada«/focusBand» «faint/focusBand»clase«/focusBand»                                                    
+27│  «faint»↑↓ elegir · tab completa · enter ejecuta · esc cierra
+cursor [12,24]
+── 36 {"key":"enter"}
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»modelos                                                                   «faint»proyecto · preview
+ 2│  «yellow»// «structure»001  «concrete»MODELOS  «faint»perfil «concrete»paquete   «faint»p cambia · g guarda como
+ 4│  «faint»uso          modelo                                                   esfuerzo             origen
+ 5│«yellow/focusBand»▸«/focusBand» «concrete/focusBand+»sesión«/focusBand»       «concrete/focusBand»openai-codex/gpt-6-luna«/focusBand»                                  «concrete/focusBand»▰▰▰▰«structure/focusBand»▱▱▱«/focusBand» «concrete/focusBand»medium«/focusBand»       «faint/focusBand»ahora«/focusBand»    
+ 6│  «muted»principal    «concrete»nein/auto                                                ▰▰▰▰«structure»▱▱▱ «concrete»medium       «faint»paquete
+ 7│  «muted»mecánico     «concrete»openai-codex/gpt-6-luna                                  ▰▰▰▰▰«structure»▱▱ «concrete»high         «faint»paquete
+ 8│  «muted»ordinario    «concrete»openai-codex/gpt-6.2-sol                                 ▰▰▰▰«structure»▱▱▱ «concrete»medium       «faint»paquete
+ 9│  «muted»riesgo       «concrete»openai-codex/gpt-6.2-sol                                 ▰▰▰▰▰«structure»▱▱ «concrete»high         «faint»paquete
+10│  «muted»abierto      «concrete»openai-codex/gpt-6.2-sol                                 ▰▰▰▰▰«structure»▱▱ «concrete»high         «faint»paquete
+11│  «muted»claude       «faint»el de Claude Code                                        «structure»▱▱▱▱▱   «concrete»por defecto  «faint»claude
+12│
+21│
+22│  «yellow»? una extensión impidió cambiar de sesión
+23│
+24│  «structure»────────────────────────────────────────────────────────────────────────────────────────────────────
+25│    «faint»el modelo de esta conversación · cambia al guardar y no se guarda para otras
+27│  «faint»↑↓ mover · enter modelo · e esfuerzo · r restablece · s guarda · esc cierra
+cursor null
+── 37 {"key":"e"}
+ 5│«yellow/focusBand»▸«/focusBand» «concrete/focusBand+»sesión«/focusBand»       «concrete/focusBand»openai-codex/gpt-6-luna«/focusBand»                                  «concrete/focusBand»▰▰▰▰▰«structure/focusBand»▱▱«/focusBand» «concrete/focusBand»high«/focusBand»         «faint/focusBand»ahora«/focusBand»   «yellow/focusBand»•
+── 38 {"key":"down"}
+ 5│  «muted»sesión       «concrete»openai-codex/gpt-6-luna                                  ▰▰▰▰▰«structure»▱▱ «concrete»high         «faint»ahora   «yellow»•
+ 6│«yellow/focusBand»▸«/focusBand» «concrete/focusBand+»principal«/focusBand»    «concrete/focusBand»nein/auto«/focusBand»                                                «concrete/focusBand»▰▰▰▰«structure/focusBand»▱▱▱«/focusBand» «concrete/focusBand»medium«/focusBand»       «faint/focusBand»paquete«/focusBand»  
+25│    «faint»el modelo con el que se abre una sesión · vale al abrir la siguiente
+── 39 {"key":"down"}
+ 6│  «muted»principal    «concrete»nein/auto                                                ▰▰▰▰«structure»▱▱▱ «concrete»medium       «faint»paquete
+ 7│«yellow/focusBand»▸«/focusBand» «concrete/focusBand+»mecánico«/focusBand»     «concrete/focusBand»openai-codex/gpt-6-luna«/focusBand»                                  «concrete/focusBand»▰▰▰▰▰«structure/focusBand»▱▱«/focusBand» «concrete/focusBand»high«/focusBand»         «faint/focusBand»paquete«/focusBand»  
+25│    «faint»documentación, textos y estilos, sin lógica · vale desde el próximo encargo
+── 40 {"key":"down"}
+ 7│  «muted»mecánico     «concrete»openai-codex/gpt-6-luna                                  ▰▰▰▰▰«structure»▱▱ «concrete»high         «faint»paquete
+ 8│«yellow/focusBand»▸«/focusBand» «concrete/focusBand+»ordinario«/focusBand»    «concrete/focusBand»openai-codex/gpt-6.2-sol«/focusBand»                                 «concrete/focusBand»▰▰▰▰«structure/focusBand»▱▱▱«/focusBand» «concrete/focusBand»medium«/focusBand»       «faint/focusBand»paquete«/focusBand»  
+25│    «faint»comportamiento acotado, el encargo normal · vale desde el próximo encargo
+── 41 {"key":"down"}
+ 8│  «muted»ordinario    «concrete»openai-codex/gpt-6.2-sol                                 ▰▰▰▰«structure»▱▱▱ «concrete»medium       «faint»paquete
+ 9│«yellow/focusBand»▸«/focusBand» «concrete/focusBand+»riesgo«/focusBand»       «concrete/focusBand»openai-codex/gpt-6.2-sol«/focusBand»                                 «concrete/focusBand»▰▰▰▰▰«structure/focusBand»▱▱«/focusBand» «concrete/focusBand»high«/focusBand»         «faint/focusBand»paquete«/focusBand»  
+25│    «faint»datos, permisos, contratos y despliegue · vale desde el próximo encargo
+── 42 {"key":"e"}
+ 2│  «yellow»// «structure»001  «concrete»MODELOS  «faint»perfil «concrete»sin nombre   «faint»p cambia · g guarda como
+ 9│«yellow/focusBand»▸«/focusBand» «concrete/focusBand+»riesgo«/focusBand»       «concrete/focusBand»openai-codex/gpt-6.2-sol«/focusBand»                                 «concrete/focusBand»▰▰▰▰▰▰«structure/focusBand»▱«/focusBand» «concrete/focusBand»xhigh«/focusBand»        «faint/focusBand»ajuste«/focusBand»  «yellow/focusBand»•
+── 43 {"stored":"{roto"}
+── 44 {"key":"s"}
+25│    «removed»× models.json inválido
+── 45 {"key":"esc"}
+25│    «concrete»cambios sin guardar · s guarda · esc otra vez los descarta
+── 46 {"key":"esc"}
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                    «faint»proyecto · preview
+ 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»hola«/tileCard»                                                                                              
+ 4│  «removed»× Pi no aceptó el encargo: No model selected
+ 5│  «removed»× No model selected
+ 6│  «removed»× No model selected
+ 7│
+ 8│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»sigue«/tileCard»                                                                                             
+ 9│
+10│  «removed»× cola cerrada
+11│
+12│  «structure»✓ «faint»0 s · ctx 38%
+25│  «yellow»▸
+27│  «faint»enter envía · ? ayuda · ctrl+c salir
+cursor [4,25]
+── 47 {"text":"/nein:models"}
+25│  «yellow»▸ «concrete»/nein:models
+cursor [16,25]
+── 48 {"key":"enter"}
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»modelos                                                                   «faint»proyecto · preview
+ 2│  «yellow»// «structure»001  «concrete»MODELOS
+ 4│  «faint»uso          modelo                                                   esfuerzo             origen
+ 5│«yellow/focusBand»▸«/focusBand» «concrete/focusBand+»sesión«/focusBand»       «concrete/focusBand»openai-codex/gpt-6-luna«/focusBand»                                  «concrete/focusBand»▰▰▰▰«structure/focusBand»▱▱▱«/focusBand» «concrete/focusBand»medium«/focusBand»       «faint/focusBand»ahora«/focusBand»    
+ 6│
+ 7│  «muted»los ajustes guardados no se pueden editar aquí: models.json inválido
+ 8│
+10│
+12│
+25│    «faint»el modelo de esta conversación · cambia al guardar y no se guarda para otras
+27│  «faint»↑↓ mover · enter modelo · e esfuerzo · r restablece · s guarda · esc cierra
+cursor null
+── 49 {"key":"esc"}
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                    «faint»proyecto · preview
+ 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»hola«/tileCard»                                                                                              
+ 4│  «removed»× Pi no aceptó el encargo: No model selected
+ 5│  «removed»× No model selected
+ 6│  «removed»× No model selected
+ 7│
+ 8│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»sigue«/tileCard»                                                                                             
+10│  «removed»× cola cerrada
+12│  «structure»✓ «faint»0 s · ctx 38%
+25│  «yellow»▸
+27│  «faint»enter envía · ? ayuda · ctrl+c salir
+cursor [4,25]
+── 50 {"event":{"type":"exited","error":"se cayó"}}
+14│  «removed»× Pi se cerró
+15│    «muted»se cayó
+25│  «structure»▸
+27│  «faint»r reabre la sesión · otra tecla sale
+título × n_ein · proyecto
+cursor null
+── 51 {"reject":"exec: n-ein-dev: no such file"}
+── 52 {"key":"r"}
+15│    «muted»exec: n-ein-dev: no such file
+── 53 {"key":"x"}
+→ "ajustes {roto"
+sale

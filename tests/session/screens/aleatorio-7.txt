@@ -1,0 +1,372 @@
+── 1 {"resize":[170,14]}
+14 filas
+ 0│  n_ein   session                                                                                                                                     proyecto · preview
+ 1│
+ 2│  /        commands, skills and templates                                                                                  │  // 001  JOB
+ 3│  @        a file of the project                                                                                           │
+ 4│  ctrl+t   show or hide the thinking                                                                                       │  el aviso de versión nueva cabe en 80
+ 5│  ctrl+o   unfold the output of the tools                                                                                  │  columnas sin mover el menú
+ 6│                                                                                                                           │
+ 7│                                                                                                                           │  ▸ T3 partir el aviso por sus separadores …
+ 8│                                                                                                                           │  … 4 more · alt+t
+ 9│  ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────   │
+10│  ▸ tell me what you need                                                                                                  │  // 002  CHANGES
+11│                                                                                                                           │  ↓ 9 more
+12│  enter sends · ? help · ctrl+c quit
+13│
+título n_ein · proyecto
+cursor [4,10]
+── 2 {"event":{"type":"text","block":0,"text":"texto suelto que sigue y sigue hasta que no cabe "}}
+ 2│  texto suelto que sigue y sigue hasta que no cabe                                                                         │  // 001  JOB
+ 3│                                                                                                                           │
+ 4│                                                                                                                           │  el aviso de versión nueva cabe en 80
+ 5│                                                                                                                           │  columnas sin mover el menú
+10│  ▸                                                                                                                        │  // 002  CHANGES
+12│  enter sends · tab blocks · ? help · ctrl+c quit
+── 3 {"key":"enter"}
+── 4 {"text":"hola"}
+10│  ▸ hola                                                                                                                   │  // 002  CHANGES
+cursor [8,10]
+── 5 {"event":{"type":"settled","aborted":true}}
+ 4│  · interrupted                                                                                                            │  el aviso de versión nueva cabe en 80
+── 6 {"key":"ctrl+up"}
+── 7 {"wait":80}
+── 8 {"text":"@ui"}
+10│  ▸ hola@ui                                                                                                                │  // 002  CHANGES
+cursor [11,10]
+── 9 {"event":{"type":"text","block":0,"text":"```ts\nconst a = 1; // x\n"}}
+ 2│  texto suelto que sigue y sigue hasta que no cabe ```ts const a = 1; // x                                                 │  // 001  JOB
+── 10 {"text":"n"}
+10│  ▸ hola@uin                                                                                                               │  // 002  CHANGES
+cursor [12,10]
+── 11 {"key":"ctrl+b"}
+ 2│  texto suelto que sigue y sigue hasta que no cabe ```ts const a = 1; // x
+ 3│
+ 4│  · interrupted
+ 5│
+ 6│
+ 7│
+ 8│  ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ 9│  ▸ hola@uin
+10│
+11│  enter sends · tab blocks · ? help · ctrl+c quit
+12│  2/5 ▸ T3 partir el aviso por sus separadores sin cortar ninguna palabra  ·  4 changes  ·  auto medium  ·  ctx 38%
+cursor [12,9]
+── 12 {"event":{"type":"text","block":0,"text":"// 003 Título\n"}}
+ 3│  // 003 Título
+ 4│
+ 5│  · interrupted
+── 13 {"key":"home"}
+── 14 {"key":"k"}
+ 9│  ▸ hola@uink
+cursor [13,9]
+── 15 {"event":{"type":"text","block":0,"text":"- elemento\n"}}
+ 2│  // 003 Título
+ 3│  · elemento                                                                                                                                                             ┃
+ 4│                                                                                                                                                                         ┃
+ 5│  · interrupted                                                                                                                                                          ┃
+ 8│  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── ↑ wheel or pgup
+── 16 {"wait":700}
+── 17 {"key":"shift+up"}
+ 2│  texto suelto que sigue y sigue hasta que no cabe ```ts const a = 1; // x                                                                                               ┃
+ 3│  // 003 Título                                                                                                                                                          ┃
+ 4│  · elemento                                                                                                                                                             ┃
+ 5│
+ 8│  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── ↓ 1
+── 18 {"key":"alt+t"}
+ 2│  texto suelto que sigue y sigue hasta que no cabe ```ts const a = 1; // x                                                 │  ↑ 3 more
+ 3│  // 003 Título                                                                                                            │  columnas sin mover el menú
+ 4│  · elemento                                                                                                               │
+ 5│                                                                                                                           │  ✓ T1 reproducir en 80 columnas
+ 6│  · interrupted                                                                                                            │  ✓ T2 test del recorte
+ 7│                                                                                                                           │  ▸ T3 partir el aviso por sus separadores
+ 8│                                                                                                                           │    sin cortar ninguna palabra
+ 9│  ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────   │    T4 notas de versión
+10│  ▸ hola@uink                                                                                                              │    T6 revisar en Herdr y por ssh
+11│                                                                                                                           │  ↓ 12 more
+12│  enter sends · tab blocks · ? help · ctrl+c quit
+cursor [13,10]
+── 19 {"key":"ctrl+n"}
+── 20 {"key":"down"}
+── 21 {"resize":[80,9]}
+9 filas
+ 0│
+ 1│  terminal too small
+ 2│  40×10
+ 3│
+ 4│
+ 5│
+ 6│
+ 7│
+ 8│
+cursor null
+── 22 {"wheel":1,"at":[10,8]}
+── 23 {"wheel":1,"at":[100,8]}
+── 24 {"text":"/mod"}
+── 25 {"event":{"type":"text","block":0,"text":"> cita\n"}}
+── 26 {"key":"tab"}
+── 27 {"wheel":1,"at":[150,8]}
+── 28 {"key":"pgup"}
+── 29 {"key":"pgup"}
+── 30 {"key":"c"}
+── 31 {"event":{"type":"toolStart","id":"t1","name":"grep","args":{"path":"src/ñandú/índice.ts","command":"bun test","pattern":"x"}}}
+── 32 {"event":{"type":"text","block":0,"text":"日本語 "}}
+── 33 {"event":{"type":"thinking","block":0,"text":"| a | b |\n|---|---|\n| 1 | dos y más |\n"}}
+── 34 {"key":"["}
+── 35 {"key":"ctrl+p"}
+── 36 {"event":{"type":"settled","aborted":true}}
+── 37 {"event":{"type":"text","block":0,"text":"\n\n"}}
+── 38 {"wait":160}
+── 39 {"event":{"type":"toolEnd","id":"t1","name":"bash","output":"una\ndos","failed":false,"ran":true}}
+── 40 {"key":"c"}
+── 41 {"event":{"type":"settled","aborted":true}}
+── 42 {"event":{"type":"text","block":0,"text":"// 003 Título\n"}}
+── 43 {"resize":[170,45]}
+45 filas
+ 0│  n_ein   session                                                                                                                                     proyecto · preview
+ 1│
+ 2│  texto suelto que sigue y sigue hasta que no cabe ```ts const a = 1; // x                                                 │  // 001  JOB
+ 3│  // 003 Título                                                                                                            │
+ 4│  · elemento                                                                                                               │  el aviso de versión nueva cabe en 80
+ 5│  ▏ cita                                                                                                                   │  columnas sin mover el menú
+ 6│  日本語 | a | b |                                                                                                         │
+ 7│  1 │ dos y más                                                                                                            │  ✓ T1 reproducir en 80 columnas
+ 8│                                                                                                                           │  ✓ T2 test del recorte
+ 9│  // 003 Título                                                                                                            │  ▸ T3 partir el aviso por sus separadores
+10│                                                                                                                           │    sin cortar ninguna palabra
+11│  · interrupted                                                                                                            │    T4 notas de versión
+12│▸ ✓ searches  x · src/ñandú/índice.ts  · 2 results                                                                         │    T6 revisar en Herdr y por ssh
+13│  · interrupted                                                                                                            │  alt+t folds
+14│  · interrupted                                                                                                            │
+15│                                                                                                                           │  // 002  CHANGES
+16│                                                                                                                           │
+17│                                                                                                                           │  go/cmd/n-ein/ui.go                 +9   −3
+18│                                                                                                                           │  go/cmd/n-ein/ui_test.go           +14
+19│                                                                                                                           │  …que/no/quepa/notas-de-version.md+120−1040
+20│                                                                                                                           │  imagen.png
+21│                                                                                                                           │
+22│                                                                                                                           │  // 003  SESSION
+23│                                                                                                                           │
+24│                                                                                                                           │  model     auto · medium
+25│                                                                                                                           │  branch    feat/aviso-80col
+26│                                                                                                                           │
+27│                                                                                                                           │  context    38% ━━━━──────
+28│                                                                                                                           │
+29│                                                                                                                           │
+30│                                                                                                                           │
+31│                                                                                                                           │
+32│                                                                                                                           │
+33│                                                                                                                           │
+34│                                                                                                                           │
+35│                                                                                                                           │
+36│                                                                                                                           │
+37│                                                                                                                           │
+38│  ? no code to copy                                                                                                        │
+39│                                                                                                                           │
+40│  ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────   │
+41│  ▸ hola@uink/mod                                                                                                          │
+42│                                                                                                                           │
+43│  j/k move · y copies · c code · tab back · enter unfolds · ← folds · ctrl+c quit
+44│
+── 44 {"key":"tab"}
+ 0│  n_ein   changes                                                                                                                                     proyecto · preview
+ 2│  go/cmd/n-ein/ui.go   +9 −3   1 of 4                                                                                      │  // 001  JOB
+ 3│                                                                                                                           │
+ 4│  @@ func notice(parts []string) string {                                                                                  │  el aviso de versión nueva cabe en 80
+ 5│▸   38     if len(parts) == 0 {                                                                                            │  columnas sin mover el menú
+ 6│    39       return ""                                                                                                     │
+ 7│    40     }                                                                                                               │  ✓ T1 reproducir en 80 columnas
+ 8│    41 −   return center(strings.Join(parts, " · "), width)                                                                │  ✓ T2 test del recorte
+ 9│    41 +   // Parte por los separadores.                                                                                   │  ▸ T3 partir el aviso por sus separadores
+10│    42 +   return wrapParts(parts, " · ", width-4)                                                                         │    sin cortar ninguna palabra
+11│    43   }                                                                                                                 │    T4 notas de versión
+12│  @@ 92                                                                                                                    │    T6 revisar en Herdr y por ssh
+13│    92   func otra() {                                                                                                     │  alt+t folds
+14│    93 +   linea0 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"   │
+15│    94 +   linea1 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"   │  // 002  CHANGES
+16│    95 +   linea2 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"   │
+17│    96 +   linea3 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"   │▸ go/cmd/n-ein/ui.go                 +9   −3
+18│    97 +   linea4 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"   │  go/cmd/n-ein/ui_test.go           +14
+19│    98 +   linea5 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"   │  …que/no/quepa/notas-de-version.md+120−1040
+20│    99 +   linea6 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"   │  imagen.png
+21│   100 +   linea7 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"   │
+22│   101 +   linea8 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"   │  // 003  SESSION
+23│   102 +   linea9 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"   │
+24│   103 +   linea10 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columna…   │  model     auto · medium
+25│   104 +   linea11 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columna…   │  branch    feat/aviso-80col
+26│   105 +   linea12 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columna…   │
+27│   106 +   linea13 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columna…   │  context    38% ━━━━──────
+28│   107 +   linea14 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columna…   │
+29│   108 +   linea15 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columna…   │
+30│   109 +   linea16 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columna…   │
+31│   110 +   linea17 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columna…   │
+32│   111 +   linea18 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columna…   │
+33│   112 +   linea19 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columna…   │
+34│   113 +   linea20 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columna…   │
+35│   114 +   linea21 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columna…   │
+36│   115 +   linea22 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columna…   │
+37│   116 +   linea23 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columna…   │
+41│    the conversation continues below · esc returns to it                                                                   │
+43│  j/k file · ↑↓ line · enter opens $EDITOR · c comments the line · esc conversation
+── 45 {"event":{"type":"toolStart","id":"t2","name":"grep","args":{"path":"docs/guia.md","command":"bun test","pattern":"x"}}}
+── 46 {"key":"up"}
+── 47 {"wait":700}
+── 48 {"resize":[60,24]}
+24 filas
+ 0│  n_ein   changes                       proyecto · preview
+ 2│  go/cmd/n-ein/ui.go   +9 −3   1 of 4
+ 3│
+ 4│  @@ func notice(parts []string) string {
+ 5│▸   38     if len(parts) == 0 {
+ 6│    39       return ""
+ 7│    40     }
+ 8│    41 −   return center(strings.Join(parts, " · "), widt…
+ 9│    41 +   // Parte por los separadores.
+10│    42 +   return wrapParts(parts, " · ", width-4)
+11│    43   }
+12│  @@ 92
+13│    92   func otra() {
+14│    93 +   linea0 := "una línea añadida bastante larga pa…
+15│    94 +   linea1 := "una línea añadida bastante larga pa…
+16│  ? no code to copy
+17│
+18│  ────────────────────────────────────────────────────────
+19│    the conversation continues below · esc returns to it
+20│
+21│  j/k file · ↑↓ line · enter opens $EDITOR
+22│  2/5 ▸ T3 partir el aviso por sus separadores sin cortar…
+23│
+── 49 {"text":" "}
+── 50 {"key":"ctrl+down"}
+── 51 {"key":"shift+enter"}
+── 52 {"wait":700}
+── 53 {"text":"n"}
+── 54 {"event":{"type":"thinking","block":0,"text":"Un párrafo con **negrita** y `código`. "}}
+── 55 {"key":"enter"}
+── 56 {"event":{"type":"text","block":0,"text":"```ts\nconst a = 1; // x\n"}}
+── 57 {"event":{"type":"toolEnd","id":"t2","name":"bash","output":"línea 1\nlínea 2\nlínea 3\nlínea 4\nlínea 5\nlínea 6\nlínea 7\nlínea 8\nlínea 9\nlínea 10\nlínea 11\nlínea 12\nlínea 13\nlínea 14\nlínea 15\nlínea 16\nlínea 17\nlínea 18\nlínea 19\nlínea 20\nlínea 21\nlínea 22\nlínea 23\nlínea 24\nlínea 25\nlínea 26\nlínea 27\nlínea 28\nlínea 29\nlínea 30\nlínea 31\nlínea 32\nlínea 33\nlínea 34\nlínea 35\nlínea 36\nlínea 37\nlínea 38\nlínea 39\nlínea 40\nlínea 41\nlínea 42\nlínea 43\nlínea 44\nlínea 45\nlínea 46\nlínea 47\nlínea 48\nlínea 49\nlínea 50","failed":false,"ran":true}}
+── 58 {"event":{"type":"question","question":{"id":"p1","method":"confirm","title":"¿Sigo?","options":["una — con nota","dos"],"message":"un mensaje"}}}
+ 2│  texto suelto que sigue y sigue hasta que no cabe ```ts   ┃
+ 3│  const a = 1; // x                                        ┃
+ 4│  // 003 Título                                            ┃
+ 5│  · elemento                                               ┃
+ 6│  ▏ cita
+ 7│  日本語 | a | b |
+ 8│  1 │ dos y más
+ 9│
+10│  // 003 Título
+11│
+12│  ──────────────────────────────────────────────────── ↓ 8
+13│
+14│  // 001  DECISION
+15│
+16│  ¿Sigo?
+18│  ▸ no
+19│    yes
+21│  ↑↓ move · enter choose · esc cancel · tab fold
+título ? n_ein · proyecto
+── 59 {"key":"tab"}
+ 2│  texto suelto que sigue y sigue hasta que no cabe ```ts
+ 3│  const a = 1; // x
+ 4│  // 003 Título
+ 5│  · elemento
+11│  Un párrafo con negrita y `código`. ```ts const a = 1; //
+12│  x
+14│  · interrupted
+15│  ✓ searches  x · src/ñandú/índice.ts  · 2 results
+16│  · interrupted
+17│  · interrupted
+18│  ✓ searches  x · docs/guia.md  · 50 results
+19│
+21│
+── 60 {"event":{"type":"message","stop":"error","error":"","blocks":[]}}
+19│  × failed
+── 61 {"key":"alt+down"}
+── 62 {"event":{"type":"settled","aborted":false}}
+── 63 {"key":"c"}
+── 64 {"resize":[38,14]}
+14 filas
+ 0│
+ 1│  terminal too small
+ 2│  40×10
+ 3│
+ 4│
+ 5│
+ 6│
+ 7│
+ 8│
+10│
+11│
+12│
+── 65 {"key":"tab"}
+── 66 {"key":"ctrl+u"}
+── 67 {"key":"tab"}
+── 68 {"key":"?"}
+── 69 {"event":{"type":"toolStart","id":"t3","name":"bash","args":{"path":"docs/guia.md","command":"bun test","pattern":"x"}}}
+── 70 {"text":"hola"}
+── 71 {"mouse":"press","at":[70,6]}
+── 72 {"mouse":"drag","at":[52,16]}
+── 73 {"mouse":"release","at":[70,6]}
+── 74 {"event":{"type":"toolStart","id":"t4","name":"read","args":{"path":"go/cmd/n-ein/ui_test.go","command":"bun test","pattern":"x"}}}
+── 75 {"key":"]"}
+── 76 {"key":"alt+down"}
+── 77 {"key":"ctrl+up"}
+── 78 {"key":"j"}
+── 79 {"event":{"type":"toolEnd","id":"t3","name":"bash","output":"","failed":false,"ran":true}}
+── 80 {"event":{"type":"toolStart","id":"t5","name":"read","args":{"path":"src/ñandú/índice.ts","command":"bun test","pattern":"x"}}}
+── 81 {"wait":160}
+── 82 {"event":{"type":"toolStart","id":"t6","name":"ls","args":{"path":"go/cmd/n-ein/ui_test.go","command":"bun test","pattern":"x"}}}
+── 83 {"event":{"type":"message","stop":"stop","error":"","blocks":[]}}
+── 84 {"wait":2500}
+── 85 {"event":{"type":"toolStart","id":"t7","name":"nein_ask","args":{"path":"README.md","command":"bun test","pattern":"x"}}}
+── 86 {"wait":700}
+── 87 {"event":{"type":"toolStart","id":"t8","name":"bash","args":{"path":"README.md","command":"bun test","pattern":"x"}}}
+── 88 {"text":"corta el aviso en dos"}
+── 89 {"resize":[112,45]}
+45 filas
+ 0│  n_ein   changes                                                                           proyecto · preview
+ 1│
+ 2│  texto suelto que sigue y sigue hasta que no cabe ```ts const a = 1; //   │  // 001  JOB
+ 3│  x                                                                        │
+ 4│  // 003 Título                                                            │  el aviso de versión nueva cabe
+ 5│  · elemento                                                               │  en 80 columnas sin mover el menú
+ 6│  ▏ cita                                                                   │
+ 7│  日本語 | a | b |                                                         │  ✓ T1 reproducir en 80 columnas
+ 8│  1 │ dos y más                                                            │  ✓ T2 test del recorte
+ 9│                                                                           │  ▸ T3 partir el aviso por sus
+10│  // 003 Título                                                            │    separadores sin cortar ninguna
+11│  Un párrafo con negrita y `código`. ```ts const a = 1; // x               │    palabra
+12│                                                                           │    T4 notas de versión
+13│  · interrupted                                                            │    T6 revisar en Herdr y por ssh
+14│  ✓ searches  x · src/ñandú/índice.ts  · 2 results                         │  alt+t folds
+15│  · interrupted                                                            │
+16│  · interrupted                                                            │  // 002  CHANGES
+17│  ✓ searches  x · docs/guia.md  · 50 results                               │
+18│  × failed                                                                 │▸ go/cmd/n-ein/ui.go       +9   −3
+19│  ✓ runs      bun test  · no output                                        │  go/cmd/n-ein/ui_test.go +14
+20│  ▸ reads     go/cmd/n-ein/ui_test.go                                      │  …pa/notas-de-version.md+120−1040
+21│  ▸ reads     src/ñandú/índice.ts                                          │  imagen.png
+22│  ▸ lists     go/cmd/n-ein/ui_test.go                                      │
+23│  ▸ asks                                                                   │  // 003  SESSION
+24│  ▸ runs      bun test                                                     │
+25│                                                                           │  model     auto · medium
+26│                                                                           │  branch    feat/aviso-80col
+27│                                                                           │
+28│                                                                           │  context    38% ━━━━──────
+29│                                                                           │
+30│                                                                           │
+31│                                                                           │
+32│                                                                           │
+33│                                                                           │
+34│                                                                           │
+35│                                                                           │
+36│                                                                           │
+37│                                                                           │
+38│                                                                           │
+39│                                                                           │
+40│                                                                           │
+41│                                                                           │
+42│                                                                           │
+43│
+44│  tab open · ¿Sigo?
+── 90 {"key":"right"}

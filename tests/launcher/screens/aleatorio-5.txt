@@ -1,0 +1,156 @@
+── 1 {"resize":[38,40]}
+10 filas
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»sesiones  «faint»proyecto-de-nombr…
+ 1│
+ 2│  «yellow»// «structure»003  «concrete»SESIONES
+ 3│
+ 4│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»Pi«/focusBand» «concrete/focusBand+»14/12«/focusBand» «concrete/focusBand+»12:30«/focusBand»  «concrete/focusBand»corta«/focusBand» «concrete/focusBand»el«/focusBand» «concrete/focusBand»…«/focusBand»  «faint/focusBand»[sesión]
+ 5│    «muted»tui 14/12 12:29 «concrete»mira es…  «faint»[nein tui]
+ 6│    «muted»Claude 14/12 1… «concrete»/handoff-…  «faint»[sesión]
+ 7│    «muted»Pi 14/12 12:20  «concrete»sin id  «faint»[sesión]
+ 8│
+ 9│  «faint»tab vistas · j/k mover · f buscar · enter abrir · t en nein tui · p en Pi · q salir
+── 2 {"key":"j"}
+ 4│    «muted»Pi 14/12 12:30  «concrete»corta el …  «faint»[sesión]
+ 5│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»tui«/focusBand» «concrete/focusBand+»14/12«/focusBand» «concrete/focusBand+»12:29«/focusBand» «concrete/focusBand»mira«/focusBand» «concrete/focusBand»es…«/focusBand»  «faint/focusBand»[nein«/focusBand» «faint/focusBand»tui]
+── 3 {"key":"j"}
+ 5│    «muted»tui 14/12 12:29 «concrete»mira es…  «faint»[nein tui]
+ 6│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»Claude«/focusBand» «concrete/focusBand+»14/12«/focusBand» «concrete/focusBand+»1…«/focusBand» «concrete/focusBand»/handoff-…«/focusBand»  «faint/focusBand»[sesión]
+── 4 {"key":"1"}
+── 5 {"resize":[80,34]}
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»sesiones  «faint»proyecto-de-nombre-largo · feat/una-rama-que-no-cabe-en…
+ 4│    «muted»Pi 14/12 12:30  «concrete»corta el aviso en dos líneas  «faint»[sesión]
+ 5│    «muted»tui 14/12 12:29 «concrete»mira esto  «faint»[nein tui]
+ 6│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»Claude«/focusBand» «concrete/focusBand+»14/12«/focusBand» «concrete/focusBand+»1…«/focusBand» «concrete/focusBand»/handoff-pi«/focusBand» «concrete/focusBand»Vuelve«/focusBand» «concrete/focusBand»a«/focusBand» «concrete/focusBand»Pi«/focusBand»  «faint/focusBand»[sesión]«/focusBand»                         
+── 6 {"key":"up"}
+ 5│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»tui«/focusBand» «concrete/focusBand+»14/12«/focusBand» «concrete/focusBand+»12:29«/focusBand» «concrete/focusBand»mira«/focusBand» «concrete/focusBand»esto«/focusBand»  «faint/focusBand»[nein«/focusBand» «faint/focusBand»tui]«/focusBand»                                     
+ 6│    «muted»Claude 14/12 1… «concrete»/handoff-pi Vuelve a Pi  «faint»[sesión]
+── 7 {"key":"j"}
+ 5│    «muted»tui 14/12 12:29 «concrete»mira esto  «faint»[nein tui]
+ 6│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»Claude«/focusBand» «concrete/focusBand+»14/12«/focusBand» «concrete/focusBand+»1…«/focusBand» «concrete/focusBand»/handoff-pi«/focusBand» «concrete/focusBand»Vuelve«/focusBand» «concrete/focusBand»a«/focusBand» «concrete/focusBand»Pi«/focusBand»  «faint/focusBand»[sesión]«/focusBand»                         
+── 8 {"key":"/"}
+12 filas
+ 4│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»Pi«/focusBand» «concrete/focusBand+»14/12«/focusBand» «concrete/focusBand+»12:30«/focusBand»  «concrete/focusBand»corta«/focusBand» «concrete/focusBand»el«/focusBand» «concrete/focusBand»aviso«/focusBand» «concrete/focusBand»en«/focusBand» «concrete/focusBand»dos«/focusBand» «concrete/focusBand»líneas«/focusBand»  «faint/focusBand»[sesión]«/focusBand»                    
+ 6│    «muted»Claude 14/12 1… «concrete»/handoff-pi Vuelve a Pi  «faint»[sesión]
+ 9│  «muted»buscar:
+10│
+11│  «faint»tab vistas · j/k mover · f buscar · enter abrir · t en nein tui · p en Pi · q salir
+── 9 {"key":"s"}
+11 filas
+ 6│    «muted»Pi 14/12 12:20  «concrete»sin id  «faint»[sesión]
+ 7│
+ 8│  «muted»buscar: s
+ 9│
+10│  «faint»tab vistas · j/k mover · f buscar · enter abrir · t en nein tui · p en Pi · q salir
+── 10 {"key":"shift+tab"}
+── 11 {"key":"g"}
+9 filas
+ 4│  «faint»sin resultados
+ 5│
+ 6│  «muted»buscar: sg
+ 8│  «faint»tab vistas · j/k mover · g/G extremos · f buscar · enter abrir · q salir
+── 12 {"key":"j"}
+ 6│  «muted»buscar: sgj
+── 13 {"key":"up"}
+── 14 {"key":"G"}
+ 6│  «muted»buscar: sgjG
+── 15 {"resize":[100,22]}
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»sesiones  «faint»proyecto-de-nombre-largo · feat/una-rama-que-no-cabe-en-pantallas-estrech…
+── 16 {"key":"k"}
+ 6│  «muted»buscar: sgjGk
+── 17 {"key":"down"}
+── 18 {"key":"j"}
+ 6│  «muted»buscar: sgjGkj
+── 19 {"key":"G"}
+ 6│  «muted»buscar: sgjGkjG
+── 20 {"key":"k"}
+ 6│  «muted»buscar: sgjGkjGk
+── 21 {"key":"esc"}
+10 filas
+ 4│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»Pi«/focusBand» «concrete/focusBand+»14/12«/focusBand» «concrete/focusBand+»12:30«/focusBand»  «concrete/focusBand»corta«/focusBand» «concrete/focusBand»el«/focusBand» «concrete/focusBand»aviso«/focusBand» «concrete/focusBand»en«/focusBand» «concrete/focusBand»dos«/focusBand» «concrete/focusBand»líneas«/focusBand»  «faint/focusBand»[sesión]«/focusBand»                                      
+ 5│    «muted»tui 14/12 12:29 «concrete»mira esto  «faint»[nein tui]
+ 6│    «muted»Claude 14/12 1… «concrete»/handoff-pi Vuelve a Pi  «faint»[sesión]
+ 7│    «muted»Pi 14/12 12:20  «concrete»sin id  «faint»[sesión]
+ 8│
+ 9│  «faint»tab vistas · j/k mover · f buscar · enter abrir · t en nein tui · p en Pi · q salir
+── 22 {"key":"G"}
+ 4│    «muted»Pi 14/12 12:30  «concrete»corta el aviso en dos líneas  «faint»[sesión]
+ 7│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»Pi«/focusBand» «concrete/focusBand+»14/12«/focusBand» «concrete/focusBand+»12:20«/focusBand»  «concrete/focusBand»sin«/focusBand» «concrete/focusBand»id«/focusBand»  «faint/focusBand»[sesión]«/focusBand»                                                            
+── 23 {"key":"j"}
+── 24 {"found":{"version":"0.14.0-alpha.1","runtimes":{"pi":"1.11.0","claude":"2.1.356","codegraph":"1.7.0","claudeBridge":"0.14.0"},"pending":{"pi":{"version":"1.12.0","kind":"blocked"},"claude":{"version":"2.1.300","kind":"review"},"claudeBridge":{"version":"0.15.0","kind":"review"}},"maintenance":false,"versions":["0.14.0-alpha.1","0.13.0"]}}
+── 25 {"key":"j"}
+── 26 {"resize":[160,34]}
+── 27 {"key":"k"}
+ 6│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»Claude«/focusBand» «concrete/focusBand+»14/12«/focusBand» «concrete/focusBand+»1…«/focusBand» «concrete/focusBand»/handoff-pi«/focusBand» «concrete/focusBand»Vuelve«/focusBand» «concrete/focusBand»a«/focusBand» «concrete/focusBand»Pi«/focusBand»  «faint/focusBand»[sesión]«/focusBand»                                           
+ 7│    «muted»Pi 14/12 12:20  «concrete»sin id  «faint»[sesión]
+── 28 {"key":"k"}
+ 5│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»tui«/focusBand» «concrete/focusBand+»14/12«/focusBand» «concrete/focusBand+»12:29«/focusBand» «concrete/focusBand»mira«/focusBand» «concrete/focusBand»esto«/focusBand»  «faint/focusBand»[nein«/focusBand» «faint/focusBand»tui]«/focusBand»                                                       
+ 6│    «muted»Claude 14/12 1… «concrete»/handoff-pi Vuelve a Pi  «faint»[sesión]
+── 29 {"key":"backspace"}
+── 30 {"key":"s"}
+── 31 {"key":"G"}
+ 5│    «muted»tui 14/12 12:29 «concrete»mira esto  «faint»[nein tui]
+ 7│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»Pi«/focusBand» «concrete/focusBand+»14/12«/focusBand» «concrete/focusBand+»12:20«/focusBand»  «concrete/focusBand»sin«/focusBand» «concrete/focusBand»id«/focusBand»  «faint/focusBand»[sesión]«/focusBand»                                                            
+── 32 {"key":"G"}
+── 33 {"key":"backspace"}
+── 34 {"key":"/"}
+12 filas
+ 4│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»Pi«/focusBand» «concrete/focusBand+»14/12«/focusBand» «concrete/focusBand+»12:30«/focusBand»  «concrete/focusBand»corta«/focusBand» «concrete/focusBand»el«/focusBand» «concrete/focusBand»aviso«/focusBand» «concrete/focusBand»en«/focusBand» «concrete/focusBand»dos«/focusBand» «concrete/focusBand»líneas«/focusBand»  «faint/focusBand»[sesión]«/focusBand»                                      
+ 7│    «muted»Pi 14/12 12:20  «concrete»sin id  «faint»[sesión]
+ 9│  «muted»buscar:
+10│
+11│  «faint»tab vistas · j/k mover · f buscar · enter abrir · t en nein tui · p en Pi · q salir
+── 35 {"resize":[80,12]}
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»sesiones  «faint»proyecto-de-nombre-largo · feat/una-rama-que-no-cabe-en…
+ 4│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»Pi«/focusBand» «concrete/focusBand+»14/12«/focusBand» «concrete/focusBand+»12:30«/focusBand»  «concrete/focusBand»corta«/focusBand» «concrete/focusBand»el«/focusBand» «concrete/focusBand»aviso«/focusBand» «concrete/focusBand»en«/focusBand» «concrete/focusBand»dos«/focusBand» «concrete/focusBand»líneas«/focusBand»  «faint/focusBand»[sesión]«/focusBand»                    
+── 36 {"key":"j"}
+9 filas
+ 4│  «faint»sin resultados
+ 5│
+ 6│  «muted»buscar: j
+ 7│
+ 8│  «faint»tab vistas · j/k mover · g/G extremos · f buscar · enter abrir · q salir
+── 37 {"key":"f"}
+ 6│  «muted»buscar: jf
+── 38 {"key":"k"}
+ 6│  «muted»buscar: jfk
+── 39 {"key":"s"}
+ 6│  «muted»buscar: jfks
+── 40 {"key":"f"}
+ 6│  «muted»buscar: jfksf
+── 41 {"key":"s"}
+ 6│  «muted»buscar: jfksfs
+── 42 {"key":"k"}
+ 6│  «muted»buscar: jfksfsk
+── 43 {"key":"g"}
+ 6│  «muted»buscar: jfksfskg
+── 44 {"key":"1"}
+ 6│  «muted»buscar: jfksfskg1
+── 45 {"key":"tab"}
+── 46 {"wait":2500}
+── 47 {"key":"G"}
+ 6│  «muted»buscar: jfksfskg1G
+── 48 {"resize":[38,34]}
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»sesiones  «faint»proyecto-de-nombr…
+── 49 {"key":"k"}
+ 6│  «muted»buscar: jfksfskg1Gk
+── 50 {"key":"up"}
+── 51 {"key":"k"}
+ 6│  «muted»buscar: jfksfskg1Gkk
+── 52 {"key":"backspace"}
+ 6│  «muted»buscar: jfksfskg1Gk
+── 53 {"resize":[100,22]}
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»sesiones  «faint»proyecto-de-nombre-largo · feat/una-rama-que-no-cabe-en-pantallas-estrech…
+── 54 {"key":"j"}
+ 6│  «muted»buscar: jfksfskg1Gkj
+── 55 {"key":"k"}
+ 6│  «muted»buscar: jfksfskg1Gkjk
+── 56 {"key":"down"}
+── 57 {"key":"g"}
+ 6│  «muted»buscar: jfksfskg1Gkjkg
+── 58 {"text":"Cla"}
+ 6│  «muted»buscar: jfksfskg1GkjkgCla
+── 59 {"key":"j"}
+ 6│  «muted»buscar: jfksfskg1GkjkgClaj
+── 60 {"key":"e"}
+ 6│  «muted»buscar: jfksfskg1GkjkgClaje

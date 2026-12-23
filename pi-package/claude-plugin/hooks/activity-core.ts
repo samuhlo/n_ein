@@ -2,15 +2,11 @@
 // [CORE] MODO DE ACTIVIDAD
 // Qué hace el agente, dicho por la herramienta que usa: coding, testing,
 // orchestrating… Lo comparten el spinner de Claude, el mensaje de trabajo de
-// Pi y la cabecera del TODO en los dos.
+// Pi, la línea de trabajo de nein tui y la cabecera del TODO.
 //
 // POR QUÉ EN INGLÉS -> se pidieron estos nombres tal cual; el resto de la
 // interfaz sigue en castellano. Un modo equivocado solo se ve, nunca decide
 // nada, así que lo que no se reconoce dice `working` en vez de adivinar.
-//
-// La tabla está repetida en go/internal/tui/activity.go, porque Pi no entrega su
-// mensaje de trabajo por RPC. Los casos de tests/fixtures/activity-cases.json
-// prueban las dos: un cambio aquí se lleva también allí.
 // =============================================================================
 
 import { record, str } from "./receipt-core.ts";
