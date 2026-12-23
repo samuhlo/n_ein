@@ -154,6 +154,8 @@ send("segunda");
 await seen("TUI_DONE sin herramienta.");
 await idle("segunda conversación");
 assert.notEqual((await engine.stats()).session, first);
+// Con el carril midiendo todavía la conversación anterior, la lista dice cuál está abierta de verdad.
+s.rail = { ...s.rail, stats: { ...s.rail.stats, session: first } };
 send("/sesiones");
 await seen("SESIONES");
 assert.match(screen(), /segunda · abierta/);

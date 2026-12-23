@@ -99,10 +99,12 @@ const dateLabel = (date: Date): string => `${two(date.getDate())}/${two(date.get
 
 export function openSessions(s: Session): void {
   s.run(async () => {
-    const items = (await s.options.sessions()).map((saved): Pick => {
+    // El carril puede ir por detrás tras cambiar de conversación; solo vale si Pi ya no contesta.
+    const [list, stats] = await Promise.all([s.options.sessions(), s.engine.stats().catch(() => s.rail.stats)]);
+    const items = list.map((saved): Pick => {
       const label = dateLabel(saved.when);
       // La abierta lo dice, y elegirla no hace nada.
-      if (saved.id && saved.id === s.rail.stats.session) return { label, note: `${saved.last} · ${s.w.sessionOpen}`.trim(), choose() {} };
+      if (saved.id && saved.id === stats.session) return { label, note: `${saved.last} · ${s.w.sessionOpen}`.trim(), choose() {} };
       return { label, note: saved.last, choose: (to) => switchTo(to, saved.path) };
     });
     s.picker = { title: s.w.sessionsTitle, heading: s.w.sessionsHeading, empty: s.w.noSessions, items, query: "", cursor: 0 };
