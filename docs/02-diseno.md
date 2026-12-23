@@ -367,13 +367,13 @@ Cambio respecto a Ein: los paquetes del runtime aislado se instalan con **versi�
 ### Frontera entre lenguajes
 
 ```text
-Go  (fuera del agente)   launcher + instalador + TUI del revisor
-TS  (Bun y Pi)           interfaz de sesión (`nein tui`), extensiones de Pi; motor y almacén del revisor
+Go  (fuera del agente)   launcher + instalador
+TS  (Bun y Pi)           interfaz de sesión (`nein tui`) y revisor (`nein previewer`), extensiones de Pi
 archivos neutros         brand.json · documento de trabajo · resumen de relevo · runtimes.toml · configuración
-JSON por proceso         `n-ein-previewer status` para el Panel · `serve --stdio` para la TUI
+JSON por proceso         `n-ein-previewer status` para el Panel
 ```
 
-Los dos lados se comunican por archivos y, cuando Go necesita una respuesta de TS, por JSON de un proceso hijo. Así Go y TS pintan los mismos colores desde `brand.json` y el launcher lee los mismos documentos que el agente. La TUI del revisor no lee SQLite: TS le prepara la vista (orden, marcas, etiquetas) y guarda las decisiones; `tests/fixtures/previewer-view.json` fija ese contrato para los dos lados.
+Los dos lados se comunican por archivos y, cuando Go necesita una respuesta de TS, por JSON de un proceso hijo. Así Go y TS pintan los mismos colores desde `brand.json` y el launcher lee los mismos documentos que el agente.
 
 Por qué Go, con datos medidos el 29 de septiembre de 2026:
 
@@ -385,6 +385,8 @@ Por qué Go, con datos medidos el 29 de septiembre de 2026:
 Coste asumido: dos lenguajes. Samu trabaja a diario en TS/Vue; cuando aparezca algo propio de Go, la voz docente lo explica la primera vez.
 
 La interfaz de sesión vive en `session/src`, corre con Bun sin compilar y lleva Pi dentro por su SDK. `bin/n-ein-dev` la abre con `N_EIN_SESSION_APP=nein` nada más empezar y sigue preparando Pi; al acabar le deja los argumentos y el entorno que le daría a Pi (`boot.ts`), así que la pantalla no espera. Lo que prepara Pi no hereda la terminal: un `bun` auxiliar la devolvería a modo normal al salir. El estado (`session.ts`) y la pintura son funciones puras que no tocan ni Pi ni la terminal: el motor llega por `engine.ts` (Pi en `pi-engine.ts`, la demo o el de las pruebas) y la terminal por `display.ts`. Solo `pi.ts` y `kit.ts` importan Pi, incluidas las piezas que el paquete no exporta, y `scripts/typecheck-agents.ts` los comprueba contra la versión fijada. Cada pantalla se compara celda a celda con las guardadas ([pruebas](04-pruebas.md#interfaz-de-sesión)). Un `/handoff` lo entrega `bin/n-ein-dev` a Claude en la misma terminal cuando la interfaz ya ha salido, y `doctor --runtime` abre Pi con `--check`, igual que la interfaz pero sin terminal.
+
+La TUI del revisor vive en `previewer/src/tui` y usa la terminal, los colores y el texto de `session/src`. `bin/n-ein-previewer open` la abre y el launcher solo le pasa la orden. El estado (`review.ts`) y la pintura (`page.ts`, `screen.ts`) no tocan ni el almacén ni la terminal; `data.ts` lee y guarda en SQLite en el mismo proceso, y `herdr.ts`, `origin.ts` y `apply.ts` son lo que sale a Herdr y a la sesión de origen ([pruebas](04-pruebas.md#revisor)).
 
 Desde el 23 de diciembre el destino es un solo lenguaje, TypeScript con Bun, [por fases](01-decisiones.md#de-go-a-typescript-por-fases-23-de-diciembre). Esta frontera sigue describiendo lo que hay en Go hasta que cada fase lo sustituya. Medidas y prototipo en la [investigación](investigacion/2026-12-21-bun-compile-y-tui-en-typescript.md).
 

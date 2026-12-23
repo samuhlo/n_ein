@@ -2,13 +2,15 @@
 // [CHECK] LO QUE LLEGA DE LA TERMINAL
 // Las secuencias de una terminal clásica, con xterm modificado y con el
 // protocolo de Kitty acaban en la misma tecla; el ratón, el foco y el pegado
-// llegan a su sitio, y las respuestas de la terminal no se escriben.
+// llegan a su sitio, y las respuestas de la terminal no se escriben. El texto
+// ajeno que se pinta tampoco puede mandar en ella.
 // =============================================================================
 import { strict as assert } from "node:assert";
 import { FakeTerminal } from "./screen.ts";
 
 const { Display, keyOf } = await import("../../session/src/display.ts");
 const { kit } = await import("../../session/src/kit.ts");
+const { clean } = await import("../../session/src/text.ts");
 
 const cases: [string, string, string?][] = [
   ["a", "a", "a"], ["G", "G", "G"], [" ", "space", " "], ["ñ", "ñ", "ñ"], ["日", "日", "日"], ["?", "?", "?"],
@@ -51,4 +53,8 @@ display.copy("día");
 assert.equal(terminal.written, `\x1b]52;c;${Buffer.from("día").toString("base64")}\x07`);
 await display.stop();
 assert.match(terminal.written, /\x1b\[\?1002l.*\x1b\]111\x07.*\x1b\[\?1049l$/s, "devuelve ratón, colores y pantalla");
-console.log("sesión: teclas, ratón, foco, pegado y escritura en la terminal");
+for (const [text, want] of [
+  ["texto normal\ncon salto", "texto normal\ncon salto"], ["borra\x1b[2J pantalla", "borra pantalla"], ["\x1b[38;2;154;154;154mrama \x1b[39m", "rama "],
+  ["portapapeles\x1b]52;c;aGk=\x07", "portapapeles"], ["tab\tulado y retorno\r", "tab    ulado y retorno"], ["bidi \u202eoculto\u2069", "bidi oculto"],
+] as const) assert.equal(clean(text), want, JSON.stringify(text));
+console.log("sesión: teclas, ratón, foco, pegado y escritura en la terminal, y texto ajeno limpio");

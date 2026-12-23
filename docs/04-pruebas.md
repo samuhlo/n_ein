@@ -111,6 +111,10 @@ Los tres tarballs contienen la evidencia previa preservada. Sus hashes se verifi
 
 `tests/session/screens.ts` ejecuta guiones de teclas, eventos y tamaños y compara cada pantalla con las guardadas en `tests/session/screens/`: letra, color, fondo y negrita de cada celda, cursor, título y lo que se pide a Pi. Las primeras salieron el 23 de diciembre iguales a las de la interfaz en Go (3.017 guiones y 271.095 pantallas sin una diferencia, con los aleatorios). Un cambio visual querido se guarda con `--update` y se revisa en el diff. También mide el movimiento: 40 celdas por fotograma como mucho. `turn.ts` hace turnos enteros con Pi real dentro del proceso y un proveedor de prueba, `launcher.ts` la abre desde `bin/n-ein-dev` en una pseudo-terminal, `keys.ts` cubre lo que llega de la terminal y `demo.ts`, la demo.
 
+## Revisor
+
+`tests/reviewer/screens.ts` compara las pantallas de la TUI y su salida de una vez con las guardadas en `tests/reviewer/screens/`, con los mismos medios que la interfaz de sesión; las primeras salieron iguales a las de Go. `reach.ts` cubre lo que toca fuera: Herdr, el registro de quién pidió la revisión, la entrega por el socket de `nein tui` y sus negativas, el editor y la revisión en segundo plano. `open.ts` la abre en una pseudo-terminal contra un almacén real, también desde el paquete instalado.
+
 ## Experiencia del encargo
 
 Los scripts `actions`, `jobs`, `workspace`, `work-evidence`, `work-web`, `design` y `context-panel` cubren las superficies incorporadas el 30 de octubre. La paleta también se prueba con Claude 2.1.302 y la sesión nativa de Pi. El smoke instalado compila y sirve la vista local fuera del checkout. Aceptación visual real: carga ESM, retirada del token, elemento señalado, comentario guardado y dirección elegida. No equivale a aceptación visual de aplicaciones futuras.

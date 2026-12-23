@@ -182,6 +182,8 @@ Detalle en [diseño](02-diseno.md#documento-de-trabajo).
 
 ### p_reviewer en la terminal (3 de diciembre)
 
+Desde el 23 de diciembre la TUI está en TypeScript, en el mismo proceso que el almacén ([decisión](#de-go-a-typescript-por-fases-23-de-diciembre)): de aquí siguen vigentes el producto y su comportamiento, no el lenguaje ni el canal `serve --stdio`.
+
 Samu trabaja casi siempre por SSH en el Mac mini, dentro de Herdr, y la web del revisor le resultaba incómoda: escuchaba en 127.0.0.1 con un puerto aleatorio y solo aceptaba ese nombre, así que por SSH pedía un túnel que caducaba con cada arranque. Pidió el revisor en Go, con la estética y las teclas del launcher, abierto en una pestaña de Herdr, y mejor comunicación con n_ein. Tras el plan respondió «1 1 Si 2 recomendacion 3 recomendacion. Hazlo». Decisiones:
 
 - **Go pinta, TS sigue siendo dueño de los datos.** La TUI (`go/internal/reviewer`) habla por JSON en líneas con `n-ein-previewer serve --stdio`; TS conserva el almacén, su esquema, la composición de la vista, el motor y el traspaso. Descartados: que Go leyera SQLite (dependencia nueva y reglas duplicadas) y reutilizar la API HTTP (mantenía el puerto y el token).
@@ -352,6 +354,7 @@ Samu pidió valorar de nuevo pasar todo a TypeScript y usar `bun compile`: es su
 - **`nein tui` en TypeScript es un port, no otra interfaz.** Samu pidió que quedara «totalmente igual que esta ahora con Go», así que pinta lo mismo celda a celda y no usa los componentes de Pi. Lo que sí deja de estar duplicado son las reglas: documento de trabajo, recibos, actividad y modelos salen de los núcleos que ya compartían Pi y Claude.
 - **El carril sigue al agente a otro worktree** (solo en la nueva). Samu abrió la sesión en una carpeta mientras el trabajo iba en otro worktree y el carril decía «sin documento de trabajo». Se sigue por lo que edita y por dónde ejecuta; leer fuera no cuenta, porque se lee de muchos sitios.
 - **La interfaz en Go se retiró el mismo 23 de diciembre**, sin esperar a los encargos reales: Samu prefirió probarla al sacar versión («Me fio de ti, ya probare todo cuando saquemos version»). Salió tras comparar 271.095 pantallas sin una diferencia, y las de los guiones quedaron guardadas como referencia. Con ella se fueron el motor por RPC, su sesión grabada, la escritura de `models.json` desde Go y `N_EIN_HANDOFF_OUT`. Volver atrás es instalar la versión anterior.
+- **El revisor, igual** (23 de diciembre): un port de la TUI de Go, comparado con ella pantalla a pantalla antes de retirarla. Lee el almacén en su propio proceso, así que `serve --stdio` desaparece, y `bin/n-ein-previewer open` la abre sin depender de un launcher compilado: era la única pieza de TypeScript que llamaba a un binario de Go para enseñarse.
 
 ## Recomendaciones de diseño, revisables
 
