@@ -3,8 +3,7 @@
 // Un documento por encargo en docs/work/: cabecera, pedidos, decisiones, tareas
 // y el registro al final. Este módulo lo lee (también el formato anterior de
 // WORK.md), dice en qué estado está cada tarea y elige el documento activo.
-// Lo comparten Pi, Claude y el banner; el launcher en Go repite la elección y
-// la regla de tarea actual contra los fixtures de tests/fixtures/.
+// Lo comparten Pi, Claude, el banner, el launcher y la interfaz de sesión.
 //
 // POR QUÉ -> el plugin de Claude corre sin Node: aquí no se lee ningún archivo;
 // entra texto y salen datos.

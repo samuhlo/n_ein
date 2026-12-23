@@ -48,7 +48,7 @@ La aceptación reserva comprobaciones de comportamiento y de alcance: parser int
 
 1. **Deterministas rápidas:** lógica, parsing limitado, permisos/configuración, identidad de evidencia, cancelación y persistencia. Ejecutadas regularmente y en CI donde proceda.
 2. **Integración real del runtime:** carga de extensión, payload aceptado por la versión instalada, eventos y terminación. Puede usar un proveedor controlado para probar transporte; eso no acredita calidad de modelos. Se repite al subir la versión de Pi, porque su API de extensiones cambia con frecuencia (0.87 rompió varios eventos).
-3. **Artefacto instalado:** desde paquete limpio, fuera del source tree y sin resolver dependencias accidentalmente desde el workspace. Incluye los binarios Go del launcher y el instalador.
+3. **Artefacto instalado:** desde paquete limpio, fuera del source tree y sin resolver dependencias accidentalmente desde el workspace. Incluye el instalador y el launcher compilado.
 4. **Evaluaciones con modelos reales:** tareas representativas, resultados reservados y costes completos. Manuales o programadas con límites configurados; no en cada cambio documental.
 5. **Uso supervisado:** proyectos reales, registrando rescates y defectos posteriores. Complementa el corpus, no permite declarar éxito sin comprobar.
 
@@ -114,6 +114,10 @@ Los tres tarballs contienen la evidencia previa preservada. Sus hashes se verifi
 ## Revisor
 
 `tests/reviewer/screens.ts` compara las pantallas de la TUI y su salida de una vez con las guardadas en `tests/reviewer/screens/`, con los mismos medios que la interfaz de sesión; las primeras salieron iguales a las de Go. `reach.ts` cubre lo que toca fuera: Herdr, el registro de quién pidió la revisión, la entrega por el socket de `nein tui` y sus negativas, el editor y la revisión en segundo plano. `open.ts` la abre en una pseudo-terminal contra un almacén real, también desde el paquete instalado.
+
+## Launcher
+
+`tests/launcher/screens.ts` compara la portada y las vistas con las guardadas en `tests/launcher/screens/`; las primeras salieron iguales a las de Go. `state.ts` lee siete proyectos de mentira (en marcha, instalado, con ajustes rotos…) y compara cada fila y su fuente, y prueba el aviso de versión contra un GitHub local. `open.ts` lo abre en una pseudo-terminal y elige cada cosa; el smoke lo repite instalado, con el programa compilado y con su código. `worker.ts` y `agents-*.ts` cubren los trabajadores y el bloqueo del árbol con procesos reales.
 
 ## Experiencia del encargo
 

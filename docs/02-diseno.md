@@ -103,7 +103,7 @@ El 7 de octubre Samu autorizó probar la mejora de coordinación y contexto. El 
 
 Se reparte cuando hay unidades independientes sustanciales o una investigación que cargaría demasiado contexto del principal. Cada escritor prepara su propio cambio y recibe los hallazgos ya conocidos. El coordinador comprueba contratos y aceptación, reutiliza evidencia vigente y serializa comandos que regeneran recursos compartidos. Los resultados se entregan en cuanto termina un frente, incluso en print. La comunicación pasa por resultados y `steer`/`resume` del mismo equipo, dirigida a hallazgos, contratos y bloqueos relevantes; no hay conversación automática entre todos los agentes.
 
-La extensión TypeScript habla el RPC público de Pi. El host Go mantiene el bloqueo del árbol; cada bash supervisado conserva su propio pipe de vida y el descriptor heredado. Se distingue `agent_end`, quietud definitiva y salida del proceso. Cerrar o perder al padre detiene los procesos controlados. No es un sandbox ni una garantía sobre escritores externos o procesos que escapen deliberadamente de ese control.
+La extensión TypeScript habla el RPC público de Pi. El launcher (`--worker-host`) mantiene el bloqueo del árbol; cada bash supervisado conserva su propio pipe de vida y el descriptor heredado. Se distingue `agent_end`, quietud definitiva y salida del proceso. Cerrar o perder al padre detiene los procesos controlados. No es un sandbox ni una garantía sobre escritores externos o procesos que escapen deliberadamente de ese control.
 
 La UI se actualiza con eventos locales. En TUI/RPC el principal recibe los resultados mientras puede continuar su trabajo; en print también puede avanzar y la frontera final espera y entrega los resultados antes de salir. El menú permite consultar y detener; la conversación usa el mismo mecanismo. Los resultados compactos apuntan al registro completo. La salida del trabajador deja una entrega lista para revisar; solo el coordinador integra y comprueba el conjunto antes de completar el documento.
 
@@ -215,7 +215,7 @@ Uno por encargo, solo cuando el trabajo no se puede retomar con la petición y `
 
 - **Orden fijo, lo estable arriba:** cabecera (`Estado`, `Rama`, `Autorización`, `Objetivo`, `Siguiente`), `## Pedidos` con las palabras del usuario y su sonda, `## Decisiones` vigentes, `## Tareas` en una línea cada una con la comprobación que la cerró, y `## Registro` al final con la petición literal, las correcciones fechadas y solo lo que los commits no dicen.
 - **Estados:** `— espera: <qué>` para lo que depende de alguien fuera de la lista y `— descartada: <motivo>` para lo que el plan abandonó; ninguno es la tarea actual, y lo descartado no cuenta.
-- **Elección del activo** (`work-core.ts`, repetida en Go contra `tests/fixtures/work-repo/`): el abierto cuya `Rama` es la actual, leída de `.git/HEAD` sin lanzar Git; si no, el `WORK.md` de la raíz de proyectos anteriores; si no, el único abierto que no espera. `N_EIN_WORK_DOC` manda sobre todo.
+- **Elección del activo** (`work-core.ts`, probada contra `tests/fixtures/work-repo/`): el abierto cuya `Rama` es la actual, leída de `.git/HEAD` sin lanzar Git; si no, el `WORK.md` de la raíz de proyectos anteriores; si no, el único abierto que no espera. `N_EIN_WORK_DOC` manda sobre todo.
 - **Leer menos:** el agente retoma leyendo hasta el registro; `nein_work status` y `n-ein-work status` dan esa parte con lo hecho reducido a su nombre y las comprobaciones en recuentos. En Pi, en cada commit entre tareas solo queda la última lectura del documento. El relevo lleva las tres últimas entradas del registro. Por encima de 25 KB el TODO pide compactar.
 - **Quién más lo lee:** p_reviewer toma como especificación el documento de `docs/work/` que cambian los commits revisados, también si ya está cerrado; el relevo de Claude a Pi y la vista Estado del launcher usan la misma elección.
 
@@ -336,7 +336,7 @@ El índice `.codegraph/` es el mismo que usa un codegraph global instalado apart
 
 ## Launcher e instalador
 
-Se conservan como producto. Se portan sus **comportamientos** (como casos de aceptación) y se reescribe el código en Go.
+Se conservan como producto. Se portan sus **comportamientos** (como casos de aceptación) y se reescribe el código.
 
 **Launcher.** Aplicación de terminal con las cinco vistas de Ein ([CLI de Ein](archive/ein-workspace/docs-site/src/content/docs/04-reference/cli.md)), alimentadas por lo nuevo:
 
@@ -350,7 +350,7 @@ Se conservan como producto. Se portan sus **comportamientos** (como casos de ace
 
 Se mantienen atajos (`tab`, `j/k`, `g/G`, `f` o `/`, `enter`, `q`), `--once`, `--project` y `--no-intro`; sin terminal interactiva pinta una vez y sale. Cada fila de las vistas declara su fuente. La portada sustituye a Runtime porque lo primero que se viene a hacer es abrir un agente; antes quedaba en la quinta pestaña y la pantalla inicial no tenía nada seleccionable. `--view runtime` sigue abriendo la portada.
 
-**Instalador.** Binario separado del launcher, que sirve de vía de reparación cuando el launcher está roto. Verbos `install`, `update`, `doctor`, `restore`, `uninstall`, más `runtime` y `activate`; `setup` los encadena con la superficie del diseño (marca pequeña, `// 000  INSTALAR`, un paso por línea con su pala viva y `✓`), escribiendo solo hacia delante como el progreso de Ein. Se conservan estos comportamientos:
+**Instalador.** Binario separado del launcher, que no necesita Bun y sirve de vía de reparación cuando el launcher está roto. Verbos `install`, `update`, `doctor`, `restore`, `uninstall`, más `runtime` y `activate`; `setup` los encadena con la superficie del diseño (marca pequeña, `// 000  INSTALAR`, un paso por línea con su pala viva y `✓`), escribiendo solo hacia delante como el progreso de Ein. Se conservan estos comportamientos:
 
 - backup antes de tocar un árbol existente;
 - `--dry-run` enseña el plan sin mutar nada;
@@ -367,28 +367,30 @@ Cambio respecto a Ein: los paquetes del runtime aislado se instalan con **versi�
 ### Frontera entre lenguajes
 
 ```text
-Go  (fuera del agente)   launcher + instalador
-TS  (Bun y Pi)           interfaz de sesión (`nein tui`) y revisor (`nein previewer`), extensiones de Pi
+Go  (fuera del agente)   instalador
+TS  (Bun y Pi)           launcher (`nein`), sesión (`nein tui`), revisor (`nein previewer`), extensiones de Pi
 archivos neutros         brand.json · documento de trabajo · resumen de relevo · runtimes.toml · configuración
 JSON por proceso         `n-ein-previewer status` para el Panel
 ```
 
-Los dos lados se comunican por archivos y, cuando Go necesita una respuesta de TS, por JSON de un proceso hijo. Así Go y TS pintan los mismos colores desde `brand.json` y el launcher lee los mismos documentos que el agente.
+El instalador comparte con el resto archivos (`brand.json`, `runtime.json`, el manifiesto) y pregunta a los demás por sus órdenes (`doctor` llama a `n-ein --once`, a `n-ein-previewer check` y a `n-ein-dev`).
 
-Por qué Go, con datos medidos el 29 de septiembre de 2026:
+Por qué el instalador está en Go, con datos medidos el 29 de septiembre de 2026, cuando también lo estaba el launcher:
 
 - El binario de Ein (Bun compilado + OpenTUI) ocupa 73 MB (`ein`) y 95 MB (`ein-install`), unos 120 MB en Linux; el de gentle-ai (Go + Bubble Tea), 16 MB.
 - En arranque en caliente la diferencia es de décimas (0,05–0,18 s frente a ~0,00–0,04 s). La mejora que se percibe viene sobre todo del diseño y de lo maduro que es el ecosistema, no de la velocidad.
 - Bubble Tea, Lip Gloss, Bubbles, Huh y Harmonica son maduros y muy documentados; OpenTUI va por la 0.5 y su API todavía cambia.
 - Un solo binario pequeño, compilación cruzada trivial y distribución sencilla encajan con un instalador transaccional.
 
-Coste asumido: dos lenguajes. Samu trabaja a diario en TS/Vue; cuando aparezca algo propio de Go, la voz docente lo explica la primera vez.
+Coste asumido mientras dure: dos lenguajes. Samu trabaja a diario en TS/Vue; cuando aparezca algo propio de Go, la voz docente lo explica la primera vez.
+
+El launcher vive en `launcher/src`. Lo que se ve sale de `state.ts` (proyecto, paquete y canal) y `update.ts` (versiones publicadas); `launcher.ts` es el estado de la pantalla y `screen.ts`, su pintura, sin terminal ni red. `terminal.ts` es propia y no la de Pi: el launcher tiene que abrir aunque Pi falte, porque es desde donde se vuelve atrás. Lo que se elige sustituye al proceso (`execve`), así que la terminal, las señales y el código de salida son los de lo que se abrió. `worker.ts` ejecuta los trabajadores del equipo con el árbol bloqueado por un descriptor que heredan sus hijos. Viaja compilado con `bun compile --no-compile-runtime`: el programa solo lo abre el Bun que lo compiló, así que `scripts/compile-launcher.sh` usa el que fija `runtime.json`, el nombre del fichero lleva esa versión y `bin/n-ein` corre el código, que va en el paquete, con cualquier otro.
 
 La interfaz de sesión vive en `session/src`, corre con Bun sin compilar y lleva Pi dentro por su SDK. `bin/n-ein-dev` la abre con `N_EIN_SESSION_APP=nein` nada más empezar y sigue preparando Pi; al acabar le deja los argumentos y el entorno que le daría a Pi (`boot.ts`), así que la pantalla no espera. Lo que prepara Pi no hereda la terminal: un `bun` auxiliar la devolvería a modo normal al salir. El estado (`session.ts`) y la pintura son funciones puras que no tocan ni Pi ni la terminal: el motor llega por `engine.ts` (Pi en `pi-engine.ts`, la demo o el de las pruebas) y la terminal por `display.ts`. Solo `pi.ts` y `kit.ts` importan Pi, incluidas las piezas que el paquete no exporta, y `scripts/typecheck-agents.ts` los comprueba contra la versión fijada. Cada pantalla se compara celda a celda con las guardadas ([pruebas](04-pruebas.md#interfaz-de-sesión)). Un `/handoff` lo entrega `bin/n-ein-dev` a Claude en la misma terminal cuando la interfaz ya ha salido, y `doctor --runtime` abre Pi con `--check`, igual que la interfaz pero sin terminal.
 
 La TUI del revisor vive en `previewer/src/tui` y usa la terminal, los colores y el texto de `session/src`. `bin/n-ein-previewer open` la abre y el launcher solo le pasa la orden. El estado (`review.ts`) y la pintura (`page.ts`, `screen.ts`) no tocan ni el almacén ni la terminal; `data.ts` lee y guarda en SQLite en el mismo proceso, y `herdr.ts`, `origin.ts` y `apply.ts` son lo que sale a Herdr y a la sesión de origen ([pruebas](04-pruebas.md#revisor)).
 
-Desde el 23 de diciembre el destino es un solo lenguaje, TypeScript con Bun, [por fases](01-decisiones.md#de-go-a-typescript-por-fases-23-de-diciembre). Esta frontera sigue describiendo lo que hay en Go hasta que cada fase lo sustituya. Medidas y prototipo en la [investigación](investigacion/2026-12-21-bun-compile-y-tui-en-typescript.md).
+Desde el 23 de diciembre el destino es un solo lenguaje, TypeScript con Bun, [por fases](01-decisiones.md#de-go-a-typescript-por-fases-23-de-diciembre). En Go solo queda el instalador. Medidas y prototipo en la [investigación](investigacion/2026-12-21-bun-compile-y-tui-en-typescript.md).
 
 ## Reutilización técnica
 

@@ -5,7 +5,6 @@
 // efectiva, la única que leen el enrutador, el revisor y el launcher; `profiles`
 // guarda juegos con nombre y `profile` dice cuál está activo. Al guardar, el
 // activo recibe lo que haya en `agents`: editar la tabla edita el perfil.
-// Go escribe el mismo fichero con las mismas reglas (go/internal/models).
 // =============================================================================
 
 import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";

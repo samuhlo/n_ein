@@ -22,7 +22,7 @@ const solHigh = { model: "openai-codex/gpt-6.2-sol", thinking: "high" };
 const written = (): unknown => JSON.parse(readFileSync(modelsFile, "utf8"));
 
 try {
-  // El mismo fichero lo leen los tests de Go (go/internal/models).
+  // El formato que guardan los canales instalados.
   process.env.N_EIN_MODELS_FILE = shared;
   const read = loadModels(root);
   assert.equal(read.profile, "todo claude");
@@ -47,7 +47,7 @@ try {
   saveModelChoice(root, "principal", fable);
   saveProfileAs(root, "todo claude");
   saveModelChoice(root, "riesgo", fableHigh);
-  assert.deepEqual(written(), JSON.parse(readFileSync(shared, "utf8")), "Pi escribe lo que Go lee");
+  assert.deepEqual(written(), JSON.parse(readFileSync(shared, "utf8")), "se escribe lo que se lee");
   assert.equal(statSync(modelsFile).mode & 0o777, 0o600, "solo lo lee su dueño");
 
   // Activar cambia la tabla efectiva y no toca el otro perfil.
@@ -200,7 +200,7 @@ try {
   assert.ok(renders[3]!.includes("perfil sin nombre") && !renders[3]!.includes("•"), renders[3]);
   assert.deepEqual(notices, ["Sin cambios."]);
 
-  console.log("models-profiles: guardar, activar, renombrar y borrar perfiles con el formato que comparte Go, y desde el panel");
+  console.log("models-profiles: guardar, activar, renombrar y borrar perfiles con el formato guardado, y desde el panel");
 } finally {
   for (const [key, env] of [["N_EIN_MODELS_FILE", previous.file], ["N_EIN_CHANNEL", previous.channel]] as const) {
     if (env === undefined) delete process.env[key]; else process.env[key] = env;

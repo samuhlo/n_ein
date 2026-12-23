@@ -33,7 +33,8 @@ const row = (label: string, value: string, source: string, action = ""): Row => 
 /** Lo que escribe un programa, o nada si no está, falla o tarda. */
 async function output(cwd: string, bin: string, ...args: string[]): Promise<string> {
   try {
-    const child = Bun.spawn([bin, ...args], { cwd, stdin: "ignore", stdout: "pipe", stderr: "ignore", timeout: COMMAND_MS, killSignal: "SIGKILL" });
+    // Sin decírselo, Bun busca y ejecuta con el entorno con el que arrancó, sin las dependencias gestionadas.
+    const child = Bun.spawn([bin, ...args], { cwd, env: process.env, stdin: "ignore", stdout: "pipe", stderr: "ignore", timeout: COMMAND_MS, killSignal: "SIGKILL" });
     const text = await new Response(child.stdout).text();
     return (await child.exited) === 0 ? text.trim() : "";
   } catch { return ""; }

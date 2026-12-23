@@ -10,7 +10,7 @@ const root = resolve(import.meta.dir, "..");
 const mono = painter(false);
 const final = panelLarge(mono, INTRO_SECONDS);
 assert.equal(final.length, LARGE_HEIGHT);
-// El contrato con go/internal/brand: los dos Panel asentados son idénticos.
+// El Panel asentado, tal como se diseñó.
 assert.equal(final.join("\n") + "\n", readFileSync(resolve(root, "tests/fixtures/panel-final.txt"), "utf8"));
 assert.equal(panelLarge(mono, 0).join(""), "", "en t=0 no hay palas");
 assert.notEqual(panelLarge(mono, 1).join("\n"), final.join("\n"), "a mitad de apertura las palas aún giran");
@@ -61,4 +61,4 @@ assert.equal(transformers.length, 1);
 assert.deepEqual(transformers[0]!.options, { messageTypes: ["assistant"] });
 assert.equal(transformers[0]!.run("Hecho.\n\n// 001 Qué cambia\n\nTexto.", { messageType: "assistant", isStreaming: false }), "Hecho.\n\n## // 001 Qué cambia\n\nTexto.");
 
-console.log("brand: el Panel de Pi coincide con el de Go; títulos de sección reconocidos");
+console.log("brand: el Panel asentado es el diseñado; títulos de sección reconocidos");

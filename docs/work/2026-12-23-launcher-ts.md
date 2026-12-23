@@ -3,7 +3,7 @@
 Estado: activo · Rama: feat/launcher-ts · Tests: ./scripts/check.sh (bun + go test)
 Autorización: implementación del launcher en TypeScript y retirada del de Go, con commits en ramas de trabajo y sin esperar a que Samu lo pruebe (23 de diciembre). El instalador se queda en Go. Push, PR, merge, versión e instalación personal quedan fuera.
 Objetivo: `nein` abre la misma portada, vistas y órdenes, escritas en TypeScript sobre las reglas que ya comparten Pi y Claude.
-Siguiente: T5.
+Siguiente: ciclo completo de instalación con un candidato local y cerrar.
 
 ## Pedidos
 
@@ -30,8 +30,9 @@ Siguiente: T5.
 - [x] T2 · Portada y vistas — la misma orden: 6.020 guiones y 329.507 pantallas sin una celda distinta; `tests/launcher/screens.ts`
 - [x] T3 · Órdenes, trabajadores y bloqueo del árbol — `tests/launcher/open.ts` (pseudo-terminal), `tests/launcher/worker.ts` y `tests/agents-*.ts` sobre `bin/n-ein`
 - [x] T4 · Entrada y paquete — `scripts/smoke-package.sh`: el paquete instalado abre el programa compilado y, con otro Bun, su código; tests del instalador (empaquetar y `doctor`)
-- [ ] T5 · Retirar el de Go — pantallas guardadas y documentación al día. Blocked by: T4.
+- [x] T5 · Retirar el de Go — `./scripts/check.sh` completo; en Linux arm64 (contenedor Ubuntu 24.04), pantallas, datos, trabajadores, órdenes y el programa compilado; 31 guiones en `tests/launcher/screens/` y 7 proyectos en `tests/launcher/data/`
 
 ## Registro
 
+- 23 de diciembre, T5: en Linux, la lectura de datos encontró un Claude que no debía: `Bun.spawn` busca con el PATH con el que arrancó, no con el actual, y se saltaba las dependencias gestionadas. En macOS lo tapaba el Claude del sistema.
 - 23 de diciembre, petición: «Después, el launcher en TypeScript, con el mismo método.»

@@ -35,5 +35,5 @@ export function claudeBinary(version: string): { bin: string; source: string } {
   const own = managed("claude", version, "claude");
   if (own && existsSync(own)) return { bin: own, source: "runtime Claude de n_ein" };
   const system = Bun.which("claude", { PATH: process.env.PATH });
-  return system ? { bin: system, source: "claude del sistema" } : { bin: "claude", source: "claude --version" };
+  return system ? { bin: system, source: "claude del sistema" } : { bin: "", source: "claude --version" };
 }

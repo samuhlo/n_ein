@@ -1,9 +1,9 @@
 // =============================================================================
 // [UI] MARCA EN PI
-// La misma marca 004 Panel que launcher e instalador: palas que giran hasta
+// La marca 004 Panel, la misma del instalador: palas que giran hasta
 // asentarse en n_ein, con el `_` como único amarillo. La geometría vive en
-// claude-plugin/hooks/brand-core.ts, compartida con Claude; port de go/internal/brand;
-// tests/fixtures/panel-final.txt obliga a que los dos dibujen lo mismo.
+// claude-plugin/hooks/brand-core.ts, compartida con Claude, y la usan también
+// el launcher, la sesión y el revisor. tests/fixtures/panel-final.txt la fija.
 // Módulo puro: sin Pi ni pi-tui, para probarlo con Bun.
 // =============================================================================
 

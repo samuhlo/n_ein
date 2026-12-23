@@ -1,6 +1,6 @@
 // =============================================================================
 // [DATA] VISTA DE UNA SESIÓN
-// Lo que la TUI pinta, preparado aquí para que Go no repita reglas: hallazgos
+// Lo que la TUI pinta, preparado aquí para que no repita reglas: hallazgos
 // ordenados y numerados, el diff partido en el orden del recorrido, dónde cae
 // cada cita, las marcas que aún piden atención y las etiquetas de sonda y de
 // consumo. Todo sale de una única lectura de SQLite.

@@ -12,7 +12,7 @@ import { git, place, places } from "./places.ts";
 const bin = join(process.env.N_EIN_PRODUCT_ROOT || join(import.meta.dir, "../.."), "bin/n-ein");
 for (const name of Object.keys(process.env)) if (/^(N_EIN|HERDR)_/.test(name)) delete process.env[name];
 // Lo que se abre apunta quién es, dónde está y qué recibió; los de verdad tienen sus propias pruebas.
-const said = (name: string): string => `#!/bin/sh\n{ echo "${name} $*"; echo "$PWD"; [ -t 0 ] && echo terminal; echo "$N_EIN_SESSION_APP"; } > "$PRUEBA"\nexit "\${SALIDA:-0}"\n`;
+const said = (name: string): string => `#!/bin/sh\n{ echo "${name} $*"; echo "$PWD"; [ -t 0 ] && echo terminal; echo "$N_EIN_SESSION_APP"; } > "$PRUEBA"\n[ -z "$LEE" ] || { read -r linea; echo "leído $linea"; stty -a; }\nexit "\${SALIDA:-0}"\n`;
 const sample = places().find((one) => one.name === "un encargo en marcha")!;
 const site = place("para abrir", {
   root: {
@@ -56,15 +56,15 @@ assert.equal(spawnSync(bin, ["--root", site.root, "--runtime", "pi"], { env: { .
 
 // [FLOW] En una terminal: la apertura, moverse, y abrir lo elegido
 type Screen = { text(): string; raw(): string; press(...keys: string[]): Promise<void>; seen(text: string): Promise<void>; exited: Promise<number> };
-function open(...args: string[]): Screen {
+function open(args: string[], more: Record<string, string> = {}): Screen {
   let written = "";
   const decoder = new TextDecoder();
-  const child = Bun.spawn([bin, "--root", site.root, "--project", site.project, ...args], { env, terminal: { cols: 100, rows: 34, data: (_terminal, data) => { written += decoder.decode(data, { stream: true }); } } });
+  const child = Bun.spawn([bin, "--root", site.root, "--project", site.project, ...args], { env: { ...env, ...more }, terminal: { cols: 100, rows: 34, data: (_terminal, data) => { written += decoder.decode(data, { stream: true }); } } });
   const text = (): string => Bun.stripANSI(written);
   const seen = async (what: string): Promise<void> => { for (let tries = 0; !text().includes(what); tries++) { assert.ok(tries < 1_000, `no llegó: ${what}\n${text()}`); await Bun.sleep(10); } };
   return { text, raw: () => written, seen, exited: child.exited, press: async (...keys) => { for (const key of keys) { child.terminal?.write(key); await Bun.sleep(30); } } };
 }
-const first = open();
+const first = open([]);
 await first.seen("▀");
 assert.ok(!first.text().includes("Encargo y evidencia"), "la apertura empieza sin menú");
 await first.press("j");
@@ -76,7 +76,7 @@ assert.equal(await first.exited, 0);
 assert.match(first.raw(), /^\x1b\[\?1049h[\s\S]*\x1b\]11;#0B0B0B\x07[\s\S]*\x1b\]111\x07\x1b\[0m\x1b\[\?7h\x1b\[\?25h\x1b\[\?1049l$/, "la terminal queda como estaba");
 
 const pick = async (keys: string[], want: string, app = ""): Promise<void> => {
-  const shown = open("--no-intro");
+  const shown = open(["--no-intro"]);
   await shown.seen("Encargo y evidencia");
   await shown.press(...keys);
   assert.equal(await shown.exited, 0, shown.text());
@@ -90,14 +90,24 @@ await pick(["w"], "work open");
 await pick(["s", "t"], "dev --session 11111111-1111-4111-8111-111111111111", "nein");
 await pick(["s", "\r"], "dev --session 11111111-1111-4111-8111-111111111111");
 
+// [FLOW] Lo que se abre recibe la terminal como una consola normal: líneas enteras y con eco
+const handed = open(["--no-intro"], { LEE: "1" });
+await handed.seen("Encargo y evidencia");
+await handed.press("p");
+await Bun.sleep(300);
+await handed.press("hola\r");
+await handed.seen("leído hola");
+assert.equal(await handed.exited, 0);
+assert.match(handed.text(), /[ ;]icanon[\s\S]*[ ;]echo[ ;]/);
+
 // [FLOW] Sistema: el fallo de doctor se dice, y volver atrás exige un sí explícito
-const doctor = open("--view", "sistema");
+const doctor = open(["--view", "sistema"]);
 await doctor.seen("enter para volver");
 await doctor.press("f", "doctor", "\r", "\r");
 assert.equal(await doctor.exited, 1);
 assert.match(doctor.text(), /instala doctor --target .*--runtime\s+\[ERR\] :: LAUNCH_FAIL :: reason: doctor: exit status 3/);
 for (const answer of ["n", "s"]) {
-  const back = open("--view", "sistema");
+  const back = open(["--view", "sistema"]);
   await back.seen("enter para volver");
   await back.press("G", "\r");
   await back.seen("¿Seguir? [s/N]");

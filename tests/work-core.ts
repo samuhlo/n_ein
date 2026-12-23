@@ -145,7 +145,7 @@ try {
   rmSync(repo, { recursive: true, force: true });
 }
 
-// [FLOW] El repositorio de ejemplo común: el launcher en Go comprueba lo mismo contra expected.json.
+// [FLOW] El repositorio de ejemplo: cada rama ve su documento.
 type Expected = Record<string, { doc: string | null; current?: string; done?: number; total?: number; waiting?: string[] }>;
 const sample = mkdtempSync(join(tmpdir(), "n-ein-work-repo-"));
 try {

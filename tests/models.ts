@@ -28,7 +28,7 @@ try {
   assert.equal(defaults.overridden.length, 0);
   assert.equal(defaults.claudeEffort, null, "Sin ajuste, el esfuerzo de Claude lo decide Claude Code");
 
-  // El mismo fichero lo leen los tests de Go (go/internal/models): es el formato compartido.
+  // El formato que guardan los canales instalados: una versión nueva tiene que seguir leyéndolo.
   process.env.N_EIN_MODELS_FILE = join(root, "tests/fixtures/models-settings.json");
   const shared = loadModels(root);
   assert.deepEqual(

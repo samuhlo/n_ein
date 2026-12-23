@@ -14,7 +14,7 @@ La conversación actual del usuario prevalece sobre estos documentos. Las propue
 
 Ein legado vive en `/Users/samu/Documents/01_Proyectos/ein-agent`. Tiene cambios locales previos importantes. Presérvalo; no lo resetees, limpies ni uses como una copia limpia de main. Desarrolla n_ein en su propia carpeta y configura instalaciones de prueba aisladas.
 
-n_ein conserva de Ein su superficie de producto: launcher, instalador, estilo `// NNN`, voz docente, TODO y continuidad entre agentes. Launcher e instalador siguen en Go; la interfaz de sesión, el revisor y lo que corre dentro de Pi, en TypeScript; desde el 23 de diciembre todo pasa a TypeScript por fases, así que no se añaden funciones nuevas en Go. Detalle en `docs/01-decisiones.md`.
+n_ein conserva de Ein su superficie de producto: launcher, instalador, estilo `// NNN`, voz docente, TODO y continuidad entre agentes. El instalador sigue en Go; el launcher, la interfaz de sesión, el revisor y lo que corre dentro de Pi, en TypeScript; desde el 23 de diciembre todo pasa a TypeScript por fases, así que no se añaden funciones nuevas en Go. Detalle en `docs/01-decisiones.md`.
 
 También conserva el estilo personal de comentarios de código y logs de Samu, tanto en n_ein como al trabajar en sus proyectos. Antes de escribir o revisar esas superficies, consulta `docs/02-diseno.md`, sección «Comentarios de código y logs». Las skills originales archivadas son referencias; la adaptación a Go y a cada proyecto respeta el lenguaje, los canales de salida y el alcance del cambio.
 

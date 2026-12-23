@@ -1,6 +1,6 @@
 {"name":"proyecto-ñ","branch":"main","changes":"limpio","channel":"desconocido","version":"desconocido","runtimes":{"claude":"2.1.356","claudeBridge":"0.13.4","codegraph":"1.6.1"}}
 p Pi · ajustes de modelos inválidos → 
-c Claude Code ·  → claude
+c Claude Code · no disponible → 
 t n_ein-tui · ajustes de modelos inválidos → 
 r Revisor · revisar la rama → previewer:review
 s Elegir una sesión · sin sesiones → view:3
@@ -27,7 +27,7 @@ CONFIGURACIÓN · canal · desconocido [.n-ein-channel] →
 SESIONES · recientes · sin sesiones [sesiones] → 
 SISTEMA · paquete · desconocido [install.json] → 
 SISTEMA · Pi · 1.11.0 [N_EIN_PI_BIN] → 
-SISTEMA · Claude · 2.1.331 (Claude Code) [su Claude] → 
+SISTEMA · Claude · desconocido [su Claude] → 
 SISTEMA · CodeGraph · desconocido [runtime CodeGraph de n_ein] → 
 SISTEMA · puente · 0.13.4 [runtime.json] → 
 SISTEMA · doctor · sin instalación [n-ein-install] → 

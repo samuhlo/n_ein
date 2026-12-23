@@ -2,7 +2,7 @@
 // [UI] NÚCLEO DE LA MARCA 004 PANEL
 // Geometría de las palas que giran hasta asentarse en n_ein: qué celda lleva
 // qué medio bloque y en qué tono. Pi la pinta con ANSI y el plugin de Claude
-// con elementos de Ink; Go la dibuja por su lado y el fixture compara los tres.
+// con elementos de Ink; el instalador, en Go, dibuja la pequeña por su lado.
 //
 // POR QUÉ -> el plugin de Claude corre sin Node: este módulo no importa nada.
 // =============================================================================
@@ -31,7 +31,7 @@ const FONT: Record<string, string[]> = {
 const WORD = [..."n_ein"];
 const FLAP_POOL = [..."aostrunei_"];
 
-// Mismo hash que Go y que el diseño: el giro es pseudoaleatorio pero determinista.
+// Mismo hash que el diseño: el giro es pseudoaleatorio pero determinista.
 function hash(x: number, y: number, seed: number): number {
   let h = Math.imul(x | 0, 374761393) ^ Math.imul(y | 0, 668265263) ^ Math.imul(seed | 0, 982451653);
   h = Math.imul(h ^ (h >>> 13), 1274126177);
