@@ -1,6 +1,6 @@
 import { strict as assert } from "node:assert";
 import { spawnSync } from "node:child_process";
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve as resolvePath } from "node:path";
 import {
@@ -308,6 +308,15 @@ try {
       else process.env[name] = value;
     }
   }
+
+  // [CHECK] Una sola versión de Bun: la que se instala, la de CI y la de los tipos
+  const bunPin: string = JSON.parse(readFileSync(join(root, "runtime.json"), "utf8")).bun.version;
+  const workflows = join(root, ".github/workflows");
+  const inCi = readdirSync(workflows).flatMap((name) =>
+    [...readFileSync(join(workflows, name), "utf8").matchAll(/bun-version: (\S+)/g)].map((match) => `${name} ${match[1]}`));
+  assert.ok(inCi.length > 0, "los workflows fijan Bun");
+  assert.deepEqual(inCi.filter((entry) => !entry.endsWith(` ${bunPin}`)), [], "CI usa el Bun de runtime.json");
+  assert.match(readFileSync(join(root, "scripts/typecheck-agents.ts"), "utf8"), new RegExp(`"@types/bun@${bunPin.replaceAll(".", "\\.")}"`), "los tipos son los de ese Bun");
 
   console.log("runtimes: OK");
 } finally {

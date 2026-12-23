@@ -32,7 +32,7 @@ try {
       "--exact",
       "--dev",
       "typescript@5.9.3",
-      "@types/bun@1.3.14",
+      "@types/bun@1.5.0",
     ],
     { stdio: "pipe" },
   );

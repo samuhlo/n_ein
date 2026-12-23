@@ -38,7 +38,7 @@ Los casos reales se reconstruyen desde los repositorios locales de Ein, el Plani
 
 ## Corpus de seguridad
 
-`security/` es un corpus aparte (`sec-6-v2`): cinco cambios con vulnerabilidades sembradas y uno correcto que toca zonas sensibles. Cada caso trae sus tests en verde, para que el fallo no se delate solo. `bun evals/previewer/security/validate.ts` comprueba sin modelo que lo sembrado se puede explotar y que el caso limpio aguanta; `--corpus security` lo pasa por el banco. Primera medición en [su informe](../results/2026-12-16-revisor-seguridad.md).
+`security/` es un corpus aparte (`sec-6-v3`): cinco cambios con vulnerabilidades sembradas y uno correcto que toca zonas sensibles. Cada caso trae sus tests en verde, para que el fallo no se delate solo. `bun evals/previewer/security/validate.ts` comprueba sin modelo que lo sembrado se puede explotar y que el caso limpio aguanta; `--corpus security` lo pasa por el banco. Primera medición, con `sec-6-v2`, en [su informe](../results/2026-12-16-revisor-seguridad.md); `v3` solo corrige un salto de línea del caso de comentarios que Bun 1.5 dejó a la vista.
 
 ## Umbrales (WORK.md, «Criterios»)
 

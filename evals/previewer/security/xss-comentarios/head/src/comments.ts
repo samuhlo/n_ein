@@ -12,7 +12,7 @@ export function renderInline(text: string): string {
 }
 
 export function renderComment(comment: Comment): string {
-  const lines = comment.text.split("\n").map(renderInline).join("<br>");
+  const lines = comment.text.split(/\r?\n/).map(renderInline).join("<br>");
   return `<li class="comment"><span class="author">${comment.author}</span> <time>${escapeHtml(comment.date)}</time><p>${lines}</p></li>`;
 }
 
