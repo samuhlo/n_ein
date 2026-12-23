@@ -1,16 +1,18 @@
 // =============================================================================
 // [FLOW] ENTRADA DE LA INTERFAZ DE SESIÓN
-// La abre bin/n-ein-dev con los argumentos que le daría a Pi. Si Pi cae, la
-// interfaz lo cuenta y ofrece reabrir; si la que falla es ella, devuelve la
-// terminal antes de decirlo. La sesión ya está en disco en los dos casos.
+// La abre bin/n-ein-dev, que sigue preparando Pi mientras ya se ve. Si Pi no
+// llega o se cae, la interfaz lo cuenta y ofrece reabrir; si la que falla es
+// ella, devuelve la terminal antes de decirlo. La sesión está siempre en disco.
 // =============================================================================
 import { resolve } from "node:path";
 import { loadLang } from "../../pi-package/lang.ts";
-import { App, type AppOptions } from "./app.ts";
+import { abandonPreparation, prepared } from "./boot.ts";
 import { DEMO_COPIED, DemoEngine } from "./demo.ts";
-import { openHost, OpenError } from "./host.ts";
-import { PiEngine } from "./pi-engine.ts";
+import { LateEngine } from "./late-engine.ts";
+import type { PiEngine } from "./pi-engine.ts";
 import { listenReviews, REVIEW_SOCKET } from "./review.ts";
+import { agent, modules } from "./runtime.ts";
+import type { App, AppOptions } from "./app.ts";
 import { savedSessions, Stored } from "./stored.ts";
 import { wordsFor } from "./words.ts";
 
@@ -32,7 +34,7 @@ const lang = chatLang();
 const common: Pick<AppOptions, "project" | "channel" | "lang" | "stored"> = { project, channel, lang, stored: new Stored(packageRoot, channel) };
 
 async function demo(): Promise<void> {
-  const app = new App(new DemoEngine(), { ...common, packageRoot: "", resumed: false, sessions: async () => [] });
+  const app = new Interface(new DemoEngine(), { ...common, packageRoot: "", resumed: false, sessions: async () => [] });
   app.start();
   await app.closed;
   // Lo que usan copiar y avisar: se envía para que se vea si la terminal lo deja pasar.
@@ -47,11 +49,8 @@ function continuing(argv: string[]): string[] {
 }
 
 async function session(argv: string[]): Promise<void> {
-  let app: App | undefined, engine: PiEngine | undefined, failed = false;
+  let app: App | undefined, engine: PiEngine | undefined, args: string[] = argv, failed = false;
   const reviews = listenReviews(() => app?.session);
-  // BLINDAJE -> Siempre se fija, aunque vacío: un socket heredado sería el de otra terminal.
-  process.env[REVIEW_SOCKET] = reviews.path;
-  const open = async (args: string[]): Promise<PiEngine> => (engine = await PiEngine.start(await openHost(args, project)));
   const crash = (error: unknown): void => {
     // Pi vive aquí dentro: un fallo suyo, o de una extensión, se enseña y deja reabrir la sesión guardada.
     if (app && engine && !failed && app.session.gone === undefined && !app.session.closing) return engine.fail(error);
@@ -64,24 +63,33 @@ async function session(argv: string[]): Promise<void> {
   // SIGHUP llega al cerrar la terminal o la conexión SSH: se guarda igual que al salir a mano.
   for (const signal of ["SIGTERM", "SIGHUP"] as const) process.on(signal, () => { if (app) app.session.quit(); else process.exit(143); });
 
-  const sessionDir = process.env.PI_CODING_AGENT_SESSION_DIR ?? "";
-  app = new App(await open(argv), {
+  const open = async (): Promise<PiEngine> => {
+    // El agente de Pi tarda en cargar: se trae cuando la pantalla ya se ve.
+    const [{ openHost }, { PiEngine }] = await Promise.all([import("./host.ts"), import("./pi-engine.ts")]);
+    return (engine = await PiEngine.start(await openHost(args, project)));
+  };
+  const first = async (): Promise<PiEngine> => {
+    args = await prepared(argv);
+    // BLINDAJE -> Siempre se fija, aunque vacío: un socket heredado sería el de otra terminal.
+    process.env[REVIEW_SOCKET] = reviews.path;
+    return open();
+  };
+  app = new Interface(new LateEngine(first()), {
     ...common, packageRoot, resumed: argv.includes("--continue") || argv.includes("--session"),
-    sessions: () => savedSessions(sessionDir, project), reopen: () => open(continuing(argv)),
+    sessions: () => savedSessions(process.env.PI_CODING_AGENT_SESSION_DIR ?? "", project),
+    reopen: () => { args = continuing(args); return open(); },
   });
   app.start();
   await app.closed;
+  abandonPreparation();
   reviews.close();
 }
 
 if (!process.stdin.isTTY || !process.stdout.isTTY || process.env.TERM === "dumb") {
   fail("TTY_MISSING", "la interfaz de sesión necesita una terminal | fix: bin/n-ein-dev --print", 64);
 }
+if (!agent) fail("PI_MODULES_MISSING", `${modules} | fix: n-ein-install runtime --source ${packageRoot}`, 69);
+const { App: Interface } = await import("./app.ts");
 const argv = process.argv.slice(2);
-try {
-  await (argv.includes("--demo") ? demo() : session(argv));
-  process.exit(0);
-} catch (error) {
-  if (error instanceof OpenError) fail("SESSION_OPEN", error.message, 69);
-  throw error;
-}
+await (argv.includes("--demo") ? demo() : session(argv));
+process.exit(0);

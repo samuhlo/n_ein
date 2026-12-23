@@ -5,7 +5,7 @@
 // =============================================================================
 import { strict as assert } from "node:assert";
 import { spawnSync } from "node:child_process";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createServer } from "node:net";
 import { join } from "node:path";
 import { piBinary } from "../pi-runtime.ts";
@@ -14,13 +14,16 @@ import { bench, KEY, root, until } from "./screen.ts";
 // El smoke del paquete repite esto sobre la copia instalada, sin checkout alrededor.
 const product = process.env.N_EIN_PRODUCT_ROOT || root;
 const { area, project, home } = bench("launcher");
-writeFileSync(join(area, "codegraph"), '#!/bin/sh\nprintf "{}\\n"\n', { mode: 0o755 });
+writeFileSync(join(area, "codegraph"), `#!/bin/sh
+if [ -t 0 ] || [ -t 1 ] || [ -t 2 ]; then echo "$@" >> "${join(area, "con-terminal")}"; fi
+printf "{}\\n"
+`, { mode: 0o755 });
 writeFileSync(join(area, "extensions"), `${join(root, "tests/fixtures/tui-provider.ts")}\n`);
 writeFileSync(join(area, "models.json"), JSON.stringify({ schema: 1, agents: { principal: { model: "tui-test/model", thinking: "off" } } }));
 mkdirSync(join(area, "tmp"));
 const env = {
   ...process.env, TERM: "xterm-256color", N_EIN_HOME: join(area, "nein"), N_EIN_PI_BIN: piBinary, N_EIN_AGENT_DIR: home,
-  N_EIN_CODEGRAPH_BIN: join(area, "codegraph"), N_EIN_PI_EXTENSIONS_FILE: join(area, "extensions"), N_EIN_MODELS_FILE: join(area, "models.json"),
+  N_EIN_CODEGRAPH_BIN: join(area, "codegraph"), N_EIN_CODEGRAPH_ALLOW_TEMP: "1", N_EIN_PI_EXTENSIONS_FILE: join(area, "extensions"), N_EIN_MODELS_FILE: join(area, "models.json"),
   N_EIN_LANG_FILE: join(area, "lang.json"), N_EIN_SYSTEM_TMPDIR: join(area, "tmp"), N_EIN_PI_MODULES: "",
 };
 
@@ -47,6 +50,8 @@ await until("el aviso de salida", () => session.text().includes("ctrl+c otra vez
 session.type(KEY.ctrlC);
 assert.equal(await session.exited, 0, session.text().slice(-800));
 assert.match(session.text(), /Para volver/, "el lanzador sigue imprimiendo cómo volver");
+// BLINDAJE -> Un bun auxiliar que herede la terminal le devuelve al salir el modo que encontró, a media sesión.
+assert.ok(!existsSync(join(area, "con-terminal")), "lo que prepara Pi no tiene la terminal de la interfaz");
 const inherited = readFileSync(join(project, "entorno.txt"), "utf8");
 assert.ok(!inherited.includes("N_EIN_SESSION_APP="), "lo que lance la sesión no hereda la elección de interfaz");
 assert.match(inherited, new RegExp(`^PI_CODING_AGENT_DIR=${home}$`, "m"), "el hogar es el del lanzador");
@@ -92,8 +97,23 @@ assert.equal(told.at(-1)?.method, "pane.release_agent");
 
 // [FLOW] Lo que no puede abrir lo dice y no deja la terminal tomada
 const missing = open([launcher, "--session", "no-existe"], { N_EIN_SESSION_APP: "ts" });
-assert.equal(await missing.exited, 69);
-assert.match(missing.text(), /SESSION_OPEN .*no-existe/);
+await until("por qué no abre", () => missing.text().includes("no hay ninguna sesión «no-existe»"), missing.text);
+missing.type("q");
+assert.equal(await missing.exited, 0);
+const unprepared = open([launcher], { N_EIN_SESSION_APP: "ts", N_EIN_AGENT_DIR: join(process.env.HOME ?? "", ".pi/agent") });
+await until("lo que dijo el lanzador", () => unprepared.text().includes("HOME_INVALID"), unprepared.text);
+unprepared.type("q");
+assert.equal(await unprepared.exited, 64, "el fallo del lanzador es el de la orden");
+// [FLOW] Salir mientras se crea el índice no espera a que termine, ni lo deja en marcha
+writeFileSync(join(area, "codegraph-lento"), "#!/bin/sh\nsleep 47\n", { mode: 0o755 });
+const hurried = open([launcher], { N_EIN_SESSION_APP: "ts", N_EIN_CODEGRAPH_BIN: join(area, "codegraph-lento"), N_EIN_CODEGRAPH_ALLOW_TEMP: "1" });
+await until("la interfaz antes que Pi", () => hurried.text().includes("enter envía"), hurried.text);
+await until("el índice en marcha", () => spawnSync("pgrep", ["-f", "sleep 47"]).status === 0, hurried.text);
+const left = Date.now();
+hurried.type(KEY.ctrlD);
+await hurried.exited;
+assert.ok(Date.now() - left < 3_000, "salir no espera al índice");
+assert.equal(spawnSync("pgrep", ["-f", "sleep 47"]).status, 1, "el índice a medias no sigue vivo");
 const piped = spawnSync(launcher, [], { cwd: project, env: { ...env, N_EIN_SESSION_APP: "ts" }, encoding: "utf8", input: "" });
 assert.equal(piped.status, 64, piped.stderr);
 const unknown = spawnSync(launcher, [], { cwd: project, env: { ...env, N_EIN_SESSION_APP: "otra" }, encoding: "utf8", input: "" });

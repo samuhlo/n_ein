@@ -5,8 +5,8 @@
 // los protocolos de teclado son los de Pi, probados en muchas terminales.
 // =============================================================================
 import type { Terminal } from "@earendil-works/pi-tui";
+import { kit } from "./kit.ts";
 import { C } from "./paint.ts";
-import { tui as kit } from "./pi.ts";
 import type { Screen } from "./screen.ts";
 import type { Key } from "./session.ts";
 import { clean } from "./text.ts";

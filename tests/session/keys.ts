@@ -8,7 +8,7 @@ import { strict as assert } from "node:assert";
 import { FakeTerminal } from "./screen.ts";
 
 const { Display, keyOf } = await import("../../session/src/display.ts");
-const { tui } = await import("../../session/src/pi.ts");
+const { kit } = await import("../../session/src/kit.ts");
 
 const cases: [string, string, string?][] = [
   ["a", "a", "a"], ["G", "G", "G"], [" ", "space", " "], ["ñ", "ñ", "ñ"], ["日", "日", "日"], ["?", "?", "?"],
@@ -19,12 +19,12 @@ const cases: [string, string, string?][] = [
 ];
 for (const [data, name, text = ""] of cases) assert.deepEqual(keyOf(data), { name, text }, JSON.stringify(data));
 
-tui.setKittyProtocolActive(true);
+kit.setKittyProtocolActive(true);
 for (const [data, name, text = ""] of [
   ["\x1b[27u", "esc"], ["\x1b[13;2u", "shift+enter"], ["\x1b[106;5u", "ctrl+j"], ["\x1b[107;3u", "alt+k"], ["\x1b[103:71;2u", "G", "G"], ["\x1b[99;5u", "ctrl+c"], ["\x1b[9u", "tab"], ["\x1b[127u", "backspace"], ["\x1b[241u", "ñ", "ñ"],
 ] as [string, string, string?][]) assert.deepEqual(keyOf(data), { name, text }, `kitty ${JSON.stringify(data)}`);
 assert.equal(keyOf("\x1b[97;1:3u"), undefined, "soltar una tecla no es pulsarla");
-tui.setKittyProtocolActive(false);
+kit.setKittyProtocolActive(false);
 
 const heard: unknown[] = [];
 const terminal = new FakeTerminal();

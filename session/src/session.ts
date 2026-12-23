@@ -201,6 +201,8 @@ export class Session {
   private replaying = false;
   private armed = 0;
   private surveying = false;
+  /** El proyecto ya se midió alguna vez. */
+  private known = false;
   private stale = false;
   private readonly tasks = new Set<Promise<void>>();
   /** Quien pinta; se llama tras cada cambio. */
@@ -277,7 +279,12 @@ export class Session {
       const engine = this.engine;
       try {
         const visited = this.visited.splice(0);
-        const [found, stats] = await Promise.all([this.options.survey(this.workplace, visited), engine.stats().catch(() => NO_STATS)]);
+        const measured = engine.stats().catch(() => NO_STATS);
+        const found = await this.options.survey(this.workplace, visited);
+        // Al abrir, el proyecto se enseña sin esperar a que Pi arranque.
+        if (!this.known && engine === this.engine) { this.rail = { ...found, stats: this.rail.stats }; this.changed(); }
+        this.known = true;
+        const stats = await measured;
         // Tras reabrir, lo que midió el motor anterior ya no cuenta.
         if (engine !== this.engine) return;
         this.workplace = found.root || this.options.project;

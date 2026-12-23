@@ -346,7 +346,9 @@ Samu pidió valorar de nuevo pasar todo a TypeScript y usar `bun compile`: es su
 - **El launcher se compilará con `--no-compile-runtime`**, sobre el Bun que n_ein ya fija.
 - **El instalador va el último**, cuando el compilador deje de ser experimental: es donde un fallo hace más daño.
 - **La versión en Go no se retira hasta que la nueva la iguale** y haya hecho encargos reales. Mientras tanto no recibe funciones nuevas, solo arreglos.
-- **Precio aceptado:** más acoplamiento a Pi (piezas que exporta sin documentar) y un solo proceso, así que un fallo del motor cierra también la interfaz. La sesión guardada se puede retomar. Lo que se importa de Pi pasa por un único módulo, comprobado con tipos contra la versión fijada.
+- **Precio aceptado:** más acoplamiento a Pi (piezas que exporta sin documentar) y un solo proceso, así que un fallo del motor cierra también la interfaz. La sesión guardada se puede retomar. Lo que se importa de Pi pasa por dos módulos pequeños, comprobados con tipos contra la versión fijada.
+- **`nein tui` en TypeScript es un port, no otra interfaz.** Samu pidió que quedara «totalmente igual que esta ahora con Go», así que pinta lo mismo celda a celda y no usa los componentes de Pi. Lo que sí deja de estar duplicado son las reglas: documento de trabajo, recibos, actividad y modelos salen de los núcleos que ya compartían Pi y Claude.
+- **El carril sigue al agente a otro worktree** (solo en la nueva). Samu abrió la sesión en una carpeta mientras el trabajo iba en otro worktree y el carril decía «sin documento de trabajo». Se sigue por lo que edita y por dónde ejecuta; leer fuera no cuenta, porque se lee de muchos sitios.
 
 ## Recomendaciones de diseño, revisables
 

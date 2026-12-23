@@ -29,6 +29,33 @@ if ! command -v bun >/dev/null 2>&1; then
   printf '[ERR] :: BUN_MISSING :: required: runtime.json\n' >&2
   exit 69
 fi
+# [FLOW] LA INTERFAZ, PRIMERO
+# La de TypeScript se ve en cuanto arranca y espera aquí abajo a que Pi esté preparado: lo que sigue
+# es más de medio segundo, y mucho más si hay que crear el índice de un proyecto nuevo.
+app_pid=""
+boot_dir=""
+temporary=()
+finish() {
+  local status=$?
+  # Sin haberle entregado Pi, la interfaz enseña lo último que se dijo aquí y espera a quien la mira.
+  if [[ -n "$app_pid" ]]; then
+    printf '%s\n' "$status" > "$boot_dir/failed"
+    wait "$app_pid" || true
+  fi
+  rm -rf -- ${boot_dir:+"$boot_dir"} ${temporary[@]+"${temporary[@]}"}
+}
+trap finish EXIT
+if [[ "$session_app" == ts ]]; then
+  # La demo no usa Pi: no hay nada que preparar.
+  if [[ "${1:-}" == "--demo" ]]; then exec bun "$repo_dir/session/src/main.ts" "$@"; fi
+  boot_dir="$(mktemp -d "${TMPDIR:-/tmp}/n-ein-boot.XXXXXX")"
+  exec 3<&0 4>&1 5>&2
+  N_EIN_BOOT="$boot_dir" bun "$repo_dir/session/src/main.ts" "$@" <&3 &
+  app_pid=$!
+  # BLINDAJE -> La terminal ya es suya, también para lo que se lance desde aquí: un bun auxiliar que la
+  # herede le devuelve al salir el modo que encontró. Lo que se diga se guarda.
+  exec < /dev/null > "$boot_dir/log" 2>&1
+fi
 runtime_values="$(bun "$repo_dir/pi-package/models.ts" "$repo_dir" "$channel")" || exit 64
 IFS=$'\t' read -r expected_pi_version main_model main_thinking _claude_effort <<< "$runtime_values"
 lang_directive="$(bun "$repo_dir/pi-package/lang.ts" "$repo_dir" "$channel")" || exit 64
@@ -57,17 +84,6 @@ pi_version="$("$pi_bin" --version)"
 if [[ "$pi_version" != "$expected_pi_version" ]]; then
   printf '[ERR] :: PI_VERSION :: expected: %s | actual: %s\n' "$expected_pi_version" "$pi_version" >&2
   exit 69
-fi
-
-session_cmd=("$pi_bin")
-if [[ "$session_app" == ts ]]; then
-  # La interfaz lleva Pi dentro: usa los paquetes del mismo Pi que se acaba de comprobar.
-  export N_EIN_PI_MODULES="${N_EIN_PI_MODULES:-$(cd "$(dirname "$(command -v "$pi_bin")")/../global/node_modules" 2>/dev/null && pwd -P || true)}"
-  if [[ ! -d "$N_EIN_PI_MODULES/@earendil-works/pi-coding-agent" ]]; then
-    printf '[ERR] :: PI_MODULES_MISSING :: binary: %s | fix: n-ein-install runtime --source %s\n' "$pi_bin" "$repo_dir" >&2
-    exit 69
-  fi
-  session_cmd=(bun "$repo_dir/session/src/main.ts")
 fi
 
 # BLINDAJE -> El índice se prepara una vez por sesión, antes de que el agente lo consulte.
@@ -160,7 +176,7 @@ fi
 export PI_CODING_AGENT_SESSION_DIR="$agent_dir/sessions"
 handoff_signal="$(mktemp "${TMPDIR:-/tmp}/n-ein-handoff.XXXXXX")"
 resume_record="$(mktemp "${TMPDIR:-/tmp}/n-ein-resume.XXXXXX")"
-trap 'rm -f "$handoff_signal" "$resume_record"' EXIT
+temporary+=("$handoff_signal" "$resume_record")
 export N_EIN_HANDOFF_SIGNAL="$handoff_signal"
 # La extensión resume.ts deja aquí la sesión vigente; solo la escribe el Pi hijo de este proceso.
 export N_EIN_RESUME_FILE="$resume_record" N_EIN_RESUME_OWNER="$$"
@@ -190,22 +206,38 @@ export N_EIN_SYSTEM_TMPDIR="$system_tmp" TMPDIR="$session_tmp"
 scratch_directive="Scratch directory for this session: $session_tmp (also \$TMPDIR). Put temporary files, throwaway scripts and test output there instead of the project or /tmp. It stays after the session for review."
 
 # BLINDAJE -> Desde fuera del proyecto solo entran los recursos explícitos del paquete y de la lista.
-if "${session_cmd[@]}" \
-  --no-extensions --no-skills --no-prompt-templates --no-themes \
-  -e "$repo_dir/pi-package" \
-  ${bridge_args[@]+"${bridge_args[@]}"} \
-  ${user_extension_args[@]+"${user_extension_args[@]}"} \
-  --append-system-prompt "$repo_dir/pi-package/persona.md" \
-  ${flow_args[@]+"${flow_args[@]}"} \
-  --append-system-prompt "$lang_directive" \
-  --append-system-prompt "$memory_directive" \
-  --append-system-prompt "$scratch_directive" \
-  --use-theme ein \
-  --model "$main_model" --thinking "$main_thinking" \
-  "$@"; then
-  pi_exit=0
+pi_args=(
+  --no-extensions --no-skills --no-prompt-templates --no-themes
+  -e "$repo_dir/pi-package"
+  ${bridge_args[@]+"${bridge_args[@]}"}
+  ${user_extension_args[@]+"${user_extension_args[@]}"}
+  --append-system-prompt "$repo_dir/pi-package/persona.md"
+  ${flow_args[@]+"${flow_args[@]}"}
+  --append-system-prompt "$lang_directive"
+  --append-system-prompt "$memory_directive"
+  --append-system-prompt "$scratch_directive"
+  --use-theme ein
+  --model "$main_model" --thinking "$main_thinking"
+  "$@"
+)
+pi_exit=0
+if [[ "$session_app" == ts ]]; then
+  # Le entrega los argumentos y el entorno que recibiría Pi, y la espera. Si se cerró entretanto, no hay a quién.
+  printf '%s\0' "${pi_args[@]}" > "$boot_dir/args"
+  while IFS= read -r name; do printf '%s=%s\0' "$name" "${!name}"; done < <(compgen -e) > "$boot_dir/env"
+  : > "$boot_dir/ready"
+  session_pid="$app_pid"
+  app_pid=""
+  exec <&3 >&4 2>&5
+  trap 'kill -TERM "$session_pid" 2>/dev/null || true' TERM HUP
+  # Una señal corta la espera, no la sesión: se vuelve a esperar hasta que haya guardado y salido.
+  while true; do
+    if wait "$session_pid"; then pi_exit=0; else pi_exit=$?; fi
+    kill -0 "$session_pid" 2>/dev/null || break
+  done
+  trap - TERM HUP
 else
-  pi_exit=$?
+  "$pi_bin" "${pi_args[@]}" || pi_exit=$?
 fi
 # Pi no arranca si una extensión no carga, y su pista (`pi -ne`) no sirve dentro de n_ein.
 if [[ "$pi_exit" -ne 0 && ${#user_extension_args[@]} -gt 0 ]]; then
