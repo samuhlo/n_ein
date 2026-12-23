@@ -49,7 +49,7 @@ session.type(KEY.ctrlC);
 await until("el aviso de salida", () => session.text().includes("ctrl+c otra vez para salir"), session.text);
 session.type(KEY.ctrlC);
 assert.equal(await session.exited, 0, session.text().slice(-800));
-assert.match(session.text(), /Para volver/, "el lanzador sigue imprimiendo cómo volver");
+assert.doesNotMatch(session.text(), /Para volver/, "la pista de Pi no es de esta interfaz: el launcher la reabre");
 // BLINDAJE -> Un bun auxiliar que herede la terminal le devuelve al salir el modo que encontró, a media sesión.
 assert.ok(!existsSync(join(area, "con-terminal")), "lo que prepara Pi no tiene la terminal de la interfaz");
 const inherited = readFileSync(join(project, "entorno.txt"), "utf8");

@@ -21,9 +21,9 @@ const UNTRACKED_BYTES = 1 << 20;
 const NEW_FILE_LINES = 2_000;
 const FILES = 20_000;
 
-/** Git sobre una carpeta; un fallo es una salida vacía: sin repositorio no hay nada que enseñar. */
+/** Git sobre una carpeta, con los nombres tal como son; un fallo es una salida vacía: sin repositorio no hay nada que enseñar. */
 export async function git(root: string, ...args: string[]): Promise<string> {
-  const child = Bun.spawn(["git", "-C", root, ...args], { stdout: "pipe", stderr: "ignore", stdin: "ignore" });
+  const child = Bun.spawn(["git", "-C", root, "-c", "core.quotePath=false", ...args], { stdout: "pipe", stderr: "ignore", stdin: "ignore" });
   const out = await new Response(child.stdout).text();
   await child.exited;
   return out.replace(/\n+$/, "");

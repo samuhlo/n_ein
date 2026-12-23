@@ -272,7 +272,7 @@ interactive_run() {
   done
   return 0
 }
-if [[ -t 1 && -s "$resume_record" ]] && interactive_run "$@"; then
+if [[ "$session_app" == pi && -t 1 && -s "$resume_record" ]] && interactive_run "$@"; then
   bun "$repo_dir/pi-package/resume.ts" pi "$resume_record" "$PWD" "$repo_dir/bin/n-ein-dev" || true
 fi
 exit "$pi_exit"

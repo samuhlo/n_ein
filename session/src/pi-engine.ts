@@ -150,7 +150,8 @@ export class PiEngine implements Engine {
     return new Promise((resolve) => {
       // Sin nadie que elija, la respuesta es la segura: nada.
       const withdraw = (): void => { this.answer(id, undefined); this.tell({ type: "withdrawn", id }); };
-      const timer = options.timeout ? setTimeout(withdraw, options.timeout) : undefined;
+      // El plazo lo cuenta y lo dice la interfaz; aquí solo se deja de esperar.
+      const timer = options.timeout ? setTimeout(() => this.answer(id, undefined), options.timeout) : undefined;
       options.signal?.addEventListener("abort", withdraw, { once: true });
       this.questions.set(id, (answer) => {
         clearTimeout(timer);

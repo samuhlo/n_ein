@@ -219,12 +219,8 @@ export class Session {
   get now(): number { return this.options.now(); }
   get working(): boolean { return this.phase !== "idle"; }
 
-  /** Pregunta al motor lo que hace falta para empezar. */
+  /** Escucha al motor y le pregunta lo que hace falta para empezar. */
   start(): void {
-    this.attach();
-  }
-
-  private attach(): void {
     const engine = this.engine;
     engine.listen((event) => { if (engine === this.engine) this.receive(event); });
     this.loadCommands();
@@ -829,7 +825,7 @@ export class Session {
         this.exited = false;
         this.surveying = false;
         this.reset();
-        this.attach();
+        this.start();
       } catch (error) {
         this.gone = clean(error instanceof Error ? error.message : String(error));
       } finally {

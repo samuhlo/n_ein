@@ -101,7 +101,6 @@ export async function openHost(argv: string[], cwd: string = process.cwd()): Pro
       ...settingsNotices(settingsManager),
       ...extensions.errors.map(({ path, error }) => ({ type: "error" as const, message: `No carga la extensión ${path}: ${short(error)}` })),
     ];
-    if (guarded && !trusted) diagnostics.push({ type: "warning", message: "Este proyecto trae ajustes de Pi sin confirmar y no se cargan. Ábrelo una vez en Pi para decidir si te fías." });
     const chosen = args.model
       ? pi.resolveCliModel({ cliProvider: args.provider, cliModel: args.model, cliThinking: args.thinking, modelRuntime: services.modelRuntime })
       : undefined;
