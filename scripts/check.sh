@@ -74,6 +74,8 @@ bun run tests/bridge-handover-pi.ts
 bun run tests/context.ts
 bun run tests/context-panel.ts
 bun run tests/bench.ts
+bun run tests/session/keys.ts
+bun run tests/session/demo.ts
 bun run tests/session/turn.ts
 bun run tests/session/launcher.ts
 bun run tests/previewer-usage.ts
@@ -94,6 +96,8 @@ bun evals/previewer/security/validate.ts
   cd go
   GOTOOLCHAIN=local "$go_bin" test -count=1 ./...
   GOTOOLCHAIN=local "$go_bin" vet ./...
+  # Mientras convivan, las dos interfaces de sesión pintan lo mismo.
+  PATH="$(dirname "$go_bin"):$PATH" bun ../tests/session/parity.ts 60
   mkdir -p ../dist
   GOTOOLCHAIN=local "$go_bin" build -o ../dist/n-ein ./cmd/n-ein
   GOTOOLCHAIN=local "$go_bin" build -o ../dist/n-ein-install ./cmd/n-ein-install

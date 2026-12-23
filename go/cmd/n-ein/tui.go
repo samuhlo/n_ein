@@ -48,7 +48,7 @@ func tuiApp(args []string) (bool, []string) {
 
 func launchTUI(packageRoot, project string, args []string) error {
 	ts, args := tuiApp(args)
-	demo := !ts && len(args) == 1 && args[0] == "--demo"
+	demo := len(args) == 1 && args[0] == "--demo"
 	var session []string
 	if !demo {
 		chosen, err := tuiSession(args)
@@ -65,6 +65,9 @@ func launchTUI(packageRoot, project string, args []string) error {
 		launcher := filepath.Join(packageRoot, "bin", "n-ein-dev")
 		if err := os.Chdir(project); err != nil {
 			return err
+		}
+		if demo {
+			session = args
 		}
 		return syscall.Exec(launcher, append([]string{launcher}, session...), append(os.Environ(), "N_EIN_SESSION_APP=ts"))
 	}

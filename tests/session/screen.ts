@@ -58,6 +58,7 @@ export class FakeTerminal implements Terminal {
   clearLine(): void {}
   clearFromCursor(): void {}
   clearScreen(): void {}
+  restoreOnExit(): void {}
   setTitle(title: string): void { this.title = title; }
   setProgress(): void {}
   setProgramStatus(): void {}
@@ -65,7 +66,7 @@ export class FakeTerminal implements Terminal {
   resize(columns: number, rows: number): void { this.columns = columns; this.rows = rows; this.resized(); }
 }
 
-export const KEY = { enter: "\r", esc: "\x1b", up: "\x1b[A", down: "\x1b[B", ctrlC: "\x03", ctrlD: "\x04", ctrlO: "\x0f", ctrlT: "\x14" } as const;
+export const KEY = { enter: "\r", tab: "\t", esc: "\x1b", up: "\x1b[A", down: "\x1b[B", ctrlC: "\x03", ctrlD: "\x04", ctrlO: "\x0f", ctrlT: "\x14" } as const;
 
 /** Espera a que la condición se cumpla; si no llega, falla enseñando la pantalla. */
 export async function until(what: string, condition: () => boolean, screen: () => string, limit = 15_000): Promise<void> {

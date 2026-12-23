@@ -6,6 +6,7 @@
 import { strict as assert } from "node:assert";
 import { spawnSync } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { createServer } from "node:net";
 import { join } from "node:path";
 import { piBinary } from "../pi-runtime.ts";
 import { bench, KEY, root, until } from "./screen.ts";
@@ -58,6 +59,37 @@ assert.equal(await again.exited, 0);
 const plain = spawnSync(launcher, ["--print", "hola"], { cwd: project, env, encoding: "utf8" });
 assert.match(plain.stdout, /TUI_DONE sin herramienta\./, plain.stderr);
 
+// [FLOW] El relevo cierra la sesión y Claude recibe esta misma terminal, con el resumen
+writeFileSync(join(area, "claude"), `#!/bin/sh
+[ "$1" = --version ] && { echo "2.1.356 (Claude Code)"; exit 0; }
+[ -t 0 ] && [ -t 1 ] && printf 'CLAUDE con terminal\\n'
+printf '%s\\n' "$@" > "${join(area, "relevo")}"
+`, { mode: 0o755 });
+const handoff = open([launcher], { N_EIN_SESSION_APP: "ts", N_EIN_CLAUDE_BIN: join(area, "claude"), N_EIN_CLAUDE_DIR: join(area, "claude-home") });
+await until("la interfaz abierta", () => handoff.text().includes("enter envía"), handoff.text);
+handoff.type("relevo: sigamos con Claude", KEY.enter);
+assert.equal(await handoff.exited, 0, handoff.text().slice(-1500));
+assert.match(handoff.text(), /CLAUDE con terminal/);
+assert.match(readFileSync(join(area, "relevo"), "utf8"), /relevo|handoff|resumen/i);
+
+// [FLOW] En Herdr el panel se anuncia como n_ein-tui, dice cuándo trabaja y se suelta al salir
+const told: { method: string; params: Record<string, unknown> }[] = [];
+const herdr = createServer((socket) => socket.setEncoding("utf8").on("data", (line: string) => {
+  const request = JSON.parse(line);
+  told.push(request);
+  socket.end(`${JSON.stringify({ id: request.id, result: { pane: { focused: true } } })}\n`);
+})).listen(join(area, "herdr"));
+const watched = open([launcher], { N_EIN_SESSION_APP: "ts", HERDR_ENV: "1", HERDR_SOCKET_PATH: join(area, "herdr"), HERDR_PANE_ID: "w1:p1" });
+await until("la interfaz abierta", () => watched.text().includes("enter envía"), watched.text);
+watched.type("hola", KEY.enter);
+await until("la respuesta", () => watched.text().includes("TUI_DONE sin herramienta."), watched.text);
+await until("el fin del turno en Herdr", () => told.filter(({ params }) => params.state === "idle").length > 1, () => JSON.stringify(told));
+watched.type(KEY.ctrlD);
+assert.equal(await watched.exited, 0);
+herdr.close();
+assert.ok(told.some(({ method, params }) => method === "pane.report_agent" && params.agent === "n_ein-tui" && params.state === "working"), JSON.stringify(told));
+assert.equal(told.at(-1)?.method, "pane.release_agent");
+
 // [FLOW] Lo que no puede abrir lo dice y no deja la terminal tomada
 const missing = open([launcher, "--session", "no-existe"], { N_EIN_SESSION_APP: "ts" });
 assert.equal(await missing.exited, 69);
@@ -67,5 +99,5 @@ assert.equal(piped.status, 64, piped.stderr);
 const unknown = spawnSync(launcher, [], { cwd: project, env: { ...env, N_EIN_SESSION_APP: "otra" }, encoding: "utf8", input: "" });
 assert.equal(unknown.status, 64, unknown.stderr);
 
-console.log("sesión TS: lanzador, entorno, continuar, Pi sin cambios y fallos de apertura");
+console.log("sesión TS: lanzador, entorno, continuar, relevo, Herdr, Pi sin cambios y fallos de apertura");
 process.exit(0);

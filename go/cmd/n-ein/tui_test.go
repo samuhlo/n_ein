@@ -54,9 +54,8 @@ func TestTUIChoosesTheTypeScriptApp(t *testing.T) {
 			t.Errorf("%q: %v %q", c.args, ts, rest)
 		}
 	}
-	// La demo es solo de la interfaz en Go.
-	if err := launchTUI(t.TempDir(), t.TempDir(), []string{"--ts", "--demo"}); err == nil || !strings.HasPrefix(err.Error(), "uso: nein tui") {
-		t.Fatalf("--ts --demo: %v", err)
+	if err := launchTUI(t.TempDir(), t.TempDir(), []string{"--ts", "--demo", "más"}); err == nil || !strings.HasPrefix(err.Error(), "uso: nein tui") {
+		t.Fatalf("--ts --demo más: %v", err)
 	}
 	if err := launchTUI(t.TempDir(), t.TempDir(), []string{"--ts"}); err == nil || !strings.Contains(err.Error(), "necesita una terminal") {
 		t.Fatalf("--ts sin terminal: %v", err)

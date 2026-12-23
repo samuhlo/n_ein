@@ -43,6 +43,7 @@ try {
       "@earendil-works/pi-tui",
     ].map((name) => [name, [join(modules, name, "dist/index.d.ts")]]),
   );
+  paths["@earendil-works/pi-ai/models"] = [join(modules, "@earendil-works/pi-ai/dist/models.d.ts")];
   paths.typebox = [join(root, "node_modules/typebox")];
   writeFileSync(
     join(area, "tsconfig.json"),

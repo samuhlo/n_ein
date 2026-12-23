@@ -77,7 +77,8 @@ export function modelsPath(packageRoot: string, requestedChannel?: string): stri
 
 function readSettings(path: string): Settings {
   if (!existsSync(path)) return { schema: 1, agents: {} };
-  const value: unknown = JSON.parse(readFileSync(path, "utf8"));
+  let value: unknown;
+  try { value = JSON.parse(readFileSync(path, "utf8")); } catch { /* sin objeto que leer, se rechaza abajo */ }
   if (!value || typeof value !== "object" || Array.isArray(value)) throw new Error(`models.json inválido: ${path}`);
   const settings = value as Settings;
   if (settings.schema !== 1 || !settings.agents || typeof settings.agents !== "object" || Array.isArray(settings.agents)) {
@@ -216,27 +217,32 @@ export function deleteProfile(packageRoot: string, name: string, requestedChanne
 }
 
 /**
- * Escribe de una vez lo que deja el panel: la tabla, el perfil activo y los perfiles.
- * Un uso a null vuelve al paquete; los usos que esta versión no conoce no se tocan.
+ * Escribe de una vez lo que deja un panel: la tabla, el perfil activo, los perfiles y el esfuerzo de
+ * Claude. Un uso o un esfuerzo a null vuelve al paquete; lo que no se nombra, y los usos que esta
+ * versión no conoce, no se tocan.
  */
 export function replaceModels(
   packageRoot: string,
-  next: { agents: Partial<Record<Slot, ModelChoice | null>>; profile: string | null; profiles: Profiles },
+  next: { agents: Partial<Record<Slot, ModelChoice | null>>; claude?: string | null } & ({ profile: string | null; profiles: Profiles } | { profile?: undefined; profiles?: undefined }),
   requestedChannel?: string,
 ): string {
   for (const [role, choice] of Object.entries(next.agents)) {
     if (choice && !validChoice(choice)) throw new Error(`modelo o esfuerzo inválido: ${role}`);
   }
-  for (const [name, profile] of Object.entries(next.profiles)) {
+  if (next.claude && !CLAUDE_EFFORT.includes(next.claude)) throw new Error(`esfuerzo de Claude inválido: ${next.claude}`);
+  for (const [name, profile] of Object.entries(next.profiles ?? {})) {
     if (!validProfileName(name)) throw badName(name);
     if (!Object.values(profile).every(validChoice)) throw new Error(`modelo o esfuerzo inválido en el perfil «${name}»`);
   }
-  if (next.profile !== null && !Object.hasOwn(next.profiles, next.profile)) throw new Error(`no hay ningún perfil «${next.profile}»`);
+  if (next.profiles && next.profile !== null && !Object.hasOwn(next.profiles, next.profile)) throw new Error(`no hay ningún perfil «${next.profile}»`);
   return updateSettings(packageRoot, requestedChannel, (settings) => {
     for (const [role, choice] of Object.entries(next.agents)) {
       if (choice) settings.agents[role] = choice;
       else delete settings.agents[role];
     }
+    if (next.claude) settings.claude = { effort: next.claude };
+    else if (next.claude === null) delete settings.claude;
+    if (!next.profiles) return;
     settings.profiles = Object.fromEntries(Object.entries(next.profiles).map(([name, profile]) => [name, { ...profile }]));
     if (next.profile === null) delete settings.profile;
     else settings.profile = next.profile;

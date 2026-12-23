@@ -131,7 +131,7 @@ fi
 # Solo la terminal propia deja la salida del relevo al launcher. Un cliente RPC sin
 # terminal (doctor, pruebas, trabajadores) no representa al panel que lo lanzó.
 unset N_EIN_SESSION_UI
-if [[ -n "$handoff_out" ]]; then
+if [[ -n "$handoff_out" || "$session_app" == ts ]]; then
   export N_EIN_SESSION_UI=rpc
 elif [[ -t 0 && -t 1 ]]; then
   export N_EIN_SESSION_UI=tui
