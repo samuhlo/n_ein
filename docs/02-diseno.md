@@ -384,6 +384,8 @@ Por qué Go, con datos medidos el 29 de septiembre de 2026:
 
 Coste asumido: dos lenguajes. Samu trabaja a diario en TS/Vue; cuando aparezca algo propio de Go, la voz docente lo explica la primera vez.
 
+Revisado el 21 y 22 de diciembre con Bun 1.5 y su compilador a código máquina: la decisión no cambia para launcher e instalador, y queda abierta para la interfaz de sesión. Medidas y prototipo en la [investigación](investigacion/2026-12-21-bun-compile-y-tui-en-typescript.md).
+
 ## Reutilización técnica
 
 Estudiar `model-config`, descubrimiento de skills, identidad Git y evaluación de Ein. Portar solo las dependencias necesarias. En Gentle Shell, usar los contratos y tests como referencia antes de trasladar `agents-runner` entero: está conectado a más subsistemas. Mapa de piezas de Ein que se conservan: [investigación](07-investigacion.md#ein-piezas-que-se-conservan).
