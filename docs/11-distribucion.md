@@ -47,8 +47,10 @@ GitHub `check.yml` llama a `candidate.yml`, que también acepta otra ref y otro 
 1. Revisar la rama, notas, checks y el candidato instalado; completar el recorrido Omarchy cuando esté disponible.
 2. Integrar en main. Ajustar VERSION y bootstrap si se cambia el número. Eliminar de las notas el estado de candidata pendiente.
 3. Crear el tag inmutable en el commit aprobado. `release.yml` exige coincidencia de VERSION y tag, rechaza metadata local y falla si algún runtime baja respecto al tag anterior.
-4. La misma matriz construye y verifica los paquetes. Ninguna release se publica si falla uno de los jobs requeridos.
-5. El job de publicación (`publish.yml`) descarga esos mismos bytes, vuelve a verificar los hashes/manifest y genera attestation. Publica los assets comprobados, sin reconstruirlos en ese job. Alpha/rc son prereleases; solo stable puede ser latest.
+4. La matriz construye y verifica los paquetes una vez por commit. Si `check.yml` ya pasó en verde sobre ese mismo commit por un push (el de main tras el merge) y sus paquetes siguen disponibles (14 días), `release.yml` publica esos bytes sin repetirla; si no, la corre entera. Conviene, por tanto, poner el tag cuando la matriz de main esté en verde. Ninguna release se publica si falla uno de los jobs requeridos.
+5. El job de publicación (`publish.yml`) descarga esos mismos bytes, vuelve a verificar los hashes/manifest contra el commit del tag y genera attestation. Publica los assets comprobados, sin reconstruirlos en ese job. Alpha/rc son prereleases; solo stable puede ser latest.
 6. Actualización personal con sesiones cerradas, backup y doctor. Las instalaciones de revisión tienen otro hogar y no sustituyen la preview personal.
+
+Desde el 23 de diciembre, `retry.yml` relanza solo los jobs fallidos de `check.yml` y `release.yml` cuando lo único que falló es un job que GitHub canceló tras 15 minutos en cola sin máquina (macOS arm64, por capacidad), hasta 8 intentos por run. Un fallo real, o una cancelación a mano o por concurrencia, no se relanza. El vigía de runtimes queda fuera. Las dos reglas viven en `scripts/ci/cli.ts` (`retry` y `reuse`) y las prueba `tests/ci.ts`.
 
 Una revisión de candidato no autoriza por sí sola publicar. La publicación requiere la petición explícita del usuario; actualizar su hogar personal es una operación separada. La excepción, autorizada el 19 de noviembre, son las previews de mantenimiento del [vigía de runtimes](05-despliegue.md#runtimes-al-día): se publican solas cuando pasa la matriz.

@@ -1,6 +1,7 @@
 name: Publicar adjuntos comprobados
 # Reutilizable: la llaman release.yml (tag empujado a mano) y runtimes.yml (vigía).
-# Publica exactamente los adjuntos del candidato de la misma ejecución.
+# Publica exactamente los adjuntos del candidato: los de la misma ejecución o, con `run`,
+# los de la matriz que ya probó ese commit. El commit se comprueba contra los bytes en ambos casos.
 on:
   workflow_call:
     inputs:
@@ -13,12 +14,18 @@ on:
       prerelease:
         required: true
         type: boolean
+      # Run de check.yml cuyos paquetes se publican; vacío, los de esta ejecución.
+      run:
+        required: false
+        type: string
+        default: ''
 permissions:
   contents: read
 jobs:
   publish:
     runs-on: ubuntu-24.04
     permissions:
+      actions: read
       contents: write
       id-token: write
       attestations: write
@@ -31,6 +38,9 @@ jobs:
           pattern: candidate-*
           merge-multiple: true
           path: release-assets
+          # Sin `run` queda como siempre: los artefactos de esta ejecución, sin pasar por la API.
+          run-id: ${{ inputs.run || github.run_id }}
+          github-token: ${{ inputs.run && github.token || '' }}
       - name: Verificar hashes de los bytes descargados
         env:
           RELEASE_VERSION: ${{ inputs.version }}
@@ -56,6 +66,7 @@ jobs:
     needs: publish
     runs-on: ubuntu-24.04
     permissions:
+      actions: read
       pages: write
       id-token: write
     environment:
@@ -67,6 +78,9 @@ jobs:
           pattern: candidate-*
           merge-multiple: true
           path: release-assets
+          # Sin `run` queda como siempre: los artefactos de esta ejecución, sin pasar por la API.
+          run-id: ${{ inputs.run || github.run_id }}
+          github-token: ${{ inputs.run && github.token || '' }}
       - run: mkdir site && cp release-assets/install.sh site/install.sh
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
