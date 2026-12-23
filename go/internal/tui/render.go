@@ -233,7 +233,8 @@ func (m Model) blockAt(index int, e entry, width int) []string {
 		return m.streamed(index, text, width, true)
 	}
 	lines := m.streamed(index, source, width, false)
-	if !paced || ansi.StringWidth(lines[len(lines)-1]) >= width {
+	// Un bloque recién abierto, sin lenguaje, no ocupa ninguna línea todavía.
+	if !paced || len(lines) == 0 || ansi.StringWidth(lines[len(lines)-1]) >= width {
 		return lines
 	}
 	// Una marca dice dónde se escribe. Las líneas son de lo ya compuesto: se copian antes de tocarlas.

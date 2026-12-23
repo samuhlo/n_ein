@@ -228,3 +228,18 @@ func TestAQuestionHeadingSettlesAndAToastFades(t *testing.T) {
 		t.Fatalf("ido y sin reloj (%v): %q", toast.model.animated(), got)
 	}
 }
+
+// Una respuesta que empieza por un bloque de código sin lenguaje no pinta ninguna línea todavía:
+// la marca de escritura no tiene dónde ir y la sesión sigue.
+func TestAnAnswerOpeningWithABareFenceDoesNotCrash(t *testing.T) {
+	h := open(t, 80, 24)
+	h.model.motion = MotionFull
+	h.typeText("hola")
+	h.key(tea.KeyEnter, 0)
+	h.event(engine.TextDelta{Text: "```"})
+	h.now = h.now.Add(80 * time.Millisecond)
+	h.send(tickMsg(h.now))
+	if screen := h.model.screen(); strings.Contains(screen, "▍") {
+		t.Fatalf("marca sin texto:\n%s", screen)
+	}
+}
