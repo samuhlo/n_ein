@@ -10,9 +10,13 @@ concurrency:
 jobs:
   version:
     runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      actions: read
     outputs:
       value: ${{ steps.version.outputs.value }}
       prerelease: ${{ steps.version.outputs.prerelease }}
+      run: ${{ steps.reuse.outputs.run }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -35,14 +39,24 @@ jobs:
       # Una release desde main sin la PR del vigía integrada bajaría los runtimes ya publicados.
       - name: Ningún runtime baja respecto al tag anterior
         run: bun scripts/runtimes/cli.ts guard --source .
+      # FRICTION CUT -> La matriz de main ya construyó y probó este commit: el tag publica esos bytes.
+      - id: reuse
+        name: Paquetes ya comprobados de este commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: echo "run=$(bun scripts/ci/cli.ts reuse --repo "$GITHUB_REPOSITORY" --sha "$GITHUB_SHA")" >> "$GITHUB_OUTPUT"
+  # Sin run verde de main para este commit, la matriz corre aquí como antes.
   candidate:
     needs: version
+    if: needs.version.outputs.run == ''
     uses: ./.github/workflows/candidate.yml
     with:
       version: ${{ needs.version.outputs.value }}
   publish:
     needs: [version, candidate]
+    if: ${{ !cancelled() && needs.version.result == 'success' && (needs.candidate.result == 'success' || (needs.candidate.result == 'skipped' && needs.version.outputs.run != '')) }}
     permissions:
+      actions: read
       contents: write
       id-token: write
       attestations: write
@@ -52,3 +66,4 @@ jobs:
       version: ${{ needs.version.outputs.value }}
       tag: ${{ github.ref_name }}
       prerelease: ${{ needs.version.outputs.prerelease == 'true' }}
+      run: ${{ needs.version.outputs.run }}

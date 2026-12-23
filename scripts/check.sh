@@ -59,6 +59,7 @@ bun run tests/design.ts
 bun run tests/models.ts
 bun run tests/models-profiles.ts
 bun run tests/runtimes.ts
+bun run tests/ci.ts
 bun run tests/memory.ts
 bun run tests/connectors.ts
 bun run tests/codegraph.ts
