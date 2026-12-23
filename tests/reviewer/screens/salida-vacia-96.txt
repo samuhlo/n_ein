@@ -1,0 +1,12 @@
+  n_ein   revisor                                                            demo · feat/clip
+
+  // 000  REVISIÓN · feat/clip
+  1 revisión · consumo desconocido · PR https://example.test/pr/1
+
+  // 001  QUÉ CAMBIA
+
+  esta rama todavía no tiene una revisión terminada
+
+  // 002  HALLAZGOS
+
+  esta rama todavía no tiene una revisión terminada

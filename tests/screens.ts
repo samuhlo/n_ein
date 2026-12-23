@@ -3,7 +3,8 @@
 // Una pantalla como sus celdas con estilo, para compararla con otra o guardarla
 // en un fichero que se lee y se revisa en un diff. De cada paso solo se escriben
 // las filas que cambian: `3│«yellow»//«» título`, con el nombre del color de la
-// marca, `/fondo`, `+` para la negrita y `~` para el vídeo inverso.
+// marca, `/fondo`, `+` para la negrita, `~` para el vídeo inverso y `→` para un
+// enlace.
 // =============================================================================
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -25,11 +26,13 @@ function colorName(code: string): string {
 export function cellsOf(line: string): Cell[] {
   const out: Cell[] = [];
   const style = { fg: "", bg: "", bold: "", inverse: "" };
-  for (const part of line.split(/(\x1b\[[0-9;]*m)/)) {
+  let link = "";
+  for (const part of line.split(/(\x1b\[[0-9;]*m|\x1b\]8;;[^\x07]*\x07)/)) {
+    if (part.startsWith("\x1b]8;;")) { link = part.length > 6 ? `→${part.slice(5, -1)}` : ""; continue; }
     const code = /^\x1b\[([0-9;]*)m$/.exec(part)?.[1];
     if (code === undefined) {
       // Un espacio sin fondo es el mismo se pinte con el color que se pinte.
-      for (const { segment } of clusters.segment(part)) out.push({ glyph: segment, style: segment === " " ? style.bg + style.inverse : style.fg + style.bg + style.bold + style.inverse });
+      for (const { segment } of clusters.segment(part)) out.push({ glyph: segment, style: (segment === " " ? style.bg + style.inverse : style.fg + style.bg + style.bold + style.inverse) + link });
     } else if (code.startsWith("38;")) style.fg = colorName(code);
     else if (code.startsWith("48;")) style.bg = `/${colorName(code)}`;
     else if (code === "39") style.fg = "";

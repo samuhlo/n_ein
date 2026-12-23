@@ -24,7 +24,7 @@ try {
   for (const row of rows) {
     const view = buildView(store, row.session, { packageRoot: root, lang: "es" });
     if (!view?.run) throw new Error(`la revisión de la PR ${row.pr} no está completa`);
-    console.log(`PR #${row.pr}: N_EIN_HOME=${home} N_EIN_CHANNEL=dev N_EIN_PREVIEWER_DB=${db} ${join(root, "dist/n-ein")} --root ${root} --project ${view.session.repo} previewer`);
+    console.log(`PR #${row.pr}: N_EIN_HOME=${home} N_EIN_CHANNEL=dev N_EIN_PREVIEWER_DB=${db} ${join(root, "bin/n-ein-previewer")} open --project ${view.session.repo}`);
   }
 } finally {
   store.close();

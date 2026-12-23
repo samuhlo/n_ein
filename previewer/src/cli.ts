@@ -1,10 +1,10 @@
 // =============================================================================
 // [FLOW] ENTRADA DEL REVISOR
 // uso: n-ein-previewer review [--base REF] [--head REF] [--pr URL] [--no-open] [--json]
-//      n-ein-previewer open | handoff [--json] | status | check | serve --stdio
+//      n-ein-previewer open [--once] | handoff [--json] | status | check
 // El usuario entra por `nein previewer` o el Panel; el agente, por bin/n-ein-previewer.
 // `status` y `check` son para el Panel y `doctor`: leen, no revisan ni crean nada.
-// `serve --stdio` es el canal de la TUI de Go: una petición JSON por línea.
+// `open` enseña la TUI (src/tui); el resto escribe una vez y termina.
 // =============================================================================
 
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
@@ -15,14 +15,19 @@ import { review } from "./engine.ts";
 import { probeLabel } from "./probe-result.ts";
 import { current as currentOf, resolveRange } from "./git.ts";
 import { handoffBrief } from "./handoff.ts";
-import { launcherBin, openReviewer } from "./launcher.ts";
 import { sandboxFor } from "./sandbox.ts";
 import { ReviewStore, runDirOf, storePath } from "./store.ts";
 import { ChainStore, planChain, reviewChain } from "./chains.ts";
-import { createDispatcher, serveStdio } from "./stdio.ts";
+import { ReviewData } from "./data.ts";
+import { openReviewer, printOnce, type Opened } from "./tui/open.ts";
 
 const packageRoot = resolve(import.meta.dir, "../..");
-const { values, positionals } = parseArgs({
+const USAGE = "uso: n-ein-previewer review [--base REF] [--head REF] [--pr URL] [--no-open] [--json]\n       n-ein-previewer chain --file MANIFIESTO [--plan] [--again] [--no-open] [--json]\n       n-ein-previewer chains\n       n-ein-previewer open [--chain NOMBRE] [--once]\n       n-ein-previewer handoff [--chain NOMBRE] [--json]\n       n-ein-previewer status [--chain NOMBRE]\n       n-ein-previewer check\n";
+const refuse = (reason = ""): never => {
+  process.stderr.write(`${reason && `[ERR] :: ARGS_BAD :: reason: ${reason}\n`}${USAGE}`);
+  process.exit(64);
+};
+const options = () => parseArgs({
   allowPositionals: true,
   options: {
     base: { type: "string" },
@@ -35,32 +40,26 @@ const { values, positionals } = parseArgs({
     again: { type: "boolean", default: false },
     json: { type: "boolean", default: false },
     "no-open": { type: "boolean", default: false },
-    stdio: { type: "boolean", default: false },
+    once: { type: "boolean", default: false },
   },
 });
-
-const USAGE = "uso: n-ein-previewer review [--base REF] [--head REF] [--pr URL] [--no-open] [--json]\n       n-ein-previewer chain --file MANIFIESTO [--plan] [--again] [--no-open] [--json]\n       n-ein-previewer chains\n       n-ein-previewer open [--chain NOMBRE]\n       n-ein-previewer handoff [--chain NOMBRE] [--json]\n       n-ein-previewer status [--chain NOMBRE]\n       n-ein-previewer check\n       n-ein-previewer serve --stdio\n";
-const VERBS = ["review", "chain", "chains", "open", "handoff", "status", "check", "serve"];
-if (!VERBS.includes(positionals[0] ?? "")) {
-  process.stderr.write(USAGE);
-  process.exit(64);
+type Given = ReturnType<typeof options>;
+function given(): Given {
+  try { return options(); } catch (error) { return refuse(error instanceof Error ? error.message : String(error)); }
 }
+const { values, positionals } = given();
+const VERBS = ["review", "chain", "chains", "open", "handoff", "status", "check"];
+if (!VERBS.includes(positionals[0] ?? "")) refuse();
 if ((values.chain && !["open", "handoff", "status"].includes(positionals[0]!))
   || ((values.file || values.plan || values.again) && positionals[0] !== "chain")
   || (positionals[0] === "chain" && (values.base || values.head || values.pr))
-  || (values.stdio !== (positionals[0] === "serve"))) {
-  process.stderr.write(USAGE); process.exit(64);
-}
+  || (values.once && positionals[0] !== "open")) refuse();
 
 const current = (): ReturnType<typeof currentOf> => currentOf(values.project ?? process.cwd());
 
-if (positionals[0] === "serve") {
-  await serveStdio(packageRoot);
-  process.exit(0);
-}
-
 // Con terminal y sin --json, la TUI se abre aquí al acabar; si no, vuelve la línea que dice dónde quedó.
-const here = !!process.stdin.isTTY && !!process.stdout.isTTY && !values.json;
+const here = !!process.stdin.isTTY && !!process.stdout.isTTY && process.env.TERM !== "dumb" && !values.json;
+const show = (chain?: string): Promise<Opened> => openReviewer({ packageRoot, project: values.project ?? process.cwd(), chain, here });
 
 if (positionals[0] === "chains") {
   try {
@@ -80,8 +79,8 @@ if (positionals[0] === "chain") {
     const cwd = values.project ?? process.cwd();
     if (values.plan) { console.log(JSON.stringify(planChain(cwd, definition), null, 2)); process.exit(0); }
     const result = await reviewChain({ packageRoot, cwd, definition, again: values.again, signal: controller.signal });
-    const open = (): ReturnType<typeof openReviewer> | null => values["no-open"] ? null : openReviewer(packageRoot, cwd, { chain: result.chain.name, here });
-    if (values.json) console.log(JSON.stringify({ ...result, opened: open()?.message ?? null }, null, 2));
+    const open = async (): Promise<string | null> => values["no-open"] ? null : (await show(result.chain.name)).message;
+    if (values.json) console.log(JSON.stringify({ ...result, opened: await open() }, null, 2));
     else {
       console.log(`// 000 CADENA · ${result.chain.name} · ${result.chain.complete ? "integración revisada" : "parcial: integración pendiente"}`);
       result.chain.stages.forEach((stage, i) => console.log(`▏ ${i + 1}. ${stage.name} · ${stage.status} · ${stage.baseSha.slice(0, 12)} → ${stage.headSha.slice(0, 12)}${stage.error ? ` · ${stage.error}` : ""}`));
@@ -90,17 +89,22 @@ if (positionals[0] === "chain") {
         const history = result.chain.history[f.thread] ?? [];
         console.log(`\n${f.status} · ${f.title}\n▏ ${f.plain}\n▏ ${history.map(e => `${e.stage}: ${e.outcome}`).join(" → ")}`);
       });
-      const opened = open();
-      if (opened && !opened.inPlace) console.log(`\n${opened.message}`);
+      const opened = await open();
+      if (opened) console.log(`\n${opened}`);
     }
     process.exit(result.chain.complete && !controller.signal.aborted ? 0 : 1);
   } catch (error) { console.error(`[ERR] :: CHAIN_FAIL :: ${String(error)}`); process.exit(1); }
 }
 
 if (positionals[0] === "open") {
-  const opened = openReviewer(packageRoot, values.project ?? process.cwd(), { chain: values.chain, here });
-  if (!opened.inPlace) process.stdout.write(`${opened.message}\n`);
-  process.exit(opened.ok ? 0 : 1);
+  try {
+    const { ok, message } = values.once ? await printOnce({ packageRoot, project: values.project ?? process.cwd(), chain: values.chain }) : await show(values.chain);
+    if (message) process.stdout.write(message.endsWith("\n") ? message : `${message}\n`);
+    process.exit(ok ? 0 : 1);
+  } catch (error) {
+    process.stderr.write(`[ERR] :: OPEN_FAIL :: reason: ${error instanceof Error ? error.message : String(error)}\n`);
+    process.exit(1);
+  }
 }
 
 // El Panel lo lee en cada apertura: sin almacén no lo crea, y una rama sin cambios propios no se ofrece.
@@ -137,22 +141,23 @@ if (positionals[0] === "status") {
   }
 }
 
-// Para `doctor`: el aislamiento que tendrían las sondas aquí y que la TUI tiene su vista y su launcher.
+// Para `doctor`: el aislamiento que tendrían las sondas aquí y que la TUI puede abrirse.
 if (positionals[0] === "check") {
   const area = mkdtempSync(join(tmpdir(), "nein-previewer-check-"));
   let line = "";
   try {
     for (const name of ["copy", "origin"]) mkdirSync(join(area, name));
     const { kind } = sandboxFor(join(area, "copy"), join(area, "origin"));
-    // La vista se prepara aquí: una petición sobre un almacén vacío prueba toda la cadena de módulos.
+    // Una petición sobre un almacén vacío prueba la vista, y cargar la TUI, que están las piezas de Pi que usa.
     const store = new ReviewStore(":memory:");
     try {
-      const answer = await createDispatcher({ packageRoot, store, lang: "es" })({ id: 1, op: "version", session: "doctor" });
-      if (answer.ok || answer.error !== "sesión desconocida") throw new Error("la vista del revisor no responde");
+      let answer = "";
+      try { new ReviewData(store, packageRoot, "es").view("doctor"); } catch (error) { answer = error instanceof Error ? error.message : String(error); }
+      if (answer !== "sesión desconocida") throw new Error(`la vista del revisor no responde: ${answer}`);
     } finally {
       store.close();
     }
-    if (!launcherBin(packageRoot)) throw new Error("falta el launcher que abre la TUI");
+    await import("./tui/app.ts");
     const isolation = kind === "none"
       ? `sin aislamiento: las revisiones no ejecutan tests ni sondas${process.platform === "linux" ? "; instala bubblewrap" : ""}`
       : `aislamiento ${kind}`;
@@ -196,9 +201,8 @@ try {
     signal: controller.signal,
   });
   // La revisión ya está guardada: si la TUI no se abre, la línea dice cómo abrirla.
-  const open = (): ReturnType<typeof openReviewer> | null => outcome.run.status === "done" && !values["no-open"]
-    ? openReviewer(packageRoot, values.project ?? process.cwd(), { here }) : null;
-  if (values.json) process.stdout.write(`${JSON.stringify({ ...outcome, opened: open()?.message ?? null }, null, 2)}\n`);
+  const open = async (): Promise<string | null> => outcome.run.status === "done" && !values["no-open"] ? (await show()).message : null;
+  if (values.json) process.stdout.write(`${JSON.stringify({ ...outcome, opened: await open() }, null, 2)}\n`);
   else {
     const { run, findings } = outcome;
     console.log(`// 000  REVISIÓN ${run.status.toUpperCase()}`);
@@ -231,8 +235,8 @@ try {
     for (const item of run.skipped) console.log(`\n· omitido por la suite (esperado): ${item}`);
     for (const shot of run.screenshots) console.log(`\n· captura: ${shot.caption} · ${join(runDirOf(packageRoot, run.id), "screenshots", shot.name)}`);
     if (run.rejected.length) console.log(`\n· apartados: ${run.rejected.length} (sin citas válidas o mal formados)`);
-    const opened = open();
-    if (opened && !opened.inPlace) console.log(`\n${opened.message}`);
+    const opened = await open();
+    if (opened) console.log(`\n${opened}`);
   }
   process.exit(outcome.run.status === "done" ? 0 : 1);
 } catch (error) {

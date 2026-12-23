@@ -89,7 +89,9 @@ bun run tests/previewer-evidence-loop.ts
 bun run tests/previewer-chains.ts
 bun run tests/previewer-handoff.ts
 bun run tests/previewer-view.ts
-bun run tests/previewer-open.ts
+bun run tests/reviewer/screens.ts
+bun run tests/reviewer/reach.ts
+bun run tests/reviewer/open.ts
 bun run tests/previewer-bench.ts
 bun evals/previewer/security/validate.ts
 

@@ -1,0 +1,653 @@
+── 1 {"resize":[60,12]}
+15 filas
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»revisor                        «faint»demo · feat/clip
+ 1│
+ 2│  «yellow»// «structure»000  «concrete»REVISIÓN · feat/clip
+ 3│  «muted»head bbbbbbb · base aaaaaaa · gpt-6.2-sol high · 2 revis…
+ 4│
+ 5│  «faint»qué cambia   «concrete+»hallazgos 4   «faint»cambios 3
+ 6│
+ 7│  «yellow»// «structure»002  «concrete»HALLAZGOS
+ 8│
+ 9│  «muted»vigentes · 2 · seguridad 1
+10│
+11│«yellow/focusBand»▸«/focusBand» «concrete/focusBand+»01«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»alto«/focusBand» «muted/focusBand»·«/focusBand» «yellow/focusBand+»seguridad«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»fallo«/focusBand» «muted/focusBand»·«/focusBand» «concrete/focusBand»ya«/focusBand» «concrete/focusBand»estaba«/focusBand» «concrete/focusBand»antes«/focusBand» «concrete/focusBand»de«/focusBand» «concrete/focusBand»la«/focusBand» «concrete/focusBand»ra…
+12│  «faint»↓ 37 líneas más · rueda o ctrl+d/ctrl+u
+13│  «concrete»1 para corregir · a se lo pasa a n_ein, o di «aplica la …
+14│  «faint»j/k mover · 1/2/3 valorar · espacio enviar · m motivo · …
+→ "vista "
+── 2 {"key":"R"}
+13│  «yellow+»¿vuelvo a revisar la rama? cuesta una ejecución del mode…
+14│  «faint»s enviar · n cancelar
+── 3 {"key":"o"}
+13│  «concrete»no se ha enviado nada
+14│  «faint»j/k mover · 1/2/3 valorar · espacio enviar · m motivo · …
+── 4 {"key":"3"}
+13│  «concrete»2 para corregir · a se lo pasa a n_ein, o di «aplica la …
+→ "valora f1 investigar «lo veo»"
+── 5 {"key":"o"}
+13│  «concrete»el archivo cambió desde la revisión: la línea puede no c…
+→ "edita /usr/text.ts:2"
+── 6 {"click":[26,10]}
+── 7 {"key":"space"}
+13│  «concrete»1 para corregir · a se lo pasa a n_ein, o di «aplica la …
+→ "marca f1 false"
+── 8 {"key":"enter"}
+12│  «faint»↓ 466 líneas más · rueda o ctrl+d/ctrl+u
+── 9 {"key":"pgdown"}
+ 9│
+10│«yellow/focusBand»▸«/focusBand» «concrete/focusBand+»01«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»alto«/focusBand» «muted/focusBand»·«/focusBand» «yellow/focusBand+»seguridad«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»fallo«/focusBand» «muted/focusBand»·«/focusBand» «concrete/focusBand»ya«/focusBand» «concrete/focusBand»estaba«/focusBand» «concrete/focusBand»antes«/focusBand» «concrete/focusBand»de«/focusBand» «concrete/focusBand»la«/focusBand» «concrete/focusBand»ra…
+11│     «concrete+»Corta nombres largos sin avisar de que falta texto, y
+12│  «faint»↑ 1 · ↓ 465 líneas más · rueda o ctrl+d/ctrl+u
+── 10 {"text":"z"}
+── 11 {"text":"tabla"}
+13│  «yellow+»¿envío «aplica la revisión» a claude · w1:p1? s/n
+14│  «faint»s enviar · n cancelar
+── 12 {"text":"línea ñ"}
+── 13 {"key":"?"}
+── 14 {"apply":{"target":"claude · w1:p1"}}
+── 15 {"key":"m"}
+── 16 {"key":"a"}
+── 17 {"key":"R"}
+── 18 {"key":"enter"}
+13│  «concrete»enviado a claude: «aplica la revisión»
+14│  «faint»j/k mover · 1/2/3 valorar · espacio enviar · m motivo · …
+→ "entrega aplica la revisión"
+── 19 {"key":"backspace"}
+13│  «concrete»1 para corregir · a se lo pasa a n_ein, o di «aplica la …
+── 20 {"apply":{"target":"claude · w1:p1"}}
+── 21 {"key":"up"}
+ 9│  «muted»vigentes · 2 · seguridad 1
+10│
+11│«yellow/focusBand»▸«/focusBand» «concrete/focusBand+»01«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»alto«/focusBand» «muted/focusBand»·«/focusBand» «yellow/focusBand+»seguridad«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»fallo«/focusBand» «muted/focusBand»·«/focusBand» «concrete/focusBand»ya«/focusBand» «concrete/focusBand»estaba«/focusBand» «concrete/focusBand»antes«/focusBand» «concrete/focusBand»de«/focusBand» «concrete/focusBand»la«/focusBand» «concrete/focusBand»ra…
+12│  «faint»↓ 466 líneas más · rueda o ctrl+d/ctrl+u
+── 22 {"key":"x"}
+13│  «concrete»2 para corregir · a se lo pasa a n_ein, o di «aplica la …
+→ "marca f1 true"
+── 23 {"resize":[130,18]}
+18 filas
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»revisor                                                                                              «faint»demo · feat/clip
+ 3│  «muted»head bbbbbbb · base aaaaaaa · gpt-6.2-sol high · 2 revisiones · 0,40 $ · estimado parcial · «muted→https://example.test/pr/1»PR
+11│«yellow/focusBand»▸«/focusBand» «concrete/focusBand+»01«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»alto«/focusBand» «muted/focusBand»·«/focusBand» «yellow/focusBand+»seguridad«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»fallo«/focusBand» «muted/focusBand»·«/focusBand» «concrete/focusBand»ya«/focusBand» «concrete/focusBand»estaba«/focusBand» «concrete/focusBand»antes«/focusBand» «concrete/focusBand»de«/focusBand» «concrete/focusBand»la«/focusBand» «concrete/focusBand»rama«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»nuevo«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»sonda:«/focusBand» «muted/focusBand»fallo«/focusBand» «muted/focusBand»reproducido«/focusBand»                                  
+12│     «concrete+»Corta nombres largos sin avisar de que falta texto, y quien lee no sabe que el nombre seguía
+13│     «concrete»Un nombre largo se ve cortado.
+14│     «muted»detectado en: PR 1 · última comprobación: Integración (sigue)
+15│  «faint»↓ 457 líneas más · rueda o ctrl+d/ctrl+u
+16│  «concrete»2 para corregir · a se lo pasa a n_ein, o di «aplica la revisión»
+17│  «faint»j/k mover · 1/2/3 valorar · espacio enviar · m motivo · c cita · a aplicar · ? ayuda
+── 24 {"key":"o"}
+16│  «concrete»el archivo cambió desde la revisión: la línea puede no coincidir
+→ "edita /usr/text.ts:2"
+── 25 {"key":"j"}
+ 9│     «concrete+»Corta nombres largos sin avisar de que falta texto, y quien lee no sabe que el nombre seguía
+10│     «concrete»Un nombre largo se ve cortado.
+11│     «muted»detectado en: PR 1 · última comprobación: Integración (sigue)
+12│     «faint»text.ts@bbbbbbb:L2 · long.ts@bbbbbbb:L40-L42 · fuera.ts@ccccccc:L9
+13│     «muted»¿es válido?  «faint»1 vale  2 descartar  «concrete+»3 investigar
+14│     «concrete+»[✓] enviar a n_ein
+15│  «faint»↑ 3 · ↓ 454 líneas más · rueda o ctrl+d/ctrl+u
+16│  «concrete»2 para corregir · a se lo pasa a n_ein, o di «aplica la revisión»
+── 26 {"key":"space"}
+14│     «faint»[ ] enviar a n_ein
+16│  «concrete»1 para corregir · a se lo pasa a n_ein, o di «aplica la revisión»
+→ "marca f1 false"
+── 27 {"wheel":1}
+ 9│     «faint»text.ts@bbbbbbb:L2 · long.ts@bbbbbbb:L40-L42 · fuera.ts@ccccccc:L9
+10│     «muted»¿es válido?  «faint»1 vale  2 descartar  «concrete+»3 investigar
+11│     «faint»[ ] enviar a n_ein
+12│     «muted»motivo: lo veo
+13│     «structure»// detalle técnico
+14│     «muted»condición  «»si el texto es largo
+15│  «faint»↑ 6 · ↓ 451 líneas más · rueda o ctrl+d/ctrl+u
+── 28 {"click":[0,16]}
+── 29 {"key":"shift+tab"}
+ 5│  «concrete+»qué cambia   «faint»hallazgos 4   cambios 3
+ 7│  «yellow»// «structure»001  «concrete»QUÉ CAMBIA
+ 9│«yellow/focusBand»▸«/focusBand» «structure/focusBand»1.«/focusBand» «concrete/focusBand+»El«/focusBand» «concrete/focusBand+»recorte«/focusBand»                                                                                                                  
+10│     «muted»Ahora corta a tres. Los nombres se ven cortados.
+11│     «faint»text.ts
+12│
+13│  «structure»2. «concrete+»La tabla larga
+14│     «muted»Ochenta filas nuevas.
+15│  «faint»↑ 5 · ↓ 11 líneas más · rueda o ctrl+d/ctrl+u
+17│  «faint»tab vistas · j/k mover · enter abrir · / filtrar · ? ayuda · q salir
+── 30 {"resize":[80,50]}
+50 filas
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»revisor                                            «faint»demo · feat/clip
+ 3│  «muted»head bbbbbbb · base aaaaaaa · gpt-6.2-sol high · 2 revisiones · 0,40 $ · est…
+ 9│  «muted»especificación: docs/work/x.md del head
+10│
+11│  «concrete»Recorta el texto que no cabe en la columna de nombres y lo dice con tres
+12│  «concrete»puntos, para que la tabla no se descoloque en pantallas estrechas ni en las
+13│  «concrete»anchas.
+14│
+15│«yellow/focusBand»▸«/focusBand» «structure/focusBand»1.«/focusBand» «concrete/focusBand+»El«/focusBand» «concrete/focusBand+»recorte«/focusBand»                                                                
+16│     «muted»Ahora corta a tres. Los nombres se ven cortados.
+17│     «faint»text.ts
+18│
+19│  «structure»2. «concrete+»La tabla larga
+20│     «muted»Ochenta filas nuevas.
+21│     «faint»no-está.ts · long.ts
+22│
+23│  «structure»3. «concrete+»Sin ficheros
+24│     «muted»Solo se explica.
+25│
+26│  «muted»capturas · 2
+27│     «concrete»Menú a 240 px · .test-artifacts/menu.png
+28│     «faint»bun e2e
+29│     «faint»/runs/r2/screenshots/a.png
+30│     «concrete»Borrada · x.png
+31│     «yellow»la imagen ya no está en la carpeta de la revisión
+32│
+33│
+34│
+35│
+36│
+37│
+38│
+39│
+40│
+41│
+42│
+43│
+44│
+45│
+46│
+47│
+48│  «concrete»1 para corregir · a se lo pasa a n_ein, o di «aplica la revisión»
+49│  «faint»tab vistas · j/k mover · enter abrir · / filtrar · ? ayuda · q salir
+── 31 {"key":"2"}
+── 32 {"key":"r"}
+→ "vista "
+── 33 {"key":"end"}
+15│  «structure»1. «concrete+»El recorte
+26│«yellow/focusBand»▸«/focusBand» «muted/focusBand»capturas«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»2«/focusBand»                                                                 
+── 34 {"key":"shift+up"}
+── 35 {"key":"pgdown"}
+── 36 {"key":"ctrl+u"}
+15│«yellow/focusBand»▸«/focusBand» «structure/focusBand»1.«/focusBand» «concrete/focusBand+»El«/focusBand» «concrete/focusBand+»recorte«/focusBand»                                                                
+26│  «muted»capturas · 2
+── 37 {"key":"ctrl+u"}
+── 38 {"key":"s"}
+── 39 {"key":"j"}
+15│  «structure»1. «concrete+»El recorte
+19│«yellow/focusBand»▸«/focusBand» «structure/focusBand»2.«/focusBand» «concrete/focusBand+»La«/focusBand» «concrete/focusBand+»tabla«/focusBand» «concrete/focusBand+»larga«/focusBand»                                                            
+── 40 {"key":"tab"}
+ 5│  «faint»qué cambia   «concrete+»hallazgos 4   «faint»cambios 3
+ 7│  «yellow»// «structure»002  «concrete»HALLAZGOS
+ 9│     «muted»detectado en: PR 1 · última comprobación: Integración (sigue)
+10│     «faint»text.ts@bbbbbbb:L2 · long.ts@bbbbbbb:L40-L42 · fuera.ts@ccccccc:L9
+11│     «muted»¿es válido?  «faint»1 vale  2 descartar  «concrete+»3 investigar
+12│     «faint»[ ] enviar a n_ein
+13│     «muted»motivo: lo veo
+14│     «structure»// detalle técnico
+15│     «muted»condición  «»si el texto es largo
+16│     «muted»consecuencia  «»se corta
+17│     «muted»falta comprobar  «»con nombres en japonés
+18│     «muted»visto en  «»bbbbbbb
+19│     «muted»citas
+20│       «faint»text.ts@bbbbbbb:L2
+21│       «structure»│   «muted»return text.slice(0, 3);
+22│       «faint»long.ts@bbbbbbb:L40-L42
+23│       «structure»│ «muted»línea 1
+24│       «structure»│ «muted»línea 2
+25│       «structure»│ «muted»línea 3
+26│       «faint»fuera.ts@ccccccc:L9
+27│       «structure»│
+28│     «muted»sonda  bash p.sh · fallo reproducido · exit 1
+29│       «concrete»El nombre sale cortado.
+30│       «faint»p.sh
+31│       «structure»│ «muted»#!/bin/sh
+32│       «structure»│ «muted»echo 1
+33│       «structure»│ «muted»echo 2
+34│       «structure»│ «muted»echo 3
+35│       «structure»│ «muted»echo 4
+36│       «structure»│ «muted»echo 5
+37│       «structure»│ «muted»echo 6
+38│       «structure»│ «muted»echo 7
+39│       «structure»│ «muted»echo 8
+40│       «structure»│ «muted»echo 9
+41│       «structure»│ «muted»echo 10
+42│       «structure»│ «muted»echo 11
+43│       «structure»│ «muted»echo 12
+44│       «structure»│ «muted»echo 13
+45│       «structure»│ «muted»echo 14
+46│       «structure»│ «muted»echo 15
+47│  «faint»↑ 6 · ↓ 420 líneas más · rueda o ctrl+d/ctrl+u
+49│  «faint»j/k mover · 1/2/3 valorar · espacio enviar · m motivo · c cita · a aplicar ·…
+── 41 {"apply":{"code":"busy","detail":"working"}}
+── 42 {"key":"shift+down"}
+ 9│     «faint»[ ] enviar a n_ein
+10│     «muted»motivo: lo veo
+11│     «structure»// detalle técnico
+12│     «muted»condición  «»si el texto es largo
+13│     «muted»consecuencia  «»se corta
+14│     «muted»falta comprobar  «»con nombres en japonés
+15│     «muted»visto en  «»bbbbbbb
+16│     «muted»citas
+17│       «faint»text.ts@bbbbbbb:L2
+18│       «structure»│   «muted»return text.slice(0, 3);
+19│       «faint»long.ts@bbbbbbb:L40-L42
+20│       «structure»│ «muted»línea 1
+21│       «structure»│ «muted»línea 2
+22│       «structure»│ «muted»línea 3
+23│       «faint»fuera.ts@ccccccc:L9
+24│       «structure»│
+25│     «muted»sonda  bash p.sh · fallo reproducido · exit 1
+26│       «concrete»El nombre sale cortado.
+27│       «faint»p.sh
+28│       «structure»│ «muted»#!/bin/sh
+29│       «structure»│ «muted»echo 1
+30│       «structure»│ «muted»echo 2
+31│       «structure»│ «muted»echo 3
+32│       «structure»│ «muted»echo 4
+33│       «structure»│ «muted»echo 5
+34│       «structure»│ «muted»echo 6
+35│       «structure»│ «muted»echo 7
+36│       «structure»│ «muted»echo 8
+37│       «structure»│ «muted»echo 9
+38│       «structure»│ «muted»echo 10
+39│       «structure»│ «muted»echo 11
+40│       «structure»│ «muted»echo 12
+41│       «structure»│ «muted»echo 13
+42│       «structure»│ «muted»echo 14
+43│       «structure»│ «muted»echo 15
+44│       «structure»│ «muted»echo 16
+45│       «structure»│ «muted»echo 17
+46│       «structure»│ «muted»echo 18
+47│  «faint»↑ 9 · ↓ 417 líneas más · rueda o ctrl+d/ctrl+u
+── 43 {"key":"j"}
+ 9│       «structure»│ «muted»#!/bin/sh
+10│       «structure»│ «muted»echo 1
+11│       «structure»│ «muted»echo 2
+12│       «structure»│ «muted»echo 3
+13│       «structure»│ «muted»echo 4
+14│       «structure»│ «muted»echo 5
+15│       «structure»│ «muted»echo 6
+16│       «structure»│ «muted»echo 7
+17│       «structure»│ «muted»echo 8
+18│       «structure»│ «muted»echo 9
+19│       «structure»│ «muted»echo 10
+20│       «structure»│ «muted»echo 11
+21│       «structure»│ «muted»echo 12
+22│       «structure»│ «muted»echo 13
+23│       «structure»│ «muted»echo 14
+24│       «structure»│ «muted»echo 15
+25│       «structure»│ «muted»echo 16
+26│       «structure»│ «muted»echo 17
+27│       «structure»│ «muted»echo 18
+28│       «structure»│ «muted»echo 19
+29│       «structure»│ «muted»echo 20
+30│       «structure»│ «muted»echo 21
+31│       «structure»│ «muted»echo 22
+32│       «structure»│ «muted»echo 23
+33│       «structure»│ «muted»echo 24
+34│       «structure»│ «muted»echo 25
+35│       «structure»│ «muted»echo 26
+36│       «structure»│ «muted»echo 27
+37│       «structure»│ «muted»echo 28
+38│       «structure»│ «muted»echo 29
+39│       «structure»│ «muted»echo 30
+40│       «structure»│ «muted»echo 31
+41│       «structure»│ «muted»echo 32
+42│       «structure»│ «muted»echo 33
+43│       «structure»│ «muted»echo 34
+44│       «structure»│ «muted»echo 35
+45│       «structure»│ «muted»echo 36
+46│       «structure»│ «muted»echo 37
+47│  «faint»↑ 28 · ↓ 398 líneas más · rueda o ctrl+d/ctrl+u
+── 44 {"wheel":1}
+ 9│       «structure»│ «muted»echo 3
+10│       «structure»│ «muted»echo 4
+11│       «structure»│ «muted»echo 5
+12│       «structure»│ «muted»echo 6
+13│       «structure»│ «muted»echo 7
+14│       «structure»│ «muted»echo 8
+15│       «structure»│ «muted»echo 9
+16│       «structure»│ «muted»echo 10
+17│       «structure»│ «muted»echo 11
+18│       «structure»│ «muted»echo 12
+19│       «structure»│ «muted»echo 13
+20│       «structure»│ «muted»echo 14
+21│       «structure»│ «muted»echo 15
+22│       «structure»│ «muted»echo 16
+23│       «structure»│ «muted»echo 17
+24│       «structure»│ «muted»echo 18
+25│       «structure»│ «muted»echo 19
+26│       «structure»│ «muted»echo 20
+27│       «structure»│ «muted»echo 21
+28│       «structure»│ «muted»echo 22
+29│       «structure»│ «muted»echo 23
+30│       «structure»│ «muted»echo 24
+31│       «structure»│ «muted»echo 25
+32│       «structure»│ «muted»echo 26
+33│       «structure»│ «muted»echo 27
+34│       «structure»│ «muted»echo 28
+35│       «structure»│ «muted»echo 29
+36│       «structure»│ «muted»echo 30
+37│       «structure»│ «muted»echo 31
+38│       «structure»│ «muted»echo 32
+39│       «structure»│ «muted»echo 33
+40│       «structure»│ «muted»echo 34
+41│       «structure»│ «muted»echo 35
+42│       «structure»│ «muted»echo 36
+43│       «structure»│ «muted»echo 37
+44│       «structure»│ «muted»echo 38
+45│       «structure»│ «muted»echo 39
+46│       «structure»│ «muted»echo 40
+47│  «faint»↑ 31 · ↓ 395 líneas más · rueda o ctrl+d/ctrl+u
+── 45 {"key":"g"}
+ 9│  «muted»vigentes · 2 · seguridad 1
+10│
+11│«yellow/focusBand»▸«/focusBand» «concrete/focusBand+»01«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»alto«/focusBand» «muted/focusBand»·«/focusBand» «yellow/focusBand+»seguridad«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»fallo«/focusBand» «muted/focusBand»·«/focusBand» «concrete/focusBand»ya«/focusBand» «concrete/focusBand»estaba«/focusBand» «concrete/focusBand»antes«/focusBand» «concrete/focusBand»de«/focusBand» «concrete/focusBand»la«/focusBand» «concrete/focusBand»rama«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»nuevo«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»sonda:«/focusBand» «muted/focusBand»…
+12│     «concrete+»Corta nombres largos sin avisar de que falta texto, y quien lee no sabe
+13│     «concrete+»que el nombre seguía
+14│     «concrete»Un nombre largo se ve cortado.
+15│     «muted»detectado en: PR 1 · última comprobación: Integración (sigue)
+16│     «faint»text.ts@bbbbbbb:L2 · long.ts@bbbbbbb:L40-L42 · fuera.ts@ccccccc:L9
+17│     «muted»¿es válido?  «faint»1 vale  2 descartar  «concrete+»3 investigar
+18│     «faint»[ ] enviar a n_ein
+19│     «muted»motivo: lo veo
+20│     «structure»// detalle técnico
+21│     «muted»condición  «»si el texto es largo
+22│     «muted»consecuencia  «»se corta
+23│     «muted»falta comprobar  «»con nombres en japonés
+24│     «muted»visto en  «»bbbbbbb
+25│     «muted»citas
+26│       «faint»text.ts@bbbbbbb:L2
+27│       «structure»│   «muted»return text.slice(0, 3);
+28│       «faint»long.ts@bbbbbbb:L40-L42
+29│       «structure»│ «muted»línea 1
+30│       «structure»│ «muted»línea 2
+31│       «structure»│ «muted»línea 3
+32│       «faint»fuera.ts@ccccccc:L9
+33│       «structure»│
+34│     «muted»sonda  bash p.sh · fallo reproducido · exit 1
+35│       «concrete»El nombre sale cortado.
+36│       «faint»p.sh
+37│       «structure»│ «muted»#!/bin/sh
+38│       «structure»│ «muted»echo 1
+39│       «structure»│ «muted»echo 2
+40│       «structure»│ «muted»echo 3
+41│       «structure»│ «muted»echo 4
+42│       «structure»│ «muted»echo 5
+43│       «structure»│ «muted»echo 6
+44│       «structure»│ «muted»echo 7
+45│       «structure»│ «muted»echo 8
+46│       «structure»│ «muted»echo 9
+47│  «faint»↓ 426 líneas más · rueda o ctrl+d/ctrl+u
+── 46 {"text":"se"}
+── 47 {"key":"k"}
+── 48 {"key":"x"}
+18│     «concrete+»[✓] enviar a n_ein
+48│  «concrete»2 para corregir · a se lo pasa a n_ein, o di «aplica la revisión»
+→ "marca f1 true"
+── 49 {"key":"["}
+── 50 {"key":"end"}
+ 9│       «structure»│ «muted»echo 398
+10│       «structure»│ «muted»echo 399
+11│       «faint»… 11 líneas más
+12│       «muted»salida
+13│       «structure»│ «muted»falló
+14│       «structure»│ «muted»rojo
+15│       «muted»comprobación en la base · aaaaaaa · comprobación superada
+16│       «concrete»la base no corta
+17│       «structure»│ «muted»ok
+18│     «muted»historial del hallazgo
+19│       «concrete»PR 1 · detectado · evaluación 1 · ccccccc
+20│         «faint»Aparece al recortar.
+21│       «concrete»Integración · sigue · evaluación 2 · bbbbbbb
+22│
+23│  «concrete+»03 «muted»· medio · pregunta · nuevo
+24│     «concrete+»¿Y con emoji? 👩‍💻 日本語
+25│     «concrete»Un nombre largo se ve cortado.
+26│     «faint»text.ts@ccccccc:L1
+27│     «muted»¿es válido?  «faint»1 vale  2 descartar  3 investigar
+28│     «faint»[ ] enviar a n_ein
+29│
+30│  «muted»sin comprobar en la última revisión · 1
+31│
+32│  «concrete+»02 «muted»· bajo · olor · sin comprobar · sonda: resultado inconcluso
+33│     «concrete+»Sin elegir
+34│     «concrete»Algo menor.
+35│     «muted»Sonda histórica sin resultado explícito de la condición comprobada.
+36│     «muted»¿es válido?  «faint»1 vale  «concrete+»2 descartar  «faint»3 investigar
+37│     «faint»— no se envía
+38│
+39│  «muted»resueltos · 1 · plegado · enter abre
+40│
+41│«yellow/focusBand»▸«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»pendiente:«/focusBand» «muted/focusBand»no«/focusBand» «muted/focusBand»hay«/focusBand» «muted/focusBand»tests«/focusBand»                                                    
+42│  «muted»· pendiente: falta mirar el modo claro en una pantalla real, que aquí no se
+43│  «muted»puede abrir por falta de permisos del sistema
+44│  «faint»· omitido por la suite (esperado): e2e de Windows
+45│  «faint»· apartados: 1 (sin citas válidas o mal formados)
+46│     «faint»sin citas: el título decía otra cosa
+47│  «faint»↑ 426 líneas más · rueda o ctrl+d/ctrl+u
+── 51 {"click":[37,30]}
+── 52 {"key":"ctrl+u"}
+41│  «muted»· pendiente: no hay tests
+── 53 {"key":"x"}
+48│  «concrete»1 para corregir · a se lo pasa a n_ein, o di «aplica la revisión»
+→ "marca f1 false"
+── 54 {"key":"ctrl+d"}
+23│«yellow/focusBand»▸«/focusBand» «concrete/focusBand+»03«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»medio«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»pregunta«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»nuevo«/focusBand»                                                
+── 55 {"key":"home"}
+ 9│  «muted»vigentes · 2 · seguridad 1
+10│
+11│«yellow/focusBand»▸«/focusBand» «concrete/focusBand+»01«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»alto«/focusBand» «muted/focusBand»·«/focusBand» «yellow/focusBand+»seguridad«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»fallo«/focusBand» «muted/focusBand»·«/focusBand» «concrete/focusBand»ya«/focusBand» «concrete/focusBand»estaba«/focusBand» «concrete/focusBand»antes«/focusBand» «concrete/focusBand»de«/focusBand» «concrete/focusBand»la«/focusBand» «concrete/focusBand»rama«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»nuevo«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»sonda:«/focusBand» «muted/focusBand»…
+12│     «concrete+»Corta nombres largos sin avisar de que falta texto, y quien lee no sabe
+13│     «concrete+»que el nombre seguía
+14│     «concrete»Un nombre largo se ve cortado.
+15│     «muted»detectado en: PR 1 · última comprobación: Integración (sigue)
+16│     «faint»text.ts@bbbbbbb:L2 · long.ts@bbbbbbb:L40-L42 · fuera.ts@ccccccc:L9
+17│     «muted»¿es válido?  «faint»1 vale  2 descartar  «concrete+»3 investigar
+18│     «faint»[ ] enviar a n_ein
+19│     «muted»motivo: lo veo
+20│     «structure»// detalle técnico
+21│     «muted»condición  «»si el texto es largo
+22│     «muted»consecuencia  «»se corta
+23│     «muted»falta comprobar  «»con nombres en japonés
+24│     «muted»visto en  «»bbbbbbb
+25│     «muted»citas
+26│       «faint»text.ts@bbbbbbb:L2
+27│       «structure»│   «muted»return text.slice(0, 3);
+28│       «faint»long.ts@bbbbbbb:L40-L42
+29│       «structure»│ «muted»línea 1
+30│       «structure»│ «muted»línea 2
+31│       «structure»│ «muted»línea 3
+32│       «faint»fuera.ts@ccccccc:L9
+33│       «structure»│
+34│     «muted»sonda  bash p.sh · fallo reproducido · exit 1
+35│       «concrete»El nombre sale cortado.
+36│       «faint»p.sh
+37│       «structure»│ «muted»#!/bin/sh
+38│       «structure»│ «muted»echo 1
+39│       «structure»│ «muted»echo 2
+40│       «structure»│ «muted»echo 3
+41│       «structure»│ «muted»echo 4
+42│       «structure»│ «muted»echo 5
+43│       «structure»│ «muted»echo 6
+44│       «structure»│ «muted»echo 7
+45│       «structure»│ «muted»echo 8
+46│       «structure»│ «muted»echo 9
+47│  «faint»↓ 426 líneas más · rueda o ctrl+d/ctrl+u
+── 56 {"key":"home"}
+── 57 {"key":"?"}
+ 9│  «concrete»tab · shift+tab    cambiar de vista
+10│  «concrete»j/k · g/G          mover · ir a los extremos (j y k enseñan antes lo que queda de un elemento alto)
+11│  «concrete»ctrl+d · ctrl+u    media página
+12│  «concrete»rueda · mayús+↑/↓  desplazar la página; el cursor sigue a lo que se ve
+13│  «concrete»clic               enfocar un elemento o abrir una vista (seleccionar texto: mayús y arrastrar)
+14│  «concrete»/ · f              filtrar la vista (esc limpia)
+15│  «concrete»enter              abrir: detalle, archivo, tramo, el hallazgo de una marca
+16│  «concrete»1 · 2 · 3          vale · descartar · investigar
+17│  «concrete»espacio · x        enviar a n_ein o quitarlo
+18│  «concrete»m                  escribir el motivo
+19│  «concrete»a                  pasar lo marcado al agente que pidió la revisión (pregunta antes)
+20│  «concrete»c                  ir a la cita en el diff (repite para la siguiente)
+21│  «concrete»n · N              siguiente · anterior marca en el diff
+22│  «concrete»] · [              siguiente · anterior archivo
+23│  «concrete»ctrl+o             volver al sitio anterior
+24│  «concrete»o                  abrir en $EDITOR la línea citada o la del diff
+25│  «concrete»y                  copiar: la sonda, la cita, la ruta o la PR
+26│  «concrete»R                  volver a revisar la rama (pregunta antes: cuesta modelo)
+27│  «concrete»r                  releer la revisión
+28│  «concrete»q                  salir
+29│
+30│
+31│
+32│
+33│
+34│
+35│
+36│
+37│
+38│
+39│
+40│
+41│
+42│
+43│
+44│
+45│
+46│
+47│
+49│  «faint»esc cerrar
+── 58 {"key":"home"}
+── 59 {"key":"n"}
+── 60 {"key":"ctrl+o"}
+── 61 {"key":"down"}
+── 62 {"key":"1"}
+── 63 {"key":"3"}
+── 64 {"key":"enter"}
+── 65 {"key":"enter"}
+── 66 {"key":"enter"}
+── 67 {"key":"j"}
+── 68 {"resize":[200,50]}
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»revisor                                                                                                                             «faint»demo · feat/clip
+ 3│  «muted»head bbbbbbb · base aaaaaaa · gpt-6.2-sol high · 2 revisiones · 0,40 $ · estimado parcial · «muted→https://example.test/pr/1»PR
+── 69 {"resize":[60,18]}
+32 filas
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»revisor                        «faint»demo · feat/clip
+ 3│  «muted»head bbbbbbb · base aaaaaaa · gpt-6.2-sol high · 2 revis…
+30│  «concrete»1 para corregir · a se lo pasa a n_ein, o di «aplica la …
+31│  «faint»esc cerrar
+── 70 {"key":"shift+up"}
+── 71 {"key":"ctrl+u"}
+── 72 {"key":"end"}
+── 73 {"key":"y"}
+── 74 {"key":"k"}
+── 75 {"click":[15,7]}
+── 76 {"click":[66,6]}
+── 77 {"wheel":-1}
+── 78 {"click":[28,12]}
+── 79 {"key":"2"}
+── 80 {"key":"j"}
+── 81 {"key":"x"}
+── 82 {"key":"r"}
+── 83 {"key":"?"}
+18 filas
+ 9│  «muted»vigentes · 2 · seguridad 1
+10│
+11│«yellow/focusBand»▸«/focusBand» «concrete/focusBand+»01«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»alto«/focusBand» «muted/focusBand»·«/focusBand» «yellow/focusBand+»seguridad«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»fallo«/focusBand» «muted/focusBand»·«/focusBand» «concrete/focusBand»ya«/focusBand» «concrete/focusBand»estaba«/focusBand» «concrete/focusBand»antes«/focusBand» «concrete/focusBand»de«/focusBand» «concrete/focusBand»la«/focusBand» «concrete/focusBand»ra…
+12│     «concrete+»Corta nombres largos sin avisar de que falta texto, y
+13│     «concrete+»quien lee no sabe que el nombre seguía
+14│     «concrete»Un nombre largo se ve cortado.
+15│  «faint»↓ 463 líneas más · rueda o ctrl+d/ctrl+u
+16│  «concrete»1 para corregir · a se lo pasa a n_ein, o di «aplica la …
+17│  «faint»j/k mover · 1/2/3 valorar · espacio enviar · m motivo · …
+── 84 {"key":"y"}
+16│  «concrete»copiado si tu terminal lo permite: bash p.sh
+→ "copia bash p.sh"
+── 85 {"wheel":-1}
+── 86 {"key":"x"}
+16│  «concrete»2 para corregir · a se lo pasa a n_ein, o di «aplica la …
+→ "marca f1 true"
+── 87 {"wheel":1}
+ 9│     «concrete+»Corta nombres largos sin avisar de que falta texto, y
+10│     «concrete+»quien lee no sabe que el nombre seguía
+11│     «concrete»Un nombre largo se ve cortado.
+12│     «muted»detectado en: PR 1 · última comprobación: Integración
+13│     «muted»(sigue)
+14│     «faint»text.ts@bbbbbbb:L2 · long.ts@bbbbbbb:L40-L42 ·
+15│  «faint»↑ 3 · ↓ 460 líneas más · rueda o ctrl+d/ctrl+u
+── 88 {"apply":{"target":"claude · w1:p1"}}
+── 89 {"key":"["}
+── 90 {"key":"g"}
+ 9│  «muted»vigentes · 2 · seguridad 1
+10│
+11│«yellow/focusBand»▸«/focusBand» «concrete/focusBand+»01«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»alto«/focusBand» «muted/focusBand»·«/focusBand» «yellow/focusBand+»seguridad«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»fallo«/focusBand» «muted/focusBand»·«/focusBand» «concrete/focusBand»ya«/focusBand» «concrete/focusBand»estaba«/focusBand» «concrete/focusBand»antes«/focusBand» «concrete/focusBand»de«/focusBand» «concrete/focusBand»la«/focusBand» «concrete/focusBand»ra…
+12│     «concrete+»Corta nombres largos sin avisar de que falta texto, y
+13│     «concrete+»quien lee no sabe que el nombre seguía
+14│     «concrete»Un nombre largo se ve cortado.
+15│  «faint»↓ 463 líneas más · rueda o ctrl+d/ctrl+u
+── 91 {"key":"2"}
+16│  «concrete»1 para corregir · a se lo pasa a n_ein, o di «aplica la …
+→ "valora f1 descartar «lo veo»"
+── 92 {"key":"ctrl+d"}
+ 9│     «concrete+»Corta nombres largos sin avisar de que falta texto, y
+10│     «concrete+»quien lee no sabe que el nombre seguía
+11│     «concrete»Un nombre largo se ve cortado.
+12│     «muted»detectado en: PR 1 · última comprobación: Integración
+13│     «muted»(sigue)
+14│     «faint»text.ts@bbbbbbb:L2 · long.ts@bbbbbbb:L40-L42 ·
+15│  «faint»↑ 3 · ↓ 460 líneas más · rueda o ctrl+d/ctrl+u
+── 93 {"key":"G"}
+ 9│  «muted»· pendiente: falta mirar el modo claro en una pantalla
+10│  «muted»real, que aquí no se puede abrir por falta de permisos
+11│  «muted»del sistema
+12│  «faint»· omitido por la suite (esperado): e2e de Windows
+13│  «faint»· apartados: 1 (sin citas válidas o mal formados)
+14│     «faint»sin citas: el título decía otra cosa
+15│  «faint»↑ 463 líneas más · rueda o ctrl+d/ctrl+u
+── 94 {"text":"z"}
+── 95 {"resize":[130,12]}
+15 filas
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»revisor                                                                                              «faint»demo · feat/clip
+ 3│  «muted»head bbbbbbb · base aaaaaaa · gpt-6.2-sol high · 2 revisiones · 0,40 $ · estimado parcial · «muted→https://example.test/pr/1»PR
+ 9│«yellow/focusBand»▸«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»pendiente:«/focusBand» «muted/focusBand»no«/focusBand» «muted/focusBand»hay«/focusBand» «muted/focusBand»tests«/focusBand»                                                                                                      
+10│  «muted»· pendiente: falta mirar el modo claro en una pantalla real, que aquí no se puede abrir por falta
+11│  «muted»de permisos del sistema
+12│  «faint»↑ 457 · ↓ 3 líneas más · rueda o ctrl+d/ctrl+u
+13│  «concrete»1 para corregir · a se lo pasa a n_ein, o di «aplica la revisión»
+14│  «faint»j/k mover · 1/2/3 valorar · espacio enviar · m motivo · c cita · a aplicar · ? ayuda
+── 96 {"text":"z"}
+── 97 {"key":"3"}
+── 98 {"key":"pgdown"}
+ 9│  «muted»· pendiente: falta mirar el modo claro en una pantalla real, que aquí no se puede abrir por falta
+10│  «muted»de permisos del sistema
+11│  «faint»· omitido por la suite (esperado): e2e de Windows
+12│  «faint»↑ 458 · ↓ 2 líneas más · rueda o ctrl+d/ctrl+u
+── 99 {"key":"G"}
+ 9│  «faint»· omitido por la suite (esperado): e2e de Windows
+10│  «faint»· apartados: 1 (sin citas válidas o mal formados)
+11│     «faint»sin citas: el título decía otra cosa
+12│  «faint»↑ 460 líneas más · rueda o ctrl+d/ctrl+u
+── 100 {"key":"s"}
+── 101 {"key":"ctrl+u"}
+ 9│  «muted»de permisos del sistema
+10│  «faint»· omitido por la suite (esperado): e2e de Windows
+11│  «faint»· apartados: 1 (sin citas válidas o mal formados)
+12│  «faint»↑ 459 · ↓ 1 líneas más · rueda o ctrl+d/ctrl+u
+── 102 {"key":"3"}
+── 103 {"key":"j"}
+ 9│  «faint»· omitido por la suite (esperado): e2e de Windows
+10│  «faint»· apartados: 1 (sin citas válidas o mal formados)
+11│     «faint»sin citas: el título decía otra cosa
+12│  «faint»↑ 460 líneas más · rueda o ctrl+d/ctrl+u
+── 104 {"key":"g"}
+ 9│  «muted»vigentes · 2 · seguridad 1
+10│
+11│«yellow/focusBand»▸«/focusBand» «concrete/focusBand+»01«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»alto«/focusBand» «muted/focusBand»·«/focusBand» «yellow/focusBand+»seguridad«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»fallo«/focusBand» «muted/focusBand»·«/focusBand» «concrete/focusBand»ya«/focusBand» «concrete/focusBand»estaba«/focusBand» «concrete/focusBand»antes«/focusBand» «concrete/focusBand»de«/focusBand» «concrete/focusBand»la«/focusBand» «concrete/focusBand»rama«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»nuevo«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»sonda:«/focusBand» «muted/focusBand»fallo«/focusBand» «muted/focusBand»reproducido«/focusBand»                                  
+12│  «faint»↓ 460 líneas más · rueda o ctrl+d/ctrl+u
+── 105 {"click":[53,3]}
+── 106 {"key":"j"}
+ 9│
+10│«yellow/focusBand»▸«/focusBand» «concrete/focusBand+»01«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»alto«/focusBand» «muted/focusBand»·«/focusBand» «yellow/focusBand+»seguridad«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»fallo«/focusBand» «muted/focusBand»·«/focusBand» «concrete/focusBand»ya«/focusBand» «concrete/focusBand»estaba«/focusBand» «concrete/focusBand»antes«/focusBand» «concrete/focusBand»de«/focusBand» «concrete/focusBand»la«/focusBand» «concrete/focusBand»rama«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»nuevo«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»sonda:«/focusBand» «muted/focusBand»fallo«/focusBand» «muted/focusBand»reproducido«/focusBand»                                  
+11│     «concrete+»Corta nombres largos sin avisar de que falta texto, y quien lee no sabe que el nombre seguía
+12│  «faint»↑ 1 · ↓ 459 líneas más · rueda o ctrl+d/ctrl+u
+── 107 {"key":"s"}
+── 108 {"apply":{"code":"busy","detail":"working"}}
+── 109 {"apply":{"code":"busy","detail":"working"}}
+── 110 {"key":"space"}
+13│  «concrete»lo descartado no se envía a corregir

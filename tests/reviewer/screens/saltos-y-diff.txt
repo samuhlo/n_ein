@@ -1,0 +1,578 @@
+── 1 {"resize":[110,26]}
+26 filas
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»revisor                                                                          «faint»demo · feat/clip
+ 1│
+ 2│  «yellow»// «structure»000  «concrete»REVISIÓN · feat/clip
+ 3│  «muted»head bbbbbbb · base aaaaaaa · gpt-6.2-sol high · 2 revisiones · 0,40 $ · estimado parcial · «muted→https://example.test/pr/1»PR
+ 4│
+ 5│  «faint»qué cambia   «concrete+»hallazgos 4   «faint»cambios 3
+ 6│
+ 7│  «yellow»// «structure»002  «concrete»HALLAZGOS
+ 8│
+ 9│  «muted»vigentes · 2 · seguridad 1
+10│
+11│«yellow/focusBand»▸«/focusBand» «concrete/focusBand+»01«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»alto«/focusBand» «muted/focusBand»·«/focusBand» «yellow/focusBand+»seguridad«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»fallo«/focusBand» «muted/focusBand»·«/focusBand» «concrete/focusBand»ya«/focusBand» «concrete/focusBand»estaba«/focusBand» «concrete/focusBand»antes«/focusBand» «concrete/focusBand»de«/focusBand» «concrete/focusBand»la«/focusBand» «concrete/focusBand»rama«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»nuevo«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»sonda:«/focusBand» «muted/focusBand»fallo«/focusBand» «muted/focusBand»reproducido«/focusBand»              
+12│     «concrete+»Corta nombres largos sin avisar de que falta texto, y quien lee no sabe que el nombre seguía
+13│     «concrete»Un nombre largo se ve cortado.
+14│     «muted»detectado en: PR 1 · última comprobación: Integración (sigue)
+15│     «faint»text.ts@bbbbbbb:L2 · long.ts@bbbbbbb:L40-L42 · fuera.ts@ccccccc:L9
+16│     «muted»¿es válido?  «concrete+»1 vale  «faint»2 descartar  3 investigar
+17│     «concrete+»[✓] enviar a n_ein
+18│     «muted»motivo: lo veo
+19│
+20│  «concrete+»03 «muted»· medio · pregunta · nuevo
+21│     «concrete+»¿Y con emoji? 👩‍💻 日本語
+22│     «concrete»Un nombre largo se ve cortado.
+23│  «faint»↓ 21 líneas más · rueda o ctrl+d/ctrl+u
+24│  «concrete»1 para corregir · a se lo pasa a n_ein, o di «aplica la revisión»
+25│  «faint»j/k mover · 1/2/3 valorar · espacio enviar · m motivo · c cita · a aplicar · ? ayuda
+→ "vista "
+── 2 {"key":"c"}
+ 5│  «faint»qué cambia   hallazgos 4   «concrete+»cambios 3
+ 7│  «yellow»// «structure»003  «concrete»CAMBIOS
+ 9│  «concrete+»text.ts  «muted»+1 −1 · 1 ▸
+10│  «structure»@@ export function clip
+11│       «structure»1     1   «muted»export function clip(text: string): string {
+12│       «structure»2       «removed»−   return text;
+13│«yellow/focusBand»▸«/focusBand» «yellow/focusBand»▏«/focusBand»          «structure/focusBand»2«/focusBand» «added/focusBand»+«/focusBand»   «added/focusBand»return«/focusBand» «added/focusBand»text.slice(0,«/focusBand» «added/focusBand»3);«/focusBand» «added/focusBand»//«/focusBand» «added/focusBand»日本語«/focusBand» «added/focusBand»con«/focusBand» «added/focusBand»una«/focusBand» «added/focusBand»línea«/focusBand» «added/focusBand»que«/focusBand» «added/focusBand»sigue«/focusBand» «added/focusBand»hasta«/focusBand» «added/focusBand»que«/focusBand» «added/focusBand»ya«/focusBand» «added/focusBand»no«/focusBand» «added/focusBand»cabe«/focusBand» «added/focusBand»e…«/focusBand»  «concrete/focusBand+»▸«/focusBand» «concrete/focusBand+»01«/focusBand»  
+14│       «structure»3     3   «muted»}    // tab
+15│
+16│  «concrete+»long.ts  «muted»+80 −0 «faint»· plegado · enter abre
+17│
+18│  «concrete+»imagen.png  «muted»+0 −0
+19│    «faint»sin líneas de texto que mostrar
+20│
+21│
+22│
+23│
+25│  «faint»enter abrir · n/N marcas · ]/[ archivos · ctrl+o volver · ? ayuda
+── 3 {"key":"ctrl+o"}
+ 5│  «faint»qué cambia   «concrete+»hallazgos 4   «faint»cambios 3
+ 7│  «yellow»// «structure»002  «concrete»HALLAZGOS
+ 9│  «muted»vigentes · 2 · seguridad 1
+10│
+11│«yellow/focusBand»▸«/focusBand» «concrete/focusBand+»01«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»alto«/focusBand» «muted/focusBand»·«/focusBand» «yellow/focusBand+»seguridad«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»fallo«/focusBand» «muted/focusBand»·«/focusBand» «concrete/focusBand»ya«/focusBand» «concrete/focusBand»estaba«/focusBand» «concrete/focusBand»antes«/focusBand» «concrete/focusBand»de«/focusBand» «concrete/focusBand»la«/focusBand» «concrete/focusBand»rama«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»nuevo«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»sonda:«/focusBand» «muted/focusBand»fallo«/focusBand» «muted/focusBand»reproducido«/focusBand»              
+12│     «concrete+»Corta nombres largos sin avisar de que falta texto, y quien lee no sabe que el nombre seguía
+13│     «concrete»Un nombre largo se ve cortado.
+14│     «muted»detectado en: PR 1 · última comprobación: Integración (sigue)
+15│     «faint»text.ts@bbbbbbb:L2 · long.ts@bbbbbbb:L40-L42 · fuera.ts@ccccccc:L9
+16│     «muted»¿es válido?  «concrete+»1 vale  «faint»2 descartar  3 investigar
+17│     «concrete+»[✓] enviar a n_ein
+18│     «muted»motivo: lo veo
+19│
+20│  «concrete+»03 «muted»· medio · pregunta · nuevo
+21│     «concrete+»¿Y con emoji? 👩‍💻 日本語
+22│     «concrete»Un nombre largo se ve cortado.
+23│  «faint»↓ 21 líneas más · rueda o ctrl+d/ctrl+u
+25│  «faint»j/k mover · 1/2/3 valorar · espacio enviar · m motivo · c cita · a aplicar · ? ayuda
+── 4 {"key":"c"}
+ 5│  «faint»qué cambia   hallazgos 4   «concrete+»cambios 3
+ 7│  «yellow»// «structure»003  «concrete»CAMBIOS
+ 9│            «structure»28 «added»+ línea 28
+10│            «structure»29 «added»+ línea 29
+11│            «structure»30 «added»+ línea 30
+12│            «structure»31 «added»+ línea 31
+13│            «structure»32 «added»+ línea 32
+14│            «structure»33 «added»+ línea 33
+15│            «structure»34 «added»+ línea 34
+16│            «structure»35 «added»+ línea 35
+17│            «structure»36 «added»+ línea 36
+18│            «structure»37 «added»+ línea 37
+19│            «structure»38 «added»+ línea 38
+20│            «structure»39 «added»+ línea 39
+21│  «yellow»▏         «structure»40 «added»+ línea 40                                                                         «concrete+»▸ 01 ▸ 03
+22│«yellow/focusBand»▸«/focusBand»           «structure/focusBand»41«/focusBand» «added/focusBand»+«/focusBand» «added/focusBand»línea«/focusBand» «added/focusBand»41«/focusBand»                                                                                    
+23│  «faint»↑ 35 · ↓ 42 líneas más · rueda o ctrl+d/ctrl+u
+25│  «faint»enter abrir · n/N marcas · ]/[ archivos · ctrl+o volver · ? ayuda
+── 5 {"key":"o"}
+24│  «concrete»el archivo cambió desde la revisión: la línea puede no coincidir
+→ "edita /usr/long.ts:41"
+── 6 {"key":"y"}
+24│  «concrete»copiado si tu terminal lo permite: long.ts:41
+→ "copia long.ts:41"
+── 7 {"key":"enter"}
+24│  «concrete»1 para corregir · a se lo pasa a n_ein, o di «aplica la revisión»
+── 8 {"key":"ctrl+o"}
+ 5│  «faint»qué cambia   «concrete+»hallazgos 4   «faint»cambios 3
+ 7│  «yellow»// «structure»002  «concrete»HALLAZGOS
+ 9│  «muted»vigentes · 2 · seguridad 1
+10│
+11│«yellow/focusBand»▸«/focusBand» «concrete/focusBand+»01«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»alto«/focusBand» «muted/focusBand»·«/focusBand» «yellow/focusBand+»seguridad«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»fallo«/focusBand» «muted/focusBand»·«/focusBand» «concrete/focusBand»ya«/focusBand» «concrete/focusBand»estaba«/focusBand» «concrete/focusBand»antes«/focusBand» «concrete/focusBand»de«/focusBand» «concrete/focusBand»la«/focusBand» «concrete/focusBand»rama«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»nuevo«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»sonda:«/focusBand» «muted/focusBand»fallo«/focusBand» «muted/focusBand»reproducido«/focusBand»              
+12│     «concrete+»Corta nombres largos sin avisar de que falta texto, y quien lee no sabe que el nombre seguía
+13│     «concrete»Un nombre largo se ve cortado.
+14│     «muted»detectado en: PR 1 · última comprobación: Integración (sigue)
+15│     «faint»text.ts@bbbbbbb:L2 · long.ts@bbbbbbb:L40-L42 · fuera.ts@ccccccc:L9
+16│     «muted»¿es válido?  «concrete+»1 vale  «faint»2 descartar  3 investigar
+17│     «concrete+»[✓] enviar a n_ein
+18│     «muted»motivo: lo veo
+19│
+20│  «concrete+»03 «muted»· medio · pregunta · nuevo
+21│     «concrete+»¿Y con emoji? 👩‍💻 日本語
+22│     «concrete»Un nombre largo se ve cortado.
+23│  «faint»↓ 21 líneas más · rueda o ctrl+d/ctrl+u
+25│  «faint»j/k mover · 1/2/3 valorar · espacio enviar · m motivo · c cita · a aplicar · ? ayuda
+── 9 {"key":"ctrl+o"}
+── 10 {"key":"ctrl+o"}
+── 11 {"key":"tab"}
+ 5│  «faint»qué cambia   hallazgos 4   «concrete+»cambios 3
+ 7│  «yellow»// «structure»003  «concrete»CAMBIOS
+ 9│            «structure»28 «added»+ línea 28
+10│            «structure»29 «added»+ línea 29
+11│            «structure»30 «added»+ línea 30
+12│            «structure»31 «added»+ línea 31
+13│            «structure»32 «added»+ línea 32
+14│            «structure»33 «added»+ línea 33
+15│            «structure»34 «added»+ línea 34
+16│            «structure»35 «added»+ línea 35
+17│            «structure»36 «added»+ línea 36
+18│            «structure»37 «added»+ línea 37
+19│            «structure»38 «added»+ línea 38
+20│            «structure»39 «added»+ línea 39
+21│  «yellow»▏         «structure»40 «added»+ línea 40                                                                         «concrete+»▸ 01 ▸ 03
+22│«yellow/focusBand»▸«/focusBand»           «structure/focusBand»41«/focusBand» «added/focusBand»+«/focusBand» «added/focusBand»línea«/focusBand» «added/focusBand»41«/focusBand»                                                                                    
+23│  «faint»↑ 35 · ↓ 42 líneas más · rueda o ctrl+d/ctrl+u
+25│  «faint»enter abrir · n/N marcas · ]/[ archivos · ctrl+o volver · ? ayuda
+── 12 {"key":"n"}
+24│  «concrete»no hay marcas en el diff
+── 13 {"key":"n"}
+── 14 {"key":"n"}
+── 15 {"key":"N"}
+21│«yellow/focusBand»▸«/focusBand» «yellow/focusBand»▏«/focusBand»         «structure/focusBand»40«/focusBand» «added/focusBand»+«/focusBand» «added/focusBand»línea«/focusBand» «added/focusBand»40«/focusBand»                                                                         «concrete/focusBand+»▸«/focusBand» «concrete/focusBand+»01«/focusBand» «concrete/focusBand+»▸«/focusBand» «concrete/focusBand+»03«/focusBand»  
+22│            «structure»41 «added»+ línea 41
+24│  «concrete»1 para corregir · a se lo pasa a n_ein, o di «aplica la revisión»
+── 16 {"key":"N"}
+ 9│«yellow/focusBand»▸«/focusBand» «yellow/focusBand»▏«/focusBand»          «structure/focusBand»2«/focusBand» «added/focusBand»+«/focusBand»   «added/focusBand»return«/focusBand» «added/focusBand»text.slice(0,«/focusBand» «added/focusBand»3);«/focusBand» «added/focusBand»//«/focusBand» «added/focusBand»日本語«/focusBand» «added/focusBand»con«/focusBand» «added/focusBand»una«/focusBand» «added/focusBand»línea«/focusBand» «added/focusBand»que«/focusBand» «added/focusBand»sigue«/focusBand» «added/focusBand»hasta«/focusBand» «added/focusBand»que«/focusBand» «added/focusBand»ya«/focusBand» «added/focusBand»no«/focusBand» «added/focusBand»cabe«/focusBand» «added/focusBand»e…«/focusBand»  «concrete/focusBand+»▸«/focusBand» «concrete/focusBand+»01«/focusBand»  
+10│       «structure»3     3   «muted»}    // tab
+11│
+12│  «concrete+»long.ts  «muted»+80 −0
+13│             «structure»1 «added»+ línea 1
+14│             «structure»2 «added»+ línea 2
+15│             «structure»3 «added»+ línea 3
+16│             «structure»4 «added»+ línea 4
+17│             «structure»5 «added»+ línea 5
+18│             «structure»6 «added»+ línea 6
+19│             «structure»7 «added»+ línea 7
+20│             «structure»8 «added»+ línea 8
+21│             «structure»9 «added»+ línea 9
+22│            «structure»10 «added»+ línea 10
+23│  «faint»↑ 4 · ↓ 73 líneas más · rueda o ctrl+d/ctrl+u
+── 17 {"key":"N"}
+24│  «concrete»no hay marcas en el diff
+── 18 {"key":"]"}
+ 9│  «yellow»▏          «structure»2 «added»+   return text.slice(0, 3); // 日本語 con una línea que sigue hasta que ya no cabe e…  «concrete+»▸ 01
+12│«yellow/focusBand»▸«/focusBand» «concrete/focusBand+»long.ts«/focusBand»  «muted/focusBand»+80«/focusBand» «muted/focusBand»−0«/focusBand»                                                                                            
+24│  «concrete»1 para corregir · a se lo pasa a n_ein, o di «aplica la revisión»
+── 19 {"key":"]"}
+ 9│            «structure»69 «added»+ línea 69
+10│            «structure»70 «added»+ línea 70
+11│            «structure»71 «added»+ línea 71
+12│            «structure»72 «added»+ línea 72
+13│            «structure»73 «added»+ línea 73
+14│            «structure»74 «added»+ línea 74
+15│            «structure»75 «added»+ línea 75
+16│            «structure»76 «added»+ línea 76
+17│            «structure»77 «added»+ línea 77
+18│            «structure»78 «added»+ línea 78
+19│            «structure»79 «added»+ línea 79
+20│            «structure»80 «added»+ línea 80
+21│
+22│«yellow/focusBand»▸«/focusBand» «concrete/focusBand+»imagen.png«/focusBand»  «muted/focusBand»+0«/focusBand» «muted/focusBand»−0«/focusBand»                                                                                          
+23│  «faint»↑ 76 · ↓ 1 líneas más · rueda o ctrl+d/ctrl+u
+── 20 {"key":"]"}
+── 21 {"key":"["}
+ 9│«yellow/focusBand»▸«/focusBand» «concrete/focusBand+»long.ts«/focusBand»  «muted/focusBand»+80«/focusBand» «muted/focusBand»−0«/focusBand»                                                                                            
+10│             «structure»1 «added»+ línea 1
+11│             «structure»2 «added»+ línea 2
+12│             «structure»3 «added»+ línea 3
+13│             «structure»4 «added»+ línea 4
+14│             «structure»5 «added»+ línea 5
+15│             «structure»6 «added»+ línea 6
+16│             «structure»7 «added»+ línea 7
+17│             «structure»8 «added»+ línea 8
+18│             «structure»9 «added»+ línea 9
+19│            «structure»10 «added»+ línea 10
+20│            «structure»11 «added»+ línea 11
+21│            «structure»12 «added»+ línea 12
+22│            «structure»13 «added»+ línea 13
+23│  «faint»↑ 7 · ↓ 70 líneas más · rueda o ctrl+d/ctrl+u
+── 22 {"key":"enter"}
+ 9│  «concrete+»text.ts  «muted»+1 −1 · 1 ▸
+10│  «structure»@@ export function clip
+11│       «structure»1     1   «muted»export function clip(text: string): string {
+12│       «structure»2       «removed»−   return text;
+13│  «yellow»▏          «structure»2 «added»+   return text.slice(0, 3); // 日本語 con una línea que sigue hasta que ya no cabe e…  «concrete+»▸ 01
+14│       «structure»3     3   «muted»}    // tab
+15│
+16│«yellow/focusBand»▸«/focusBand» «concrete/focusBand+»long.ts«/focusBand»  «muted/focusBand»+80«/focusBand» «muted/focusBand»−0«/focusBand» «faint/focusBand»·«/focusBand» «faint/focusBand»plegado«/focusBand» «faint/focusBand»·«/focusBand» «faint/focusBand»enter«/focusBand» «faint/focusBand»abre«/focusBand»                                                                     
+17│
+18│  «concrete+»imagen.png  «muted»+0 −0
+19│    «faint»sin líneas de texto que mostrar
+20│
+21│
+22│
+23│
+── 23 {"key":"o"}
+24│  «concrete»el archivo cambió desde la revisión: la línea puede no coincidir
+→ "edita /usr/long.ts:1"
+── 24 {"key":"enter"}
+16│«yellow/focusBand»▸«/focusBand» «concrete/focusBand+»long.ts«/focusBand»  «muted/focusBand»+80«/focusBand» «muted/focusBand»−0«/focusBand»                                                                                            
+17│             «structure»1 «added»+ línea 1
+18│             «structure»2 «added»+ línea 2
+19│             «structure»3 «added»+ línea 3
+20│             «structure»4 «added»+ línea 4
+21│             «structure»5 «added»+ línea 5
+22│             «structure»6 «added»+ línea 6
+23│  «faint»↓ 77 líneas más · rueda o ctrl+d/ctrl+u
+24│  «concrete»1 para corregir · a se lo pasa a n_ein, o di «aplica la revisión»
+── 25 {"key":"y"}
+24│  «concrete»copiado si tu terminal lo permite: long.ts
+→ "copia long.ts"
+── 26 {"key":"G"}
+ 9│            «structure»70 «added»+ línea 70
+10│            «structure»71 «added»+ línea 71
+11│            «structure»72 «added»+ línea 72
+12│            «structure»73 «added»+ línea 73
+13│            «structure»74 «added»+ línea 74
+14│            «structure»75 «added»+ línea 75
+15│            «structure»76 «added»+ línea 76
+16│            «structure»77 «added»+ línea 77
+17│            «structure»78 «added»+ línea 78
+18│            «structure»79 «added»+ línea 79
+19│            «structure»80 «added»+ línea 80
+20│
+21│«yellow/focusBand»▸«/focusBand» «concrete/focusBand+»imagen.png«/focusBand»  «muted/focusBand»+0«/focusBand» «muted/focusBand»−0«/focusBand»                                                                                          
+22│    «faint»sin líneas de texto que mostrar
+23│  «faint»↑ 77 líneas más · rueda o ctrl+d/ctrl+u
+24│  «concrete»1 para corregir · a se lo pasa a n_ein, o di «aplica la revisión»
+── 27 {"key":"g"}
+ 9│«yellow/focusBand»▸«/focusBand» «concrete/focusBand+»text.ts«/focusBand»  «muted/focusBand»+1«/focusBand» «muted/focusBand»−1«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»1«/focusBand» «muted/focusBand»▸«/focusBand»                                                                                       
+10│  «structure»@@ export function clip
+11│       «structure»1     1   «muted»export function clip(text: string): string {
+12│       «structure»2       «removed»−   return text;
+13│  «yellow»▏          «structure»2 «added»+   return text.slice(0, 3); // 日本語 con una línea que sigue hasta que ya no cabe e…  «concrete+»▸ 01
+14│       «structure»3     3   «muted»}    // tab
+15│
+16│  «concrete+»long.ts  «muted»+80 −0
+17│             «structure»1 «added»+ línea 1
+18│             «structure»2 «added»+ línea 2
+19│             «structure»3 «added»+ línea 3
+20│             «structure»4 «added»+ línea 4
+21│             «structure»5 «added»+ línea 5
+22│             «structure»6 «added»+ línea 6
+23│  «faint»↓ 77 líneas más · rueda o ctrl+d/ctrl+u
+── 28 {"key":"j"}
+ 9│  «concrete+»text.ts  «muted»+1 −1 · 1 ▸
+10│«yellow/focusBand»▸«/focusBand» «structure/focusBand»@@«/focusBand» «structure/focusBand»export«/focusBand» «structure/focusBand»function«/focusBand» «structure/focusBand»clip«/focusBand»                                                                                    
+── 29 {"key":"j"}
+10│  «structure»@@ export function clip
+11│«yellow/focusBand»▸«/focusBand»      «structure/focusBand»1«/focusBand»     «structure/focusBand»1«/focusBand»   «muted/focusBand»export«/focusBand» «muted/focusBand»function«/focusBand» «muted/focusBand»clip(text:«/focusBand» «muted/focusBand»string):«/focusBand» «muted/focusBand»string«/focusBand» «muted/focusBand»{«/focusBand»                                                
+── 30 {"key":"j"}
+11│       «structure»1     1   «muted»export function clip(text: string): string {
+12│«yellow/focusBand»▸«/focusBand»      «structure/focusBand»2«/focusBand»       «removed/focusBand»−«/focusBand»   «removed/focusBand»return«/focusBand» «removed/focusBand»text;«/focusBand»                                                                              
+── 31 {"key":"j"}
+12│       «structure»2       «removed»−   return text;
+13│«yellow/focusBand»▸«/focusBand» «yellow/focusBand»▏«/focusBand»          «structure/focusBand»2«/focusBand» «added/focusBand»+«/focusBand»   «added/focusBand»return«/focusBand» «added/focusBand»text.slice(0,«/focusBand» «added/focusBand»3);«/focusBand» «added/focusBand»//«/focusBand» «added/focusBand»日本語«/focusBand» «added/focusBand»con«/focusBand» «added/focusBand»una«/focusBand» «added/focusBand»línea«/focusBand» «added/focusBand»que«/focusBand» «added/focusBand»sigue«/focusBand» «added/focusBand»hasta«/focusBand» «added/focusBand»que«/focusBand» «added/focusBand»ya«/focusBand» «added/focusBand»no«/focusBand» «added/focusBand»cabe«/focusBand» «added/focusBand»e…«/focusBand»  «concrete/focusBand+»▸«/focusBand» «concrete/focusBand+»01«/focusBand»  
+── 32 {"key":"j"}
+13│  «yellow»▏          «structure»2 «added»+   return text.slice(0, 3); // 日本語 con una línea que sigue hasta que ya no cabe e…  «concrete+»▸ 01
+14│«yellow/focusBand»▸«/focusBand»      «structure/focusBand»3«/focusBand»     «structure/focusBand»3«/focusBand»   «muted/focusBand»}«/focusBand»    «muted/focusBand»//«/focusBand» «muted/focusBand»tab«/focusBand»                                                                                 
+── 33 {"key":"j"}
+14│       «structure»3     3   «muted»}    // tab
+16│«yellow/focusBand»▸«/focusBand» «concrete/focusBand+»long.ts«/focusBand»  «muted/focusBand»+80«/focusBand» «muted/focusBand»−0«/focusBand»                                                                                            
+── 34 {"key":"j"}
+16│  «concrete+»long.ts  «muted»+80 −0
+17│«yellow/focusBand»▸«/focusBand»            «structure/focusBand»1«/focusBand» «added/focusBand»+«/focusBand» «added/focusBand»línea«/focusBand» «added/focusBand»1«/focusBand»                                                                                     
+── 35 {"key":"j"}
+17│             «structure»1 «added»+ línea 1
+18│«yellow/focusBand»▸«/focusBand»            «structure/focusBand»2«/focusBand» «added/focusBand»+«/focusBand» «added/focusBand»línea«/focusBand» «added/focusBand»2«/focusBand»                                                                                     
+── 36 {"key":"j"}
+18│             «structure»2 «added»+ línea 2
+19│«yellow/focusBand»▸«/focusBand»            «structure/focusBand»3«/focusBand» «added/focusBand»+«/focusBand» «added/focusBand»línea«/focusBand» «added/focusBand»3«/focusBand»                                                                                     
+── 37 {"key":"o"}
+24│  «concrete»el archivo cambió desde la revisión: la línea puede no coincidir
+→ "edita /usr/long.ts:3"
+── 38 {"key":"y"}
+24│  «concrete»copiado si tu terminal lo permite: long.ts:3
+→ "copia long.ts:3"
+── 39 {"key":"ctrl+d"}
+ 9│  «yellow»▏          «structure»2 «added»+   return text.slice(0, 3); // 日本語 con una línea que sigue hasta que ya no cabe e…  «concrete+»▸ 01
+10│       «structure»3     3   «muted»}    // tab
+11│
+12│  «concrete+»long.ts  «muted»+80 −0
+13│             «structure»1 «added»+ línea 1
+14│             «structure»2 «added»+ línea 2
+15│             «structure»3 «added»+ línea 3
+16│             «structure»4 «added»+ línea 4
+17│             «structure»5 «added»+ línea 5
+18│             «structure»6 «added»+ línea 6
+19│             «structure»7 «added»+ línea 7
+20│             «structure»8 «added»+ línea 8
+21│             «structure»9 «added»+ línea 9
+22│«yellow/focusBand»▸«/focusBand»           «structure/focusBand»10«/focusBand» «added/focusBand»+«/focusBand» «added/focusBand»línea«/focusBand» «added/focusBand»10«/focusBand»                                                                                    
+23│  «faint»↑ 4 · ↓ 73 líneas más · rueda o ctrl+d/ctrl+u
+24│  «concrete»1 para corregir · a se lo pasa a n_ein, o di «aplica la revisión»
+── 40 {"key":"ctrl+d"}
+ 9│             «structure»4 «added»+ línea 4
+10│             «structure»5 «added»+ línea 5
+11│             «structure»6 «added»+ línea 6
+12│             «structure»7 «added»+ línea 7
+13│             «structure»8 «added»+ línea 8
+14│             «structure»9 «added»+ línea 9
+15│            «structure»10 «added»+ línea 10
+16│            «structure»11 «added»+ línea 11
+17│            «structure»12 «added»+ línea 12
+18│            «structure»13 «added»+ línea 13
+19│            «structure»14 «added»+ línea 14
+20│            «structure»15 «added»+ línea 15
+21│            «structure»16 «added»+ línea 16
+22│«yellow/focusBand»▸«/focusBand»           «structure/focusBand»17«/focusBand» «added/focusBand»+«/focusBand» «added/focusBand»línea«/focusBand» «added/focusBand»17«/focusBand»                                                                                    
+23│  «faint»↑ 11 · ↓ 66 líneas más · rueda o ctrl+d/ctrl+u
+── 41 {"key":"ctrl+d"}
+ 9│            «structure»11 «added»+ línea 11
+10│            «structure»12 «added»+ línea 12
+11│            «structure»13 «added»+ línea 13
+12│            «structure»14 «added»+ línea 14
+13│            «structure»15 «added»+ línea 15
+14│            «structure»16 «added»+ línea 16
+15│            «structure»17 «added»+ línea 17
+16│            «structure»18 «added»+ línea 18
+17│            «structure»19 «added»+ línea 19
+18│            «structure»20 «added»+ línea 20
+19│            «structure»21 «added»+ línea 21
+20│            «structure»22 «added»+ línea 22
+21│            «structure»23 «added»+ línea 23
+22│«yellow/focusBand»▸«/focusBand»           «structure/focusBand»24«/focusBand» «added/focusBand»+«/focusBand» «added/focusBand»línea«/focusBand» «added/focusBand»24«/focusBand»                                                                                    
+23│  «faint»↑ 18 · ↓ 59 líneas más · rueda o ctrl+d/ctrl+u
+── 42 {"key":"ctrl+d"}
+ 9│            «structure»18 «added»+ línea 18
+10│            «structure»19 «added»+ línea 19
+11│            «structure»20 «added»+ línea 20
+12│            «structure»21 «added»+ línea 21
+13│            «structure»22 «added»+ línea 22
+14│            «structure»23 «added»+ línea 23
+15│            «structure»24 «added»+ línea 24
+16│            «structure»25 «added»+ línea 25
+17│            «structure»26 «added»+ línea 26
+18│            «structure»27 «added»+ línea 27
+19│            «structure»28 «added»+ línea 28
+20│            «structure»29 «added»+ línea 29
+21│            «structure»30 «added»+ línea 30
+22│«yellow/focusBand»▸«/focusBand»           «structure/focusBand»31«/focusBand» «added/focusBand»+«/focusBand» «added/focusBand»línea«/focusBand» «added/focusBand»31«/focusBand»                                                                                    
+23│  «faint»↑ 25 · ↓ 52 líneas más · rueda o ctrl+d/ctrl+u
+── 43 {"key":"ctrl+u"}
+15│«yellow/focusBand»▸«/focusBand»           «structure/focusBand»24«/focusBand» «added/focusBand»+«/focusBand» «added/focusBand»línea«/focusBand» «added/focusBand»24«/focusBand»                                                                                    
+22│            «structure»31 «added»+ línea 31
+── 44 {"key":"ctrl+u"}
+ 9│«yellow/focusBand»▸«/focusBand»           «structure/focusBand»17«/focusBand» «added/focusBand»+«/focusBand» «added/focusBand»línea«/focusBand» «added/focusBand»17«/focusBand»                                                                                    
+10│            «structure»18 «added»+ línea 18
+11│            «structure»19 «added»+ línea 19
+12│            «structure»20 «added»+ línea 20
+13│            «structure»21 «added»+ línea 21
+14│            «structure»22 «added»+ línea 22
+15│            «structure»23 «added»+ línea 23
+16│            «structure»24 «added»+ línea 24
+17│            «structure»25 «added»+ línea 25
+18│            «structure»26 «added»+ línea 26
+19│            «structure»27 «added»+ línea 27
+20│            «structure»28 «added»+ línea 28
+21│            «structure»29 «added»+ línea 29
+22│            «structure»30 «added»+ línea 30
+23│  «faint»↑ 24 · ↓ 53 líneas más · rueda o ctrl+d/ctrl+u
+── 45 {"key":"ctrl+u"}
+ 9│«yellow/focusBand»▸«/focusBand»           «structure/focusBand»10«/focusBand» «added/focusBand»+«/focusBand» «added/focusBand»línea«/focusBand» «added/focusBand»10«/focusBand»                                                                                    
+10│            «structure»11 «added»+ línea 11
+11│            «structure»12 «added»+ línea 12
+12│            «structure»13 «added»+ línea 13
+13│            «structure»14 «added»+ línea 14
+14│            «structure»15 «added»+ línea 15
+15│            «structure»16 «added»+ línea 16
+16│            «structure»17 «added»+ línea 17
+17│            «structure»18 «added»+ línea 18
+18│            «structure»19 «added»+ línea 19
+19│            «structure»20 «added»+ línea 20
+20│            «structure»21 «added»+ línea 21
+21│            «structure»22 «added»+ línea 22
+22│            «structure»23 «added»+ línea 23
+23│  «faint»↑ 17 · ↓ 60 líneas más · rueda o ctrl+d/ctrl+u
+── 46 {"key":"ctrl+u"}
+ 9│«yellow/focusBand»▸«/focusBand»            «structure/focusBand»3«/focusBand» «added/focusBand»+«/focusBand» «added/focusBand»línea«/focusBand» «added/focusBand»3«/focusBand»                                                                                     
+10│             «structure»4 «added»+ línea 4
+11│             «structure»5 «added»+ línea 5
+12│             «structure»6 «added»+ línea 6
+13│             «structure»7 «added»+ línea 7
+14│             «structure»8 «added»+ línea 8
+15│             «structure»9 «added»+ línea 9
+16│            «structure»10 «added»+ línea 10
+17│            «structure»11 «added»+ línea 11
+18│            «structure»12 «added»+ línea 12
+19│            «structure»13 «added»+ línea 13
+20│            «structure»14 «added»+ línea 14
+21│            «structure»15 «added»+ línea 15
+22│            «structure»16 «added»+ línea 16
+23│  «faint»↑ 10 · ↓ 67 líneas más · rueda o ctrl+d/ctrl+u
+── 47 {"key":"ctrl+u"}
+ 9│«yellow/focusBand»▸«/focusBand»      «structure/focusBand»2«/focusBand»       «removed/focusBand»−«/focusBand»   «removed/focusBand»return«/focusBand» «removed/focusBand»text;«/focusBand»                                                                              
+10│  «yellow»▏          «structure»2 «added»+   return text.slice(0, 3); // 日本語 con una línea que sigue hasta que ya no cabe e…  «concrete+»▸ 01
+11│       «structure»3     3   «muted»}    // tab
+12│
+13│  «concrete+»long.ts  «muted»+80 −0
+14│             «structure»1 «added»+ línea 1
+15│             «structure»2 «added»+ línea 2
+16│             «structure»3 «added»+ línea 3
+17│             «structure»4 «added»+ línea 4
+18│             «structure»5 «added»+ línea 5
+19│             «structure»6 «added»+ línea 6
+20│             «structure»7 «added»+ línea 7
+21│             «structure»8 «added»+ línea 8
+22│             «structure»9 «added»+ línea 9
+23│  «faint»↑ 3 · ↓ 74 líneas más · rueda o ctrl+d/ctrl+u
+── 48 {"key":"shift+tab"}
+ 5│  «faint»qué cambia   «concrete+»hallazgos 4   «faint»cambios 3
+ 7│  «yellow»// «structure»002  «concrete»HALLAZGOS
+ 9│  «muted»vigentes · 2 · seguridad 1
+10│
+11│«yellow/focusBand»▸«/focusBand» «concrete/focusBand+»01«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»alto«/focusBand» «muted/focusBand»·«/focusBand» «yellow/focusBand+»seguridad«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»fallo«/focusBand» «muted/focusBand»·«/focusBand» «concrete/focusBand»ya«/focusBand» «concrete/focusBand»estaba«/focusBand» «concrete/focusBand»antes«/focusBand» «concrete/focusBand»de«/focusBand» «concrete/focusBand»la«/focusBand» «concrete/focusBand»rama«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»nuevo«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»sonda:«/focusBand» «muted/focusBand»fallo«/focusBand» «muted/focusBand»reproducido«/focusBand»              
+12│     «concrete+»Corta nombres largos sin avisar de que falta texto, y quien lee no sabe que el nombre seguía
+13│     «concrete»Un nombre largo se ve cortado.
+14│     «muted»detectado en: PR 1 · última comprobación: Integración (sigue)
+15│     «faint»text.ts@bbbbbbb:L2 · long.ts@bbbbbbb:L40-L42 · fuera.ts@ccccccc:L9
+16│     «muted»¿es válido?  «concrete+»1 vale  «faint»2 descartar  3 investigar
+17│     «concrete+»[✓] enviar a n_ein
+18│     «muted»motivo: lo veo
+19│
+20│  «concrete+»03 «muted»· medio · pregunta · nuevo
+21│     «concrete+»¿Y con emoji? 👩‍💻 日本語
+22│     «concrete»Un nombre largo se ve cortado.
+23│  «faint»↓ 21 líneas más · rueda o ctrl+d/ctrl+u
+25│  «faint»j/k mover · 1/2/3 valorar · espacio enviar · m motivo · c cita · a aplicar · ? ayuda
+── 49 {"key":"shift+tab"}
+ 5│  «concrete+»qué cambia   «faint»hallazgos 4   cambios 3
+ 7│  «yellow»// «structure»001  «concrete»QUÉ CAMBIA
+ 9│  «muted»especificación: docs/work/x.md del head
+11│  «concrete»Recorta el texto que no cabe en la columna de nombres y lo dice con tres puntos, para que la tabla
+12│  «concrete»no se descoloque en pantallas estrechas ni en las anchas.
+13│
+14│«yellow/focusBand»▸«/focusBand» «structure/focusBand»1.«/focusBand» «concrete/focusBand+»El«/focusBand» «concrete/focusBand+»recorte«/focusBand»                                                                                              
+15│     «muted»Ahora corta a tres. Los nombres se ven cortados.
+16│     «faint»text.ts
+17│
+18│  «structure»2. «concrete+»La tabla larga
+19│     «muted»Ochenta filas nuevas.
+20│     «faint»no-está.ts · long.ts
+21│
+22│  «structure»3. «concrete+»Sin ficheros
+23│  «faint»↓ 8 líneas más · rueda o ctrl+d/ctrl+u
+25│  «faint»tab vistas · j/k mover · enter abrir · / filtrar · ? ayuda · q salir
+── 50 {"key":"enter"}
+ 5│  «faint»qué cambia   hallazgos 4   «concrete+»cambios 3
+ 7│  «yellow»// «structure»003  «concrete»CAMBIOS
+ 9│«yellow/focusBand»▸«/focusBand» «concrete/focusBand+»text.ts«/focusBand»  «muted/focusBand»+1«/focusBand» «muted/focusBand»−1«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»1«/focusBand» «muted/focusBand»▸«/focusBand»                                                                                       
+10│  «structure»@@ export function clip
+11│       «structure»1     1   «muted»export function clip(text: string): string {
+12│       «structure»2       «removed»−   return text;
+13│  «yellow»▏          «structure»2 «added»+   return text.slice(0, 3); // 日本語 con una línea que sigue hasta que ya no cabe e…  «concrete+»▸ 01
+14│       «structure»3     3   «muted»}    // tab
+15│
+16│  «concrete+»long.ts  «muted»+80 −0
+17│             «structure»1 «added»+ línea 1
+18│             «structure»2 «added»+ línea 2
+19│             «structure»3 «added»+ línea 3
+20│             «structure»4 «added»+ línea 4
+21│             «structure»5 «added»+ línea 5
+22│             «structure»6 «added»+ línea 6
+23│  «faint»↓ 77 líneas más · rueda o ctrl+d/ctrl+u
+25│  «faint»enter abrir · n/N marcas · ]/[ archivos · ctrl+o volver · ? ayuda
+── 51 {"key":"ctrl+o"}
+ 5│  «concrete+»qué cambia   «faint»hallazgos 4   cambios 3
+ 7│  «yellow»// «structure»001  «concrete»QUÉ CAMBIA
+ 9│  «muted»especificación: docs/work/x.md del head
+10│
+11│  «concrete»Recorta el texto que no cabe en la columna de nombres y lo dice con tres puntos, para que la tabla
+12│  «concrete»no se descoloque en pantallas estrechas ni en las anchas.
+13│
+14│«yellow/focusBand»▸«/focusBand» «structure/focusBand»1.«/focusBand» «concrete/focusBand+»El«/focusBand» «concrete/focusBand+»recorte«/focusBand»                                                                                              
+15│     «muted»Ahora corta a tres. Los nombres se ven cortados.
+16│     «faint»text.ts
+17│
+18│  «structure»2. «concrete+»La tabla larga
+19│     «muted»Ochenta filas nuevas.
+20│     «faint»no-está.ts · long.ts
+21│
+22│  «structure»3. «concrete+»Sin ficheros
+23│  «faint»↓ 8 líneas más · rueda o ctrl+d/ctrl+u
+25│  «faint»tab vistas · j/k mover · enter abrir · / filtrar · ? ayuda · q salir
+── 52 {"key":"j"}
+14│  «structure»1. «concrete+»El recorte
+18│«yellow/focusBand»▸«/focusBand» «structure/focusBand»2.«/focusBand» «concrete/focusBand+»La«/focusBand» «concrete/focusBand+»tabla«/focusBand» «concrete/focusBand+»larga«/focusBand»                                                                                          
+── 53 {"key":"enter"}
+ 5│  «faint»qué cambia   hallazgos 4   «concrete+»cambios 3
+ 7│  «yellow»// «structure»003  «concrete»CAMBIOS
+ 9│  «concrete+»text.ts  «muted»+1 −1 · 1 ▸
+10│  «structure»@@ export function clip
+11│       «structure»1     1   «muted»export function clip(text: string): string {
+12│       «structure»2       «removed»−   return text;
+13│  «yellow»▏          «structure»2 «added»+   return text.slice(0, 3); // 日本語 con una línea que sigue hasta que ya no cabe e…  «concrete+»▸ 01
+14│       «structure»3     3   «muted»}    // tab
+15│
+16│«yellow/focusBand»▸«/focusBand» «concrete/focusBand+»long.ts«/focusBand»  «muted/focusBand»+80«/focusBand» «muted/focusBand»−0«/focusBand»                                                                                            
+17│             «structure»1 «added»+ línea 1
+18│             «structure»2 «added»+ línea 2
+19│             «structure»3 «added»+ línea 3
+20│             «structure»4 «added»+ línea 4
+21│             «structure»5 «added»+ línea 5
+22│             «structure»6 «added»+ línea 6
+23│  «faint»↓ 77 líneas más · rueda o ctrl+d/ctrl+u
+25│  «faint»enter abrir · n/N marcas · ]/[ archivos · ctrl+o volver · ? ayuda
+── 54 {"key":"ctrl+o"}
+ 5│  «concrete+»qué cambia   «faint»hallazgos 4   cambios 3
+ 7│  «yellow»// «structure»001  «concrete»QUÉ CAMBIA
+ 9│  «muted»especificación: docs/work/x.md del head
+10│
+11│  «concrete»Recorta el texto que no cabe en la columna de nombres y lo dice con tres puntos, para que la tabla
+12│  «concrete»no se descoloque en pantallas estrechas ni en las anchas.
+13│
+14│  «structure»1. «concrete+»El recorte
+15│     «muted»Ahora corta a tres. Los nombres se ven cortados.
+16│     «faint»text.ts
+17│
+18│«yellow/focusBand»▸«/focusBand» «structure/focusBand»2.«/focusBand» «concrete/focusBand+»La«/focusBand» «concrete/focusBand+»tabla«/focusBand» «concrete/focusBand+»larga«/focusBand»                                                                                          
+19│     «muted»Ochenta filas nuevas.
+20│     «faint»no-está.ts · long.ts
+21│
+22│  «structure»3. «concrete+»Sin ficheros
+23│  «faint»↓ 8 líneas más · rueda o ctrl+d/ctrl+u
+25│  «faint»tab vistas · j/k mover · enter abrir · / filtrar · ? ayuda · q salir
+── 55 {"key":"j"}
+ 9│
+10│  «concrete»Recorta el texto que no cabe en la columna de nombres y lo dice con tres puntos, para que la tabla
+11│  «concrete»no se descoloque en pantallas estrechas ni en las anchas.
+12│
+13│  «structure»1. «concrete+»El recorte
+14│     «muted»Ahora corta a tres. Los nombres se ven cortados.
+15│     «faint»text.ts
+16│
+17│  «structure»2. «concrete+»La tabla larga
+18│     «muted»Ochenta filas nuevas.
+19│     «faint»no-está.ts · long.ts
+20│
+21│«yellow/focusBand»▸«/focusBand» «structure/focusBand»3.«/focusBand» «concrete/focusBand+»Sin«/focusBand» «concrete/focusBand+»ficheros«/focusBand»                                                                                            
+22│     «muted»Solo se explica.
+23│  «faint»↑ 1 · ↓ 7 líneas más · rueda o ctrl+d/ctrl+u
+── 56 {"key":"enter"}
+── 57 {"key":"y"}
+── 58 {"key":"j"}
+10│  «structure»2. «concrete+»La tabla larga
+11│     «muted»Ochenta filas nuevas.
+12│     «faint»no-está.ts · long.ts
+13│
+14│  «structure»3. «concrete+»Sin ficheros
+15│     «muted»Solo se explica.
+17│«yellow/focusBand»▸«/focusBand» «muted/focusBand»capturas«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»2«/focusBand»                                                                                               
+18│     «concrete»Menú a 240 px · .test-artifacts/menu.png
+19│     «faint»bun e2e
+20│     «faint»/runs/r2/screenshots/a.png
+21│     «concrete»Borrada · x.png
+22│     «yellow»la imagen ya no está en la carpeta de la revisión
+23│  «faint»↑ 8 líneas más · rueda o ctrl+d/ctrl+u
+── 59 {"key":"y"}
+── 60 {"key":"o"}
+24│  «concrete»aquí no hay un archivo que abrir

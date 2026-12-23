@@ -3,7 +3,8 @@
 // El revisor entrega «aplica la revisión» por un socket privado de esta
 // terminal. Por él no viaja texto libre: la frase la compone quien escucha.
 // Solo entra con la sesión que lo abrió, parada y sin nada a medio escribir.
-// El protocolo es el de go/internal/reviewer/direct.go.
+// Quien entrega es previewer/src/tui/apply.ts, y puede ser de otra versión: el
+// formato de la petición no cambia sin más.
 // =============================================================================
 import { mkdtempSync, rmSync } from "node:fs";
 import { realpath } from "node:fs/promises";
@@ -19,6 +20,8 @@ export const REVIEW_SOCKET = "N_EIN_REVIEW_SOCKET";
 const ANSWER_MS = 8_000;
 const REQUEST_BYTES = 16_384;
 
+/** La petición tal como viaja: una rama o una cadena, y si se entrega o solo se pregunta. */
+export type ReviewRequest = { Repo: string; Pane: string; Session: string; Branch: string; Chain: string; Send: boolean; English: boolean };
 type Request = { repo: string; session: string; branch: string; chain: string; send: boolean; english: boolean };
 /** Un código (`busy:working`, `draft`…) que explica el rechazo, o vacío si se aceptó. */
 type Verdict = string;
@@ -35,12 +38,16 @@ function requestFrom(text: string, pane: string): Request | undefined {
   return str(value.Pane) === pane && request.session && named ? request : undefined;
 }
 
-function phraseOf({ chain, english }: Request): string {
+export function phraseOf(chain: string, english: boolean): string {
   if (chain) return english ? `apply the review of chain ${chain}` : `aplica la revisión de la cadena ${chain}`;
   return english ? "apply the review" : "aplica la revisión";
 }
 
-async function within(root: string, path: string): Promise<boolean> {
+/** La rama del repositorio, o «HEAD suelto» si no hay ninguna. */
+export const activeBranch = async (repo: string): Promise<string> => (await git(repo, "symbolic-ref", "--quiet", "--short", "HEAD")) || "HEAD suelto";
+
+/** Si `path` está dentro de `root`, resolviendo enlaces (en macOS /tmp es /private/tmp). */
+export async function within(root: string, path: string): Promise<boolean> {
   const real = (value: string): Promise<string> => realpath(value).catch(() => value);
   const way = relative(await real(root), await real(path));
   return way !== ".." && !way.startsWith(`..${sep}`);
@@ -58,7 +65,7 @@ export async function receive(s: Session, request: Request, deadline: number): P
   const project = s.options.project;
   if (!(await within(request.repo, project))) return `elsewhere:${project}`;
   // GUARD -> «aplica la revisión» lee la sesión de la rama activa: con otra, aplicaría otra selección.
-  if (request.branch && ((await git(project, "symbolic-ref", "--quiet", "--short", "HEAD")) || "HEAD suelto") !== request.branch) return "branch";
+  if (request.branch && (await activeBranch(project)) !== request.branch) return "branch";
   const early = refusal(s);
   if (early) return early;
   const open = await s.engine.stats().then((stats) => stats.session, () => undefined);
@@ -72,7 +79,7 @@ export async function receive(s: Session, request: Request, deadline: number): P
   if (Date.now() >= deadline) return undefined;
   return new Promise((resolve) => {
     s.scroll = 0;
-    s.startTurn(phraseOf(request), (error) => resolve(error === undefined ? "" : "gone"));
+    s.startTurn(phraseOf(request.chain, request.english), (error) => resolve(error === undefined ? "" : "gone"));
     s.changed();
   });
 }

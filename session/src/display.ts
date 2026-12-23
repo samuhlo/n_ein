@@ -67,7 +67,8 @@ export class Display {
     await this.terminal.drainInput(1_000);
     this.on = false;
     process.off("exit", this.restore);
-    this.terminal.setTitle("");
+    if (this.title) this.terminal.setTitle("");
+    this.title = "";
     this.terminal.write(this.leaving());
     this.terminal.stop();
   }

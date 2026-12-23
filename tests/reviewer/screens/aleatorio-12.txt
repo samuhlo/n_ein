@@ -1,0 +1,1027 @@
+── 1 {"resize":[100,24]}
+24 filas
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»revisor                                                                «faint»demo · feat/clip
+ 1│
+ 2│  «yellow»// «structure»000  «concrete»REVISIÓN · feat/clip
+ 3│  «muted»head bbbbbbb · base aaaaaaa · gpt-6.2-sol high · 2 revisiones · 0,40 $ · estimado parcial · «muted→https://example.test/pr/1»PR
+ 4│
+ 5│  «faint»qué cambia   «concrete+»hallazgos 4   «faint»cambios 3
+ 6│
+ 7│  «yellow»// «structure»002  «concrete»HALLAZGOS
+ 8│
+ 9│  «muted»vigentes · 2 · seguridad 1
+10│
+11│«yellow/focusBand»▸«/focusBand» «concrete/focusBand+»01«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»alto«/focusBand» «muted/focusBand»·«/focusBand» «yellow/focusBand+»seguridad«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»fallo«/focusBand» «muted/focusBand»·«/focusBand» «concrete/focusBand»ya«/focusBand» «concrete/focusBand»estaba«/focusBand» «concrete/focusBand»antes«/focusBand» «concrete/focusBand»de«/focusBand» «concrete/focusBand»la«/focusBand» «concrete/focusBand»rama«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»nuevo«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»sonda:«/focusBand» «muted/focusBand»fallo«/focusBand» «muted/focusBand»reproducido«/focusBand»    
+12│     «concrete+»Corta nombres largos sin avisar de que falta texto, y quien lee no sabe que el nombre seguía
+13│     «concrete»Un nombre largo se ve cortado.
+14│     «muted»detectado en: PR 1 · última comprobación: Integración (sigue)
+15│     «faint»text.ts@bbbbbbb:L2 · long.ts@bbbbbbb:L40-L42 · fuera.ts@ccccccc:L9
+16│     «muted»¿es válido?  «concrete+»1 vale  «faint»2 descartar  3 investigar
+17│     «concrete+»[✓] enviar a n_ein
+18│     «muted»motivo: lo veo
+19│
+20│  «concrete+»03 «muted»· medio · pregunta · nuevo
+21│  «faint»↓ 23 líneas más · rueda o ctrl+d/ctrl+u
+22│  «concrete»1 para corregir · a se lo pasa a n_ein, o di «aplica la revisión»
+23│  «faint»j/k mover · 1/2/3 valorar · espacio enviar · m motivo · c cita · a aplicar · ? ayuda
+→ "vista "
+── 2 {"wheel":1}
+ 9│     «concrete+»Corta nombres largos sin avisar de que falta texto, y quien lee no sabe que el nombre seguía
+10│     «concrete»Un nombre largo se ve cortado.
+11│     «muted»detectado en: PR 1 · última comprobación: Integración (sigue)
+12│     «faint»text.ts@bbbbbbb:L2 · long.ts@bbbbbbb:L40-L42 · fuera.ts@ccccccc:L9
+13│     «muted»¿es válido?  «concrete+»1 vale  «faint»2 descartar  3 investigar
+14│     «concrete+»[✓] enviar a n_ein
+15│     «muted»motivo: lo veo
+16│
+17│  «concrete+»03 «muted»· medio · pregunta · nuevo
+18│     «concrete+»¿Y con emoji? 👩‍💻 日本語
+19│     «concrete»Un nombre largo se ve cortado.
+20│     «faint»text.ts@ccccccc:L1
+21│  «faint»↑ 3 · ↓ 20 líneas más · rueda o ctrl+d/ctrl+u
+── 3 {"key":"]"}
+── 4 {"key":"a"}
+22│  «concrete»di «aplica la revisión» en n_ein; la he copiado si tu terminal lo permite
+→ "copia aplica la revisión"
+── 5 {"key":"["}
+22│  «concrete»1 para corregir · a se lo pasa a n_ein, o di «aplica la revisión»
+── 6 {"key":"backspace"}
+── 7 {"click":[19,6]}
+── 8 {"resize":[39,12]}
+15 filas
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»revisor     «faint»demo · feat/clip
+ 3│  «muted»head bbbbbbb · base aaaaaaa · gpt-6.2…
+ 9│     «concrete+»Corta nombres largos sin avisar de
+10│     «concrete+»que falta texto, y quien lee no
+11│     «concrete+»sabe que el nombre seguía
+12│  «faint»↑ 3 · ↓ 41 líneas más · rueda o ctrl+d/ctrl+u
+13│  «concrete»1 para corregir · a se lo pasa a n_ei…
+14│  «faint»j/k mover · 1/2/3 valorar · espacio e…
+── 9 {"key":"j"}
+ 9│     «concrete+»que falta texto, y quien lee no
+10│     «concrete+»sabe que el nombre seguía
+11│     «concrete»Un nombre largo se ve cortado.
+12│  «faint»↑ 4 · ↓ 40 líneas más · rueda o ctrl+d/ctrl+u
+── 10 {"apply":{"code":"busy","detail":"working"}}
+── 11 {"key":"N"}
+── 12 {"text":"z"}
+── 13 {"key":"r"}
+→ "vista "
+── 14 {"apply":{"code":"busy","detail":"working"}}
+── 15 {"resize":[200,50]}
+50 filas
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»revisor                                                                                                                             «faint»demo · feat/clip
+ 3│  «muted»head bbbbbbb · base aaaaaaa · gpt-6.2-sol high · 2 revisiones · 0,40 $ · estimado parcial · «muted→https://example.test/pr/1»PR
+ 9│  «muted»vigentes · 2 · seguridad 1
+10│
+11│«yellow/focusBand»▸«/focusBand» «concrete/focusBand+»01«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»alto«/focusBand» «muted/focusBand»·«/focusBand» «yellow/focusBand+»seguridad«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»fallo«/focusBand» «muted/focusBand»·«/focusBand» «concrete/focusBand»ya«/focusBand» «concrete/focusBand»estaba«/focusBand» «concrete/focusBand»antes«/focusBand» «concrete/focusBand»de«/focusBand» «concrete/focusBand»la«/focusBand» «concrete/focusBand»rama«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»nuevo«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»sonda:«/focusBand» «muted/focusBand»fallo«/focusBand» «muted/focusBand»reproducido«/focusBand»                                                                 
+12│     «concrete+»Corta nombres largos sin avisar de que falta texto, y quien lee no sabe que el nombre seguía
+13│     «concrete»Un nombre largo se ve cortado.
+14│     «muted»detectado en: PR 1 · última comprobación: Integración (sigue)
+15│     «faint»text.ts@bbbbbbb:L2 · long.ts@bbbbbbb:L40-L42 · fuera.ts@ccccccc:L9
+16│     «muted»¿es válido?  «concrete+»1 vale  «faint»2 descartar  3 investigar
+17│     «concrete+»[✓] enviar a n_ein
+18│     «muted»motivo: lo veo
+19│
+20│  «concrete+»03 «muted»· medio · pregunta · nuevo
+21│     «concrete+»¿Y con emoji? 👩‍💻 日本語
+22│     «concrete»Un nombre largo se ve cortado.
+23│     «faint»text.ts@ccccccc:L1
+24│     «muted»¿es válido?  «faint»1 vale  2 descartar  3 investigar
+25│     «faint»[ ] enviar a n_ein
+26│
+27│  «muted»sin comprobar en la última revisión · 1
+28│
+29│  «concrete+»02 «muted»· bajo · olor · sin comprobar · sonda: resultado inconcluso
+30│     «concrete+»Sin elegir
+31│     «concrete»Algo menor.
+32│     «muted»Sonda histórica sin resultado explícito de la condición comprobada.
+33│     «muted»¿es válido?  «faint»1 vale  «concrete+»2 descartar  «faint»3 investigar
+34│     «faint»— no se envía
+35│
+36│  «muted»resueltos · 1 · plegado · enter abre
+37│
+38│  «muted»· pendiente: no hay tests
+39│  «muted»· pendiente: falta mirar el modo claro en una pantalla real, que aquí no se puede abrir por falta
+40│  «muted»de permisos del sistema
+41│  «faint»· omitido por la suite (esperado): e2e de Windows
+42│  «faint»· apartados: 1 (sin citas válidas o mal formados)
+43│     «faint»sin citas: el título decía otra cosa
+44│
+45│
+46│
+47│
+48│  «concrete»1 para corregir · a se lo pasa a n_ein, o di «aplica la revisión»
+49│  «faint»j/k mover · 1/2/3 valorar · espacio enviar · m motivo · c cita · a aplicar · ? ayuda
+── 16 {"resize":[100,12]}
+15 filas
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»revisor                                                                «faint»demo · feat/clip
+11│«yellow/focusBand»▸«/focusBand» «concrete/focusBand+»01«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»alto«/focusBand» «muted/focusBand»·«/focusBand» «yellow/focusBand+»seguridad«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»fallo«/focusBand» «muted/focusBand»·«/focusBand» «concrete/focusBand»ya«/focusBand» «concrete/focusBand»estaba«/focusBand» «concrete/focusBand»antes«/focusBand» «concrete/focusBand»de«/focusBand» «concrete/focusBand»la«/focusBand» «concrete/focusBand»rama«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»nuevo«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»sonda:«/focusBand» «muted/focusBand»fallo«/focusBand» «muted/focusBand»reproducido«/focusBand»    
+12│  «faint»↓ 32 líneas más · rueda o ctrl+d/ctrl+u
+13│  «concrete»1 para corregir · a se lo pasa a n_ein, o di «aplica la revisión»
+14│  «faint»j/k mover · 1/2/3 valorar · espacio enviar · m motivo · c cita · a aplicar · ? ayuda
+── 17 {"text":"se"}
+── 18 {"wheel":1}
+ 9│     «concrete+»Corta nombres largos sin avisar de que falta texto, y quien lee no sabe que el nombre seguía
+10│     «concrete»Un nombre largo se ve cortado.
+11│     «muted»detectado en: PR 1 · última comprobación: Integración (sigue)
+12│  «faint»↑ 3 · ↓ 29 líneas más · rueda o ctrl+d/ctrl+u
+── 19 {"key":"]"}
+── 20 {"key":"c"}
+ 5│  «faint»qué cambia   hallazgos 4   «concrete+»cambios 3
+ 7│  «yellow»// «structure»003  «concrete»CAMBIOS
+ 9│       «structure»1     1   «muted»export function clip(text: string): string {
+10│       «structure»2       «removed»−   return text;
+11│«yellow/focusBand»▸«/focusBand» «yellow/focusBand»▏«/focusBand»          «structure/focusBand»2«/focusBand» «added/focusBand»+«/focusBand»   «added/focusBand»return«/focusBand» «added/focusBand»text.slice(0,«/focusBand» «added/focusBand»3);«/focusBand» «added/focusBand»//«/focusBand» «added/focusBand»日本語«/focusBand» «added/focusBand»con«/focusBand» «added/focusBand»una«/focusBand» «added/focusBand»línea«/focusBand» «added/focusBand»que«/focusBand» «added/focusBand»sigue«/focusBand» «added/focusBand»hasta«/focusBand» «added/focusBand»que«/focusBand» «added/focusBand»ya…«/focusBand»  «concrete/focusBand+»▸«/focusBand» «concrete/focusBand+»01«/focusBand»  
+12│  «faint»↑ 2 · ↓ 6 líneas más · rueda o ctrl+d/ctrl+u
+14│  «faint»enter abrir · n/N marcas · ]/[ archivos · ctrl+o volver · ? ayuda
+── 21 {"key":"up"}
+10│«yellow/focusBand»▸«/focusBand»      «structure/focusBand»2«/focusBand»       «removed/focusBand»−«/focusBand»   «removed/focusBand»return«/focusBand» «removed/focusBand»text;«/focusBand»                                                                    
+11│  «yellow»▏          «structure»2 «added»+   return text.slice(0, 3); // 日本語 con una línea que sigue hasta que ya…  «concrete+»▸ 01
+── 22 {"resize":[130,50]}
+50 filas
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»revisor                                                                                              «faint»demo · feat/clip
+ 9│  «concrete+»text.ts  «muted»+1 −1 · 1 ▸
+10│  «structure»@@ export function clip
+11│       «structure»1     1   «muted»export function clip(text: string): string {
+12│«yellow/focusBand»▸«/focusBand»      «structure/focusBand»2«/focusBand»       «removed/focusBand»−«/focusBand»   «removed/focusBand»return«/focusBand» «removed/focusBand»text;«/focusBand»                                                                                                  
+13│  «yellow»▏          «structure»2 «added»+   return text.slice(0, 3); // 日本語 con una línea que sigue hasta que ya no cabe en una terminal de oc…  «concrete+»▸ 01
+14│       «structure»3     3   «muted»}    // tab
+15│
+16│  «concrete+»long.ts  «muted»+80 −0 «faint»· plegado · enter abre
+17│
+18│  «concrete+»imagen.png  «muted»+0 −0
+19│    «faint»sin líneas de texto que mostrar
+20│
+21│
+22│
+23│
+24│
+25│
+26│
+27│
+28│
+29│
+30│
+31│
+32│
+33│
+34│
+35│
+36│
+37│
+38│
+39│
+40│
+41│
+42│
+43│
+44│
+45│
+46│
+47│
+48│  «concrete»1 para corregir · a se lo pasa a n_ein, o di «aplica la revisión»
+49│  «faint»enter abrir · n/N marcas · ]/[ archivos · ctrl+o volver · ? ayuda
+── 23 {"key":"m"}
+── 24 {"key":"space"}
+── 25 {"key":"ctrl+d"}
+12│       «structure»2       «removed»−   return text;
+18│«yellow/focusBand»▸«/focusBand» «concrete/focusBand+»imagen.png«/focusBand»  «muted/focusBand»+0«/focusBand» «muted/focusBand»−0«/focusBand»                                                                                                              
+── 26 {"key":"tab"}
+ 5│  «concrete+»qué cambia   «faint»hallazgos 4   cambios 3
+ 7│  «yellow»// «structure»001  «concrete»QUÉ CAMBIA
+ 9│  «muted»especificación: docs/work/x.md del head
+10│
+11│  «concrete»Recorta el texto que no cabe en la columna de nombres y lo dice con tres puntos, para que la tabla
+12│  «concrete»no se descoloque en pantallas estrechas ni en las anchas.
+13│
+14│«yellow/focusBand»▸«/focusBand» «structure/focusBand»1.«/focusBand» «concrete/focusBand+»El«/focusBand» «concrete/focusBand+»recorte«/focusBand»                                                                                                                  
+15│     «muted»Ahora corta a tres. Los nombres se ven cortados.
+16│     «faint»text.ts
+18│  «structure»2. «concrete+»La tabla larga
+19│     «muted»Ochenta filas nuevas.
+20│     «faint»no-está.ts · long.ts
+22│  «structure»3. «concrete+»Sin ficheros
+23│     «muted»Solo se explica.
+25│  «muted»capturas · 2
+26│     «concrete»Menú a 240 px · .test-artifacts/menu.png
+27│     «faint»bun e2e
+28│     «faint»/runs/r2/screenshots/a.png
+29│     «concrete»Borrada · x.png
+30│     «yellow»la imagen ya no está en la carpeta de la revisión
+49│  «faint»tab vistas · j/k mover · enter abrir · / filtrar · ? ayuda · q salir
+── 27 {"key":"1"}
+── 28 {"resize":[200,34]}
+34 filas
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»revisor                                                                                                                             «faint»demo · feat/clip
+14│«yellow/focusBand»▸«/focusBand» «structure/focusBand»1.«/focusBand» «concrete/focusBand+»El«/focusBand» «concrete/focusBand+»recorte«/focusBand»                                                                                                                                                 
+32│  «concrete»1 para corregir · a se lo pasa a n_ein, o di «aplica la revisión»
+33│  «faint»tab vistas · j/k mover · enter abrir · / filtrar · ? ayuda · q salir
+── 29 {"key":"up"}
+── 30 {"key":"]"}
+── 31 {"key":"r"}
+→ "vista "
+── 32 {"text":"se"}
+── 33 {"wheel":-1}
+── 34 {"wheel":1}
+── 35 {"key":"space"}
+── 36 {"resize":[200,50]}
+50 filas
+32│
+33│
+34│
+35│
+36│
+37│
+38│
+39│
+40│
+41│
+42│
+43│
+44│
+45│
+46│
+47│
+48│  «concrete»1 para corregir · a se lo pasa a n_ein, o di «aplica la revisión»
+49│  «faint»tab vistas · j/k mover · enter abrir · / filtrar · ? ayuda · q salir
+── 37 {"key":"tab"}
+ 5│  «faint»qué cambia   «concrete+»hallazgos 4   «faint»cambios 3
+ 7│  «yellow»// «structure»002  «concrete»HALLAZGOS
+ 9│  «muted»vigentes · 2 · seguridad 1
+11│«yellow/focusBand»▸«/focusBand» «concrete/focusBand+»01«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»alto«/focusBand» «muted/focusBand»·«/focusBand» «yellow/focusBand+»seguridad«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»fallo«/focusBand» «muted/focusBand»·«/focusBand» «concrete/focusBand»ya«/focusBand» «concrete/focusBand»estaba«/focusBand» «concrete/focusBand»antes«/focusBand» «concrete/focusBand»de«/focusBand» «concrete/focusBand»la«/focusBand» «concrete/focusBand»rama«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»nuevo«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»sonda:«/focusBand» «muted/focusBand»fallo«/focusBand» «muted/focusBand»reproducido«/focusBand»                                                                 
+12│     «concrete+»Corta nombres largos sin avisar de que falta texto, y quien lee no sabe que el nombre seguía
+13│     «concrete»Un nombre largo se ve cortado.
+14│     «muted»detectado en: PR 1 · última comprobación: Integración (sigue)
+15│     «faint»text.ts@bbbbbbb:L2 · long.ts@bbbbbbb:L40-L42 · fuera.ts@ccccccc:L9
+16│     «muted»¿es válido?  «concrete+»1 vale  «faint»2 descartar  3 investigar
+17│     «concrete+»[✓] enviar a n_ein
+18│     «muted»motivo: lo veo
+19│
+20│  «concrete+»03 «muted»· medio · pregunta · nuevo
+21│     «concrete+»¿Y con emoji? 👩‍💻 日本語
+22│     «concrete»Un nombre largo se ve cortado.
+23│     «faint»text.ts@ccccccc:L1
+24│     «muted»¿es válido?  «faint»1 vale  2 descartar  3 investigar
+25│     «faint»[ ] enviar a n_ein
+26│
+27│  «muted»sin comprobar en la última revisión · 1
+28│
+29│  «concrete+»02 «muted»· bajo · olor · sin comprobar · sonda: resultado inconcluso
+30│     «concrete+»Sin elegir
+31│     «concrete»Algo menor.
+32│     «muted»Sonda histórica sin resultado explícito de la condición comprobada.
+33│     «muted»¿es válido?  «faint»1 vale  «concrete+»2 descartar  «faint»3 investigar
+34│     «faint»— no se envía
+36│  «muted»resueltos · 1 · plegado · enter abre
+38│  «muted»· pendiente: no hay tests
+39│  «muted»· pendiente: falta mirar el modo claro en una pantalla real, que aquí no se puede abrir por falta
+40│  «muted»de permisos del sistema
+41│  «faint»· omitido por la suite (esperado): e2e de Windows
+42│  «faint»· apartados: 1 (sin citas válidas o mal formados)
+43│     «faint»sin citas: el título decía otra cosa
+49│  «faint»j/k mover · 1/2/3 valorar · espacio enviar · m motivo · c cita · a aplicar · ? ayuda
+── 38 {"key":"c"}
+ 5│  «faint»qué cambia   hallazgos 4   «concrete+»cambios 3
+ 7│  «yellow»// «structure»003  «concrete»CAMBIOS
+ 9│             «structure»4 «added»+ línea 4
+10│             «structure»5 «added»+ línea 5
+11│             «structure»6 «added»+ línea 6
+12│             «structure»7 «added»+ línea 7
+13│             «structure»8 «added»+ línea 8
+14│             «structure»9 «added»+ línea 9
+15│            «structure»10 «added»+ línea 10
+16│            «structure»11 «added»+ línea 11
+17│            «structure»12 «added»+ línea 12
+18│            «structure»13 «added»+ línea 13
+19│            «structure»14 «added»+ línea 14
+20│            «structure»15 «added»+ línea 15
+21│            «structure»16 «added»+ línea 16
+22│            «structure»17 «added»+ línea 17
+23│            «structure»18 «added»+ línea 18
+24│            «structure»19 «added»+ línea 19
+25│            «structure»20 «added»+ línea 20
+26│            «structure»21 «added»+ línea 21
+27│            «structure»22 «added»+ línea 22
+28│            «structure»23 «added»+ línea 23
+29│            «structure»24 «added»+ línea 24
+30│            «structure»25 «added»+ línea 25
+31│            «structure»26 «added»+ línea 26
+32│            «structure»27 «added»+ línea 27
+33│            «structure»28 «added»+ línea 28
+34│            «structure»29 «added»+ línea 29
+35│            «structure»30 «added»+ línea 30
+36│            «structure»31 «added»+ línea 31
+37│            «structure»32 «added»+ línea 32
+38│            «structure»33 «added»+ línea 33
+39│            «structure»34 «added»+ línea 34
+40│            «structure»35 «added»+ línea 35
+41│            «structure»36 «added»+ línea 36
+42│            «structure»37 «added»+ línea 37
+43│            «structure»38 «added»+ línea 38
+44│            «structure»39 «added»+ línea 39
+45│  «yellow»▏         «structure»40 «added»+ línea 40                                                                                                                            «concrete+»▸ 01 ▸ 03
+46│«yellow/focusBand»▸«/focusBand»           «structure/focusBand»41«/focusBand» «added/focusBand»+«/focusBand» «added/focusBand»línea«/focusBand» «added/focusBand»41«/focusBand»                                                                                                                                       
+47│  «faint»↑ 11 · ↓ 42 líneas más · rueda o ctrl+d/ctrl+u
+49│  «faint»enter abrir · n/N marcas · ]/[ archivos · ctrl+o volver · ? ayuda
+── 39 {"wheel":1}
+ 9│             «structure»7 «added»+ línea 7
+10│             «structure»8 «added»+ línea 8
+11│             «structure»9 «added»+ línea 9
+12│            «structure»10 «added»+ línea 10
+13│            «structure»11 «added»+ línea 11
+14│            «structure»12 «added»+ línea 12
+15│            «structure»13 «added»+ línea 13
+16│            «structure»14 «added»+ línea 14
+17│            «structure»15 «added»+ línea 15
+18│            «structure»16 «added»+ línea 16
+19│            «structure»17 «added»+ línea 17
+20│            «structure»18 «added»+ línea 18
+21│            «structure»19 «added»+ línea 19
+22│            «structure»20 «added»+ línea 20
+23│            «structure»21 «added»+ línea 21
+24│            «structure»22 «added»+ línea 22
+25│            «structure»23 «added»+ línea 23
+26│            «structure»24 «added»+ línea 24
+27│            «structure»25 «added»+ línea 25
+28│            «structure»26 «added»+ línea 26
+29│            «structure»27 «added»+ línea 27
+30│            «structure»28 «added»+ línea 28
+31│            «structure»29 «added»+ línea 29
+32│            «structure»30 «added»+ línea 30
+33│            «structure»31 «added»+ línea 31
+34│            «structure»32 «added»+ línea 32
+35│            «structure»33 «added»+ línea 33
+36│            «structure»34 «added»+ línea 34
+37│            «structure»35 «added»+ línea 35
+38│            «structure»36 «added»+ línea 36
+39│            «structure»37 «added»+ línea 37
+40│            «structure»38 «added»+ línea 38
+41│            «structure»39 «added»+ línea 39
+42│  «yellow»▏         «structure»40 «added»+ línea 40                                                                                                                            «concrete+»▸ 01 ▸ 03
+43│«yellow/focusBand»▸«/focusBand»           «structure/focusBand»41«/focusBand» «added/focusBand»+«/focusBand» «added/focusBand»línea«/focusBand» «added/focusBand»41«/focusBand»                                                                                                                                       
+44│            «structure»42 «added»+ línea 42
+45│            «structure»43 «added»+ línea 43
+46│            «structure»44 «added»+ línea 44
+47│  «faint»↑ 14 · ↓ 39 líneas más · rueda o ctrl+d/ctrl+u
+── 40 {"key":"y"}
+48│  «concrete»copiado si tu terminal lo permite: long.ts:41
+→ "copia long.ts:41"
+── 41 {"key":"pgdown"}
+ 9│            «structure»23 «added»+ línea 23
+10│            «structure»24 «added»+ línea 24
+11│            «structure»25 «added»+ línea 25
+12│            «structure»26 «added»+ línea 26
+13│            «structure»27 «added»+ línea 27
+14│            «structure»28 «added»+ línea 28
+15│            «structure»29 «added»+ línea 29
+16│            «structure»30 «added»+ línea 30
+17│            «structure»31 «added»+ línea 31
+18│            «structure»32 «added»+ línea 32
+19│            «structure»33 «added»+ línea 33
+20│            «structure»34 «added»+ línea 34
+21│            «structure»35 «added»+ línea 35
+22│            «structure»36 «added»+ línea 36
+23│            «structure»37 «added»+ línea 37
+24│            «structure»38 «added»+ línea 38
+25│            «structure»39 «added»+ línea 39
+26│  «yellow»▏         «structure»40 «added»+ línea 40                                                                                                                            «concrete+»▸ 01 ▸ 03
+27│            «structure»41 «added»+ línea 41
+28│            «structure»42 «added»+ línea 42
+29│            «structure»43 «added»+ línea 43
+30│            «structure»44 «added»+ línea 44
+31│            «structure»45 «added»+ línea 45
+32│            «structure»46 «added»+ línea 46
+33│            «structure»47 «added»+ línea 47
+34│            «structure»48 «added»+ línea 48
+35│            «structure»49 «added»+ línea 49
+36│            «structure»50 «added»+ línea 50
+37│            «structure»51 «added»+ línea 51
+38│            «structure»52 «added»+ línea 52
+39│            «structure»53 «added»+ línea 53
+40│            «structure»54 «added»+ línea 54
+41│            «structure»55 «added»+ línea 55
+42│            «structure»56 «added»+ línea 56
+43│            «structure»57 «added»+ línea 57
+44│            «structure»58 «added»+ línea 58
+45│            «structure»59 «added»+ línea 59
+46│«yellow/focusBand»▸«/focusBand»           «structure/focusBand»60«/focusBand» «added/focusBand»+«/focusBand» «added/focusBand»línea«/focusBand» «added/focusBand»60«/focusBand»                                                                                                                                       
+47│  «faint»↑ 30 · ↓ 23 líneas más · rueda o ctrl+d/ctrl+u
+48│  «concrete»1 para corregir · a se lo pasa a n_ein, o di «aplica la revisión»
+── 42 {"wheel":-1}
+ 9│            «structure»20 «added»+ línea 20
+10│            «structure»21 «added»+ línea 21
+11│            «structure»22 «added»+ línea 22
+12│            «structure»23 «added»+ línea 23
+13│            «structure»24 «added»+ línea 24
+14│            «structure»25 «added»+ línea 25
+15│            «structure»26 «added»+ línea 26
+16│            «structure»27 «added»+ línea 27
+17│            «structure»28 «added»+ línea 28
+18│            «structure»29 «added»+ línea 29
+19│            «structure»30 «added»+ línea 30
+20│            «structure»31 «added»+ línea 31
+21│            «structure»32 «added»+ línea 32
+22│            «structure»33 «added»+ línea 33
+23│            «structure»34 «added»+ línea 34
+24│            «structure»35 «added»+ línea 35
+25│            «structure»36 «added»+ línea 36
+26│            «structure»37 «added»+ línea 37
+27│            «structure»38 «added»+ línea 38
+28│            «structure»39 «added»+ línea 39
+29│  «yellow»▏         «structure»40 «added»+ línea 40                                                                                                                            «concrete+»▸ 01 ▸ 03
+30│            «structure»41 «added»+ línea 41
+31│            «structure»42 «added»+ línea 42
+32│            «structure»43 «added»+ línea 43
+33│            «structure»44 «added»+ línea 44
+34│            «structure»45 «added»+ línea 45
+35│            «structure»46 «added»+ línea 46
+36│            «structure»47 «added»+ línea 47
+37│            «structure»48 «added»+ línea 48
+38│            «structure»49 «added»+ línea 49
+39│            «structure»50 «added»+ línea 50
+40│            «structure»51 «added»+ línea 51
+41│            «structure»52 «added»+ línea 52
+42│            «structure»53 «added»+ línea 53
+43│            «structure»54 «added»+ línea 54
+44│            «structure»55 «added»+ línea 55
+45│            «structure»56 «added»+ línea 56
+46│«yellow/focusBand»▸«/focusBand»           «structure/focusBand»57«/focusBand» «added/focusBand»+«/focusBand» «added/focusBand»línea«/focusBand» «added/focusBand»57«/focusBand»                                                                                                                                       
+47│  «faint»↑ 27 · ↓ 26 líneas más · rueda o ctrl+d/ctrl+u
+── 43 {"key":"G"}
+ 9│            «structure»46 «added»+ línea 46
+10│            «structure»47 «added»+ línea 47
+11│            «structure»48 «added»+ línea 48
+12│            «structure»49 «added»+ línea 49
+13│            «structure»50 «added»+ línea 50
+14│            «structure»51 «added»+ línea 51
+15│            «structure»52 «added»+ línea 52
+16│            «structure»53 «added»+ línea 53
+17│            «structure»54 «added»+ línea 54
+18│            «structure»55 «added»+ línea 55
+19│            «structure»56 «added»+ línea 56
+20│            «structure»57 «added»+ línea 57
+21│            «structure»58 «added»+ línea 58
+22│            «structure»59 «added»+ línea 59
+23│            «structure»60 «added»+ línea 60
+24│            «structure»61 «added»+ línea 61
+25│            «structure»62 «added»+ línea 62
+26│            «structure»63 «added»+ línea 63
+27│            «structure»64 «added»+ línea 64
+28│            «structure»65 «added»+ línea 65
+29│            «structure»66 «added»+ línea 66
+30│            «structure»67 «added»+ línea 67
+31│            «structure»68 «added»+ línea 68
+32│            «structure»69 «added»+ línea 69
+33│            «structure»70 «added»+ línea 70
+34│            «structure»71 «added»+ línea 71
+35│            «structure»72 «added»+ línea 72
+36│            «structure»73 «added»+ línea 73
+37│            «structure»74 «added»+ línea 74
+38│            «structure»75 «added»+ línea 75
+39│            «structure»76 «added»+ línea 76
+40│            «structure»77 «added»+ línea 77
+41│            «structure»78 «added»+ línea 78
+42│            «structure»79 «added»+ línea 79
+43│            «structure»80 «added»+ línea 80
+44│
+45│«yellow/focusBand»▸«/focusBand» «concrete/focusBand+»imagen.png«/focusBand»  «muted/focusBand»+0«/focusBand» «muted/focusBand»−0«/focusBand»                                                                                                                                             
+46│    «faint»sin líneas de texto que mostrar
+47│  «faint»↑ 53 líneas más · rueda o ctrl+d/ctrl+u
+── 44 {"key":"["}
+ 9│«yellow/focusBand»▸«/focusBand» «concrete/focusBand+»long.ts«/focusBand»  «muted/focusBand»+80«/focusBand» «muted/focusBand»−0«/focusBand»                                                                                                                                               
+10│             «structure»1 «added»+ línea 1
+11│             «structure»2 «added»+ línea 2
+12│             «structure»3 «added»+ línea 3
+13│             «structure»4 «added»+ línea 4
+14│             «structure»5 «added»+ línea 5
+15│             «structure»6 «added»+ línea 6
+16│             «structure»7 «added»+ línea 7
+17│             «structure»8 «added»+ línea 8
+18│             «structure»9 «added»+ línea 9
+19│            «structure»10 «added»+ línea 10
+20│            «structure»11 «added»+ línea 11
+21│            «structure»12 «added»+ línea 12
+22│            «structure»13 «added»+ línea 13
+23│            «structure»14 «added»+ línea 14
+24│            «structure»15 «added»+ línea 15
+25│            «structure»16 «added»+ línea 16
+26│            «structure»17 «added»+ línea 17
+27│            «structure»18 «added»+ línea 18
+28│            «structure»19 «added»+ línea 19
+29│            «structure»20 «added»+ línea 20
+30│            «structure»21 «added»+ línea 21
+31│            «structure»22 «added»+ línea 22
+32│            «structure»23 «added»+ línea 23
+33│            «structure»24 «added»+ línea 24
+34│            «structure»25 «added»+ línea 25
+35│            «structure»26 «added»+ línea 26
+36│            «structure»27 «added»+ línea 27
+37│            «structure»28 «added»+ línea 28
+38│            «structure»29 «added»+ línea 29
+39│            «structure»30 «added»+ línea 30
+40│            «structure»31 «added»+ línea 31
+41│            «structure»32 «added»+ línea 32
+42│            «structure»33 «added»+ línea 33
+43│            «structure»34 «added»+ línea 34
+44│            «structure»35 «added»+ línea 35
+45│            «structure»36 «added»+ línea 36
+46│            «structure»37 «added»+ línea 37
+47│  «faint»↑ 7 · ↓ 46 líneas más · rueda o ctrl+d/ctrl+u
+── 45 {"text":"línea ñ"}
+ 9│             «structure»3 «added»+ línea 3
+10│             «structure»4 «added»+ línea 4
+11│             «structure»5 «added»+ línea 5
+12│             «structure»6 «added»+ línea 6
+13│             «structure»7 «added»+ línea 7
+14│             «structure»8 «added»+ línea 8
+15│             «structure»9 «added»+ línea 9
+16│            «structure»10 «added»+ línea 10
+17│            «structure»11 «added»+ línea 11
+18│            «structure»12 «added»+ línea 12
+19│            «structure»13 «added»+ línea 13
+20│            «structure»14 «added»+ línea 14
+21│            «structure»15 «added»+ línea 15
+22│            «structure»16 «added»+ línea 16
+23│            «structure»17 «added»+ línea 17
+24│            «structure»18 «added»+ línea 18
+25│            «structure»19 «added»+ línea 19
+26│            «structure»20 «added»+ línea 20
+27│            «structure»21 «added»+ línea 21
+28│            «structure»22 «added»+ línea 22
+29│            «structure»23 «added»+ línea 23
+30│            «structure»24 «added»+ línea 24
+31│            «structure»25 «added»+ línea 25
+32│            «structure»26 «added»+ línea 26
+33│            «structure»27 «added»+ línea 27
+34│            «structure»28 «added»+ línea 28
+35│            «structure»29 «added»+ línea 29
+36│            «structure»30 «added»+ línea 30
+37│            «structure»31 «added»+ línea 31
+38│            «structure»32 «added»+ línea 32
+39│            «structure»33 «added»+ línea 33
+40│            «structure»34 «added»+ línea 34
+41│            «structure»35 «added»+ línea 35
+42│            «structure»36 «added»+ línea 36
+43│            «structure»37 «added»+ línea 37
+44│            «structure»38 «added»+ línea 38
+45│            «structure»39 «added»+ línea 39
+46│«yellow/focusBand»▸«/focusBand» «yellow/focusBand»▏«/focusBand»         «structure/focusBand»40«/focusBand» «added/focusBand»+«/focusBand» «added/focusBand»línea«/focusBand» «added/focusBand»40«/focusBand»                                                                                                                            «concrete/focusBand+»▸«/focusBand» «concrete/focusBand+»01«/focusBand» «concrete/focusBand+»▸«/focusBand» «concrete/focusBand+»03«/focusBand»  
+47│  «faint»↑ 10 · ↓ 43 líneas más · rueda o ctrl+d/ctrl+u
+→ "copia aplica la revisión"
+── 46 {"key":"j"}
+ 9│             «structure»4 «added»+ línea 4
+10│             «structure»5 «added»+ línea 5
+11│             «structure»6 «added»+ línea 6
+12│             «structure»7 «added»+ línea 7
+13│             «structure»8 «added»+ línea 8
+14│             «structure»9 «added»+ línea 9
+15│            «structure»10 «added»+ línea 10
+16│            «structure»11 «added»+ línea 11
+17│            «structure»12 «added»+ línea 12
+18│            «structure»13 «added»+ línea 13
+19│            «structure»14 «added»+ línea 14
+20│            «structure»15 «added»+ línea 15
+21│            «structure»16 «added»+ línea 16
+22│            «structure»17 «added»+ línea 17
+23│            «structure»18 «added»+ línea 18
+24│            «structure»19 «added»+ línea 19
+25│            «structure»20 «added»+ línea 20
+26│            «structure»21 «added»+ línea 21
+27│            «structure»22 «added»+ línea 22
+28│            «structure»23 «added»+ línea 23
+29│            «structure»24 «added»+ línea 24
+30│            «structure»25 «added»+ línea 25
+31│            «structure»26 «added»+ línea 26
+32│            «structure»27 «added»+ línea 27
+33│            «structure»28 «added»+ línea 28
+34│            «structure»29 «added»+ línea 29
+35│            «structure»30 «added»+ línea 30
+36│            «structure»31 «added»+ línea 31
+37│            «structure»32 «added»+ línea 32
+38│            «structure»33 «added»+ línea 33
+39│            «structure»34 «added»+ línea 34
+40│            «structure»35 «added»+ línea 35
+41│            «structure»36 «added»+ línea 36
+42│            «structure»37 «added»+ línea 37
+43│            «structure»38 «added»+ línea 38
+44│            «structure»39 «added»+ línea 39
+45│  «yellow»▏         «structure»40 «added»+ línea 40                                                                                                                            «concrete+»▸ 01 ▸ 03
+46│«yellow/focusBand»▸«/focusBand»           «structure/focusBand»41«/focusBand» «added/focusBand»+«/focusBand» «added/focusBand»línea«/focusBand» «added/focusBand»41«/focusBand»                                                                                                                                       
+47│  «faint»↑ 11 · ↓ 42 líneas más · rueda o ctrl+d/ctrl+u
+── 47 {"key":"r"}
+→ "vista "
+── 48 {"key":"]"}
+ 9│            «structure»45 «added»+ línea 45
+10│            «structure»46 «added»+ línea 46
+11│            «structure»47 «added»+ línea 47
+12│            «structure»48 «added»+ línea 48
+13│            «structure»49 «added»+ línea 49
+14│            «structure»50 «added»+ línea 50
+15│            «structure»51 «added»+ línea 51
+16│            «structure»52 «added»+ línea 52
+17│            «structure»53 «added»+ línea 53
+18│            «structure»54 «added»+ línea 54
+19│            «structure»55 «added»+ línea 55
+20│            «structure»56 «added»+ línea 56
+21│            «structure»57 «added»+ línea 57
+22│            «structure»58 «added»+ línea 58
+23│            «structure»59 «added»+ línea 59
+24│            «structure»60 «added»+ línea 60
+25│            «structure»61 «added»+ línea 61
+26│            «structure»62 «added»+ línea 62
+27│            «structure»63 «added»+ línea 63
+28│            «structure»64 «added»+ línea 64
+29│            «structure»65 «added»+ línea 65
+30│            «structure»66 «added»+ línea 66
+31│            «structure»67 «added»+ línea 67
+32│            «structure»68 «added»+ línea 68
+33│            «structure»69 «added»+ línea 69
+34│            «structure»70 «added»+ línea 70
+35│            «structure»71 «added»+ línea 71
+36│            «structure»72 «added»+ línea 72
+37│            «structure»73 «added»+ línea 73
+38│            «structure»74 «added»+ línea 74
+39│            «structure»75 «added»+ línea 75
+40│            «structure»76 «added»+ línea 76
+41│            «structure»77 «added»+ línea 77
+42│            «structure»78 «added»+ línea 78
+43│            «structure»79 «added»+ línea 79
+44│            «structure»80 «added»+ línea 80
+45│
+46│«yellow/focusBand»▸«/focusBand» «concrete/focusBand+»imagen.png«/focusBand»  «muted/focusBand»+0«/focusBand» «muted/focusBand»−0«/focusBand»                                                                                                                                             
+47│  «faint»↑ 52 · ↓ 1 líneas más · rueda o ctrl+d/ctrl+u
+── 49 {"key":"enter"}
+46│«yellow/focusBand»▸«/focusBand» «concrete/focusBand+»imagen.png«/focusBand»  «muted/focusBand»+0«/focusBand» «muted/focusBand»−0«/focusBand» «faint/focusBand»·«/focusBand» «faint/focusBand»plegado«/focusBand» «faint/focusBand»·«/focusBand» «faint/focusBand»enter«/focusBand» «faint/focusBand»abre«/focusBand»                                                                                                                      
+47│  «faint»↑ 52 líneas más · rueda o ctrl+d/ctrl+u
+── 50 {"key":"shift+tab"}
+ 5│  «faint»qué cambia   «concrete+»hallazgos 4   «faint»cambios 3
+ 7│  «yellow»// «structure»002  «concrete»HALLAZGOS
+ 9│  «muted»vigentes · 2 · seguridad 1
+10│
+11│«yellow/focusBand»▸«/focusBand» «concrete/focusBand+»01«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»alto«/focusBand» «muted/focusBand»·«/focusBand» «yellow/focusBand+»seguridad«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»fallo«/focusBand» «muted/focusBand»·«/focusBand» «concrete/focusBand»ya«/focusBand» «concrete/focusBand»estaba«/focusBand» «concrete/focusBand»antes«/focusBand» «concrete/focusBand»de«/focusBand» «concrete/focusBand»la«/focusBand» «concrete/focusBand»rama«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»nuevo«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»sonda:«/focusBand» «muted/focusBand»fallo«/focusBand» «muted/focusBand»reproducido«/focusBand»                                                                 
+12│     «concrete+»Corta nombres largos sin avisar de que falta texto, y quien lee no sabe que el nombre seguía
+13│     «concrete»Un nombre largo se ve cortado.
+14│     «muted»detectado en: PR 1 · última comprobación: Integración (sigue)
+15│     «faint»text.ts@bbbbbbb:L2 · long.ts@bbbbbbb:L40-L42 · fuera.ts@ccccccc:L9
+16│     «muted»¿es válido?  «concrete+»1 vale  «faint»2 descartar  3 investigar
+17│     «concrete+»[✓] enviar a n_ein
+18│     «muted»motivo: lo veo
+19│
+20│  «concrete+»03 «muted»· medio · pregunta · nuevo
+21│     «concrete+»¿Y con emoji? 👩‍💻 日本語
+22│     «concrete»Un nombre largo se ve cortado.
+23│     «faint»text.ts@ccccccc:L1
+24│     «muted»¿es válido?  «faint»1 vale  2 descartar  3 investigar
+25│     «faint»[ ] enviar a n_ein
+26│
+27│  «muted»sin comprobar en la última revisión · 1
+28│
+29│  «concrete+»02 «muted»· bajo · olor · sin comprobar · sonda: resultado inconcluso
+30│     «concrete+»Sin elegir
+31│     «concrete»Algo menor.
+32│     «muted»Sonda histórica sin resultado explícito de la condición comprobada.
+33│     «muted»¿es válido?  «faint»1 vale  «concrete+»2 descartar  «faint»3 investigar
+34│     «faint»— no se envía
+35│
+36│  «muted»resueltos · 1 · plegado · enter abre
+37│
+38│  «muted»· pendiente: no hay tests
+39│  «muted»· pendiente: falta mirar el modo claro en una pantalla real, que aquí no se puede abrir por falta
+40│  «muted»de permisos del sistema
+41│  «faint»· omitido por la suite (esperado): e2e de Windows
+42│  «faint»· apartados: 1 (sin citas válidas o mal formados)
+43│     «faint»sin citas: el título decía otra cosa
+44│
+46│
+47│
+49│  «faint»j/k mover · 1/2/3 valorar · espacio enviar · m motivo · c cita · a aplicar · ? ayuda
+── 51 {"key":"esc"}
+── 52 {"key":"enter"}
+19│     «structure»// detalle técnico
+20│     «muted»condición  «»si el texto es largo
+21│     «muted»consecuencia  «»se corta
+22│     «muted»falta comprobar  «»con nombres en japonés
+23│     «muted»visto en  «»bbbbbbb
+24│     «muted»citas
+25│       «faint»text.ts@bbbbbbb:L2
+26│       «structure»│   «muted»return text.slice(0, 3);
+27│       «faint»long.ts@bbbbbbb:L40-L42
+28│       «structure»│ «muted»línea 1
+29│       «structure»│ «muted»línea 2
+30│       «structure»│ «muted»línea 3
+31│       «faint»fuera.ts@ccccccc:L9
+32│       «structure»│
+33│     «muted»sonda  bash p.sh · fallo reproducido · exit 1
+34│       «concrete»El nombre sale cortado.
+35│       «faint»p.sh
+36│       «structure»│ «muted»#!/bin/sh
+37│       «structure»│ «muted»echo 1
+38│       «structure»│ «muted»echo 2
+39│       «structure»│ «muted»echo 3
+40│       «structure»│ «muted»echo 4
+41│       «structure»│ «muted»echo 5
+42│       «structure»│ «muted»echo 6
+43│       «structure»│ «muted»echo 7
+44│       «structure»│ «muted»echo 8
+45│       «structure»│ «muted»echo 9
+46│       «structure»│ «muted»echo 10
+47│  «faint»↓ 425 líneas más · rueda o ctrl+d/ctrl+u
+── 53 {"wheel":-1}
+── 54 {"apply":{"code":"busy","detail":"working"}}
+── 55 {"view":{"schema":1,"lang":"en","version":"w2","session":{"id":"s1","repo":"/usr","name":"demo","branch":"feat/clip","prUrl":"https://example.test/pr/1"},"run":{"id":"r2","baseSha":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","headSha":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","summary":"Recorta el texto que no cabe en la columna de nombres y lo dice con tres puntos, para que la tabla no se descoloque en pantallas estrechas ni en las anchas.","model":"openai-codex/gpt-6.2-sol","thinking":"high","fallback":null,"spec":{"source":"head","path":"docs/work/x.md","modified":null,"note":"","text":""},"tour":[{"title":"El recorte","plain":"Ahora corta a tres.","why":"Los nombres se ven cortados.","files":["text.ts"]},{"title":"La tabla larga","plain":"Ochenta filas nuevas.","why":"","files":["no-está.ts","long.ts"]},{"title":"Sin ficheros","plain":"","why":"Solo se explica.","files":[]}],"gaps":["no hay tests","falta mirar el modo claro en una pantalla real, que aquí no se puede abrir por falta de permisos del sistema"],"skipped":["e2e de Windows"],"rejected":["sin citas: el título decía otra cosa"],"screenshots":[{"name":"a.png","caption":"Menú a 240 px","command":"bun e2e","source":".test-artifacts/menu.png","path":"/runs/r2/screenshots/a.png","exists":true},{"name":"b.png","caption":"Borrada","command":"","source":"x.png","path":"/runs/r2/screenshots/b.png","exists":false}]},"latest":null,"runs":{"count":2,"usage":"0,40 $ · estimado parcial"},"historical":false,"reviewLabel":null,"chain":null,"findings":[{"id":"f1","thread":"t1","number":1,"group":"current","status":"new","kind":"bug","severity":"high","title":"Corta nombres largos sin avisar de que falta texto, y quien lee no sabe que el nombre seguía","plain":"Un nombre largo se ve cortado.","condition":"si el texto es largo","consequence":"se corta","verification":"con nombres en japonés","headSha":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","security":true,"preexisting":true,"rating":{"verdict":"vale","reason":"lo veo"},"selected":true,"canPick":true,"citations":[{"ref":"text.ts@bbbbbbb:L2","path":"text.ts","sha":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","start":2,"end":2,"text":"  return text.slice(0, 3);","file":0,"row":3},{"ref":"long.ts@bbbbbbb:L40-L42","path":"long.ts","sha":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","start":40,"end":42,"text":"línea 1\nlínea 2\nlínea 3","file":1,"row":40},{"ref":"fuera.ts@ccccccc:L9","path":"fuera.ts","sha":"cccccccccccccccccccccccccccccccccccccccc","start":9,"end":9,"text":"","file":null,"row":null}],"probe":{"command":"bash p.sh","state":"reproduced","label":"fallo reproducido","exitCode":1,"reason":"El nombre sale cortado.","file":"p.sh","source":"#!/bin/sh\necho 1\necho 2\necho 3\necho 4\necho 5\necho 6\necho 7\necho 8\necho 9\necho 10\necho 11\necho 12\necho 13\necho 14\necho 15\necho 16\necho 17\necho 18\necho 19\necho 20\necho 21\necho 22\necho 23\necho 24\necho 25\necho 26\necho 27\necho 28\necho 29\necho 30\necho 31\necho 32\necho 33\necho 34\necho 35\necho 36\necho 37\necho 38\necho 39\necho 40\necho 41\necho 42\necho 43\necho 44\necho 45\necho 46\necho 47\necho 48\necho 49\necho 50\necho 51\necho 52\necho 53\necho 54\necho 55\necho 56\necho 57\necho 58\necho 59\necho 60\necho 61\necho 62\necho 63\necho 64\necho 65\necho 66\necho 67\necho 68\necho 69\necho 70\necho 71\necho 72\necho 73\necho 74\necho 75\necho 76\necho 77\necho 78\necho 79\necho 80\necho 81\necho 82\necho 83\necho 84\necho 85\necho 86\necho 87\necho 88\necho 89\necho 90\necho 91\necho 92\necho 93\necho 94\necho 95\necho 96\necho 97\necho 98\necho 99\necho 100\necho 101\necho 102\necho 103\necho 104\necho 105\necho 106\necho 107\necho 108\necho 109\necho 110\necho 111\necho 112\necho 113\necho 114\necho 115\necho 116\necho 117\necho 118\necho 119\necho 120\necho 121\necho 122\necho 123\necho 124\necho 125\necho 126\necho 127\necho 128\necho 129\necho 130\necho 131\necho 132\necho 133\necho 134\necho 135\necho 136\necho 137\necho 138\necho 139\necho 140\necho 141\necho 142\necho 143\necho 144\necho 145\necho 146\necho 147\necho 148\necho 149\necho 150\necho 151\necho 152\necho 153\necho 154\necho 155\necho 156\necho 157\necho 158\necho 159\necho 160\necho 161\necho 162\necho 163\necho 164\necho 165\necho 166\necho 167\necho 168\necho 169\necho 170\necho 171\necho 172\necho 173\necho 174\necho 175\necho 176\necho 177\necho 178\necho 179\necho 180\necho 181\necho 182\necho 183\necho 184\necho 185\necho 186\necho 187\necho 188\necho 189\necho 190\necho 191\necho 192\necho 193\necho 194\necho 195\necho 196\necho 197\necho 198\necho 199\necho 200\necho 201\necho 202\necho 203\necho 204\necho 205\necho 206\necho 207\necho 208\necho 209\necho 210\necho 211\necho 212\necho 213\necho 214\necho 215\necho 216\necho 217\necho 218\necho 219\necho 220\necho 221\necho 222\necho 223\necho 224\necho 225\necho 226\necho 227\necho 228\necho 229\necho 230\necho 231\necho 232\necho 233\necho 234\necho 235\necho 236\necho 237\necho 238\necho 239\necho 240\necho 241\necho 242\necho 243\necho 244\necho 245\necho 246\necho 247\necho 248\necho 249\necho 250\necho 251\necho 252\necho 253\necho 254\necho 255\necho 256\necho 257\necho 258\necho 259\necho 260\necho 261\necho 262\necho 263\necho 264\necho 265\necho 266\necho 267\necho 268\necho 269\necho 270\necho 271\necho 272\necho 273\necho 274\necho 275\necho 276\necho 277\necho 278\necho 279\necho 280\necho 281\necho 282\necho 283\necho 284\necho 285\necho 286\necho 287\necho 288\necho 289\necho 290\necho 291\necho 292\necho 293\necho 294\necho 295\necho 296\necho 297\necho 298\necho 299\necho 300\necho 301\necho 302\necho 303\necho 304\necho 305\necho 306\necho 307\necho 308\necho 309\necho 310\necho 311\necho 312\necho 313\necho 314\necho 315\necho 316\necho 317\necho 318\necho 319\necho 320\necho 321\necho 322\necho 323\necho 324\necho 325\necho 326\necho 327\necho 328\necho 329\necho 330\necho 331\necho 332\necho 333\necho 334\necho 335\necho 336\necho 337\necho 338\necho 339\necho 340\necho 341\necho 342\necho 343\necho 344\necho 345\necho 346\necho 347\necho 348\necho 349\necho 350\necho 351\necho 352\necho 353\necho 354\necho 355\necho 356\necho 357\necho 358\necho 359\necho 360\necho 361\necho 362\necho 363\necho 364\necho 365\necho 366\necho 367\necho 368\necho 369\necho 370\necho 371\necho 372\necho 373\necho 374\necho 375\necho 376\necho 377\necho 378\necho 379\necho 380\necho 381\necho 382\necho 383\necho 384\necho 385\necho 386\necho 387\necho 388\necho 389\necho 390\necho 391\necho 392\necho 393\necho 394\necho 395\necho 396\necho 397\necho 398\necho 399\necho 400\necho 401\necho 402\necho 403\necho 404\necho 405\necho 406\necho 407\necho 408\necho 409\necho 410\n","output":"falló\n\u001b[31mrojo\u001b[0m","baseline":{"sha":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","label":"comprobación superada","reason":"la base no corta","output":"ok"}},"evidenceNote":null,"checkNote":null,"history":[{"runId":"r0","stage":"PR 1","integration":false,"outcome":"detected","revision":1,"headSha":"cccccccccccccccccccccccccccccccccccccccc","note":"Aparece al recortar."},{"runId":"r2","stage":"integration","integration":true,"outcome":"persists","revision":2,"headSha":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","note":""}]},{"id":"f2","thread":"t2","number":2,"group":"unchecked","status":"unchecked","kind":"smell","severity":"low","title":"Sin elegir","plain":"Algo menor.","condition":"si el texto es largo","consequence":"se corta","verification":"","headSha":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","security":false,"preexisting":false,"rating":{"verdict":"descartar","reason":null},"selected":false,"canPick":false,"citations":[],"probe":{"command":"bash q.sh","state":"inconclusive","label":"resultado inconcluso","exitCode":null,"reason":null,"file":null,"source":null,"output":"","baseline":null},"evidenceNote":"Sonda histórica sin resultado explícito de la condición comprobada.","checkNote":null,"history":[]},{"id":"f3","thread":"t3","number":3,"group":"current","status":"new","kind":"question","severity":"medium","title":"¿Y con emoji? 👩‍💻 日本語","plain":"Un nombre largo se ve cortado.","condition":"si el texto es largo","consequence":"se corta","verification":"","headSha":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","security":false,"preexisting":false,"rating":null,"selected":false,"canPick":true,"citations":[{"ref":"text.ts@ccccccc:L1","path":"text.ts","sha":"cccccccccccccccccccccccccccccccccccccccc","start":1,"end":1,"text":"x","file":null,"row":null}],"probe":null,"evidenceNote":null,"checkNote":null,"history":[]},{"id":"f4","thread":"t4","number":4,"group":"resolved","status":"resolved","kind":"risk","severity":"high","title":"Arreglado","plain":"Ya no corta.","condition":"si el texto es largo","consequence":"se corta","verification":"","headSha":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","security":true,"preexisting":false,"rating":null,"selected":true,"canPick":false,"citations":[{"ref":"text.ts@bbbbbbb:L1","path":"text.ts","sha":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","start":1,"end":1,"text":"x","file":0,"row":1}],"probe":null,"evidenceNote":null,"checkNote":"ya no corta","history":[]}],"files":[{"path":"text.ts","added":1,"removed":1,"marks":1,"open":true,"rows":[{"kind":"hunk","text":"export function clip","before":null,"after":null,"cited":false,"marks":[]},{"kind":"same","text":"export function clip(text: string): string {","before":1,"after":1,"cited":false,"marks":[]},{"kind":"removed","text":"  return text;","before":2,"after":null,"cited":false,"marks":[]},{"kind":"added","text":"  return text.slice(0, 3); // 日本語 con una línea que sigue hasta que ya no cabe en una terminal de ochenta columnas ni en ciento veinte","before":null,"after":2,"cited":true,"marks":[1]},{"kind":"same","text":"}\t// tab","before":3,"after":3,"cited":false,"marks":[]}]},{"path":"long.ts","added":80,"removed":0,"marks":0,"open":false,"rows":[{"kind":"added","text":"línea 1","before":null,"after":1,"cited":false,"marks":[]},{"kind":"added","text":"línea 2","before":null,"after":2,"cited":false,"marks":[]},{"kind":"added","text":"línea 3","before":null,"after":3,"cited":false,"marks":[]},{"kind":"added","text":"línea 4","before":null,"after":4,"cited":false,"marks":[]},{"kind":"added","text":"línea 5","before":null,"after":5,"cited":false,"marks":[]},{"kind":"added","text":"línea 6","before":null,"after":6,"cited":false,"marks":[]},{"kind":"added","text":"línea 7","before":null,"after":7,"cited":false,"marks":[]},{"kind":"added","text":"línea 8","before":null,"after":8,"cited":false,"marks":[]},{"kind":"added","text":"línea 9","before":null,"after":9,"cited":false,"marks":[]},{"kind":"added","text":"línea 10","before":null,"after":10,"cited":false,"marks":[]},{"kind":"added","text":"línea 11","before":null,"after":11,"cited":false,"marks":[]},{"kind":"added","text":"línea 12","before":null,"after":12,"cited":false,"marks":[]},{"kind":"added","text":"línea 13","before":null,"after":13,"cited":false,"marks":[]},{"kind":"added","text":"línea 14","before":null,"after":14,"cited":false,"marks":[]},{"kind":"added","text":"línea 15","before":null,"after":15,"cited":false,"marks":[]},{"kind":"added","text":"línea 16","before":null,"after":16,"cited":false,"marks":[]},{"kind":"added","text":"línea 17","before":null,"after":17,"cited":false,"marks":[]},{"kind":"added","text":"línea 18","before":null,"after":18,"cited":false,"marks":[]},{"kind":"added","text":"línea 19","before":null,"after":19,"cited":false,"marks":[]},{"kind":"added","text":"línea 20","before":null,"after":20,"cited":false,"marks":[]},{"kind":"added","text":"línea 21","before":null,"after":21,"cited":false,"marks":[]},{"kind":"added","text":"línea 22","before":null,"after":22,"cited":false,"marks":[]},{"kind":"added","text":"línea 23","before":null,"after":23,"cited":false,"marks":[]},{"kind":"added","text":"línea 24","before":null,"after":24,"cited":false,"marks":[]},{"kind":"added","text":"línea 25","before":null,"after":25,"cited":false,"marks":[]},{"kind":"added","text":"línea 26","before":null,"after":26,"cited":false,"marks":[]},{"kind":"added","text":"línea 27","before":null,"after":27,"cited":false,"marks":[]},{"kind":"added","text":"línea 28","before":null,"after":28,"cited":false,"marks":[]},{"kind":"added","text":"línea 29","before":null,"after":29,"cited":false,"marks":[]},{"kind":"added","text":"línea 30","before":null,"after":30,"cited":false,"marks":[]},{"kind":"added","text":"línea 31","before":null,"after":31,"cited":false,"marks":[]},{"kind":"added","text":"línea 32","before":null,"after":32,"cited":false,"marks":[]},{"kind":"added","text":"línea 33","before":null,"after":33,"cited":false,"marks":[]},{"kind":"added","text":"línea 34","before":null,"after":34,"cited":false,"marks":[]},{"kind":"added","text":"línea 35","before":null,"after":35,"cited":false,"marks":[]},{"kind":"added","text":"línea 36","before":null,"after":36,"cited":false,"marks":[]},{"kind":"added","text":"línea 37","before":null,"after":37,"cited":false,"marks":[]},{"kind":"added","text":"línea 38","before":null,"after":38,"cited":false,"marks":[]},{"kind":"added","text":"línea 39","before":null,"after":39,"cited":false,"marks":[]},{"kind":"added","text":"línea 40","before":null,"after":40,"cited":true,"marks":[1,3]},{"kind":"added","text":"línea 41","before":null,"after":41,"cited":false,"marks":[]},{"kind":"added","text":"línea 42","before":null,"after":42,"cited":false,"marks":[]},{"kind":"added","text":"línea 43","before":null,"after":43,"cited":false,"marks":[]},{"kind":"added","text":"línea 44","before":null,"after":44,"cited":false,"marks":[]},{"kind":"added","text":"línea 45","before":null,"after":45,"cited":false,"marks":[]},{"kind":"added","text":"línea 46","before":null,"after":46,"cited":false,"marks":[]},{"kind":"added","text":"línea 47","before":null,"after":47,"cited":false,"marks":[]},{"kind":"added","text":"línea 48","before":null,"after":48,"cited":false,"marks":[]},{"kind":"added","text":"línea 49","before":null,"after":49,"cited":false,"marks":[]},{"kind":"added","text":"línea 50","before":null,"after":50,"cited":false,"marks":[]},{"kind":"added","text":"línea 51","before":null,"after":51,"cited":false,"marks":[]},{"kind":"added","text":"línea 52","before":null,"after":52,"cited":false,"marks":[]},{"kind":"added","text":"línea 53","before":null,"after":53,"cited":false,"marks":[]},{"kind":"added","text":"línea 54","before":null,"after":54,"cited":false,"marks":[]},{"kind":"added","text":"línea 55","before":null,"after":55,"cited":false,"marks":[]},{"kind":"added","text":"línea 56","before":null,"after":56,"cited":false,"marks":[]},{"kind":"added","text":"línea 57","before":null,"after":57,"cited":false,"marks":[]},{"kind":"added","text":"línea 58","before":null,"after":58,"cited":false,"marks":[]},{"kind":"added","text":"línea 59","before":null,"after":59,"cited":false,"marks":[]},{"kind":"added","text":"línea 60","before":null,"after":60,"cited":false,"marks":[]},{"kind":"added","text":"línea 61","before":null,"after":61,"cited":false,"marks":[]},{"kind":"added","text":"línea 62","before":null,"after":62,"cited":false,"marks":[]},{"kind":"added","text":"línea 63","before":null,"after":63,"cited":false,"marks":[]},{"kind":"added","text":"línea 64","before":null,"after":64,"cited":false,"marks":[]},{"kind":"added","text":"línea 65","before":null,"after":65,"cited":false,"marks":[]},{"kind":"added","text":"línea 66","before":null,"after":66,"cited":false,"marks":[]},{"kind":"added","text":"línea 67","before":null,"after":67,"cited":false,"marks":[]},{"kind":"added","text":"línea 68","before":null,"after":68,"cited":false,"marks":[]},{"kind":"added","text":"línea 69","before":null,"after":69,"cited":false,"marks":[]},{"kind":"added","text":"línea 70","before":null,"after":70,"cited":false,"marks":[]},{"kind":"added","text":"línea 71","before":null,"after":71,"cited":false,"marks":[]},{"kind":"added","text":"línea 72","before":null,"after":72,"cited":false,"marks":[]},{"kind":"added","text":"línea 73","before":null,"after":73,"cited":false,"marks":[]},{"kind":"added","text":"línea 74","before":null,"after":74,"cited":false,"marks":[]},{"kind":"added","text":"línea 75","before":null,"after":75,"cited":false,"marks":[]},{"kind":"added","text":"línea 76","before":null,"after":76,"cited":false,"marks":[]},{"kind":"added","text":"línea 77","before":null,"after":77,"cited":false,"marks":[]},{"kind":"added","text":"línea 78","before":null,"after":78,"cited":false,"marks":[]},{"kind":"added","text":"línea 79","before":null,"after":79,"cited":false,"marks":[]},{"kind":"added","text":"línea 80","before":null,"after":80,"cited":false,"marks":[]}]},{"path":"imagen.png","added":0,"removed":0,"marks":0,"open":true,"rows":[]}],"truncated":false,"picked":1}}
+── 56 {"tick":true}
+ 2│  «yellow»// «structure»000  «concrete»REVIEW · feat/clip
+ 3│  «muted»head bbbbbbb · base aaaaaaa · gpt-6.2-sol high · 2 reviews · 0,40 $ · estimado parcial · «muted→https://example.test/pr/1»PR
+ 5│  «faint»what changes   «concrete+»findings 4   «faint»changes 3
+ 7│  «yellow»// «structure»002  «concrete»FINDINGS
+ 9│  «muted»current · 2 · security 1
+11│«yellow/focusBand»▸«/focusBand» «concrete/focusBand+»01«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»high«/focusBand» «muted/focusBand»·«/focusBand» «yellow/focusBand+»security«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»bug«/focusBand» «muted/focusBand»·«/focusBand» «concrete/focusBand»already«/focusBand» «concrete/focusBand»there«/focusBand» «concrete/focusBand»before«/focusBand» «concrete/focusBand»the«/focusBand» «concrete/focusBand»branch«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»new«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»probe:«/focusBand» «muted/focusBand»fallo«/focusBand» «muted/focusBand»reproducido«/focusBand»                                                                 
+14│     «muted»first detected in: PR 1 · last checked: Integration (persists)
+16│     «muted»is it valid?  «concrete+»1 valid  «faint»2 dismiss  3 investigate
+17│     «concrete+»[✓] send to n_ein
+18│     «muted»reason: lo veo
+19│     «structure»// technical detail
+20│     «muted»condition  «»si el texto es largo
+21│     «muted»consequence  «»se corta
+22│     «muted»still unproven  «»con nombres en japonés
+23│     «muted»seen at  «»bbbbbbb
+24│     «muted»citations
+33│     «muted»probe  bash p.sh · fallo reproducido · exit 1
+47│  «faint»↓ 425 more lines · wheel or ctrl+d/ctrl+u
+48│  «concrete»1 to fix · a hands it to n_ein, or say «apply the review»
+49│  «faint»j/k move · 1/2/3 rate · space send · m reason · c citation · a apply · ? help
+→ "vista "
+── 57 {"wheel":-1}
+── 58 {"key":"pgdown"}
+ 9│       «structure»│ «muted»línea 1
+10│       «structure»│ «muted»línea 2
+11│       «structure»│ «muted»línea 3
+12│       «faint»fuera.ts@ccccccc:L9
+13│       «structure»│
+14│     «muted»probe  bash p.sh · fallo reproducido · exit 1
+15│       «concrete»El nombre sale cortado.
+16│       «faint»p.sh
+17│       «structure»│ «muted»#!/bin/sh
+18│       «structure»│ «muted»echo 1
+19│       «structure»│ «muted»echo 2
+20│       «structure»│ «muted»echo 3
+21│       «structure»│ «muted»echo 4
+22│       «structure»│ «muted»echo 5
+23│       «structure»│ «muted»echo 6
+24│       «structure»│ «muted»echo 7
+25│       «structure»│ «muted»echo 8
+26│       «structure»│ «muted»echo 9
+27│       «structure»│ «muted»echo 10
+28│       «structure»│ «muted»echo 11
+29│       «structure»│ «muted»echo 12
+30│       «structure»│ «muted»echo 13
+31│       «structure»│ «muted»echo 14
+32│       «structure»│ «muted»echo 15
+33│       «structure»│ «muted»echo 16
+34│       «structure»│ «muted»echo 17
+35│       «structure»│ «muted»echo 18
+36│       «structure»│ «muted»echo 19
+37│       «structure»│ «muted»echo 20
+38│       «structure»│ «muted»echo 21
+39│       «structure»│ «muted»echo 22
+40│       «structure»│ «muted»echo 23
+41│       «structure»│ «muted»echo 24
+42│       «structure»│ «muted»echo 25
+43│       «structure»│ «muted»echo 26
+44│       «structure»│ «muted»echo 27
+45│       «structure»│ «muted»echo 28
+46│       «structure»│ «muted»echo 29
+47│  «faint»↑ 19 · ↓ 406 more lines · wheel or ctrl+d/ctrl+u
+── 59 {"key":"enter"}
+ 9│  «muted»current · 2 · security 1
+10│
+11│«yellow/focusBand»▸«/focusBand» «concrete/focusBand+»01«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»high«/focusBand» «muted/focusBand»·«/focusBand» «yellow/focusBand+»security«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»bug«/focusBand» «muted/focusBand»·«/focusBand» «concrete/focusBand»already«/focusBand» «concrete/focusBand»there«/focusBand» «concrete/focusBand»before«/focusBand» «concrete/focusBand»the«/focusBand» «concrete/focusBand»branch«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»new«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»probe:«/focusBand» «muted/focusBand»fallo«/focusBand» «muted/focusBand»reproducido«/focusBand»                                                                 
+12│     «concrete+»Corta nombres largos sin avisar de que falta texto, y quien lee no sabe que el nombre seguía
+13│     «concrete»Un nombre largo se ve cortado.
+14│     «muted»first detected in: PR 1 · last checked: Integration (persists)
+15│     «faint»text.ts@bbbbbbb:L2 · long.ts@bbbbbbb:L40-L42 · fuera.ts@ccccccc:L9
+16│     «muted»is it valid?  «concrete+»1 valid  «faint»2 dismiss  3 investigate
+17│     «concrete+»[✓] send to n_ein
+18│     «muted»reason: lo veo
+19│
+20│  «concrete+»03 «muted»· medium · question · new
+21│     «concrete+»¿Y con emoji? 👩‍💻 日本語
+22│     «concrete»Un nombre largo se ve cortado.
+23│     «faint»text.ts@ccccccc:L1
+24│     «muted»is it valid?  «faint»1 valid  2 dismiss  3 investigate
+25│     «faint»[ ] send to n_ein
+26│
+27│  «muted»not checked by the latest review · 1
+28│
+29│  «concrete+»02 «muted»· low · smell · not checked · probe: resultado inconcluso
+30│     «concrete+»Sin elegir
+31│     «concrete»Algo menor.
+32│     «muted»Sonda histórica sin resultado explícito de la condición comprobada.
+33│     «muted»is it valid?  «faint»1 valid  «concrete+»2 dismiss  «faint»3 investigate
+34│     «faint»— not sent
+35│
+36│  «muted»resolved · 1 · folded · enter opens
+37│
+38│  «muted»· pending: no hay tests
+39│  «muted»· pending: falta mirar el modo claro en una pantalla real, que aquí no se puede abrir por falta de
+40│  «muted»permisos del sistema
+41│  «faint»· skipped by the suite (expected): e2e de Windows
+42│  «faint»· set aside: 1 (no valid citations or malformed)
+43│     «faint»sin citas: el título decía otra cosa
+44│
+45│
+46│
+47│
+── 60 {"key":"end"}
+11│  «concrete+»01 «muted»· high · «yellow+»security «muted»· bug · «concrete»already there before the branch «muted»· new · probe: fallo reproducido
+38│«yellow/focusBand»▸«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»pending:«/focusBand» «muted/focusBand»no«/focusBand» «muted/focusBand»hay«/focusBand» «muted/focusBand»tests«/focusBand»                                                                                                                                       
+── 61 {"key":"3"}
+── 62 {"click":[50,28]}
+── 63 {"apply":{"target":"claude · w1:p1"}}
+── 64 {"key":"shift+tab"}
+ 5│  «concrete+»what changes   «faint»findings 4   changes 3
+ 7│  «yellow»// «structure»001  «concrete»WHAT CHANGES
+ 9│  «muted»specification: docs/work/x.md at the head
+11│  «concrete»Recorta el texto que no cabe en la columna de nombres y lo dice con tres puntos, para que la tabla
+12│  «concrete»no se descoloque en pantallas estrechas ni en las anchas.
+13│
+14│«yellow/focusBand»▸«/focusBand» «structure/focusBand»1.«/focusBand» «concrete/focusBand+»El«/focusBand» «concrete/focusBand+»recorte«/focusBand»                                                                                                                                                 
+15│     «muted»Ahora corta a tres. Los nombres se ven cortados.
+16│     «faint»text.ts
+17│
+18│  «structure»2. «concrete+»La tabla larga
+19│     «muted»Ochenta filas nuevas.
+20│     «faint»no-está.ts · long.ts
+21│
+22│  «structure»3. «concrete+»Sin ficheros
+23│     «muted»Solo se explica.
+24│
+25│  «muted»screenshots · 2
+26│     «concrete»Menú a 240 px · .test-artifacts/menu.png
+27│     «faint»bun e2e
+28│     «faint»/runs/r2/screenshots/a.png
+29│     «concrete»Borrada · x.png
+30│     «yellow»the image is no longer in the review folder
+31│
+32│
+33│
+34│
+36│
+38│
+39│
+40│
+41│
+42│
+43│
+49│  «faint»tab views · j/k move · enter open · / filter · ? help · q quit
+── 65 {"key":"n"}
+── 66 {"key":"c"}
+── 67 {"text":"se"}
+── 68 {"key":"g"}
+── 69 {"key":"ctrl+o"}
+ 5│  «faint»what changes   «concrete+»findings 4   «faint»changes 3
+ 7│  «yellow»// «structure»002  «concrete»FINDINGS
+ 9│  «muted»current · 2 · security 1
+11│«yellow/focusBand»▸«/focusBand» «concrete/focusBand+»01«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»high«/focusBand» «muted/focusBand»·«/focusBand» «yellow/focusBand+»security«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»bug«/focusBand» «muted/focusBand»·«/focusBand» «concrete/focusBand»already«/focusBand» «concrete/focusBand»there«/focusBand» «concrete/focusBand»before«/focusBand» «concrete/focusBand»the«/focusBand» «concrete/focusBand»branch«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»new«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»probe:«/focusBand» «muted/focusBand»fallo«/focusBand» «muted/focusBand»reproducido«/focusBand»                                                                 
+12│     «concrete+»Corta nombres largos sin avisar de que falta texto, y quien lee no sabe que el nombre seguía
+13│     «concrete»Un nombre largo se ve cortado.
+14│     «muted»first detected in: PR 1 · last checked: Integration (persists)
+15│     «faint»text.ts@bbbbbbb:L2 · long.ts@bbbbbbb:L40-L42 · fuera.ts@ccccccc:L9
+16│     «muted»is it valid?  «concrete+»1 valid  «faint»2 dismiss  3 investigate
+17│     «concrete+»[✓] send to n_ein
+18│     «muted»reason: lo veo
+19│
+20│  «concrete+»03 «muted»· medium · question · new
+21│     «concrete+»¿Y con emoji? 👩‍💻 日本語
+22│     «concrete»Un nombre largo se ve cortado.
+23│     «faint»text.ts@ccccccc:L1
+24│     «muted»is it valid?  «faint»1 valid  2 dismiss  3 investigate
+25│     «faint»[ ] send to n_ein
+26│
+27│  «muted»not checked by the latest review · 1
+28│
+29│  «concrete+»02 «muted»· low · smell · not checked · probe: resultado inconcluso
+30│     «concrete+»Sin elegir
+31│     «concrete»Algo menor.
+32│     «muted»Sonda histórica sin resultado explícito de la condición comprobada.
+33│     «muted»is it valid?  «faint»1 valid  «concrete+»2 dismiss  «faint»3 investigate
+34│     «faint»— not sent
+36│  «muted»resolved · 1 · folded · enter opens
+38│  «muted»· pending: no hay tests
+39│  «muted»· pending: falta mirar el modo claro en una pantalla real, que aquí no se puede abrir por falta de
+40│  «muted»permisos del sistema
+41│  «faint»· skipped by the suite (expected): e2e de Windows
+42│  «faint»· set aside: 1 (no valid citations or malformed)
+43│     «faint»sin citas: el título decía otra cosa
+49│  «faint»j/k move · 1/2/3 rate · space send · m reason · c citation · a apply · ? help
+── 70 {"view":{"schema":1,"lang":"es","version":"w3","session":{"id":"s1","repo":"/usr","name":"demo","branch":"feat/clip","prUrl":"https://example.test/pr/1"},"run":{"id":"r2","baseSha":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","headSha":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","summary":"Recorta el texto que no cabe en la columna de nombres y lo dice con tres puntos, para que la tabla no se descoloque en pantallas estrechas ni en las anchas.","model":"openai-codex/gpt-6.2-sol","thinking":"high","fallback":null,"spec":{"source":"head","path":"docs/work/x.md","modified":null,"note":"","text":""},"tour":[{"title":"El recorte","plain":"Ahora corta a tres.","why":"Los nombres se ven cortados.","files":["text.ts"]},{"title":"La tabla larga","plain":"Ochenta filas nuevas.","why":"","files":["no-está.ts","long.ts"]},{"title":"Sin ficheros","plain":"","why":"Solo se explica.","files":[]}],"gaps":["no hay tests","falta mirar el modo claro en una pantalla real, que aquí no se puede abrir por falta de permisos del sistema"],"skipped":["e2e de Windows"],"rejected":["sin citas: el título decía otra cosa"],"screenshots":[{"name":"a.png","caption":"Menú a 240 px","command":"bun e2e","source":".test-artifacts/menu.png","path":"/runs/r2/screenshots/a.png","exists":true},{"name":"b.png","caption":"Borrada","command":"","source":"x.png","path":"/runs/r2/screenshots/b.png","exists":false}]},"latest":null,"runs":{"count":2,"usage":"0,40 $ · estimado parcial"},"historical":false,"reviewLabel":null,"chain":null,"findings":[{"id":"f1","thread":"t1","number":1,"group":"current","status":"new","kind":"bug","severity":"high","title":"Corta nombres largos sin avisar de que falta texto, y quien lee no sabe que el nombre seguía","plain":"Un nombre largo se ve cortado.","condition":"si el texto es largo","consequence":"se corta","verification":"con nombres en japonés","headSha":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","security":true,"preexisting":true,"rating":{"verdict":"vale","reason":"lo veo"},"selected":true,"canPick":true,"citations":[{"ref":"text.ts@bbbbbbb:L2","path":"text.ts","sha":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","start":2,"end":2,"text":"  return text.slice(0, 3);","file":0,"row":3},{"ref":"long.ts@bbbbbbb:L40-L42","path":"long.ts","sha":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","start":40,"end":42,"text":"línea 1\nlínea 2\nlínea 3","file":1,"row":40},{"ref":"fuera.ts@ccccccc:L9","path":"fuera.ts","sha":"cccccccccccccccccccccccccccccccccccccccc","start":9,"end":9,"text":"","file":null,"row":null}],"probe":{"command":"bash p.sh","state":"reproduced","label":"fallo reproducido","exitCode":1,"reason":"El nombre sale cortado.","file":"p.sh","source":"#!/bin/sh\necho 1\necho 2\necho 3\necho 4\necho 5\necho 6\necho 7\necho 8\necho 9\necho 10\necho 11\necho 12\necho 13\necho 14\necho 15\necho 16\necho 17\necho 18\necho 19\necho 20\necho 21\necho 22\necho 23\necho 24\necho 25\necho 26\necho 27\necho 28\necho 29\necho 30\necho 31\necho 32\necho 33\necho 34\necho 35\necho 36\necho 37\necho 38\necho 39\necho 40\necho 41\necho 42\necho 43\necho 44\necho 45\necho 46\necho 47\necho 48\necho 49\necho 50\necho 51\necho 52\necho 53\necho 54\necho 55\necho 56\necho 57\necho 58\necho 59\necho 60\necho 61\necho 62\necho 63\necho 64\necho 65\necho 66\necho 67\necho 68\necho 69\necho 70\necho 71\necho 72\necho 73\necho 74\necho 75\necho 76\necho 77\necho 78\necho 79\necho 80\necho 81\necho 82\necho 83\necho 84\necho 85\necho 86\necho 87\necho 88\necho 89\necho 90\necho 91\necho 92\necho 93\necho 94\necho 95\necho 96\necho 97\necho 98\necho 99\necho 100\necho 101\necho 102\necho 103\necho 104\necho 105\necho 106\necho 107\necho 108\necho 109\necho 110\necho 111\necho 112\necho 113\necho 114\necho 115\necho 116\necho 117\necho 118\necho 119\necho 120\necho 121\necho 122\necho 123\necho 124\necho 125\necho 126\necho 127\necho 128\necho 129\necho 130\necho 131\necho 132\necho 133\necho 134\necho 135\necho 136\necho 137\necho 138\necho 139\necho 140\necho 141\necho 142\necho 143\necho 144\necho 145\necho 146\necho 147\necho 148\necho 149\necho 150\necho 151\necho 152\necho 153\necho 154\necho 155\necho 156\necho 157\necho 158\necho 159\necho 160\necho 161\necho 162\necho 163\necho 164\necho 165\necho 166\necho 167\necho 168\necho 169\necho 170\necho 171\necho 172\necho 173\necho 174\necho 175\necho 176\necho 177\necho 178\necho 179\necho 180\necho 181\necho 182\necho 183\necho 184\necho 185\necho 186\necho 187\necho 188\necho 189\necho 190\necho 191\necho 192\necho 193\necho 194\necho 195\necho 196\necho 197\necho 198\necho 199\necho 200\necho 201\necho 202\necho 203\necho 204\necho 205\necho 206\necho 207\necho 208\necho 209\necho 210\necho 211\necho 212\necho 213\necho 214\necho 215\necho 216\necho 217\necho 218\necho 219\necho 220\necho 221\necho 222\necho 223\necho 224\necho 225\necho 226\necho 227\necho 228\necho 229\necho 230\necho 231\necho 232\necho 233\necho 234\necho 235\necho 236\necho 237\necho 238\necho 239\necho 240\necho 241\necho 242\necho 243\necho 244\necho 245\necho 246\necho 247\necho 248\necho 249\necho 250\necho 251\necho 252\necho 253\necho 254\necho 255\necho 256\necho 257\necho 258\necho 259\necho 260\necho 261\necho 262\necho 263\necho 264\necho 265\necho 266\necho 267\necho 268\necho 269\necho 270\necho 271\necho 272\necho 273\necho 274\necho 275\necho 276\necho 277\necho 278\necho 279\necho 280\necho 281\necho 282\necho 283\necho 284\necho 285\necho 286\necho 287\necho 288\necho 289\necho 290\necho 291\necho 292\necho 293\necho 294\necho 295\necho 296\necho 297\necho 298\necho 299\necho 300\necho 301\necho 302\necho 303\necho 304\necho 305\necho 306\necho 307\necho 308\necho 309\necho 310\necho 311\necho 312\necho 313\necho 314\necho 315\necho 316\necho 317\necho 318\necho 319\necho 320\necho 321\necho 322\necho 323\necho 324\necho 325\necho 326\necho 327\necho 328\necho 329\necho 330\necho 331\necho 332\necho 333\necho 334\necho 335\necho 336\necho 337\necho 338\necho 339\necho 340\necho 341\necho 342\necho 343\necho 344\necho 345\necho 346\necho 347\necho 348\necho 349\necho 350\necho 351\necho 352\necho 353\necho 354\necho 355\necho 356\necho 357\necho 358\necho 359\necho 360\necho 361\necho 362\necho 363\necho 364\necho 365\necho 366\necho 367\necho 368\necho 369\necho 370\necho 371\necho 372\necho 373\necho 374\necho 375\necho 376\necho 377\necho 378\necho 379\necho 380\necho 381\necho 382\necho 383\necho 384\necho 385\necho 386\necho 387\necho 388\necho 389\necho 390\necho 391\necho 392\necho 393\necho 394\necho 395\necho 396\necho 397\necho 398\necho 399\necho 400\necho 401\necho 402\necho 403\necho 404\necho 405\necho 406\necho 407\necho 408\necho 409\necho 410\n","output":"falló\n\u001b[31mrojo\u001b[0m","baseline":{"sha":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","label":"comprobación superada","reason":"la base no corta","output":"ok"}},"evidenceNote":null,"checkNote":null,"history":[{"runId":"r0","stage":"PR 1","integration":false,"outcome":"detected","revision":1,"headSha":"cccccccccccccccccccccccccccccccccccccccc","note":"Aparece al recortar."},{"runId":"r2","stage":"integration","integration":true,"outcome":"persists","revision":2,"headSha":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","note":""}]},{"id":"f2","thread":"t2","number":2,"group":"unchecked","status":"unchecked","kind":"smell","severity":"low","title":"Sin elegir","plain":"Algo menor.","condition":"si el texto es largo","consequence":"se corta","verification":"","headSha":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","security":false,"preexisting":false,"rating":{"verdict":"descartar","reason":null},"selected":false,"canPick":false,"citations":[],"probe":{"command":"bash q.sh","state":"inconclusive","label":"resultado inconcluso","exitCode":null,"reason":null,"file":null,"source":null,"output":"","baseline":null},"evidenceNote":"Sonda histórica sin resultado explícito de la condición comprobada.","checkNote":null,"history":[]},{"id":"f3","thread":"t3","number":3,"group":"current","status":"new","kind":"question","severity":"medium","title":"¿Y con emoji? 👩‍💻 日本語","plain":"Un nombre largo se ve cortado.","condition":"si el texto es largo","consequence":"se corta","verification":"","headSha":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","security":false,"preexisting":false,"rating":null,"selected":false,"canPick":true,"citations":[{"ref":"text.ts@ccccccc:L1","path":"text.ts","sha":"cccccccccccccccccccccccccccccccccccccccc","start":1,"end":1,"text":"x","file":null,"row":null}],"probe":null,"evidenceNote":null,"checkNote":null,"history":[]},{"id":"f4","thread":"t4","number":4,"group":"resolved","status":"resolved","kind":"risk","severity":"high","title":"Arreglado","plain":"Ya no corta.","condition":"si el texto es largo","consequence":"se corta","verification":"","headSha":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","security":true,"preexisting":false,"rating":null,"selected":true,"canPick":false,"citations":[{"ref":"text.ts@bbbbbbb:L1","path":"text.ts","sha":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","start":1,"end":1,"text":"x","file":0,"row":1}],"probe":null,"evidenceNote":null,"checkNote":"ya no corta","history":[]}],"files":[{"path":"text.ts","added":1,"removed":1,"marks":1,"open":true,"rows":[{"kind":"hunk","text":"export function clip","before":null,"after":null,"cited":false,"marks":[]},{"kind":"same","text":"export function clip(text: string): string {","before":1,"after":1,"cited":false,"marks":[]},{"kind":"removed","text":"  return text;","before":2,"after":null,"cited":false,"marks":[]},{"kind":"added","text":"  return text.slice(0, 3); // 日本語 con una línea que sigue hasta que ya no cabe en una terminal de ochenta columnas ni en ciento veinte","before":null,"after":2,"cited":true,"marks":[1]},{"kind":"same","text":"}\t// tab","before":3,"after":3,"cited":false,"marks":[]}]},{"path":"long.ts","added":80,"removed":0,"marks":0,"open":false,"rows":[{"kind":"added","text":"línea 1","before":null,"after":1,"cited":false,"marks":[]},{"kind":"added","text":"línea 2","before":null,"after":2,"cited":false,"marks":[]},{"kind":"added","text":"línea 3","before":null,"after":3,"cited":false,"marks":[]},{"kind":"added","text":"línea 4","before":null,"after":4,"cited":false,"marks":[]},{"kind":"added","text":"línea 5","before":null,"after":5,"cited":false,"marks":[]},{"kind":"added","text":"línea 6","before":null,"after":6,"cited":false,"marks":[]},{"kind":"added","text":"línea 7","before":null,"after":7,"cited":false,"marks":[]},{"kind":"added","text":"línea 8","before":null,"after":8,"cited":false,"marks":[]},{"kind":"added","text":"línea 9","before":null,"after":9,"cited":false,"marks":[]},{"kind":"added","text":"línea 10","before":null,"after":10,"cited":false,"marks":[]},{"kind":"added","text":"línea 11","before":null,"after":11,"cited":false,"marks":[]},{"kind":"added","text":"línea 12","before":null,"after":12,"cited":false,"marks":[]},{"kind":"added","text":"línea 13","before":null,"after":13,"cited":false,"marks":[]},{"kind":"added","text":"línea 14","before":null,"after":14,"cited":false,"marks":[]},{"kind":"added","text":"línea 15","before":null,"after":15,"cited":false,"marks":[]},{"kind":"added","text":"línea 16","before":null,"after":16,"cited":false,"marks":[]},{"kind":"added","text":"línea 17","before":null,"after":17,"cited":false,"marks":[]},{"kind":"added","text":"línea 18","before":null,"after":18,"cited":false,"marks":[]},{"kind":"added","text":"línea 19","before":null,"after":19,"cited":false,"marks":[]},{"kind":"added","text":"línea 20","before":null,"after":20,"cited":false,"marks":[]},{"kind":"added","text":"línea 21","before":null,"after":21,"cited":false,"marks":[]},{"kind":"added","text":"línea 22","before":null,"after":22,"cited":false,"marks":[]},{"kind":"added","text":"línea 23","before":null,"after":23,"cited":false,"marks":[]},{"kind":"added","text":"línea 24","before":null,"after":24,"cited":false,"marks":[]},{"kind":"added","text":"línea 25","before":null,"after":25,"cited":false,"marks":[]},{"kind":"added","text":"línea 26","before":null,"after":26,"cited":false,"marks":[]},{"kind":"added","text":"línea 27","before":null,"after":27,"cited":false,"marks":[]},{"kind":"added","text":"línea 28","before":null,"after":28,"cited":false,"marks":[]},{"kind":"added","text":"línea 29","before":null,"after":29,"cited":false,"marks":[]},{"kind":"added","text":"línea 30","before":null,"after":30,"cited":false,"marks":[]},{"kind":"added","text":"línea 31","before":null,"after":31,"cited":false,"marks":[]},{"kind":"added","text":"línea 32","before":null,"after":32,"cited":false,"marks":[]},{"kind":"added","text":"línea 33","before":null,"after":33,"cited":false,"marks":[]},{"kind":"added","text":"línea 34","before":null,"after":34,"cited":false,"marks":[]},{"kind":"added","text":"línea 35","before":null,"after":35,"cited":false,"marks":[]},{"kind":"added","text":"línea 36","before":null,"after":36,"cited":false,"marks":[]},{"kind":"added","text":"línea 37","before":null,"after":37,"cited":false,"marks":[]},{"kind":"added","text":"línea 38","before":null,"after":38,"cited":false,"marks":[]},{"kind":"added","text":"línea 39","before":null,"after":39,"cited":false,"marks":[]},{"kind":"added","text":"línea 40","before":null,"after":40,"cited":true,"marks":[1,3]},{"kind":"added","text":"línea 41","before":null,"after":41,"cited":false,"marks":[]},{"kind":"added","text":"línea 42","before":null,"after":42,"cited":false,"marks":[]},{"kind":"added","text":"línea 43","before":null,"after":43,"cited":false,"marks":[]},{"kind":"added","text":"línea 44","before":null,"after":44,"cited":false,"marks":[]},{"kind":"added","text":"línea 45","before":null,"after":45,"cited":false,"marks":[]},{"kind":"added","text":"línea 46","before":null,"after":46,"cited":false,"marks":[]},{"kind":"added","text":"línea 47","before":null,"after":47,"cited":false,"marks":[]},{"kind":"added","text":"línea 48","before":null,"after":48,"cited":false,"marks":[]},{"kind":"added","text":"línea 49","before":null,"after":49,"cited":false,"marks":[]},{"kind":"added","text":"línea 50","before":null,"after":50,"cited":false,"marks":[]},{"kind":"added","text":"línea 51","before":null,"after":51,"cited":false,"marks":[]},{"kind":"added","text":"línea 52","before":null,"after":52,"cited":false,"marks":[]},{"kind":"added","text":"línea 53","before":null,"after":53,"cited":false,"marks":[]},{"kind":"added","text":"línea 54","before":null,"after":54,"cited":false,"marks":[]},{"kind":"added","text":"línea 55","before":null,"after":55,"cited":false,"marks":[]},{"kind":"added","text":"línea 56","before":null,"after":56,"cited":false,"marks":[]},{"kind":"added","text":"línea 57","before":null,"after":57,"cited":false,"marks":[]},{"kind":"added","text":"línea 58","before":null,"after":58,"cited":false,"marks":[]},{"kind":"added","text":"línea 59","before":null,"after":59,"cited":false,"marks":[]},{"kind":"added","text":"línea 60","before":null,"after":60,"cited":false,"marks":[]},{"kind":"added","text":"línea 61","before":null,"after":61,"cited":false,"marks":[]},{"kind":"added","text":"línea 62","before":null,"after":62,"cited":false,"marks":[]},{"kind":"added","text":"línea 63","before":null,"after":63,"cited":false,"marks":[]},{"kind":"added","text":"línea 64","before":null,"after":64,"cited":false,"marks":[]},{"kind":"added","text":"línea 65","before":null,"after":65,"cited":false,"marks":[]},{"kind":"added","text":"línea 66","before":null,"after":66,"cited":false,"marks":[]},{"kind":"added","text":"línea 67","before":null,"after":67,"cited":false,"marks":[]},{"kind":"added","text":"línea 68","before":null,"after":68,"cited":false,"marks":[]},{"kind":"added","text":"línea 69","before":null,"after":69,"cited":false,"marks":[]},{"kind":"added","text":"línea 70","before":null,"after":70,"cited":false,"marks":[]},{"kind":"added","text":"línea 71","before":null,"after":71,"cited":false,"marks":[]},{"kind":"added","text":"línea 72","before":null,"after":72,"cited":false,"marks":[]},{"kind":"added","text":"línea 73","before":null,"after":73,"cited":false,"marks":[]},{"kind":"added","text":"línea 74","before":null,"after":74,"cited":false,"marks":[]},{"kind":"added","text":"línea 75","before":null,"after":75,"cited":false,"marks":[]},{"kind":"added","text":"línea 76","before":null,"after":76,"cited":false,"marks":[]},{"kind":"added","text":"línea 77","before":null,"after":77,"cited":false,"marks":[]},{"kind":"added","text":"línea 78","before":null,"after":78,"cited":false,"marks":[]},{"kind":"added","text":"línea 79","before":null,"after":79,"cited":false,"marks":[]},{"kind":"added","text":"línea 80","before":null,"after":80,"cited":false,"marks":[]}]},{"path":"imagen.png","added":0,"removed":0,"marks":0,"open":true,"rows":[]}],"truncated":false,"picked":1}}
+── 71 {"tick":true}
+ 2│  «yellow»// «structure»000  «concrete»REVISIÓN · feat/clip
+ 3│  «muted»head bbbbbbb · base aaaaaaa · gpt-6.2-sol high · 2 revisiones · 0,40 $ · estimado parcial · «muted→https://example.test/pr/1»PR
+ 5│  «faint»qué cambia   «concrete+»hallazgos 4   «faint»cambios 3
+ 7│  «yellow»// «structure»002  «concrete»HALLAZGOS
+ 9│  «muted»vigentes · 2 · seguridad 1
+11│«yellow/focusBand»▸«/focusBand» «concrete/focusBand+»01«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»alto«/focusBand» «muted/focusBand»·«/focusBand» «yellow/focusBand+»seguridad«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»fallo«/focusBand» «muted/focusBand»·«/focusBand» «concrete/focusBand»ya«/focusBand» «concrete/focusBand»estaba«/focusBand» «concrete/focusBand»antes«/focusBand» «concrete/focusBand»de«/focusBand» «concrete/focusBand»la«/focusBand» «concrete/focusBand»rama«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»nuevo«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»sonda:«/focusBand» «muted/focusBand»fallo«/focusBand» «muted/focusBand»reproducido«/focusBand»                                                                 
+14│     «muted»detectado en: PR 1 · última comprobación: Integración (sigue)
+16│     «muted»¿es válido?  «concrete+»1 vale  «faint»2 descartar  3 investigar
+17│     «concrete+»[✓] enviar a n_ein
+18│     «muted»motivo: lo veo
+20│  «concrete+»03 «muted»· medio · pregunta · nuevo
+24│     «muted»¿es válido?  «faint»1 vale  2 descartar  3 investigar
+25│     «faint»[ ] enviar a n_ein
+27│  «muted»sin comprobar en la última revisión · 1
+29│  «concrete+»02 «muted»· bajo · olor · sin comprobar · sonda: resultado inconcluso
+33│     «muted»¿es válido?  «faint»1 vale  «concrete+»2 descartar  «faint»3 investigar
+34│     «faint»— no se envía
+36│  «muted»resueltos · 1 · plegado · enter abre
+38│  «muted»· pendiente: no hay tests
+39│  «muted»· pendiente: falta mirar el modo claro en una pantalla real, que aquí no se puede abrir por falta
+40│  «muted»de permisos del sistema
+41│  «faint»· omitido por la suite (esperado): e2e de Windows
+42│  «faint»· apartados: 1 (sin citas válidas o mal formados)
+48│  «concrete»1 para corregir · a se lo pasa a n_ein, o di «aplica la revisión»
+49│  «faint»j/k mover · 1/2/3 valorar · espacio enviar · m motivo · c cita · a aplicar · ? ayuda
+→ "vista "
+── 72 {"key":"j"}
+11│  «concrete+»01 «muted»· alto · «yellow+»seguridad «muted»· fallo · «concrete»ya estaba antes de la rama «muted»· nuevo · sonda: fallo reproducido
+20│«yellow/focusBand»▸«/focusBand» «concrete/focusBand+»03«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»medio«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»pregunta«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»nuevo«/focusBand»                                                                                                                                 
+── 73 {"resize":[39,12]}
+15 filas
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»revisor     «faint»demo · feat/clip
+ 3│  «muted»head bbbbbbb · base aaaaaaa · gpt-6.2…
+ 9│«yellow/focusBand»▸«/focusBand» «concrete/focusBand+»03«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»medio«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»pregunta«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»nuevo«/focusBand»         
+10│     «concrete+»¿Y con emoji? 👩‍💻 日本語
+11│     «concrete»Un nombre largo se ve cortado.
+12│  «faint»↑ 16 · ↓ 28 líneas más · rueda o ctrl+d/ctrl+u
+13│  «concrete»1 para corregir · a se lo pasa a n_ei…
+14│  «faint»j/k mover · 1/2/3 valorar · espacio e…
+── 74 {"key":"m"}
+13│  «muted»motivo: «yellow»█
+14│  «faint»enter guardar · esc cancelar
+── 75 {"text":"z"}
+13│  «muted»motivo: «concrete»z«yellow»█
+── 76 {"key":"down"}
+── 77 {"click":[64,21]}
+── 78 {"wheel":-1}
+── 79 {"key":"j"}
+13│  «muted»motivo: «concrete»zj«yellow»█
+── 80 {"key":"/"}
+13│  «muted»motivo: «concrete»zj/«yellow»█
+── 81 {"key":"ctrl+u"}
+13│  «muted»motivo: «yellow»█
+── 82 {"apply":{"target":"claude · w1:p1"}}
+── 83 {"key":"ctrl+u"}
+── 84 {"key":"r"}
+13│  «muted»motivo: «concrete»r«yellow»█
+── 85 {"key":"space"}
+13│  «muted»motivo: «concrete»r «yellow»█
+── 86 {"wheel":1}
+── 87 {"key":"up"}
+── 88 {"key":"s"}
+13│  «muted»motivo: «concrete»r s«yellow»█
+── 89 {"key":"shift+up"}
+── 90 {"key":"2"}
+13│  «muted»motivo: «concrete»r s2«yellow»█
+── 91 {"key":"k"}
+13│  «muted»motivo: «concrete»r s2k«yellow»█
+── 92 {"view":{"schema":1,"lang":"en","version":"w4","session":{"id":"s1","repo":"/usr","name":"demo","branch":"feat/clip","prUrl":"https://example.test/pr/1"},"run":{"id":"r2","baseSha":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","headSha":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","summary":"Recorta el texto que no cabe en la columna de nombres y lo dice con tres puntos, para que la tabla no se descoloque en pantallas estrechas ni en las anchas.","model":"openai-codex/gpt-6.2-sol","thinking":"high","fallback":null,"spec":{"source":"head","path":"docs/work/x.md","modified":null,"note":"","text":""},"tour":[{"title":"El recorte","plain":"Ahora corta a tres.","why":"Los nombres se ven cortados.","files":["text.ts"]},{"title":"La tabla larga","plain":"Ochenta filas nuevas.","why":"","files":["no-está.ts","long.ts"]},{"title":"Sin ficheros","plain":"","why":"Solo se explica.","files":[]}],"gaps":["no hay tests","falta mirar el modo claro en una pantalla real, que aquí no se puede abrir por falta de permisos del sistema"],"skipped":["e2e de Windows"],"rejected":["sin citas: el título decía otra cosa"],"screenshots":[{"name":"a.png","caption":"Menú a 240 px","command":"bun e2e","source":".test-artifacts/menu.png","path":"/runs/r2/screenshots/a.png","exists":true},{"name":"b.png","caption":"Borrada","command":"","source":"x.png","path":"/runs/r2/screenshots/b.png","exists":false}]},"latest":null,"runs":{"count":2,"usage":"0,40 $ · estimado parcial"},"historical":false,"reviewLabel":null,"chain":null,"findings":[{"id":"f1","thread":"t1","number":1,"group":"current","status":"new","kind":"bug","severity":"high","title":"Corta nombres largos sin avisar de que falta texto, y quien lee no sabe que el nombre seguía","plain":"Un nombre largo se ve cortado.","condition":"si el texto es largo","consequence":"se corta","verification":"con nombres en japonés","headSha":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","security":true,"preexisting":true,"rating":{"verdict":"vale","reason":"lo veo"},"selected":true,"canPick":true,"citations":[{"ref":"text.ts@bbbbbbb:L2","path":"text.ts","sha":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","start":2,"end":2,"text":"  return text.slice(0, 3);","file":0,"row":3},{"ref":"long.ts@bbbbbbb:L40-L42","path":"long.ts","sha":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","start":40,"end":42,"text":"línea 1\nlínea 2\nlínea 3","file":1,"row":40},{"ref":"fuera.ts@ccccccc:L9","path":"fuera.ts","sha":"cccccccccccccccccccccccccccccccccccccccc","start":9,"end":9,"text":"","file":null,"row":null}],"probe":{"command":"bash p.sh","state":"reproduced","label":"fallo reproducido","exitCode":1,"reason":"El nombre sale cortado.","file":"p.sh","source":"#!/bin/sh\necho 1\necho 2\necho 3\necho 4\necho 5\necho 6\necho 7\necho 8\necho 9\necho 10\necho 11\necho 12\necho 13\necho 14\necho 15\necho 16\necho 17\necho 18\necho 19\necho 20\necho 21\necho 22\necho 23\necho 24\necho 25\necho 26\necho 27\necho 28\necho 29\necho 30\necho 31\necho 32\necho 33\necho 34\necho 35\necho 36\necho 37\necho 38\necho 39\necho 40\necho 41\necho 42\necho 43\necho 44\necho 45\necho 46\necho 47\necho 48\necho 49\necho 50\necho 51\necho 52\necho 53\necho 54\necho 55\necho 56\necho 57\necho 58\necho 59\necho 60\necho 61\necho 62\necho 63\necho 64\necho 65\necho 66\necho 67\necho 68\necho 69\necho 70\necho 71\necho 72\necho 73\necho 74\necho 75\necho 76\necho 77\necho 78\necho 79\necho 80\necho 81\necho 82\necho 83\necho 84\necho 85\necho 86\necho 87\necho 88\necho 89\necho 90\necho 91\necho 92\necho 93\necho 94\necho 95\necho 96\necho 97\necho 98\necho 99\necho 100\necho 101\necho 102\necho 103\necho 104\necho 105\necho 106\necho 107\necho 108\necho 109\necho 110\necho 111\necho 112\necho 113\necho 114\necho 115\necho 116\necho 117\necho 118\necho 119\necho 120\necho 121\necho 122\necho 123\necho 124\necho 125\necho 126\necho 127\necho 128\necho 129\necho 130\necho 131\necho 132\necho 133\necho 134\necho 135\necho 136\necho 137\necho 138\necho 139\necho 140\necho 141\necho 142\necho 143\necho 144\necho 145\necho 146\necho 147\necho 148\necho 149\necho 150\necho 151\necho 152\necho 153\necho 154\necho 155\necho 156\necho 157\necho 158\necho 159\necho 160\necho 161\necho 162\necho 163\necho 164\necho 165\necho 166\necho 167\necho 168\necho 169\necho 170\necho 171\necho 172\necho 173\necho 174\necho 175\necho 176\necho 177\necho 178\necho 179\necho 180\necho 181\necho 182\necho 183\necho 184\necho 185\necho 186\necho 187\necho 188\necho 189\necho 190\necho 191\necho 192\necho 193\necho 194\necho 195\necho 196\necho 197\necho 198\necho 199\necho 200\necho 201\necho 202\necho 203\necho 204\necho 205\necho 206\necho 207\necho 208\necho 209\necho 210\necho 211\necho 212\necho 213\necho 214\necho 215\necho 216\necho 217\necho 218\necho 219\necho 220\necho 221\necho 222\necho 223\necho 224\necho 225\necho 226\necho 227\necho 228\necho 229\necho 230\necho 231\necho 232\necho 233\necho 234\necho 235\necho 236\necho 237\necho 238\necho 239\necho 240\necho 241\necho 242\necho 243\necho 244\necho 245\necho 246\necho 247\necho 248\necho 249\necho 250\necho 251\necho 252\necho 253\necho 254\necho 255\necho 256\necho 257\necho 258\necho 259\necho 260\necho 261\necho 262\necho 263\necho 264\necho 265\necho 266\necho 267\necho 268\necho 269\necho 270\necho 271\necho 272\necho 273\necho 274\necho 275\necho 276\necho 277\necho 278\necho 279\necho 280\necho 281\necho 282\necho 283\necho 284\necho 285\necho 286\necho 287\necho 288\necho 289\necho 290\necho 291\necho 292\necho 293\necho 294\necho 295\necho 296\necho 297\necho 298\necho 299\necho 300\necho 301\necho 302\necho 303\necho 304\necho 305\necho 306\necho 307\necho 308\necho 309\necho 310\necho 311\necho 312\necho 313\necho 314\necho 315\necho 316\necho 317\necho 318\necho 319\necho 320\necho 321\necho 322\necho 323\necho 324\necho 325\necho 326\necho 327\necho 328\necho 329\necho 330\necho 331\necho 332\necho 333\necho 334\necho 335\necho 336\necho 337\necho 338\necho 339\necho 340\necho 341\necho 342\necho 343\necho 344\necho 345\necho 346\necho 347\necho 348\necho 349\necho 350\necho 351\necho 352\necho 353\necho 354\necho 355\necho 356\necho 357\necho 358\necho 359\necho 360\necho 361\necho 362\necho 363\necho 364\necho 365\necho 366\necho 367\necho 368\necho 369\necho 370\necho 371\necho 372\necho 373\necho 374\necho 375\necho 376\necho 377\necho 378\necho 379\necho 380\necho 381\necho 382\necho 383\necho 384\necho 385\necho 386\necho 387\necho 388\necho 389\necho 390\necho 391\necho 392\necho 393\necho 394\necho 395\necho 396\necho 397\necho 398\necho 399\necho 400\necho 401\necho 402\necho 403\necho 404\necho 405\necho 406\necho 407\necho 408\necho 409\necho 410\n","output":"falló\n\u001b[31mrojo\u001b[0m","baseline":{"sha":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","label":"comprobación superada","reason":"la base no corta","output":"ok"}},"evidenceNote":null,"checkNote":null,"history":[{"runId":"r0","stage":"PR 1","integration":false,"outcome":"detected","revision":1,"headSha":"cccccccccccccccccccccccccccccccccccccccc","note":"Aparece al recortar."},{"runId":"r2","stage":"integration","integration":true,"outcome":"persists","revision":2,"headSha":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","note":""}]},{"id":"f2","thread":"t2","number":2,"group":"unchecked","status":"unchecked","kind":"smell","severity":"low","title":"Sin elegir","plain":"Algo menor.","condition":"si el texto es largo","consequence":"se corta","verification":"","headSha":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","security":false,"preexisting":false,"rating":{"verdict":"descartar","reason":null},"selected":false,"canPick":false,"citations":[],"probe":{"command":"bash q.sh","state":"inconclusive","label":"resultado inconcluso","exitCode":null,"reason":null,"file":null,"source":null,"output":"","baseline":null},"evidenceNote":"Sonda histórica sin resultado explícito de la condición comprobada.","checkNote":null,"history":[]},{"id":"f3","thread":"t3","number":3,"group":"current","status":"new","kind":"question","severity":"medium","title":"¿Y con emoji? 👩‍💻 日本語","plain":"Un nombre largo se ve cortado.","condition":"si el texto es largo","consequence":"se corta","verification":"","headSha":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","security":false,"preexisting":false,"rating":null,"selected":false,"canPick":true,"citations":[{"ref":"text.ts@ccccccc:L1","path":"text.ts","sha":"cccccccccccccccccccccccccccccccccccccccc","start":1,"end":1,"text":"x","file":null,"row":null}],"probe":null,"evidenceNote":null,"checkNote":null,"history":[]},{"id":"f4","thread":"t4","number":4,"group":"resolved","status":"resolved","kind":"risk","severity":"high","title":"Arreglado","plain":"Ya no corta.","condition":"si el texto es largo","consequence":"se corta","verification":"","headSha":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","security":true,"preexisting":false,"rating":null,"selected":true,"canPick":false,"citations":[{"ref":"text.ts@bbbbbbb:L1","path":"text.ts","sha":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","start":1,"end":1,"text":"x","file":0,"row":1}],"probe":null,"evidenceNote":null,"checkNote":"ya no corta","history":[]}],"files":[{"path":"text.ts","added":1,"removed":1,"marks":1,"open":true,"rows":[{"kind":"hunk","text":"export function clip","before":null,"after":null,"cited":false,"marks":[]},{"kind":"same","text":"export function clip(text: string): string {","before":1,"after":1,"cited":false,"marks":[]},{"kind":"removed","text":"  return text;","before":2,"after":null,"cited":false,"marks":[]},{"kind":"added","text":"  return text.slice(0, 3); // 日本語 con una línea que sigue hasta que ya no cabe en una terminal de ochenta columnas ni en ciento veinte","before":null,"after":2,"cited":true,"marks":[1]},{"kind":"same","text":"}\t// tab","before":3,"after":3,"cited":false,"marks":[]}]},{"path":"long.ts","added":80,"removed":0,"marks":0,"open":false,"rows":[{"kind":"added","text":"línea 1","before":null,"after":1,"cited":false,"marks":[]},{"kind":"added","text":"línea 2","before":null,"after":2,"cited":false,"marks":[]},{"kind":"added","text":"línea 3","before":null,"after":3,"cited":false,"marks":[]},{"kind":"added","text":"línea 4","before":null,"after":4,"cited":false,"marks":[]},{"kind":"added","text":"línea 5","before":null,"after":5,"cited":false,"marks":[]},{"kind":"added","text":"línea 6","before":null,"after":6,"cited":false,"marks":[]},{"kind":"added","text":"línea 7","before":null,"after":7,"cited":false,"marks":[]},{"kind":"added","text":"línea 8","before":null,"after":8,"cited":false,"marks":[]},{"kind":"added","text":"línea 9","before":null,"after":9,"cited":false,"marks":[]},{"kind":"added","text":"línea 10","before":null,"after":10,"cited":false,"marks":[]},{"kind":"added","text":"línea 11","before":null,"after":11,"cited":false,"marks":[]},{"kind":"added","text":"línea 12","before":null,"after":12,"cited":false,"marks":[]},{"kind":"added","text":"línea 13","before":null,"after":13,"cited":false,"marks":[]},{"kind":"added","text":"línea 14","before":null,"after":14,"cited":false,"marks":[]},{"kind":"added","text":"línea 15","before":null,"after":15,"cited":false,"marks":[]},{"kind":"added","text":"línea 16","before":null,"after":16,"cited":false,"marks":[]},{"kind":"added","text":"línea 17","before":null,"after":17,"cited":false,"marks":[]},{"kind":"added","text":"línea 18","before":null,"after":18,"cited":false,"marks":[]},{"kind":"added","text":"línea 19","before":null,"after":19,"cited":false,"marks":[]},{"kind":"added","text":"línea 20","before":null,"after":20,"cited":false,"marks":[]},{"kind":"added","text":"línea 21","before":null,"after":21,"cited":false,"marks":[]},{"kind":"added","text":"línea 22","before":null,"after":22,"cited":false,"marks":[]},{"kind":"added","text":"línea 23","before":null,"after":23,"cited":false,"marks":[]},{"kind":"added","text":"línea 24","before":null,"after":24,"cited":false,"marks":[]},{"kind":"added","text":"línea 25","before":null,"after":25,"cited":false,"marks":[]},{"kind":"added","text":"línea 26","before":null,"after":26,"cited":false,"marks":[]},{"kind":"added","text":"línea 27","before":null,"after":27,"cited":false,"marks":[]},{"kind":"added","text":"línea 28","before":null,"after":28,"cited":false,"marks":[]},{"kind":"added","text":"línea 29","before":null,"after":29,"cited":false,"marks":[]},{"kind":"added","text":"línea 30","before":null,"after":30,"cited":false,"marks":[]},{"kind":"added","text":"línea 31","before":null,"after":31,"cited":false,"marks":[]},{"kind":"added","text":"línea 32","before":null,"after":32,"cited":false,"marks":[]},{"kind":"added","text":"línea 33","before":null,"after":33,"cited":false,"marks":[]},{"kind":"added","text":"línea 34","before":null,"after":34,"cited":false,"marks":[]},{"kind":"added","text":"línea 35","before":null,"after":35,"cited":false,"marks":[]},{"kind":"added","text":"línea 36","before":null,"after":36,"cited":false,"marks":[]},{"kind":"added","text":"línea 37","before":null,"after":37,"cited":false,"marks":[]},{"kind":"added","text":"línea 38","before":null,"after":38,"cited":false,"marks":[]},{"kind":"added","text":"línea 39","before":null,"after":39,"cited":false,"marks":[]},{"kind":"added","text":"línea 40","before":null,"after":40,"cited":true,"marks":[1,3]},{"kind":"added","text":"línea 41","before":null,"after":41,"cited":false,"marks":[]},{"kind":"added","text":"línea 42","before":null,"after":42,"cited":false,"marks":[]},{"kind":"added","text":"línea 43","before":null,"after":43,"cited":false,"marks":[]},{"kind":"added","text":"línea 44","before":null,"after":44,"cited":false,"marks":[]},{"kind":"added","text":"línea 45","before":null,"after":45,"cited":false,"marks":[]},{"kind":"added","text":"línea 46","before":null,"after":46,"cited":false,"marks":[]},{"kind":"added","text":"línea 47","before":null,"after":47,"cited":false,"marks":[]},{"kind":"added","text":"línea 48","before":null,"after":48,"cited":false,"marks":[]},{"kind":"added","text":"línea 49","before":null,"after":49,"cited":false,"marks":[]},{"kind":"added","text":"línea 50","before":null,"after":50,"cited":false,"marks":[]},{"kind":"added","text":"línea 51","before":null,"after":51,"cited":false,"marks":[]},{"kind":"added","text":"línea 52","before":null,"after":52,"cited":false,"marks":[]},{"kind":"added","text":"línea 53","before":null,"after":53,"cited":false,"marks":[]},{"kind":"added","text":"línea 54","before":null,"after":54,"cited":false,"marks":[]},{"kind":"added","text":"línea 55","before":null,"after":55,"cited":false,"marks":[]},{"kind":"added","text":"línea 56","before":null,"after":56,"cited":false,"marks":[]},{"kind":"added","text":"línea 57","before":null,"after":57,"cited":false,"marks":[]},{"kind":"added","text":"línea 58","before":null,"after":58,"cited":false,"marks":[]},{"kind":"added","text":"línea 59","before":null,"after":59,"cited":false,"marks":[]},{"kind":"added","text":"línea 60","before":null,"after":60,"cited":false,"marks":[]},{"kind":"added","text":"línea 61","before":null,"after":61,"cited":false,"marks":[]},{"kind":"added","text":"línea 62","before":null,"after":62,"cited":false,"marks":[]},{"kind":"added","text":"línea 63","before":null,"after":63,"cited":false,"marks":[]},{"kind":"added","text":"línea 64","before":null,"after":64,"cited":false,"marks":[]},{"kind":"added","text":"línea 65","before":null,"after":65,"cited":false,"marks":[]},{"kind":"added","text":"línea 66","before":null,"after":66,"cited":false,"marks":[]},{"kind":"added","text":"línea 67","before":null,"after":67,"cited":false,"marks":[]},{"kind":"added","text":"línea 68","before":null,"after":68,"cited":false,"marks":[]},{"kind":"added","text":"línea 69","before":null,"after":69,"cited":false,"marks":[]},{"kind":"added","text":"línea 70","before":null,"after":70,"cited":false,"marks":[]},{"kind":"added","text":"línea 71","before":null,"after":71,"cited":false,"marks":[]},{"kind":"added","text":"línea 72","before":null,"after":72,"cited":false,"marks":[]},{"kind":"added","text":"línea 73","before":null,"after":73,"cited":false,"marks":[]},{"kind":"added","text":"línea 74","before":null,"after":74,"cited":false,"marks":[]},{"kind":"added","text":"línea 75","before":null,"after":75,"cited":false,"marks":[]},{"kind":"added","text":"línea 76","before":null,"after":76,"cited":false,"marks":[]},{"kind":"added","text":"línea 77","before":null,"after":77,"cited":false,"marks":[]},{"kind":"added","text":"línea 78","before":null,"after":78,"cited":false,"marks":[]},{"kind":"added","text":"línea 79","before":null,"after":79,"cited":false,"marks":[]},{"kind":"added","text":"línea 80","before":null,"after":80,"cited":false,"marks":[]}]},{"path":"imagen.png","added":0,"removed":0,"marks":0,"open":true,"rows":[]}],"truncated":false,"picked":1}}
+── 93 {"tick":true}
+ 2│  «yellow»// «structure»000  «concrete»REVIEW · feat/clip
+ 5│  «faint»what changes   «concrete+»findings 4   «faint»changes 3
+ 7│  «yellow»// «structure»002  «concrete»FINDINGS
+ 9│«yellow/focusBand»▸«/focusBand» «concrete/focusBand+»03«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»medium«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»question«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»new«/focusBand»          
+12│  «faint»↑ 16 · ↓ 28 more lines · wheel or ctrl+d/ctrl+u
+13│  «muted»reason: «concrete»r s2k«yellow»█
+14│  «faint»enter save · esc cancel
+→ "vista "
+── 94 {"key":"c"}
+13│  «muted»reason: «concrete»r s2kc«yellow»█
+── 95 {"key":"o"}
+13│  «muted»reason: «concrete»r s2kco«yellow»█
+── 96 {"key":"y"}
+13│  «muted»reason: «concrete»r s2kcoy«yellow»█
+── 97 {"key":"n"}
+13│  «muted»reason: «concrete»r s2kcoyn«yellow»█
+── 98 {"key":"y"}
+13│  «muted»reason: «concrete»r s2kcoyny«yellow»█
+── 99 {"key":"c"}
+13│  «muted»reason: «concrete»r s2kcoynyc«yellow»█
+── 100 {"key":"space"}
+13│  «muted»reason: «concrete»r s2kcoynyc «yellow»█
+── 101 {"key":"space"}
+13│  «muted»reason: «concrete»r s2kcoynyc  «yellow»█
+── 102 {"key":"ctrl+d"}
+── 103 {"key":"s"}
+13│  «muted»reason: «concrete»r s2kcoynyc  s«yellow»█
+── 104 {"key":"ctrl+d"}
+── 105 {"key":"m"}
+13│  «muted»reason: «concrete»r s2kcoynyc  sm«yellow»█
+── 106 {"key":"j"}
+13│  «muted»reason: «concrete»r s2kcoynyc  smj«yellow»█
+── 107 {"key":"k"}
+13│  «muted»reason: «concrete»r s2kcoynyc  smjk«yellow»█
+── 108 {"wheel":1}
+── 109 {"key":"shift+up"}
+── 110 {"text":"línea ñ"}
+13│  «muted»reason: «concrete»r s2kcoynyc  smjklínea ñ«yellow»█

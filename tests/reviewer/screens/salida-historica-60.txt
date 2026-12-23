@@ -1,0 +1,92 @@
+  n_ein   revisor                   demo · CADENA · serie
+
+  // 000  REVISIÓN · CADENA · serie
+  head ccccccc · base aaaaaaa · gpt-6.2-sol high · 2 revisiones · 0,40 $ · estimado parcial · PR https://example.test/pr/1
+  Evidencia histórica · valora y selecciona en el balance actual · PR 1
+
+  // 001  QUÉ CAMBIA
+
+  especificación: docs/work/x.md del head
+
+  Recorta el texto que no cabe en la columna de nombres y
+  lo dice con tres puntos, para que la tabla no se
+  descoloque en pantallas estrechas ni en las anchas.
+
+  1. El recorte
+     Ahora corta a tres. Los nombres se ven cortados.
+     text.ts
+
+  2. La tabla larga
+     Ochenta filas nuevas.
+     no-está.ts · long.ts
+
+  3. Sin ficheros
+     Solo se explica.
+
+  capturas · 2
+     Menú a 240 px · .test-artifacts/menu.png
+     bun e2e
+     /runs/r2/screenshots/a.png
+     Borrada · x.png
+     la imagen ya no está en la carpeta de la revisión
+
+  // 002  HALLAZGOS
+
+  vigentes · 2 · seguridad 1
+
+  01 · alto · seguridad · fallo · ya estaba antes de la rama · nuevo · sonda: fallo reproducido
+     Corta nombres largos sin avisar de que falta texto, y
+     quien lee no sabe que el nombre seguía
+     Un nombre largo se ve cortado.
+     detectado en: PR 1 · última comprobación: Integración
+     (sigue)
+     text.ts@bbbbbbb:L2 · long.ts@bbbbbbb:L40-L42 ·
+     fuera.ts@ccccccc:L9
+     ¿es válido? vale
+     ✓ enviar a n_ein
+     motivo: lo veo
+
+  03 · medio · pregunta · nuevo
+     ¿Y con emoji? 👩‍💻 日本語
+     Un nombre largo se ve cortado.
+     text.ts@ccccccc:L1
+     ¿es válido? —
+     — no se envía
+
+  sin comprobar en la última revisión · 1
+
+  02 · bajo · olor · sin comprobar · sonda: resultado inconcluso
+     Sin elegir
+     Algo menor.
+     Sonda histórica sin resultado explícito de la
+     condición comprobada.
+     ¿es válido? descartar
+     — no se envía
+
+  resueltos · 1 · plegado · enter abre
+
+  · pendiente: no hay tests
+  · pendiente: falta mirar el modo claro en una pantalla
+  real, que aquí no se puede abrir por falta de permisos
+  del sistema
+  · omitido por la suite (esperado): e2e de Windows
+  · apartados: 1 (sin citas válidas o mal formados)
+     sin citas: el título decía otra cosa
+
+  // 004  CADENA
+
+  serie · evaluación 2
+  Revisión parcial · integración pendiente
+  última comprobación: PR 1 · evaluación 1 · ccccccc
+  Las referencias han cambiado. Estos resultados
+  corresponden a los SHA guardados: main, pr/2
+
+  1. PR 1 · revisado · aaaaaaa → ccccccc
+     PR https://example.test/pr/1
+
+  2. PR 2 · falló · ccccccc → bbbbbbb
+     cuota agotada: vuelve a intentarlo cuando se reinicie
+     la ventana de cinco horas, o cambia el modelo de
+     riesgo
+
+  3. Integración · pendiente · aaaaaaa → bbbbbbb

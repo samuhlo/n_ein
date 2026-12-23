@@ -1,0 +1,11 @@
+  n_ein   revisor                                                                                                        demo · feat/clip
+
+  // 000  REVISIÓN · feat/clip
+  head bbbbbbb · base aaaaaaa · gpt-6.2-sol · 2 revisiones · 0,40 $ · estimado parcial
+
+  // 001  QUÉ CAMBIA
+
+
+  // 002  HALLAZGOS
+
+  esta revisión no encontró fallos.

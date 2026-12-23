@@ -3,6 +3,7 @@ package main
 import (
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 )
 
@@ -46,33 +47,13 @@ func TestPreviewerStatusComesFromThePackageEntry(t *testing.T) {
 	}
 }
 
-func TestOpenAcceptsOnlyAChainNameAndOnce(t *testing.T) {
-	for _, item := range []struct {
-		args  []string
-		chain string
-		once  bool
-		ok    bool
-	}{
-		{nil, "", false, true}, {[]string{"open"}, "", false, true}, {[]string{"open", "--chain", "serie"}, "serie", false, true},
-		{[]string{"--chain", "serie", "--once"}, "serie", true, true}, {[]string{"--once"}, "", true, true},
-		{[]string{"open", "--chain"}, "", false, false}, {[]string{"open", "--json"}, "", false, false}, {[]string{"--once", "--once"}, "", false, false},
+func TestOptionsAloneOpenTheReviewer(t *testing.T) {
+	for given, want := range map[string]string{
+		"": "open", "--chain serie": "open --chain serie", "--once": "open --once",
+		"open --once": "open --once", "review": "review", "chain --file x": "chain --file x", "handoff": "handoff",
 	} {
-		chain, once, err := openArgs(item.args)
-		if chain != item.chain || once != item.once || (err == nil) != item.ok {
-			t.Fatalf("%v: %q %v %v", item.args, chain, once, err)
-		}
-	}
-}
-
-func TestOptionsAloneOpenTheReviewerAndVerbsGoToTypeScript(t *testing.T) {
-	for _, args := range [][]string{nil, {"open"}, {"--chain", "serie"}, {"--once"}} {
-		if !opensReviewer(args) {
-			t.Fatalf("%v abre el revisor", args)
-		}
-	}
-	for _, args := range [][]string{{"review"}, {"handoff"}, {"chain", "--file", "x"}, {"status"}} {
-		if opensReviewer(args) {
-			t.Fatalf("%v es un verbo de bin/n-ein-previewer", args)
+		if got := strings.Join(previewerArgs(strings.Fields(given)), " "); got != want {
+			t.Errorf("%q: %q, esperado %q", given, got, want)
 		}
 	}
 }

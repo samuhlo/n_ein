@@ -42,9 +42,8 @@ bun -e '
   finally {live.close();}
 ' "$target" "$project"
 "$target/bin/n-ein" --project "$project" work status --json > "$test_dir/work-status.json"
-# El canal de la TUI responde desde la instalación, sin sesiones ni modelo.
-printf '{"id":1,"op":"version","session":"smoke"}\n' | "$target/bin/n-ein-previewer" serve --stdio > "$test_dir/previewer-stdio"
-rg -q '"error":"sesión desconocida"' "$test_dir/previewer-stdio"
+# La TUI del revisor abre, valora y sale desde la instalación, sin modelo.
+N_EIN_PRODUCT_ROOT="$target" bun run "$repo_dir/tests/reviewer/open.ts" > /dev/null
 # `nein previewer` llega al revisor instalado; su diagnóstico es el que muestra doctor --runtime.
 "$target/bin/n-ein" --project "$project" previewer check > "$test_dir/previewer-check"
 rg -q '^// 003 REVISOR · .* · TUI lista$' "$test_dir/previewer-check"

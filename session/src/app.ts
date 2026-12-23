@@ -4,7 +4,6 @@
 // mientras algo se mueva y presta la pantalla a $EDITOR. Se cumple `closed`
 // cuando Pi ha terminado y la terminal queda libre.
 // =============================================================================
-import { spawn } from "node:child_process";
 import { writeFile } from "node:fs/promises";
 import type { Terminal } from "@earendil-works/pi-tui";
 import { Display } from "./display.ts";
@@ -12,6 +11,7 @@ import type { Engine } from "./engine.ts";
 import { kit } from "./kit.ts";
 import { animated, pace } from "./motion.ts";
 import { colorEnabled, painter } from "./paint.ts";
+import { openEditor } from "./external.ts";
 import { diffOf, filesOf, survey } from "./project.ts";
 import { screen } from "./screen.ts";
 import { Session, type SavedSession } from "./session.ts";
@@ -94,17 +94,9 @@ export class App {
   }
 
   private async edit(path: string, line: number): Promise<void> {
-    const words = (name: string): string[] => (process.env[name] ?? "").split(/\s+/).filter(Boolean);
-    const [editor = "vi", ...args] = [words("VISUAL"), words("EDITOR")].find((list) => list.length > 0) ?? [];
     this.lent = true;
     await this.display.stop();
-    try {
-      await new Promise<void>((resolve, reject) => {
-        const child = spawn(editor, [...args, `+${line}`, path], { stdio: "inherit" });
-        child.once("error", reject);
-        child.once("exit", (code) => (code ? reject(new Error(`${editor}: exit status ${code}`)) : resolve()));
-      });
-    } finally {
+    try { await openEditor(path, line); } finally {
       this.lent = false;
       this.display.start();
     }
