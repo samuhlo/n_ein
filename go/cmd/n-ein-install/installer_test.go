@@ -120,6 +120,7 @@ func sourceFixture(t *testing.T) (source, self, target, data string) {
 	writeFixture(t, source, "pi-package/claude-plugin/hooks/register.tsx", "export const register = () => {}\n", 0o644)
 	writeFixture(t, source, "pi-package/skills/intent/SKILL.md", "# Intent\n", 0o644)
 	writeFixture(t, source, "pi-package/workspace/cli.ts", "export {}\n", 0o644)
+	writeFixture(t, source, "session/src/main.ts", "export {}\n", 0o644)
 	writeFixture(t, source, "previewer/src/cli.ts", "export {}\n", 0o644)
 	writeFixture(t, source, "previewer/agent/reviewer.md", "# Reviewer\n", 0o644)
 	writeFixture(t, source, "pi-package/skills/synced/foreign.txt", "generated cache\n", 0o644)

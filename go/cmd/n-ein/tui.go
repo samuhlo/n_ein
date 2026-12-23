@@ -22,7 +22,7 @@ func packageChannel(root string) string {
 	return "dev"
 }
 
-const tuiUsage = "uso: nein tui [--continue | --session ID | --demo]"
+const tuiUsage = "uso: nein tui [--ts] [--continue | --session ID | --demo]"
 
 // tuiSession lee qué conversación abrir: ninguna opción empieza una nueva.
 func tuiSession(args []string) ([]string, error) {
@@ -37,8 +37,18 @@ func tuiSession(args []string) ([]string, error) {
 	return nil, fmt.Errorf(tuiUsage)
 }
 
+// tuiApp dice si se pide la interfaz en TypeScript y devuelve las opciones que quedan. Convive con
+// esta hasta igualarla: `--ts` va siempre delante.
+func tuiApp(args []string) (bool, []string) {
+	if len(args) > 0 && args[0] == "--ts" {
+		return true, args[1:]
+	}
+	return false, args
+}
+
 func launchTUI(packageRoot, project string, args []string) error {
-	demo := len(args) == 1 && args[0] == "--demo"
+	ts, args := tuiApp(args)
+	demo := !ts && len(args) == 1 && args[0] == "--demo"
 	var session []string
 	if !demo {
 		chosen, err := tuiSession(args)
@@ -49,6 +59,14 @@ func launchTUI(packageRoot, project string, args []string) error {
 	}
 	if !isTerminal(os.Stdin) || !isTerminal(os.Stdout) || os.Getenv("TERM") == "dumb" {
 		return fmt.Errorf("nein tui necesita una terminal; sin ella, usa bin/n-ein-dev --print")
+	}
+	// [FLOW] La interfaz en TypeScript lleva Pi dentro: el lanzador de Pi la abre y hace también el relevo.
+	if ts {
+		launcher := filepath.Join(packageRoot, "bin", "n-ein-dev")
+		if err := os.Chdir(project); err != nil {
+			return err
+		}
+		return syscall.Exec(launcher, append([]string{launcher}, session...), append(os.Environ(), "N_EIN_SESSION_APP=ts"))
 	}
 	channel := packageChannel(packageRoot)
 	// Un lang.json ilegible no impide abrir: readLang devuelve entonces el idioma por defecto.

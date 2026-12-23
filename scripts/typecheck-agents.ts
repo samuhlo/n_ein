@@ -69,6 +69,8 @@ try {
         join(root, "pi-package/extensions/receipts.ts"),
         join(root, "pi-package/extensions/tools-view.ts"),
         join(root, "pi-package/extensions/codegraph.ts"),
+        join(root, "session/src/*.ts"),
+        join(root, "tests/session/*.ts"),
         join(root, "previewer/src/*.ts"),
         join(root, "previewer/agent/*.ts"),
         join(root, "evals/previewer/**/*.ts"),

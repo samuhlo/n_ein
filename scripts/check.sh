@@ -74,6 +74,8 @@ bun run tests/bridge-handover-pi.ts
 bun run tests/context.ts
 bun run tests/context-panel.ts
 bun run tests/bench.ts
+bun run tests/session/turn.ts
+bun run tests/session/launcher.ts
 bun run tests/previewer-usage.ts
 bun run tests/previewer-store.ts
 bun run tests/previewer-engine.ts

@@ -226,6 +226,8 @@ Claude conserva sus tareas en segundo plano y avisos nativos; la paleta expone `
 
 `nein tui` (o `t` en la portada) abre la interfaz de sesión de n_ein: la misma sesión de Pi, con sus modelos, herramientas y extensiones, pintada por n_ein. `nein tui --continue` sigue la última sesión del proyecto y `nein tui --session ID` abre una concreta; lo que hagas aquí se continúa desde la TUI de Pi y al revés. Necesita una terminal de al menos 40×10. Es una entrada más: `nein` sigue abriendo Pi y Claude.
 
+`nein tui --ts` abre la interfaz que la sustituirá, escrita en TypeScript y con Pi dentro del mismo proceso ([decisión](01-decisiones.md#de-go-a-typescript-por-fases-23-de-diciembre)). Admite también `--continue` y `--session ID` y usa las mismas sesiones. Está en pruebas: envía, encola, interrumpe con `esc`, enseña las preguntas de las extensiones, `ctrl+o`, `ctrl+t`, la rueda y copiar arrastrando; aún no tiene carril, vista de cambios, `@fichero` ni el resto de lo que cuenta esta sección, que describe la interfaz en Go.
+
 | Tecla | Qué hace |
 |---|---|
 | `enter` | envía el encargo; con ein trabajando, lo encola para cuando acabe sus herramientas |

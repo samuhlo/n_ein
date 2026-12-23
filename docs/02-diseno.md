@@ -384,6 +384,8 @@ Por qué Go, con datos medidos el 29 de septiembre de 2026:
 
 Coste asumido: dos lenguajes. Samu trabaja a diario en TS/Vue; cuando aparezca algo propio de Go, la voz docente lo explica la primera vez.
 
+La interfaz de sesión nueva vive en `session/src`, corre con Bun sin compilar y lleva Pi dentro por su SDK: `bin/n-ein-dev` la abre con `N_EIN_SESSION_APP=ts` y los mismos argumentos que le daría a Pi. Solo `session/src/pi.ts` importa Pi, incluidas las piezas que el paquete no exporta, y `scripts/typecheck-agents.ts` la comprueba contra la versión fijada.
+
 Desde el 23 de diciembre el destino es un solo lenguaje, TypeScript con Bun, [por fases](01-decisiones.md#de-go-a-typescript-por-fases-23-de-diciembre). Esta frontera sigue describiendo lo que hay en Go hasta que cada fase lo sustituya. Medidas y prototipo en la [investigación](investigacion/2026-12-21-bun-compile-y-tui-en-typescript.md).
 
 ## Reutilización técnica

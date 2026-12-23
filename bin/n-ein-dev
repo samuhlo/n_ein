@@ -8,6 +8,10 @@ export N_EIN_COORDINATOR_ROOT="$(git rev-parse --show-toplevel 2>/dev/null || pw
 # que Pi lance no lo heredan, o un lanzador anidado entregaría el suyo en el de fuera.
 handoff_out="${N_EIN_HANDOFF_OUT:-}"
 unset N_EIN_HANDOFF_OUT
+# `ts` abre la interfaz de sesión en TypeScript en lugar de la de Pi, con todo lo demás igual.
+session_app="${N_EIN_SESSION_APP:-pi}"
+unset N_EIN_SESSION_APP
+case "$session_app" in pi|ts) ;; *) printf '[ERR] :: SESSION_APP_BAD :: value: %s\n' "$session_app" >&2; exit 64 ;; esac
 
 # [FLOW] ARRANQUE AISLADO
 # Pi conserva su configuración, autenticación y sesiones dentro de este hogar.
@@ -53,6 +57,17 @@ pi_version="$("$pi_bin" --version)"
 if [[ "$pi_version" != "$expected_pi_version" ]]; then
   printf '[ERR] :: PI_VERSION :: expected: %s | actual: %s\n' "$expected_pi_version" "$pi_version" >&2
   exit 69
+fi
+
+session_cmd=("$pi_bin")
+if [[ "$session_app" == ts ]]; then
+  # La interfaz lleva Pi dentro: usa los paquetes del mismo Pi que se acaba de comprobar.
+  export N_EIN_PI_MODULES="${N_EIN_PI_MODULES:-$(cd "$(dirname "$(command -v "$pi_bin")")/../global/node_modules" 2>/dev/null && pwd -P || true)}"
+  if [[ ! -d "$N_EIN_PI_MODULES/@earendil-works/pi-coding-agent" ]]; then
+    printf '[ERR] :: PI_MODULES_MISSING :: binary: %s | fix: n-ein-install runtime --source %s\n' "$pi_bin" "$repo_dir" >&2
+    exit 69
+  fi
+  session_cmd=(bun "$repo_dir/session/src/main.ts")
 fi
 
 # BLINDAJE -> El índice se prepara una vez por sesión, antes de que el agente lo consulte.
@@ -175,7 +190,7 @@ export N_EIN_SYSTEM_TMPDIR="$system_tmp" TMPDIR="$session_tmp"
 scratch_directive="Scratch directory for this session: $session_tmp (also \$TMPDIR). Put temporary files, throwaway scripts and test output there instead of the project or /tmp. It stays after the session for review."
 
 # BLINDAJE -> Desde fuera del proyecto solo entran los recursos explícitos del paquete y de la lista.
-if "$pi_bin" \
+if "${session_cmd[@]}" \
   --no-extensions --no-skills --no-prompt-templates --no-themes \
   -e "$repo_dir/pi-package" \
   ${bridge_args[@]+"${bridge_args[@]}"} \
