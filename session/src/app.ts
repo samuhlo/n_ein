@@ -4,7 +4,7 @@
 // mientras algo se mueva y presta la pantalla a $EDITOR. Se cumple `closed`
 // cuando Pi ha terminado y la terminal queda libre.
 // =============================================================================
-import { writeFile } from "node:fs/promises";
+import { writeFileSync } from "node:fs";
 import type { Terminal } from "@earendil-works/pi-tui";
 import { Display } from "./display.ts";
 import type { Engine } from "./engine.ts";
@@ -56,7 +56,7 @@ export class App {
       remember: (id) => stored.remember(id),
       saveHideThinking: (hideThinking) => stored.prefer({ hideThinking }),
       saveMotion: (motion) => stored.prefer({ motion }),
-      copy: (text) => { if (copyTo) this.session.run(() => writeFile(copyTo, text.endsWith("\n") ? text : `${text}\n`, { mode: 0o600 })); else this.display.copy(text); },
+      copy: (text) => { if (copyTo) this.session.run(async () => writeFileSync(copyTo, text.endsWith("\n") ? text : `${text}\n`, { mode: 0o600 })); else this.display.copy(text); },
       notify: (text) => this.display.notify(text),
       edit: (path, line) => this.edit(path, line),
       leave: () => { void this.stop().finally(finish); },

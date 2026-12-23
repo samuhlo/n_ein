@@ -136,8 +136,9 @@ assert.deepEqual(readFileSync(join(area, "abierto"), "utf8").split("\n").slice(0
 assert.match(readFileSync(join(area, "abierto"), "utf8"), /otro arbol\/a\.txt\n$/);
 await seen("+ dos");
 terminal.press(KEY.esc, KEY.tab, "y");
-await seen("copiado en");
+// Sin esperar a nada: el fichero está escrito antes de que la pantalla diga dónde.
 assert.equal(readFileSync(join(area, "n-ein-copiado.txt"), "utf8"), "TUI_DONE tras la herramienta.\n", "sin portapapeles, lo copiado va a un fichero");
+await seen("copiado en");
 assert.equal(statSync(join(area, "n-ein-copiado.txt")).mode & 0o777, 0o600);
 terminal.press(KEY.esc);
 send(`bash: cd "${project}" && ls`);
