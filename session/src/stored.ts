@@ -1,9 +1,9 @@
 // =============================================================================
 // [DATA] LO QUE SE CONSERVA ENTRE SESIONES
 // Las preferencias de la interfaz, qué sesiones se usaron en ella (el launcher
-// reabre cada una donde se usó) y las que Pi guardó del proyecto. Son los
-// mismos ficheros y formatos de go/cmd/n-ein/tui_sessions.go. Apuntar es una
-// comodidad: si falla, la sesión sigue.
+// reabre cada una donde se usó) y las que Pi guardó del proyecto. La lista la
+// lee también go/cmd/n-ein/tui_sessions.go. Apuntar es una comodidad: si
+// falla, la sesión sigue.
 // =============================================================================
 import { mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { readdir, readFile, realpath, stat } from "node:fs/promises";

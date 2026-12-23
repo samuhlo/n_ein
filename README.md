@@ -103,7 +103,6 @@ nein                                  # portada: estado del proyecto, sesiones y
 nein --project . --runtime pi         # abre directamente, con el bloqueo del árbol
 nein tui [--continue | --session ID]  # n_ein-tui: la interfaz de n_ein, con Pi como motor
 nein tui --demo                       # la misma interfaz con un guion, sin inferencia
-nein tui --ts                         # la misma en TypeScript, que la sustituirá
 nein work open                       # encargo, evidencia, sesiones y diseños
 nein work sessions --query texto     # recuperar trabajo publicado sin modelo
 nein previewer [review]               # abre (o hace) la revisión de la rama actual

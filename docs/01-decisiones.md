@@ -193,6 +193,8 @@ Detalle en la [guía](guia.md) y en [su encargo](work/closed/2026-12-03-revisor-
 
 ### Interfaz de sesión propia en Go, con Pi como motor (11 de diciembre)
 
+Desde el 23 de diciembre la interfaz está en TypeScript con Pi dentro ([decisión](#de-go-a-typescript-por-fases-23-de-diciembre)): de aquí siguen vigentes el producto y su comportamiento, no el lenguaje, el RPC ni el relevo por fichero.
+
 Samu preguntó el 10 de diciembre si merecía la pena un harness propio «totalmente controlado por mi», en Rust o Go. Tras la [investigación](investigacion/2026-12-10-pi-bajo-tui-go.md) eligió empezar por la interfaz: «lo hariamso con Go y bubble tea, y dejariamos una interfaz chula acorde con nein», con Pi por debajo «como primera aproximacion», sin quitar Pi ni Claude: «este seria como el main agent, y los otros estan ahi para quien los prefiera». De las [tres maquetas](design/tui-go/) eligió la B el 11 de diciembre. Decisiones:
 
 - **Go pinta y recoge teclas; Pi sigue siendo el motor.** `nein tui` arranca `pi --mode rpc` con el lanzador y el paquete de n_ein sin cambios: bucle, sesiones, modelos, herramientas y extensiones son los de Pi. Solo se usa su RPC público. Descartado por ahora: un motor propio, que es otro proyecto.
@@ -349,6 +351,7 @@ Samu pidió valorar de nuevo pasar todo a TypeScript y usar `bun compile`: es su
 - **Precio aceptado:** más acoplamiento a Pi (piezas que exporta sin documentar) y un solo proceso, así que un fallo del motor cierra también la interfaz. La sesión guardada se puede retomar. Lo que se importa de Pi pasa por dos módulos pequeños, comprobados con tipos contra la versión fijada.
 - **`nein tui` en TypeScript es un port, no otra interfaz.** Samu pidió que quedara «totalmente igual que esta ahora con Go», así que pinta lo mismo celda a celda y no usa los componentes de Pi. Lo que sí deja de estar duplicado son las reglas: documento de trabajo, recibos, actividad y modelos salen de los núcleos que ya compartían Pi y Claude.
 - **El carril sigue al agente a otro worktree** (solo en la nueva). Samu abrió la sesión en una carpeta mientras el trabajo iba en otro worktree y el carril decía «sin documento de trabajo». Se sigue por lo que edita y por dónde ejecuta; leer fuera no cuenta, porque se lee de muchos sitios.
+- **La interfaz en Go se retiró el mismo 23 de diciembre**, sin esperar a los encargos reales: Samu prefirió probarla al sacar versión («Me fio de ti, ya probare todo cuando saquemos version»). Salió tras comparar 271.095 pantallas sin una diferencia, y las de los guiones quedaron guardadas como referencia. Con ella se fueron el motor por RPC, su sesión grabada, la escritura de `models.json` desde Go y `N_EIN_HANDOFF_OUT`. Volver atrás es instalar la versión anterior.
 
 ## Recomendaciones de diseño, revisables
 

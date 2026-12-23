@@ -85,11 +85,25 @@ async function session(argv: string[]): Promise<void> {
   reviews.close();
 }
 
-if (!process.stdin.isTTY || !process.stdout.isTTY || process.env.TERM === "dumb") {
+/** Abre Pi con todo lo que lleva una sesión y lo cierra: prueba que esta instalación puede, sin terminal ni modelo. */
+async function check(argv: string[]): Promise<void> {
+  const [{ openHost }, { PiEngine }] = await Promise.all([import("./host.ts"), import("./pi-engine.ts")]);
+  const engine = await PiEngine.start(await openHost(argv, project));
+  const commands = await engine.commands();
+  await engine.close();
+  console.log(`sesión lista: ${commands.length} comandos`);
+}
+
+const argv = process.argv.slice(2);
+const checking = argv[0] === "--check";
+if (!checking && (!process.stdin.isTTY || !process.stdout.isTTY || process.env.TERM === "dumb")) {
   fail("TTY_MISSING", "la interfaz de sesión necesita una terminal | fix: bin/n-ein-dev --print", 64);
 }
 if (!agent) fail("PI_MODULES_MISSING", `${modules} | fix: n-ein-install runtime --source ${packageRoot}`, 69);
+if (checking) {
+  await check(argv.slice(1)).catch((error: unknown) => fail("SESSION_CHECK", error instanceof Error ? error.message : String(error), 70));
+  process.exit(0);
+}
 const { App: Interface } = await import("./app.ts");
-const argv = process.argv.slice(2);
 await (argv.includes("--demo") ? demo() : session(argv));
 process.exit(0);

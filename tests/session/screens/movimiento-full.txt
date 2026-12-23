@@ -1,0 +1,209 @@
+── 1 {"resize":[120,34]}
+34 filas
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                                    «faint»proyecto · preview
+ 1│
+ 2│                                                                                   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 3│                                                                                   «structure»│
+ 4│                                                                                   «structure»│  «muted»el aviso de versión nueva cabe
+ 5│                                                                                   «structure»│  «muted»en 80 columnas sin mover el menú
+ 6│                                                                                   «structure»│
+ 7│                                                                                   «structure»│  ✓ T1 reproducir en 80 columnas
+ 8│                                                                                   «structure»│  ✓ T2 test del recorte
+ 9│  «muted»/        «faint»comandos, skills y plantillas                                           «structure»│  «yellow»▸ «concrete»T3 partir el aviso por sus se…
+10│  «muted»@        «faint»un fichero del proyecto                                                 «structure»│    «faint»T4 notas de versión
+11│  «muted»ctrl+t   «faint»ver u ocultar el razonamiento                                           «structure»│    «muted»T6 revisar en Herdr y por ssh
+12│  «muted»ctrl+o   «faint»desplegar la salida de las herramientas                                 «structure»│
+13│                                                                                   «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
+14│                                                                                   «structure»│
+15│                                                                                   «structure»│  «muted»go/cmd/n-ein/ui.go       «added»+9   «removed»−3
+16│                                                                                   «structure»│  «muted»go/cmd/n-ein/ui_test.go «added»+14
+17│                                                                                   «structure»│  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
+18│                                                                                   «structure»│  «muted»imagen.png
+19│                                                                                   «structure»│
+20│                                                                                   «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
+21│                                                                                   «structure»│
+22│                                                                                   «structure»│  «faint»modelo    «muted»auto · medium
+23│                                                                                   «structure»│  «faint»rama      «muted»feat/aviso-80col
+24│                                                                                   «structure»│
+25│                                                                                   «structure»│  «faint»contexto   «muted»38% ━━━━«structure»━━━━━━
+26│                                                                                   «structure»│
+27│                                                                                   «structure»│
+28│                                                                                   «structure»│
+29│  «structure»──────────────────────────────────────────────────────────────────────────────   │
+30│  «yellow»▸ «faint»cuéntame qué necesitas                                                         «structure»│
+31│                                                                                   «structure»│
+32│  «faint»enter envía · ? ayuda · ctrl+c salir
+33│
+título n_ein · proyecto
+cursor [4,30]
+── 2 {"wait":3000}
+ 2│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «»                                          «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 3│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»   «concrete/tileHigh»▀«/tileHigh»   «» «/tileHigh»       «»                                          «structure»│
+ 4│  «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «» «/tileHigh»       «» «/tileHigh» «concrete/tileHigh»▄▀▀▀▄«/tileHigh» «» «/tileHigh»  «concrete/tileHigh»▀█«/tileHigh»   «» «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «»                                          «structure»│  «muted»el aviso de versión nueva cabe
+ 5│  «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «» «/tileLow»       «» «/tileLow» «concrete/tileLow»█▀▀▀▀«/tileLow» «» «/tileLow»   «concrete/tileLow»█«/tileLow»   «» «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «»                                          «structure»│  «muted»en 80 columnas sin mover el menú
+ 6│  «/tileLow» «concrete/tileLow»▀«/tileLow»   «concrete/tileLow»▀«/tileLow» «» «/tileLow» «yellow/tileLow»▀▀▀▀▀«/tileLow» «» «/tileLow»  «concrete/tileLow»▀▀▀«/tileLow»  «» «/tileLow»  «concrete/tileLow»▀▀▀«/tileLow»  «» «/tileLow» «concrete/tileLow»▀«/tileLow»   «concrete/tileLow»▀«/tileLow» «»                                          «structure»│
+ 7│  «/tileLow»       «» «/tileLow»       «» «/tileLow»       «» «/tileLow»       «» «/tileLow»       «»                                          «structure»│  ✓ T1 reproducir en 80 columnas
+── 3 {"text":"hola"}
+30│  «yellow»▸ «concrete»hola                                                                           «structure»│
+cursor [8,30]
+── 4 {"key":"enter"}
+ 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»hola«/tileCard»                                                                        «»   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 3│                                                                                   «structure»│
+ 4│                                                                                   «structure»│  «muted»el aviso de versión nueva cabe
+ 5│                                                                                   «structure»│  «muted»en 80 columnas sin mover el menú
+ 6│                                                                                   «structure»│
+ 7│                                                                                   «structure»│  ✓ T1 reproducir en 80 columnas
+ 9│                                                                                   «structure»│  «yellow»▸ «concrete»T3 partir el aviso por sus se…
+10│                                                                                   «structure»│    «faint»T4 notas de versión
+11│                                                                                   «structure»│    «muted»T6 revisar en Herdr y por ssh
+12│                                                                                   «structure»│
+27│  «/tileCard» «yellow/tileCard»a«/tileCard» «»  «concrete»t«muted»hinking…  «faint»0 s · esc interrumpe                                             «structure»│
+30│  «concrete»▸ «faint»escribe para redirigir a ein · enter lo encola                                 «structure»│
+32│  «faint»enter encola · esc interrumpe · ? ayuda · ctrl+c salir
+título ▸ n_ein · proyecto · thinking
+cursor [4,30]
+→ "encargo hola"
+── 5 {"wait":80}
+── 6 {"event":{"type":"user","text":"hola"}}
+── 7 {"wait":90}
+27│  «/tileCard» «yellow/tileCard»c«/tileCard» «»  «concrete»thi«muted»nking…  «faint»0 s · esc interrumpe                                             «structure»│
+── 8 {"event":{"type":"text","block":0,"text":"Una respuesta que llega a golpes, sin acentos, para ver como se revela poco a poco en la pantalla.\n\nY otro parrafo mas."}}
+27│  «/tileCard» «yellow/tileCard»c«/tileCard» «»  «concrete»wri«muted»ting…  «faint»0 s · esc interrumpe                                              «structure»│
+32│  «faint»enter encola · esc interrumpe · tab bloques · ? ayuda · ctrl+c salir
+título ▸ n_ein · proyecto · writing
+── 9 {"wait":80}
+ 4│  «concrete»Una respuesta que llega a golpes, sin a«muted»▍                                         «structure»│  «muted»el aviso de versión nueva cabe
+27│  «/tileCard» «yellow/tileCard»d«/tileCard» «»  «muted»w«concrete»rit«muted»ing…  «faint»0 s · esc interrumpe                                              «structure»│
+── 10 {"wait":80}
+ 4│  «concrete»Una respuesta que llega a golpes, sin acentos, para ver como se r«muted»▍               «structure»│  «muted»el aviso de versión nueva cabe
+── 11 {"wait":80}
+ 4│  «concrete»Una respuesta que llega a golpes, sin acentos, para ver como se revela poco a    «structure»│  «muted»el aviso de versión nueva cabe
+ 5│  «concrete»poco«muted»▍                                                                            «structure»│  «muted»en 80 columnas sin mover el menú
+27│  «/tileCard» «yellow/tileCard»e«/tileCard» «»  «muted»wr«concrete»iti«muted»ng…  «faint»0 s · esc interrumpe                                              «structure»│
+── 12 {"wait":80}
+ 5│  «concrete»poco en la pantal«muted»▍                                                               «structure»│  «muted»en 80 columnas sin mover el menú
+27│  «/tileCard» «yellow/tileCard»f«/tileCard» «»  «muted»wri«concrete»tin«muted»g…  «faint»0 s · esc interrumpe                                              «structure»│
+── 13 {"wait":80}
+ 5│  «concrete»poco en la pantalla.                                                             «structure»│  «muted»en 80 columnas sin mover el menú
+ 7│  «concrete»Y o«muted»▍                                                                             «structure»│  ✓ T1 reproducir en 80 columnas
+27│  «/tileCard» «yellow/tileCard»g«/tileCard» «»  «muted»writ«concrete»ing«muted»…  «faint»0 s · esc interrumpe                                              «structure»│
+── 14 {"wait":80}
+ 7│  «concrete»Y otro pa«muted»▍                                                                       «structure»│  ✓ T1 reproducir en 80 columnas
+27│  «/tileCard» «yellow/tileCard»h«/tileCard» «»  «muted»writi«concrete»ng…  «faint»0 s · esc interrumpe                                              «structure»│
+── 15 {"wait":80}
+ 7│  «concrete»Y otro parrafo«muted»▍                                                                  «structure»│  ✓ T1 reproducir en 80 columnas
+27│  «/tileCard» «yellow/tileCard»i«/tileCard» «»  «muted»writin«concrete»g…  «faint»0 s · esc interrumpe                                              «structure»│
+── 16 {"wait":80}
+ 7│  «concrete»Y otro parrafo mas.«muted»▍                                                             «structure»│  ✓ T1 reproducir en 80 columnas
+27│  «/tileCard» «yellow/tileCard»j«/tileCard» «»  «muted»writing«concrete»…  «faint»0 s · esc interrumpe                                              «structure»│
+── 17 {"wait":80}
+27│  «/tileCard» «yellow/tileCard»k«/tileCard» «»  «muted»writing…  «faint»0 s · esc interrumpe                                              «structure»│
+── 18 {"wait":80}
+27│  «/tileCard» «yellow/tileCard»l«/tileCard» «»  «muted»writing…  «faint»0 s · esc interrumpe                                              «structure»│
+── 19 {"wait":80}
+27│  «/tileCard» «yellow/tileCard»m«/tileCard» «»  «muted»writing…  «faint»1 s · esc interrumpe                                              «structure»│
+── 20 {"wait":80}
+27│  «/tileCard» «yellow/tileCard»n«/tileCard» «»  «muted»writing…  «faint»1 s · esc interrumpe                                              «structure»│
+── 21 {"event":{"type":"message","stop":"toolUse","blocks":[]}}
+ 7│  «concrete»Y otro parrafo mas.                                                              «structure»│  ✓ T1 reproducir en 80 columnas
+27│  «/tileCard» «yellow/tileCard»n«/tileCard» «»  «muted»thinking…  «faint»1 s · esc interrumpe                                             «structure»│
+título ▸ n_ein · proyecto · thinking
+── 22 {"event":{"type":"toolStart","id":"a","name":"bash","args":{"command":"bun test"}}}
+ 9│  «yellow»▸ «muted»ejecuta   «concrete»bun test                                                             «structure»│  «yellow»▸ «concrete»T3 partir el aviso por sus se…
+27│  «/tileCard» «yellow/tileCard»n«/tileCard» «»  «muted»testing…  «faint»1 s · esc interrumpe                                              «structure»│
+título ▸ n_ein · proyecto · testing
+── 23 {"wait":80}
+27│  «/tileCard» «yellow/tileCard»o«/tileCard» «»  «concrete»t«muted»esting…  «faint»1 s · esc interrumpe                                              «structure»│
+── 24 {"event":{"type":"toolEnd","id":"a","name":"bash","output":"ok","ran":true}}
+ 9│  «yellow»▸ «muted»ejecuta   «concrete»bun test  «faint»· 1 línea                                                  «structure»│  «yellow»▸ «concrete»T3 partir el aviso por sus se…
+27│  «/tileCard» «yellow/tileCard»o«/tileCard» «»  «muted»thinking…  «faint»1 s · esc interrumpe                                             «structure»│
+título ▸ n_ein · proyecto · thinking
+── 25 {"wait":80}
+ 9│  «concrete»▪ «muted»ejecuta   «concrete»bun test  «faint»· 1 línea                                                  «structure»│  «yellow»▸ «concrete»T3 partir el aviso por sus se…
+27│  «/tileCard» «yellow/tileCard»p«/tileCard» «»  «concrete»t«muted»hinking…  «faint»1 s · esc interrumpe                                             «structure»│
+── 26 {"wait":80}
+ 9│  «concrete»✓ «muted»ejecuta   «concrete»bun test  «faint»· 1 línea                                                  «structure»│  «yellow»▸ «concrete»T3 partir el aviso por sus se…
+27│  «/tileCard» «yellow/tileCard»q«/tileCard» «»  «concrete»th«muted»inking…  «faint»1 s · esc interrumpe                                             «structure»│
+── 27 {"wait":80}
+ 9│  «added»✓ «muted»ejecuta   bun test  «faint»· 1 línea                                                  «structure»│  «yellow»▸ «concrete»T3 partir el aviso por sus se…
+27│  «/tileCard» «yellow/tileCard»r«/tileCard» «»  «concrete»thi«muted»nking…  «faint»1 s · esc interrumpe                                             «structure»│
+── 28 {"wait":80}
+27│  «/tileCard» «yellow/tileCard»s«/tileCard» «»  «muted»t«concrete»hin«muted»king…  «faint»1 s · esc interrumpe                                             «structure»│
+── 29 {"event":{"type":"question","question":{"id":"q1","method":"confirm","title":"Comando destructivo","message":"rm recursivo fuera del temporal.\n\nrm -rf victima\n\n¿Lo ejecuto?"}}}
+21│  «structure»──────────────────────────────────────────────────────────────────────────────   │
+23│  «yellow»// «structure»311  «concrete»COMANDO DESTRUCTIVO                                                      «structure»│  «faint»rama      «muted»feat/aviso-80col
+25│  «concrete»rm recursivo fuera del temporal.                                                 «structure»│  «faint»contexto   «muted»38% ━━━━«structure»━━━━━━
+26│  «concrete»rm -rf victima                                                                   «structure»│
+27│  «concrete»¿Lo ejecuto?                                                                     «structure»│
+29│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»no«/focusBand» «concrete/focusBand+»ejecutar«/focusBand»       «faint/focusBand»ein«/focusBand» «faint/focusBand»busca«/focusBand» «faint/focusBand»otra«/focusBand» «faint/focusBand»forma«/focusBand»                                      «»   «structure»│
+30│    «muted»ejecutar          «faint»solo esta vez                                                «structure»│
+32│  «faint»↑↓ mover · enter elegir · esc no ejecutar · tab plegar
+título ? n_ein · proyecto
+cursor null
+── 30 {"wait":80}
+23│  «yellow»// «structure»708  «concrete»COMANDO DESTRUCTIVO                                                      «structure»│  «faint»rama      «muted»feat/aviso-80col
+── 31 {"wait":80}
+23│  «yellow»// «structure»205  «concrete»COMANDO DESTRUCTIVO                                                      «structure»│  «faint»rama      «muted»feat/aviso-80col
+── 32 {"wait":300}
+23│  «yellow»// «structure»001  «concrete»COMANDO DESTRUCTIVO                                                      «structure»│  «faint»rama      «muted»feat/aviso-80col
+── 33 {"key":"esc"}
+21│                                                                                   «structure»│
+23│                                                                                   «structure»│  «faint»rama      «muted»feat/aviso-80col
+25│                                                                                   «structure»│  «faint»contexto   «muted»38% ━━━━«structure»━━━━━━
+26│                                                                                   «structure»│
+27│  «/tileCard» «yellow/tileCard»x«/tileCard» «»  «muted»thinki«concrete»ng…  «faint»1 s · esc interrumpe                                             «structure»│
+29│  «structure»──────────────────────────────────────────────────────────────────────────────   │
+30│  «concrete»▸ «faint»escribe para redirigir a ein · enter lo encola                                 «structure»│
+32│  «faint»enter encola · esc interrumpe · tab bloques · ? ayuda · ctrl+c salir
+título ▸ n_ein · proyecto · thinking
+cursor [4,30]
+→ "responde q1 nada"
+── 34 {"survey":{"doc":true,"objective":"el aviso de versión nueva cabe en 80 columnas sin mover el menú","tasks":[{"state":"done","text":"T1 · reproducir en 80 columnas — test rojo"},{"state":"done","text":"T2 · test del recorte — verde"},{"state":"done","text":"T3 · partir el aviso por sus separadores sin cortar ninguna palabra — lo que entrega. Blocked by: T2."},{"state":"waiting","text":"T4 · notas de versión — espera: Samu"},{"state":"dropped","text":"T5 · otra cosa — descartada: no hace falta"},{"state":"open","text":"T6 · revisar en **Herdr** y por `ssh`"}],"changes":[{"path":"go/cmd/n-ein/ui.go","added":9,"removed":3},{"path":"go/cmd/n-ein/ui_test.go","added":14,"removed":0},{"path":"docs/una/carpeta/bastante/larga/para/que/no/quepa/notas-de-version.md","added":120,"removed":1040},{"path":"imagen.png","added":0,"removed":0}],"branch":"feat/aviso-80col","stats":{"session":"s-1","model":"nein/auto","thinking":"medium","contextPercent":88,"output":900}}}
+11│                                                                                   «structure»│  «yellow»▸ «concrete»T6 revisar en Herdr y por ssh
+27│  «/tileCard» «yellow/tileCard»x«/tileCard» «»  «muted»thinki«concrete»ng…  «faint»1 s · ↓ 900 · esc interrumpe                                     «structure»│
+── 35 {"wait":80}
+ 9│  «added»✓ «muted»ejecuta   bun test  «faint»· 1 línea                                                  «structure»│  «concrete»▪ T3 partir el aviso por sus se…
+25│                                                                                   «structure»│  «faint»contexto   «muted»56% ━━━━━━«structure»━━━━
+27│  «/tileCard» «yellow/tileCard»y«/tileCard» «»  «muted»thinkin«concrete»g…  «faint»2 s · ↓ 900 · esc interrumpe                                     «structure»│
+── 36 {"wait":80}
+ 9│  «added»✓ «muted»ejecuta   bun test  «faint»· 1 línea                                                  «structure»│  «concrete»✓ T3 partir el aviso por sus se…
+25│                                                                                   «structure»│  «faint»contexto   «muted»70% ━━━━━━━«structure»━━━
+27│  «/tileCard» «yellow/tileCard»z«/tileCard» «»  «muted»thinking«concrete»…  «faint»2 s · ↓ 900 · esc interrumpe                                     «structure»│
+── 37 {"wait":80}
+ 9│  «added»✓ «muted»ejecuta   bun test  «faint»· 1 línea                                                  «structure»│  ✓ T3 partir el aviso por sus se…
+25│                                                                                   «structure»│  «faint»contexto   «yellow»80% ━━━━━━━━«structure»━━
+27│  «/tileCard» «yellow/tileCard»a«/tileCard» «»  «muted»thinking…  «faint»2 s · ↓ 900 · esc interrumpe                                     «structure»│
+── 38 {"wait":200}
+25│                                                                                   «structure»│  «faint»contexto   «yellow»88% ━━━━━━━━━«structure»━
+27│  «/tileCard» «yellow/tileCard»d«/tileCard» «»  «muted»thinking…  «faint»2 s · ↓ 900 · esc interrumpe                                     «structure»│
+── 39 {"event":{"type":"settled","aborted":false}}
+11│  «structure»✓ «faint»2 s · 1 herramienta · ctx 88%                                                  «structure»│  «yellow»▸ «concrete»T6 revisar en Herdr y por ssh
+27│                                                                                   «structure»│
+30│  «yellow»▸                                                                                «structure»│
+32│  «faint»enter envía · tab bloques · ? ayuda · ctrl+c salir
+título n_ein · proyecto
+── 40 {"text":"/movimiento"}
+28│  «structure»──────────────────────────────────────────────────────────────────────────────   │
+29│  «yellow»▸ «concrete»/movimiento                                                                    «structure»│
+30│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»/movimiento«/focusBand»  «faint/focusBand»completo,«/focusBand» «faint/focusBand»calmado«/focusBand» «faint/focusBand»o«/focusBand» «faint/focusBand»apagado«/focusBand»                                    «»   «structure»│
+32│  «faint»↑↓ elegir · tab completa · enter ejecuta · esc cierra
+cursor [15,29]
+── 41 {"key":"enter"}
+27│  «muted»· movimiento calmado                                                             «structure»│
+28│                                                                                   «structure»│
+29│  «structure»──────────────────────────────────────────────────────────────────────────────   │
+30│  «yellow»▸                                                                                «structure»│
+32│  «faint»enter envía · tab bloques · ? ayuda · ctrl+c salir
+cursor [4,30]
+── 42 {"wait":3700}
+── 43 {"wait":100}
+── 44 {"wait":100}
+── 45 {"wait":200}
+27│                                                                                   «structure»│
+── 46 {"text":"/movimiento nada"}
+30│  «yellow»▸ «concrete»/movimiento nada                                                               «structure»│
+cursor [20,30]
+── 47 {"key":"enter"}
+27│  «yellow»? niveles: completo, calmado o apagado                                           «structure»│
+30│  «yellow»▸                                                                                «structure»│
+cursor [4,30]

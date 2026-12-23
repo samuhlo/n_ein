@@ -4,14 +4,11 @@ set -euo pipefail
 # El relevo vuelve al proyecto del coordinador aunque una herramienta cambie de cwd.
 export N_EIN_COORDINATOR_ROOT="$(git rev-parse --show-toplevel 2>/dev/null || pwd -P)"
 
-# BLINDAJE -> El fichero donde una interfaz propia espera el relevo es para este lanzador: Pi y lo
-# que Pi lance no lo heredan, o un lanzador anidado entregaría el suyo en el de fuera.
-handoff_out="${N_EIN_HANDOFF_OUT:-}"
-unset N_EIN_HANDOFF_OUT
-# `ts` abre la interfaz de sesión en TypeScript en lugar de la de Pi, con todo lo demás igual.
+# `nein` abre la interfaz de sesión propia (`nein tui`) en lugar de la de Pi, con todo lo demás igual.
+# BLINDAJE -> Se elige para este lanzador: Pi y lo que Pi lance no lo heredan.
 session_app="${N_EIN_SESSION_APP:-pi}"
 unset N_EIN_SESSION_APP
-case "$session_app" in pi|ts) ;; *) printf '[ERR] :: SESSION_APP_BAD :: value: %s\n' "$session_app" >&2; exit 64 ;; esac
+case "$session_app" in pi|nein) ;; *) printf '[ERR] :: SESSION_APP_BAD :: value: %s\n' "$session_app" >&2; exit 64 ;; esac
 
 # [FLOW] ARRANQUE AISLADO
 # Pi conserva su configuración, autenticación y sesiones dentro de este hogar.
@@ -30,7 +27,7 @@ if ! command -v bun >/dev/null 2>&1; then
   exit 69
 fi
 # [FLOW] LA INTERFAZ, PRIMERO
-# La de TypeScript se ve en cuanto arranca y espera aquí abajo a que Pi esté preparado: lo que sigue
+# La propia se ve en cuanto arranca y espera aquí abajo a que Pi esté preparado: lo que sigue
 # es más de medio segundo, y mucho más si hay que crear el índice de un proyecto nuevo.
 app_pid=""
 boot_dir=""
@@ -41,11 +38,19 @@ finish() {
   if [[ -n "$app_pid" ]]; then
     printf '%s\n' "$status" > "$boot_dir/failed"
     wait "$app_pid" || true
+    # Quien sale a media preparación la corta a propósito: no es un fallo.
+    if [[ -f "$boot_dir/left" ]]; then status=0; fi
   fi
   rm -rf -- ${boot_dir:+"$boot_dir"} ${temporary[@]+"${temporary[@]}"}
+  exit "$status"
 }
 trap finish EXIT
-if [[ "$session_app" == ts ]]; then
+# Con `--check` abre Pi como lo haría la interfaz y sale, sin terminal: lo pide doctor.
+session_check=0
+if [[ "$session_app" == nein && "${1:-}" == "--check" ]]; then
+  session_check=1
+  shift
+elif [[ "$session_app" == nein ]]; then
   # La demo no usa Pi: no hay nada que preparar.
   if [[ "${1:-}" == "--demo" ]]; then exec bun "$repo_dir/session/src/main.ts" "$@"; fi
   boot_dir="$(mktemp -d "${TMPDIR:-/tmp}/n-ein-boot.XXXXXX")"
@@ -143,11 +148,10 @@ if [[ -n "${bridge_version:-}" && -f "$bridge_dir/package.json" ]]; then
 fi
 # [FLOW] EXTENSIONES PROPIAS
 # Una ruta absoluta por línea; `#` comenta y `~/` se expande. Las dos rutas de avisos
-# originales ya las atiende n_ein, tanto en Pi como detrás de la interfaz propia.
-# Solo la terminal propia deja la salida del relevo al launcher. Un cliente RPC sin
-# terminal (doctor, pruebas, trabajadores) no representa al panel que lo lanzó.
+# originales ya las atiende n_ein, tanto en Pi como en la interfaz propia.
+# Un Pi sin terminal (doctor, pruebas, trabajadores) no representa al panel que lo lanzó.
 unset N_EIN_SESSION_UI
-if [[ -n "$handoff_out" || "$session_app" == ts ]]; then
+if [[ "$session_app" == nein && "$session_check" == 0 ]]; then
   export N_EIN_SESSION_UI=rpc
 elif [[ -t 0 && -t 1 ]]; then
   export N_EIN_SESSION_UI=tui
@@ -221,7 +225,9 @@ pi_args=(
   "$@"
 )
 pi_exit=0
-if [[ "$session_app" == ts ]]; then
+if [[ "$session_check" == 1 ]]; then
+  bun "$repo_dir/session/src/main.ts" --check "${pi_args[@]}" || pi_exit=$?
+elif [[ "$session_app" == nein ]]; then
   # Le entrega los argumentos y el entorno que recibiría Pi, y la espera. Si se cerró entretanto, no hay a quién.
   printf '%s\0' "${pi_args[@]}" > "$boot_dir/args"
   while IFS= read -r name; do printf '%s=%s\0' "$name" "${!name}"; done < <(compgen -e) > "$boot_dir/env"
@@ -250,12 +256,6 @@ if [[ -s "$handoff_signal" ]]; then
   if [[ "$destination" != "claude" || ! -f "$summary_path" ]]; then
     printf '[ERR] :: HANDOFF_BAD :: target: %s\n' "$destination" >&2
     exit 69
-  fi
-  # La interfaz propia (`nein tui`) habla con Pi por tuberías y es ella quien tiene la terminal:
-  # recibe el relevo en el fichero que indicó y abre Claude cuando la ha soltado.
-  if [[ -n "$handoff_out" ]]; then
-    printf '%s\n%s\n' "$destination" "$summary_path" > "$handoff_out"
-    exit 0
   fi
   # Claude tiene su propia carpeta temporal: recibe el temporal original.
   TMPDIR="$system_tmp" "$repo_dir/bin/n-ein-claude-dev" --handoff "$summary_path"

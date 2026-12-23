@@ -1,0 +1,1436 @@
+── 1 {"resize":[120,34]}
+34 filas
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                                    «faint»proyecto · preview
+ 1│
+ 2│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «»                                          «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 3│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»   «concrete/tileHigh»▀«/tileHigh»   «» «/tileHigh»       «»                                          «structure»│
+ 4│  «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «» «/tileHigh»       «» «/tileHigh» «concrete/tileHigh»▄▀▀▀▄«/tileHigh» «» «/tileHigh»  «concrete/tileHigh»▀█«/tileHigh»   «» «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «»                                          «structure»│  «muted»el aviso de versión nueva cabe
+ 5│  «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «» «/tileLow»       «» «/tileLow» «concrete/tileLow»█▀▀▀▀«/tileLow» «» «/tileLow»   «concrete/tileLow»█«/tileLow»   «» «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «»                                          «structure»│  «muted»en 80 columnas sin mover el menú
+ 6│  «/tileLow» «concrete/tileLow»▀«/tileLow»   «concrete/tileLow»▀«/tileLow» «» «/tileLow» «yellow/tileLow»▀▀▀▀▀«/tileLow» «» «/tileLow»  «concrete/tileLow»▀▀▀«/tileLow»  «» «/tileLow»  «concrete/tileLow»▀▀▀«/tileLow»  «» «/tileLow» «concrete/tileLow»▀«/tileLow»   «concrete/tileLow»▀«/tileLow» «»                                          «structure»│
+ 7│  «/tileLow»       «» «/tileLow»       «» «/tileLow»       «» «/tileLow»       «» «/tileLow»       «»                                          «structure»│  ✓ T1 reproducir en 80 columnas
+ 8│                                                                                   «structure»│  ✓ T2 test del recorte
+ 9│  «muted»/        «faint»comandos, skills y plantillas                                           «structure»│  «yellow»▸ «concrete»T3 partir el aviso por sus se…
+10│  «muted»@        «faint»un fichero del proyecto                                                 «structure»│    «faint»T4 notas de versión
+11│  «muted»ctrl+t   «faint»ver u ocultar el razonamiento                                           «structure»│    «muted»T6 revisar en Herdr y por ssh
+12│  «muted»ctrl+o   «faint»desplegar la salida de las herramientas                                 «structure»│
+13│                                                                                   «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
+14│                                                                                   «structure»│
+15│                                                                                   «structure»│  «muted»go/cmd/n-ein/ui.go       «added»+9   «removed»−3
+16│                                                                                   «structure»│  «muted»go/cmd/n-ein/ui_test.go «added»+14
+17│                                                                                   «structure»│  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
+18│                                                                                   «structure»│  «muted»imagen.png
+19│                                                                                   «structure»│
+20│                                                                                   «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
+21│                                                                                   «structure»│
+22│                                                                                   «structure»│  «faint»modelo    «muted»auto · medium
+23│                                                                                   «structure»│  «faint»rama      «muted»feat/aviso-80col
+24│                                                                                   «structure»│
+25│                                                                                   «structure»│  «faint»contexto   «muted»38% ━━━━«structure»━━━━━━
+26│                                                                                   «structure»│
+27│                                                                                   «structure»│
+28│                                                                                   «structure»│
+29│  «structure»──────────────────────────────────────────────────────────────────────────────   │
+30│  «yellow»▸ «faint»cuéntame qué necesitas                                                         «structure»│
+31│                                                                                   «structure»│
+32│  «faint»enter envía · ? ayuda · ctrl+c salir
+33│
+título n_ein · proyecto
+cursor [4,30]
+── 2 {"text":"limpia"}
+30│  «yellow»▸ «concrete»limpia                                                                         «structure»│
+cursor [10,30]
+── 3 {"key":"enter"}
+ 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»limpia«/tileCard»                                                                      «»   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 3│                                                                                   «structure»│
+ 4│                                                                                   «structure»│  «muted»el aviso de versión nueva cabe
+ 5│                                                                                   «structure»│  «muted»en 80 columnas sin mover el menú
+ 6│                                                                                   «structure»│
+ 7│                                                                                   «structure»│  ✓ T1 reproducir en 80 columnas
+ 9│                                                                                   «structure»│  «yellow»▸ «concrete»T3 partir el aviso por sus se…
+10│                                                                                   «structure»│    «faint»T4 notas de versión
+11│                                                                                   «structure»│    «muted»T6 revisar en Herdr y por ssh
+12│                                                                                   «structure»│
+27│  «/tileCard» «yellow/tileCard»a«/tileCard» «»  «concrete»thinking…  «faint»0 s · esc interrumpe                                             «structure»│
+30│  «concrete»▸ «faint»escribe para redirigir a ein · enter lo encola                                 «structure»│
+32│  «faint»enter encola · esc interrumpe · ? ayuda · ctrl+c salir
+título ▸ n_ein · proyecto · thinking
+cursor [4,30]
+→ "encargo limpia"
+── 4 {"event":{"type":"toolStart","id":"t","name":"bash","args":{"command":"rm -rf victima"}}}
+ 4│  «yellow»▸ «muted»ejecuta   «concrete»rm -rf victima                                                       «structure»│  «muted»el aviso de versión nueva cabe
+27│  «/tileCard» «yellow/tileCard»a«/tileCard» «»  «concrete»running…  «faint»0 s · esc interrumpe                                              «structure»│
+32│  «faint»enter encola · esc interrumpe · tab bloques · ? ayuda · ctrl+c salir
+título ▸ n_ein · proyecto · running
+── 5 {"event":{"type":"question","question":{"id":"q1","method":"confirm","title":"Comando destructivo","message":"rm recursivo fuera del temporal.\n\nrm -rf victima\n\n¿Lo ejecuto?"}}}
+ 4│  «yellow»? «muted»ejecuta   «concrete»rm -rf victima                                                       «structure»│  «muted»el aviso de versión nueva cabe
+21│  «structure»──────────────────────────────────────────────────────────────────────────────   │
+23│  «yellow»// «structure»001  «concrete»COMANDO DESTRUCTIVO                                                      «structure»│  «faint»rama      «muted»feat/aviso-80col
+25│  «concrete»rm recursivo fuera del temporal.                                                 «structure»│  «faint»contexto   «muted»38% ━━━━«structure»━━━━━━
+26│  «concrete»rm -rf victima                                                                   «structure»│
+27│  «concrete»¿Lo ejecuto?                                                                     «structure»│
+29│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»no«/focusBand» «concrete/focusBand+»ejecutar«/focusBand»       «faint/focusBand»ein«/focusBand» «faint/focusBand»busca«/focusBand» «faint/focusBand»otra«/focusBand» «faint/focusBand»forma«/focusBand»                                      «»   «structure»│
+30│    «muted»ejecutar          «faint»solo esta vez                                                «structure»│
+32│  «faint»↑↓ mover · enter elegir · esc no ejecutar · tab plegar
+título ? n_ein · proyecto
+cursor null
+── 6 {"key":"down"}
+── 7 {"key":"enter"}
+── 8 {"wait":700}
+── 9 {"text":"jk"}
+── 10 {"resize":[200,50]}
+50 filas
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                                                                                                                    «faint»proyecto · preview
+ 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»limpia«/tileCard»                                                                                                                                    «»   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 3│                                                                                                                                                 «structure»│
+ 4│  «yellow»? «muted»ejecuta   «concrete»rm -rf victima                                                                                                                     «structure»│  «muted»el aviso de versión nueva cabe en 80 columnas sin
+ 5│                                                                                                                                                 «structure»│  «muted»mover el menú
+ 6│                                                                                                                                                 «structure»│
+ 7│                                                                                                                                                 «structure»│  ✓ T1 reproducir en 80 columnas
+ 8│                                                                                                                                                 «structure»│  ✓ T2 test del recorte
+ 9│                                                                                                                                                 «structure»│  «yellow»▸ «concrete»T3 partir el aviso por sus separadores sin cort…
+10│                                                                                                                                                 «structure»│    «faint»T4 notas de versión
+11│                                                                                                                                                 «structure»│    «muted»T6 revisar en Herdr y por ssh
+12│                                                                                                                                                 «structure»│
+13│                                                                                                                                                 «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
+14│                                                                                                                                                 «structure»│
+15│                                                                                                                                                 «structure»│  «muted»go/cmd/n-ein/ui.go                         «added»+9   «removed»−3
+16│                                                                                                                                                 «structure»│  «muted»go/cmd/n-ein/ui_test.go                   «added»+14
+17│                                                                                                                                                 «structure»│  «muted»…ga/para/que/no/quepa/notas-de-version.md«added»+120«removed»−1040
+18│                                                                                                                                                 «structure»│  «muted»imagen.png
+19│                                                                                                                                                 «structure»│
+20│                                                                                                                                                 «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
+21│                                                                                                                                                 «structure»│
+22│                                                                                                                                                 «structure»│  «faint»modelo    «muted»auto · medium
+23│                                                                                                                                                 «structure»│  «faint»rama      «muted»feat/aviso-80col
+24│                                                                                                                                                 «structure»│
+25│                                                                                                                                                 «structure»│  «faint»contexto   «muted»38% ━━━━«structure»━━━━━━
+26│                                                                                                                                                 «structure»│
+27│                                                                                                                                                 «structure»│
+28│                                                                                                                                                 «structure»│
+29│                                                                                                                                                 «structure»│
+30│                                                                                                                                                 «structure»│
+31│                                                                                                                                                 «structure»│
+32│                                                                                                                                                 «structure»│
+33│                                                                                                                                                 «structure»│
+34│                                                                                                                                                 «structure»│
+35│                                                                                                                                                 «structure»│
+36│                                                                                                                                                 «structure»│
+37│  «structure»────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────   │
+38│                                                                                                                                                 «structure»│
+39│  «yellow»// «structure»001  «concrete»COMANDO DESTRUCTIVO                                                                                                                    «structure»│
+40│                                                                                                                                                 «structure»│
+41│  «concrete»rm recursivo fuera del temporal.                                                                                                               «structure»│
+42│  «concrete»rm -rf victima                                                                                                                                 «structure»│
+43│  «concrete»¿Lo ejecuto?                                                                                                                                   «structure»│
+44│                                                                                                                                                 «structure»│
+45│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»no«/focusBand» «concrete/focusBand+»ejecutar«/focusBand»       «faint/focusBand»ein«/focusBand» «faint/focusBand»busca«/focusBand» «faint/focusBand»otra«/focusBand» «faint/focusBand»forma«/focusBand»                                                                                                    «»   «structure»│
+46│    «muted»ejecutar          «faint»solo esta vez                                                                                                              «structure»│
+47│                                                                                                                                                 «structure»│
+48│  «faint»↑↓ mover · enter elegir · esc no ejecutar · tab plegar
+49│
+── 11 {"resize":[120,34]}
+34 filas
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                                    «faint»proyecto · preview
+ 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»limpia«/tileCard»                                                                      «»   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 3│                                                                                   «structure»│
+ 4│  «yellow»? «muted»ejecuta   «concrete»rm -rf victima                                                       «structure»│  «muted»el aviso de versión nueva cabe
+ 5│                                                                                   «structure»│  «muted»en 80 columnas sin mover el menú
+ 6│                                                                                   «structure»│
+ 7│                                                                                   «structure»│  ✓ T1 reproducir en 80 columnas
+ 8│                                                                                   «structure»│  ✓ T2 test del recorte
+ 9│                                                                                   «structure»│  «yellow»▸ «concrete»T3 partir el aviso por sus se…
+10│                                                                                   «structure»│    «faint»T4 notas de versión
+11│                                                                                   «structure»│    «muted»T6 revisar en Herdr y por ssh
+12│                                                                                   «structure»│
+13│                                                                                   «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
+14│                                                                                   «structure»│
+15│                                                                                   «structure»│  «muted»go/cmd/n-ein/ui.go       «added»+9   «removed»−3
+16│                                                                                   «structure»│  «muted»go/cmd/n-ein/ui_test.go «added»+14
+17│                                                                                   «structure»│  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
+18│                                                                                   «structure»│  «muted»imagen.png
+19│                                                                                   «structure»│
+20│                                                                                   «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
+21│  «structure»──────────────────────────────────────────────────────────────────────────────   │
+22│                                                                                   «structure»│  «faint»modelo    «muted»auto · medium
+23│  «yellow»// «structure»001  «concrete»COMANDO DESTRUCTIVO                                                      «structure»│  «faint»rama      «muted»feat/aviso-80col
+24│                                                                                   «structure»│
+25│  «concrete»rm recursivo fuera del temporal.                                                 «structure»│  «faint»contexto   «muted»38% ━━━━«structure»━━━━━━
+26│  «concrete»rm -rf victima                                                                   «structure»│
+27│  «concrete»¿Lo ejecuto?                                                                     «structure»│
+28│                                                                                   «structure»│
+29│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»no«/focusBand» «concrete/focusBand+»ejecutar«/focusBand»       «faint/focusBand»ein«/focusBand» «faint/focusBand»busca«/focusBand» «faint/focusBand»otra«/focusBand» «faint/focusBand»forma«/focusBand»                                      «»   «structure»│
+30│    «muted»ejecutar          «faint»solo esta vez                                                «structure»│
+31│                                                                                   «structure»│
+32│  «faint»↑↓ mover · enter elegir · esc no ejecutar · tab plegar
+33│
+── 12 {"resize":[110,30]}
+30 filas
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                          «faint»proyecto · preview
+ 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»limpia«/tileCard»                                                            «»   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 3│                                                                         «structure»│
+ 4│  «yellow»? «muted»ejecuta   «concrete»rm -rf victima                                             «structure»│  «muted»el aviso de versión nueva cabe
+ 5│                                                                         «structure»│  «muted»en 80 columnas sin mover el menú
+ 6│                                                                         «structure»│
+ 7│                                                                         «structure»│  ✓ T1 reproducir en 80 columnas
+ 8│                                                                         «structure»│  ✓ T2 test del recorte
+ 9│                                                                         «structure»│  «yellow»▸ «concrete»T3 partir el aviso por sus se…
+10│                                                                         «structure»│    «faint»T4 notas de versión
+11│                                                                         «structure»│    «muted»T6 revisar en Herdr y por ssh
+12│                                                                         «structure»│
+13│                                                                         «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
+14│                                                                         «structure»│
+15│                                                                         «structure»│  «muted»go/cmd/n-ein/ui.go       «added»+9   «removed»−3
+16│                                                                         «structure»│  «muted»go/cmd/n-ein/ui_test.go «added»+14
+17│  «structure»────────────────────────────────────────────────────────────────────   │  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
+18│                                                                         «structure»│  «muted»imagen.png
+19│  «yellow»// «structure»001  «concrete»COMANDO DESTRUCTIVO                                            «structure»│
+20│                                                                         «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
+21│  «concrete»rm recursivo fuera del temporal.                                       «structure»│
+22│  «concrete»rm -rf victima                                                         «structure»│  «faint»modelo    «muted»auto · medium
+23│  «concrete»¿Lo ejecuto?                                                           «structure»│  «faint»rama      «muted»feat/aviso-80col
+24│                                                                         «structure»│
+25│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»no«/focusBand» «concrete/focusBand+»ejecutar«/focusBand»       «faint/focusBand»ein«/focusBand» «faint/focusBand»busca«/focusBand» «faint/focusBand»otra«/focusBand» «faint/focusBand»forma«/focusBand»                            «»   «structure»│  «faint»contexto   «muted»38% ━━━━«structure»━━━━━━
+26│    «muted»ejecutar          «faint»solo esta vez                                      «structure»│
+27│                                                                         «structure»│
+28│  «faint»↑↓ mover · enter elegir · esc no ejecutar · tab plegar
+29│
+── 13 {"resize":[109,30]}
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                         «faint»proyecto · preview
+ 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»limpia«/tileCard»                                                                                                 
+ 3│
+ 4│  «yellow»? «muted»ejecuta   «concrete»rm -rf victima
+ 5│
+ 6│
+ 7│
+ 8│
+ 9│
+10│
+11│
+12│
+13│
+14│
+15│
+16│  «structure»─────────────────────────────────────────────────────────────────────────────────────────────────────────
+17│
+18│  «yellow»// «structure»001  «concrete»COMANDO DESTRUCTIVO
+19│
+20│  «concrete»rm recursivo fuera del temporal.
+21│  «concrete»rm -rf victima
+22│  «concrete»¿Lo ejecuto?
+23│
+24│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»no«/focusBand» «concrete/focusBand+»ejecutar«/focusBand»       «faint/focusBand»ein«/focusBand» «faint/focusBand»busca«/focusBand» «faint/focusBand»otra«/focusBand» «faint/focusBand»forma«/focusBand»                                                                 
+25│    «muted»ejecutar          «faint»solo esta vez
+26│
+27│  «faint»↑↓ mover · enter elegir · esc no ejecutar · tab plegar
+28│  «muted»2/5 «yellow»▸ «muted»T3 partir el aviso por sus separadores sin cortar ninguna palabra  «faint»·  4 cambios  ·  auto medium
+── 14 {"resize":[80,24]}
+24 filas
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                            «faint»proyecto · preview
+ 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»limpia«/tileCard»                                                                    
+10│  «structure»────────────────────────────────────────────────────────────────────────────
+12│  «yellow»// «structure»001  «concrete»COMANDO DESTRUCTIVO
+14│  «concrete»rm recursivo fuera del temporal.
+15│  «concrete»rm -rf victima
+16│  «concrete»¿Lo ejecuto?
+18│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»no«/focusBand» «concrete/focusBand+»ejecutar«/focusBand»       «faint/focusBand»ein«/focusBand» «faint/focusBand»busca«/focusBand» «faint/focusBand»otra«/focusBand» «faint/focusBand»forma«/focusBand»                                    
+19│    «muted»ejecutar          «faint»solo esta vez
+20│
+21│  «faint»↑↓ mover · enter elegir · esc no ejecutar · tab plegar
+22│  «muted»2/5 «yellow»▸ «muted»T3 partir el aviso por sus separadores sin cortar ninguna palabra
+── 15 {"resize":[60,20]}
+20 filas
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                        «faint»proyecto · preview
+ 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»limpia«/tileCard»                                                
+ 6│  «structure»────────────────────────────────────────────────────────
+ 8│  «yellow»// «structure»001  «concrete»COMANDO DESTRUCTIVO
+10│  «concrete»rm recursivo fuera del temporal.
+11│  «concrete»rm -rf victima
+12│  «concrete»¿Lo ejecuto?
+14│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»no«/focusBand» «concrete/focusBand+»ejecutar«/focusBand»       «faint/focusBand»ein«/focusBand» «faint/focusBand»busca«/focusBand» «faint/focusBand»otra«/focusBand» «faint/focusBand»forma«/focusBand»                
+15│    «muted»ejecutar          «faint»solo esta vez
+16│
+17│  «faint»↑↓ mover · enter elegir · esc no ejecutar · tab plegar
+18│  «muted»2/5 «yellow»▸ «muted»T3 partir el aviso por sus separadores sin cortar…
+19│
+── 16 {"resize":[40,10]}
+10 filas
+ 0│
+ 1│  «structure»─────────────────── «faint»↑ rueda o re pág
+ 2│
+ 3│  «yellow»// «structure»001  «concrete»COMANDO DESTRUCTIVO
+ 4│
+ 5│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»no«/focusBand» «concrete/focusBand+»ejecutar«/focusBand»                       
+ 6│
+ 7│  «faint»↑↓ mover · enter elegir
+ 8│  «muted»2/5 «yellow»▸ «muted»T3 partir el aviso por sus se…
+── 17 {"resize":[39,10]}
+ 1│  terminal demasiado pequeña
+ 2│  40×10
+ 3│
+ 5│
+ 7│
+ 8│
+── 18 {"resize":[120,34]}
+34 filas
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                                    «faint»proyecto · preview
+ 1│
+ 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»limpia«/tileCard»                                                                      «»   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 3│                                                                                   «structure»│
+ 4│  «yellow»? «muted»ejecuta   «concrete»rm -rf victima                                                       «structure»│  «muted»el aviso de versión nueva cabe
+ 5│                                                                                   «structure»│  «muted»en 80 columnas sin mover el menú
+ 6│                                                                                   «structure»│
+ 7│                                                                                   «structure»│  ✓ T1 reproducir en 80 columnas
+ 8│                                                                                   «structure»│  ✓ T2 test del recorte
+ 9│                                                                                   «structure»│  «yellow»▸ «concrete»T3 partir el aviso por sus se…
+10│                                                                                   «structure»│    «faint»T4 notas de versión
+11│                                                                                   «structure»│    «muted»T6 revisar en Herdr y por ssh
+12│                                                                                   «structure»│
+13│                                                                                   «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
+14│                                                                                   «structure»│
+15│                                                                                   «structure»│  «muted»go/cmd/n-ein/ui.go       «added»+9   «removed»−3
+16│                                                                                   «structure»│  «muted»go/cmd/n-ein/ui_test.go «added»+14
+17│                                                                                   «structure»│  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
+18│                                                                                   «structure»│  «muted»imagen.png
+19│                                                                                   «structure»│
+20│                                                                                   «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
+21│  «structure»──────────────────────────────────────────────────────────────────────────────   │
+22│                                                                                   «structure»│  «faint»modelo    «muted»auto · medium
+23│  «yellow»// «structure»001  «concrete»COMANDO DESTRUCTIVO                                                      «structure»│  «faint»rama      «muted»feat/aviso-80col
+24│                                                                                   «structure»│
+25│  «concrete»rm recursivo fuera del temporal.                                                 «structure»│  «faint»contexto   «muted»38% ━━━━«structure»━━━━━━
+26│  «concrete»rm -rf victima                                                                   «structure»│
+27│  «concrete»¿Lo ejecuto?                                                                     «structure»│
+28│                                                                                   «structure»│
+29│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»no«/focusBand» «concrete/focusBand+»ejecutar«/focusBand»       «faint/focusBand»ein«/focusBand» «faint/focusBand»busca«/focusBand» «faint/focusBand»otra«/focusBand» «faint/focusBand»forma«/focusBand»                                      «»   «structure»│
+30│    «muted»ejecutar          «faint»solo esta vez                                                «structure»│
+31│                                                                                   «structure»│
+32│  «faint»↑↓ mover · enter elegir · esc no ejecutar · tab plegar
+33│
+── 19 {"key":"tab"}
+21│                                                                                   «structure»│
+23│                                                                                   «structure»│  «faint»rama      «muted»feat/aviso-80col
+25│                                                                                   «structure»│  «faint»contexto   «muted»38% ━━━━«structure»━━━━━━
+26│                                                                                   «structure»│
+27│                                                                                   «structure»│
+29│                                                                                   «structure»│
+30│                                                                                   «structure»│
+32│
+33│  «yellow»tab abrir · Comando destructivo
+── 20 {"key":"up"}
+── 21 {"key":"tab"}
+21│  «structure»──────────────────────────────────────────────────────────────────────────────   │
+23│  «yellow»// «structure»001  «concrete»COMANDO DESTRUCTIVO                                                      «structure»│  «faint»rama      «muted»feat/aviso-80col
+25│  «concrete»rm recursivo fuera del temporal.                                                 «structure»│  «faint»contexto   «muted»38% ━━━━«structure»━━━━━━
+26│  «concrete»rm -rf victima                                                                   «structure»│
+27│  «concrete»¿Lo ejecuto?                                                                     «structure»│
+29│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»no«/focusBand» «concrete/focusBand+»ejecutar«/focusBand»       «faint/focusBand»ein«/focusBand» «faint/focusBand»busca«/focusBand» «faint/focusBand»otra«/focusBand» «faint/focusBand»forma«/focusBand»                                      «»   «structure»│
+30│    «muted»ejecutar          «faint»solo esta vez                                                «structure»│
+32│  «faint»↑↓ mover · enter elegir · esc no ejecutar · tab plegar
+33│
+── 22 {"key":"pgup"}
+── 23 {"key":"down"}
+29│    «muted»no ejecutar       «faint»ein busca otra forma                                         «structure»│
+30│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»ejecutar«/focusBand»          «faint/focusBand»solo«/focusBand» «faint/focusBand»esta«/focusBand» «faint/focusBand»vez«/focusBand»                                             «»   «structure»│
+── 24 {"key":"enter"}
+ 4│  «yellow»▸ «muted»ejecuta   «concrete»rm -rf victima                                                       «structure»│  «muted»el aviso de versión nueva cabe
+21│                                                                                   «structure»│
+23│                                                                                   «structure»│  «faint»rama      «muted»feat/aviso-80col
+25│                                                                                   «structure»│  «faint»contexto   «muted»38% ━━━━«structure»━━━━━━
+26│                                                                                   «structure»│
+27│  «/tileCard» «yellow/tileCard»i«/tileCard» «»  «concrete»running…  «faint»0 s · esc interrumpe                                              «structure»│
+29│  «structure»──────────────────────────────────────────────────────────────────────────────   │
+30│  «concrete»▸ «faint»escribe para redirigir a ein · enter lo encola                                 «structure»│
+32│  «faint»enter encola · esc interrumpe · tab bloques · ? ayuda · ctrl+c salir
+título ▸ n_ein · proyecto · running
+cursor [4,30]
+→ "responde q1 sí"
+── 25 {"event":{"type":"question","question":{"id":"q2","method":"select","title":"¿Dejo también el test?","options":["sí, con el caso de 80 columnas — añade el test que lo reproduce y deja constancia de todo lo que se ha visto por el camino","no, solo el arreglo","enséñame antes el diff — sin tocar nada"]}}}
+19│  «structure»──────────────────────────────────────────────────────────────────────────────   │
+21│  «yellow»// «structure»001  «concrete»DECISIÓN                                                                 «structure»│
+23│  «concrete»¿Dejo también el test?                                                           «structure»│  «faint»rama      «muted»feat/aviso-80col
+25│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»sí,«/focusBand» «concrete/focusBand+»con«/focusBand» «concrete/focusBand+»el«/focusBand» «concrete/focusBand+»caso«/focusBand» «concrete/focusBand+»de«/focusBand» «concrete/focusBand+»80«/focusBand» «concrete/focusBand+»columnas«/focusBand»                                              «»   «structure»│  «faint»contexto   «muted»38% ━━━━«structure»━━━━━━
+26│      «faint»añade el test que lo reproduce y deja constancia de todo lo que se ha        «structure»│
+27│      «faint»visto por el camino                                                          «structure»│
+28│    «muted»no, solo el arreglo                                                            «structure»│
+29│    «muted»enséñame antes el diff                                                         «structure»│
+30│      «faint»sin tocar nada                                                               «structure»│
+32│  «faint»j/k mover · enter elegir · esc cancelar · tab plegar
+título ? n_ein · proyecto
+cursor null
+── 26 {"event":{"type":"question","question":{"id":"q3","method":"select","title":"// 004 PROCESOS","options":["proceso 1 — detalle 1","proceso 2 — detalle 2","proceso 3 — detalle 3","proceso 4 — detalle 4","proceso 5 — detalle 5","proceso 6 — detalle 6","proceso 7 — detalle 7","proceso 8 — detalle 8","proceso 9 — detalle 9","proceso 10 — detalle 10","proceso 11 — detalle 11","proceso 12 — detalle 12","proceso 13 — detalle 13","proceso 14 — detalle 14","proceso 15 — detalle 15","proceso 16 — detalle 16","proceso 17 — detalle 17","proceso 18 — detalle 18","proceso 19 — detalle 19","proceso 20 — detalle 20","proceso 21 — detalle 21","proceso 22 — detalle 22","proceso 23 — detalle 23","proceso 24 — detalle 24","proceso 25 — detalle 25","proceso 26 — detalle 26","proceso 27 — detalle 27","proceso 28 — detalle 28","proceso 29 — detalle 29","proceso 30 — detalle 30"]}}}
+21│  «yellow»// «structure»001  «concrete»DECISIÓN  «faint»· 1 de 2                                                       «structure»│
+── 27 {"wait":700}
+── 28 {"resize":[200,50]}
+50 filas
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                                                                                                                    «faint»proyecto · preview
+ 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»limpia«/tileCard»                                                                                                                                    «»   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 3│                                                                                                                                                 «structure»│
+ 4│  «yellow»▸ «muted»ejecuta   «concrete»rm -rf victima                                                                                                                     «structure»│  «muted»el aviso de versión nueva cabe en 80 columnas sin
+ 5│                                                                                                                                                 «structure»│  «muted»mover el menú
+ 6│                                                                                                                                                 «structure»│
+ 7│                                                                                                                                                 «structure»│  ✓ T1 reproducir en 80 columnas
+ 8│                                                                                                                                                 «structure»│  ✓ T2 test del recorte
+ 9│                                                                                                                                                 «structure»│  «yellow»▸ «concrete»T3 partir el aviso por sus separadores sin cort…
+10│                                                                                                                                                 «structure»│    «faint»T4 notas de versión
+11│                                                                                                                                                 «structure»│    «muted»T6 revisar en Herdr y por ssh
+12│                                                                                                                                                 «structure»│
+13│                                                                                                                                                 «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
+14│                                                                                                                                                 «structure»│
+15│                                                                                                                                                 «structure»│  «muted»go/cmd/n-ein/ui.go                         «added»+9   «removed»−3
+16│                                                                                                                                                 «structure»│  «muted»go/cmd/n-ein/ui_test.go                   «added»+14
+17│                                                                                                                                                 «structure»│  «muted»…ga/para/que/no/quepa/notas-de-version.md«added»+120«removed»−1040
+18│                                                                                                                                                 «structure»│  «muted»imagen.png
+19│                                                                                                                                                 «structure»│
+20│                                                                                                                                                 «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
+21│                                                                                                                                                 «structure»│
+22│                                                                                                                                                 «structure»│  «faint»modelo    «muted»auto · medium
+23│                                                                                                                                                 «structure»│  «faint»rama      «muted»feat/aviso-80col
+24│                                                                                                                                                 «structure»│
+25│                                                                                                                                                 «structure»│  «faint»contexto   «muted»38% ━━━━«structure»━━━━━━
+26│                                                                                                                                                 «structure»│
+27│                                                                                                                                                 «structure»│
+28│                                                                                                                                                 «structure»│
+29│                                                                                                                                                 «structure»│
+30│                                                                                                                                                 «structure»│
+31│                                                                                                                                                 «structure»│
+32│                                                                                                                                                 «structure»│
+33│                                                                                                                                                 «structure»│
+34│                                                                                                                                                 «structure»│
+35│                                                                                                                                                 «structure»│
+36│                                                                                                                                                 «structure»│
+37│                                                                                                                                                 «structure»│
+38│  «structure»────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────   │
+39│                                                                                                                                                 «structure»│
+40│  «yellow»// «structure»001  «concrete»DECISIÓN  «faint»· 1 de 2                                                                                                                     «structure»│
+41│                                                                                                                                                 «structure»│
+42│  «concrete»¿Dejo también el test?                                                                                                                         «structure»│
+43│                                                                                                                                                 «structure»│
+44│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»sí,«/focusBand» «concrete/focusBand+»con«/focusBand» «concrete/focusBand+»el«/focusBand» «concrete/focusBand+»caso«/focusBand» «concrete/focusBand+»de«/focusBand» «concrete/focusBand+»80«/focusBand» «concrete/focusBand+»columnas«/focusBand»  «faint/focusBand»añade«/focusBand» «faint/focusBand»el«/focusBand» «faint/focusBand»test«/focusBand» «faint/focusBand»que«/focusBand» «faint/focusBand»lo«/focusBand» «faint/focusBand»reproduce«/focusBand» «faint/focusBand»y«/focusBand» «faint/focusBand»deja«/focusBand» «faint/focusBand»constancia«/focusBand» «faint/focusBand»de«/focusBand» «faint/focusBand»todo«/focusBand» «faint/focusBand»lo«/focusBand» «faint/focusBand»que«/focusBand» «faint/focusBand»se«/focusBand» «faint/focusBand»ha«/focusBand» «faint/focusBand»visto«/focusBand» «faint/focusBand»por«/focusBand» «faint/focusBand»el«/focusBand» «faint/focusBand»camino«/focusBand»                 «»   «structure»│
+45│    «muted»no, solo el arreglo                                                                                                                          «structure»│
+46│    «muted»enséñame antes el diff          «faint»sin tocar nada                                                                                               «structure»│
+47│                                                                                                                                                 «structure»│
+48│  «faint»j/k mover · enter elegir · esc cancelar · tab plegar
+49│
+── 29 {"resize":[120,34]}
+34 filas
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                                    «faint»proyecto · preview
+ 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»limpia«/tileCard»                                                                      «»   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 3│                                                                                   «structure»│
+ 4│  «yellow»▸ «muted»ejecuta   «concrete»rm -rf victima                                                       «structure»│  «muted»el aviso de versión nueva cabe
+ 5│                                                                                   «structure»│  «muted»en 80 columnas sin mover el menú
+ 6│                                                                                   «structure»│
+ 7│                                                                                   «structure»│  ✓ T1 reproducir en 80 columnas
+ 8│                                                                                   «structure»│  ✓ T2 test del recorte
+ 9│                                                                                   «structure»│  «yellow»▸ «concrete»T3 partir el aviso por sus se…
+10│                                                                                   «structure»│    «faint»T4 notas de versión
+11│                                                                                   «structure»│    «muted»T6 revisar en Herdr y por ssh
+12│                                                                                   «structure»│
+13│                                                                                   «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
+14│                                                                                   «structure»│
+15│                                                                                   «structure»│  «muted»go/cmd/n-ein/ui.go       «added»+9   «removed»−3
+16│                                                                                   «structure»│  «muted»go/cmd/n-ein/ui_test.go «added»+14
+17│                                                                                   «structure»│  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
+18│                                                                                   «structure»│  «muted»imagen.png
+19│  «structure»──────────────────────────────────────────────────────────────────────────────   │
+20│                                                                                   «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
+21│  «yellow»// «structure»001  «concrete»DECISIÓN  «faint»· 1 de 2                                                       «structure»│
+22│                                                                                   «structure»│  «faint»modelo    «muted»auto · medium
+23│  «concrete»¿Dejo también el test?                                                           «structure»│  «faint»rama      «muted»feat/aviso-80col
+24│                                                                                   «structure»│
+25│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»sí,«/focusBand» «concrete/focusBand+»con«/focusBand» «concrete/focusBand+»el«/focusBand» «concrete/focusBand+»caso«/focusBand» «concrete/focusBand+»de«/focusBand» «concrete/focusBand+»80«/focusBand» «concrete/focusBand+»columnas«/focusBand»                                              «»   «structure»│  «faint»contexto   «muted»38% ━━━━«structure»━━━━━━
+26│      «faint»añade el test que lo reproduce y deja constancia de todo lo que se ha        «structure»│
+27│      «faint»visto por el camino                                                          «structure»│
+28│    «muted»no, solo el arreglo                                                            «structure»│
+29│    «muted»enséñame antes el diff                                                         «structure»│
+30│      «faint»sin tocar nada                                                               «structure»│
+31│                                                                                   «structure»│
+32│  «faint»j/k mover · enter elegir · esc cancelar · tab plegar
+33│
+── 30 {"resize":[110,30]}
+30 filas
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                          «faint»proyecto · preview
+ 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»limpia«/tileCard»                                                            «»   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 3│                                                                         «structure»│
+ 4│  «yellow»▸ «muted»ejecuta   «concrete»rm -rf victima                                             «structure»│  «muted»el aviso de versión nueva cabe
+ 5│                                                                         «structure»│  «muted»en 80 columnas sin mover el menú
+ 6│                                                                         «structure»│
+ 7│                                                                         «structure»│  ✓ T1 reproducir en 80 columnas
+ 8│                                                                         «structure»│  ✓ T2 test del recorte
+ 9│                                                                         «structure»│  «yellow»▸ «concrete»T3 partir el aviso por sus se…
+10│                                                                         «structure»│    «faint»T4 notas de versión
+11│                                                                         «structure»│    «muted»T6 revisar en Herdr y por ssh
+12│                                                                         «structure»│
+13│                                                                         «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
+14│                                                                         «structure»│
+15│  «structure»────────────────────────────────────────────────────────────────────   │  «muted»go/cmd/n-ein/ui.go       «added»+9   «removed»−3
+16│                                                                         «structure»│  «muted»go/cmd/n-ein/ui_test.go «added»+14
+17│  «yellow»// «structure»001  «concrete»DECISIÓN  «faint»· 1 de 2                                             «structure»│  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
+18│                                                                         «structure»│  «muted»imagen.png
+19│  «concrete»¿Dejo también el test?                                                 «structure»│
+20│                                                                         «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
+21│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»sí,«/focusBand» «concrete/focusBand+»con«/focusBand» «concrete/focusBand+»el«/focusBand» «concrete/focusBand+»caso«/focusBand» «concrete/focusBand+»de«/focusBand» «concrete/focusBand+»80«/focusBand» «concrete/focusBand+»columnas«/focusBand»                                    «»   «structure»│
+22│      «faint»añade el test que lo reproduce y deja constancia de todo lo que    «structure»│  «faint»modelo    «muted»auto · medium
+23│      «faint»se ha visto por el camino                                          «structure»│  «faint»rama      «muted»feat/aviso-80col
+24│    «muted»no, solo el arreglo                                                  «structure»│
+25│    «muted»enséñame antes el diff                                               «structure»│  «faint»contexto   «muted»38% ━━━━«structure»━━━━━━
+26│      «faint»sin tocar nada                                                     «structure»│
+27│                                                                         «structure»│
+28│  «faint»j/k mover · enter elegir · esc cancelar · tab plegar
+29│
+── 31 {"resize":[109,30]}
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                         «faint»proyecto · preview
+ 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»limpia«/tileCard»                                                                                                 
+ 3│
+ 4│  «yellow»▸ «muted»ejecuta   «concrete»rm -rf victima
+ 5│
+ 6│
+ 7│
+ 8│
+ 9│
+10│
+11│
+12│
+13│
+14│
+15│  «structure»─────────────────────────────────────────────────────────────────────────────────────────────────────────
+16│
+17│  «yellow»// «structure»001  «concrete»DECISIÓN  «faint»· 1 de 2
+18│
+19│  «concrete»¿Dejo también el test?
+20│
+21│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»sí,«/focusBand» «concrete/focusBand+»con«/focusBand» «concrete/focusBand+»el«/focusBand» «concrete/focusBand+»caso«/focusBand» «concrete/focusBand+»de«/focusBand» «concrete/focusBand+»80«/focusBand» «concrete/focusBand+»columnas«/focusBand»                                                                         
+22│      «faint»añade el test que lo reproduce y deja constancia de todo lo que se ha visto por el camino
+23│    «muted»no, solo el arreglo
+24│    «muted»enséñame antes el diff
+25│      «faint»sin tocar nada
+26│
+27│  «faint»j/k mover · enter elegir · esc cancelar · tab plegar
+28│  «muted»2/5 «yellow»▸ «muted»T3 partir el aviso por sus separadores sin cortar ninguna palabra  «faint»·  4 cambios  ·  auto medium
+── 32 {"resize":[80,24]}
+24 filas
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                            «faint»proyecto · preview
+ 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»limpia«/tileCard»                                                                    
+ 8│  «structure»────────────────────────────────────────────────────────────────────────────
+10│  «yellow»// «structure»001  «concrete»DECISIÓN  «faint»· 1 de 2
+12│  «concrete»¿Dejo también el test?
+14│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»sí,«/focusBand» «concrete/focusBand+»con«/focusBand» «concrete/focusBand+»el«/focusBand» «concrete/focusBand+»caso«/focusBand» «concrete/focusBand+»de«/focusBand» «concrete/focusBand+»80«/focusBand» «concrete/focusBand+»columnas«/focusBand»                                            
+15│      «faint»añade el test que lo reproduce y deja constancia de todo lo que se ha
+16│      «faint»visto por el camino
+17│    «muted»no, solo el arreglo
+18│    «muted»enséñame antes el diff
+19│      «faint»sin tocar nada
+21│  «faint»j/k mover · enter elegir · esc cancelar · tab plegar
+22│  «muted»2/5 «yellow»▸ «muted»T3 partir el aviso por sus separadores sin cortar ninguna palabra
+23│
+── 33 {"resize":[60,20]}
+20 filas
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                        «faint»proyecto · preview
+ 2│  «yellow»▸ «muted»ejecuta   «concrete»rm -rf victima                               «muted»┃
+ 4│  «structure»─────────────────────────────────────── «faint»↑ rueda o re pág
+ 6│  «yellow»// «structure»001  «concrete»DECISIÓN  «faint»· 1 de 2
+ 8│  «concrete»¿Dejo también el test?
+10│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»sí,«/focusBand» «concrete/focusBand+»con«/focusBand» «concrete/focusBand+»el«/focusBand» «concrete/focusBand+»caso«/focusBand» «concrete/focusBand+»de«/focusBand» «concrete/focusBand+»80«/focusBand» «concrete/focusBand+»columnas«/focusBand»                        
+11│      «faint»añade el test que lo reproduce y deja constancia de
+12│      «faint»todo lo que se ha visto por el camino
+13│    «muted»no, solo el arreglo
+14│    «muted»enséñame antes el diff
+15│      «faint»sin tocar nada
+16│
+17│  «faint»j/k mover · enter elegir · esc cancelar · tab plegar
+18│  «muted»2/5 «yellow»▸ «muted»T3 partir el aviso por sus separadores sin cortar…
+19│
+── 34 {"resize":[40,10]}
+10 filas
+ 0│
+ 1│  «structure»─────────────────── «faint»↑ rueda o re pág
+ 2│
+ 3│  «yellow»// «structure»001  «concrete»DECISIÓN  «faint»· 1 de 2
+ 4│
+ 5│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»sí,«/focusBand» «concrete/focusBand+»con«/focusBand» «concrete/focusBand+»el«/focusBand» «concrete/focusBand+»caso«/focusBand» «concrete/focusBand+»de«/focusBand» «concrete/focusBand+»80«/focusBand» «concrete/focusBand+»columnas«/focusBand»    
+ 6│
+ 7│  «faint»j/k mover · enter elegir
+ 8│  «muted»2/5 «yellow»▸ «muted»T3 partir el aviso por sus se…
+── 35 {"resize":[39,10]}
+ 1│  terminal demasiado pequeña
+ 2│  40×10
+ 3│
+ 5│
+ 7│
+ 8│
+── 36 {"resize":[120,34]}
+34 filas
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                                    «faint»proyecto · preview
+ 1│
+ 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»limpia«/tileCard»                                                                      «»   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 3│                                                                                   «structure»│
+ 4│  «yellow»▸ «muted»ejecuta   «concrete»rm -rf victima                                                       «structure»│  «muted»el aviso de versión nueva cabe
+ 5│                                                                                   «structure»│  «muted»en 80 columnas sin mover el menú
+ 6│                                                                                   «structure»│
+ 7│                                                                                   «structure»│  ✓ T1 reproducir en 80 columnas
+ 8│                                                                                   «structure»│  ✓ T2 test del recorte
+ 9│                                                                                   «structure»│  «yellow»▸ «concrete»T3 partir el aviso por sus se…
+10│                                                                                   «structure»│    «faint»T4 notas de versión
+11│                                                                                   «structure»│    «muted»T6 revisar en Herdr y por ssh
+12│                                                                                   «structure»│
+13│                                                                                   «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
+14│                                                                                   «structure»│
+15│                                                                                   «structure»│  «muted»go/cmd/n-ein/ui.go       «added»+9   «removed»−3
+16│                                                                                   «structure»│  «muted»go/cmd/n-ein/ui_test.go «added»+14
+17│                                                                                   «structure»│  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
+18│                                                                                   «structure»│  «muted»imagen.png
+19│  «structure»──────────────────────────────────────────────────────────────────────────────   │
+20│                                                                                   «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
+21│  «yellow»// «structure»001  «concrete»DECISIÓN  «faint»· 1 de 2                                                       «structure»│
+22│                                                                                   «structure»│  «faint»modelo    «muted»auto · medium
+23│  «concrete»¿Dejo también el test?                                                           «structure»│  «faint»rama      «muted»feat/aviso-80col
+24│                                                                                   «structure»│
+25│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»sí,«/focusBand» «concrete/focusBand+»con«/focusBand» «concrete/focusBand+»el«/focusBand» «concrete/focusBand+»caso«/focusBand» «concrete/focusBand+»de«/focusBand» «concrete/focusBand+»80«/focusBand» «concrete/focusBand+»columnas«/focusBand»                                              «»   «structure»│  «faint»contexto   «muted»38% ━━━━«structure»━━━━━━
+26│      «faint»añade el test que lo reproduce y deja constancia de todo lo que se ha        «structure»│
+27│      «faint»visto por el camino                                                          «structure»│
+28│    «muted»no, solo el arreglo                                                            «structure»│
+29│    «muted»enséñame antes el diff                                                         «structure»│
+30│      «faint»sin tocar nada                                                               «structure»│
+31│                                                                                   «structure»│
+32│  «faint»j/k mover · enter elegir · esc cancelar · tab plegar
+33│
+── 37 {"key":"j"}
+25│    «muted»sí, con el caso de 80 columnas                                                 «structure»│  «faint»contexto   «muted»38% ━━━━«structure»━━━━━━
+28│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»no,«/focusBand» «concrete/focusBand+»solo«/focusBand» «concrete/focusBand+»el«/focusBand» «concrete/focusBand+»arreglo«/focusBand»                                                         «»   «structure»│
+── 38 {"key":"enter"}
+ 2│  «structure»───────────────────────────────────────────────────────────── «faint»↑ rueda o re pág   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 4│  «yellow»// «structure»001  «concrete»PROCESOS                                                                 «structure»│  «muted»el aviso de versión nueva cabe
+ 6│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»proceso«/focusBand» «concrete/focusBand+»1«/focusBand»         «faint/focusBand»detalle«/focusBand» «faint/focusBand»1«/focusBand»                                                 «»   «structure»│
+ 7│    «muted»proceso 2         «faint»detalle 2                                                    «structure»│  ✓ T1 reproducir en 80 columnas
+ 8│    «muted»proceso 3         «faint»detalle 3                                                    «structure»│  ✓ T2 test del recorte
+ 9│    «muted»proceso 4         «faint»detalle 4                                                    «structure»│  «yellow»▸ «concrete»T3 partir el aviso por sus se…
+10│    «muted»proceso 5         «faint»detalle 5                                                    «structure»│    «faint»T4 notas de versión
+11│    «muted»proceso 6         «faint»detalle 6                                                    «structure»│    «muted»T6 revisar en Herdr y por ssh
+12│    «muted»proceso 7         «faint»detalle 7                                                    «structure»│
+13│    «muted»proceso 8         «faint»detalle 8                                                    «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
+14│    «muted»proceso 9         «faint»detalle 9                                                    «structure»│
+15│    «muted»proceso 10        «faint»detalle 10                                                   «structure»│  «muted»go/cmd/n-ein/ui.go       «added»+9   «removed»−3
+16│    «muted»proceso 11        «faint»detalle 11                                                   «structure»│  «muted»go/cmd/n-ein/ui_test.go «added»+14
+17│    «muted»proceso 12        «faint»detalle 12                                                   «structure»│  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
+18│    «muted»proceso 13        «faint»detalle 13                                                   «structure»│  «muted»imagen.png
+19│    «muted»proceso 14        «faint»detalle 14                                                   «structure»│
+20│    «muted»proceso 15        «faint»detalle 15                                                   «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
+21│    «muted»proceso 16        «faint»detalle 16                                                   «structure»│
+22│    «muted»proceso 17        «faint»detalle 17                                                   «structure»│  «faint»modelo    «muted»auto · medium
+23│    «muted»proceso 18        «faint»detalle 18                                                   «structure»│  «faint»rama      «muted»feat/aviso-80col
+24│    «muted»proceso 19        «faint»detalle 19                                                   «structure»│
+25│    «muted»proceso 20        «faint»detalle 20                                                   «structure»│  «faint»contexto   «muted»38% ━━━━«structure»━━━━━━
+26│    «muted»proceso 21        «faint»detalle 21                                                   «structure»│
+27│    «muted»proceso 22        «faint»detalle 22                                                   «structure»│
+28│    «muted»proceso 23        «faint»detalle 23                                                   «structure»│
+29│    «muted»proceso 24        «faint»detalle 24                                                   «structure»│
+30│    «muted»proceso 25        «faint»detalle 25                                                   «structure»│
+→ "responde q2 no, solo el arreglo"
+── 39 {"wait":700}
+── 40 {"key":"down"}
+ 6│    «muted»proceso 1         «faint»detalle 1                                                    «structure»│
+ 7│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»proceso«/focusBand» «concrete/focusBand+»2«/focusBand»         «faint/focusBand»detalle«/focusBand» «faint/focusBand»2«/focusBand»                                                 «»   «structure»│  ✓ T1 reproducir en 80 columnas
+── 41 {"key":"down"}
+ 7│    «muted»proceso 2         «faint»detalle 2                                                    «structure»│  ✓ T1 reproducir en 80 columnas
+ 8│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»proceso«/focusBand» «concrete/focusBand+»3«/focusBand»         «faint/focusBand»detalle«/focusBand» «faint/focusBand»3«/focusBand»                                                 «»   «structure»│  ✓ T2 test del recorte
+── 42 {"key":"down"}
+ 8│    «muted»proceso 3         «faint»detalle 3                                                    «structure»│  ✓ T2 test del recorte
+ 9│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»proceso«/focusBand» «concrete/focusBand+»4«/focusBand»         «faint/focusBand»detalle«/focusBand» «faint/focusBand»4«/focusBand»                                                 «»   «structure»│  «yellow»▸ «concrete»T3 partir el aviso por sus se…
+── 43 {"key":"down"}
+ 9│    «muted»proceso 4         «faint»detalle 4                                                    «structure»│  «yellow»▸ «concrete»T3 partir el aviso por sus se…
+10│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»proceso«/focusBand» «concrete/focusBand+»5«/focusBand»         «faint/focusBand»detalle«/focusBand» «faint/focusBand»5«/focusBand»                                                 «»   «structure»│    «faint»T4 notas de versión
+── 44 {"key":"down"}
+10│    «muted»proceso 5         «faint»detalle 5                                                    «structure»│    «faint»T4 notas de versión
+11│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»proceso«/focusBand» «concrete/focusBand+»6«/focusBand»         «faint/focusBand»detalle«/focusBand» «faint/focusBand»6«/focusBand»                                                 «»   «structure»│    «muted»T6 revisar en Herdr y por ssh
+── 45 {"resize":[200,50]}
+50 filas
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                                                                                                                    «faint»proyecto · preview
+ 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»limpia«/tileCard»                                                                                                                                    «»   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 3│                                                                                                                                                 «structure»│
+ 4│  «yellow»▸ «muted»ejecuta   «concrete»rm -rf victima                                                                                                                     «structure»│  «muted»el aviso de versión nueva cabe en 80 columnas sin
+ 5│                                                                                                                                                 «structure»│  «muted»mover el menú
+ 6│                                                                                                                                                 «structure»│
+ 7│                                                                                                                                                 «structure»│  ✓ T1 reproducir en 80 columnas
+ 8│                                                                                                                                                 «structure»│  ✓ T2 test del recorte
+ 9│                                                                                                                                                 «structure»│  «yellow»▸ «concrete»T3 partir el aviso por sus separadores sin cort…
+10│                                                                                                                                                 «structure»│    «faint»T4 notas de versión
+11│                                                                                                                                                 «structure»│    «muted»T6 revisar en Herdr y por ssh
+12│                                                                                                                                                 «structure»│
+13│  «structure»────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────   │  «yellow»// «structure»002  «concrete»CAMBIOS
+14│                                                                                                                                                 «structure»│
+15│  «yellow»// «structure»001  «concrete»PROCESOS                                                                                                                               «structure»│  «muted»go/cmd/n-ein/ui.go                         «added»+9   «removed»−3
+16│                                                                                                                                                 «structure»│  «muted»go/cmd/n-ein/ui_test.go                   «added»+14
+17│    «muted»proceso 1         «faint»detalle 1                                                                                                                  «structure»│  «muted»…ga/para/que/no/quepa/notas-de-version.md«added»+120«removed»−1040
+18│    «muted»proceso 2         «faint»detalle 2                                                                                                                  «structure»│  «muted»imagen.png
+19│    «muted»proceso 3         «faint»detalle 3                                                                                                                  «structure»│
+20│    «muted»proceso 4         «faint»detalle 4                                                                                                                  «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
+21│    «muted»proceso 5         «faint»detalle 5                                                                                                                  «structure»│
+22│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»proceso«/focusBand» «concrete/focusBand+»6«/focusBand»         «faint/focusBand»detalle«/focusBand» «faint/focusBand»6«/focusBand»                                                                                                               «»   «structure»│  «faint»modelo    «muted»auto · medium
+23│    «muted»proceso 7         «faint»detalle 7                                                                                                                  «structure»│  «faint»rama      «muted»feat/aviso-80col
+24│    «muted»proceso 8         «faint»detalle 8                                                                                                                  «structure»│
+25│    «muted»proceso 9         «faint»detalle 9                                                                                                                  «structure»│  «faint»contexto   «muted»38% ━━━━«structure»━━━━━━
+26│    «muted»proceso 10        «faint»detalle 10                                                                                                                 «structure»│
+27│    «muted»proceso 11        «faint»detalle 11                                                                                                                 «structure»│
+28│    «muted»proceso 12        «faint»detalle 12                                                                                                                 «structure»│
+29│    «muted»proceso 13        «faint»detalle 13                                                                                                                 «structure»│
+30│    «muted»proceso 14        «faint»detalle 14                                                                                                                 «structure»│
+31│    «muted»proceso 15        «faint»detalle 15                                                                                                                 «structure»│
+32│    «muted»proceso 16        «faint»detalle 16                                                                                                                 «structure»│
+33│    «muted»proceso 17        «faint»detalle 17                                                                                                                 «structure»│
+34│    «muted»proceso 18        «faint»detalle 18                                                                                                                 «structure»│
+35│    «muted»proceso 19        «faint»detalle 19                                                                                                                 «structure»│
+36│    «muted»proceso 20        «faint»detalle 20                                                                                                                 «structure»│
+37│    «muted»proceso 21        «faint»detalle 21                                                                                                                 «structure»│
+38│    «muted»proceso 22        «faint»detalle 22                                                                                                                 «structure»│
+39│    «muted»proceso 23        «faint»detalle 23                                                                                                                 «structure»│
+40│    «muted»proceso 24        «faint»detalle 24                                                                                                                 «structure»│
+41│    «muted»proceso 25        «faint»detalle 25                                                                                                                 «structure»│
+42│    «muted»proceso 26        «faint»detalle 26                                                                                                                 «structure»│
+43│    «muted»proceso 27        «faint»detalle 27                                                                                                                 «structure»│
+44│    «muted»proceso 28        «faint»detalle 28                                                                                                                 «structure»│
+45│    «muted»proceso 29        «faint»detalle 29                                                                                                                 «structure»│
+46│    «muted»proceso 30        «faint»detalle 30                                                                                                                 «structure»│
+47│                                                                                                                                                 «structure»│
+48│  «faint»j/k mover · enter elegir · esc cancelar · tab plegar
+49│
+── 46 {"resize":[120,34]}
+34 filas
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                                    «faint»proyecto · preview
+ 2│  «structure»───────────────────────────────────────────────────────────── «faint»↑ rueda o re pág   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 3│                                                                                   «structure»│
+ 4│  «yellow»// «structure»001  «concrete»PROCESOS                                                                 «structure»│  «muted»el aviso de versión nueva cabe
+ 5│                                                                                   «structure»│  «muted»en 80 columnas sin mover el menú
+ 6│    «muted»proceso 1         «faint»detalle 1                                                    «structure»│
+ 7│    «muted»proceso 2         «faint»detalle 2                                                    «structure»│  ✓ T1 reproducir en 80 columnas
+ 8│    «muted»proceso 3         «faint»detalle 3                                                    «structure»│  ✓ T2 test del recorte
+ 9│    «muted»proceso 4         «faint»detalle 4                                                    «structure»│  «yellow»▸ «concrete»T3 partir el aviso por sus se…
+10│    «muted»proceso 5         «faint»detalle 5                                                    «structure»│    «faint»T4 notas de versión
+11│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»proceso«/focusBand» «concrete/focusBand+»6«/focusBand»         «faint/focusBand»detalle«/focusBand» «faint/focusBand»6«/focusBand»                                                 «»   «structure»│    «muted»T6 revisar en Herdr y por ssh
+12│    «muted»proceso 7         «faint»detalle 7                                                    «structure»│
+13│    «muted»proceso 8         «faint»detalle 8                                                    «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
+14│    «muted»proceso 9         «faint»detalle 9                                                    «structure»│
+15│    «muted»proceso 10        «faint»detalle 10                                                   «structure»│  «muted»go/cmd/n-ein/ui.go       «added»+9   «removed»−3
+16│    «muted»proceso 11        «faint»detalle 11                                                   «structure»│  «muted»go/cmd/n-ein/ui_test.go «added»+14
+17│    «muted»proceso 12        «faint»detalle 12                                                   «structure»│  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
+18│    «muted»proceso 13        «faint»detalle 13                                                   «structure»│  «muted»imagen.png
+19│    «muted»proceso 14        «faint»detalle 14                                                   «structure»│
+20│    «muted»proceso 15        «faint»detalle 15                                                   «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
+21│    «muted»proceso 16        «faint»detalle 16                                                   «structure»│
+22│    «muted»proceso 17        «faint»detalle 17                                                   «structure»│  «faint»modelo    «muted»auto · medium
+23│    «muted»proceso 18        «faint»detalle 18                                                   «structure»│  «faint»rama      «muted»feat/aviso-80col
+24│    «muted»proceso 19        «faint»detalle 19                                                   «structure»│
+25│    «muted»proceso 20        «faint»detalle 20                                                   «structure»│  «faint»contexto   «muted»38% ━━━━«structure»━━━━━━
+26│    «muted»proceso 21        «faint»detalle 21                                                   «structure»│
+27│    «muted»proceso 22        «faint»detalle 22                                                   «structure»│
+28│    «muted»proceso 23        «faint»detalle 23                                                   «structure»│
+29│    «muted»proceso 24        «faint»detalle 24                                                   «structure»│
+30│    «muted»proceso 25        «faint»detalle 25                                                   «structure»│
+31│                                                                                   «structure»│
+32│  «faint»j/k mover · enter elegir · esc cancelar · tab plegar
+33│
+── 47 {"resize":[110,30]}
+30 filas
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                          «faint»proyecto · preview
+ 2│  «structure»─────────────────────────────────────────────────── «faint»↑ rueda o re pág   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 3│                                                                         «structure»│
+ 4│  «yellow»// «structure»001  «concrete»PROCESOS                                                       «structure»│  «muted»el aviso de versión nueva cabe
+ 5│                                                                         «structure»│  «muted»en 80 columnas sin mover el menú
+ 6│    «muted»proceso 1         «faint»detalle 1                                          «structure»│
+ 7│    «muted»proceso 2         «faint»detalle 2                                          «structure»│  ✓ T1 reproducir en 80 columnas
+ 8│    «muted»proceso 3         «faint»detalle 3                                          «structure»│  ✓ T2 test del recorte
+ 9│    «muted»proceso 4         «faint»detalle 4                                          «structure»│  «yellow»▸ «concrete»T3 partir el aviso por sus se…
+10│    «muted»proceso 5         «faint»detalle 5                                          «structure»│    «faint»T4 notas de versión
+11│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»proceso«/focusBand» «concrete/focusBand+»6«/focusBand»         «faint/focusBand»detalle«/focusBand» «faint/focusBand»6«/focusBand»                                       «»   «structure»│    «muted»T6 revisar en Herdr y por ssh
+12│    «muted»proceso 7         «faint»detalle 7                                          «structure»│
+13│    «muted»proceso 8         «faint»detalle 8                                          «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
+14│    «muted»proceso 9         «faint»detalle 9                                          «structure»│
+15│    «muted»proceso 10        «faint»detalle 10                                         «structure»│  «muted»go/cmd/n-ein/ui.go       «added»+9   «removed»−3
+16│    «muted»proceso 11        «faint»detalle 11                                         «structure»│  «muted»go/cmd/n-ein/ui_test.go «added»+14
+17│    «muted»proceso 12        «faint»detalle 12                                         «structure»│  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
+18│    «muted»proceso 13        «faint»detalle 13                                         «structure»│  «muted»imagen.png
+19│    «muted»proceso 14        «faint»detalle 14                                         «structure»│
+20│    «muted»proceso 15        «faint»detalle 15                                         «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
+21│    «muted»proceso 16        «faint»detalle 16                                         «structure»│
+22│    «muted»proceso 17        «faint»detalle 17                                         «structure»│  «faint»modelo    «muted»auto · medium
+23│    «muted»proceso 18        «faint»detalle 18                                         «structure»│  «faint»rama      «muted»feat/aviso-80col
+24│    «muted»proceso 19        «faint»detalle 19                                         «structure»│
+25│    «muted»proceso 20        «faint»detalle 20                                         «structure»│  «faint»contexto   «muted»38% ━━━━«structure»━━━━━━
+26│    «muted»proceso 21        «faint»detalle 21                                         «structure»│
+27│                                                                         «structure»│
+28│  «faint»j/k mover · enter elegir · esc cancelar · tab plegar
+29│
+── 48 {"resize":[109,30]}
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                         «faint»proyecto · preview
+ 2│  «structure»──────────────────────────────────────────────────────────────────────────────────────── «faint»↑ rueda o re pág
+ 3│
+ 4│  «yellow»// «structure»001  «concrete»PROCESOS
+ 5│
+ 6│    «muted»proceso 1         «faint»detalle 1
+ 7│    «muted»proceso 2         «faint»detalle 2
+ 8│    «muted»proceso 3         «faint»detalle 3
+ 9│    «muted»proceso 4         «faint»detalle 4
+10│    «muted»proceso 5         «faint»detalle 5
+11│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»proceso«/focusBand» «concrete/focusBand+»6«/focusBand»         «faint/focusBand»detalle«/focusBand» «faint/focusBand»6«/focusBand»                                                                            
+12│    «muted»proceso 7         «faint»detalle 7
+13│    «muted»proceso 8         «faint»detalle 8
+14│    «muted»proceso 9         «faint»detalle 9
+15│    «muted»proceso 10        «faint»detalle 10
+16│    «muted»proceso 11        «faint»detalle 11
+17│    «muted»proceso 12        «faint»detalle 12
+18│    «muted»proceso 13        «faint»detalle 13
+19│    «muted»proceso 14        «faint»detalle 14
+20│    «muted»proceso 15        «faint»detalle 15
+21│    «muted»proceso 16        «faint»detalle 16
+22│    «muted»proceso 17        «faint»detalle 17
+23│    «muted»proceso 18        «faint»detalle 18
+24│    «muted»proceso 19        «faint»detalle 19
+25│    «muted»proceso 20        «faint»detalle 20
+26│
+27│  «faint»j/k mover · enter elegir · esc cancelar · tab plegar
+28│  «muted»2/5 «yellow»▸ «muted»T3 partir el aviso por sus separadores sin cortar ninguna palabra  «faint»·  4 cambios  ·  auto medium
+── 49 {"resize":[80,24]}
+24 filas
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                            «faint»proyecto · preview
+ 2│  «structure»─────────────────────────────────────────────────────────── «faint»↑ rueda o re pág
+11│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»proceso«/focusBand» «concrete/focusBand+»6«/focusBand»         «faint/focusBand»detalle«/focusBand» «faint/focusBand»6«/focusBand»                                               
+20│
+21│  «faint»j/k mover · enter elegir · esc cancelar · tab plegar
+22│  «muted»2/5 «yellow»▸ «muted»T3 partir el aviso por sus separadores sin cortar ninguna palabra
+23│
+── 50 {"resize":[60,20]}
+20 filas
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                        «faint»proyecto · preview
+ 2│  «structure»─────────────────────────────────────── «faint»↑ rueda o re pág
+ 6│    «muted»proceso 2         «faint»detalle 2
+ 7│    «muted»proceso 3         «faint»detalle 3
+ 8│    «muted»proceso 4         «faint»detalle 4
+ 9│    «muted»proceso 5         «faint»detalle 5
+10│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»proceso«/focusBand» «concrete/focusBand+»6«/focusBand»         «faint/focusBand»detalle«/focusBand» «faint/focusBand»6«/focusBand»                           
+11│    «muted»proceso 7         «faint»detalle 7
+12│    «muted»proceso 8         «faint»detalle 8
+13│    «muted»proceso 9         «faint»detalle 9
+14│    «muted»proceso 10        «faint»detalle 10
+15│    «muted»proceso 11        «faint»detalle 11
+16│
+17│  «faint»j/k mover · enter elegir · esc cancelar · tab plegar
+18│  «muted»2/5 «yellow»▸ «muted»T3 partir el aviso por sus separadores sin cortar…
+19│
+── 51 {"resize":[40,10]}
+10 filas
+ 0│
+ 1│  «structure»─────────────────── «faint»↑ rueda o re pág
+ 2│
+ 3│  «yellow»// «structure»001  «concrete»PROCESOS
+ 4│
+ 5│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»proceso«/focusBand» «concrete/focusBand+»6«/focusBand»         «faint/focusBand»detalle«/focusBand» «faint/focusBand»6«/focusBand»       
+ 6│
+ 7│  «faint»j/k mover · enter elegir
+ 8│  «muted»2/5 «yellow»▸ «muted»T3 partir el aviso por sus se…
+ 9│
+── 52 {"resize":[39,10]}
+ 1│  terminal demasiado pequeña
+ 2│  40×10
+ 3│
+ 5│
+ 7│
+ 8│
+── 53 {"resize":[120,34]}
+34 filas
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                                    «faint»proyecto · preview
+ 1│
+ 2│  «structure»───────────────────────────────────────────────────────────── «faint»↑ rueda o re pág   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 3│                                                                                   «structure»│
+ 4│  «yellow»// «structure»001  «concrete»PROCESOS                                                                 «structure»│  «muted»el aviso de versión nueva cabe
+ 5│                                                                                   «structure»│  «muted»en 80 columnas sin mover el menú
+ 6│    «muted»proceso 1         «faint»detalle 1                                                    «structure»│
+ 7│    «muted»proceso 2         «faint»detalle 2                                                    «structure»│  ✓ T1 reproducir en 80 columnas
+ 8│    «muted»proceso 3         «faint»detalle 3                                                    «structure»│  ✓ T2 test del recorte
+ 9│    «muted»proceso 4         «faint»detalle 4                                                    «structure»│  «yellow»▸ «concrete»T3 partir el aviso por sus se…
+10│    «muted»proceso 5         «faint»detalle 5                                                    «structure»│    «faint»T4 notas de versión
+11│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»proceso«/focusBand» «concrete/focusBand+»6«/focusBand»         «faint/focusBand»detalle«/focusBand» «faint/focusBand»6«/focusBand»                                                 «»   «structure»│    «muted»T6 revisar en Herdr y por ssh
+12│    «muted»proceso 7         «faint»detalle 7                                                    «structure»│
+13│    «muted»proceso 8         «faint»detalle 8                                                    «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
+14│    «muted»proceso 9         «faint»detalle 9                                                    «structure»│
+15│    «muted»proceso 10        «faint»detalle 10                                                   «structure»│  «muted»go/cmd/n-ein/ui.go       «added»+9   «removed»−3
+16│    «muted»proceso 11        «faint»detalle 11                                                   «structure»│  «muted»go/cmd/n-ein/ui_test.go «added»+14
+17│    «muted»proceso 12        «faint»detalle 12                                                   «structure»│  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
+18│    «muted»proceso 13        «faint»detalle 13                                                   «structure»│  «muted»imagen.png
+19│    «muted»proceso 14        «faint»detalle 14                                                   «structure»│
+20│    «muted»proceso 15        «faint»detalle 15                                                   «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
+21│    «muted»proceso 16        «faint»detalle 16                                                   «structure»│
+22│    «muted»proceso 17        «faint»detalle 17                                                   «structure»│  «faint»modelo    «muted»auto · medium
+23│    «muted»proceso 18        «faint»detalle 18                                                   «structure»│  «faint»rama      «muted»feat/aviso-80col
+24│    «muted»proceso 19        «faint»detalle 19                                                   «structure»│
+25│    «muted»proceso 20        «faint»detalle 20                                                   «structure»│  «faint»contexto   «muted»38% ━━━━«structure»━━━━━━
+26│    «muted»proceso 21        «faint»detalle 21                                                   «structure»│
+27│    «muted»proceso 22        «faint»detalle 22                                                   «structure»│
+28│    «muted»proceso 23        «faint»detalle 23                                                   «structure»│
+29│    «muted»proceso 24        «faint»detalle 24                                                   «structure»│
+30│    «muted»proceso 25        «faint»detalle 25                                                   «structure»│
+31│                                                                                   «structure»│
+32│  «faint»j/k mover · enter elegir · esc cancelar · tab plegar
+33│
+── 54 {"key":"enter"}
+ 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»limpia«/tileCard»                                                                      «»   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 4│  «yellow»▸ «muted»ejecuta   «concrete»rm -rf victima                                                       «structure»│  «muted»el aviso de versión nueva cabe
+ 6│                                                                                   «structure»│
+ 7│                                                                                   «structure»│  ✓ T1 reproducir en 80 columnas
+ 8│                                                                                   «structure»│  ✓ T2 test del recorte
+ 9│                                                                                   «structure»│  «yellow»▸ «concrete»T3 partir el aviso por sus se…
+10│                                                                                   «structure»│    «faint»T4 notas de versión
+11│                                                                                   «structure»│    «muted»T6 revisar en Herdr y por ssh
+12│                                                                                   «structure»│
+13│                                                                                   «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
+14│                                                                                   «structure»│
+15│                                                                                   «structure»│  «muted»go/cmd/n-ein/ui.go       «added»+9   «removed»−3
+16│                                                                                   «structure»│  «muted»go/cmd/n-ein/ui_test.go «added»+14
+17│                                                                                   «structure»│  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
+18│                                                                                   «structure»│  «muted»imagen.png
+19│                                                                                   «structure»│
+20│                                                                                   «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
+21│                                                                                   «structure»│
+22│                                                                                   «structure»│  «faint»modelo    «muted»auto · medium
+23│                                                                                   «structure»│  «faint»rama      «muted»feat/aviso-80col
+24│                                                                                   «structure»│
+25│                                                                                   «structure»│  «faint»contexto   «muted»38% ━━━━«structure»━━━━━━
+26│                                                                                   «structure»│
+27│  «/tileCard» «yellow/tileCard»z«/tileCard» «»  «concrete»running…  «faint»2 s · esc interrumpe                                              «structure»│
+28│                                                                                   «structure»│
+29│  «structure»──────────────────────────────────────────────────────────────────────────────   │
+30│  «concrete»▸ «faint»escribe para redirigir a ein · enter lo encola                                 «structure»│
+32│  «faint»enter encola · esc interrumpe · tab bloques · ? ayuda · ctrl+c salir
+título ▸ n_ein · proyecto · running
+cursor [4,30]
+→ "responde q3 proceso 6 — detalle 6"
+── 55 {"event":{"type":"question","question":{"id":"q5","method":"input","title":"Nombre del perfil","placeholder":"escribe un nombre","timeout":30000}}}
+26│  «structure»──────────────────────────────────────────────────────────────────────────────   │
+27│                                                                                   «structure»│
+28│  «yellow»// «structure»001  «concrete»NOMBRE DEL PERFIL                                                        «structure»│
+29│                                                                                   «structure»│
+30│  «yellow»▸ «faint»escribe un nombre                                                              «structure»│
+32│  «faint»enter responde · esc cancelar · 30 s · tab plegar
+título ? n_ein · proyecto
+cursor null
+── 56 {"wait":800}
+── 57 {"text":"día"}
+30│  «yellow»▸ «concrete»día«/concrete» «»                                                                           «structure»│
+── 58 {"paste":"a\nb\u001b[31mc"}
+30│  «yellow»▸ «concrete»díaa bc«/concrete» «»                                                                       «structure»│
+── 59 {"key":"backspace"}
+30│  «yellow»▸ «concrete»díaa b«/concrete» «»                                                                        «structure»│
+── 60 {"resize":[200,50]}
+50 filas
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                                                                                                                    «faint»proyecto · preview
+ 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»limpia«/tileCard»                                                                                                                                    «»   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 3│                                                                                                                                                 «structure»│
+ 4│  «yellow»▸ «muted»ejecuta   «concrete»rm -rf victima                                                                                                                     «structure»│  «muted»el aviso de versión nueva cabe en 80 columnas sin
+ 5│                                                                                                                                                 «structure»│  «muted»mover el menú
+ 6│                                                                                                                                                 «structure»│
+ 7│                                                                                                                                                 «structure»│  ✓ T1 reproducir en 80 columnas
+ 8│                                                                                                                                                 «structure»│  ✓ T2 test del recorte
+ 9│                                                                                                                                                 «structure»│  «yellow»▸ «concrete»T3 partir el aviso por sus separadores sin cort…
+10│                                                                                                                                                 «structure»│    «faint»T4 notas de versión
+11│                                                                                                                                                 «structure»│    «muted»T6 revisar en Herdr y por ssh
+12│                                                                                                                                                 «structure»│
+13│                                                                                                                                                 «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
+14│                                                                                                                                                 «structure»│
+15│                                                                                                                                                 «structure»│  «muted»go/cmd/n-ein/ui.go                         «added»+9   «removed»−3
+16│                                                                                                                                                 «structure»│  «muted»go/cmd/n-ein/ui_test.go                   «added»+14
+17│                                                                                                                                                 «structure»│  «muted»…ga/para/que/no/quepa/notas-de-version.md«added»+120«removed»−1040
+18│                                                                                                                                                 «structure»│  «muted»imagen.png
+19│                                                                                                                                                 «structure»│
+20│                                                                                                                                                 «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
+21│                                                                                                                                                 «structure»│
+22│                                                                                                                                                 «structure»│  «faint»modelo    «muted»auto · medium
+23│                                                                                                                                                 «structure»│  «faint»rama      «muted»feat/aviso-80col
+24│                                                                                                                                                 «structure»│
+25│                                                                                                                                                 «structure»│  «faint»contexto   «muted»38% ━━━━«structure»━━━━━━
+26│                                                                                                                                                 «structure»│
+27│                                                                                                                                                 «structure»│
+28│                                                                                                                                                 «structure»│
+29│                                                                                                                                                 «structure»│
+30│                                                                                                                                                 «structure»│
+31│                                                                                                                                                 «structure»│
+32│                                                                                                                                                 «structure»│
+33│                                                                                                                                                 «structure»│
+34│                                                                                                                                                 «structure»│
+35│                                                                                                                                                 «structure»│
+36│                                                                                                                                                 «structure»│
+37│                                                                                                                                                 «structure»│
+38│                                                                                                                                                 «structure»│
+39│                                                                                                                                                 «structure»│
+40│                                                                                                                                                 «structure»│
+41│                                                                                                                                                 «structure»│
+42│  «structure»────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────   │
+43│                                                                                                                                                 «structure»│
+44│  «yellow»// «structure»001  «concrete»NOMBRE DEL PERFIL                                                                                                                      «structure»│
+45│                                                                                                                                                 «structure»│
+46│  «yellow»▸ «concrete»díaa b«/concrete» «»                                                                                                                                      «structure»│
+47│                                                                                                                                                 «structure»│
+48│  «faint»enter responde · esc cancelar · 30 s · tab plegar
+49│
+── 61 {"resize":[120,34]}
+34 filas
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                                    «faint»proyecto · preview
+ 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»limpia«/tileCard»                                                                      «»   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 3│                                                                                   «structure»│
+ 4│  «yellow»▸ «muted»ejecuta   «concrete»rm -rf victima                                                       «structure»│  «muted»el aviso de versión nueva cabe
+ 5│                                                                                   «structure»│  «muted»en 80 columnas sin mover el menú
+ 6│                                                                                   «structure»│
+ 7│                                                                                   «structure»│  ✓ T1 reproducir en 80 columnas
+ 8│                                                                                   «structure»│  ✓ T2 test del recorte
+ 9│                                                                                   «structure»│  «yellow»▸ «concrete»T3 partir el aviso por sus se…
+10│                                                                                   «structure»│    «faint»T4 notas de versión
+11│                                                                                   «structure»│    «muted»T6 revisar en Herdr y por ssh
+12│                                                                                   «structure»│
+13│                                                                                   «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
+14│                                                                                   «structure»│
+15│                                                                                   «structure»│  «muted»go/cmd/n-ein/ui.go       «added»+9   «removed»−3
+16│                                                                                   «structure»│  «muted»go/cmd/n-ein/ui_test.go «added»+14
+17│                                                                                   «structure»│  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
+18│                                                                                   «structure»│  «muted»imagen.png
+19│                                                                                   «structure»│
+20│                                                                                   «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
+21│                                                                                   «structure»│
+22│                                                                                   «structure»│  «faint»modelo    «muted»auto · medium
+23│                                                                                   «structure»│  «faint»rama      «muted»feat/aviso-80col
+24│                                                                                   «structure»│
+25│                                                                                   «structure»│  «faint»contexto   «muted»38% ━━━━«structure»━━━━━━
+26│  «structure»──────────────────────────────────────────────────────────────────────────────   │
+27│                                                                                   «structure»│
+28│  «yellow»// «structure»001  «concrete»NOMBRE DEL PERFIL                                                        «structure»│
+29│                                                                                   «structure»│
+30│  «yellow»▸ «concrete»díaa b«/concrete» «»                                                                        «structure»│
+31│                                                                                   «structure»│
+32│  «faint»enter responde · esc cancelar · 30 s · tab plegar
+33│
+── 62 {"resize":[110,30]}
+30 filas
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                          «faint»proyecto · preview
+ 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»limpia«/tileCard»                                                            «»   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 3│                                                                         «structure»│
+ 4│  «yellow»▸ «muted»ejecuta   «concrete»rm -rf victima                                             «structure»│  «muted»el aviso de versión nueva cabe
+ 5│                                                                         «structure»│  «muted»en 80 columnas sin mover el menú
+ 6│                                                                         «structure»│
+ 7│                                                                         «structure»│  ✓ T1 reproducir en 80 columnas
+ 8│                                                                         «structure»│  ✓ T2 test del recorte
+ 9│                                                                         «structure»│  «yellow»▸ «concrete»T3 partir el aviso por sus se…
+10│                                                                         «structure»│    «faint»T4 notas de versión
+11│                                                                         «structure»│    «muted»T6 revisar en Herdr y por ssh
+12│                                                                         «structure»│
+13│                                                                         «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
+14│                                                                         «structure»│
+15│                                                                         «structure»│  «muted»go/cmd/n-ein/ui.go       «added»+9   «removed»−3
+16│                                                                         «structure»│  «muted»go/cmd/n-ein/ui_test.go «added»+14
+17│                                                                         «structure»│  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
+18│                                                                         «structure»│  «muted»imagen.png
+19│                                                                         «structure»│
+20│                                                                         «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
+21│                                                                         «structure»│
+22│  «structure»────────────────────────────────────────────────────────────────────   │  «faint»modelo    «muted»auto · medium
+23│                                                                         «structure»│  «faint»rama      «muted»feat/aviso-80col
+24│  «yellow»// «structure»001  «concrete»NOMBRE DEL PERFIL                                              «structure»│
+25│                                                                         «structure»│  «faint»contexto   «muted»38% ━━━━«structure»━━━━━━
+26│  «yellow»▸ «concrete»díaa b«/concrete» «»                                                              «structure»│
+27│                                                                         «structure»│
+28│  «faint»enter responde · esc cancelar · 30 s · tab plegar
+29│
+── 63 {"resize":[109,30]}
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                         «faint»proyecto · preview
+ 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»limpia«/tileCard»                                                                                                 
+ 3│
+ 4│  «yellow»▸ «muted»ejecuta   «concrete»rm -rf victima
+ 5│
+ 6│
+ 7│
+ 8│
+ 9│
+10│
+11│
+12│
+13│
+14│
+15│
+16│
+17│
+18│
+19│
+20│
+21│  «structure»─────────────────────────────────────────────────────────────────────────────────────────────────────────
+22│
+23│  «yellow»// «structure»001  «concrete»NOMBRE DEL PERFIL
+24│
+25│  «yellow»▸ «concrete»díaa b«/concrete» 
+26│
+27│  «faint»enter responde · esc cancelar · 30 s · tab plegar
+28│  «muted»2/5 «yellow»▸ «muted»T3 partir el aviso por sus separadores sin cortar ninguna palabra  «faint»·  4 cambios  ·  auto medium
+── 64 {"resize":[80,24]}
+24 filas
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                            «faint»proyecto · preview
+ 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»limpia«/tileCard»                                                                    
+15│  «structure»────────────────────────────────────────────────────────────────────────────
+17│  «yellow»// «structure»001  «concrete»NOMBRE DEL PERFIL
+19│  «yellow»▸ «concrete»díaa b«/concrete» 
+21│  «faint»enter responde · esc cancelar · 30 s · tab plegar
+22│  «muted»2/5 «yellow»▸ «muted»T3 partir el aviso por sus separadores sin cortar ninguna palabra
+23│
+── 65 {"resize":[60,20]}
+20 filas
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                        «faint»proyecto · preview
+ 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»limpia«/tileCard»                                                
+11│  «structure»────────────────────────────────────────────────────────
+13│  «yellow»// «structure»001  «concrete»NOMBRE DEL PERFIL
+15│  «yellow»▸ «concrete»díaa b«/concrete» 
+17│  «faint»enter responde · esc cancelar · 30 s · tab plegar
+18│  «muted»2/5 «yellow»▸ «muted»T3 partir el aviso por sus separadores sin cortar…
+19│
+── 66 {"resize":[40,10]}
+10 filas
+ 0│
+ 1│  «structure»─────────────────── «faint»↑ rueda o re pág
+ 2│
+ 3│  «yellow»// «structure»001  «concrete»NOMBRE DEL PERFIL
+ 4│
+ 5│  «yellow»▸ «concrete»díaa b«/concrete» 
+ 7│  «faint»enter responde · esc cancelar · 30 s
+ 8│  «muted»2/5 «yellow»▸ «muted»T3 partir el aviso por sus se…
+── 67 {"resize":[39,10]}
+ 1│  terminal demasiado pequeña
+ 2│  40×10
+ 3│
+ 5│
+ 7│
+ 8│
+── 68 {"resize":[120,34]}
+34 filas
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                                    «faint»proyecto · preview
+ 1│
+ 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»limpia«/tileCard»                                                                      «»   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 3│                                                                                   «structure»│
+ 4│  «yellow»▸ «muted»ejecuta   «concrete»rm -rf victima                                                       «structure»│  «muted»el aviso de versión nueva cabe
+ 5│                                                                                   «structure»│  «muted»en 80 columnas sin mover el menú
+ 6│                                                                                   «structure»│
+ 7│                                                                                   «structure»│  ✓ T1 reproducir en 80 columnas
+ 8│                                                                                   «structure»│  ✓ T2 test del recorte
+ 9│                                                                                   «structure»│  «yellow»▸ «concrete»T3 partir el aviso por sus se…
+10│                                                                                   «structure»│    «faint»T4 notas de versión
+11│                                                                                   «structure»│    «muted»T6 revisar en Herdr y por ssh
+12│                                                                                   «structure»│
+13│                                                                                   «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
+14│                                                                                   «structure»│
+15│                                                                                   «structure»│  «muted»go/cmd/n-ein/ui.go       «added»+9   «removed»−3
+16│                                                                                   «structure»│  «muted»go/cmd/n-ein/ui_test.go «added»+14
+17│                                                                                   «structure»│  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
+18│                                                                                   «structure»│  «muted»imagen.png
+19│                                                                                   «structure»│
+20│                                                                                   «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
+21│                                                                                   «structure»│
+22│                                                                                   «structure»│  «faint»modelo    «muted»auto · medium
+23│                                                                                   «structure»│  «faint»rama      «muted»feat/aviso-80col
+24│                                                                                   «structure»│
+25│                                                                                   «structure»│  «faint»contexto   «muted»38% ━━━━«structure»━━━━━━
+26│  «structure»──────────────────────────────────────────────────────────────────────────────   │
+27│                                                                                   «structure»│
+28│  «yellow»// «structure»001  «concrete»NOMBRE DEL PERFIL                                                        «structure»│
+29│                                                                                   «structure»│
+30│  «yellow»▸ «concrete»díaa b«/concrete» «»                                                                        «structure»│
+31│                                                                                   «structure»│
+32│  «faint»enter responde · esc cancelar · 30 s · tab plegar
+33│
+── 69 {"key":"enter"}
+26│                                                                                   «structure»│
+27│  «/tileCard» «yellow/tileCard»i«/tileCard» «»  «concrete»running…  «faint»2 s · esc interrumpe                                              «structure»│
+28│                                                                                   «structure»│
+29│  «structure»──────────────────────────────────────────────────────────────────────────────   │
+30│  «concrete»▸ «faint»escribe para redirigir a ein · enter lo encola                                 «structure»│
+32│  «faint»enter encola · esc interrumpe · tab bloques · ? ayuda · ctrl+c salir
+título ▸ n_ein · proyecto · running
+cursor [4,30]
+→ "responde q5 díaa b"
+── 70 {"event":{"type":"question","question":{"id":"q6","method":"editor","title":"Notas","prefill":"una\ndos"}}}
+25│  «structure»──────────────────────────────────────────────────────────────────────────────   │  «faint»contexto   «muted»38% ━━━━«structure»━━━━━━
+27│  «yellow»// «structure»001  «concrete»NOTAS                                                                    «structure»│
+29│  «concrete»una                                                                              «structure»│
+30│  «concrete»dos«/concrete» «»                                                                             «structure»│
+32│  «faint»ctrl+s guarda · enter salto de línea · esc cancelar · tab plegar
+título ? n_ein · proyecto
+cursor null
+── 71 {"wait":800}
+── 72 {"text":" más"}
+30│  «concrete»dos más«/concrete» «»                                                                         «structure»│
+── 73 {"key":"enter"}
+24│  «structure»──────────────────────────────────────────────────────────────────────────────   │
+25│                                                                                   «structure»│  «faint»contexto   «muted»38% ━━━━«structure»━━━━━━
+26│  «yellow»// «structure»001  «concrete»NOTAS                                                                    «structure»│
+27│                                                                                   «structure»│
+28│  «concrete»una                                                                              «structure»│
+29│  «concrete»dos más                                                                          «structure»│
+30│  «/concrete» «»                                                                                «structure»│
+── 74 {"text":"tres"}
+30│  «concrete»tres«/concrete» «»                                                                            «structure»│
+── 75 {"resize":[200,50]}
+50 filas
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                                                                                                                    «faint»proyecto · preview
+ 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»limpia«/tileCard»                                                                                                                                    «»   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 3│                                                                                                                                                 «structure»│
+ 4│  «yellow»▸ «muted»ejecuta   «concrete»rm -rf victima                                                                                                                     «structure»│  «muted»el aviso de versión nueva cabe en 80 columnas sin
+ 5│                                                                                                                                                 «structure»│  «muted»mover el menú
+ 6│                                                                                                                                                 «structure»│
+ 7│                                                                                                                                                 «structure»│  ✓ T1 reproducir en 80 columnas
+ 8│                                                                                                                                                 «structure»│  ✓ T2 test del recorte
+ 9│                                                                                                                                                 «structure»│  «yellow»▸ «concrete»T3 partir el aviso por sus separadores sin cort…
+10│                                                                                                                                                 «structure»│    «faint»T4 notas de versión
+11│                                                                                                                                                 «structure»│    «muted»T6 revisar en Herdr y por ssh
+12│                                                                                                                                                 «structure»│
+13│                                                                                                                                                 «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
+14│                                                                                                                                                 «structure»│
+15│                                                                                                                                                 «structure»│  «muted»go/cmd/n-ein/ui.go                         «added»+9   «removed»−3
+16│                                                                                                                                                 «structure»│  «muted»go/cmd/n-ein/ui_test.go                   «added»+14
+17│                                                                                                                                                 «structure»│  «muted»…ga/para/que/no/quepa/notas-de-version.md«added»+120«removed»−1040
+18│                                                                                                                                                 «structure»│  «muted»imagen.png
+19│                                                                                                                                                 «structure»│
+20│                                                                                                                                                 «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
+21│                                                                                                                                                 «structure»│
+22│                                                                                                                                                 «structure»│  «faint»modelo    «muted»auto · medium
+23│                                                                                                                                                 «structure»│  «faint»rama      «muted»feat/aviso-80col
+24│                                                                                                                                                 «structure»│
+25│                                                                                                                                                 «structure»│  «faint»contexto   «muted»38% ━━━━«structure»━━━━━━
+26│                                                                                                                                                 «structure»│
+27│                                                                                                                                                 «structure»│
+28│                                                                                                                                                 «structure»│
+29│                                                                                                                                                 «structure»│
+30│                                                                                                                                                 «structure»│
+31│                                                                                                                                                 «structure»│
+32│                                                                                                                                                 «structure»│
+33│                                                                                                                                                 «structure»│
+34│                                                                                                                                                 «structure»│
+35│                                                                                                                                                 «structure»│
+36│                                                                                                                                                 «structure»│
+37│                                                                                                                                                 «structure»│
+38│                                                                                                                                                 «structure»│
+39│                                                                                                                                                 «structure»│
+40│  «structure»────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────   │
+41│                                                                                                                                                 «structure»│
+42│  «yellow»// «structure»001  «concrete»NOTAS                                                                                                                                  «structure»│
+43│                                                                                                                                                 «structure»│
+44│  «concrete»una                                                                                                                                            «structure»│
+45│  «concrete»dos más                                                                                                                                        «structure»│
+46│  «concrete»tres«/concrete» «»                                                                                                                                          «structure»│
+47│                                                                                                                                                 «structure»│
+48│  «faint»ctrl+s guarda · enter salto de línea · esc cancelar · tab plegar
+49│
+── 76 {"resize":[120,34]}
+34 filas
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                                    «faint»proyecto · preview
+ 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»limpia«/tileCard»                                                                      «»   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 3│                                                                                   «structure»│
+ 4│  «yellow»▸ «muted»ejecuta   «concrete»rm -rf victima                                                       «structure»│  «muted»el aviso de versión nueva cabe
+ 5│                                                                                   «structure»│  «muted»en 80 columnas sin mover el menú
+ 6│                                                                                   «structure»│
+ 7│                                                                                   «structure»│  ✓ T1 reproducir en 80 columnas
+ 8│                                                                                   «structure»│  ✓ T2 test del recorte
+ 9│                                                                                   «structure»│  «yellow»▸ «concrete»T3 partir el aviso por sus se…
+10│                                                                                   «structure»│    «faint»T4 notas de versión
+11│                                                                                   «structure»│    «muted»T6 revisar en Herdr y por ssh
+12│                                                                                   «structure»│
+13│                                                                                   «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
+14│                                                                                   «structure»│
+15│                                                                                   «structure»│  «muted»go/cmd/n-ein/ui.go       «added»+9   «removed»−3
+16│                                                                                   «structure»│  «muted»go/cmd/n-ein/ui_test.go «added»+14
+17│                                                                                   «structure»│  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
+18│                                                                                   «structure»│  «muted»imagen.png
+19│                                                                                   «structure»│
+20│                                                                                   «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
+21│                                                                                   «structure»│
+22│                                                                                   «structure»│  «faint»modelo    «muted»auto · medium
+23│                                                                                   «structure»│  «faint»rama      «muted»feat/aviso-80col
+24│  «structure»──────────────────────────────────────────────────────────────────────────────   │
+25│                                                                                   «structure»│  «faint»contexto   «muted»38% ━━━━«structure»━━━━━━
+26│  «yellow»// «structure»001  «concrete»NOTAS                                                                    «structure»│
+27│                                                                                   «structure»│
+28│  «concrete»una                                                                              «structure»│
+29│  «concrete»dos más                                                                          «structure»│
+30│  «concrete»tres«/concrete» «»                                                                            «structure»│
+31│                                                                                   «structure»│
+32│  «faint»ctrl+s guarda · enter salto de línea · esc cancelar · tab plegar
+33│
+── 77 {"resize":[110,30]}
+30 filas
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                          «faint»proyecto · preview
+ 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»limpia«/tileCard»                                                            «»   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 3│                                                                         «structure»│
+ 4│  «yellow»▸ «muted»ejecuta   «concrete»rm -rf victima                                             «structure»│  «muted»el aviso de versión nueva cabe
+ 5│                                                                         «structure»│  «muted»en 80 columnas sin mover el menú
+ 6│                                                                         «structure»│
+ 7│                                                                         «structure»│  ✓ T1 reproducir en 80 columnas
+ 8│                                                                         «structure»│  ✓ T2 test del recorte
+ 9│                                                                         «structure»│  «yellow»▸ «concrete»T3 partir el aviso por sus se…
+10│                                                                         «structure»│    «faint»T4 notas de versión
+11│                                                                         «structure»│    «muted»T6 revisar en Herdr y por ssh
+12│                                                                         «structure»│
+13│                                                                         «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
+14│                                                                         «structure»│
+15│                                                                         «structure»│  «muted»go/cmd/n-ein/ui.go       «added»+9   «removed»−3
+16│                                                                         «structure»│  «muted»go/cmd/n-ein/ui_test.go «added»+14
+17│                                                                         «structure»│  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
+18│                                                                         «structure»│  «muted»imagen.png
+19│                                                                         «structure»│
+20│  «structure»────────────────────────────────────────────────────────────────────   │  «yellow»// «structure»003  «concrete»SESIÓN
+21│                                                                         «structure»│
+22│  «yellow»// «structure»001  «concrete»NOTAS                                                          «structure»│  «faint»modelo    «muted»auto · medium
+23│                                                                         «structure»│  «faint»rama      «muted»feat/aviso-80col
+24│  «concrete»una                                                                    «structure»│
+25│  «concrete»dos más                                                                «structure»│  «faint»contexto   «muted»38% ━━━━«structure»━━━━━━
+26│  «concrete»tres«/concrete» «»                                                                  «structure»│
+27│                                                                         «structure»│
+28│  «faint»ctrl+s guarda · enter salto de línea · esc cancelar · tab plegar
+29│
+── 78 {"resize":[109,30]}
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                         «faint»proyecto · preview
+ 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»limpia«/tileCard»                                                                                                 
+ 3│
+ 4│  «yellow»▸ «muted»ejecuta   «concrete»rm -rf victima
+ 5│
+ 6│
+ 7│
+ 8│
+ 9│
+10│
+11│
+12│
+13│
+14│
+15│
+16│
+17│
+18│
+19│  «structure»─────────────────────────────────────────────────────────────────────────────────────────────────────────
+20│
+21│  «yellow»// «structure»001  «concrete»NOTAS
+22│
+23│  «concrete»una
+24│  «concrete»dos más
+25│  «concrete»tres«/concrete» 
+26│
+27│  «faint»ctrl+s guarda · enter salto de línea · esc cancelar · tab plegar
+28│  «muted»2/5 «yellow»▸ «muted»T3 partir el aviso por sus separadores sin cortar ninguna palabra  «faint»·  4 cambios  ·  auto medium
+── 79 {"resize":[80,24]}
+24 filas
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                            «faint»proyecto · preview
+ 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»limpia«/tileCard»                                                                    
+13│  «structure»────────────────────────────────────────────────────────────────────────────
+15│  «yellow»// «structure»001  «concrete»NOTAS
+17│  «concrete»una
+18│  «concrete»dos más
+19│  «concrete»tres«/concrete» 
+21│  «faint»ctrl+s guarda · enter salto de línea · esc cancelar · tab plegar
+22│  «muted»2/5 «yellow»▸ «muted»T3 partir el aviso por sus separadores sin cortar ninguna palabra
+23│
+── 80 {"resize":[60,20]}
+20 filas
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                        «faint»proyecto · preview
+ 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»limpia«/tileCard»                                                
+ 9│  «structure»────────────────────────────────────────────────────────
+11│  «yellow»// «structure»001  «concrete»NOTAS
+13│  «concrete»una
+14│  «concrete»dos más
+15│  «concrete»tres«/concrete» 
+17│  «faint»ctrl+s guarda · enter salto de línea · esc cancelar
+18│  «muted»2/5 «yellow»▸ «muted»T3 partir el aviso por sus separadores sin cortar…
+19│
+── 81 {"resize":[40,10]}
+10 filas
+ 0│
+ 1│  «structure»─────────────────── «faint»↑ rueda o re pág
+ 2│
+ 3│  «yellow»// «structure»001  «concrete»NOTAS
+ 4│
+ 5│  «concrete»tres«/concrete» 
+ 7│  «faint»ctrl+s guarda · enter salto de línea
+ 8│  «muted»2/5 «yellow»▸ «muted»T3 partir el aviso por sus se…
+ 9│
+── 82 {"resize":[39,10]}
+ 1│  terminal demasiado pequeña
+ 2│  40×10
+ 3│
+ 5│
+ 7│
+ 8│
+── 83 {"resize":[120,34]}
+34 filas
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                                    «faint»proyecto · preview
+ 1│
+ 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»limpia«/tileCard»                                                                      «»   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 3│                                                                                   «structure»│
+ 4│  «yellow»▸ «muted»ejecuta   «concrete»rm -rf victima                                                       «structure»│  «muted»el aviso de versión nueva cabe
+ 5│                                                                                   «structure»│  «muted»en 80 columnas sin mover el menú
+ 6│                                                                                   «structure»│
+ 7│                                                                                   «structure»│  ✓ T1 reproducir en 80 columnas
+ 8│                                                                                   «structure»│  ✓ T2 test del recorte
+ 9│                                                                                   «structure»│  «yellow»▸ «concrete»T3 partir el aviso por sus se…
+10│                                                                                   «structure»│    «faint»T4 notas de versión
+11│                                                                                   «structure»│    «muted»T6 revisar en Herdr y por ssh
+12│                                                                                   «structure»│
+13│                                                                                   «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
+14│                                                                                   «structure»│
+15│                                                                                   «structure»│  «muted»go/cmd/n-ein/ui.go       «added»+9   «removed»−3
+16│                                                                                   «structure»│  «muted»go/cmd/n-ein/ui_test.go «added»+14
+17│                                                                                   «structure»│  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
+18│                                                                                   «structure»│  «muted»imagen.png
+19│                                                                                   «structure»│
+20│                                                                                   «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
+21│                                                                                   «structure»│
+22│                                                                                   «structure»│  «faint»modelo    «muted»auto · medium
+23│                                                                                   «structure»│  «faint»rama      «muted»feat/aviso-80col
+24│  «structure»──────────────────────────────────────────────────────────────────────────────   │
+25│                                                                                   «structure»│  «faint»contexto   «muted»38% ━━━━«structure»━━━━━━
+26│  «yellow»// «structure»001  «concrete»NOTAS                                                                    «structure»│
+27│                                                                                   «structure»│
+28│  «concrete»una                                                                              «structure»│
+29│  «concrete»dos más                                                                          «structure»│
+30│  «concrete»tres«/concrete» «»                                                                            «structure»│
+31│                                                                                   «structure»│
+32│  «faint»ctrl+s guarda · enter salto de línea · esc cancelar · tab plegar
+33│
+── 84 {"key":"ctrl+s"}
+24│                                                                                   «structure»│
+26│                                                                                   «structure»│
+27│  «/tileCard» «yellow/tileCard»s«/tileCard» «»  «concrete»running…  «faint»3 s · esc interrumpe                                              «structure»│
+28│                                                                                   «structure»│
+29│  «structure»──────────────────────────────────────────────────────────────────────────────   │
+30│  «concrete»▸ «faint»escribe para redirigir a ein · enter lo encola                                 «structure»│
+32│  «faint»enter encola · esc interrumpe · tab bloques · ? ayuda · ctrl+c salir
+título ▸ n_ein · proyecto · running
+cursor [4,30]
+→ "responde q6 una\ndos más\ntres"
+── 85 {"event":{"type":"question","question":{"id":"q7","method":"confirm","title":"¿Seguro?","message":"piénsalo","timeout":2000}}}
+ 4│  «yellow»? «muted»ejecuta   «concrete»rm -rf victima                                                       «structure»│  «muted»el aviso de versión nueva cabe
+22│  «structure»──────────────────────────────────────────────────────────────────────────────   │  «faint»modelo    «muted»auto · medium
+24│  «yellow»// «structure»001  «concrete»DECISIÓN                                                                 «structure»│
+26│  «concrete»¿Seguro?                                                                         «structure»│
+27│  «concrete»piénsalo                                                                         «structure»│
+29│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»no«/focusBand»                                                                          «»   «structure»│
+30│    «muted»sí                                                                             «structure»│
+32│  «faint»↑↓ mover · enter elegir · esc cancelar · 2 s · tab plegar
+título ? n_ein · proyecto
+cursor null
+── 86 {"wait":1000}
+32│  «faint»↑↓ mover · enter elegir · esc cancelar · 1 s · tab plegar
+── 87 {"wait":1100}
+ 4│  «yellow»▸ «muted»ejecuta   «concrete»rm -rf victima                                                       «structure»│  «muted»el aviso de versión nueva cabe
+ 5│  «yellow»? ¿Seguro? · sin respuesta a tiempo                                              «structure»│  «muted»en 80 columnas sin mover el menú
+22│                                                                                   «structure»│  «faint»modelo    «muted»auto · medium
+24│                                                                                   «structure»│
+26│                                                                                   «structure»│
+27│  «/tileCard» «yellow/tileCard»r«/tileCard» «»  «concrete»running…  «faint»5 s · esc interrumpe                                              «structure»│
+29│  «structure»──────────────────────────────────────────────────────────────────────────────   │
+30│  «concrete»▸ «faint»escribe para redirigir a ein · enter lo encola                                 «structure»│
+32│  «faint»enter encola · esc interrumpe · tab bloques · ? ayuda · ctrl+c salir
+título ▸ n_ein · proyecto · running
+cursor [4,30]
+→ "responde q7 nada"
+── 88 {"event":{"type":"settled","aborted":true}}
+ 6│  «faint»· interrumpido                                                                   «structure»│
+27│                                                                                   «structure»│
+30│  «yellow»▸                                                                                «structure»│
+32│  «faint»enter envía · tab bloques · ? ayuda · ctrl+c salir
+título n_ein · proyecto

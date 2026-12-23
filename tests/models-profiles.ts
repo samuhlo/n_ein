@@ -1,5 +1,5 @@
 import { strict as assert } from "node:assert";
-import { copyFileSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import {
@@ -22,7 +22,7 @@ const solHigh = { model: "openai-codex/gpt-6.2-sol", thinking: "high" };
 const written = (): unknown => JSON.parse(readFileSync(modelsFile, "utf8"));
 
 try {
-  // El mismo fichero lo leen y lo reproducen los tests de Go (go/internal/models).
+  // El mismo fichero lo leen los tests de Go (go/internal/models).
   process.env.N_EIN_MODELS_FILE = shared;
   const read = loadModels(root);
   assert.equal(read.profile, "todo claude");
@@ -48,6 +48,7 @@ try {
   saveProfileAs(root, "todo claude");
   saveModelChoice(root, "riesgo", fableHigh);
   assert.deepEqual(written(), JSON.parse(readFileSync(shared, "utf8")), "Pi escribe lo que Go lee");
+  assert.equal(statSync(modelsFile).mode & 0o777, 0o600, "solo lo lee su dueño");
 
   // Activar cambia la tabla efectiva y no toca el otro perfil.
   activateProfile(root, "chatgpt");

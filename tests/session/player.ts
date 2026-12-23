@@ -7,9 +7,8 @@ import type { Answer, Disposition, Engine, EngineEvent, ModelInfo } from "../../
 import { painter } from "../../session/src/paint.ts";
 import { screen } from "../../session/src/screen.ts";
 import { Session, type Options } from "../../session/src/session.ts";
+import type { Frame } from "../screens.ts";
 import type { Script, Step, SurveyData } from "./scripts.ts";
-
-export type Frame = { screen: string; title: string; cursor: [number, number] | null; log: string[]; quit: boolean };
 
 const ALL = ["off", "minimal", "low", "medium", "high", "xhigh", "max"];
 const CATALOG: ModelInfo[] = [
@@ -27,23 +26,27 @@ export class FakeEngine implements Engine {
   log: string[] = [];
   queue: string[] = [];
   model: { model: string; thinking: string } | undefined;
+  rejected = "";
+  keep = false;
+  /** Lo que contesta Pi cuando no acepta algo. */
+  accept(): void { if (this.rejected) throw new Error(this.rejected); }
   tell: (event: EngineEvent) => void = () => {};
   constructor(private readonly script: Script, private readonly data: () => SurveyData) {}
   listen(listener: (event: EngineEvent) => void): void { this.tell = listener; }
-  async prompt(text: string, steer = false): Promise<Disposition> { this.log.push(`${steer ? "cola" : "encargo"} ${text}`); return steer ? "queued" : "started"; }
+  async prompt(text: string, steer = false): Promise<Disposition> { this.log.push(`${steer ? "cola" : "encargo"} ${text}`); this.accept(); return steer ? "queued" : "started"; }
   async unqueue(): Promise<string[]> { return this.queue.splice(0); }
   async abort(): Promise<void> {}
   answer(question: string, answer: Answer): void {
     this.log.push(`responde ${question} ${!answer ? "nada" : "value" in answer ? answer.value : answer.confirmed ? "sí" : "no"}`);
   }
   async commands() { return this.script.commands; }
-  async newSession(): Promise<boolean> { return true; }
-  async switchSession(): Promise<boolean> { return true; }
+  async newSession(): Promise<boolean> { return !this.keep; }
+  async switchSession(): Promise<boolean> { this.accept(); return !this.keep; }
   async compact(): Promise<void> {}
   async stats() { return { ...this.data().stats, ...(this.script.models ? this.model : {}) }; }
   async history() { return this.script.history; }
   async models() { return this.script.models ? CATALOG : []; }
-  async setModel(provider: string, id: string): Promise<void> { this.model = { thinking: "medium", ...this.model, model: `${provider}/${id}` }; }
+  async setModel(provider: string, id: string): Promise<void> { this.model = { thinking: "medium", ...this.model, model: `${provider}/${id}` }; this.accept(); }
   async setThinking(level: string): Promise<void> { this.model = { model: "nein/auto", ...this.model, thinking: level }; }
   async close(): Promise<void> {}
 }
@@ -66,7 +69,7 @@ export async function play(script: Script): Promise<Frame[]> {
     diff: async () => parsePatch(script.patch), files: async () => script.files,
     sessions: async () => script.sessions.map((saved) => ({ ...saved, when: new Date(saved.when) })),
     remember() {}, saveHideThinking() {}, saveMotion() {}, copy: (text) => { engine.log.push(`copia ${text}`); }, notify: (text) => { engine.log.push(`avisa ${text}`); },
-    edit: async () => {}, leave: () => { quit = true; }, ...(script.reopen ? { reopen: async () => engine } : {}),
+    edit: async () => {}, leave: () => { quit = true; }, ...(script.reopen ? { reopen: async () => { engine.accept(); return engine; } } : {}),
   };
   const session = new Session(engine, options, painter(script.color));
   session.start();
@@ -94,6 +97,9 @@ export async function play(script: Script): Promise<Frame[]> {
     else if ("mouse" in step) session.mouse(step.mouse, ...step.at);
     else if ("wheel" in step) session.wheel(step.at[0], step.wheel);
     else if ("focus" in step) session.focused(step.focus);
+    else if ("reject" in step) engine.rejected = step.reject;
+    else if ("keep" in step) engine.keep = step.keep;
+    else if ("stored" in step) { mkdirSync(dirname(settings), { recursive: true }); writeFileSync(settings, step.stored); }
     else engine.queue = step.queue;
   }
 }

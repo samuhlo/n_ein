@@ -1,0 +1,153 @@
+── 1 {"resize":[120,34]}
+34 filas
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                                    «faint»proyecto · preview
+ 1│
+ 2│                                                                                   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 3│                                                                                   «structure»│
+ 4│                                                                                   «structure»│  «muted»el aviso de versión nueva cabe
+ 5│                                                                                   «structure»│  «muted»en 80 columnas sin mover el menú
+ 6│                                                                                   «structure»│
+ 7│                                                                                   «structure»│  ✓ T1 reproducir en 80 columnas
+ 8│                                                                                   «structure»│  ✓ T2 test del recorte
+ 9│  «muted»/        «faint»comandos, skills y plantillas                                           «structure»│  «yellow»▸ «concrete»T3 partir el aviso por sus se…
+10│  «muted»@        «faint»un fichero del proyecto                                                 «structure»│    «faint»T4 notas de versión
+11│  «muted»ctrl+t   «faint»ver u ocultar el razonamiento                                           «structure»│    «muted»T6 revisar en Herdr y por ssh
+12│  «muted»ctrl+o   «faint»desplegar la salida de las herramientas                                 «structure»│
+13│                                                                                   «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
+14│                                                                                   «structure»│
+15│                                                                                   «structure»│  «muted»go/cmd/n-ein/ui.go       «added»+9   «removed»−3
+16│                                                                                   «structure»│  «muted»go/cmd/n-ein/ui_test.go «added»+14
+17│                                                                                   «structure»│  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
+18│                                                                                   «structure»│  «muted»imagen.png
+19│                                                                                   «structure»│
+20│                                                                                   «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
+21│                                                                                   «structure»│
+22│                                                                                   «structure»│  «faint»modelo    «muted»auto · medium
+23│                                                                                   «structure»│  «faint»rama      «muted»feat/aviso-80col
+24│                                                                                   «structure»│
+25│                                                                                   «structure»│  «faint»contexto   «muted»38% ━━━━«structure»━━━━━━
+26│                                                                                   «structure»│
+27│                                                                                   «structure»│
+28│                                                                                   «structure»│
+29│  «structure»──────────────────────────────────────────────────────────────────────────────   │
+30│  «yellow»▸ «faint»cuéntame qué necesitas                                                         «structure»│
+31│                                                                                   «structure»│
+32│  «faint»enter envía · ? ayuda · ctrl+c salir
+33│
+título n_ein · proyecto
+cursor [4,30]
+── 2 {"wait":80}
+── 3 {"wait":80}
+ 2│  «/tileHigh»       «»                                                                          «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 3│  «/tileHigh»   «muted/tileHigh»▀«/tileHigh»   «»                                                                          «structure»│
+ 4│  «/tileHigh»  «muted/tileHigh»▀█«/tileHigh»   «»                                                                          «structure»│  «muted»el aviso de versión nueva cabe
+ 5│  «/tileLow»   «muted/tileLow»█«/tileLow»   «»                                                                          «structure»│  «muted»en 80 columnas sin mover el menú
+ 6│  «/tileLow»  «muted/tileLow»▀▀▀«/tileLow»  «»                                                                          «structure»│
+ 7│  «/tileLow»       «»                                                                          «structure»│  ✓ T1 reproducir en 80 columnas
+── 4 {"wait":80}
+ 2│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «»                                                          «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 3│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «»                                                          «structure»│
+ 4│  «/tileHigh»       «» «/tileHigh» «muted/tileHigh»█▄▀▀▄«/tileHigh» «» «/tileHigh» «muted/tileHigh»█«/tileHigh»   «muted/tileHigh»█«/tileHigh» «»                                                          «structure»│  «muted»el aviso de versión nueva cabe
+ 5│  «/tileLow»       «» «/tileLow» «muted/tileLow»█«/tileLow»     «» «/tileLow» «muted/tileLow»█«/tileLow»   «muted/tileLow»█«/tileLow» «»                                                          «structure»│  «muted»en 80 columnas sin mover el menú
+ 6│  «/tileLow» «muted/tileLow»▀▀▀▀▀«/tileLow» «» «/tileLow» «muted/tileLow»▀«/tileLow»     «» «/tileLow»  «muted/tileLow»▀▀▀▀«/tileLow» «»                                                          «structure»│
+ 7│  «/tileLow»       «» «/tileLow»       «» «/tileLow»       «»                                                          «structure»│  ✓ T1 reproducir en 80 columnas
+── 5 {"wait":80}
+ 2│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «»                                                  «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 3│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»   «muted/tileHigh»▀«/tileHigh»   «» «/tileHigh»  «muted/tileHigh»█«/tileHigh»    «»                                                  «structure»│
+ 4│  «/tileHigh» «muted/tileHigh»▄▀▀▀▀«/tileHigh» «» «/tileHigh»  «muted/tileHigh»▀▀▀▄«/tileHigh» «» «/tileHigh»  «muted/tileHigh»▀█«/tileHigh»   «» «/tileHigh» «muted/tileHigh»▀█▀▀«/tileHigh»  «»                                                  «structure»│  «muted»el aviso de versión nueva cabe
+ 5│  «/tileLow»  «muted/tileLow»▀▀▀▄«/tileLow» «» «/tileLow» «muted/tileLow»▄▀▀▀█«/tileLow» «» «/tileLow»   «muted/tileLow»█«/tileLow»   «» «/tileLow»  «muted/tileLow»█«/tileLow»    «»                                                  «structure»│  «muted»en 80 columnas sin mover el menú
+ 6│  «/tileLow» «muted/tileLow»▀▀▀▀«/tileLow»  «» «/tileLow»  «muted/tileLow»▀▀▀▀«/tileLow» «» «/tileLow»  «muted/tileLow»▀▀▀«/tileLow»  «» «/tileLow»   «muted/tileLow»▀▀«/tileLow»  «»                                                  «structure»│
+ 7│  «/tileLow»       «» «/tileLow»       «» «/tileLow»       «» «/tileLow»       «»                                                  «structure»│  ✓ T1 reproducir en 80 columnas
+── 6 {"wait":80}
+ 2│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «»                                          «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 3│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»  «muted/tileHigh»█«/tileHigh»    «» «/tileHigh»   «muted/tileHigh»▀«/tileHigh»   «» «/tileHigh»  «muted/tileHigh»█«/tileHigh»    «»                                          «structure»│
+ 4│  «/tileHigh» «muted/tileHigh»▄▀▀▀▄«/tileHigh» «» «/tileHigh»  «muted/tileHigh»▀▀▀▄«/tileHigh» «» «/tileHigh» «muted/tileHigh»▀█▀▀«/tileHigh»  «» «/tileHigh»  «muted/tileHigh»▀█«/tileHigh»   «» «/tileHigh» «muted/tileHigh»▀█▀▀«/tileHigh»  «»                                          «structure»│  «muted»el aviso de versión nueva cabe
+ 5│  «/tileLow» «muted/tileLow»█«/tileLow»   «muted/tileLow»█«/tileLow» «» «/tileLow» «muted/tileLow»▄▀▀▀█«/tileLow» «» «/tileLow»  «muted/tileLow»█«/tileLow»    «» «/tileLow»   «muted/tileLow»█«/tileLow»   «» «/tileLow»  «muted/tileLow»█«/tileLow»    «»                                          «structure»│  «muted»en 80 columnas sin mover el menú
+ 6│  «/tileLow»  «muted/tileLow»▀▀▀«/tileLow»  «» «/tileLow»  «muted/tileLow»▀▀▀▀«/tileLow» «» «/tileLow»   «muted/tileLow»▀▀«/tileLow»  «» «/tileLow»  «muted/tileLow»▀▀▀«/tileLow»  «» «/tileLow»   «muted/tileLow»▀▀«/tileLow»  «»                                          «structure»│
+ 7│  «/tileLow»       «» «/tileLow»       «» «/tileLow»       «» «/tileLow»       «» «/tileLow»       «»                                          «structure»│  ✓ T1 reproducir en 80 columnas
+── 7 {"wait":80}
+ 3│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»   «muted/tileHigh»▀«/tileHigh»   «» «/tileHigh»       «»                                          «structure»│
+ 4│  «/tileHigh» «muted/tileHigh»▄▀▀▀▄«/tileHigh» «» «/tileHigh» «muted/tileHigh»█«/tileHigh»   «muted/tileHigh»█«/tileHigh» «» «/tileHigh» «muted/tileHigh»▄▀▀▀▄«/tileHigh» «» «/tileHigh»  «muted/tileHigh»▀█«/tileHigh»   «» «/tileHigh» «muted/tileHigh»█▀▀▀▄«/tileHigh» «»                                          «structure»│  «muted»el aviso de versión nueva cabe
+ 5│  «/tileLow» «muted/tileLow»█«/tileLow»   «muted/tileLow»█«/tileLow» «» «/tileLow» «muted/tileLow»█«/tileLow»   «muted/tileLow»█«/tileLow» «» «/tileLow» «muted/tileLow»█«/tileLow»   «muted/tileLow»█«/tileLow» «» «/tileLow»   «muted/tileLow»█«/tileLow»   «» «/tileLow» «muted/tileLow»█«/tileLow»   «muted/tileLow»█«/tileLow» «»                                          «structure»│  «muted»en 80 columnas sin mover el menú
+ 6│  «/tileLow»  «muted/tileLow»▀▀▀«/tileLow»  «» «/tileLow»  «muted/tileLow»▀▀▀▀«/tileLow» «» «/tileLow»  «muted/tileLow»▀▀▀«/tileLow»  «» «/tileLow»  «muted/tileLow»▀▀▀«/tileLow»  «» «/tileLow» «muted/tileLow»▀«/tileLow»   «muted/tileLow»▀«/tileLow» «»                                          «structure»│
+── 8 {"wait":80}
+ 4│  «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «» «/tileHigh» «muted/tileHigh»▄▀▀▀▄«/tileHigh» «» «/tileHigh» «muted/tileHigh»▄▀▀▀▀«/tileHigh» «» «/tileHigh»  «muted/tileHigh»▀█«/tileHigh»   «» «/tileHigh»       «»                                          «structure»│  «muted»el aviso de versión nueva cabe
+ 5│  «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «» «/tileLow» «muted/tileLow»█«/tileLow»   «muted/tileLow»█«/tileLow» «» «/tileLow»  «muted/tileLow»▀▀▀▄«/tileLow» «» «/tileLow»   «muted/tileLow»█«/tileLow»   «» «/tileLow»       «»                                          «structure»│  «muted»en 80 columnas sin mover el menú
+ 6│  «/tileLow» «concrete/tileLow»▀«/tileLow»   «concrete/tileLow»▀«/tileLow» «» «/tileLow»  «muted/tileLow»▀▀▀«/tileLow»  «» «/tileLow» «muted/tileLow»▀▀▀▀«/tileLow»  «» «/tileLow»  «muted/tileLow»▀▀▀«/tileLow»  «» «/tileLow» «muted/tileLow»▀▀▀▀▀«/tileLow» «»                                          «structure»│
+── 9 {"wait":80}
+ 3│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «»                                          «structure»│
+ 4│  «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «» «/tileHigh» «muted/tileHigh»█▀▀▀▄«/tileHigh» «» «/tileHigh»  «muted/tileHigh»▀▀▀▄«/tileHigh» «» «/tileHigh» «muted/tileHigh»█▄▀▀▄«/tileHigh» «» «/tileHigh» «muted/tileHigh»▄▀▀▀▄«/tileHigh» «»                                          «structure»│  «muted»el aviso de versión nueva cabe
+ 5│  «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «» «/tileLow» «muted/tileLow»█«/tileLow»   «muted/tileLow»█«/tileLow» «» «/tileLow» «muted/tileLow»▄▀▀▀█«/tileLow» «» «/tileLow» «muted/tileLow»█«/tileLow»     «» «/tileLow» «muted/tileLow»█▀▀▀▀«/tileLow» «»                                          «structure»│  «muted»en 80 columnas sin mover el menú
+ 6│  «/tileLow» «concrete/tileLow»▀«/tileLow»   «concrete/tileLow»▀«/tileLow» «» «/tileLow» «muted/tileLow»▀«/tileLow»   «muted/tileLow»▀«/tileLow» «» «/tileLow»  «muted/tileLow»▀▀▀▀«/tileLow» «» «/tileLow» «muted/tileLow»▀«/tileLow»     «» «/tileLow»  «muted/tileLow»▀▀▀«/tileLow»  «»                                          «structure»│
+── 10 {"wait":80}
+ 4│  «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «» «/tileHigh»  «muted/tileHigh»▀▀▀▄«/tileHigh» «» «/tileHigh» «muted/tileHigh»▄▀▀▀▀«/tileHigh» «» «/tileHigh» «muted/tileHigh»▄▀▀▀▀«/tileHigh» «» «/tileHigh» «muted/tileHigh»█▄▀▀▄«/tileHigh» «»                                          «structure»│  «muted»el aviso de versión nueva cabe
+ 5│  «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «» «/tileLow» «muted/tileLow»▄▀▀▀█«/tileLow» «» «/tileLow»  «muted/tileLow»▀▀▀▄«/tileLow» «» «/tileLow»  «muted/tileLow»▀▀▀▄«/tileLow» «» «/tileLow» «muted/tileLow»█«/tileLow»     «»                                          «structure»│  «muted»en 80 columnas sin mover el menú
+ 6│  «/tileLow» «concrete/tileLow»▀«/tileLow»   «concrete/tileLow»▀«/tileLow» «» «/tileLow»  «muted/tileLow»▀▀▀▀«/tileLow» «» «/tileLow» «muted/tileLow»▀▀▀▀«/tileLow»  «» «/tileLow» «muted/tileLow»▀▀▀▀«/tileLow»  «» «/tileLow» «muted/tileLow»▀«/tileLow»     «»                                          «structure»│
+── 11 {"wait":80}
+ 4│  «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «» «/tileHigh» «muted/tileHigh»█«/tileHigh»   «muted/tileHigh»█«/tileHigh» «» «/tileHigh»       «» «/tileHigh» «muted/tileHigh»█▄▀▀▄«/tileHigh» «» «/tileHigh» «muted/tileHigh»▄▀▀▀▀«/tileHigh» «»                                          «structure»│  «muted»el aviso de versión nueva cabe
+ 5│  «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «» «/tileLow» «muted/tileLow»█«/tileLow»   «muted/tileLow»█«/tileLow» «» «/tileLow»       «» «/tileLow» «muted/tileLow»█«/tileLow»     «» «/tileLow»  «muted/tileLow»▀▀▀▄«/tileLow» «»                                          «structure»│  «muted»en 80 columnas sin mover el menú
+ 6│  «/tileLow» «concrete/tileLow»▀«/tileLow»   «concrete/tileLow»▀«/tileLow» «» «/tileLow»  «muted/tileLow»▀▀▀▀«/tileLow» «» «/tileLow» «muted/tileLow»▀▀▀▀▀«/tileLow» «» «/tileLow» «muted/tileLow»▀«/tileLow»     «» «/tileLow» «muted/tileLow»▀▀▀▀«/tileLow»  «»                                          «structure»│
+── 12 {"wait":80}
+ 4│  «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «» «/tileHigh»       «» «/tileHigh» «muted/tileHigh»█▄▀▀▄«/tileHigh» «» «/tileHigh»  «muted/tileHigh»▀▀▀▄«/tileHigh» «» «/tileHigh» «muted/tileHigh»▄▀▀▀▀«/tileHigh» «»                                          «structure»│  «muted»el aviso de versión nueva cabe
+ 5│  «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «» «/tileLow»       «» «/tileLow» «muted/tileLow»█«/tileLow»     «» «/tileLow» «muted/tileLow»▄▀▀▀█«/tileLow» «» «/tileLow»  «muted/tileLow»▀▀▀▄«/tileLow» «»                                          «structure»│  «muted»en 80 columnas sin mover el menú
+ 6│  «/tileLow» «concrete/tileLow»▀«/tileLow»   «concrete/tileLow»▀«/tileLow» «» «/tileLow» «yellow/tileLow»▀▀▀▀▀«/tileLow» «» «/tileLow» «muted/tileLow»▀«/tileLow»     «» «/tileLow»  «muted/tileLow»▀▀▀▀«/tileLow» «» «/tileLow» «muted/tileLow»▀▀▀▀«/tileLow»  «»                                          «structure»│
+── 13 {"wait":80}
+ 3│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»   «muted/tileHigh»▀«/tileHigh»   «» «/tileHigh»       «»                                          «structure»│
+ 4│  «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «» «/tileHigh»       «» «/tileHigh» «muted/tileHigh»█▄▀▀▄«/tileHigh» «» «/tileHigh»  «muted/tileHigh»▀█«/tileHigh»   «» «/tileHigh» «muted/tileHigh»█▄▀▀▄«/tileHigh» «»                                          «structure»│  «muted»el aviso de versión nueva cabe
+ 5│  «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «» «/tileLow»       «» «/tileLow» «muted/tileLow»█«/tileLow»     «» «/tileLow»   «muted/tileLow»█«/tileLow»   «» «/tileLow» «muted/tileLow»█«/tileLow»     «»                                          «structure»│  «muted»en 80 columnas sin mover el menú
+ 6│  «/tileLow» «concrete/tileLow»▀«/tileLow»   «concrete/tileLow»▀«/tileLow» «» «/tileLow» «yellow/tileLow»▀▀▀▀▀«/tileLow» «» «/tileLow» «muted/tileLow»▀«/tileLow»     «» «/tileLow»  «muted/tileLow»▀▀▀«/tileLow»  «» «/tileLow» «muted/tileLow»▀«/tileLow»     «»                                          «structure»│
+── 14 {"wait":80}
+ 3│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «»                                          «structure»│
+ 4│  «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «» «/tileHigh»       «» «/tileHigh» «muted/tileHigh»▄▀▀▀▀«/tileHigh» «» «/tileHigh» «muted/tileHigh»▄▀▀▀▄«/tileHigh» «» «/tileHigh» «muted/tileHigh»█▄▀▀▄«/tileHigh» «»                                          «structure»│  «muted»el aviso de versión nueva cabe
+ 5│  «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «» «/tileLow»       «» «/tileLow»  «muted/tileLow»▀▀▀▄«/tileLow» «» «/tileLow» «muted/tileLow»█«/tileLow»   «muted/tileLow»█«/tileLow» «» «/tileLow» «muted/tileLow»█«/tileLow»     «»                                          «structure»│  «muted»en 80 columnas sin mover el menú
+ 6│  «/tileLow» «concrete/tileLow»▀«/tileLow»   «concrete/tileLow»▀«/tileLow» «» «/tileLow» «yellow/tileLow»▀▀▀▀▀«/tileLow» «» «/tileLow» «muted/tileLow»▀▀▀▀«/tileLow»  «» «/tileLow»  «muted/tileLow»▀▀▀«/tileLow»  «» «/tileLow» «muted/tileLow»▀«/tileLow»     «»                                          «structure»│
+── 15 {"wait":80}
+ 3│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»  «muted/tileHigh»█«/tileHigh»    «» «/tileHigh»       «»                                          «structure»│
+ 4│  «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «» «/tileHigh»       «» «/tileHigh» «muted/tileHigh»█«/tileHigh»   «muted/tileHigh»█«/tileHigh» «» «/tileHigh» «muted/tileHigh»▀█▀▀«/tileHigh»  «» «/tileHigh» «muted/tileHigh»█«/tileHigh»   «muted/tileHigh»█«/tileHigh» «»                                          «structure»│  «muted»el aviso de versión nueva cabe
+ 5│  «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «» «/tileLow»       «» «/tileLow» «muted/tileLow»█«/tileLow»   «muted/tileLow»█«/tileLow» «» «/tileLow»  «muted/tileLow»█«/tileLow»    «» «/tileLow» «muted/tileLow»█«/tileLow»   «muted/tileLow»█«/tileLow» «»                                          «structure»│  «muted»en 80 columnas sin mover el menú
+ 6│  «/tileLow» «concrete/tileLow»▀«/tileLow»   «concrete/tileLow»▀«/tileLow» «» «/tileLow» «yellow/tileLow»▀▀▀▀▀«/tileLow» «» «/tileLow»  «muted/tileLow»▀▀▀▀«/tileLow» «» «/tileLow»   «muted/tileLow»▀▀«/tileLow»  «» «/tileLow»  «muted/tileLow»▀▀▀▀«/tileLow» «»                                          «structure»│
+── 16 {"wait":80}
+ 3│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «»                                          «structure»│
+ 4│  «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «» «/tileHigh»       «» «/tileHigh» «concrete/tileHigh»▄▀▀▀▄«/tileHigh» «» «/tileHigh» «muted/tileHigh»▄▀▀▀▄«/tileHigh» «» «/tileHigh» «muted/tileHigh»▄▀▀▀▄«/tileHigh» «»                                          «structure»│  «muted»el aviso de versión nueva cabe
+ 5│  «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «» «/tileLow»       «» «/tileLow» «concrete/tileLow»█▀▀▀▀«/tileLow» «» «/tileLow» «muted/tileLow»█▀▀▀▀«/tileLow» «» «/tileLow» «muted/tileLow»█«/tileLow»   «muted/tileLow»█«/tileLow» «»                                          «structure»│  «muted»en 80 columnas sin mover el menú
+ 6│  «/tileLow» «concrete/tileLow»▀«/tileLow»   «concrete/tileLow»▀«/tileLow» «» «/tileLow» «yellow/tileLow»▀▀▀▀▀«/tileLow» «» «/tileLow»  «concrete/tileLow»▀▀▀«/tileLow»  «» «/tileLow»  «muted/tileLow»▀▀▀«/tileLow»  «» «/tileLow»  «muted/tileLow»▀▀▀«/tileLow»  «»                                          «structure»│
+── 17 {"wait":80}
+ 3│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»   «muted/tileHigh»▀«/tileHigh»   «» «/tileHigh»       «»                                          «structure»│
+ 4│  «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «» «/tileHigh»       «» «/tileHigh» «concrete/tileHigh»▄▀▀▀▄«/tileHigh» «» «/tileHigh»  «muted/tileHigh»▀█«/tileHigh»   «» «/tileHigh»       «»                                          «structure»│  «muted»el aviso de versión nueva cabe
+ 5│  «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «» «/tileLow»       «» «/tileLow» «concrete/tileLow»█▀▀▀▀«/tileLow» «» «/tileLow»   «muted/tileLow»█«/tileLow»   «» «/tileLow»       «»                                          «structure»│  «muted»en 80 columnas sin mover el menú
+ 6│  «/tileLow» «concrete/tileLow»▀«/tileLow»   «concrete/tileLow»▀«/tileLow» «» «/tileLow» «yellow/tileLow»▀▀▀▀▀«/tileLow» «» «/tileLow»  «concrete/tileLow»▀▀▀«/tileLow»  «» «/tileLow»  «muted/tileLow»▀▀▀«/tileLow»  «» «/tileLow» «muted/tileLow»▀▀▀▀▀«/tileLow» «»                                          «structure»│
+── 18 {"wait":80}
+ 3│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «»                                          «structure»│
+ 4│  «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «» «/tileHigh»       «» «/tileHigh» «concrete/tileHigh»▄▀▀▀▄«/tileHigh» «» «/tileHigh»  «muted/tileHigh»▀▀▀▄«/tileHigh» «» «/tileHigh»       «»                                          «structure»│  «muted»el aviso de versión nueva cabe
+ 5│  «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «» «/tileLow»       «» «/tileLow» «concrete/tileLow»█▀▀▀▀«/tileLow» «» «/tileLow» «muted/tileLow»▄▀▀▀█«/tileLow» «» «/tileLow»       «»                                          «structure»│  «muted»en 80 columnas sin mover el menú
+ 6│  «/tileLow» «concrete/tileLow»▀«/tileLow»   «concrete/tileLow»▀«/tileLow» «» «/tileLow» «yellow/tileLow»▀▀▀▀▀«/tileLow» «» «/tileLow»  «concrete/tileLow»▀▀▀«/tileLow»  «» «/tileLow»  «muted/tileLow»▀▀▀▀«/tileLow» «» «/tileLow» «muted/tileLow»▀▀▀▀▀«/tileLow» «»                                          «structure»│
+── 19 {"wait":80}
+ 3│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»  «muted/tileHigh»█«/tileHigh»    «» «/tileHigh»   «muted/tileHigh»▀«/tileHigh»   «»                                          «structure»│
+ 4│  «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «» «/tileHigh»       «» «/tileHigh» «concrete/tileHigh»▄▀▀▀▄«/tileHigh» «» «/tileHigh» «muted/tileHigh»▀█▀▀«/tileHigh»  «» «/tileHigh»  «muted/tileHigh»▀█«/tileHigh»   «»                                          «structure»│  «muted»el aviso de versión nueva cabe
+ 5│  «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «» «/tileLow»       «» «/tileLow» «concrete/tileLow»█▀▀▀▀«/tileLow» «» «/tileLow»  «muted/tileLow»█«/tileLow»    «» «/tileLow»   «muted/tileLow»█«/tileLow»   «»                                          «structure»│  «muted»en 80 columnas sin mover el menú
+ 6│  «/tileLow» «concrete/tileLow»▀«/tileLow»   «concrete/tileLow»▀«/tileLow» «» «/tileLow» «yellow/tileLow»▀▀▀▀▀«/tileLow» «» «/tileLow»  «concrete/tileLow»▀▀▀«/tileLow»  «» «/tileLow»   «muted/tileLow»▀▀«/tileLow»  «» «/tileLow»  «muted/tileLow»▀▀▀«/tileLow»  «»                                          «structure»│
+── 20 {"wait":80}
+ 3│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»   «concrete/tileHigh»▀«/tileHigh»   «» «/tileHigh»       «»                                          «structure»│
+ 4│  «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «» «/tileHigh»       «» «/tileHigh» «concrete/tileHigh»▄▀▀▀▄«/tileHigh» «» «/tileHigh»  «concrete/tileHigh»▀█«/tileHigh»   «» «/tileHigh» «muted/tileHigh»█▄▀▀▄«/tileHigh» «»                                          «structure»│  «muted»el aviso de versión nueva cabe
+ 5│  «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «» «/tileLow»       «» «/tileLow» «concrete/tileLow»█▀▀▀▀«/tileLow» «» «/tileLow»   «concrete/tileLow»█«/tileLow»   «» «/tileLow» «muted/tileLow»█«/tileLow»     «»                                          «structure»│  «muted»en 80 columnas sin mover el menú
+ 6│  «/tileLow» «concrete/tileLow»▀«/tileLow»   «concrete/tileLow»▀«/tileLow» «» «/tileLow» «yellow/tileLow»▀▀▀▀▀«/tileLow» «» «/tileLow»  «concrete/tileLow»▀▀▀«/tileLow»  «» «/tileLow»  «concrete/tileLow»▀▀▀«/tileLow»  «» «/tileLow» «muted/tileLow»▀«/tileLow»     «»                                          «structure»│
+── 21 {"wait":80}
+ 4│  «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «» «/tileHigh»       «» «/tileHigh» «concrete/tileHigh»▄▀▀▀▄«/tileHigh» «» «/tileHigh»  «concrete/tileHigh»▀█«/tileHigh»   «» «/tileHigh» «muted/tileHigh»▄▀▀▀▀«/tileHigh» «»                                          «structure»│  «muted»el aviso de versión nueva cabe
+ 5│  «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «» «/tileLow»       «» «/tileLow» «concrete/tileLow»█▀▀▀▀«/tileLow» «» «/tileLow»   «concrete/tileLow»█«/tileLow»   «» «/tileLow»  «muted/tileLow»▀▀▀▄«/tileLow» «»                                          «structure»│  «muted»en 80 columnas sin mover el menú
+ 6│  «/tileLow» «concrete/tileLow»▀«/tileLow»   «concrete/tileLow»▀«/tileLow» «» «/tileLow» «yellow/tileLow»▀▀▀▀▀«/tileLow» «» «/tileLow»  «concrete/tileLow»▀▀▀«/tileLow»  «» «/tileLow»  «concrete/tileLow»▀▀▀«/tileLow»  «» «/tileLow» «muted/tileLow»▀▀▀▀«/tileLow»  «»                                          «structure»│
+── 22 {"wait":80}
+ 4│  «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «» «/tileHigh»       «» «/tileHigh» «concrete/tileHigh»▄▀▀▀▄«/tileHigh» «» «/tileHigh»  «concrete/tileHigh»▀█«/tileHigh»   «» «/tileHigh»       «»                                          «structure»│  «muted»el aviso de versión nueva cabe
+ 5│  «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «» «/tileLow»       «» «/tileLow» «concrete/tileLow»█▀▀▀▀«/tileLow» «» «/tileLow»   «concrete/tileLow»█«/tileLow»   «» «/tileLow»       «»                                          «structure»│  «muted»en 80 columnas sin mover el menú
+ 6│  «/tileLow» «concrete/tileLow»▀«/tileLow»   «concrete/tileLow»▀«/tileLow» «» «/tileLow» «yellow/tileLow»▀▀▀▀▀«/tileLow» «» «/tileLow»  «concrete/tileLow»▀▀▀«/tileLow»  «» «/tileLow»  «concrete/tileLow»▀▀▀«/tileLow»  «» «/tileLow» «muted/tileLow»▀▀▀▀▀«/tileLow» «»                                          «structure»│
+── 23 {"wait":80}
+ 4│  «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «» «/tileHigh»       «» «/tileHigh» «concrete/tileHigh»▄▀▀▀▄«/tileHigh» «» «/tileHigh»  «concrete/tileHigh»▀█«/tileHigh»   «» «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «»                                          «structure»│  «muted»el aviso de versión nueva cabe
+ 5│  «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «» «/tileLow»       «» «/tileLow» «concrete/tileLow»█▀▀▀▀«/tileLow» «» «/tileLow»   «concrete/tileLow»█«/tileLow»   «» «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «»                                          «structure»│  «muted»en 80 columnas sin mover el menú
+ 6│  «/tileLow» «concrete/tileLow»▀«/tileLow»   «concrete/tileLow»▀«/tileLow» «» «/tileLow» «yellow/tileLow»▀▀▀▀▀«/tileLow» «» «/tileLow»  «concrete/tileLow»▀▀▀«/tileLow»  «» «/tileLow»  «concrete/tileLow»▀▀▀«/tileLow»  «» «/tileLow» «concrete/tileLow»▀«/tileLow»   «concrete/tileLow»▀«/tileLow» «»                                          «structure»│
+── 24 {"wait":80}
+── 25 {"wait":80}
+── 26 {"wait":80}
+── 27 {"wait":80}
+── 28 {"wait":80}
+── 29 {"wait":80}
+── 30 {"wait":80}
+── 31 {"wait":80}

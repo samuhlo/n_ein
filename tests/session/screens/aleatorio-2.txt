@@ -1,0 +1,256 @@
+── 1 {"resize":[170,34]}
+34 filas
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                                                                                      «faint»proyecto · preview
+ 1│
+ 2│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «»                                                                                  «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 3│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»   «concrete/tileHigh»▀«/tileHigh»   «» «/tileHigh»       «»                                                                                  «structure»│
+ 4│  «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «» «/tileHigh»       «» «/tileHigh» «concrete/tileHigh»▄▀▀▀▄«/tileHigh» «» «/tileHigh»  «concrete/tileHigh»▀█«/tileHigh»   «» «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «»                                                                                  «structure»│  «faint»sin documento de trabajo
+ 5│  «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «» «/tileLow»       «» «/tileLow» «concrete/tileLow»█▀▀▀▀«/tileLow» «» «/tileLow»   «concrete/tileLow»█«/tileLow»   «» «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «»                                                                                  «structure»│
+ 6│  «/tileLow» «concrete/tileLow»▀«/tileLow»   «concrete/tileLow»▀«/tileLow» «» «/tileLow» «yellow/tileLow»▀▀▀▀▀«/tileLow» «» «/tileLow»  «concrete/tileLow»▀▀▀«/tileLow»  «» «/tileLow»  «concrete/tileLow»▀▀▀«/tileLow»  «» «/tileLow» «concrete/tileLow»▀«/tileLow»   «concrete/tileLow»▀«/tileLow» «»                                                                                  «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
+ 7│  «/tileLow»       «» «/tileLow»       «» «/tileLow»       «» «/tileLow»       «» «/tileLow»       «»                                                                                  «structure»│
+ 8│                                                                                                                           «structure»│  «faint»sin cambios
+ 9│  «muted»/        «faint»comandos, skills y plantillas                                                                                   «structure»│
+10│  «muted»@        «faint»un fichero del proyecto                                                                                         «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
+11│  «muted»ctrl+t   «faint»ver u ocultar el razonamiento                                                                                   «structure»│
+12│  «muted»ctrl+o   «faint»desplegar la salida de las herramientas                                                                         «structure»│  «faint»modelo    «muted»auto · medium
+13│                                                                                                                           «structure»│  «faint»rama
+14│                                                                                                                           «structure»│
+15│                                                                                                                           «structure»│  «faint»contexto     «muted»–
+16│                                                                                                                           «structure»│
+17│                                                                                                                           «structure»│
+18│                                                                                                                           «structure»│
+19│                                                                                                                           «structure»│
+20│                                                                                                                           «structure»│
+21│                                                                                                                           «structure»│
+22│                                                                                                                           «structure»│
+23│                                                                                                                           «structure»│
+24│                                                                                                                           «structure»│
+25│                                                                                                                           «structure»│
+26│                                                                                                                           «structure»│
+27│                                                                                                                           «structure»│
+28│                                                                                                                           «structure»│
+29│  «structure»──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────   │
+30│  «yellow»▸ «faint»cuéntame qué necesitas                                                                                                 «structure»│
+31│                                                                                                                           «structure»│
+32│  «faint»enter envía · ? ayuda · ctrl+c salir
+33│
+título n_ein · proyecto
+cursor [4,30]
+── 2 {"event":{"type":"text","block":0,"text":"```ts\nconst a = 1; // x\n"}}
+ 2│  «structure»┌─ «faint»ts                                                                                                                    «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 3│  «structure»│ «yellow»const «concrete»a «syntaxPunct»= «yellowDim»1«syntaxPunct»; «syntaxComment»// x                                                                                                      «structure»│
+ 4│  «structure»│                                                                                                                        │  «faint»sin documento de trabajo
+ 5│                                                                                                                           «structure»│
+ 6│                                                                                                                           «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
+ 7│                                                                                                                           «structure»│
+ 9│                                                                                                                           «structure»│
+10│                                                                                                                           «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
+11│                                                                                                                           «structure»│
+12│                                                                                                                           «structure»│  «faint»modelo    «muted»auto · medium
+30│  «yellow»▸                                                                                                                        «structure»│
+32│  «faint»enter envía · tab bloques · ? ayuda · ctrl+c salir
+── 3 {"text":"@ui"}
+26│  «structure»──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────   │
+27│  «yellow»▸ «concrete»@ui                                                                                                                    «structure»│
+28│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»go/cmd/n-ein/ui.go«/focusBand»                                                                                                  «»   «structure»│
+29│    «muted»go/cmd/n-ein/ui_test.go                                                                                                «structure»│
+30│    «muted»docs/guia.md                                                                                                           «structure»│
+32│  «faint»↑↓ elegir · tab o enter completa · esc cierra
+cursor [7,27]
+── 4 {"key":"backspace"}
+27│  «yellow»▸ «concrete»@u                                                                                                                     «structure»│
+cursor [6,27]
+── 5 {"event":{"type":"text","block":0,"text":"```\n"}}
+ 4│                                                                                                                           «structure»│  «faint»sin documento de trabajo
+── 6 {"text":"/"}
+26│                                                                                                                           «structure»│
+27│                                                                                                                           «structure»│
+28│                                                                                                                           «structure»│
+29│  «structure»──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────   │
+30│  «yellow»▸ «concrete»@u/                                                                                                                    «structure»│
+32│  «faint»enter envía · tab bloques · ? ayuda · ctrl+c salir
+cursor [7,30]
+── 7 {"event":{"type":"text","block":0,"text":"texto suelto que sigue y sigue hasta que no cabe "}}
+ 4│  «concrete»texto suelto que sigue y sigue hasta que no cabe                                                                         «structure»│  «faint»sin documento de trabajo
+── 8 {"event":{"type":"settled","aborted":false}}
+── 9 {"event":{"type":"text","block":0,"text":"```ts\nconst a = 1; // x\n"}}
+ 4│  «concrete»texto suelto que sigue y sigue hasta que no cabe ```ts const a = 1; // x                                                 «structure»│  «faint»sin documento de trabajo
+── 10 {"mouse":"press","at":[57,27]}
+── 11 {"mouse":"drag","at":[57,12]}
+── 12 {"mouse":"release","at":[57,27]}
+── 13 {"survey":{"doc":true,"objective":"el aviso de versión nueva cabe en 80 columnas sin mover el menú","tasks":[{"state":"done","text":"T1 · tarea número 1 con un título que pide más de una línea en el carril — detalle"},{"state":"done","text":"T2 · tarea número 2 con un título que pide más de una línea en el carril — detalle"},{"state":"done","text":"T3 · tarea número 3 con un título que pide más de una línea en el carril — detalle"},{"state":"done","text":"T4 · tarea número 4 con un título que pide más de una línea en el carril — detalle"},{"state":"done","text":"T5 · tarea número 5 con un título que pide más de una línea en el carril — detalle"},{"state":"done","text":"T6 · tarea número 6 con un título que pide más de una línea en el carril — detalle"},{"state":"done","text":"T7 · tarea número 7 con un título que pide más de una línea en el carril — detalle"},{"state":"done","text":"T8 · tarea número 8 con un título que pide más de una línea en el carril — detalle"},{"state":"done","text":"T9 · tarea número 9 con un título que pide más de una línea en el carril — detalle"},{"state":"open","text":"T10 · tarea número 10 con un título que pide más de una línea en el carril — detalle"},{"state":"open","text":"T11 · tarea número 11 con un título que pide más de una línea en el carril — detalle"},{"state":"open","text":"T12 · tarea número 12 con un título que pide más de una línea en el carril — detalle"},{"state":"open","text":"T13 · tarea número 13 con un título que pide más de una línea en el carril — detalle"},{"state":"open","text":"T14 · tarea número 14 con un título que pide más de una línea en el carril — detalle"},{"state":"open","text":"T15 · tarea número 15 con un título que pide más de una línea en el carril — detalle"},{"state":"open","text":"T16 · tarea número 16 con un título que pide más de una línea en el carril — detalle"},{"state":"open","text":"T17 · tarea número 17 con un título que pide más de una línea en el carril — detalle"},{"state":"open","text":"T18 · tarea número 18 con un título que pide más de una línea en el carril — detalle"},{"state":"open","text":"T19 · tarea número 19 con un título que pide más de una línea en el carril — detalle"},{"state":"open","text":"T20 · tarea número 20 con un título que pide más de una línea en el carril — detalle"},{"state":"open","text":"T21 · tarea número 21 con un título que pide más de una línea en el carril — detalle"},{"state":"open","text":"T22 · tarea número 22 con un título que pide más de una línea en el carril — detalle"},{"state":"open","text":"T23 · tarea número 23 con un título que pide más de una línea en el carril — detalle"},{"state":"open","text":"T24 · tarea número 24 con un título que pide más de una línea en el carril — detalle"}],"changes":[{"path":"src/modulo-0/fichero.ts","added":0,"removed":0},{"path":"src/modulo-1/fichero.ts","added":3,"removed":1},{"path":"src/modulo-2/fichero.ts","added":6,"removed":2},{"path":"src/modulo-3/fichero.ts","added":9,"removed":3},{"path":"src/modulo-4/fichero.ts","added":12,"removed":4},{"path":"src/modulo-5/fichero.ts","added":15,"removed":5},{"path":"src/modulo-6/fichero.ts","added":18,"removed":6},{"path":"src/modulo-7/fichero.ts","added":21,"removed":7},{"path":"src/modulo-8/fichero.ts","added":24,"removed":8},{"path":"src/modulo-9/fichero.ts","added":27,"removed":9},{"path":"src/modulo-10/fichero.ts","added":30,"removed":10},{"path":"src/modulo-11/fichero.ts","added":33,"removed":11},{"path":"src/modulo-12/fichero.ts","added":36,"removed":12},{"path":"src/modulo-13/fichero.ts","added":39,"removed":13},{"path":"src/modulo-14/fichero.ts","added":42,"removed":14}],"branch":"feat/aviso-80col","stats":{"session":"s-1","model":"nein/auto","thinking":"medium","contextPercent":38.2,"output":0}}}
+ 4│  «concrete»texto suelto que sigue y sigue hasta que no cabe ```ts const a = 1; // x                                                 «structure»│  «muted»el aviso de versión nueva cabe en 80
+ 5│                                                                                                                           «structure»│  «muted»columnas sin mover el menú
+ 6│                                                                                                                           «structure»│
+ 7│                                                                                                                           «structure»│  ✓ T5 tarea número 5 con un título que pid…
+ 8│                                                                                                                           «structure»│  ✓ T6 tarea número 6 con un título que pid…
+ 9│                                                                                                                           «structure»│  ✓ T7 tarea número 7 con un título que pid…
+10│                                                                                                                           «structure»│  ✓ T8 tarea número 8 con un título que pid…
+11│                                                                                                                           «structure»│  ✓ T9 tarea número 9 con un título que pid…
+12│                                                                                                                           «structure»│  «yellow»▸ «concrete»T10 tarea número 10 con un título que p…
+13│                                                                                                                           «structure»│    «muted»T11 tarea número 11 con un título que p…
+14│                                                                                                                           «structure»│    «muted»T12 tarea número 12 con un título que p…
+15│                                                                                                                           «structure»│    «muted»T13 tarea número 13 con un título que p…
+16│                                                                                                                           «structure»│    «muted»T14 tarea número 14 con un título que p…
+17│                                                                                                                           «structure»│    «muted»T15 tarea número 15 con un título que p…
+18│                                                                                                                           «structure»│  «faint»… 13 más · alt+t
+20│                                                                                                                           «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
+22│                                                                                                                           «structure»│  «muted»src/modulo-0/fichero.ts
+23│                                                                                                                           «structure»│  «muted»src/modulo-1/fichero.ts            «added»+3   «removed»−1
+24│                                                                                                                           «structure»│  «faint»… 13 más
+26│                                                                                                                           «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
+28│                                                                                                                           «structure»│  «faint»modelo    «muted»auto · medium
+29│  «structure»──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────   │  «faint»rama      «muted»feat/aviso-80col
+31│                                                                                                                           «structure»│  «faint»contexto   «muted»38% ━━━━«structure»━━━━━━
+── 14 {"text":"@ui"}
+30│  «yellow»▸ «concrete»@u/@ui                                                                                                                 «structure»│
+cursor [10,30]
+── 15 {"event":{"type":"message","stop":"error","error":"","blocks":[]}}
+ 6│  «removed»× falló                                                                                                                  «structure»│
+── 16 {"event":{"type":"text","block":1,"text":"\n\n"}}
+── 17 {"event":{"type":"question","question":{"id":"p1","method":"select","title":"¿Sigo?","options":["una — con nota","dos"],"message":"un mensaje"}}}
+22│  «structure»──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────   │  «muted»src/modulo-0/fichero.ts
+24│  «yellow»// «structure»001  «concrete»DECISIÓN                                                                                                         «structure»│  «faint»… 13 más
+26│  «concrete»¿Sigo?                                                                                                                   «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
+27│  «concrete»un mensaje                                                                                                               «structure»│
+29│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»una«/focusBand»               «faint/focusBand»con«/focusBand» «faint/focusBand»nota«/focusBand»                                                                                          «»   «structure»│  «faint»rama      «muted»feat/aviso-80col
+30│    «muted»dos                                                                                                                    «structure»│
+32│  «faint»j/k mover · enter elegir · esc cancelar · tab plegar
+título ? n_ein · proyecto
+cursor null
+── 18 {"resize":[112,45]}
+45 filas
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                            «faint»proyecto · preview
+ 2│  «structure»┌─ «faint»ts                                                                    «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 3│  «structure»│ «yellow»const «concrete»a «syntaxPunct»= «yellowDim»1«syntaxPunct»; «syntaxComment»// x                                                      «structure»│
+ 4│  «concrete»texto suelto que sigue y sigue hasta que no cabe ```ts const a = 1; //   «structure»│  «muted»el aviso de versión nueva cabe
+ 5│  «concrete»x                                                                        «structure»│  «muted»en 80 columnas sin mover el menú
+ 6│                                                                           «structure»│
+ 7│  «removed»× falló                                                                  «structure»│  ✓ T1 tarea número 1 con un títu…
+ 8│                                                                           «structure»│  ✓ T2 tarea número 2 con un títu…
+ 9│                                                                           «structure»│  ✓ T3 tarea número 3 con un títu…
+10│                                                                           «structure»│  ✓ T4 tarea número 4 con un títu…
+11│                                                                           «structure»│  ✓ T5 tarea número 5 con un títu…
+12│                                                                           «structure»│  ✓ T6 tarea número 6 con un títu…
+13│                                                                           «structure»│  ✓ T7 tarea número 7 con un títu…
+14│                                                                           «structure»│  ✓ T8 tarea número 8 con un títu…
+15│                                                                           «structure»│  ✓ T9 tarea número 9 con un títu…
+16│                                                                           «structure»│  «yellow»▸ «concrete»T10 tarea número 10 con un tí…
+17│                                                                           «structure»│    «muted»T11 tarea número 11 con un tí…
+18│                                                                           «structure»│    «muted»T12 tarea número 12 con un tí…
+19│                                                                           «structure»│    «muted»T13 tarea número 13 con un tí…
+20│                                                                           «structure»│    «muted»T14 tarea número 14 con un tí…
+21│                                                                           «structure»│    «muted»T15 tarea número 15 con un tí…
+22│                                                                           «structure»│    «muted»T16 tarea número 16 con un tí…
+23│                                                                           «structure»│    «muted»T17 tarea número 17 con un tí…
+24│                                                                           «structure»│    «muted»T18 tarea número 18 con un tí…
+25│                                                                           «structure»│    «muted»T19 tarea número 19 con un tí…
+26│                                                                           «structure»│    «muted»T20 tarea número 20 con un tí…
+27│                                                                           «structure»│    «muted»T21 tarea número 21 con un tí…
+28│                                                                           «structure»│    «muted»T22 tarea número 22 con un tí…
+29│                                                                           «structure»│  «faint»… 2 más · alt+t
+30│                                                                           «structure»│
+31│                                                                           «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
+32│                                                                           «structure»│
+33│  «structure»──────────────────────────────────────────────────────────────────────   │  «muted»src/modulo-0/fichero.ts
+34│                                                                           «structure»│  «muted»src/modulo-1/fichero.ts  «added»+3   «removed»−1
+35│  «yellow»// «structure»001  «concrete»DECISIÓN                                                         «structure»│  «faint»… 13 más
+36│                                                                           «structure»│
+37│  «concrete»¿Sigo?                                                                   «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
+38│  «concrete»un mensaje                                                               «structure»│
+39│                                                                           «structure»│  «faint»modelo    «muted»auto · medium
+40│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»una«/focusBand»               «faint/focusBand»con«/focusBand» «faint/focusBand»nota«/focusBand»                                          «»   «structure»│  «faint»rama      «muted»feat/aviso-80col
+41│    «muted»dos                                                                    «structure»│
+42│                                                                           «structure»│  «faint»contexto   «muted»38% ━━━━«structure»━━━━━━
+43│  «faint»j/k mover · enter elegir · esc cancelar · tab plegar
+44│
+── 19 {"wait":160}
+── 20 {"key":"ctrl+n"}
+── 21 {"text":"corta el aviso en dos"}
+── 22 {"text":"s"}
+── 23 {"text":"@ui"}
+── 24 {"wait":700}
+── 25 {"mouse":"press","at":[6,19]}
+── 26 {"mouse":"drag","at":[38,10]}
+── 27 {"mouse":"release","at":[6,19]}
+── 28 {"wait":80}
+── 29 {"wheel":-1,"at":[100,8]}
+── 30 {"event":{"type":"thinking","block":1,"text":"// 003 Título\n"}}
+ 9│  «faint+»// 003 Título                                                            «structure»│  ✓ T3 tarea número 3 con un títu…
+── 31 {"key":"end"}
+── 32 {"key":"j"}
+40│    «muted»una               «faint»con nota                                             «structure»│  «faint»rama      «muted»feat/aviso-80col
+41│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»dos«/focusBand»                                                                 «»   «structure»│
+── 33 {"mouse":"press","at":[53,29]}
+── 34 {"mouse":"drag","at":[108,17]}
+── 35 {"mouse":"release","at":[53,29]}
+── 36 {"event":{"type":"message","stop":"stop","error":"","blocks":[]}}
+── 37 {"event":{"type":"text","block":2,"text":"texto suelto que sigue y sigue hasta que no cabe "}}
+11│  «concrete»texto suelto que sigue y sigue hasta que no cabe                         «structure»│  ✓ T5 tarea número 5 con un títu…
+── 38 {"event":{"type":"settled","aborted":false}}
+── 39 {"key":"ctrl+n"}
+── 40 {"text":"/mod"}
+── 41 {"event":{"type":"toolStart","id":"t1","name":"write","args":{"path":"src/ñandú/índice.ts","command":"bun test","pattern":"x"}}}
+13│  «yellow»▸ «muted»escribe   «concrete»src/ñandú/índice.ts                                          «structure»│  ✓ T7 tarea número 7 con un títu…
+── 42 {"event":{"type":"text","block":2,"text":"日本語 "}}
+11│  «concrete»texto suelto que sigue y sigue hasta que no cabe 日本語                  «structure»│  ✓ T5 tarea número 5 con un títu…
+── 43 {"key":"down"}
+── 44 {"event":{"type":"toolStart","id":"t2","name":"edit","args":{"path":"README.md","command":"bun test","pattern":"x"}}}
+14│  «yellow»▸ «muted»edita     «concrete»README.md                                                    «structure»│  ✓ T8 tarea número 8 con un títu…
+── 45 {"key":"c"}
+── 46 {"key":"home"}
+── 47 {"mouse":"press","at":[77,18]}
+── 48 {"mouse":"release","at":[77,18]}
+── 49 {"event":{"type":"toolStart","id":"t3","name":"write","args":{"path":"go/cmd/n-ein/ui_test.go","command":"bun test","pattern":"x"}}}
+15│  «yellow»▸ «muted»escribe   «concrete»go/cmd/n-ein/ui_test.go                                      «structure»│  ✓ T9 tarea número 9 con un títu…
+── 50 {"resize":[60,9]}
+9 filas
+ 0│
+ 1│  terminal demasiado pequeña
+ 2│  40×10
+ 3│
+ 4│
+ 5│
+ 6│
+ 7│
+ 8│
+── 51 {"event":{"type":"settled","aborted":false}}
+── 52 {"key":"end"}
+── 53 {"wheel":-1,"at":[150,8]}
+── 54 {"key":"ctrl+f"}
+── 55 {"event":{"type":"toolStart","id":"t4","name":"bash","args":{"path":"go/cmd/n-ein/ui_test.go","command":"bun test","pattern":"x"}}}
+── 56 {"text":"/movimiento"}
+── 57 {"text":" "}
+── 58 {"key":"g"}
+── 59 {"event":{"type":"toolStart","id":"t5","name":"edit","args":{"path":"docs/guia.md","command":"bun test","pattern":"x"}}}
+── 60 {"event":{"type":"settled","aborted":false}}
+── 61 {"text":"s"}
+── 62 {"key":"ctrl+u"}
+── 63 {"key":"up"}
+── 64 {"key":"]"}
+── 65 {"wait":160}
+── 66 {"event":{"type":"settled","aborted":true}}
+── 67 {"text":" "}
+── 68 {"event":{"type":"settled","aborted":false}}
+── 69 {"key":"alt+k"}
+── 70 {"event":{"type":"text","block":2,"text":"```ts\nconst a = 1; // x\n"}}
+── 71 {"event":{"type":"text","block":2,"text":"- elemento\n"}}
+── 72 {"key":"?"}
+── 73 {"event":{"type":"text","block":2,"text":"| a | b |\n|---|---|\n| 1 | dos y más |\n"}}
+── 74 {"text":"n"}
+── 75 {"key":"left"}
+── 76 {"event":{"type":"text","block":2,"text":"| a | b |\n|---|---|\n| 1 | dos y más |\n"}}
+── 77 {"event":{"type":"toolEnd","id":"t1","name":"bash","output":"una\ndos","failed":false,"ran":true}}
+── 78 {"key":"ctrl+o"}
+── 79 {"event":{"type":"toolEnd","id":"t2","name":"bash","output":"línea 1\nlínea 2\nlínea 3\nlínea 4\nlínea 5\nlínea 6\nlínea 7\nlínea 8\nlínea 9\nlínea 10\nlínea 11\nlínea 12\nlínea 13\nlínea 14\nlínea 15\nlínea 16\nlínea 17\nlínea 18\nlínea 19\nlínea 20\nlínea 21\nlínea 22\nlínea 23\nlínea 24\nlínea 25\nlínea 26\nlínea 27\nlínea 28\nlínea 29\nlínea 30\nlínea 31\nlínea 32\nlínea 33\nlínea 34\nlínea 35\nlínea 36\nlínea 37\nlínea 38\nlínea 39\nlínea 40\nlínea 41\nlínea 42\nlínea 43\nlínea 44\nlínea 45\nlínea 46\nlínea 47\nlínea 48\nlínea 49\nlínea 50","failed":false,"ran":true}}
+── 80 {"event":{"type":"settled","aborted":false}}
+── 81 {"event":{"type":"text","block":2,"text":"日本語 "}}
+── 82 {"event":{"type":"text","block":2,"text":"- elemento\n"}}
+── 83 {"key":"shift+up"}
+── 84 {"event":{"type":"toolEnd","id":"t3","name":"bash","output":"","failed":false,"ran":true}}
+── 85 {"key":"ctrl+f"}
+── 86 {"key":"h"}
+── 87 {"event":{"type":"text","block":2,"text":"> cita\n"}}
+── 88 {"event":{"type":"toolEnd","id":"t4","name":"bash","output":"una\ndos","failed":false,"ran":true}}
+── 89 {"key":"alt+down"}
+── 90 {"event":{"type":"toolEnd","id":"t5","name":"bash","output":"","failed":true,"ran":true}}

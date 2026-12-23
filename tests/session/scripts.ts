@@ -12,7 +12,9 @@ export type SurveyData = {
 export type Step =
   | { resize: [number, number] } | { key: string; differs?: true } | { text: string } | { paste: string; differs?: true } | { wait: number } | { event: EngineEvent }
   | { survey: SurveyData } | { mouse: "press" | "drag" | "release"; at: [number, number] } | { wheel: number; at: [number, number] }
-  | { focus: boolean } | { queue: string[] };
+  | { focus: boolean } | { queue: string[] }
+  /** Pi rechaza lo que se le pida con ese motivo; una extensión impide cambiar de sesión; otro proceso escribe models.json. */
+  | { reject: string } | { keep: boolean } | { stored: string };
 export type Script = {
   name: string; lang: "es" | "en"; motion: "full" | "calm" | "off"; color: boolean; resumed: boolean;
   /** Con catálogo y ajustes de modelos; `settings` es lo guardado antes de empezar. */
@@ -73,6 +75,9 @@ const base: Omit<Script, "name" | "steps"> = {
   lang: "es", motion: "calm", color: true, resumed: false, models: false, settings: "", reopen: false,
   survey: SURVEY, history: [], commands: COMMANDS, files: FILES, patch: PATCH, sessions: [],
 };
+
+/** Una sesión sin nada en marcha, para medir qué se mueve. */
+export const STILL: Script = { ...base, name: "quieta", steps: [] };
 
 const ANSWER = `## // 001 Qué cambia
 
@@ -211,11 +216,19 @@ const CURATED: Script[] = [
       { event: { type: "exited", error: `exit status 1 · ${lines(14)}` } }, ...SIZES, ...keys("r"), { text: "x" }, { event: { type: "exited", error: "corta" } }, ...keys("q")],
   },
   {
+    ...base, name: "rechazos", models: true, settings: "", reopen: true, sessions: [{ id: "s-1", path: "/s/1", last: "la abierta", when: 1_797_000_000_000 }, { id: "s-2", path: "/s/2", last: "otra", when: 1_796_900_000_000 }],
+    steps: [{ resize: [104, 30] }, { reject: "No model selected" }, { text: "hola" }, ...keys("enter"), { text: "/sesiones" }, ...keys("enter", "down", "enter"), { text: "/modelos" }, ...keys("enter", "enter"), { text: "luna" }, ...keys("enter", "s", "esc"),
+      { reject: "" }, { text: "sigue" }, ...keys("enter"), { event: { type: "user", text: "sigue" } }, { reject: "cola cerrada" }, { text: "y esto" }, ...keys("enter"), { reject: "" }, { text: "/sesiones" }, ...keys("enter"), { event: { type: "settled", aborted: false } },
+      { keep: true }, { text: "/nuevo" }, ...keys("enter"), { text: "/sesiones" }, ...keys("enter", "down", "enter"), { keep: false },
+      { text: "/modelos" }, ...keys("enter", "e", "down", "down", "down", "down", "e"), { stored: "{roto" }, ...keys("s", "esc", "esc"), { text: "/nein:models" }, ...keys("enter", "esc"),
+      { event: { type: "exited", error: "se cayó" } }, { reject: "exec: n-ein-dev: no such file" }, ...keys("r", "x")],
+  },
+  {
     ...base, name: "reanudada", resumed: true, motion: "full",
     history: [{ type: "user", text: "antes" }, ...TOOLS.flatMap((step) => ("event" in step ? [step.event] : [])), { type: "message", stop: "stop", blocks: [{ index: 0, thinking: false, text: ANSWER }] }],
     steps: [{ resize: [120, 34] }, { wait: 80 }, ...keys("home", "tab", "g", "enter", "enter", "h", "ctrl+t", "end", "esc")],
   },
-  ...(["", JSON.stringify({ schema: 1, agents: { ordinario: { model: "local/eco", thinking: "off" } }, claude: { effort: "high" }, profile: "eco", profiles: { eco: { ordinario: { model: "local/eco", thinking: "off" } }, "claude total": { principal: { model: "claude-bridge/claude-opus-5-5", thinking: "high" } } } }), "{roto"]).map((settings, index): Script => ({
+  ...(["", JSON.stringify({ schema: 1, agents: { ordinario: { model: "local/eco", thinking: "off" } }, claude: { effort: "high" }, profile: "eco", profiles: { eco: { ordinario: { model: "local/eco", thinking: "off" } }, "claude total": { principal: { model: "claude-bridge/claude-opus-5-5", thinking: "high" } } } }), "{roto", JSON.stringify({ schema: 1, agents: { riesgo: { model: "bad model", thinking: "high" } } })]).map((settings, index): Script => ({
     ...base, name: `modelos ${index}`, models: true, settings, survey: { ...SURVEY, stats: stats(-1) },
     steps: [{ resize: [120, 34] }, { event: { type: "route", model: "openai-codex/gpt-6-luna", thinking: "high", job: "mecanico" } }, { text: "/modelos" }, ...keys("enter"), ...SIZES, { resize: [64, 20] }, { resize: [52, 20] }, { resize: [120, 34] }, ...keys("e", "enter"), ...SIZES, { text: "opus" }, ...keys("enter", "e", "left"), ...keys("esc", "down", "e", "e", "down", "enter"),
       { text: "otro/modelo:x" }, ...SIZES, ...keys("enter", "down", "r", "p", "p", "p", "p", "g"), { text: "paquete" }, ...keys("enter", "ctrl+u"), { text: "día uno" }, ...SIZES, ...keys("enter", "down", "down", "down", "down", "e", "e"), ...keys("n"), { text: " bis" }, ...keys("enter", "p", "esc", "x", "s"), { text: "/modelos" }, ...keys("enter", "p", "s"), { text: "/modelos" }, ...keys("enter", "esc")],

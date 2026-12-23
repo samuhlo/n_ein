@@ -66,8 +66,7 @@ const SECTION = /^\/\/\s?\d{2,3}(?:\W|$)/;
 
 /**
  * Reconoce un título de sección escrito sin su marca de Markdown («// 001 Qué cambia») y lo
- * devuelve limpio: el modelo no siempre pone los «##», y a veces lo deja en negrita. Port de
- * sectionHeading en go/internal/tui; tests/fixtures/section-headings.json obliga a que coincidan.
+ * devuelve limpio: el modelo no siempre pone los «##», y a veces lo deja en negrita.
  */
 export function sectionHeading(raw: string): string | undefined {
   const indent = raw.length - raw.replace(/^ +/, "").length;

@@ -226,7 +226,7 @@ Claude conserva sus tareas en segundo plano y avisos nativos; la paleta expone `
 
 `nein tui` (o `t` en la portada) abre la interfaz de sesión de n_ein: la misma sesión de Pi, con sus modelos, herramientas y extensiones, pintada por n_ein. `nein tui --continue` sigue la última sesión del proyecto y `nein tui --session ID` abre una concreta; lo que hagas aquí se continúa desde la TUI de Pi y al revés. Necesita una terminal de al menos 40×10. Es una entrada más: `nein` sigue abriendo Pi y Claude.
 
-`nein tui --ts` abre esta misma interfaz escrita en TypeScript y con Pi dentro del proceso ([decisión](01-decisiones.md#de-go-a-typescript-por-fases-23-de-diciembre)); la sustituirá cuando haya hecho encargos reales. Admite también `--continue`, `--session ID` y `--demo`, y todo lo que cuenta esta sección vale en las dos. La nueva añade una cosa: el carril sigue al **worktree** donde trabaja el agente. Si edita un fichero de otro worktree del repositorio, o ejecuta allí (`cd`, `git -C`), el encargo, la rama, los cambios y el diff pasan a ser los de allí, y la fila `worktree` dice cuál es; leer un fichero de otro worktree no cuenta. En el árbol principal no se nombra ninguno.
+Está escrita en TypeScript y lleva Pi dentro del proceso ([decisión](01-decisiones.md#de-go-a-typescript-por-fases-23-de-diciembre)). El carril sigue al **worktree** donde trabaja el agente: si edita un fichero de otro worktree del repositorio, o ejecuta allí (`cd`, `git -C`), el encargo, la rama, los cambios y el diff pasan a ser los de allí, y la fila `worktree` dice cuál es; leer un fichero de otro worktree no cuenta. En el árbol principal no se nombra ninguno.
 
 | Tecla | Qué hace |
 |---|---|

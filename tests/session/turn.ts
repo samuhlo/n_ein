@@ -3,11 +3,11 @@
 // La interfaz con Pi dentro del proceso y un proveedor determinista: enviar,
 // encolar, interrumpir, contestar a la guarda, seguir a otro worktree, cambiar
 // de sesión, caerse, reabrir y salir sin dejar nada detrás. Cómo se pinta cada
-// cosa lo comprueba parity.ts.
+// cosa lo comprueba screens.ts.
 // =============================================================================
 import { strict as assert } from "node:assert";
 import { execFileSync, spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { connect } from "node:net";
 import { join } from "node:path";
 import { argv, bench, FakeTerminal, KEY, root, until } from "./screen.ts";
@@ -16,6 +16,11 @@ const { area, project, home } = bench("turn");
 process.chdir(project);
 process.env.HERDR_ENV = "1";
 process.env.HERDR_PANE_ID = "w1:p1";
+process.env.TMPDIR = area;
+process.env.N_EIN_TUI_COPY = "file";
+delete process.env.VISUAL;
+writeFileSync(join(area, "editor"), `#!/bin/sh\nprintf '%s\\n' "$@" > "${join(area, "abierto")}"\n`, { mode: 0o755 });
+process.env.EDITOR = `${join(area, "editor")} -u NONE`;
 const { openHost } = await import("../../session/src/host.ts");
 const { PiEngine } = await import("../../session/src/pi-engine.ts");
 const { App } = await import("../../session/src/app.ts");
@@ -124,6 +129,16 @@ for (const text of ["T1 mirar allí", "worktree  otro arbol", "feat/otra", "a.tx
 await idle("trabajo en el otro worktree");
 terminal.press(KEY.tab, KEY.tab);
 await seen("+ dos");
+// Se abre $EDITOR en la línea elegida, con la terminal cedida, y al cerrarlo la vista sigue ahí.
+terminal.press(KEY.down, KEY.enter);
+await until("el editor", () => existsSync(join(area, "abierto")) && terminal.running, screen);
+assert.deepEqual(readFileSync(join(area, "abierto"), "utf8").split("\n").slice(0, 3), ["-u", "NONE", "+1"]);
+assert.match(readFileSync(join(area, "abierto"), "utf8"), /otro arbol\/a\.txt\n$/);
+await seen("+ dos");
+terminal.press(KEY.esc, KEY.tab, "y");
+await seen("copiado en");
+assert.equal(readFileSync(join(area, "n-ein-copiado.txt"), "utf8"), "TUI_DONE tras la herramienta.\n", "sin portapapeles, lo copiado va a un fichero");
+assert.equal(statSync(join(area, "n-ein-copiado.txt")).mode & 0o777, 0o600);
 terminal.press(KEY.esc);
 send(`bash: cd "${project}" && ls`);
 await seen("sin documento de trabajo");
@@ -179,5 +194,5 @@ assert.match(terminal.written, /\x1b\[\?1049l$/);
 const saved = readdirSync(sessions, { recursive: true }).map(String).filter((name) => name.endsWith(".jsonl"));
 assert.equal(saved.length, 2, "una sesión por conversación");
 
-console.log("sesión TS: cola, guarda, worktree, revisor, sesiones, caída, reapertura y salida con Pi real");
+console.log("sesión: cola, guarda, worktree, revisor, sesiones, caída, reapertura y salida con Pi real");
 process.exit(0);

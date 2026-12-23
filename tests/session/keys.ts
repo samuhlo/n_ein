@@ -51,4 +51,4 @@ display.copy("día");
 assert.equal(terminal.written, `\x1b]52;c;${Buffer.from("día").toString("base64")}\x07`);
 await display.stop();
 assert.match(terminal.written, /\x1b\[\?1002l.*\x1b\]111\x07.*\x1b\[\?1049l$/s, "devuelve ratón, colores y pantalla");
-console.log("sesión TS: teclas, ratón, foco, pegado y escritura en la terminal");
+console.log("sesión: teclas, ratón, foco, pegado y escritura en la terminal");

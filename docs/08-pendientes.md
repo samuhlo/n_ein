@@ -21,7 +21,7 @@ Intent y ejecución por conversación, nuevo encargo, memoria selectiva, recuper
 - Licencia propia del proyecto: pendiente de decisión antes de ampliar su distribución.
 - Modelo local: descartado por Samu el 5 de octubre.
 - `nein tui` como entrada por defecto: sigue siendo adicional hasta haberla usado en encargos reales ([decisión](01-decisiones.md#interfaz-de-sesión-propia-en-go-con-pi-como-motor-11-de-diciembre)).
-- Revisor, launcher e instalador en TypeScript: fases posteriores a la interfaz de sesión, cada una con su encargo ([decisión](01-decisiones.md#de-go-a-typescript-por-fases-23-de-diciembre)).
+- Instalador en TypeScript: la última fase, cuando el compilador de Bun deje de ser experimental ([decisión](01-decisiones.md#de-go-a-typescript-por-fases-23-de-diciembre)).
 
 ## Riesgos a vigilar
 

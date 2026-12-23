@@ -1,0 +1,456 @@
+── 1 {"resize":[120,45]}
+45 filas
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»session                                                                                   «faint»proyecto · preview
+ 1│
+ 2│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «»                                          «structure»│  «yellow»// «structure»001  «concrete»JOB
+ 3│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»   «concrete/tileHigh»▀«/tileHigh»   «» «/tileHigh»       «»                                          «structure»│
+ 4│  «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «» «/tileHigh»       «» «/tileHigh» «concrete/tileHigh»▄▀▀▀▄«/tileHigh» «» «/tileHigh»  «concrete/tileHigh»▀█«/tileHigh»   «» «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «»                                          «structure»│  «faint»no work document
+ 5│  «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «» «/tileLow»       «» «/tileLow» «concrete/tileLow»█▀▀▀▀«/tileLow» «» «/tileLow»   «concrete/tileLow»█«/tileLow»   «» «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «»                                          «structure»│
+ 6│  «/tileLow» «concrete/tileLow»▀«/tileLow»   «concrete/tileLow»▀«/tileLow» «» «/tileLow» «yellow/tileLow»▀▀▀▀▀«/tileLow» «» «/tileLow»  «concrete/tileLow»▀▀▀«/tileLow»  «» «/tileLow»  «concrete/tileLow»▀▀▀«/tileLow»  «» «/tileLow» «concrete/tileLow»▀«/tileLow»   «concrete/tileLow»▀«/tileLow» «»                                          «structure»│  «yellow»// «structure»002  «concrete»CHANGES
+ 7│  «/tileLow»       «» «/tileLow»       «» «/tileLow»       «» «/tileLow»       «» «/tileLow»       «»                                          «structure»│
+ 8│                                                                                   «structure»│  «faint»no changes
+ 9│  «muted»/        «faint»commands, skills and templates                                          «structure»│
+10│  «muted»@        «faint»a file of the project                                                   «structure»│  «yellow»// «structure»003  «concrete»SESSION
+11│  «muted»ctrl+t   «faint»show or hide the thinking                                               «structure»│
+12│  «muted»ctrl+o   «faint»unfold the output of the tools                                          «structure»│  «faint»model     «muted»auto · medium
+13│                                                                                   «structure»│  «faint»branch
+14│                                                                                   «structure»│
+15│                                                                                   «structure»│  «faint»context      «muted»–
+16│                                                                                   «structure»│
+17│                                                                                   «structure»│
+18│                                                                                   «structure»│
+19│                                                                                   «structure»│
+20│                                                                                   «structure»│
+21│                                                                                   «structure»│
+22│                                                                                   «structure»│
+23│                                                                                   «structure»│
+24│                                                                                   «structure»│
+25│                                                                                   «structure»│
+26│                                                                                   «structure»│
+27│                                                                                   «structure»│
+28│                                                                                   «structure»│
+29│                                                                                   «structure»│
+30│                                                                                   «structure»│
+31│                                                                                   «structure»│
+32│                                                                                   «structure»│
+33│                                                                                   «structure»│
+34│                                                                                   «structure»│
+35│                                                                                   «structure»│
+36│                                                                                   «structure»│
+37│                                                                                   «structure»│
+38│                                                                                   «structure»│
+39│                                                                                   «structure»│
+40│  «structure»──────────────────────────────────────────────────────────────────────────────   │
+41│  «yellow»▸ «faint»tell me what you need                                                          «structure»│
+42│                                                                                   «structure»│
+43│  «faint»enter sends · ? help · ctrl+c quit
+44│
+título n_ein · proyecto
+cursor [4,41]
+── 2 {"survey":{"doc":true,"objective":"el aviso de versión nueva cabe en 80 columnas sin mover el menú","tasks":[{"state":"done","text":"T1 · reproducir en 80 columnas — test rojo"},{"state":"done","text":"T2 · test del recorte — verde"},{"state":"open","text":"T3 · partir el aviso por sus separadores sin cortar ninguna palabra — lo que entrega. Blocked by: T2."},{"state":"waiting","text":"T4 · notas de versión — espera: Samu"},{"state":"dropped","text":"T5 · otra cosa — descartada: no hace falta"},{"state":"open","text":"T6 · revisar en **Herdr** y por `ssh`"}],"changes":[{"path":"go/cmd/n-ein/ui.go","added":9,"removed":3},{"path":"go/cmd/n-ein/ui_test.go","added":14,"removed":0},{"path":"docs/una/carpeta/bastante/larga/para/que/no/quepa/notas-de-version.md","added":120,"removed":1040},{"path":"imagen.png","added":0,"removed":0}],"branch":"feat/aviso-80col","stats":{"session":"s-1","model":"nein/auto","thinking":"medium","contextPercent":38.2,"output":0}}}
+ 4│  «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «» «/tileHigh»       «» «/tileHigh» «concrete/tileHigh»▄▀▀▀▄«/tileHigh» «» «/tileHigh»  «concrete/tileHigh»▀█«/tileHigh»   «» «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «»                                          «structure»│  «muted»el aviso de versión nueva cabe
+ 5│  «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «» «/tileLow»       «» «/tileLow» «concrete/tileLow»█▀▀▀▀«/tileLow» «» «/tileLow»   «concrete/tileLow»█«/tileLow»   «» «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «»                                          «structure»│  «muted»en 80 columnas sin mover el menú
+ 6│  «/tileLow» «concrete/tileLow»▀«/tileLow»   «concrete/tileLow»▀«/tileLow» «» «/tileLow» «yellow/tileLow»▀▀▀▀▀«/tileLow» «» «/tileLow»  «concrete/tileLow»▀▀▀«/tileLow»  «» «/tileLow»  «concrete/tileLow»▀▀▀«/tileLow»  «» «/tileLow» «concrete/tileLow»▀«/tileLow»   «concrete/tileLow»▀«/tileLow» «»                                          «structure»│
+ 7│  «/tileLow»       «» «/tileLow»       «» «/tileLow»       «» «/tileLow»       «» «/tileLow»       «»                                          «structure»│  ✓ T1 reproducir en 80 columnas
+ 8│                                                                                   «structure»│  ✓ T2 test del recorte
+ 9│  «muted»/        «faint»commands, skills and templates                                          «structure»│  «yellow»▸ «concrete»T3 partir el aviso por sus se…
+10│  «muted»@        «faint»a file of the project                                                   «structure»│    «faint»T4 notas de versión
+11│  «muted»ctrl+t   «faint»show or hide the thinking                                               «structure»│    «muted»T6 revisar en Herdr y por ssh
+12│  «muted»ctrl+o   «faint»unfold the output of the tools                                          «structure»│
+13│                                                                                   «structure»│  «yellow»// «structure»002  «concrete»CHANGES
+15│                                                                                   «structure»│  «muted»go/cmd/n-ein/ui.go       «added»+9   «removed»−3
+16│                                                                                   «structure»│  «muted»go/cmd/n-ein/ui_test.go «added»+14
+17│                                                                                   «structure»│  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
+18│                                                                                   «structure»│  «muted»imagen.png
+20│                                                                                   «structure»│  «yellow»// «structure»003  «concrete»SESSION
+22│                                                                                   «structure»│  «faint»model     «muted»auto · medium
+23│                                                                                   «structure»│  «faint»branch    «muted»feat/aviso-80col
+25│                                                                                   «structure»│  «faint»context    «muted»38% ━━━━«structure»━━━━━━
+── 3 {"key":"ctrl+p"}
+── 4 {"key":"h"}
+41│  «yellow»▸ «concrete»h                                                                              «structure»│
+cursor [5,41]
+── 5 {"key":"alt+t"}
+ 9│  «muted»/        «faint»commands, skills and templates                                          «structure»│  «yellow»▸ «concrete»T3 partir el aviso por sus
+10│  «muted»@        «faint»a file of the project                                                   «structure»│    «concrete»separadores sin cortar ninguna
+11│  «muted»ctrl+t   «faint»show or hide the thinking                                               «structure»│    «concrete»palabra
+12│  «muted»ctrl+o   «faint»unfold the output of the tools                                          «structure»│    «faint»T4 notas de versión
+13│                                                                                   «structure»│    «muted»T6 revisar en Herdr y por ssh
+14│                                                                                   «structure»│  «faint»alt+t folds
+15│                                                                                   «structure»│
+16│                                                                                   «structure»│  «yellow»// «structure»002  «concrete»CHANGES
+17│                                                                                   «structure»│
+18│                                                                                   «structure»│  «muted»go/cmd/n-ein/ui.go       «added»+9   «removed»−3
+19│                                                                                   «structure»│  «muted»go/cmd/n-ein/ui_test.go «added»+14
+20│                                                                                   «structure»│  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
+21│                                                                                   «structure»│  «muted»imagen.png
+22│                                                                                   «structure»│
+23│                                                                                   «structure»│  «yellow»// «structure»003  «concrete»SESSION
+25│                                                                                   «structure»│  «faint»model     «muted»auto · medium
+26│                                                                                   «structure»│  «faint»branch    «muted»feat/aviso-80col
+28│                                                                                   «structure»│  «faint»context    «muted»38% ━━━━«structure»━━━━━━
+── 6 {"event":{"type":"settled","aborted":false}}
+── 7 {"event":{"type":"text","block":0,"text":"texto suelto que sigue y sigue hasta que no cabe "}}
+ 2│  «concrete»texto suelto que sigue y sigue hasta que no cabe                                 «structure»│  «yellow»// «structure»001  «concrete»JOB
+ 3│                                                                                   «structure»│
+ 4│                                                                                   «structure»│  «muted»el aviso de versión nueva cabe
+ 5│                                                                                   «structure»│  «muted»en 80 columnas sin mover el menú
+ 6│                                                                                   «structure»│
+ 7│                                                                                   «structure»│  ✓ T1 reproducir en 80 columnas
+ 9│                                                                                   «structure»│  «yellow»▸ «concrete»T3 partir el aviso por sus
+10│                                                                                   «structure»│    «concrete»separadores sin cortar ninguna
+11│                                                                                   «structure»│    «concrete»palabra
+12│                                                                                   «structure»│    «faint»T4 notas de versión
+43│  «faint»enter sends · tab blocks · ? help · ctrl+c quit
+── 8 {"wheel":-1,"at":[150,8]}
+── 9 {"key":"ctrl+p"}
+── 10 {"event":{"type":"settled","aborted":true}}
+ 4│  «faint»· interrupted                                                                    «structure»│  «muted»el aviso de versión nueva cabe
+── 11 {"key":"esc"}
+── 12 {"key":"ctrl+u"}
+41│  «yellow»▸                                                                                «structure»│
+cursor [4,41]
+── 13 {"event":{"type":"question","question":{"id":"p1","method":"select","title":"PERFIL","options":["una — con nota","dos"],"message":"un mensaje"}}}
+34│  «structure»──────────────────────────────────────────────────────────────────────────────   │
+36│  «yellow»// «structure»001  «concrete»PERFIL                                                                   «structure»│
+38│  «concrete»un mensaje                                                                       «structure»│
+40│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»una«/focusBand»               «faint/focusBand»con«/focusBand» «faint/focusBand»nota«/focusBand»                                                  «»   «structure»│
+41│    «muted»dos                                                                            «structure»│
+43│  «faint»j/k move · enter choose · esc cancel · tab fold
+título ? n_ein · proyecto
+cursor null
+── 14 {"event":{"type":"thinking","block":0,"text":"\n\n"}}
+ 2│  «faint»texto suelto que sigue y sigue hasta que no cabe                                 «structure»│  «yellow»// «structure»001  «concrete»JOB
+── 15 {"event":{"type":"thinking","block":0,"text":"| a | b |\n|---|---|\n| 1 | dos y más |\n"}}
+ 4│  «faint+»a «structure»│ «faint+»b                                                                            «structure»│  «muted»el aviso de versión nueva cabe
+ 5│  «structure»──┼──────────                                                                    │  «muted»en 80 columnas sin mover el menú
+ 6│  «faint»1 «structure»│ «faint»dos y más                                                                    «structure»│
+ 8│  «faint»· interrupted                                                                    «structure»│  ✓ T2 test del recorte
+── 16 {"event":{"type":"toolStart","id":"t1","name":"write","args":{"path":"docs/guia.md","command":"bun test","pattern":"x"}}}
+ 9│  «yellow»▸ «muted»writes    «concrete»docs/guia.md                                                         «structure»│  «yellow»▸ «concrete»T3 partir el aviso por sus
+── 17 {"key":"tab"}
+34│                                                                                   «structure»│
+36│                                                                                   «structure»│
+38│                                                                                   «structure»│
+40│                                                                                   «structure»│
+41│                                                                                   «structure»│
+43│
+44│  «yellow»tab open · PERFIL
+── 18 {"key":"tab"}
+34│  «structure»──────────────────────────────────────────────────────────────────────────────   │
+36│  «yellow»// «structure»001  «concrete»PERFIL                                                                   «structure»│
+38│  «concrete»un mensaje                                                                       «structure»│
+40│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»una«/focusBand»               «faint/focusBand»con«/focusBand» «faint/focusBand»nota«/focusBand»                                                  «»   «structure»│
+41│    «muted»dos                                                                            «structure»│
+43│  «faint»j/k move · enter choose · esc cancel · tab fold
+44│
+── 19 {"text":"n"}
+── 20 {"key":"end"}
+── 21 {"text":"/movimiento"}
+── 22 {"key":"alt+down"}
+── 23 {"key":"alt+t"}
+── 24 {"key":"]"}
+── 25 {"key":"backspace"}
+── 26 {"event":{"type":"toolStart","id":"t2","name":"ls","args":{"path":"README.md","command":"bun test","pattern":"x"}}}
+10│  «yellow»▸ «muted»lists     «concrete»README.md                                                            «structure»│    «concrete»separadores sin cortar ninguna
+── 27 {"key":"down"}
+── 28 {"event":{"type":"thinking","block":0,"text":"// 003 Título\n"}}
+ 7│  «faint+»// 003 Título                                                                    «structure»│  ✓ T1 reproducir en 80 columnas
+ 8│                                                                                   «structure»│  ✓ T2 test del recorte
+ 9│  «faint»· interrupted                                                                    «structure»│  «yellow»▸ «concrete»T3 partir el aviso por sus
+10│  «yellow»▸ «muted»writes    «concrete»docs/guia.md                                                         «structure»│    «concrete»separadores sin cortar ninguna
+11│  «yellow»▸ «muted»lists     «concrete»README.md                                                            «structure»│    «concrete»palabra
+── 29 {"event":{"type":"settled","aborted":false}}
+── 30 {"key":"ctrl+u"}
+── 31 {"survey":{"doc":true,"objective":"el aviso de versión nueva cabe en 80 columnas sin mover el menú","tasks":[{"state":"done","text":"T1 · reproducir en 80 columnas — test rojo"},{"state":"done","text":"T2 · test del recorte — verde"},{"state":"open","text":"T3 · partir el aviso por sus separadores sin cortar ninguna palabra — lo que entrega. Blocked by: T2."},{"state":"waiting","text":"T4 · notas de versión — espera: Samu"},{"state":"dropped","text":"T5 · otra cosa — descartada: no hace falta"},{"state":"open","text":"T6 · revisar en **Herdr** y por `ssh`"}],"changes":[{"path":"go/cmd/n-ein/ui.go","added":9,"removed":3},{"path":"go/cmd/n-ein/ui_test.go","added":14,"removed":0},{"path":"docs/una/carpeta/bastante/larga/para/que/no/quepa/notas-de-version.md","added":120,"removed":1040},{"path":"imagen.png","added":0,"removed":0}],"branch":"feat/aviso-80col","stats":{"session":"s-1","model":"nein/auto","thinking":"medium","contextPercent":38.2,"output":0}}}
+── 32 {"event":{"type":"text","block":0,"text":"```ts\nconst a = 1; // x\n"}}
+ 2│  «concrete»texto suelto que sigue y sigue hasta que no cabe                                 «structure»│  «yellow»// «structure»001  «concrete»JOB
+ 4│  «concrete+»a «structure»│ «concrete+»b                                                                            «structure»│  «muted»el aviso de versión nueva cabe
+ 6│  «concrete»1 «structure»│ «concrete»dos y más                                                                    «structure»│
+ 7│  «yellow+»// 003 Título                                                                    «structure»│  ✓ T1 reproducir en 80 columnas
+ 8│  «structure»┌─ «faint»ts                                                                            «structure»│  ✓ T2 test del recorte
+ 9│  «structure»│ «yellow»const «concrete»a «syntaxPunct»= «yellowDim»1«syntaxPunct»; «syntaxComment»// x                                                              «structure»│  «yellow»▸ «concrete»T3 partir el aviso por sus
+10│  «structure»│                                                                                │    «concrete»separadores sin cortar ninguna
+11│                                                                                   «structure»│    «concrete»palabra
+12│  «faint»· interrupted                                                                    «structure»│    «faint»T4 notas de versión
+13│  «yellow»▸ «muted»writes    «concrete»docs/guia.md                                                         «structure»│    «muted»T6 revisar en Herdr y por ssh
+14│  «yellow»▸ «muted»lists     «concrete»README.md                                                            «structure»│  «faint»alt+t folds
+── 33 {"key":"ctrl+u"}
+── 34 {"wait":2500}
+── 35 {"event":{"type":"text","block":0,"text":"// 003 Título\n"}}
+10│  «structure»│ «syntaxComment»// 003 Título                                                                  «structure»│    «concrete»separadores sin cortar ninguna
+11│  «structure»│                                                                                │    «concrete»palabra
+12│                                                                                   «structure»│    «faint»T4 notas de versión
+13│  «faint»· interrupted                                                                    «structure»│    «muted»T6 revisar en Herdr y por ssh
+14│  «yellow»▸ «muted»writes    «concrete»docs/guia.md                                                         «structure»│  «faint»alt+t folds
+15│  «yellow»▸ «muted»lists     «concrete»README.md                                                            «structure»│
+── 36 {"wheel":-1,"at":[100,8]}
+── 37 {"key":"esc"}
+34│                                                                                   «structure»│
+36│                                                                                   «structure»│
+38│                                                                                   «structure»│
+40│  «structure»──────────────────────────────────────────────────────────────────────────────   │
+41│  «yellow»▸                                                                                «structure»│
+43│  «faint»enter sends · tab blocks · ? help · ctrl+c quit
+título n_ein · proyecto
+cursor [4,41]
+→ "responde p1 nada"
+── 38 {"key":"?"}
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»keys                                                                                      «faint»proyecto · preview
+ 2│  «yellow»// «structure»001  «concrete»KEYS                                                                     «structure»│  «yellow»// «structure»001  «concrete»JOB
+ 4│  «faint»input                                                                            «structure»│  «muted»el aviso de versión nueva cabe
+ 5│  «concrete»enter                         «muted»sends; queues while ein works                      «structure»│  «muted»en 80 columnas sin mover el menú
+ 6│  «concrete»alt+enter · shift+enter · c…  «muted»new line                                           «structure»│
+ 7│  «concrete»ctrl+p · ctrl+n               «muted»what you already sent                              «structure»│  ✓ T1 reproducir en 80 columnas
+ 8│  «concrete»↑ ↓                           «muted»move the cursor; at the edge, the conversation     «structure»│  ✓ T2 test del recorte
+ 9│  «concrete»/ · @                         «muted»commands, skills and templates · a file of the …   «structure»│  «yellow»▸ «concrete»T3 partir el aviso por sus
+10│  «concrete»esc                           «muted»interrupts the turn                                «structure»│    «concrete»separadores sin cortar ninguna
+11│                                                                                   «structure»│    «concrete»palabra
+12│  «faint»conversation                                                                     «structure»│    «faint»T4 notas de versión
+13│  «concrete»wheel · shift+↑ ↓             «muted»scrolls three lines                                «structure»│    «muted»T6 revisar en Herdr y por ssh
+14│  «concrete»drag with the mouse           «muted»copies the selection on release                    «structure»│  «faint»alt+t folds
+15│  «concrete»pgup · pgdn · home · end      «muted»half a screen, start and end                       «structure»│
+16│  «concrete»ctrl+↑ · ctrl+↓               «muted»previous and next request                          «structure»│  «yellow»// «structure»002  «concrete»CHANGES
+17│  «concrete»ctrl+f                        «muted»searches the conversation                          «structure»│
+18│  «concrete»ctrl+t · ctrl+o               «muted»hides the thinking · unfolds the output of the …   «structure»│  «muted»go/cmd/n-ein/ui.go       «added»+9   «removed»−3
+20│  «faint»blocks                                                                           «structure»│  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
+21│  «concrete»tab                           «muted»moves the focus to the blocks, the changes and …   «structure»│  «muted»imagen.png
+22│  «concrete»j k · [ ]                     «muted»next and previous block · previous and next req…   «structure»│
+23│  «concrete»y · c                         «muted»copies the block · only its code                   «structure»│  «yellow»// «structure»003  «concrete»SESSION
+24│  «concrete»enter · ←                     «muted»unfolds a receipt or opens a run · folds it        «structure»│
+26│  «faint»session                                                                          «structure»│  «faint»branch    «muted»feat/aviso-80col
+27│  «concrete»alt+k                         «muted»list of actions                                    «structure»│
+28│  «concrete»ctrl+b                        «muted»hides or shows the rail                            «structure»│  «faint»context    «muted»38% ━━━━«structure»━━━━━━
+29│  «concrete»alt+p                         «muted»session permissions                                «structure»│
+30│  «concrete»alt+t · click on them         «muted»unfolds or folds the tasks in the rail             «structure»│
+31│  «concrete»/models · /motion             «muted»models · how much the interface moves              «structure»│
+32│  «concrete»/new · /compact · /sessions   «muted»another conversation · frees context · another …   «structure»│
+33│  «concrete»ctrl+c twice · /quit          «muted»quits                                              «structure»│
+41│    «faint»alt+k opens the list of actions, filtered as you type                          «structure»│
+43│  «faint»↑↓ scroll · esc close
+cursor null
+── 39 {"key":"enter"}
+── 40 {"event":{"type":"toolEnd","id":"t1","name":"bash","output":"","failed":true,"ran":true}}
+── 41 {"event":{"type":"text","block":0,"text":"> cita\n"}}
+── 42 {"survey":{"doc":true,"objective":"el aviso de versión nueva cabe en 80 columnas sin mover el menú","tasks":[{"state":"done","text":"T1 · tarea número 1 con un título que pide más de una línea en el carril — detalle"},{"state":"done","text":"T2 · tarea número 2 con un título que pide más de una línea en el carril — detalle"},{"state":"done","text":"T3 · tarea número 3 con un título que pide más de una línea en el carril — detalle"},{"state":"done","text":"T4 · tarea número 4 con un título que pide más de una línea en el carril — detalle"},{"state":"done","text":"T5 · tarea número 5 con un título que pide más de una línea en el carril — detalle"},{"state":"done","text":"T6 · tarea número 6 con un título que pide más de una línea en el carril — detalle"},{"state":"done","text":"T7 · tarea número 7 con un título que pide más de una línea en el carril — detalle"},{"state":"done","text":"T8 · tarea número 8 con un título que pide más de una línea en el carril — detalle"},{"state":"done","text":"T9 · tarea número 9 con un título que pide más de una línea en el carril — detalle"},{"state":"open","text":"T10 · tarea número 10 con un título que pide más de una línea en el carril — detalle"},{"state":"open","text":"T11 · tarea número 11 con un título que pide más de una línea en el carril — detalle"},{"state":"open","text":"T12 · tarea número 12 con un título que pide más de una línea en el carril — detalle"},{"state":"open","text":"T13 · tarea número 13 con un título que pide más de una línea en el carril — detalle"},{"state":"open","text":"T14 · tarea número 14 con un título que pide más de una línea en el carril — detalle"},{"state":"open","text":"T15 · tarea número 15 con un título que pide más de una línea en el carril — detalle"},{"state":"open","text":"T16 · tarea número 16 con un título que pide más de una línea en el carril — detalle"},{"state":"open","text":"T17 · tarea número 17 con un título que pide más de una línea en el carril — detalle"},{"state":"open","text":"T18 · tarea número 18 con un título que pide más de una línea en el carril — detalle"},{"state":"open","text":"T19 · tarea número 19 con un título que pide más de una línea en el carril — detalle"},{"state":"open","text":"T20 · tarea número 20 con un título que pide más de una línea en el carril — detalle"},{"state":"open","text":"T21 · tarea número 21 con un título que pide más de una línea en el carril — detalle"},{"state":"open","text":"T22 · tarea número 22 con un título que pide más de una línea en el carril — detalle"},{"state":"open","text":"T23 · tarea número 23 con un título que pide más de una línea en el carril — detalle"},{"state":"open","text":"T24 · tarea número 24 con un título que pide más de una línea en el carril — detalle"}],"changes":[{"path":"src/modulo-0/fichero.ts","added":0,"removed":0},{"path":"src/modulo-1/fichero.ts","added":3,"removed":1},{"path":"src/modulo-2/fichero.ts","added":6,"removed":2},{"path":"src/modulo-3/fichero.ts","added":9,"removed":3},{"path":"src/modulo-4/fichero.ts","added":12,"removed":4},{"path":"src/modulo-5/fichero.ts","added":15,"removed":5},{"path":"src/modulo-6/fichero.ts","added":18,"removed":6},{"path":"src/modulo-7/fichero.ts","added":21,"removed":7},{"path":"src/modulo-8/fichero.ts","added":24,"removed":8},{"path":"src/modulo-9/fichero.ts","added":27,"removed":9},{"path":"src/modulo-10/fichero.ts","added":30,"removed":10},{"path":"src/modulo-11/fichero.ts","added":33,"removed":11},{"path":"src/modulo-12/fichero.ts","added":36,"removed":12},{"path":"src/modulo-13/fichero.ts","added":39,"removed":13},{"path":"src/modulo-14/fichero.ts","added":42,"removed":14}],"branch":"feat/aviso-80col","stats":{"session":"s-1","model":"nein/auto","thinking":"medium","contextPercent":38.2,"output":0}}}
+ 7│  «concrete»ctrl+p · ctrl+n               «muted»what you already sent                              «structure»│  ✓ T1 tarea número 1 con un
+ 8│  «concrete»↑ ↓                           «muted»move the cursor; at the edge, the conversation     «structure»│    título que pide más de una
+ 9│  «concrete»/ · @                         «muted»commands, skills and templates · a file of the …   «structure»│    línea en el carril
+10│  «concrete»esc                           «muted»interrupts the turn                                «structure»│  ✓ T2 tarea número 2 con un
+11│                                                                                   «structure»│    título que pide más de una
+12│  «faint»conversation                                                                     «structure»│    línea en el carril
+13│  «concrete»wheel · shift+↑ ↓             «muted»scrolls three lines                                «structure»│  ✓ T3 tarea número 3 con un
+14│  «concrete»drag with the mouse           «muted»copies the selection on release                    «structure»│    título que pide más de una
+15│  «concrete»pgup · pgdn · home · end      «muted»half a screen, start and end                       «structure»│    línea en el carril
+16│  «concrete»ctrl+↑ · ctrl+↓               «muted»previous and next request                          «structure»│  ✓ T4 tarea número 4 con un
+17│  «concrete»ctrl+f                        «muted»searches the conversation                          «structure»│    título que pide más de una
+18│  «concrete»ctrl+t · ctrl+o               «muted»hides the thinking · unfolds the output of the …   «structure»│    línea en el carril
+19│                                                                                   «structure»│  ✓ T5 tarea número 5 con un
+20│  «faint»blocks                                                                           «structure»│    título que pide más de una
+21│  «concrete»tab                           «muted»moves the focus to the blocks, the changes and …   «structure»│    línea en el carril
+22│  «concrete»j k · [ ]                     «muted»next and previous block · previous and next req…   «structure»│  ✓ T6 tarea número 6 con un
+23│  «concrete»y · c                         «muted»copies the block · only its code                   «structure»│    título que pide más de una
+24│  «concrete»enter · ←                     «muted»unfolds a receipt or opens a run · folds it        «structure»│    línea en el carril
+25│                                                                                   «structure»│  ✓ T7 tarea número 7 con un
+26│  «faint»session                                                                          «structure»│    título que pide más de una
+27│  «concrete»alt+k                         «muted»list of actions                                    «structure»│    línea en el carril
+28│  «concrete»ctrl+b                        «muted»hides or shows the rail                            «structure»│  ✓ T8 tarea número 8 con un
+29│  «concrete»alt+p                         «muted»session permissions                                «structure»│    título que pide más de una
+30│  «concrete»alt+t · click on them         «muted»unfolds or folds the tasks in the rail             «structure»│    línea en el carril
+31│  «concrete»/models · /motion             «muted»models · how much the interface moves              «structure»│  ✓ T9 tarea número 9 con un
+32│  «concrete»/new · /compact · /sessions   «muted»another conversation · frees context · another …   «structure»│    título que pide más de una
+33│  «concrete»ctrl+c twice · /quit          «muted»quits                                              «structure»│    línea en el carril
+34│                                                                                   «structure»│  «yellow»▸ «concrete»T10 tarea número 10 con un
+35│                                                                                   «structure»│    «concrete»título que pide más de una
+36│                                                                                   «structure»│    «concrete»línea en el carril
+37│                                                                                   «structure»│    «muted»T11 tarea número 11 con un
+38│                                                                                   «structure»│    «muted»título que pide más de una
+39│                                                                                   «structure»│    «muted»línea en el carril
+40│  «structure»──────────────────────────────────────────────────────────────────────────────   │    «muted»T12 tarea número 12 con un
+41│    «faint»alt+k opens the list of actions, filtered as you type                          «structure»│    «muted»título que pide más de una
+42│                                                                                   «structure»│  «faint»↓ 51 more
+── 43 {"event":{"type":"message","stop":"error","error":"","blocks":[]}}
+── 44 {"key":"pgdown"}
+── 45 {"event":{"type":"toolEnd","id":"t2","name":"bash","output":"línea 1\nlínea 2\nlínea 3\nlínea 4\nlínea 5\nlínea 6\nlínea 7\nlínea 8\nlínea 9\nlínea 10\nlínea 11\nlínea 12\nlínea 13\nlínea 14\nlínea 15\nlínea 16\nlínea 17\nlínea 18\nlínea 19\nlínea 20\nlínea 21\nlínea 22\nlínea 23\nlínea 24\nlínea 25\nlínea 26\nlínea 27\nlínea 28\nlínea 29\nlínea 30\nlínea 31\nlínea 32\nlínea 33\nlínea 34\nlínea 35\nlínea 36\nlínea 37\nlínea 38\nlínea 39\nlínea 40\nlínea 41\nlínea 42\nlínea 43\nlínea 44\nlínea 45\nlínea 46\nlínea 47\nlínea 48\nlínea 49\nlínea 50","failed":false,"ran":true}}
+── 46 {"wait":700}
+── 47 {"key":"tab"}
+── 48 {"event":{"type":"message","stop":"toolUse","error":"","blocks":[]}}
+── 49 {"text":"línea ñ"}
+── 50 {"key":"enter"}
+── 51 {"key":"alt+down"}
+── 52 {"event":{"type":"toolStart","id":"t3","name":"ls","args":{"path":"README.md","command":"bun test","pattern":"x"}}}
+── 53 {"key":"pgup"}
+── 54 {"key":"ctrl+f"}
+── 55 {"key":"ctrl+t"}
+── 56 {"event":{"type":"question","question":{"id":"p2","method":"input","title":"PERFIL","options":["una — con nota","dos"],"message":"un mensaje"}}}
+ 2│  «concrete»texto suelto que sigue y sigue hasta que no cabe                                 «structure»│  «yellow»// «structure»001  «concrete»JOB
+ 4│  «concrete+»a «structure»│ «concrete+»b                                                                            «structure»│  «muted»el aviso de versión nueva cabe
+ 5│  «structure»──┼──────────                                                                    │  «muted»en 80 columnas sin mover el menú
+ 6│  «concrete»1 «structure»│ «concrete»dos y más                                                                    «structure»│
+ 7│  «yellow+»// 003 Título                                                                    «structure»│  ✓ T1 tarea número 1 con un
+ 8│  «structure»┌─ «faint»ts                                                                            «structure»│    título que pide más de una
+ 9│  «structure»│ «yellow»const «concrete»a «syntaxPunct»= «yellowDim»1«syntaxPunct»; «syntaxComment»// x                                                              «structure»│    línea en el carril
+10│  «structure»│ «syntaxComment»// 003 Título                                                                  «structure»│  ✓ T2 tarea número 2 con un
+11│  «structure»│ «syntaxPunct»> «concrete»cita                                                                         «structure»│    título que pide más de una
+12│  «structure»│                                                                                │    línea en el carril
+13│                                                                                   «structure»│  ✓ T3 tarea número 3 con un
+14│  «faint»· interrupted                                                                    «structure»│    título que pide más de una
+15│  «removed»× «muted»writes    docs/guia.md  «faint»· failed                                               «structure»│    línea en el carril
+16│  «added»✓ «muted»lists     README.md  «faint»· 50 results                                              «structure»│  ✓ T4 tarea número 4 con un
+17│  «removed»× failed                                                                         «structure»│    título que pide más de una
+18│  «yellow»▸ «muted»lists     «concrete»README.md                                                            «structure»│    línea en el carril
+20│                                                                                   «structure»│    título que pide más de una
+21│                                                                                   «structure»│    línea en el carril
+22│                                                                                   «structure»│  ✓ T6 tarea número 6 con un
+23│                                                                                   «structure»│    título que pide más de una
+24│                                                                                   «structure»│    línea en el carril
+26│                                                                                   «structure»│    título que pide más de una
+27│                                                                                   «structure»│    línea en el carril
+28│                                                                                   «structure»│  ✓ T8 tarea número 8 con un
+29│                                                                                   «structure»│    título que pide más de una
+30│                                                                                   «structure»│    línea en el carril
+31│                                                                                   «structure»│  ✓ T9 tarea número 9 con un
+32│                                                                                   «structure»│    título que pide más de una
+33│                                                                                   «structure»│    línea en el carril
+35│  «structure»──────────────────────────────────────────────────────────────────────────────   │    «concrete»título que pide más de una
+37│  «yellow»// «structure»001  «concrete»PERFIL                                                                   «structure»│    «muted»T11 tarea número 11 con un
+39│  «concrete»un mensaje                                                                       «structure»│    «muted»línea en el carril
+40│                                                                                   «structure»│    «muted»T12 tarea número 12 con un
+41│  «yellow»▸ «/concrete» «»                                                                              «structure»│    «muted»título que pide más de una
+43│  «faint»enter answers · esc cancel · tab fold
+título ? n_ein · proyecto
+── 57 {"event":{"type":"message","stop":"stop","error":"","blocks":[]}}
+── 58 {"wait":2500}
+── 59 {"text":"hola"}
+41│  «yellow»▸ «concrete»hola«/concrete» «»                                                                          «structure»│    «muted»título que pide más de una
+── 60 {"key":"alt+t"}
+── 61 {"key":"c"}
+41│  «yellow»▸ «concrete»holac«/concrete» «»                                                                         «structure»│    «muted»título que pide más de una
+── 62 {"event":{"type":"thinking","block":2,"text":"texto suelto que sigue y sigue hasta que no cabe "}}
+20│  «faint»texto suelto que sigue y sigue hasta que no cabe                                 «structure»│    título que pide más de una
+── 63 {"key":"pgup"}
+── 64 {"key":"alt+down"}
+── 65 {"key":"right"}
+── 66 {"event":{"type":"text","block":2,"text":"- elemento\n"}}
+20│  «concrete»texto suelto que sigue y sigue hasta que no cabe - elemento                      «structure»│    título que pide más de una
+── 67 {"event":{"type":"message","stop":"error","error":"","blocks":[]}}
+22│  «removed»× failed                                                                         «structure»│  ✓ T6 tarea número 6 con un
+── 68 {"event":{"type":"text","block":1,"text":"```ts\nconst a = 1; // x\n"}}
+24│  «structure»┌─ «faint»ts                                                                            «structure»│    línea en el carril
+25│  «structure»│ «yellow»const «concrete»a «syntaxPunct»= «yellowDim»1«syntaxPunct»; «syntaxComment»// x                                                              «structure»│  ✓ T7 tarea número 7 con un
+26│  «structure»│                                                                                │    título que pide más de una
+── 69 {"event":{"type":"toolStart","id":"t4","name":"read","args":{"path":"go/cmd/n-ein/ui.go","command":"bun test","pattern":"x"}}}
+28│  «yellow»▸ «muted»reads     «concrete»go/cmd/n-ein/ui.go                                                   «structure»│  ✓ T8 tarea número 8 con un
+── 70 {"event":{"type":"toolStart","id":"t5","name":"ls","args":{"path":"notas.md","command":"bun test","pattern":"x"}}}
+29│  «yellow»▸ «muted»lists     «concrete»notas.md                                                             «structure»│    título que pide más de una
+── 71 {"event":{"type":"text","block":1,"text":"\n\n"}}
+27│  «structure»│                                                                                │    línea en el carril
+28│  «structure»│                                                                                │  ✓ T8 tarea número 8 con un
+29│                                                                                   «structure»│    título que pide más de una
+30│  «yellow»▸ «muted»reads     «concrete»go/cmd/n-ein/ui.go                                                   «structure»│    línea en el carril
+31│  «yellow»▸ «muted»lists     «concrete»notas.md                                                             «structure»│  ✓ T9 tarea número 9 con un
+── 72 {"event":{"type":"settled","aborted":false}}
+── 73 {"event":{"type":"thinking","block":1,"text":"- elemento\n"}}
+25│  «structure»│ «faint»const a = 1; // x                                                              «structure»│  ✓ T7 tarea número 7 con un
+28│  «structure»│ «faint»- elemento                                                                     «structure»│  ✓ T8 tarea número 8 con un
+── 74 {"event":{"type":"toolEnd","id":"t3","name":"bash","output":"línea 1\nlínea 2\nlínea 3\nlínea 4\nlínea 5\nlínea 6\nlínea 7\nlínea 8\nlínea 9\nlínea 10\nlínea 11\nlínea 12\nlínea 13\nlínea 14\nlínea 15\nlínea 16\nlínea 17\nlínea 18\nlínea 19\nlínea 20\nlínea 21\nlínea 22\nlínea 23\nlínea 24\nlínea 25\nlínea 26\nlínea 27\nlínea 28\nlínea 29\nlínea 30\nlínea 31\nlínea 32\nlínea 33\nlínea 34\nlínea 35\nlínea 36\nlínea 37\nlínea 38\nlínea 39\nlínea 40\nlínea 41\nlínea 42\nlínea 43\nlínea 44\nlínea 45\nlínea 46\nlínea 47\nlínea 48\nlínea 49\nlínea 50","failed":false,"ran":true}}
+18│  «added»✓ «muted»lists     README.md  «faint»· 50 results                                              «structure»│    línea en el carril
+── 75 {"text":"n"}
+41│  «yellow»▸ «concrete»holacn«/concrete» «»                                                                        «structure»│    «muted»título que pide más de una
+── 76 {"key":"ctrl+f"}
+── 77 {"event":{"type":"message","stop":"stop","error":"","blocks":[]}}
+── 78 {"event":{"type":"toolStart","id":"t6","name":"ls","args":{"path":"notas.md","command":"bun test","pattern":"x"}}}
+32│  «yellow»▸ «muted»lists     «concrete»notas.md                                                             «structure»│    título que pide más de una
+── 79 {"key":"]"}
+41│  «yellow»▸ «concrete»holacn]«/concrete» «»                                                                       «structure»│    «muted»título que pide más de una
+── 80 {"key":"ctrl+t"}
+── 81 {"key":"c"}
+41│  «yellow»▸ «concrete»holacn]c«/concrete» «»                                                                      «structure»│    «muted»título que pide más de una
+── 82 {"key":"h"}
+41│  «yellow»▸ «concrete»holacn]ch«/concrete» «»                                                                     «structure»│    «muted»título que pide más de una
+── 83 {"event":{"type":"text","block":0,"text":"- elemento\n"}}
+ 2│                                                                                   «structure»│  «yellow»// «structure»001  «concrete»JOB
+ 3│  «concrete+»a «structure»│ «concrete+»b                                                                            «muted»┃
+ 4│  «structure»──┼──────────                                                                    «muted»┃  el aviso de versión nueva cabe
+ 5│  «concrete»1 «structure»│ «concrete»dos y más                                                                    «muted»┃  en 80 columnas sin mover el menú
+ 6│  «yellow+»// 003 Título                                                                    «muted»┃
+ 7│  «structure»┌─ «faint»ts                                                                            «muted»┃  «structure»✓ T1 tarea número 1 con un
+ 8│  «structure»│ «yellow»const «concrete»a «syntaxPunct»= «yellowDim»1«syntaxPunct»; «syntaxComment»// x                                                              «muted»┃    «structure»título que pide más de una
+ 9│  «structure»│ «syntaxComment»// 003 Título                                                                  «muted»┃    «structure»línea en el carril
+10│  «structure»│ «syntaxPunct»> «concrete»cita                                                                         «muted»┃  «structure»✓ T2 tarea número 2 con un
+11│  «structure»│                                                                                «muted»┃    «structure»título que pide más de una
+12│                                                                                   «muted»┃    «structure»línea en el carril
+13│  «faint»· interrupted                                                                    «muted»┃  «structure»✓ T3 tarea número 3 con un
+14│  «removed»× «muted»writes    docs/guia.md  «faint»· failed                                               «muted»┃    «structure»título que pide más de una
+15│  «added»✓ «muted»lists     README.md  «faint»· 50 results                                              «muted»┃    «structure»línea en el carril
+16│  «removed»× failed                                                                         «muted»┃  «structure»✓ T4 tarea número 4 con un
+17│  «added»✓ «muted»lists     README.md  «faint»· 50 results                                              «muted»┃    «structure»título que pide más de una
+18│                                                                                   «muted»┃    «structure»línea en el carril
+19│  «concrete»texto suelto que sigue y sigue hasta que no cabe - elemento                      «muted»┃  «structure»✓ T5 tarea número 5 con un
+20│                                                                                   «muted»┃    «structure»título que pide más de una
+21│  «removed»× failed                                                                         «muted»┃    «structure»línea en el carril
+22│                                                                                   «muted»┃  «structure»✓ T6 tarea número 6 con un
+23│  «structure»┌─ «faint»ts                                                                            «muted»┃    «structure»título que pide más de una
+24│  «structure»│ «faint»const a = 1; // x                                                              «muted»┃    «structure»línea en el carril
+25│  «structure»│                                                                                «muted»┃  «structure»✓ T7 tarea número 7 con un
+26│  «structure»│                                                                                «muted»┃    «structure»título que pide más de una
+27│  «structure»│ «faint»- elemento                                                                     «muted»┃    «structure»línea en el carril
+28│                                                                                   «muted»┃  «structure»✓ T8 tarea número 8 con un
+29│  «yellow»▸ «muted»reads     «concrete»go/cmd/n-ein/ui.go                                                   «muted»┃    «structure»título que pide más de una
+30│  «yellow»▸ «muted»lists     «concrete»notas.md                                                             «muted»┃    «structure»línea en el carril
+31│  «yellow»▸ «muted»lists     «concrete»notas.md                                                             «muted»┃  «structure»✓ T9 tarea número 9 con un
+32│                                                                                   «muted»┃    «structure»título que pide más de una
+33│  «yellow»· «concrete»elemento                                                                       «muted»┃    «structure»línea en el carril
+35│  «structure»────────────────────────────────────────────────────────────── «faint»↑ wheel or pgup   «structure»│    «concrete»título que pide más de una
+── 84 {"key":"tab"}
+ 2│  «concrete»texto suelto que sigue y sigue hasta que no cabe                                 «structure»│  «yellow»// «structure»001  «concrete»JOB
+ 3│                                                                                   «structure»│
+ 4│  «concrete+»a «structure»│ «concrete+»b                                                                            «structure»│  «muted»el aviso de versión nueva cabe
+ 5│  «structure»──┼──────────                                                                    │  «muted»en 80 columnas sin mover el menú
+ 6│  «concrete»1 «structure»│ «concrete»dos y más                                                                    «structure»│
+ 7│  «yellow+»// 003 Título                                                                    «structure»│  ✓ T1 tarea número 1 con un
+ 8│  «structure»┌─ «faint»ts                                                                            «structure»│    título que pide más de una
+ 9│  «structure»│ «yellow»const «concrete»a «syntaxPunct»= «yellowDim»1«syntaxPunct»; «syntaxComment»// x                                                              «structure»│    línea en el carril
+10│  «structure»│ «syntaxComment»// 003 Título                                                                  «structure»│  ✓ T2 tarea número 2 con un
+11│  «structure»│ «syntaxPunct»> «concrete»cita                                                                         «structure»│    título que pide más de una
+12│  «structure»│                                                                                │    línea en el carril
+13│                                                                                   «structure»│  ✓ T3 tarea número 3 con un
+14│  «faint»· interrupted                                                                    «structure»│    título que pide más de una
+15│  «removed»× «muted»writes    docs/guia.md  «faint»· failed                                               «structure»│    línea en el carril
+16│  «added»✓ «muted»lists     README.md  «faint»· 50 results                                              «structure»│  ✓ T4 tarea número 4 con un
+17│  «removed»× failed                                                                         «structure»│    título que pide más de una
+18│  «added»✓ «muted»lists     README.md  «faint»· 50 results                                              «structure»│    línea en el carril
+19│                                                                                   «structure»│  ✓ T5 tarea número 5 con un
+20│  «concrete»texto suelto que sigue y sigue hasta que no cabe - elemento                      «structure»│    título que pide más de una
+21│                                                                                   «structure»│    línea en el carril
+22│  «removed»× failed                                                                         «structure»│  ✓ T6 tarea número 6 con un
+23│                                                                                   «structure»│    título que pide más de una
+24│  «structure»┌─ «faint»ts                                                                            «structure»│    línea en el carril
+25│  «structure»│ «faint»const a = 1; // x                                                              «structure»│  ✓ T7 tarea número 7 con un
+26│  «structure»│                                                                                │    título que pide más de una
+27│  «structure»│                                                                                │    línea en el carril
+28│  «structure»│ «faint»- elemento                                                                     «structure»│  ✓ T8 tarea número 8 con un
+29│                                                                                   «structure»│    título que pide más de una
+30│  «yellow»▸ «muted»reads     «concrete»go/cmd/n-ein/ui.go                                                   «structure»│    línea en el carril
+31│  «yellow»▸ «muted»lists     «concrete»notas.md                                                             «structure»│  ✓ T9 tarea número 9 con un
+32│  «yellow»▸ «muted»lists     «concrete»notas.md                                                             «structure»│    título que pide más de una
+33│                                                                                   «structure»│    línea en el carril
+34│  «yellow»· «concrete»elemento                                                                       «structure»│  «yellow»▸ «concrete»T10 tarea número 10 con un
+35│                                                                                   «structure»│    «concrete»título que pide más de una
+37│                                                                                   «structure»│    «muted»T11 tarea número 11 con un
+39│                                                                                   «structure»│    «muted»línea en el carril
+41│                                                                                   «structure»│    «muted»título que pide más de una
+43│
+44│  «yellow»tab open · PERFIL
+── 85 {"event":{"type":"toolEnd","id":"t4","name":"bash","output":"una\ndos","failed":false,"ran":true}}
+30│  «added»✓ «muted»reads     go/cmd/n-ein/ui.go  «faint»· 2 lines                                        «structure»│    línea en el carril
+── 86 {"event":{"type":"toolStart","id":"t7","name":"grep","args":{"path":"notas.md","command":"bun test","pattern":"x"}}}
+36│  «yellow»▸ «muted»searches  «concrete»x · notas.md                                                         «structure»│    «concrete»línea en el carril
+── 87 {"event":{"type":"text","block":0,"text":"| a | b |\n|---|---|\n| 1 | dos y más |\n"}}
+35│  «concrete+»a «structure»│ «concrete+»b                                                                            «structure»│    «concrete»título que pide más de una
+36│  «structure»──┼──────────                                                                    │    «concrete»línea en el carril
+37│  «concrete»1 «structure»│ «concrete»dos y más                                                                    «structure»│    «muted»T11 tarea número 11 con un
+39│  «yellow»▸ «muted»searches  «concrete»x · notas.md                                                         «structure»│    «muted»línea en el carril
+── 88 {"key":"shift+enter"}
+── 89 {"event":{"type":"text","block":0,"text":"\n\n"}}
+── 90 {"key":"ctrl+b"}

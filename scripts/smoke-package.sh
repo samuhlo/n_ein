@@ -54,7 +54,7 @@ if "$target/bin/n-ein" --project "$project" tui < /dev/null > /dev/null 2> "$tes
   exit 1
 fi
 rg -q 'nein tui necesita una terminal' "$test_dir/tui-err"
-# La interfaz en TypeScript abre, responde y se retoma desde el paquete instalado.
+# La interfaz de sesión abre, responde y se retoma desde el paquete instalado.
 N_EIN_PRODUCT_ROOT="$target" bun run "$repo_dir/tests/session/launcher.ts" > /dev/null
 
 # La ruta nueva también funciona desde el paquete, antes de crear sesiones o llamar al modelo.

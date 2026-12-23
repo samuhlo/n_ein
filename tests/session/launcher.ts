@@ -1,6 +1,6 @@
 // =============================================================================
 // [CHECK] LA INTERFAZ DESDE EL LANZADOR
-// bin/n-ein-dev en una pseudo-terminal: abre la interfaz en TypeScript con los
+// bin/n-ein-dev en una pseudo-terminal: abre la interfaz de n_ein con los
 // argumentos, el hogar y las extensiones de siempre, y sin la variable abre Pi.
 // =============================================================================
 import { strict as assert } from "node:assert";
@@ -39,7 +39,7 @@ function open(command: string[], extra: Record<string, string> = {}): Session {
 }
 
 const launcher = join(product, "bin/n-ein-dev");
-const session = open([launcher], { N_EIN_SESSION_APP: "ts" });
+const session = open([launcher], { N_EIN_SESSION_APP: "nein" });
 await until("la interfaz abierta", () => session.text().includes("enter envía"), session.text);
 session.type("hola", KEY.enter);
 await until("la respuesta", () => session.text().includes("TUI_DONE sin herramienta."), session.text);
@@ -57,7 +57,7 @@ assert.ok(!inherited.includes("N_EIN_SESSION_APP="), "lo que lance la sesión no
 assert.match(inherited, new RegExp(`^PI_CODING_AGENT_DIR=${home}$`, "m"), "el hogar es el del lanzador");
 
 // [FLOW] Continuar trae lo dicho; sin la variable, el lanzador abre Pi como siempre
-const again = open([launcher, "--continue"], { N_EIN_SESSION_APP: "ts" });
+const again = open([launcher, "--continue"], { N_EIN_SESSION_APP: "nein" });
 await until("la conversación anterior", () => again.text().includes("TUI_DONE tras la herramienta."), again.text);
 again.type(KEY.ctrlD);
 assert.equal(await again.exited, 0);
@@ -70,7 +70,7 @@ writeFileSync(join(area, "claude"), `#!/bin/sh
 [ -t 0 ] && [ -t 1 ] && printf 'CLAUDE con terminal\\n'
 printf '%s\\n' "$@" > "${join(area, "relevo")}"
 `, { mode: 0o755 });
-const handoff = open([launcher], { N_EIN_SESSION_APP: "ts", N_EIN_CLAUDE_BIN: join(area, "claude"), N_EIN_CLAUDE_DIR: join(area, "claude-home") });
+const handoff = open([launcher], { N_EIN_SESSION_APP: "nein", N_EIN_CLAUDE_BIN: join(area, "claude"), N_EIN_CLAUDE_DIR: join(area, "claude-home") });
 await until("la interfaz abierta", () => handoff.text().includes("enter envía"), handoff.text);
 handoff.type("relevo: sigamos con Claude", KEY.enter);
 assert.equal(await handoff.exited, 0, handoff.text().slice(-1500));
@@ -84,7 +84,7 @@ const herdr = createServer((socket) => socket.setEncoding("utf8").on("data", (li
   told.push(request);
   socket.end(`${JSON.stringify({ id: request.id, result: { pane: { focused: true } } })}\n`);
 })).listen(join(area, "herdr"));
-const watched = open([launcher], { N_EIN_SESSION_APP: "ts", HERDR_ENV: "1", HERDR_SOCKET_PATH: join(area, "herdr"), HERDR_PANE_ID: "w1:p1" });
+const watched = open([launcher], { N_EIN_SESSION_APP: "nein", HERDR_ENV: "1", HERDR_SOCKET_PATH: join(area, "herdr"), HERDR_PANE_ID: "w1:p1" });
 await until("la interfaz abierta", () => watched.text().includes("enter envía"), watched.text);
 watched.type("hola", KEY.enter);
 await until("la respuesta", () => watched.text().includes("TUI_DONE sin herramienta."), watched.text);
@@ -95,29 +95,56 @@ herdr.close();
 assert.ok(told.some(({ method, params }) => method === "pane.report_agent" && params.agent === "n_ein-tui" && params.state === "working"), JSON.stringify(told));
 assert.equal(told.at(-1)?.method, "pane.release_agent");
 
+// [FLOW] La ruta del hook de Moshi en la lista enciende los avisos integrados, sin cargar otro emisor
+const own = join(area, "casa"), hooks = join(own, ".pi/agent/extensions");
+mkdirSync(hooks, { recursive: true });
+mkdirSync(join(area, "bin"));
+writeFileSync(join(hooks, "moshi-hooks.ts"), "throw new Error('no se carga');\n");
+writeFileSync(join(area, "bin/moshi-hook"), `#!/bin/sh\ncat >> "${join(area, "moshi")}"\n`, { mode: 0o755 });
+writeFileSync(join(area, "extensions-moshi"), `${join(root, "tests/fixtures/tui-provider.ts")}\n~/.pi/agent/extensions/moshi-hooks.ts\n`);
+const phone = open([launcher], { N_EIN_SESSION_APP: "nein", HOME: own, PATH: `${join(area, "bin")}:${process.env.PATH}`, N_EIN_PI_EXTENSIONS_FILE: join(area, "extensions-moshi") });
+await until("la interfaz abierta", () => phone.text().includes("enter envía"), phone.text);
+phone.type("hola", KEY.enter);
+await until("la respuesta", () => phone.text().includes("TUI_DONE sin herramienta."), phone.text);
+await until("el aviso a Moshi", () => existsSync(join(area, "moshi")), phone.text);
+phone.type(KEY.ctrlD);
+assert.equal(await phone.exited, 0);
+
+// [FLOW] doctor abre Pi como la interfaz, sin terminal ni modelo, y sale
+const check = (extra: Record<string, string>): { status: number | null; stdout: string; stderr: string } =>
+  spawnSync(launcher, ["--check", "--no-session"], { cwd: project, env: { ...env, N_EIN_SESSION_APP: "nein", ...extra }, encoding: "utf8", input: "" });
+const ready = check({});
+assert.match(ready.stdout, /^sesión lista: \d+ comandos$/m, ready.stderr);
+assert.equal(ready.status, 0);
+writeFileSync(join(area, "rota.ts"), "throw new Error('extensión rota');\n");
+writeFileSync(join(area, "extensions-rota"), `${join(area, "rota.ts")}\n`);
+const broken = check({ N_EIN_PI_EXTENSIONS_FILE: join(area, "extensions-rota") });
+assert.equal(broken.status, 70);
+assert.match(broken.stderr, /SESSION_CHECK.*rota\.ts/);
+
 // [FLOW] Lo que no puede abrir lo dice y no deja la terminal tomada
-const missing = open([launcher, "--session", "no-existe"], { N_EIN_SESSION_APP: "ts" });
+const missing = open([launcher, "--session", "no-existe"], { N_EIN_SESSION_APP: "nein" });
 await until("por qué no abre", () => missing.text().includes("no hay ninguna sesión «no-existe»"), missing.text);
 missing.type("q");
 assert.equal(await missing.exited, 0);
-const unprepared = open([launcher], { N_EIN_SESSION_APP: "ts", N_EIN_AGENT_DIR: join(process.env.HOME ?? "", ".pi/agent") });
+const unprepared = open([launcher], { N_EIN_SESSION_APP: "nein", N_EIN_AGENT_DIR: join(process.env.HOME ?? "", ".pi/agent") });
 await until("lo que dijo el lanzador", () => unprepared.text().includes("HOME_INVALID"), unprepared.text);
 unprepared.type("q");
 assert.equal(await unprepared.exited, 64, "el fallo del lanzador es el de la orden");
 // [FLOW] Salir mientras se crea el índice no espera a que termine, ni lo deja en marcha
 writeFileSync(join(area, "codegraph-lento"), "#!/bin/sh\nsleep 47\n", { mode: 0o755 });
-const hurried = open([launcher], { N_EIN_SESSION_APP: "ts", N_EIN_CODEGRAPH_BIN: join(area, "codegraph-lento"), N_EIN_CODEGRAPH_ALLOW_TEMP: "1" });
+const hurried = open([launcher], { N_EIN_SESSION_APP: "nein", N_EIN_CODEGRAPH_BIN: join(area, "codegraph-lento"), N_EIN_CODEGRAPH_ALLOW_TEMP: "1" });
 await until("la interfaz antes que Pi", () => hurried.text().includes("enter envía"), hurried.text);
 await until("el índice en marcha", () => spawnSync("pgrep", ["-f", "sleep 47"]).status === 0, hurried.text);
 const left = Date.now();
 hurried.type(KEY.ctrlD);
-await hurried.exited;
+assert.equal(await hurried.exited, 0, "salir a propósito no es un fallo");
 assert.ok(Date.now() - left < 3_000, "salir no espera al índice");
 assert.equal(spawnSync("pgrep", ["-f", "sleep 47"]).status, 1, "el índice a medias no sigue vivo");
-const piped = spawnSync(launcher, [], { cwd: project, env: { ...env, N_EIN_SESSION_APP: "ts" }, encoding: "utf8", input: "" });
+const piped = spawnSync(launcher, [], { cwd: project, env: { ...env, N_EIN_SESSION_APP: "nein" }, encoding: "utf8", input: "" });
 assert.equal(piped.status, 64, piped.stderr);
 const unknown = spawnSync(launcher, [], { cwd: project, env: { ...env, N_EIN_SESSION_APP: "otra" }, encoding: "utf8", input: "" });
 assert.equal(unknown.status, 64, unknown.stderr);
 
-console.log("sesión TS: lanzador, entorno, continuar, relevo, Herdr, Pi sin cambios y fallos de apertura");
+console.log("sesión: lanzador, entorno, continuar, relevo, Herdr, Moshi, doctor, Pi sin cambios y fallos de apertura");
 process.exit(0);

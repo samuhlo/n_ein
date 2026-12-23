@@ -9,7 +9,6 @@ import (
 	tea "charm.land/bubbletea/v2"
 
 	"n_ein/internal/brand"
-	"n_ein/internal/tui"
 )
 
 const (
@@ -53,9 +52,9 @@ func TestSessionsReopenWhereTheyWereUsed(t *testing.T) {
 	if own := sessionRow(t, state, ownSession); own.action != "resume-pi:"+ownSession || !strings.HasPrefix(own.label, "Pi ") {
 		t.Fatalf("antes de usarla en nein tui es una sesión de Pi: %+v", own)
 	}
-	remember := rememberTUISession("dev")
-	remember(ownSession)
-	remember(ownSession)
+	path := filepath.Join(os.Getenv("N_EIN_HOME"), "dev", "tui-sessions.json")
+	// Lo que escribe la interfaz (session/src/stored.ts), con algo que no es una sesión.
+	write(t, path, `{"schema":1,"sessions":["../../otro","","`+ownSession+`"]}`)
 	state = loadState(root, project)
 	own, other := sessionRow(t, state, ownSession), sessionRow(t, state, piSession)
 	if own.action != "resume-tui:"+ownSession || !strings.HasPrefix(own.label, "tui ") || own.source != "nein tui" || !strings.Contains(own.value, "interfaz propia") {
@@ -64,38 +63,19 @@ func TestSessionsReopenWhereTheyWereUsed(t *testing.T) {
 	if other.action != "resume-pi:"+piSession || !strings.HasPrefix(other.label, "Pi ") || other.source != "sesión" {
 		t.Fatalf("la sesión de Pi: %+v", other)
 	}
-	// Lo apuntado sobrevive a otro proceso, no se repite y solo lo lee su dueño.
-	path := filepath.Join(os.Getenv("N_EIN_HOME"), "dev", "tui-sessions.json")
-	data, _ := os.ReadFile(path)
-	if strings.Count(string(data), ownSession) != 1 {
-		t.Fatalf("apuntado: %s", data)
-	}
-	if info, err := os.Stat(path); err != nil || info.Mode().Perm() != 0o600 {
-		t.Fatalf("permisos: %v %v", info, err)
-	}
-	rememberTUISession("dev")(piSession)
-	if sessions := tuiSessions("dev"); !sessions[ownSession] || !sessions[piSession] {
-		t.Fatalf("apuntadas: %v", sessions)
-	}
-	// Abrirla con Pi desde el launcher la devuelve a Pi.
+	write(t, path, `{"schema":1,"sessions":["`+ownSession+`","`+piSession+`"]}`)
+	// Abrirla con Pi desde el launcher la devuelve a Pi, sin tocar las demás.
 	forgetTUISession("dev", ownSession)
 	if sessions := tuiSessions("dev"); sessions[ownSession] || !sessions[piSession] {
 		t.Fatalf("apuntadas: %v", sessions)
 	}
-	// Un fichero ilegible no rompe la vista: todas vuelven a ser de Pi, y se puede volver a apuntar.
+	if info, err := os.Stat(path); err != nil || info.Mode().Perm() != 0o600 {
+		t.Fatalf("permisos: %v %v", info, err)
+	}
+	// Un fichero ilegible no rompe la vista: todas vuelven a ser de Pi.
 	os.WriteFile(path, []byte("{roto"), 0o600)
 	if own := sessionRow(t, loadState(root, project), ownSession); own.action != "resume-pi:"+ownSession {
 		t.Fatalf("con el fichero roto: %+v", own)
-	}
-	rememberTUISession("dev")(ownSession)
-	if !tuiSessions("dev")[ownSession] {
-		t.Fatal("no se pudo volver a apuntar")
-	}
-	// Un id que no es de sesión no se apunta.
-	rememberTUISession("dev")("")
-	rememberTUISession("dev")("../../otro")
-	if data, _ := os.ReadFile(path); strings.Contains(string(data), "otro") || strings.Contains(string(data), `""`) {
-		t.Fatalf("apuntado: %s", data)
 	}
 }
 
@@ -164,53 +144,5 @@ func TestResumeActionsNameTheInterface(t *testing.T) {
 		if _, _, err := resumeTarget(action); err == nil {
 			t.Errorf("%s: debía rechazarse", action)
 		}
-	}
-}
-
-// Ocultar el razonamiento es una preferencia que se conserva entre sesiones, por canal.
-func TestHideThinkingIsRemembered(t *testing.T) {
-	t.Setenv("N_EIN_HOME", t.TempDir())
-	if hideThinking("dev") {
-		t.Fatal("sin preferencia guardada, el razonamiento se ve")
-	}
-	saveHideThinking("dev")(true)
-	if !hideThinking("dev") || hideThinking("preview") {
-		t.Fatalf("dev %v, preview %v", hideThinking("dev"), hideThinking("preview"))
-	}
-	path := filepath.Join(os.Getenv("N_EIN_HOME"), "dev", "tui.json")
-	if info, err := os.Stat(path); err != nil || info.Mode().Perm() != 0o600 {
-		t.Fatalf("permisos: %v %v", info, err)
-	}
-	saveHideThinking("dev")(false)
-	if hideThinking("dev") {
-		t.Fatal("volver a enseñarlo también se guarda")
-	}
-	// Un fichero que no se entiende equivale a no tener preferencia.
-	os.WriteFile(path, []byte("{roto"), 0o600)
-	if hideThinking("dev") {
-		t.Fatal("con el fichero roto se enseña")
-	}
-}
-
-// El nivel de movimiento se conserva por canal, y guardarlo no pisa la otra preferencia.
-func TestMotionIsRememberedBesideHideThinking(t *testing.T) {
-	t.Setenv("N_EIN_HOME", t.TempDir())
-	if got := motion("dev"); got != tui.MotionFull {
-		t.Fatalf("sin preferencia guardada, movimiento completo: %v", got)
-	}
-	saveHideThinking("dev")(true)
-	saveMotion("dev")(tui.MotionOff)
-	if got := motion("dev"); got != tui.MotionOff || !hideThinking("dev") {
-		t.Fatalf("movimiento %v, razonamiento oculto %v", got, hideThinking("dev"))
-	}
-	saveHideThinking("dev")(false)
-	if got := motion("dev"); got != tui.MotionOff || motion("preview") != tui.MotionFull {
-		t.Fatalf("tras cambiar la otra preferencia: %v; en otro canal: %v", got, motion("preview"))
-	}
-	// Un nivel que no se entiende equivale a no tener preferencia.
-	path := filepath.Join(os.Getenv("N_EIN_HOME"), "dev", "tui.json")
-	os.WriteFile(path, []byte(`{"schema":1,"motion":"potato"}`), 0o600)
-	if got := motion("dev"); got != tui.MotionFull {
-		t.Fatalf("nivel desconocido: %v", got)
 	}
 }

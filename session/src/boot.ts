@@ -5,7 +5,7 @@
 // y el entorno con los que arrancaría Pi; si no puede, por qué.
 // =============================================================================
 import { spawnSync } from "node:child_process";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { clean } from "./text.ts";
 
@@ -35,7 +35,8 @@ export async function prepared(argv: string[]): Promise<string[]> {
 /** Quien sale a media preparación no espera a que termine: crear el índice de un proyecto puede tardar minutos. */
 export function abandonPreparation(): void {
   const dir = process.env.N_EIN_BOOT;
-  if (!dir || existsSync(join(dir, "ready"))) return;
+  if (!dir || existsSync(join(dir, "ready")) || existsSync(join(dir, "failed"))) return;
+  writeFileSync(join(dir, "left"), "");
   const children = (pid: number): number[] => spawnSync("pgrep", ["-P", String(pid)], { encoding: "utf8" }).stdout.split("\n").map(Number).filter(Boolean);
   const tree = (pid: number): number[] => children(pid).flatMap((child) => (child === process.pid ? [] : [child, ...tree(child)]));
   for (const pid of tree(process.ppid)) try { process.kill(pid, "SIGTERM"); } catch { /* ya había terminado */ }

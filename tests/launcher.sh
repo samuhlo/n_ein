@@ -165,13 +165,11 @@ rg -Fq "PI_EXT_CHECK :: list: $N_EIN_HOME/dev/pi-extensions" "$test_dir/err"
 N_EIN_PI_EXTENSIONS_FILE="$test_dir/sin-lista" "$repo_dir/bin/n-ein-dev" --print 'doctor'
 awk 'previous == "-e" { print } { previous = $0 }' "$N_EIN_CAPTURE" > "$test_dir/extensions"
 printf '%s\n' "$repo_dir/pi-package" | diff -u - "$test_dir/extensions"
-# Las rutas de los dos hooks oficiales activan los avisos integrados sin cargar dos emisores.
+# Un Pi sin terminal no avisa por ninguno, ni siquiera heredando la variable de una sesión, y las rutas
+# de los dos hooks oficiales no se cargan nunca: con terminal las atiende n_ein (tests/session/launcher.ts).
 unset N_EIN_MOSHI
 touch "$test_dir/home/.pi/agent/extensions/"{herdr-agent-state,moshi-hooks}.ts
 printf '%s\n' '~/.pi/agent/extensions/herdr-agent-state.ts' '~/.pi/agent/extensions/moshi-hooks.ts' > "$N_EIN_HOME/dev/pi-extensions"
-HOME="$test_dir/home" N_EIN_HANDOFF_OUT="$test_dir/return" "$repo_dir/bin/n-ein-dev" --mode rpc
-rg -Fxq 'rpc|1' "$N_EIN_CAPTURE.ui"
-absent 'herdr-agent-state.ts|moshi-hooks.ts' "$N_EIN_CAPTURE"
 HOME="$test_dir/home" N_EIN_SESSION_UI=rpc "$repo_dir/bin/n-ein-dev" --mode rpc
 rg -Fxq '|' "$N_EIN_CAPTURE.ui"
 absent 'herdr-agent-state.ts|moshi-hooks.ts' "$N_EIN_CAPTURE"

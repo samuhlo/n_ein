@@ -20,4 +20,4 @@ assert.deepEqual(events.at(-1), { type: "settled", aborted: true });
 assert.equal(count("withdrawn"), 1, "la pregunta abierta se retira al interrumpir");
 await demo.close();
 assert.deepEqual(events.at(-1), { type: "exited" });
-console.log("sesión TS: demo entera e interrumpida");
+console.log("sesión: demo entera e interrumpida");

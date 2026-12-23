@@ -92,8 +92,7 @@ export function openModels(s: Session): void {
         ({ defaults, saved } = stored(s));
         rows.push("principal", ...CLASSES, "claude");
       } catch (error) {
-        // Qué fichero es ya se sabe: la ruta no cabe en una línea.
-        broken = (error instanceof Error ? error.message : String(error)).replace(/: \/\S+/, "");
+        broken = reasonOf(error);
       }
     }
     s.models = {
@@ -242,6 +241,10 @@ function savedValue(s: Session, v: ModelsView, row: Row): string {
   return drafted ? `${drafted.model} · ${drafted.thinking}` : s.w.packageValue;
 }
 
+// Qué fichero es ya se sabe, y su ruta no cabe en una línea: queda lo que falla dentro de él.
+const reasonOf = (error: unknown): string =>
+  (error instanceof Error ? error.message : String(error)).replace(/^(models\.json inválido): .*?(?: \(([^()]+)\))?$/, (_, what: string, where?: string) => (where ? `${what}: ${where}` : what));
+
 const profileName = (s: Session, name: string): string => (name === LOOSE ? s.w.profileLoose : name || s.w.profilePackage);
 
 /** Escribe las filas cambiadas y aplica la de la sesión. Si no se puede escribir, el panel sigue abierto con el motivo. */
@@ -257,7 +260,7 @@ function save(s: Session, v: ModelsView): void {
     try {
       replaceModels(s.options.packageRoot, profiles ? { ...table, profile: draft.profile || null, profiles: draft.profiles } : table, s.options.channel);
     } catch (error) {
-      v.failure = error instanceof Error ? error.message : String(error);
+      v.failure = reasonOf(error);
       return;
     }
     if (profiles) s.note("info", s.w.profileSaved(profileName(s, currentProfile(v))));

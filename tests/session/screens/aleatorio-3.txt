@@ -1,0 +1,194 @@
+── 1 {"resize":[80,24]}
+24 filas
+ 0│  n_ein   session                                           proyecto · preview
+ 1│
+ 2│
+ 3│
+ 4│
+ 5│
+ 6│
+ 7│
+ 8│
+ 9│  /        commands, skills and templates
+10│  @        a file of the project
+11│  ctrl+t   show or hide the thinking
+12│  ctrl+o   unfold the output of the tools
+13│
+14│
+15│
+16│
+17│
+18│  ────────────────────────────────────────────────────────────────────────────
+19│  ▸ tell me what you need
+20│
+21│  enter sends · ? help · ctrl+c quit
+22│  9/24 ▸ T10 tarea número 10 con un título que pide más de una línea en el ca…
+23│
+título n_ein · proyecto
+cursor [4,19]
+── 2 {"wait":160}
+ 3│     ▀
+ 4│    ▀█
+ 5│     █
+ 6│    ▀▀▀
+── 3 {"key":"enter"}
+── 4 {"event":{"type":"text","block":0,"text":"```ts\nconst a = 1; // x\n"}}
+ 2│  ┌─ ts
+ 3│  │ const a = 1; // x
+ 4│  │
+ 5│
+ 6│
+ 9│
+10│
+11│
+12│
+19│  ▸
+21│  enter sends · tab blocks · ? help · ctrl+c quit
+── 5 {"event":{"type":"toolStart","id":"t1","name":"edit","args":{"path":"docs/guia.md","command":"bun test","pattern":"x"}}}
+ 6│  ▸ edits     docs/guia.md
+── 6 {"text":"n"}
+19│  ▸ n
+cursor [5,19]
+── 7 {"event":{"type":"settled","aborted":false}}
+── 8 {"key":"y"}
+19│  ▸ ny
+cursor [6,19]
+── 9 {"event":{"type":"text","block":0,"text":"- elemento\n"}}
+ 4│  │ - elemento
+ 5│  │
+ 6│
+ 7│  ▸ edits     docs/guia.md
+── 10 {"wait":160}
+── 11 {"event":{"type":"toolEnd","id":"t1","name":"bash","output":"una\ndos","failed":false,"ran":true}}
+ 7│  ▸ edits     docs/guia.md  · edited
+── 12 {"key":"alt+k"}
+ 0│  n_ein   actions                                           proyecto · preview
+ 2│  // 001  ACTIONS  1 of 16
+ 3│
+ 4│▸ /new           starts a new conversation
+ 5│  /clear         starts a new conversation
+ 6│  /models        models for this session and each job class
+ 7│  /compact       summarises the conversation to free context
+ 8│  /motion        full, calm or off
+ 9│  /sessions      another saved session of this project
+10│  /quit          closes the session
+11│  alt+p          session permissions
+12│  ctrl+b         hide or show the rail
+13│  ctrl+t         hide or show the thinking
+14│  ctrl+o         unfold or fold the output of the tools
+15│  alt+t          unfold or fold the tasks in the rail
+19│  ▸ type to filter
+21│  ↑↓ move · enter choose · esc back
+cursor null
+── 13 {"text":"/sesiones"}
+ 2│  // 001  ACTIONS
+ 4│  no matches
+ 5│
+ 6│
+ 7│
+ 8│
+ 9│
+10│
+11│
+12│
+13│
+14│
+15│
+19│  ▸ /sesiones█
+── 14 {"mouse":"press","at":[9,10]}
+── 15 {"mouse":"release","at":[9,10]}
+── 16 {"event":{"type":"text","block":0,"text":"Un parrafo con **negrita** y `codigo`. "}}
+── 17 {"event":{"type":"text","block":0,"text":"- elemento\n"}}
+── 18 {"mouse":"press","at":[109,11]}
+── 19 {"mouse":"drag","at":[100,15]}
+── 20 {"mouse":"release","at":[109,11]}
+16│  ? nothing to copy
+── 21 {"event":{"type":"toolStart","id":"t2","name":"ls","args":{"path":"notas.md","command":"bun test","pattern":"x"}}}
+── 22 {"key":"c"}
+19│  ▸ /sesionesc█
+── 23 {"event":{"type":"toolStart","id":"t3","name":"grep","args":{"path":"go/cmd/n-ein/ui.go","command":"bun test","pattern":"x"}}}
+── 24 {"key":"ctrl+o"}
+── 25 {"event":{"type":"toolEnd","id":"t2","name":"bash","output":"una\ndos","failed":false,"ran":true}}
+── 26 {"key":"y"}
+19│  ▸ /sesionescy█
+── 27 {"event":{"type":"toolStart","id":"t4","name":"bash","args":{"path":"src/ñandú/índice.ts","command":"bun test","pattern":"x"}}}
+── 28 {"wait":2500}
+── 29 {"wait":700}
+── 30 {"event":{"type":"toolEnd","id":"t3","name":"bash","output":"línea 1\nlínea 2\nlínea 3\nlínea 4\nlínea 5\nlínea 6\nlínea 7\nlínea 8\nlínea 9\nlínea 10\nlínea 11\nlínea 12\nlínea 13\nlínea 14\nlínea 15\nlínea 16\nlínea 17\nlínea 18\nlínea 19\nlínea 20\nlínea 21\nlínea 22\nlínea 23\nlínea 24\nlínea 25\nlínea 26\nlínea 27\nlínea 28\nlínea 29\nlínea 30\nlínea 31\nlínea 32\nlínea 33\nlínea 34\nlínea 35\nlínea 36\nlínea 37\nlínea 38\nlínea 39\nlínea 40\nlínea 41\nlínea 42\nlínea 43\nlínea 44\nlínea 45\nlínea 46\nlínea 47\nlínea 48\nlínea 49\nlínea 50","failed":false,"ran":true}}
+── 31 {"mouse":"press","at":[0,10]}
+── 32 {"mouse":"drag","at":[34,22]}
+── 33 {"mouse":"release","at":[0,10]}
+── 34 {"key":"j"}
+19│  ▸ /sesionescyj█
+── 35 {"key":"ctrl+t"}
+── 36 {"event":{"type":"message","stop":"toolUse","error":"","blocks":[]}}
+── 37 {"key":"down"}
+── 38 {"mouse":"press","at":[108,15]}
+── 39 {"mouse":"drag","at":[46,1]}
+ 4│  «~»no matches
+── 40 {"mouse":"release","at":[108,15]}
+ 4│  no matches
+16│  · copied · 1 line
+→ "copia no matches"
+── 41 {"event":{"type":"toolEnd","id":"t4","name":"bash","output":"línea 1\nlínea 2\nlínea 3\nlínea 4\nlínea 5\nlínea 6\nlínea 7\nlínea 8\nlínea 9\nlínea 10\nlínea 11\nlínea 12\nlínea 13\nlínea 14\nlínea 15\nlínea 16\nlínea 17\nlínea 18\nlínea 19\nlínea 20\nlínea 21\nlínea 22\nlínea 23\nlínea 24\nlínea 25\nlínea 26\nlínea 27\nlínea 28\nlínea 29\nlínea 30\nlínea 31\nlínea 32\nlínea 33\nlínea 34\nlínea 35\nlínea 36\nlínea 37\nlínea 38\nlínea 39\nlínea 40\nlínea 41\nlínea 42\nlínea 43\nlínea 44\nlínea 45\nlínea 46\nlínea 47\nlínea 48\nlínea 49\nlínea 50","failed":false,"ran":true}}
+── 42 {"key":"alt+k"}
+── 43 {"key":"enter"}
+── 44 {"key":"right"}
+── 45 {"event":{"type":"toolStart","id":"t5","name":"write","args":{"path":"docs/guia.md","command":"bun test","pattern":"x"}}}
+── 46 {"key":"alt+down"}
+── 47 {"event":{"type":"settled","aborted":false}}
+── 48 {"event":{"type":"settled","aborted":false}}
+── 49 {"key":"c"}
+19│  ▸ /sesionescyjc█
+── 50 {"event":{"type":"toolStart","id":"t6","name":"grep","args":{"path":"go/cmd/n-ein/ui_test.go","command":"bun test","pattern":"x"}}}
+── 51 {"key":"alt+down"}
+── 52 {"text":"/nuevo"}
+19│  ▸ /sesionescyjc/nuevo█
+── 53 {"event":{"type":"toolStart","id":"t7","name":"ls","args":{"path":"go/cmd/n-ein/ui.go","command":"bun test","pattern":"x"}}}
+── 54 {"resize":[38,24]}
+ 0│
+ 1│  terminal too small
+ 2│  40×10
+ 4│
+16│
+18│
+19│
+21│
+22│
+── 55 {"key":"k"}
+── 56 {"key":"ctrl+p"}
+── 57 {"key":"["}
+── 58 {"text":"s"}
+── 59 {"key":"right"}
+── 60 {"event":{"type":"text","block":0,"text":"- elemento\n"}}
+── 61 {"key":"backspace"}
+── 62 {"key":"shift+up"}
+── 63 {"event":{"type":"settled","aborted":false}}
+── 64 {"wheel":-1,"at":[10,8]}
+── 65 {"key":"backspace"}
+── 66 {"text":"/mod"}
+── 67 {"event":{"type":"thinking","block":0,"text":"- elemento\n"}}
+── 68 {"event":{"type":"toolEnd","id":"t5","name":"bash","output":"una\ndos","failed":true,"ran":true}}
+── 69 {"event":{"type":"question","question":{"id":"p1","method":"confirm","title":"¿Sigo?","options":["una — con nota","dos"],"message":"un mensaje"}}}
+título ? n_ein · proyecto
+── 70 {"event":{"type":"settled","aborted":false}}
+── 71 {"key":"ctrl+up"}
+── 72 {"key":"ctrl+u"}
+── 73 {"text":"@ui"}
+── 74 {"key":"]"}
+── 75 {"event":{"type":"toolStart","id":"t8","name":"read","args":{"path":"go/cmd/n-ein/ui.go","command":"bun test","pattern":"x"}}}
+── 76 {"event":{"type":"toolStart","id":"t9","name":"grep","args":{"path":"notas.md","command":"bun test","pattern":"x"}}}
+── 77 {"key":"ctrl+u"}
+── 78 {"text":"n"}
+── 79 {"event":{"type":"message","stop":"stop","error":"","blocks":[]}}
+── 80 {"event":{"type":"toolStart","id":"t10","name":"nein_ask","args":{"path":"src/ñandú/índice.ts","command":"bun test","pattern":"x"}}}
+── 81 {"survey":{"doc":true,"objective":"el aviso de versión nueva cabe en 80 columnas sin mover el menú","tasks":[{"state":"done","text":"T1 · reproducir en 80 columnas — test rojo"},{"state":"done","text":"T2 · test del recorte — verde"},{"state":"open","text":"T3 · partir el aviso por sus separadores sin cortar ninguna palabra — lo que entrega. Blocked by: T2."},{"state":"waiting","text":"T4 · notas de versión — espera: Samu"},{"state":"dropped","text":"T5 · otra cosa — descartada: no hace falta"},{"state":"open","text":"T6 · revisar en **Herdr** y por `ssh`"}],"changes":[{"path":"go/cmd/n-ein/ui.go","added":9,"removed":3},{"path":"go/cmd/n-ein/ui_test.go","added":14,"removed":0},{"path":"docs/una/carpeta/bastante/larga/para/que/no/quepa/notas-de-version.md","added":120,"removed":1040},{"path":"imagen.png","added":0,"removed":0}],"branch":"feat/aviso-80col","stats":{"session":"s-1","model":"nein/auto","thinking":"medium","contextPercent":38.2,"output":0}}}
+── 82 {"key":"h"}
+── 83 {"event":{"type":"toolStart","id":"t11","name":"read","args":{"path":"docs/guia.md","command":"bun test","pattern":"x"}}}
+── 84 {"event":{"type":"text","block":2,"text":"- elemento\n"}}
+── 85 {"key":"down"}
+── 86 {"event":{"type":"toolEnd","id":"t6","name":"bash","output":"una\ndos","failed":false,"ran":true}}
+── 87 {"event":{"type":"toolEnd","id":"t7","name":"bash","output":"","failed":false,"ran":true}}
+── 88 {"event":{"type":"text","block":2,"text":"// 003 Titulo\n"}}
+── 89 {"key":"home"}
+── 90 {"key":"up"}

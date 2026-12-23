@@ -1,0 +1,300 @@
+── 1 {"resize":[120,14]}
+14 filas
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                                    «faint»proyecto · preview
+ 1│
+ 2│  «muted»/        «faint»comandos, skills y plantillas                                           «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 3│  «muted»@        «faint»un fichero del proyecto                                                 «structure»│
+ 4│  «muted»ctrl+t   «faint»ver u ocultar el razonamiento                                           «structure»│  «faint»sin documento de trabajo
+ 5│  «muted»ctrl+o   «faint»desplegar la salida de las herramientas                                 «structure»│
+ 6│                                                                                   «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
+ 7│                                                                                   «structure»│
+ 8│                                                                                   «structure»│  «faint»sin cambios
+ 9│  «structure»──────────────────────────────────────────────────────────────────────────────   │
+10│  «yellow»▸ «faint»cuéntame qué necesitas                                                         «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
+11│                                                                                   «structure»│  «faint»↓ 5 más
+12│  «faint»enter envía · ? ayuda · ctrl+c salir
+13│
+título n_ein · proyecto
+cursor [4,10]
+── 2 {"key":"shift+enter"}
+ 8│  «structure»──────────────────────────────────────────────────────────────────────────────   │  «faint»sin cambios
+ 9│  «yellow»▸                                                                                «structure»│
+10│                                                                                   «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
+── 3 {"event":{"type":"toolStart","id":"t1","name":"nein_ask","args":{"path":"src/ñandú/índice.ts","command":"bun test","pattern":"x"}}}
+ 2│  «yellow»▸ «muted»pregunta                                                                       «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 3│                                                                                   «structure»│
+ 4│                                                                                   «structure»│  «faint»sin documento de trabajo
+ 5│                                                                                   «structure»│
+12│  «faint»enter envía · tab bloques · ? ayuda · ctrl+c salir
+── 4 {"resize":[38,9]}
+9 filas
+ 0│
+ 1│  terminal demasiado pequeña
+ 2│  40×10
+ 3│
+ 4│
+ 5│
+ 6│
+ 7│
+ 8│
+cursor null
+── 5 {"key":"?"}
+── 6 {"key":"pgup"}
+── 7 {"key":"tab"}
+── 8 {"event":{"type":"settled","aborted":false}}
+── 9 {"key":"ctrl+u"}
+── 10 {"key":"alt+t"}
+── 11 {"event":{"type":"toolStart","id":"t2","name":"read","args":{"path":"src/ñandú/índice.ts","command":"bun test","pattern":"x"}}}
+── 12 {"event":{"type":"toolStart","id":"t3","name":"write","args":{"path":"src/ñandú/índice.ts","command":"bun test","pattern":"x"}}}
+── 13 {"resize":[80,9]}
+── 14 {"key":"["}
+── 15 {"wait":160}
+── 16 {"event":{"type":"toolEnd","id":"t1","name":"bash","output":"","failed":false,"ran":true}}
+── 17 {"wait":160}
+── 18 {"event":{"type":"text","block":0,"text":"\n\n"}}
+── 19 {"event":{"type":"toolStart","id":"t4","name":"write","args":{"path":"src/ñandú/índice.ts","command":"bun test","pattern":"x"}}}
+── 20 {"event":{"type":"message","stop":"stop","error":"","blocks":[]}}
+── 21 {"key":"end"}
+── 22 {"event":{"type":"text","block":1,"text":"| a | b |\n|---|---|\n| 1 | dos y más |\n"}}
+── 23 {"event":{"type":"toolStart","id":"t5","name":"ls","args":{"path":"docs/guia.md","command":"bun test","pattern":"x"}}}
+── 24 {"key":"["}
+── 25 {"event":{"type":"toolEnd","id":"t2","name":"bash","output":"línea 1\nlínea 2\nlínea 3\nlínea 4\nlínea 5\nlínea 6\nlínea 7\nlínea 8\nlínea 9\nlínea 10\nlínea 11\nlínea 12\nlínea 13\nlínea 14\nlínea 15\nlínea 16\nlínea 17\nlínea 18\nlínea 19\nlínea 20\nlínea 21\nlínea 22\nlínea 23\nlínea 24\nlínea 25\nlínea 26\nlínea 27\nlínea 28\nlínea 29\nlínea 30\nlínea 31\nlínea 32\nlínea 33\nlínea 34\nlínea 35\nlínea 36\nlínea 37\nlínea 38\nlínea 39\nlínea 40\nlínea 41\nlínea 42\nlínea 43\nlínea 44\nlínea 45\nlínea 46\nlínea 47\nlínea 48\nlínea 49\nlínea 50","failed":false,"ran":true}}
+── 26 {"key":"j"}
+── 27 {"key":"y"}
+→ "copia línea 1\nlínea 2\nlínea 3\nlínea 4\nlínea 5\nlínea 6\nlínea 7\nlínea 8\nlínea 9\nlínea 10\nlínea 11\nlínea 12\nlínea 13\nlínea 14\nlínea 15\nlínea 16\nlínea 17\nlínea 18\nlínea 19\nlínea 20\nlínea 21\nlínea 22\nlínea 23\nlínea 24\nlínea 25\nlínea 26\nlínea 27\nlínea 28\nlínea 29\nlínea 30\nlínea 31\nlínea 32\nlínea 33\nlínea 34\nlínea 35\nlínea 36\nlínea 37\nlínea 38\nlínea 39\nlínea 40\nlínea 41\nlínea 42\nlínea 43\nlínea 44\nlínea 45\nlínea 46\nlínea 47\nlínea 48\nlínea 49\nlínea 50"
+── 28 {"key":"up"}
+── 29 {"key":"right"}
+── 30 {"wait":80}
+── 31 {"wait":160}
+── 32 {"text":"/"}
+── 33 {"event":{"type":"text","block":1,"text":"// 003 Título\n"}}
+── 34 {"wait":160}
+── 35 {"event":{"type":"question","question":{"id":"p1","method":"confirm","title":"¿Sigo?","options":["una — con nota","dos"],"message":"un mensaje"}}}
+título ? n_ein · proyecto
+── 36 {"event":{"type":"settled","aborted":true}}
+── 37 {"event":{"type":"toolEnd","id":"t3","name":"bash","output":"","failed":true,"ran":true}}
+── 38 {"resize":[112,24]}
+24 filas
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                            «faint»proyecto · preview
+ 1│
+ 2│«yellow/focusBand»▸«/focusBand» «added/focusBand»✓«/focusBand» «muted/focusBand»pregunta«/focusBand»    «faint/focusBand»·«/focusBand» «faint/focusBand»sin«/focusBand» «faint/focusBand»respuesta«/focusBand»                                         «»   «muted»┃  «yellow»// «structure»001  «concrete»ENCARGO
+ 3│  «added»✓ «muted»lee       src/ñandú/índice.ts  «faint»· 50 líneas                             «muted»┃
+ 4│  «removed»× «muted»escribe   src/ñandú/índice.ts  «faint»· falló                                 «muted»┃  «faint»sin documento de trabajo
+ 5│  «yellow»▸ «muted»escribe   «concrete»src/ñandú/índice.ts                                          «muted»┃
+ 6│                                                                           «muted»┃  «yellow»// «structure»002  «concrete»CAMBIOS
+ 7│  «concrete+»a «structure»│ «concrete+»b                                                                    «muted»┃
+ 8│  «structure»──┼──────────                                                            «muted»┃  «faint»sin cambios
+ 9│  «concrete»1 «structure»│ «concrete»dos y más                                                            «muted»┃
+10│  «yellow+»// 003 Título                                                            «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
+11│                                                                           «structure»│
+12│                                                                           «structure»│  «faint»modelo    «muted»auto · medium
+13│  «structure»────────────────────────────────────────────────────────────────── «faint»↓ 2   «structure»│  «faint»rama
+14│                                                                           «structure»│
+15│  «yellow»// «structure»001  «concrete»DECISIÓN                                                         «structure»│  «faint»contexto     «muted»–
+16│                                                                           «structure»│
+17│  «concrete»¿Sigo?                                                                   «structure»│
+18│                                                                           «structure»│
+19│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»no«/focusBand»                                                                  «»   «structure»│
+20│    «muted»sí                                                                     «structure»│
+21│                                                                           «structure»│
+22│  «faint»↑↓ mover · enter elegir · esc cancelar · tab plegar
+23│
+── 39 {"event":{"type":"text","block":1,"text":"- elemento\n"}}
+ 9│  «concrete»1 «structure»│ «concrete»dos y más                                                            «structure»│
+11│  «yellow»· «concrete»elemento                                                               «structure»│
+13│  «structure»────────────────────────────────────────────────────────────────── «faint»↓ 3   «structure»│  «faint»rama
+── 40 {"key":"c"}
+── 41 {"event":{"type":"message","stop":"error","error":"","blocks":[]}}
+13│  «structure»────────────────────────────────────────────────────────────────── «faint»↓ 4   «structure»│  «faint»rama
+── 42 {"event":{"type":"toolStart","id":"t6","name":"grep","args":{"path":"go/cmd/n-ein/ui.go","command":"bun test","pattern":"x"}}}
+ 8│  «structure»──┼──────────                                                            │  «faint»sin cambios
+13│  «structure»────────────────────────────────────────────────────────────────── «faint»↓ 5   «structure»│  «faint»rama
+── 43 {"event":{"type":"message","stop":"error","error":"","blocks":[]}}
+13│  «structure»────────────────────────────────────────────────────────────────── «faint»↓ 6   «structure»│  «faint»rama
+── 44 {"key":"pgup"}
+── 45 {"key":"y"}
+── 46 {"event":{"type":"message","stop":"error","error":"","blocks":[]}}
+ 7│  «concrete+»a «structure»│ «concrete+»b                                                                    «structure»│
+13│  «structure»────────────────────────────────────────────────────────────────── «faint»↓ 7   «structure»│  «faint»rama
+── 47 {"event":{"type":"message","stop":"toolUse","error":"","blocks":[]}}
+── 48 {"key":"tab"}
+ 2│«yellow/focusBand»▸«/focusBand» «added/focusBand»✓«/focusBand» «muted/focusBand»pregunta«/focusBand»    «faint/focusBand»·«/focusBand» «faint/focusBand»sin«/focusBand» «faint/focusBand»respuesta«/focusBand»                                         «»   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 3│  «added»✓ «muted»lee       src/ñandú/índice.ts  «faint»· 50 líneas                             «structure»│
+ 4│  «removed»× «muted»escribe   src/ñandú/índice.ts  «faint»· falló                                 «structure»│  «faint»sin documento de trabajo
+ 5│  «yellow»▸ «muted»escribe   «concrete»src/ñandú/índice.ts                                          «structure»│
+ 6│                                                                           «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
+13│  «yellow»▸ «muted»lista     «concrete»docs/guia.md                                                 «structure»│  «faint»rama
+14│  «faint»· interrumpido                                                           «structure»│
+15│  «removed»× falló                                                                  «structure»│  «faint»contexto     «muted»–
+16│  «yellow»▸ «muted»busca     «concrete»x · go/cmd/n-ein/ui.go                                       «structure»│
+17│  «removed»× falló                                                                  «structure»│
+18│  «removed»× falló                                                                  «structure»│
+19│                                                                           «structure»│
+20│                                                                           «structure»│
+22│
+23│  «yellow»tab abrir · ¿Sigo?
+── 49 {"text":" "}
+── 50 {"key":"left"}
+── 51 {"event":{"type":"text","block":1,"text":"- elemento\n"}}
+20│  «yellow»· «concrete»elemento                                                               «structure»│
+── 52 {"wait":80}
+── 53 {"event":{"type":"toolEnd","id":"t4","name":"bash","output":"una\ndos","failed":false,"ran":true}}
+ 5│  «added»✓ «muted»escribe   src/ñandú/índice.ts  «faint»· 0 líneas                              «structure»│
+── 54 {"key":"backspace"}
+── 55 {"key":"alt+k"}
+── 56 {"event":{"type":"toolStart","id":"t7","name":"write","args":{"path":"README.md","command":"bun test","pattern":"x"}}}
+22│  «yellow»▸ «muted»escribe   «concrete»README.md
+── 57 {"event":{"type":"text","block":1,"text":"\n\n"}}
+── 58 {"key":"k"}
+── 59 {"key":"backspace"}
+── 60 {"event":{"type":"message","stop":"stop","error":"","blocks":[]}}
+── 61 {"wait":80}
+── 62 {"key":"ctrl+b"}
+── 63 {"wait":160}
+── 64 {"key":"k"}
+── 65 {"event":{"type":"toolStart","id":"t8","name":"edit","args":{"path":"docs/guia.md","command":"bun test","pattern":"x"}}}
+ 2│  «added»✓ «muted»lee       src/ñandú/índice.ts  «faint»· 50 líneas                             «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 3│  «removed»× «muted»escribe   src/ñandú/índice.ts  «faint»· falló                                 «muted»┃
+ 4│  «added»✓ «muted»escribe   src/ñandú/índice.ts  «faint»· 0 líneas                              «muted»┃  «faint»sin documento de trabajo
+ 5│                                                                           «muted»┃
+ 6│  «concrete+»a «structure»│ «concrete+»b                                                                    «muted»┃  «yellow»// «structure»002  «concrete»CAMBIOS
+ 7│  «structure»──┼──────────                                                            «muted»┃
+ 8│  «concrete»1 «structure»│ «concrete»dos y más                                                            «muted»┃  «faint»sin cambios
+ 9│  «yellow+»// 003 Título                                                            «muted»┃
+10│  «yellow»· «concrete»elemento                                                               «muted»┃  «yellow»// «structure»003  «concrete»SESIÓN
+11│                                                                           «muted»┃
+12│  «yellow»▸ «muted»lista     «concrete»docs/guia.md                                                 «muted»┃  «faint»modelo    «muted»auto · medium
+13│  «faint»· interrumpido                                                           «muted»┃  «faint»rama
+14│  «removed»× falló                                                                  «muted»┃
+15│  «yellow»▸ «muted»busca     «concrete»x · go/cmd/n-ein/ui.go                                       «muted»┃  «faint»contexto     «muted»–
+16│  «removed»× falló                                                                  «muted»┃
+17│  «removed»× falló                                                                  «muted»┃
+18│                                                                           «muted»┃
+19│  «yellow»· «concrete»elemento                                                               «muted»┃
+20│                                                                           «muted»┃
+21│  «yellow»▸ «muted»escribe   «concrete»README.md                                                    «muted»┃
+22│  «yellow»▸ «muted»edita     «concrete»docs/guia.md
+── 66 {"text":"/movimiento"}
+── 67 {"event":{"type":"toolStart","id":"t9","name":"ls","args":{"path":"docs/guia.md","command":"bun test","pattern":"x"}}}
+ 2│  «removed»× «muted»escribe   src/ñandú/índice.ts  «faint»· falló                                 «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 3│  «added»✓ «muted»escribe   src/ñandú/índice.ts  «faint»· 0 líneas                              «structure»│
+ 4│                                                                           «muted»┃  «faint»sin documento de trabajo
+ 5│  «concrete+»a «structure»│ «concrete+»b                                                                    «muted»┃
+ 6│  «structure»──┼──────────                                                            «muted»┃  «yellow»// «structure»002  «concrete»CAMBIOS
+ 7│  «concrete»1 «structure»│ «concrete»dos y más                                                            «muted»┃
+ 8│  «yellow+»// 003 Título                                                            «muted»┃  «faint»sin cambios
+ 9│  «yellow»· «concrete»elemento                                                               «muted»┃
+10│                                                                           «muted»┃  «yellow»// «structure»003  «concrete»SESIÓN
+11│  «yellow»▸ «muted»lista     «concrete»docs/guia.md                                                 «muted»┃
+12│  «faint»· interrumpido                                                           «muted»┃  «faint»modelo    «muted»auto · medium
+13│  «removed»× falló                                                                  «muted»┃  «faint»rama
+14│  «yellow»▸ «muted»busca     «concrete»x · go/cmd/n-ein/ui.go                                       «muted»┃
+15│  «removed»× falló                                                                  «muted»┃  «faint»contexto     «muted»–
+17│                                                                           «muted»┃
+18│  «yellow»· «concrete»elemento                                                               «muted»┃
+19│                                                                           «muted»┃
+20│  «yellow»▸ «muted»escribe   «concrete»README.md                                                    «muted»┃
+21│  «yellow»▸ «muted»edita     «concrete»docs/guia.md                                                 «muted»┃
+22│  «yellow»▸ «muted»lista     «concrete»docs/guia.md
+── 68 {"event":{"type":"toolStart","id":"t10","name":"ls","args":{"path":"go/cmd/n-ein/ui_test.go","command":"bun test","pattern":"x"}}}
+ 2│  «added»✓ «muted»escribe   src/ñandú/índice.ts  «faint»· 0 líneas                              «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 3│                                                                           «structure»│
+ 4│  «concrete+»a «structure»│ «concrete+»b                                                                    «structure»│  «faint»sin documento de trabajo
+ 5│  «structure»──┼──────────                                                            «muted»┃
+ 6│  «concrete»1 «structure»│ «concrete»dos y más                                                            «muted»┃  «yellow»// «structure»002  «concrete»CAMBIOS
+ 7│  «yellow+»// 003 Título                                                            «muted»┃
+ 8│  «yellow»· «concrete»elemento                                                               «muted»┃  «faint»sin cambios
+ 9│                                                                           «muted»┃
+10│  «yellow»▸ «muted»lista     «concrete»docs/guia.md                                                 «muted»┃  «yellow»// «structure»003  «concrete»SESIÓN
+11│  «faint»· interrumpido                                                           «muted»┃
+12│  «removed»× falló                                                                  «muted»┃  «faint»modelo    «muted»auto · medium
+13│  «yellow»▸ «muted»busca     «concrete»x · go/cmd/n-ein/ui.go                                       «muted»┃  «faint»rama
+14│  «removed»× falló                                                                  «muted»┃
+16│                                                                           «muted»┃
+17│  «yellow»· «concrete»elemento                                                               «muted»┃
+18│                                                                           «muted»┃
+19│  «yellow»▸ «muted»escribe   «concrete»README.md                                                    «muted»┃
+20│  «yellow»▸ «muted»edita     «concrete»docs/guia.md                                                 «muted»┃
+21│  «yellow»▸ «muted»lista     «concrete»docs/guia.md                                                 «muted»┃
+22│  «yellow»▸ «muted»lista     «concrete»go/cmd/n-ein/ui_test.go
+── 69 {"event":{"type":"text","block":1,"text":"\n\n"}}
+── 70 {"key":"shift+enter"}
+── 71 {"event":{"type":"toolStart","id":"t11","name":"write","args":{"path":"src/ñandú/índice.ts","command":"bun test","pattern":"x"}}}
+ 2│                                                                           «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 3│  «concrete+»a «structure»│ «concrete+»b                                                                    «structure»│
+ 4│  «structure»──┼──────────                                                            │  «faint»sin documento de trabajo
+ 5│  «concrete»1 «structure»│ «concrete»dos y más                                                            «structure»│
+ 6│  «yellow+»// 003 Título                                                            «muted»┃  «yellow»// «structure»002  «concrete»CAMBIOS
+ 7│  «yellow»· «concrete»elemento                                                               «muted»┃
+ 8│                                                                           «muted»┃  «faint»sin cambios
+ 9│  «yellow»▸ «muted»lista     «concrete»docs/guia.md                                                 «muted»┃
+10│  «faint»· interrumpido                                                           «muted»┃  «yellow»// «structure»003  «concrete»SESIÓN
+11│  «removed»× falló                                                                  «muted»┃
+12│  «yellow»▸ «muted»busca     «concrete»x · go/cmd/n-ein/ui.go                                       «muted»┃  «faint»modelo    «muted»auto · medium
+13│  «removed»× falló                                                                  «muted»┃  «faint»rama
+15│                                                                           «muted»┃  «faint»contexto     «muted»–
+16│  «yellow»· «concrete»elemento                                                               «muted»┃
+17│                                                                           «muted»┃
+18│  «yellow»▸ «muted»escribe   «concrete»README.md                                                    «muted»┃
+19│  «yellow»▸ «muted»edita     «concrete»docs/guia.md                                                 «muted»┃
+20│  «yellow»▸ «muted»lista     «concrete»docs/guia.md                                                 «muted»┃
+21│  «yellow»▸ «muted»lista     «concrete»go/cmd/n-ein/ui_test.go                                      «muted»┃
+22│  «yellow»▸ «muted»escribe   «concrete»src/ñandú/índice.ts
+── 72 {"key":"j"}
+── 73 {"key":"ctrl+f"}
+── 74 {"key":"alt+k"}
+── 75 {"key":"["}
+── 76 {"event":{"type":"text","block":1,"text":"| a | b |\n|---|---|\n| 1 | dos y más |\n"}}
+ 2│  «yellow»· «concrete»elemento                                                               «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 3│                                                                           «structure»│
+ 4│  «yellow»▸ «muted»lista     «concrete»docs/guia.md                                                 «structure»│  «faint»sin documento de trabajo
+ 5│  «faint»· interrumpido                                                           «structure»│
+ 6│  «removed»× falló                                                                  «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
+ 7│  «yellow»▸ «muted»busca     «concrete»x · go/cmd/n-ein/ui.go                                       «structure»│
+ 8│  «removed»× falló                                                                  «structure»│  «faint»sin cambios
+ 9│  «removed»× falló                                                                  «muted»┃
+10│                                                                           «muted»┃  «yellow»// «structure»003  «concrete»SESIÓN
+11│  «yellow»· «concrete»elemento                                                               «muted»┃
+12│                                                                           «muted»┃  «faint»modelo    «muted»auto · medium
+13│  «yellow»▸ «muted»escribe   «concrete»README.md                                                    «muted»┃  «faint»rama
+14│  «yellow»▸ «muted»edita     «concrete»docs/guia.md                                                 «muted»┃
+15│  «yellow»▸ «muted»lista     «concrete»docs/guia.md                                                 «muted»┃  «faint»contexto     «muted»–
+16│  «yellow»▸ «muted»lista     «concrete»go/cmd/n-ein/ui_test.go                                      «muted»┃
+18│  «concrete+»a «structure»│ «concrete+»b                                                                    «muted»┃
+19│  «structure»──┼──────────                                                            «muted»┃
+20│  «concrete»1 «structure»│ «concrete»dos y más                                                            «muted»┃
+21│                                                                           «muted»┃
+── 77 {"text":"/movimiento"}
+── 78 {"key":"ctrl+n"}
+── 79 {"key":"ctrl+p"}
+── 80 {"event":{"type":"message","stop":"stop","error":"","blocks":[]}}
+── 81 {"key":"alt+k"}
+── 82 {"mouse":"press","at":[93,28]}
+── 83 {"mouse":"release","at":[93,28]}
+── 84 {"event":{"type":"text","block":0,"text":"日本語 "}}
+ 2│  «yellow»▸ «muted»lista     «concrete»docs/guia.md                                                 «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 3│  «faint»· interrumpido                                                           «structure»│
+ 4│  «removed»× falló                                                                  «structure»│  «faint»sin documento de trabajo
+ 5│  «yellow»▸ «muted»busca     «concrete»x · go/cmd/n-ein/ui.go                                       «structure»│
+ 7│  «removed»× falló                                                                  «structure»│
+ 8│                                                                           «structure»│  «faint»sin cambios
+ 9│  «yellow»· «concrete»elemento                                                               «structure»│
+11│  «yellow»▸ «muted»escribe   «concrete»README.md                                                    «muted»┃
+12│  «yellow»▸ «muted»edita     «concrete»docs/guia.md                                                 «muted»┃  «faint»modelo    «muted»auto · medium
+13│  «yellow»▸ «muted»lista     «concrete»docs/guia.md                                                 «muted»┃  «faint»rama
+14│  «yellow»▸ «muted»lista     «concrete»go/cmd/n-ein/ui_test.go                                      «muted»┃
+15│                                                                           «muted»┃  «faint»contexto     «muted»–
+16│  «concrete+»a «structure»│ «concrete+»b                                                                    «muted»┃
+17│  «structure»──┼──────────                                                            «muted»┃
+18│  «concrete»1 «structure»│ «concrete»dos y más                                                            «muted»┃
+19│                                                                           «muted»┃
+20│  «yellow»▸ «muted»escribe   «concrete»src/ñandú/índice.ts                                          «muted»┃
+22│  «concrete»日本語
+── 85 {"event":{"type":"settled","aborted":false}}
+── 86 {"text":"/"}
+── 87 {"key":"ctrl+p"}
+── 88 {"event":{"type":"message","stop":"toolUse","error":"","blocks":[]}}
+── 89 {"event":{"type":"toolEnd","id":"t5","name":"bash","output":"","failed":false,"ran":true}}
+ 2│  «added»✓ «muted»lista     docs/guia.md  «faint»· sin resultados                               «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+── 90 {"event":{"type":"toolEnd","id":"t6","name":"bash","output":"","failed":false,"ran":true}}
+ 5│  «added»✓ «muted»busca     x · go/cmd/n-ein/ui.go  «faint»· sin resultados                     «structure»│
