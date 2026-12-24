@@ -58,7 +58,7 @@ async function run(name: string, settings: object, args: string[]): Promise<{ ca
   const settings = { schema: 1, agents: {}, profiles: { otro: { principal: off("otro") } } };
   const { calls, offer, settings: after } = await run("fijo", settings, ["--model", "switch-test/agotado"]);
   assert.match(offer.title, /Límite de uso de Codex alcanzado.*cambio de modelos.*sin caché/);
-  assert.match(offer.options[0]!, /^Continuar a las /);
+  assert.match(offer.options[0]!, /^Continuar (?:el \S+ \d+ )?a las /);
   assert.equal(offer.options[1], "Cambiar al perfil «otro» y seguir ahora (otro · off)");
   assert.deepEqual(calls.map((call) => call.model), ["agotado", "otro"]);
   assert.match(calls[1]!.last, /Continúa donde lo dejaste\./);

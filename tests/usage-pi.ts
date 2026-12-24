@@ -53,7 +53,8 @@ clearTimeout(timer);
 assert.deepEqual(statuses().slice(0, 2), ["Codex 5h 37%", "Codex 5h 9% · sem 1%"], errors + text.slice(-2000));
 assert.match(statuses().at(-1) ?? "", /^Codex 5h 100% \(2h 0m\)$/);
 assert.match(offer?.title ?? "", /Límite de uso de Codex/, errors + text.slice(-2000));
-assert.match(offer?.options[0] ?? "", /^Continuar a las \d\d:\d\d \(en 2h 1m\)$/);
+// Pasadas las 22:00 la cuota vuelve mañana y se nombra el día; cuándo se dice lo fija tests/usage-resume.ts.
+assert.match(offer?.options[0] ?? "", /^Continuar (?:el \S+ \d+ )?a las \d\d:\d\d \(en 2h 1m\)$/);
 assert.ok(!text.includes("Continúa donde lo dejaste"), "cancelar no envía nada");
 
 // Otra sesión arranca con la última lectura a la vista, sin que el proveedor le haya respondido.
