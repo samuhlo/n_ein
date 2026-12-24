@@ -3,7 +3,7 @@
 Estado: activo · Rama: feat/arranque-e-instrucciones · Tests: ./scripts/check.sh (bun + go test)
 Autorización: implementación de los pedidos P1 a P9 en esta rama, elegida por Samu en el selector el 24 de diciembre. Push, PR, merge, versión e instalación personal quedan fuera.
 Objetivo: Pi abre en la mitad de tiempo, el agente lee lo que toca sin contradicciones, y salen del producto el equipo de agentes y los lanzadores en bash.
-Siguiente: T2.
+Siguiente: T3.
 
 ## Pedidos
 
@@ -28,7 +28,7 @@ Siguiente: T2.
 ## Tareas
 
 - [x] T1 · Arranque — `tests/launcher.sh`, `tests/handoff-launcher.sh`, `tests/codegraph-index.sh` (los tres fallan con el código anterior); Pi 1.000 → 440 ms por RPC y Claude 561 → 128 ms hasta abrirlo
-- [ ] T2 · Tildes del revisor — el texto partido entre trozos llega entero. Pedidos: P2. Blocked by: none.
+- [x] T2 · Tildes del revisor — `tests/previewer-engine.ts`: un Pi que parte la «ñ» en dos escrituras (rojo con el código anterior)
 - [ ] T3 · Revisión de acciones remotas en automático. Pedidos: P8. Blocked by: none.
 - [ ] T4 · Retirar el equipo de agentes. Pedidos: P7. Blocked by: none.
 - [ ] T5 · Suite en paralelo. Pedidos: P3. Blocked by: T4.

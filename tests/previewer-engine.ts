@@ -526,6 +526,29 @@ assert.equal(git("rev-parse", "main"), baseSha);
   assert.equal(summarizeEvents([spoke, silent]).error, "401 sin sesión");
 }
 
+// --- Una letra partida entre dos trozos de salida llega entera ----------------------------------
+{
+  const message = JSON.stringify({ type: "message_end", message: { role: "assistant", content: [{ type: "text", text: "revisión añadida" }], stopReason: "stop", usage: { input: 1, output: 1, cacheRead: 0 } } });
+  const at = Buffer.byteLength(message.slice(0, message.indexOf("ñ"))) + 1;
+  const whole = Buffer.from(message), octal = (part: Buffer): string => [...part].map((byte) => `\\${byte.toString(8).padStart(3, "0")}`).join("");
+  const pi = join(scratch, "pi-partido"), saved = { pi: process.env.N_EIN_PI_BIN, codegraph: process.env.N_EIN_CODEGRAPH_BIN };
+  writeFileSync(pi, `#!/bin/sh\nprintf '${octal(whole.subarray(0, at))}'\nsleep 0.3\nprintf '${octal(whole.subarray(at))}\\n'\n`, { mode: 0o755 });
+  process.env.N_EIN_PI_BIN = pi;
+  process.env.N_EIN_CODEGRAPH_BIN = join(scratch, "sin-codegraph");
+  const runDir = join(scratch, "split-run");
+  const split = await piRunner(packageRoot)({
+    cwd: repo, origin: repo, prompt: "x", runDir, model: "test/reviewer", thinking: "low",
+    signal: new AbortController().signal, timeoutMs: 20_000, execute: false,
+  });
+  assert.equal(split.error, null);
+  assert.equal(split.text, "revisión añadida");
+  assert.equal(readFileSync(join(runDir, "events.jsonl"), "utf8"), `${message}\n`);
+  for (const [name, value] of [["N_EIN_PI_BIN", saved.pi], ["N_EIN_CODEGRAPH_BIN", saved.codegraph]] as const) {
+    if (value === undefined) delete process.env[name];
+    else process.env[name] = value;
+  }
+}
+
 // --- Nada que revisar --------------------------------------------------------------------------
 {
   const controller = new AbortController();
