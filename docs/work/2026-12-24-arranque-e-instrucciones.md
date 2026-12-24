@@ -1,0 +1,45 @@
+# Arranque más rápido, instrucciones al día y menos código dormido
+
+Estado: activo · Rama: feat/arranque-e-instrucciones · Tests: ./scripts/check.sh (bun + go test)
+Autorización: implementación de los pedidos P1 a P9 en esta rama, elegida por Samu en el selector el 24 de diciembre. Push, PR, merge, versión e instalación personal quedan fuera.
+Objetivo: Pi abre en la mitad de tiempo, el agente lee lo que toca sin contradicciones, y salen del producto el equipo de agentes y los lanzadores en bash.
+Siguiente: T1.
+
+## Pedidos
+
+- P1 «Mejoras rápidas: arranque de Pi y Claude» → `bin/n-ein-dev`, `bin/n-ein-claude-dev`, `bin/n-ein-codegraph`. Sonda: `get_state` por RPC en este repo baja de 1.050 ms a unos 500; un proyecto sin índice lo sigue creando; un Pi de otra versión y `N_EIN_PI_BIN` se siguen comprobando; dos sincronizaciones a la vez no dejan el índice roto.
+- P2 «tildes del revisor» → `previewer/src/runner.ts`. Sonda: un Pi de mentira que parte la «ñ» en dos escrituras deja «añadida» en el informe.
+- P3 «suite en paralelo» → `scripts/check.sh` y la CI que lo llama. Sonda: tres vueltas seguidas en verde; una prueba que falla hace fallar la suite y dice cuál es y qué dijo.
+- P4 «restos» → `pi.md`, exports sin uso, la licencia en `docs/08-pendientes.md`, el caso A24 de `docs/04-pruebas.md` y la cabecera copiada de `bin/n-ein-work`. Sonda: búsqueda de cada nombre sin consumidores.
+- P5 «decisiones troceadas» → `docs/01-decisiones.md`, `docs/START_HERE.md`, `AGENTS.md` y los enlaces con ancla. Sonda: lo que se manda leer al empezar cabe en una lectura y ningún enlace queda roto; no se pierde ninguna decisión.
+- P6 «vision, enrutador y reglas repetidas» → skill `vision` (preguntas por el selector), `RISK` en `pi-package/router.ts`, `pi-only.md` con las descripciones de `nein_set_task` y `nein_escalate`, y las cadenas de `previewer` en su archivo. Sonda: `tests/skills.ts` y `tests/router.ts`; «las sesiones de nein tui» no es riesgo e «iniciar sesión» lo sigue siendo; cada frase quitada, comparada con la anterior.
+- P7 «Retirarlo» (el equipo de agentes) → `pi-package/agents`, `extensions/team.ts`, `launcher/src/worker.ts` y sus opciones, y quien los llama: `router.ts`, `handoff.ts`, `context-panel.ts`, `bin/n-ein-prepare-pi`, la skill `to-pi`, la lista de ficheros del instalador, tipos, tests y documentación. Sonda: los relevos en los dos sentidos, `/nein:nuevo` y el paquete instalado funcionan sin él; no se borra ningún worktree ni registro del usuario.
+- P8 «Que los revise el modelo pequeño» (despliegues, publicaciones y borrados remotos, en automático) → `guard-core.ts` y sus consumidores. Sonda: `vercel deploy --prod`, `gh repo delete`, `gh pr merge`, `neonctl branches delete`, `npm publish` y `ssh host 'rm -rf …'` pasan a revisión; `gh pr view`, `vercel ls`, `npm test` y `git push` a una rama de trabajo no.
+- P9 «Sí, después de lo anterior» (lanzadores en TypeScript) → `bin/n-ein-dev`, `bin/n-ein-claude-dev` y lo que comparten. Sonda: `tests/launcher.sh`, `tests/handoff-launcher.sh`, `tests/reverse-launcher.sh` y `tests/session/launcher.ts` sin cambiar lo que comprueban.
+
+## Decisiones
+
+- `bun compile` se queda solo en el launcher: compilar lo demás ahorra como mucho unos milisegundos, y `nein tui` compilada fijaría la versión de Pi.
+- El índice que ya existe se sincroniza en segundo plano: en Pi la herramienta sincroniza antes de cada consulta y en Claude el servidor MCP se pone al día al abrir. Sin índice se sigue creando antes.
+- Las acciones remotas usan el mismo camino que un push forzado: las juzga el modelo pequeño y, si no puede, decide Samu.
+- El instalador sigue en Go hasta que el compilador de Bun deje de ser experimental.
+- Fuera de alcance: núcleo común de utilidades repetidas y ciclos de `session/src`; no se eligieron.
+
+## Tareas
+
+- [ ] T1 · Arranque — el índice en segundo plano y la versión de Pi desde su manifiesto. Pedidos: P1. Blocked by: none.
+- [ ] T2 · Tildes del revisor — el texto partido entre trozos llega entero. Pedidos: P2. Blocked by: none.
+- [ ] T3 · Revisión de acciones remotas en automático. Pedidos: P8. Blocked by: none.
+- [ ] T4 · Retirar el equipo de agentes. Pedidos: P7. Blocked by: none.
+- [ ] T5 · Suite en paralelo. Pedidos: P3. Blocked by: T4.
+- [ ] T6 · Restos. Pedidos: P4. Blocked by: T4.
+- [ ] T7 · Decisiones troceadas y ruta de lectura corta. Pedidos: P5. Blocked by: T6.
+- [ ] T8 · Skills, enrutador y reglas repetidas. Pedidos: P6. Blocked by: T4.
+- [ ] T9 · Lanzadores en TypeScript. Pedidos: P9. Blocked by: T1, T4, T5.
+
+## Registro
+
+- 24 de diciembre, petición original: «Quiero que hagas una revision arquitectonica y que mires todo lo que se pueda mejorar en rendimiento, asi como en codigo, y en skills para un mejor funcionamiento de nein. Despues de pasar todo a typescript, se uso el bun compile para todo ??»
+- 24 de diciembre, respuestas en el selector: «Rápidas e instrucciones», «Retirarlo», «Que los revise el modelo pequeño» y «Sí, después de lo anterior».
+- Medidas de partida (macOS arm64, 0.14.0-alpha.2, mediana): Pi listo por RPC en este repo 1.050 ms, y 500 con una copia del lanzador que aplica P1; `codegraph status` 182 ms, `sync` 235, `pi --version` 108; 82 pruebas en serie 123 s, y 30-35 s con seis a la vez en tres vueltas sin fallos (sin Go, plugin de Claude ni smoke).
+- P2 se reprodujo con un Pi de mentira; ninguno de los 45 hallazgos guardados lo muestra.
