@@ -349,6 +349,7 @@ Samu pidió ver el modo bajo la entrada, un atajo para cambiarlo y que n_ein dej
 - **Los modos son los de Claude Code** en `nein tui` y en Pi: automático, manual, aceptar ediciones y plan, con `shift+tab` y en su orden. Saltarse los permisos solo entra si la sesión se abre así. «Solo lectura» deja su sitio a plan.
 - **Las sesiones empiezan en automático**, como en Claude Code desde su 2.1.283 (elegido frente a recordar el último o empezar en manual).
 - **En automático, un modelo pequeño revisa solo lo que marca la guarda** (elegido frente a revisar casi todo, como Claude, y frente a reglas sin modelo). Son unos pocos comandos de cada cien. El precio: lo que la guarda no reconoce sigue pasando sin que nadie lo mire.
+- **Lo que sale de esta máquina también se revisa** (el mismo 24 de diciembre, tras ver que `vercel deploy --prod` o `gh repo delete` pasaban sin mirar; elegido frente a preguntar siempre y a dejarlo como estaba). En 14.318 comandos guardados habría marcado 141, casi todos fusiones, etiquetas de versión, `main` y órdenes por SSH.
 - **El que revisa no ve la salida de las herramientas**, porque ahí puede venir texto que intente convencerlo. Ve lo que dijo Samu, también al contestar preguntas, y lo que ejecutó el agente.
 - **Ante la duda, pregunta.** Sin modelo, sin respuesta o con una que no se entiende decide Samu; sin interfaz, se bloquea.
 - **Diferencias a propósito con Claude Code:** leer fuera del proyecto no pregunta en manual, y en «aceptar ediciones» un `rm` recursivo del proyecto sí pregunta.

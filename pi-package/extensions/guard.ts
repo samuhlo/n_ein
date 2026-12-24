@@ -168,7 +168,7 @@ export default function (pi: ExtensionAPI): void {
     let title: string, options: string[];
     if (about === "command") {
       const command = shown(shellOf(call) ?? "");
-      title = danger ? [w.destructive, note, `${danger.label}.`, command].filter(Boolean).join("\n") : `${w.run}\n${command}`;
+      title = danger ? [danger.kind === "remoto" ? w.remote : w.destructive, note, `${danger.label}.`, command].filter(Boolean).join("\n") : `${w.run}\n${command}`;
       // Lo que no se deshace empieza en «no»; lo de cada día, en «sí».
       options = danger?.critical ? [w.dontRun, w.once] : danger ? [w.dontRun, w.once, w.remember] : [w.yes, w.remember, w.toAuto, w.no];
     } else if (about === "edit") {
