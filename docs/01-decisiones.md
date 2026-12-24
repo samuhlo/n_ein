@@ -340,6 +340,14 @@ Samu pidió «guardar perfiles de modelos para cada cosa. Por ejemplo, uno todo 
 
 Comprobado con Pi real por RPC y proveedores simulados; no se ha observado un corte real de cuota. Detalle en [su encargo](work/closed/2026-12-21-perfiles-modelos.md).
 
+### macOS se prueba en main, no en cada PR (24 de diciembre)
+
+GitHub dejaba sin máquina macOS a más de la mitad de los intentos: desde el 21 de diciembre, 38 de 63, quince minutos cada uno, para un trabajo de cuatro a siete. Samu preguntó por hacerlo en su homelab y, con las opciones delante, eligió «macOS solo al publicar».
+
+- **Las PR pasan con Linux.** macOS y la comparación de paquetes corren en main tras fusionar, y el tag publica esos bytes: una cola por versión en vez de dos.
+- **Precio aceptado:** un fallo que solo se ve en macOS aparece ya en main. Antes de fusionar algo delicado se puede lanzar a mano sobre la rama.
+- **Descartado por ahora: un runner propio en su Mac mini.** El repositorio es público y una PR ajena podría ejecutar código en esa máquina; pediría usuario aparte, aprobar los checks de toda PR externa y limpiar tras cada job.
+
 ### De Go a TypeScript, por fases (23 de diciembre)
 
 Samu pidió valorar de nuevo pasar todo a TypeScript y usar `bun compile`: es su lenguaje principal y el de los agentes con los que trabaja. Con las [medidas](investigacion/2026-12-21-bun-compile-y-tui-en-typescript.md#medidas-del-23-de-diciembre) delante eligió «Todo a TypeScript, por fases» y «Registrar y empezar». Sustituye a [launcher e instalador en Go](02-diseno.md#frontera-entre-lenguajes) y a la [interfaz de sesión en Go](#interfaz-de-sesión-propia-en-go-con-pi-como-motor-11-de-diciembre) a medida que llega cada fase.

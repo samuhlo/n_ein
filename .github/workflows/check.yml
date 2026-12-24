@@ -25,3 +25,5 @@ jobs:
     uses: ./.github/workflows/candidate.yml
     with:
       version: ${{ needs.version.outputs.value }}
+      # FRICTION CUT -> macOS hace cola por máquina: se prueba en main, antes del tag. A mano, en cualquier rama.
+      macos: ${{ github.event_name != 'pull_request' }}

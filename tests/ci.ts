@@ -37,4 +37,14 @@ assert.equal(reusableRun([run(7)], { 7: [both[0], { ...both[1], expired: true }]
 assert.equal(reusableRun([run(7)], {}, SHA), null);
 assert.equal(reusableRun([], {}, SHA), null);
 
+// [TEST] macOS falta solo en las PR; quien publica (el tag y el vigía) pasa la matriz entera.
+type Workflow = { on: { workflow_call?: { inputs: Record<string, { default?: unknown }> } }; jobs: Record<string, { uses?: string; with?: Record<string, unknown> }> };
+const workflow = async (name: string): Promise<Workflow> => Bun.YAML.parse(await Bun.file(`.github/workflows/${name}.yml`).text()) as Workflow;
+const [check, release, runtimes, candidate] = await Promise.all([workflow("check"), workflow("release"), workflow("runtimes"), workflow("candidate")]);
+assert.equal(check.jobs.candidate?.with?.macos, "${{ github.event_name != 'pull_request' }}");
+assert.equal(candidate.on.workflow_call?.inputs.macos?.default, true);
+const callers = [release, runtimes].flatMap((file) => Object.values(file.jobs)).filter((job) => job.uses?.endsWith("/candidate.yml"));
+assert.ok(callers.length >= 2, "el tag y el vigía llaman a la matriz");
+for (const job of callers) assert.equal(job.with?.macos, undefined, "publicar no puede saltarse macOS");
+
 console.log("ci: OK");
