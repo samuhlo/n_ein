@@ -15,7 +15,7 @@ El experimento de equipo se conserva desactivado: `N_EIN_TEAM=1` lo habilita exp
 ## Estado y continuidad
 
 - Rama del proyecto: consultar Git y el documento de trabajo de la rama en `docs/work/`; la conversación actual prevalece sobre propuestas anteriores.
-- Versión del checkout: consultar `VERSION`. Entrega actual: `0.14.0-alpha.1`, canal preview. [Notas de versión](releases/0.14.0-alpha.1.md). La versión personal instalada se comprueba en su `install.json`; publicar no la actualiza por sí solo.
+- Versión del checkout: consultar `VERSION`. Preview preparada: `0.14.0-alpha.2`. [Notas de versión](releases/0.14.0-alpha.2.md). La versión personal instalada se comprueba en su `install.json`; publicar no la actualiza por sí solo.
 - Pi, Claude Code, el puente de Claude y CodeGraph se fijan en `runtime.json`, con sus lockfiles; el vigía de runtimes los sube cuando la matriz pasa. No asumir que los binarios globales coinciden.
 - Preferencias y ajustes personales viven fuera del paquete, en `~/.n_ein`. Mantener credenciales en su hogar nativo; no copiarlas desde el banco.
 - Cada encargo que no se puede retomar desde el diff tiene su documento en `docs/work/`, única guía de ese encargo; al cerrarse pasa a `docs/work/closed/`. Decisiones duraderas, glosario e instrucciones del proyecto aportan memoria selectiva.
@@ -27,6 +27,8 @@ El experimento de equipo se conserva desactivado: `N_EIN_TEAM=1` lo habilita exp
 El TODO legible con el modo de actividad y la rama, un documento por encargo, la calidad de vida en Pi y las publicaciones de 0.8.0-alpha.1 y 0.9.0-alpha.1 se siguieron cada uno en su documento, ya cerrado en [docs/work/closed](work/closed/). Los runtimes al día y 0.7.0-alpha.1 se siguieron en el `WORK.md` de entonces (en Git); «Opus piensa, GPT ejecuta» y 0.6.0-alpha.1 están en [su encargo archivado](archive/work/2026-11-03-opus-gentle.md), y los anteriores en [archive/work](archive/work/).
 
 ## Entrega actual
+
+`0.14.0-alpha.2` trae a Pi y `nein tui` los modos de permisos de Claude Code, a la vista bajo la entrada y con `shift+tab`; las sesiones empiezan en automático, donde un modelo pequeño revisa lo arriesgado ([decisión](01-decisiones.md#los-modos-de-permisos-de-claude-code-24-de-diciembre)).
 
 `0.14.0-alpha.1` pasa `nein tui`, el revisor y el launcher de Go a TypeScript, con Bun 1.5; en Go queda el instalador ([decisión](01-decisiones.md#de-go-a-typescript-por-fases-23-de-diciembre)). Se ven y responden igual; el launcher abre antes y el carril de `nein tui` sigue al agente a otro worktree. Publicación verificada (adjuntos, attestation y Pages) en su documento de `docs/work/closed/`.
 
