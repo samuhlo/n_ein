@@ -23,7 +23,7 @@ type MenuItem = { label: string; note: string };
 type Menu = { kind: "slash" | "file"; items: MenuItem[]; cursor: number; query: string };
 
 // Tienen aquí su propio panel, o su sitio es el carril: ofrecerlos dos veces confunde.
-const HIDDEN = new Set(["clear", "modelos", "nein:models", "nein:comandos", "nein:contexto", "todo", "nein:equipo"]);
+const HIDDEN = new Set(["clear", "modelos", "nein:models", "nein:comandos", "nein:contexto", "todo"]);
 
 export function ownCommands(s: Session): { label: string; note: string; own: OwnCommand }[] {
   const w = s.w;

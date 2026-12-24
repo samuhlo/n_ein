@@ -17,17 +17,7 @@ Abre `nein`, elige Pi o Claude y cuenta qué necesitas. El agente selecciona las
 
 Los comandos siguen como atajos; el recorrido ordinario no requiere conocer nombres de skills. El cierre de un cambio pequeño muestra resultado, comprobación y commit. Para un trabajo importante añade el detalle que permita revisarlo.
 
-## // 002. Equipo experimental
-
-El recorrido normal usa un agente. El equipo requiere activar expresamente `N_EIN_TEAM=1`; solo entonces puede repartir un encargo autorizado entre hasta dos trabajadores generalistas, cada uno en su worktree. Puedes pedir «haz estos dos frentes en paralelo», «ver equipo», «detén el calendario» o «trabaja sin ayudantes». El principal conserva el acuerdo, puede avanzar mientras trabajan los hijos y comprueba el resultado integrado. La vista enseña estado, modelo, tiempo y consumo acumulado por tarea; `Ctrl+Shift+E` y `/nein:equipo` son atajos opcionales.
-
-El mismo equipo permite investigar una pregunta amplia con herramientas de lectura, sin crear ramas ni exigir un documento de trabajo o un árbol limpio. El principal reutiliza los hallazgos y puede pedir una continuación. Los lectores observan los archivos actuales: si cambian durante la investigación, se comprueban las referencias afectadas. El reparto se decide antes de estudiar exhaustivamente cada frente; cada escritor investiga su parte. Los resultados llegan al terminar cada hijo, también en ejecuciones no interactivas.
-
-Los resultados llegan por eventos, sin consultar al modelo para refrescar la pantalla. Al cerrar se detienen los procesos supervisados y quedan los cambios y las sesiones. El relevo conserva también ramas y archivos pendientes; «listo para integrar» no significa que el encargo esté aceptado. Se reutilizan las clases de modelos existentes y se respeta una selección manual.
-
-**Esta capacidad no se ha activado en la preview personal:** el [piloto inicial](../evals/results/2026-10-06-paralelismo.md) y la [evaluación de coordinación y contexto](../evals/results/2026-10-07-coordinacion-contexto.md) no justifican una promoción automática general. Delegar lectura redujo contexto y tokens, con más espera; el ensayo con escritores produjo una entrega más completa que el directo nuevo, pero gastó y tardó más. Los ensayos autónomos no usaron hijos. El regreso completo con Claude real sigue pendiente del corte anterior. La implementación y el candidato se conservan para revisión.
-
-## // 003. Arrancar
+## // 002. Arrancar
 
 Con Bun y Go 1.27.1, instala una vez el Pi fijado dentro de `~/.n_ein` y arranca:
 
@@ -66,8 +56,6 @@ La [continuación SQLSTATE](../evals/results/2026-09-29-sqlstate.md) probó TDD 
 
 Hasta el 5 de octubre el agente delegaba en roles con otro modelo (`nein-scout`, `nein-worker`, `nein-reviewer`). El banco mostró que eran entre el 45 y el 63 % del coste sin mejorar el resultado, y se retiraron el 6 de octubre.
 
-La cancelación se comprobó con `bun run evals/cancel-smoke.ts`: al interrumpir una herramienta larga, el cambio previo permanece y el proceso hijo deja de escribir. Es una evaluación manual que usa la suscripción.
-
 La [primera evaluación con código real](../evals/results/2026-09-29-planificador.md) reprodujo y corrigió en una copia aislada una regresión histórica de `planificador-didactico`. El árbol habitual del proyecto no se tocó.
 
 ### Documento de trabajo, TODO y memoria
@@ -94,7 +82,7 @@ En Pi puedes decir «quiero continuar con Claude»: el agente prepara el estado 
 
 Para volver desde Claude, di «sigamos con Pi». El agente carga `to-pi` y conserva el resultado en el documento de trabajo, prepara un resumen con Git y muestra la única acción que exige el host: cerrar Claude con `/exit`. No necesitas recordar el comando de relevo; `/to-pi` sigue disponible como atajo. El lanzador espera la salida de Claude antes de abrir Pi con el resumen. El [relevo inverso](../evals/results/2026-09-29-handoff.md) pasó tanto con procesos simulados como en las TUI reales de Claude y Pi; Pi recuperó el pendiente sin reabrir decisiones ya fijadas.
 
-## // 004. Instalación local de prueba
+## // 003. Instalación local de prueba
 
 La [preview 0.1.0-preview.3](https://github.com/samuhlo/n_ein/releases/tag/v0.1.0-preview.3) distribuye un candidato para macOS arm64 y otro para Linux amd64. La preview.3 requiere Bun y Node ≥22.19.0: `nein-setup` instala Pi y CodeGraph fijados dentro de `~/.n_ein`.
 
@@ -291,7 +279,7 @@ En la vista de cambios, `j/k` cambia de fichero, las flechas eligen línea (`re 
 
 `↑` `↓` eligen fila, `enter` abre el catálogo de Pi (escribe para estrecharlo, con varias palabras si hace falta; enseña el contexto de cada modelo y cuál tiene ya la fila), `e` o `←` `→` cambian el esfuerzo entre los niveles que ese modelo admite, `r` devuelve la fila al valor del paquete y `s` guarda. El título dice el perfil activo; `p` pasa al siguiente con sus modelos en las filas, `g` guarda la tabla con un nombre, `n` renombra el activo y `x` lo borra. Cambiar de perfil no toca la fila de la sesión: el encargo en curso conserva su modelo. Nada se aplica ni se escribe hasta guardar; `•` marca lo cambiado y `esc` avisa una vez antes de descartarlo. Un id con forma `proveedor/modelo` que Pi no liste se puede usar tal cual. Las filas guardadas van al mismo `~/.n_ein/<canal>/models.json` que escribe `/nein:models`. Si ese fichero no se entiende, el panel lo dice y deja solo la fila de la sesión.
 
-El resto de comandos de Pi que dependen de un panel de su TUI (`/nein:comandos`, `/nein:contexto`, `/todo`, `/nein:equipo`) no se ofrecen aquí: el encargo y el contexto están en el carril. Quien escribe `/nein:models` llega a `/modelo`.
+El resto de comandos de Pi que dependen de un panel de su TUI (`/nein:comandos`, `/nein:contexto`, `/todo`) no se ofrecen aquí: el encargo y el contexto están en el carril. Quien escribe `/nein:models` llega a `/modelo`.
 
 ## Modos de permisos
 

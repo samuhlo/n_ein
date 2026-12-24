@@ -173,8 +173,6 @@ n_ein/
 
 `./scripts/check.sh` ejecuta los checks deterministas de shell, Bun y Go y prueba un paquete instalado fuera del checkout, sin llamadas a modelos; el [workflow](.github/workflows/check.yml) repite ese recorrido. Las evaluaciones con modelos se lanzan aparte.
 
-> _note: el equipo de dos trabajadores en worktrees es experimental y solo se activa con `N_EIN_TEAM=1`. Sus [resultados](evals/results/2026-10-07-coordinacion-contexto.md) no justifican activarlo por defecto._
-
 ---
 
 ## // 08_ DOCS

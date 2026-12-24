@@ -10,7 +10,7 @@ Herramienta de programación sobre Pi y Claude: calidad, poca fricción, continu
 
 La conversación es la entrada normal: ayudar a diseñar con `intent` cuando se pide o cuando queda una duda que cambia el resultado, con preguntas de selección, ejecutar un encargo claro, aplicar «hazlo» al acuerdo, incorporar correcciones y retomar sin repetir entrevistas. Un acuerdo de diseño no autoriza construir por sí solo. Los comandos son atajos.
 
-El experimento de equipo se conserva desactivado: `N_EIN_TEAM=1` lo habilita expresamente para pruebas. No volver a delegación económica, roles fijos ni fases SDD. Su evaluación no demostró rentabilidad general y detectó que un directo con tests verdes podía explicar mal un rechazo en UI. Se reforzó la revisión del recorrido completo.
+El experimento de equipo [se retiró el 24 de diciembre](01-decisiones.md#el-equipo-de-agentes-sale-del-producto-24-de-diciembre). No volver a delegación económica, roles fijos ni fases SDD. Su evaluación no demostró rentabilidad general y detectó que un directo con tests verdes podía explicar mal un rechazo en UI. Se reforzó la revisión del recorrido completo.
 
 ## Estado y continuidad
 
@@ -19,7 +19,7 @@ El experimento de equipo se conserva desactivado: `N_EIN_TEAM=1` lo habilita exp
 - Pi, Claude Code, el puente de Claude y CodeGraph se fijan en `runtime.json`, con sus lockfiles; el vigía de runtimes los sube cuando la matriz pasa. No asumir que los binarios globales coinciden.
 - Preferencias y ajustes personales viven fuera del paquete, en `~/.n_ein`. Mantener credenciales en su hogar nativo; no copiarlas desde el banco.
 - Cada encargo que no se puede retomar desde el diff tiene su documento en `docs/work/`, única guía de ese encargo; al cerrarse pasa a `docs/work/closed/`. Decisiones duraderas, glosario e instrucciones del proyecto aportan memoria selectiva.
-- El relevo ordinario Pi→Claude→Pi y la recuperación en una sesión nueva están probados. El ensayo con equipo y Claude real quedó pendiente por cuota y ahora está aplazado con el experimento.
+- El relevo ordinario Pi→Claude→Pi y la recuperación en una sesión nueva están probados.
 - Modelo local descartado el 5 de octubre. No descargar modelos ni preparar servidores.
 
 ## Trabajo del 21 al 24 de noviembre

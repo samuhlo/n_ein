@@ -16,7 +16,6 @@ import { screen } from "./screen.ts";
 import { cycleLang, forgetTuiSession, langRows, loadState, previousInstall, type AppState } from "./state.ts";
 import { show } from "./terminal.ts";
 import { lookForRelease, notesText, releaseNotes } from "./update.ts";
-import { acquire, runWorker } from "./worker.ts";
 
 const USAGE = `uso: nein [--project CARPETA] [--view VISTA] [--once] [--no-intro]
      nein [--project CARPETA] --runtime pi|claude [-- argumentos]
@@ -32,8 +31,8 @@ const VIEWS: Record<string, number> = { inicio: 0, runtime: 0, estado: 1, config
 // ARGUMENTOS
 // -----------------------------------------------------------------------------
 
-const VALUES = ["worker-cwd", "project", "root", "view", "runtime"] as const;
-const SWITCHES = ["worker-host", "worker-probe", "once", "no-intro", "help"] as const;
+const VALUES = ["project", "root", "view", "runtime"] as const;
+const SWITCHES = ["once", "no-intro", "help"] as const;
 type Options = Partial<Record<(typeof VALUES)[number], string>> & Partial<Record<(typeof SWITCHES)[number], true>>;
 
 /** Las opciones van antes de la orden; lo que la sigue es suyo, también si empieza por guion. */
@@ -187,10 +186,6 @@ async function home(place: Place, view: number, options: Options): Promise<void>
 async function main(own: string, argv: string[]): Promise<void> {
   const { options, rest } = parseOptions(argv), [order = "", ...args] = rest;
   if (options.help) return console.log(USAGE);
-  const cwd = options["worker-cwd"];
-  if (options["worker-host"]) return runWorker(options.project ?? ".", cwd || (options.project ?? "."), rest);
-  if (options["worker-probe"]) { acquire(options.project ?? ".", cwd || (options.project ?? ".")); return; }
-  if (cwd) throw new Error("--worker-cwd requiere --worker-host o --worker-probe");
   if (options.runtime && options.once) throw new Error("--runtime y --once no se pueden combinar");
   if (order && !options.runtime && !["tui", "previewer", "work"].includes(order)) throw new Error(`argumentos inesperados: ${rest.join(" ")}\n${USAGE}`);
   // CodeGraph y sus hijos heredan esto: sin telemetría ni avisos de versión, que la fija runtime.json.

@@ -20,29 +20,6 @@ import {
 export { clip, GLYPH, LABEL_WIDTH, oneLine, receiptLine, type Outcome, type Paint, type Receipt } from "../claude-plugin/hooks/receipt-core.ts";
 export type ToolResultLike = { content?: unknown; details?: unknown; isError?: boolean };
 
-const TEAM_STATUS: Record<string, string> = {
-  queued: "en cola",
-  running: "trabajando",
-  ready: "listo para integrar",
-  blocked: "bloqueado",
-  stopped: "detenido",
-  failed: "falló",
-  interrupted: "por recuperar",
-  integrated: "integrado",
-  complete: "investigación terminada",
-};
-
-const TEAM_ACTION: Record<string, string> = {
-  start: "arranca",
-  status: "estado",
-  stop: "detiene",
-  resume: "reanuda",
-  steer: "orienta",
-  integrate: "integra",
-  limit: "límite",
-  view: "vista",
-};
-
 /** La ruta como la lee la persona: relativa al proyecto, o con `~` fuera de él. */
 export function shortPath(path: string, cwd: string): string {
   return corePath(path, cwd, homedir());
@@ -94,31 +71,9 @@ export function receiptFor(tool: string, rawArgs: unknown, cwd = ""): Receipt {
       return { label: "plan", target: oneLine(str(args.summary)) };
     case "nein_handoff":
       return { label: "relevo", target: `a ${str(args.destination) || "claude"}` };
-    case "nein_team": {
-      const action = str(args.action);
-      const tasks = Array.isArray(args.tasks) ? args.tasks.map((task) => oneLine(str(record(task).label))).filter(Boolean) : [];
-      const verb = TEAM_ACTION[action] ?? action;
-      const object = tasks.length ? tasks.join(` ${GLYPH.sep} `) : action === "limit" && typeof args.limit === "number" ? String(args.limit) : "";
-      return { label: "equipo", target: [verb, object].filter(Boolean).join(" ") };
-    }
     default:
       return { label: clip(humanName(tool), LABEL_WIDTH - 1), target: oneLine(firstText(args)) };
   }
-}
-
-function teamOutcome(text: string, bad: boolean): Outcome {
-  try {
-    const rows = JSON.parse(text);
-    if (Array.isArray(rows) && rows.length) {
-      const states = [...new Set(rows.map((row) => TEAM_STATUS[str(record(row).status)] ?? "estado desconocido"))];
-      const labels = rows.map((row) => oneLine(str(record(row).label))).filter(Boolean);
-      const who = rows.length === 1 && labels[0] ? `${labels[0]} ${GLYPH.sep} ` : rows.length > 1 ? `${plural(rows.length, "tarea", "tareas")} ${GLYPH.sep} ` : "";
-      return { meta: who + states.join(", "), bad };
-    }
-  } catch {
-    // El equipo también contesta en texto llano (límite, errores): se resume por su última línea.
-  }
-  return { meta: lastLine(text) || (bad ? "falló" : "hecho"), bad };
 }
 
 /** Lo que salió, en pocas palabras. Las herramientas propias contestan al modelo en inglés: aquí se resumen en castellano. */
@@ -172,8 +127,6 @@ export function outcomeFor(tool: string, rawArgs: unknown, result: ToolResultLik
     }
     case "nein_handoff":
       return bad ? { meta: "no preparado", bad } : { meta: "al terminar esta respuesta", bad };
-    case "nein_team":
-      return teamOutcome(text, bad);
     default:
       return { meta: bad ? lastLine(text) || "falló" : "hecho", bad };
   }

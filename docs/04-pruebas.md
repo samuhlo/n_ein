@@ -117,7 +117,7 @@ Los tres tarballs contienen la evidencia previa preservada. Sus hashes se verifi
 
 ## Launcher
 
-`tests/launcher/screens.ts` compara la portada y las vistas con las guardadas en `tests/launcher/screens/`; las primeras salieron iguales a las de Go. `state.ts` lee siete proyectos de mentira (en marcha, instalado, con ajustes rotos…) y compara cada fila y su fuente, y prueba el aviso de versión contra un GitHub local. `open.ts` lo abre en una pseudo-terminal y elige cada cosa; el smoke lo repite instalado, con el programa compilado y con su código. `worker.ts` y `agents-*.ts` cubren los trabajadores y el bloqueo del árbol con procesos reales.
+`tests/launcher/screens.ts` compara la portada y las vistas con las guardadas en `tests/launcher/screens/`; las primeras salieron iguales a las de Go. `state.ts` lee siete proyectos de mentira (en marcha, instalado, con ajustes rotos…) y compara cada fila y su fuente, y prueba el aviso de versión contra un GitHub local. `open.ts` lo abre en una pseudo-terminal y elige cada cosa; el smoke lo repite instalado, con el programa compilado y con su código.
 
 ## Experiencia del encargo
 

@@ -150,8 +150,7 @@ function judge(mode: Mode, call: Call, context: GuardContext): Verdict {
     return mode === "edits" && !guarded && mine(path, context) ? PASS : { kind: "ask", about: "edit" };
   }
   if (mode === "auto" || mode === "bypass") return PASS;
-  // Un equipo escribe en sus propias copias; planificando no se lanza.
-  return mode === "plan" && tool === "nein_team" ? { kind: "deny", reason: NOT_IN_PLAN } : { kind: "ask", about: "tool" };
+  return { kind: "ask", about: "tool" };
 }
 
 /** Qué se hace con una llamada en este modo. */

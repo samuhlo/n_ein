@@ -11,11 +11,11 @@ Actualizado tras decidir el 7 de octubre consolidar un agente y un modelo por en
 
 ## Ya comprobado
 
-Intent y ejecución por conversación, nuevo encargo, memoria selectiva, recuperación de trabajo y relevo ordinario Pi↔Claude tienen [evidencia](../evals/results/2026-10-06-flujo-conversacional.md). El código experimental del equipo tiene pruebas de transporte y recuperación; su [banco](../evals/results/2026-10-07-coordinacion-contexto.md) no justifica adoptarlo por defecto. No reconstruir estas capacidades ni repetir bancos completos por rutina.
+Intent y ejecución por conversación, nuevo encargo, memoria selectiva, recuperación de trabajo y relevo ordinario Pi↔Claude tienen [evidencia](../evals/results/2026-10-06-flujo-conversacional.md). No reconstruir estas capacidades ni repetir bancos completos por rutina.
 
 ## Aplazado o fuera del alcance actual
 
-- Equipo de agentes y relevo con equipo hacia Claude real: experimento conservado, sin promoción automática.
+- Equipo de agentes: [retirado el 24 de diciembre](01-decisiones.md#el-equipo-de-agentes-sale-del-producto-24-de-diciembre). Una propuesta nueva parte de su [banco](../evals/results/2026-10-07-coordinacion-contexto.md), no de cero.
 - Codex/OpenCode como nuevos runtimes: solo cuando se decida incorporarlos y se compruebe cada relevo.
 - Canal estable, distribución remota y actualización automática: decisiones y verificación de entrega propias.
 - Licencia propia del proyecto: pendiente de decisión antes de ampliar su distribución.

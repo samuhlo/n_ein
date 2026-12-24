@@ -21,7 +21,7 @@ export const ACTIVITY_EVENT = "n-ein:activity";
 // Nombres de Claude y de Pi, en minúscula y sin el prefijo `mcp__servidor__`.
 const EXPLORE = new Set(["read", "grep", "glob", "ls", "find", "lsp", "codegraph_explore"]);
 const EDIT = new Set(["edit", "write", "multiedit", "notebookedit"]);
-const ORCHESTRATE = new Set(["agent", "task", "sendmessage", "nein_team"]);
+const ORCHESTRATE = new Set(["agent", "task", "sendmessage"]);
 const PLAN = new Set(["todowrite", "taskcreate", "taskupdate", "enterplanmode", "exitplanmode", "nein_set_task", "nein_escalate"]);
 const RESEARCH = new Set(["webfetch", "websearch"]);
 const RESEARCH_SERVERS = /context7/;

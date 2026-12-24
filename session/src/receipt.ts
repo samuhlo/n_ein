@@ -97,8 +97,7 @@ export function outcomeOf(w: Words, call: Call): string {
     }
     case "nein_handoff": return failed ? w.notReady : w.handoffWhen;
     case "nein_job":
-    case "nein_work":
-    case "nein_team": {
+    case "nein_work": {
       const last = lastLine(output);
       if (last) return last;
     }

@@ -2,7 +2,7 @@
 // [FLOW] CODEGRAPH EN PI
 // Pi no habla MCP, así que el índice entra como herramienta. Sincroniza antes
 // de cada consulta (≈0,2 s sin cambios): tras una edición, lo que responde es
-// el código actual. El trabajador hereda la herramienta por el mismo paquete.
+// el código actual.
 // =============================================================================
 
 import { execFile } from "node:child_process";
@@ -71,11 +71,10 @@ export default function (pi: ExtensionAPI) {
     }),
     async execute(_toolCallId, params, signal, _onUpdate, ctx) {
       // Un sync fallido no invalida la consulta: el índice anterior sigue sirviendo.
-      // Los lectores comparten el árbol: no regeneran el índice del escritor.
-      const sync =
-        readOnly || process.env.N_EIN_ASSIGNMENT_MODE === "read"
-          ? undefined
-          : await run(binary, ["sync", "--quiet"], ctx.cwd, signal);
+      // En modo plan no se escribe nada, tampoco el índice.
+      const sync = readOnly
+        ? undefined
+        : await run(binary, ["sync", "--quiet"], ctx.cwd, signal);
       const result = await run(
         binary,
         [

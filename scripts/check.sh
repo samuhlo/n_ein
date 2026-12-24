@@ -84,7 +84,6 @@ bun run tests/session/launcher.ts
 bun run tests/launcher/state.ts
 bun run tests/launcher/screens.ts
 bun run tests/launcher/open.ts
-bun run tests/launcher/worker.ts
 bun run tests/previewer-usage.ts
 bun run tests/previewer-store.ts
 bun run tests/previewer-engine.ts
@@ -116,14 +115,6 @@ bun run tests/ask.ts
 bun run tests/ask-pi.ts
 bun run tests/alerts.ts
 bun run tests/handoff.ts
-bun run tests/agents-rpc.ts
-bun run tests/agents-pi.ts
-bun run tests/agents-store.ts
-bun run tests/agents-manager.ts
-bun run tests/agents-read.ts
-bun run tests/team-view.ts
-bun run tests/team-extension.ts
-bun run tests/team-pi.ts
 bun run scripts/typecheck-agents.ts
 # El plugin de Claude se valida con el motor que lo cargará; sin Claude instalado no hay nada que validar.
 if [[ "${N_EIN_REQUIRE_CLAUDE:-0}" == 1 ]] && ! command -v claude >/dev/null 2>&1; then

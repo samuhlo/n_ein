@@ -120,28 +120,11 @@ try {
   assert.match(stale.content[0].text, /INDEX_STALE/);
   assert.match(stale.content[0].text, /Exploration: current source/);
   delete process.env.N_EIN_TEST_SYNC_FAIL;
-  process.env.N_EIN_ASSIGNMENT_MODE = "read";
-  writeFileSync(log, "");
-  const reading = await tool.execute(
-    "reader",
-    { query: "current source" },
-    undefined,
-    undefined,
-    { cwd: testDir },
-  );
-  assert.match(reading.content[0].text, /current source/);
-  assert.equal(
-    readFileSync(log, "utf8").trim(),
-    "1|explore current source --max-files 3",
-    "Readers do not regenerate a shared index",
-  );
-  delete process.env.N_EIN_ASSIGNMENT_MODE;
   permissions(true);
   const before = readFileSync(log, "utf8");
   await tool.execute("read", { query: "permissions" }, new AbortController().signal, undefined, { cwd: testDir });
   assert.match(readFileSync(log, "utf8").slice(before.length), /^1\|explore permissions /);
 } finally {
-  delete process.env.N_EIN_ASSIGNMENT_MODE;
   delete process.env.N_EIN_TEST_SYNC_FAIL;
   if (previous === undefined) delete process.env.N_EIN_CODEGRAPH_BIN;
   else process.env.N_EIN_CODEGRAPH_BIN = previous;

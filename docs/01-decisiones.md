@@ -8,9 +8,9 @@ La fuerza debe estar en elegir el trabajo adecuado, dar contexto suficiente, eje
 
 ## Decisión vigente: consolidar el agente único (7 de octubre)
 
-Tras el banco de coordinación, Samu confirmó cerrar el experimento y mantener un agente y un modelo por encargo en el recorrido ordinario. Autorizó implementar las mejoras de calidad, contexto, intent/correcciones y selector, comprobarlas en encargos reales y preparar una preview. El equipo queda fuera del recorrido por defecto: `N_EIN_TEAM=1` es una activación experimental explícita, no una recomendación automática del agente.
+Tras el banco de coordinación, Samu confirmó cerrar el experimento y mantener un agente y un modelo por encargo en el recorrido ordinario. Autorizó implementar las mejoras de calidad, contexto, intent/correcciones y selector, comprobarlas en encargos reales y preparar una preview. El equipo quedó fuera del recorrido y [salió del producto el 24 de diciembre](#el-equipo-de-agentes-sale-del-producto-24-de-diciembre).
 
-Se conservan las mejoras de comprobación de consumidores y mensajes de error. La continuidad ordinaria Pi↔Claude ya tiene evidencia; el ensayo pendiente con equipos queda aplazado junto con ese experimento. No reabrirlo como requisito de esta entrega. Estado operativo en WORK.md.
+Se conservan las mejoras de comprobación de consumidores y mensajes de error. La continuidad ordinaria Pi↔Claude ya tiene evidencia.
 
 Las secciones cronológicas siguientes registran cómo se llegó aquí. Las propuestas antiguas de roles baratos, modelo local o paralelismo ordinario no son instrucciones vigentes.
 
@@ -362,6 +362,14 @@ GitHub dejaba sin máquina macOS a más de la mitad de los intentos: desde el 21
 - **Las PR pasan con Linux.** macOS y la comparación de paquetes corren en main tras fusionar, y el tag publica esos bytes: una cola por versión en vez de dos.
 - **Precio aceptado:** un fallo que solo se ve en macOS aparece ya en main. Antes de fusionar algo delicado se puede lanzar a mano sobre la rama.
 - **Descartado por ahora: un runner propio en su Mac mini.** El repositorio es público y una PR ajena podría ejecutar código en esa máquina; pediría usuario aparte, aprobar los checks de toda PR externa y limpiar tras cada job.
+
+### El equipo de agentes sale del producto (24 de diciembre)
+
+Con la revisión de arquitectura delante, Samu eligió «Retirarlo» frente a conservarlo desactivado.
+
+- **El motivo es el coste de tenerlo sin usarlo:** 3.720 líneas con sus pruebas, unos 24 segundos de suite y una pieza más que comprobar con cada Pi nuevo, para algo apagado desde el 7 de octubre y sin un solo registro de uso en sus proyectos.
+- **Sale entero:** `nein_team`, sus instrucciones, los trabajadores y el bloqueo de árbol del launcher (`--worker-host`), y el apartado de frentes pendientes de los relevos. El código está en Git hasta `v0.14.0-alpha.2`.
+- **Se conserva lo aprendido:** el [plan](10-paralelismo.md), sus bancos y lo que mejoró del recorrido directo. n_ein no borra worktrees ni registros que un equipo hubiera dejado.
 
 ### De Go a TypeScript, por fases (23 de diciembre)
 

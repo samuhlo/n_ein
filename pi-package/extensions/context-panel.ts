@@ -8,7 +8,6 @@ import type {
 } from "@earendil-works/pi-coding-agent";
 import { workState } from "../workspace/state.ts";
 import { stopSessionJobs } from "./jobs-core.ts";
-import { stopTeam } from "../agents/runtime.ts";
 export function contextLevel(
   tokens: number | null | undefined,
   window: number | undefined,
@@ -121,7 +120,6 @@ export default function (pi: ExtensionAPI) {
       const model = ctx.model,
         thinking = pi.getThinkingLevel();
       await stopSessionJobs(ctx.sessionManager.getSessionId() ?? "");
-      await stopTeam(ctx.cwd, pi.events);
       if (ctx.hasPendingMessages()) {
         ctx.ui.notify(
           "Llegó otra indicación; se conserva esta sesión.",

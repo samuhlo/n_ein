@@ -61,7 +61,6 @@ try {
         paths,
       },
       include: [
-        join(root, "pi-package/agents/*.ts"),
         join(root, "pi-package/workspace/*.ts"),
         join(root, "pi-package/extensions/*.ts"),
         join(root, "pi-package/resume.ts"),

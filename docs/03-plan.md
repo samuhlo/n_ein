@@ -8,7 +8,7 @@ El corte posterior de agentes en paralelo se concreta en [10-paralelismo.md](10-
 
 ## Consolidación vigente del 7 de octubre
 
-Tras cerrar el experimento de equipo, el encargo activo consolida un agente, calidad de extremo a extremo, exploración acotada, intent con correcciones y selección de modelo. Las entregas y aceptación vigentes están en WORK.md. El paralelismo requiere opt-in experimental; no es un paso del recorrido ordinario. Los apartados siguientes conservan el plan inicial como referencia histórica.
+Tras cerrar el experimento de equipo, el encargo activo consolida un agente, calidad de extremo a extremo, exploración acotada, intent con correcciones y selección de modelo. Las entregas y aceptación vigentes están en WORK.md. El paralelismo salió del producto el 24 de diciembre. Los apartados siguientes conservan el plan inicial como referencia histórica.
 
 ## Preparación acotada
 

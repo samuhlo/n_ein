@@ -59,7 +59,6 @@ row("read", { path: "/etc/hosts" },           "pass", "pass", "pass",   "pass", 
 row("nein_ask", {},                           "pass", "pass", "pass",   "pass",   "pass", "pass");
 row("nein_plan", {},                          "pass", "pass", "pass",   "pass",   "pass", "pass");
 row("herramienta_ajena", {},                  "ask",  "ask",  "ask",    "pass",   "pass", "deny");
-row("nein_team", {},                          "ask",  "ask",  "deny",   "pass",   "pass", "deny");
 
 // Lo que se deja leer sin preguntar, y lo que parece una lectura y no lo es.
 for (const command of [
