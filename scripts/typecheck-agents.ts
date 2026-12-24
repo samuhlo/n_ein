@@ -71,6 +71,7 @@ try {
         join(root, "pi-package/extensions/codegraph.ts"),
         join(root, "session/src/*.ts"),
         join(root, "tests/screens.ts"),
+        join(root, "tests/docs.ts"),
         join(root, "tests/session/*.ts"),
         join(root, "previewer/src/**/*.ts"),
         join(root, "launcher/src/*.ts"),

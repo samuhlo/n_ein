@@ -1,6 +1,6 @@
 # Plan de agentes en paralelo para n_ein
 
-> Histórico: el equipo [salió del producto el 24 de diciembre](01-decisiones.md#el-equipo-de-agentes-sale-del-producto-24-de-diciembre). Las rutas de código que cita están en Git hasta `v0.14.0-alpha.2`.
+> Histórico: el equipo [salió del producto el 24 de diciembre](decisiones/2026-12-24-retirar-el-equipo.md). Las rutas de código que cita están en Git hasta `v0.14.0-alpha.2`.
 
 Fecha: 6 de octubre de 2026. Base local: `febbbb5`. Estado: implementación experimental y evaluación realizadas; adopción automática no acreditada. Resultado y validaciones pendientes en [la evaluación](../evals/results/2026-10-06-paralelismo.md).
 

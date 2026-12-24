@@ -15,12 +15,12 @@ Intent y ejecución por conversación, nuevo encargo, memoria selectiva, recuper
 
 ## Aplazado o fuera del alcance actual
 
-- Equipo de agentes: [retirado el 24 de diciembre](01-decisiones.md#el-equipo-de-agentes-sale-del-producto-24-de-diciembre). Una propuesta nueva parte de su [banco](../evals/results/2026-10-07-coordinacion-contexto.md), no de cero.
+- Equipo de agentes: [retirado el 24 de diciembre](decisiones/2026-12-24-retirar-el-equipo.md). Una propuesta nueva parte de su [banco](../evals/results/2026-10-07-coordinacion-contexto.md), no de cero.
 - Codex/OpenCode como nuevos runtimes: solo cuando se decida incorporarlos y se compruebe cada relevo.
 - Canal estable, distribución remota y actualización automática: decisiones y verificación de entrega propias.
 - Modelo local: descartado por Samu el 5 de octubre.
-- `nein tui` como entrada por defecto: sigue siendo adicional hasta haberla usado en encargos reales ([decisión](01-decisiones.md#interfaz-de-sesión-propia-en-go-con-pi-como-motor-11-de-diciembre)).
-- Instalador en TypeScript: la última fase, cuando el compilador de Bun deje de ser experimental ([decisión](01-decisiones.md#de-go-a-typescript-por-fases-23-de-diciembre)).
+- `nein tui` como entrada por defecto: sigue siendo adicional hasta haberla usado en encargos reales ([decisión](decisiones/2026-12-11-nein-tui.md)).
+- Instalador en TypeScript: la última fase, cuando el compilador de Bun deje de ser experimental ([decisión](decisiones/2026-12-23-de-go-a-typescript.md)).
 
 ## Riesgos a vigilar
 

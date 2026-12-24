@@ -44,7 +44,7 @@ Para `intent`: rondas con recomendaciones, sin preguntar hechos ya disponibles; 
 
 **Resultado:** delegar un encargo completo a un modelo alojado y decidir si merece la pena.
 
-Seleccionar capaz habitual y un barato alojado disponible. Elegir el runner entre los [candidatos](08-pendientes.md#runner-de-trabajadores) con el contrato común, empezando por el ejemplo oficial de Pi. El worker puede investigar. El padre puede terminar tareas pequeñas directamente.
+Seleccionar capaz habitual y un barato alojado disponible. Elegir el runner entre los candidatos con el contrato común, empezando por el ejemplo oficial de Pi. El worker puede investigar. El padre puede terminar tareas pequeñas directamente.
 
 Se puede ensayar primero el transporte con una revisión de solo lectura. Para medir ahorro de implementación, usar después una feature vertical o regresión acotada. No asumir que revisar requiere poco contexto: evaluar al revisor con defectos conocidos, omisiones y falsos positivos. El encargo identifica los fallos concretos de la base; el padre acepta evidencia fiable y vigente y repite o amplía comprobaciones cuando el riesgo o la cobertura lo requieran, según el [diseño](02-diseno.md#encargo-mínimo).
 

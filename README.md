@@ -181,7 +181,7 @@ n_ein/
 | :--- | :--- |
 | [Guía de uso](docs/guia.md) | todo el detalle: modelos, relevo, memoria, instalación, hotfix y launcher |
 | [Empieza aquí](docs/START_HERE.md) | contexto del proyecto y estado de cada corte |
-| [Decisiones](docs/01-decisiones.md) | qué está acordado y qué se descartó |
+| [Decisiones](docs/01-decisiones.md) | índice de lo acordado, con un archivo por decisión |
 | [Diseño](docs/02-diseno.md) | recorrido, skills, continuidad, voz y estilo |
 | [Despliegue](docs/05-despliegue.md) | canales, hogar gestionado y releases |
 | [Evidencia](evals/results/) | qué se ha comprobado y con qué resultado |

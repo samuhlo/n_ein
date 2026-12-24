@@ -1,6 +1,6 @@
 # Repositorio, desarrollo y despliegue
 
-Objetivo solicitado: repositorio limpio, pruebas mejores y canales comprensibles. El [repositorio público](https://github.com/samuhlo/n_ein), el [instalador y los canales locales](../README.md#instalación-local-de-prueba), los checks y una primera preview en archivos nativos ya existen. La distribución estable sigue pendiente. Las secciones siguientes conservan los criterios originales de diseño; consulta el README y la evidencia para distinguirlos de lo ya implementado.
+Objetivo solicitado: repositorio limpio, pruebas mejores y canales comprensibles. El [repositorio público](https://github.com/samuhlo/n_ein), el [instalador y los canales locales](guia.md#-003-instalación-local-de-prueba), los checks y una primera preview en archivos nativos ya existen. La distribución estable sigue pendiente. Las secciones siguientes conservan los criterios originales de diseño; consulta el README y la evidencia para distinguirlos de lo ya implementado.
 
 ## Repositorio nuevo
 

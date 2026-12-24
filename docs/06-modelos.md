@@ -16,7 +16,7 @@ Al comparar costes, etiquetar estimaciones de tokens por tarifa, importes factur
 
 ## Opus en la fase abierta
 
-Desde el 3 de noviembre la clase **abierto** puede ir a Opus 5.5 high por el puente de Claude, como opción en `/nein:models`. Es un reparto por fase, no una delegación: Opus diseña y decide, y la obra entera la hace el modelo de su clase tras «hazlo», en la misma sesión. El ensayo con el puente real dio la persona y las herramientas de n_ein, el paso a Sol y consumo de la suscripción sin uso extra. Pasa a ser el valor por defecto solo después de 2-3 encargos reales. [Decisión](01-decisiones.md#opus-piensa-gpt-ejecuta-3-de-noviembre).
+Desde el 3 de noviembre la clase **abierto** puede ir a Opus 5.5 high por el puente de Claude, como opción en `/nein:models`. Es un reparto por fase, no una delegación: Opus diseña y decide, y la obra entera la hace el modelo de su clase tras «hazlo», en la misma sesión. El ensayo con el puente real dio la persona y las herramientas de n_ein, el paso a Sol y consumo de la suscripción sin uso extra. Pasa a ser el valor por defecto solo después de 2-3 encargos reales. [Decisión](decisiones/2026-11-03-opus-piensa.md).
 
 ## Qué tomar de GVS5H
 
