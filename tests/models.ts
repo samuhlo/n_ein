@@ -81,8 +81,6 @@ try {
   assert.ok(notices.some((item) => item.includes("reinicia Pi")) && notices.some((item) => item.includes("próximo encargo")) && notices.some((item) => item.includes("al abrir Claude")) && notices.some((item) => item.includes("mecánico")));
   assert.ok(renders.some((frame) => frame.includes("// 000  MODELOS") && frame.includes("riesgo") && frame.includes("•")), "la tabla marca lo pendiente");
   assert.ok(renders.some((frame) => frame.includes("// 001  MODELO") && frame.includes("buscar  luna")), "el buscador filtra lo tecleado");
-  const cli = Bun.spawnSync(["bun", join(root, "pi-package/models.ts"), root, "dev"], { env: process.env }).stdout.toString().trim().split("\t");
-  assert.equal(cli[3], "medium", "los lanzadores leen el esfuerzo de Claude como cuarto campo");
 
   // Cancelar no escribe nada.
   sessions = [["e", KEYS.escape]];

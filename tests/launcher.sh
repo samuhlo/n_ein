@@ -335,4 +335,24 @@ rm "$N_EIN_AGENT_DIR/claude-bridge.json"
 "$repo_dir/bin/n-ein-dev" --print 'puente nuevo'
 test "$(bun -e 'console.log((await Bun.file(process.argv[1]).json()).askClaude.enabled)' "$N_EIN_AGENT_DIR/claude-bridge.json")" == false
 
+# [FLOW] Una señal al lanzador le llega a Pi, que guarda antes de salir; su código es el de la orden.
+cat > "$test_dir/pi-guarda" <<'FAKE_PI'
+#!/usr/bin/env bash
+if [[ "${1:-}" == "--version" ]]; then printf '%s\n' "$N_EIN_TEST_PI_VERSION"; exit 0; fi
+trap 'printf "guardado\n"; exit 9' TERM HUP
+printf 'listo\n'
+while true; do sleep 0.05; done
+FAKE_PI
+chmod +x "$test_dir/pi-guarda"
+for signal in TERM HUP; do
+  N_EIN_PI_BIN="$test_dir/pi-guarda" "$repo_dir/bin/n-ein-dev" > "$test_dir/senal" 2>/dev/null &
+  launcher_pid=$!
+  for _ in $(seq 1 100); do if rg -q listo "$test_dir/senal"; then break; fi; sleep 0.05; done
+  kill -"$signal" "$launcher_pid"
+  code=0
+  wait "$launcher_pid" || code=$?
+  test "$code" == 9
+  rg -Fxq guardado "$test_dir/senal"
+done
+
 printf 'launcher: OK\n'

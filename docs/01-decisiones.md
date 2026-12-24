@@ -67,6 +67,7 @@ La fuerza debe estar en elegir el trabajo adecuado, dar contexto suficiente, eje
 |---|---|---|
 | 19 nov | [Runtimes al día desde el launcher](decisiones/2026-11-19-runtimes-al-dia.md) | El vigía prueba, publica una preview y bloquea lo que rompe |
 | 23 dic | [De Go a TypeScript, por fases](decisiones/2026-12-23-de-go-a-typescript.md) | Solo el launcher va compilado; el instalador espera a que el compilador de Bun sea estable |
+| 24 dic | [Los lanzadores, en TypeScript](decisiones/2026-12-24-lanzadores-en-typescript.md) | `bin/` solo busca Bun; `nein tui` prepara Pi en su propio proceso |
 | 24 dic | [macOS se prueba en main](decisiones/2026-12-24-macos-en-main.md) | Las PR pasan con Linux; macOS corre tras fusionar |
 
 ## Jerarquía de este paquete

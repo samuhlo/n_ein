@@ -74,7 +74,7 @@ try {
         join(root, "tests/docs.ts"),
         join(root, "tests/session/*.ts"),
         join(root, "previewer/src/**/*.ts"),
-        join(root, "launcher/src/*.ts"),
+        join(root, "launcher/src/**/*.ts"),
         join(root, "tests/launcher/*.ts"),
         join(root, "tests/reviewer/*.ts"),
         join(root, "previewer/agent/*.ts"),

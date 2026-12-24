@@ -195,7 +195,7 @@ export async function reviewChain(options: ChainOptions): Promise<{ session: Ses
     for (const path of ["runtime.json", "previewer/src/engine.ts", "previewer/src/chains.ts", "previewer/src/store.ts",
       "previewer/src/probe-result.ts", "previewer/src/report.ts", "previewer/agent/reviewer.md", "previewer/src/runner.ts",
       "previewer/agent/guard.ts", "previewer/src/guard-rules.ts", "previewer/src/sandbox.ts",
-      "pi-package/persona.md", "pi-package/extensions/codegraph.ts", "bin/n-ein-codegraph"])
+      "pi-package/persona.md", "pi-package/extensions/codegraph.ts", "launcher/src/open/codegraph.ts"])
       hash.update(readFileSync(join(options.packageRoot, path)));
     return hash.digest("hex");
   };

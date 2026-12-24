@@ -41,12 +41,3 @@ export function langDirective(lang: Lang): string {
     : `Write code comments, commit messages, PRs, the work document and repository docs in ${NAME[lang.artifacts]}, whatever the conversation language.`;
   return `Language: talk with the user in ${NAME[lang.chat]}. ${artifacts}`;
 }
-
-if (import.meta.main) {
-  try {
-    console.log(langDirective(loadLang(process.argv[2], process.argv[3])));
-  } catch (error) {
-    console.error(`[ERR] :: LANG_BAD :: reason: ${error instanceof Error ? error.message : String(error)}`);
-    process.exitCode = 64;
-  }
-}

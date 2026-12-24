@@ -3,12 +3,10 @@
 // Al salir, Pi y Claude imprimen su comando para retomar, que abre el runtime sin n_ein (otro
 // hogar, sin paquete). Los lanzadores imprimen debajo el de n_ein, con el proyecto incluido para
 // copiarlo desde cualquier carpeta. El runtime deja el id de la sesión vigente en un archivo.
-// Uso: bun resume.ts <pi|claude> <archivo-del-id> <proyecto> <lanzador> [<hogar-de-claude>]
 // =============================================================================
 
 import { existsSync, readdirSync, readFileSync, realpathSync } from "node:fs";
-import { dirname, join, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { join } from "node:path";
 
 export type ResumeRuntime = "pi" | "claude";
 /** `nein` (en PATH o por ruta) acepta proyecto y runtime; el lanzador de un checkout, solo su carpeta. */
@@ -72,16 +70,14 @@ export function resumeHint(runtime: ResumeRuntime, command: string): string[] {
   return [`Para volver con n_ein (el comando de arriba abre ${RUNTIME_NAME[runtime]} sin n_ein):`, command];
 }
 
-if (import.meta.main) {
-  const [runtime, recordPath = "", project = "", launcher = "", claudeDir = ""] = process.argv.slice(2);
-  if (runtime !== "pi" && runtime !== "claude") process.exit(64);
-  const record = existsSync(recordPath) ? readFileSync(recordPath, "utf8") : "";
+export type Left = { root: string; record: string; project: string; launcher: string; claudeDir?: string };
+
+/** Imprime cómo volver, si la sesión que se cerró está guardada. */
+export function printResume(runtime: ResumeRuntime, { root, record, project, launcher, claudeDir = "" }: Left): void {
   const session = resumeSession(runtime, record, claudeDir);
-  if (session) {
-    const packageRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-    const how = resumeLauncher(packageRoot, Bun.which("nein") ?? undefined, launcher);
-    const [label, command] = resumeHint(runtime, resumeCommand(runtime, session.id, project, how));
-    // Como la pista de Pi: la explicación atenuada y la orden sola en su línea, para seleccionarla entera.
-    process.stdout.write(`\x1b[2m${label}\x1b[0m\n${command}\n`);
-  }
+  if (!session) return;
+  const how = resumeLauncher(root, Bun.which("nein", { PATH: process.env.PATH }) ?? undefined, launcher);
+  const [label, command] = resumeHint(runtime, resumeCommand(runtime, session.id, project, how));
+  // Como la pista de Pi: la explicación atenuada y la orden sola en su línea, para seleccionarla entera.
+  process.stdout.write(`\x1b[2m${label}\x1b[0m\n${command}\n`);
 }
