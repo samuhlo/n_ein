@@ -143,7 +143,7 @@ En Claude, `/nein-comandos` ofrece el buscador nativo; `/nein-estado`, `/nein-se
 n_ein/
 ├── bin/          # nein, nein-setup y lanzadores de desarrollo
 ├── go/           # instalador (n-ein-install)
-├── launcher/     # la portada y sus vistas (nein)
+├── launcher/     # la portada (nein) y cómo se abren Pi y Claude
 ├── session/      # la interfaz de sesión (nein tui)
 ├── previewer/    # el revisor (nein previewer)
 ├── pi-package/   # lo que corre en Pi: extensiones, flujo, persona, tema y skills

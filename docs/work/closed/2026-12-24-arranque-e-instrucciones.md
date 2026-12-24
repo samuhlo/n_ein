@@ -1,9 +1,9 @@
 # Arranque más rápido, instrucciones al día y menos código dormido
 
-Estado: activo · Rama: feat/arranque-e-instrucciones · Tests: ./scripts/check.sh (bun + go test)
+Estado: cerrado · Rama: feat/arranque-e-instrucciones · Tests: ./scripts/check.sh (bun + go test)
 Autorización: implementación de los pedidos P1 a P9 en esta rama, elegida por Samu en el selector el 24 de diciembre. Push, PR, merge, versión e instalación personal quedan fuera.
 Objetivo: Pi abre en la mitad de tiempo, el agente lee lo que toca sin contradicciones, y salen del producto el equipo de agentes y los lanzadores en bash.
-Siguiente: revisión del encargo y cierre.
+Siguiente: nada en este encargo; Samu decide PR, versión e instalación.
 
 ## Pedidos
 
@@ -41,5 +41,8 @@ Siguiente: revisión del encargo y cierre.
 
 - 24 de diciembre, petición original: «Quiero que hagas una revision arquitectonica y que mires todo lo que se pueda mejorar en rendimiento, asi como en codigo, y en skills para un mejor funcionamiento de nein. Despues de pasar todo a typescript, se uso el bun compile para todo ??»
 - 24 de diciembre, respuestas en el selector: «Rápidas e instrucciones», «Retirarlo», «Que los revise el modelo pequeño» y «Sí, después de lo anterior».
-- Medidas de partida (macOS arm64, 0.14.0-alpha.2, mediana): Pi listo por RPC en este repo 1.050 ms, y 500 con una copia del lanzador que aplica P1; `codegraph status` 182 ms, `sync` 235, `pi --version` 108; 82 pruebas en serie 123 s, y 30-35 s con seis a la vez en tres vueltas sin fallos (sin Go, plugin de Claude ni smoke).
-- P2 se reprodujo con un Pi de mentira; ninguno de los 45 hallazgos guardados lo muestra.
+- Resultado, mediana en macOS arm64: Pi por RPC 1.000 → 360 ms; Claude hasta abrirlo 561 → 52; `nein tui` con Pi listo 822 → 534 (solo T9); suite completa en menos de un minuto; 87 → 15 KB de lectura al empezar.
+- Commits: T1 `2ad1440`, T2 `b177faa`, T3 `89de81a`, T4 `42a73cb`, T5 `27d0764`, T6 `4ccab6a`, T7 `18cc8be`, T8 `c7750d2`, T9 `83d599d`.
+- Comprobación final: `N_EIN_REQUIRE_CLAUDE=1 ./scripts/check.sh` y, con un candidato local, `scripts/installer-e2e.sh` (instalar, repetir, actualizar desde 0.1.0-preview.3, volver atrás y conservar los datos).
+- Sin comprobar: Linux (lo hace la matriz de CI al abrir la PR) y el modelo que revisa ante una acción remota real; las pruebas usan uno de mentira.
+- Pendiente, sin encargo: un núcleo común para las utilidades repetidas (ruta del hogar, escritura atómica), los ciclos de imports de `session/src` y las funciones de perfiles de `models.ts` que solo usan sus tests.
