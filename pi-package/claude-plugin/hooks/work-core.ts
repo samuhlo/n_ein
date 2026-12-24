@@ -36,7 +36,6 @@ export const WORK_BUDGET_BYTES = 25 * 1024;
 
 /** Abiertos aquí, uno por encargo; al cerrarse pasan a closed/ y ya no se eligen. */
 export const WORK_DIR = "docs/work";
-export const CLOSED_DIR = "docs/work/closed";
 
 // Los documentos siguen el idioma de los artefactos: cada título y clave vale en castellano o en inglés.
 export const TASKS_HEADING = /^##\s+(Tareas|Tasks|Checklist)\s*$/i;

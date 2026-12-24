@@ -6,9 +6,6 @@
 // van de lo más caro de equivocar a lo más barato: riesgo antes que mecánico.
 // =============================================================================
 
-import { existsSync, readFileSync } from "node:fs";
-import { join } from "node:path";
-
 export const CLASSES = ["mecanico", "ordinario", "riesgo", "abierto"] as const;
 export type JobClass = (typeof CLASSES)[number];
 export type Route = { model: string; thinking: string };
@@ -85,17 +82,4 @@ export function parseOverride(text: string): { clase?: JobClass; rest: string } 
   const key = fold(match[1]!);
   const clase: JobClass = key === "luna" ? "mecanico" : key === "sol" ? "ordinario" : key === "sol high" ? "riesgo" : key as JobClass;
   return { clase, rest: text.slice(match[0].length) };
-}
-
-/** Tabla efectiva: la de runtime.json por clase sobre la de partida. */
-export function loadRouting(packageRoot: string): RoutingTable {
-  const path = join(packageRoot, "runtime.json");
-  const table: RoutingTable = { ...DEFAULT_ROUTING };
-  if (!existsSync(path)) return table;
-  const routing = JSON.parse(readFileSync(path, "utf8"))?.routing ?? {};
-  for (const clase of CLASSES) {
-    const entry = routing[clase];
-    if (entry && typeof entry.model === "string" && typeof entry.thinking === "string") table[clase] = { model: entry.model, thinking: entry.thinking };
-  }
-  return table;
 }

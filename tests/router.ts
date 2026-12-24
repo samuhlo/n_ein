@@ -8,7 +8,6 @@ import {
   DEFAULT_ROUTING,
   ROUTE_QUERY,
   SESSION_ROUTING,
-  loadRouting,
   parseOverride,
   type JobClass,
 } from "../pi-package/router.ts";
@@ -105,13 +104,7 @@ assert.deepEqual(parseOverride("[luna] cambia el título"), {
 assert.deepEqual(parseOverride("[sol high] migra la tabla").clase, "riesgo");
 assert.deepEqual(parseOverride("sin prefijo"), { rest: "sin prefijo" });
 
-// La tabla de runtime.json manda por clase.
-assert.deepEqual(loadRouting(root).riesgo, {
-  model: "openai-codex/gpt-6.2-sol",
-  thinking: "high",
-});
-assert.deepEqual(loadRouting(join(root, "no-existe")), DEFAULT_ROUTING);
-assert.deepEqual(loadRouting(root), DEFAULT_ROUTING, "la tabla de partida y la de runtime.json dicen lo mismo");
+assert.deepEqual(JSON.parse(readFileSync(join(root, "runtime.json"), "utf8")).routing, DEFAULT_ROUTING, "la tabla de partida y la de runtime.json dicen lo mismo");
 
 // Pegajoso dentro del encargo, solo sube de clase, y el escalado y /nein:modo mandan sobre las reglas.
 const user = (text: string) => [{ role: "user", content: text }] as never;

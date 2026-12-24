@@ -18,7 +18,6 @@ Intent y ejecución por conversación, nuevo encargo, memoria selectiva, recuper
 - Equipo de agentes: [retirado el 24 de diciembre](01-decisiones.md#el-equipo-de-agentes-sale-del-producto-24-de-diciembre). Una propuesta nueva parte de su [banco](../evals/results/2026-10-07-coordinacion-contexto.md), no de cero.
 - Codex/OpenCode como nuevos runtimes: solo cuando se decida incorporarlos y se compruebe cada relevo.
 - Canal estable, distribución remota y actualización automática: decisiones y verificación de entrega propias.
-- Licencia propia del proyecto: pendiente de decisión antes de ampliar su distribución.
 - Modelo local: descartado por Samu el 5 de octubre.
 - `nein tui` como entrada por defecto: sigue siendo adicional hasta haberla usado en encargos reales ([decisión](01-decisiones.md#interfaz-de-sesión-propia-en-go-con-pi-como-motor-11-de-diciembre)).
 - Instalador en TypeScript: la última fase, cuando el compilador de Bun deje de ser experimental ([decisión](01-decisiones.md#de-go-a-typescript-por-fases-23-de-diciembre)).
