@@ -3,7 +3,7 @@
 Estado: activo · Rama: feat/arranque-e-instrucciones · Tests: ./scripts/check.sh (bun + go test)
 Autorización: implementación de los pedidos P1 a P9 en esta rama, elegida por Samu en el selector el 24 de diciembre. Push, PR, merge, versión e instalación personal quedan fuera.
 Objetivo: Pi abre en la mitad de tiempo, el agente lee lo que toca sin contradicciones, y salen del producto el equipo de agentes y los lanzadores en bash.
-Siguiente: T1.
+Siguiente: T2.
 
 ## Pedidos
 
@@ -20,14 +20,14 @@ Siguiente: T1.
 ## Decisiones
 
 - `bun compile` se queda solo en el launcher: compilar lo demás ahorra como mucho unos milisegundos, y `nein tui` compilada fijaría la versión de Pi.
-- El índice que ya existe se sincroniza en segundo plano: en Pi la herramienta sincroniza antes de cada consulta y en Claude el servidor MCP se pone al día al abrir. Sin índice se sigue creando antes.
+- Con un índice hecho por el mismo CodeGraph, Pi no sincroniza al abrir (su herramienta lo hace en cada consulta) y Claude lo hace en segundo plano por su hook. Crear y reindexar se siguen esperando: el servidor MCP no abre un proyecto a medio reindexar.
 - Las acciones remotas usan el mismo camino que un push forzado: las juzga el modelo pequeño y, si no puede, decide Samu.
 - El instalador sigue en Go hasta que el compilador de Bun deje de ser experimental.
 - Fuera de alcance: núcleo común de utilidades repetidas y ciclos de `session/src`; no se eligieron.
 
 ## Tareas
 
-- [ ] T1 · Arranque — el índice en segundo plano y la versión de Pi desde su manifiesto. Pedidos: P1. Blocked by: none.
+- [x] T1 · Arranque — `tests/launcher.sh`, `tests/handoff-launcher.sh`, `tests/codegraph-index.sh` (los tres fallan con el código anterior); Pi 1.000 → 440 ms por RPC y Claude 561 → 128 ms hasta abrirlo
 - [ ] T2 · Tildes del revisor — el texto partido entre trozos llega entero. Pedidos: P2. Blocked by: none.
 - [ ] T3 · Revisión de acciones remotas en automático. Pedidos: P8. Blocked by: none.
 - [ ] T4 · Retirar el equipo de agentes. Pedidos: P7. Blocked by: none.

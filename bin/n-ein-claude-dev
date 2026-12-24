@@ -95,9 +95,13 @@ fi
 # ningún otro caso; Pi nunca. Las reglas del usuario llegan a los dos por preferences.md.
 # Los conectores de claude.ai, salvo Context7 y los que encienda el proyecto, se bloquean aquí
 # (pi-package/connectors.ts) y el agente recibe una línea con lo apagado y cómo encenderlo.
-"$repo_dir/bin/n-ein-codegraph"
-codegraph_bin="$("$repo_dir/bin/n-ein-codegraph" --bin 2>/dev/null)"
 export DO_NOT_TRACK=1
+codegraph_bin="$("$repo_dir/bin/n-ein-codegraph" --open)"
+# El hook lee el índice sin ponerlo al día: se adelanta mientras Claude arranca. Si coincide con el
+# servidor MCP, uno de los dos hace el trabajo y el otro se retira.
+if [[ -n "$codegraph_bin" && -d "$N_EIN_COORDINATOR_ROOT/.codegraph" ]]; then
+  "$codegraph_bin" sync --quiet "$N_EIN_COORDINATOR_ROOT" < /dev/null > /dev/null 2>&1 &
+fi
 { IFS= read -r mcp_config && IFS= read -r claude_settings && IFS= read -r connectors_note; } < <(bun -e '
   const [todo, bin, home, claudeDir, project, connectors] = process.argv.slice(1);
   const { connectorPolicy, connectorNote } = await import(connectors);

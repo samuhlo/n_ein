@@ -61,4 +61,25 @@ status="$(git -C "$test_dir/tree" status --porcelain)"
 [[ -z "$status" ]] || { printf 'El índice aparece en el worktree:\n%s\n' "$status" >&2; exit 1; }
 [[ "$(entries "$test_dir/tree")" == 1 ]] || { printf 'El worktree no comparte el exclude común.\n' >&2; exit 1; }
 
+# [FLOW] --open deja listo el índice e imprime el binario, que es lo que esperan los lanzadores. Una base
+# hecha por otro CodeGraph, o sin saber por cuál, se vuelve a mirar; sin opciones se sincroniza siempre.
+cat > "$test_dir/codegraph-log" <<'FAKE_CODEGRAPH'
+#!/usr/bin/env bash
+printf '%s\n' "$1" >> "$N_EIN_TEST_LOG"
+if [[ "$1" == status ]]; then printf '{"initialized":true,"projectPath":"%s","index":{"reindexRecommended":%s}}\n' "$3" "${N_EIN_TEST_REINDEX:-false}"; fi
+if [[ "$1" == index && -n "${N_EIN_TEST_INDEX_FAIL:-}" ]]; then exit 1; fi
+FAKE_CODEGRAPH
+chmod +x "$test_dir/codegraph-log"
+export N_EIN_CODEGRAPH_BIN="$test_dir/codegraph-log" N_EIN_TEST_LOG="$test_dir/log"
+asks() { rm -f "$N_EIN_TEST_LOG"; (cd "$test_dir/plain" && "$repo_dir/bin/n-ein-codegraph" "$@" 2>/dev/null) > "$test_dir/out"; if [[ -f "$N_EIN_TEST_LOG" ]]; then tr '\n' ' ' < "$N_EIN_TEST_LOG"; fi; }
+[[ "$(N_EIN_TEST_REINDEX=true N_EIN_TEST_INDEX_FAIL=1 asks --open)" == 'status index ' ]]
+[[ "$(N_EIN_TEST_REINDEX=true asks --open)" == 'status index ' ]] || { printf 'Un reindexado fallido se dio por hecho.\n' >&2; exit 1; }
+[[ "$(asks --open)" == '' ]] || { printf 'Abrir con el índice hecho no debe esperar a CodeGraph.\n' >&2; exit 1; }
+[[ "$(< "$test_dir/out")" == "$N_EIN_CODEGRAPH_BIN" ]]
+[[ "$(asks)" == 'status sync ' ]]
+[[ ! -s "$test_dir/out" ]]
+rm "$test_dir/plain/.codegraph/n-ein-binary"
+[[ "$(asks --open)" == 'status sync ' ]]
+[[ -z "$(git -C "$test_dir/plain" status --porcelain)" ]]
+
 printf 'codegraph index: OK\n'

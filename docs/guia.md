@@ -127,7 +127,7 @@ El agente principal sigue el flujo de n_ein (`pi-package/flow.md`): pide permiso
 
 ### CodeGraph en cada proyecto
 
-Al abrir Pi o Claude desde n_ein en un repositorio git, el índice de CodeGraph se crea si falta y se sincroniza si ya existe. Pi lo consulta con `codegraph_explore` y Claude con su MCP y el hook de prompt, configurados solo en su hogar aislado. Estado muestra si el proyecto tiene índice y Sistema la versión. Un fallo avisa con `CODEGRAPH_SKIP` y no impide trabajar. El índice queda fuera de Git: si el proyecto no ignora ya `.codegraph/`, n_ein lo añade a su exclude local, sin tocar `.gitignore`. [Detalle](02-diseno.md#codegraph-obligatorio).
+Al abrir Pi o Claude desde n_ein en un repositorio git, el índice de CodeGraph se crea si falta y se rehace si una versión nueva lo pide; si ya existe, se pone al día al consultarlo y abrir no espera. Pi lo consulta con `codegraph_explore` y Claude con su MCP y el hook de prompt, configurados solo en su hogar aislado. Estado muestra si el proyecto tiene índice y Sistema la versión. Un fallo avisa con `CODEGRAPH_SKIP` y no impide trabajar. El índice queda fuera de Git: si el proyecto no ignora ya `.codegraph/`, n_ein lo añade a su exclude local, sin tocar `.gitignore`. [Detalle](02-diseno.md#codegraph-obligatorio).
 
 ### Conectores de claude.ai
 

@@ -85,15 +85,20 @@ if ! command -v "$pi_bin" >/dev/null 2>&1; then
   exit 69
 fi
 
-pi_version="$("$pi_bin" --version)"
+# El Pi gestionado dice su versión en su manifiesto; preguntársela a él es arrancar Node (0,1 s). A otro sí se le pregunta.
+pi_manifest="${pi_bin%/bin/pi}/global/node_modules/@earendil-works/pi-coding-agent/package.json"
+if [[ -f "$pi_manifest" ]]; then
+  pi_version="$(sed -n 's/^[[:space:]]*"version": "\([^"]*\)".*/\1/p' "$pi_manifest" | head -1)"
+else
+  pi_version="$("$pi_bin" --version)"
+fi
 if [[ "$pi_version" != "$expected_pi_version" ]]; then
   printf '[ERR] :: PI_VERSION :: expected: %s | actual: %s\n' "$expected_pi_version" "$pi_version" >&2
   exit 69
 fi
 
 # BLINDAJE -> El índice se prepara una vez por sesión, antes de que el agente lo consulte.
-"$repo_dir/bin/n-ein-codegraph"
-N_EIN_CODEGRAPH_BIN="$("$repo_dir/bin/n-ein-codegraph" --bin 2>/dev/null)"
+N_EIN_CODEGRAPH_BIN="$("$repo_dir/bin/n-ein-codegraph" --open)"
 if [[ -n "$N_EIN_CODEGRAPH_BIN" ]]; then export N_EIN_CODEGRAPH_BIN; else unset N_EIN_CODEGRAPH_BIN; fi
 export DO_NOT_TRACK=1
 # n_ein fija la versión de Pi y la actualiza con su propio instalador: el aviso de `pi update` confundiría.
