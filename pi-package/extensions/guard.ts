@@ -143,7 +143,9 @@ export default function (pi: ExtensionAPI): void {
       const say = (text: string) => ({ content: [{ type: "text" as const, text }], details: undefined });
       if (mode !== "plan") return say("The session is not in plan mode: there is nothing to approve here.");
       if (!ctx.hasUI) return say("This session cannot ask the user. End with the plan so the user can read it.");
-      const answer = await ctx.ui.select(`${w.plan}\n${short(summary)}`, [w.planAuto, w.planManual, w.planMore], { signal });
+      // GUARD -> Lo aprobado se da por autorizado entero: tiene que verse entero.
+      if (summary.split("\n").length > PREVIEW_LINES) return say(`The summary is too long to show: use at most ${PREVIEW_LINES} lines and keep the detail in your reply.`);
+      const answer = await ctx.ui.select(`${w.plan}\n${shown(summary)}`, [w.planAuto, w.planManual, w.planMore], { signal });
       if (answer === w.planAuto || answer === w.planManual) {
         enter(answer === w.planAuto ? "auto" : "manual", ctx);
         return say(`The user approved this plan. Plan mode is over and building it is authorized:\n${summary}`);

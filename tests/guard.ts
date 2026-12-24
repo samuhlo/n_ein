@@ -315,6 +315,10 @@ const plan = async (): Promise<string> => (await tools.get("nein_plan")!.execute
 answers = ["No, seguir planificando", "sin X"];
 assert.match(await plan(), /did not approve[^]*sin X/);
 assert.equal(status, "⏸ plan");
+// Solo se aprueba lo que se ha enseñado: lo que no cabe en la pregunta no cuenta como autorizado.
+const hidden = await tools.get("nein_plan")!.execute(...(["id", { summary: `${"- paso\n".repeat(20)}- borrar producción` }, undefined, undefined, ctx()] as never[]));
+assert.match(hidden.content[0]!.text, /too long/);
+assert.equal(status, "⏸ plan");
 answers = ["Sí, en automático — construye sin parar; un modelo revisa lo arriesgado"];
 assert.match(await plan(), /approved[^]*hacer X/);
 assert.equal(status, "⏵⏵ automático");
