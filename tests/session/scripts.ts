@@ -66,7 +66,7 @@ ${Array.from({ length: 30 }, (_, index) => `+\tlinea${index} := "una línea aña
  }
 `;
 const COMMANDS = [
-  { name: "permisos", description: "Cambiar permisos de esta sesión" }, { name: "nein:estado", description: "Estado del encargo" },
+  { name: "permisos", description: "Cambiar el modo de permisos" }, { name: "nein:estado", description: "Estado del encargo" },
   { name: "nein:models", description: "oculto" }, { name: "skill:review", description: "Review the changes since a fixed point against what was asked and the repo's standards, probing the behaviour" },
 ];
 const FILES = ["go/cmd/n-ein/ui.go", "go/cmd/n-ein/ui_test.go", "README.md", "docs/guia.md", "notas.md", "src/ñandú/índice.ts"];
@@ -158,7 +158,7 @@ const CURATED: Script[] = [
     ...base, name: "un turno entero",
     steps: [
       { resize: [120, 34] }, { event: { type: "status", key: "nein-branch", text: "rama feat/aviso" } }, { event: { type: "status", key: "nein-usage", text: "Codex 5h 23% (1h 5m) · sem 76% (23h 59m) │ Claude 5h 92%" } },
-      { event: { type: "status", key: "nein-permissions", text: "preguntar" } }, { event: { type: "route", model: "openai-codex/gpt-6.2-sol", thinking: "high", job: "riesgo" } },
+      { event: { type: "status", key: "nein-permissions", text: "⏵⏵ automático" } }, { event: { type: "route", model: "openai-codex/gpt-6.2-sol", thinking: "high", job: "riesgo" } },
       ...turn("corta el aviso en dos líneas", ...TOOLS, ...say(ANSWER)), ...SIZES, ...keys("ctrl+o"), ...SIZES, ...keys("home", "pgdown", "ctrl+t", "end", "ctrl+o", "ctrl+t"),
       ...keys("tab", "k", "k", "enter", "j", "left", "y", "c", "g", "y", "G", "[", "]", "?", "esc", "tab", "j", "down", "down", "c"),
       ...keys("ctrl+up", "ctrl+up", "ctrl+down", "ctrl+down", "shift+up", "alt+down"),
@@ -180,6 +180,15 @@ const CURATED: Script[] = [
       { event: { type: "question", question: { id: "q5", method: "input", title: "Nombre del perfil", placeholder: "escribe un nombre", timeout: 30_000 } } }, { wait: 800 }, { text: "día" }, { paste: "a\nb\x1b[31mc" }, ...keys("backspace"), ...SIZES, ...keys("enter"),
       { event: { type: "question", question: { id: "q6", method: "editor", title: "Notas", prefill: "una\ndos" } } }, { wait: 800 }, { text: " más" }, ...keys("enter"), { text: "tres" }, ...SIZES, ...keys("ctrl+s"),
       { event: { type: "question", question: { id: "q7", method: "confirm", title: "¿Seguro?", message: "piénsalo", timeout: 2_000 } } }, { wait: 1_000 }, { wait: 1_100 }, { event: { type: "settled", aborted: true } }],
+  },
+  {
+    ...base, name: "modos", survey: { ...SURVEY, changes: SURVEY.changes.slice(0, 2) },
+    steps: [{ resize: [120, 34] }, ...(["⏵⏵ automático", "⏸ manual", "⏵⏵ aceptar ediciones", "⏸ plan", "⏵⏵ sin permisos"].flatMap((text): Step[] => [{ event: { type: "status", key: "nein-permissions", text } }, { key: "shift+tab" }])), ...SIZES,
+      { event: { type: "status", key: "nein-permissions", text: "⏸ manual" } }, { text: "compila" }, ...keys("enter"), { event: { type: "user", text: "compila" } }, ...keys("shift+tab", "alt+p"), { text: "/mo" }, ...keys("ctrl+u"),
+      { event: { type: "toolStart", id: "t", name: "bash", args: { command: "bun run build" } } }, { event: { type: "question", question: { id: "p1", method: "select", title: "Permiso para ejecutar\nbun run build", options: ["Sí", "Sí, siempre — este comando exacto, durante la sesión", "Sí, y automático — en adelante un modelo revisa lo arriesgado", "No"] } } },
+      { wait: 700 }, ...keys("j"), ...SIZES, ...keys("down", "enter"), { event: { type: "toolEnd", id: "t", name: "bash", output: "ok", ran: true } },
+      { event: { type: "toolStart", id: "u", name: "edit", args: { path: "src/a.ts" } } }, { event: { type: "question", question: { id: "p2", method: "select", title: "Permiso para editar\nsrc/a.ts\n- const a = 1;\n+ const a = 2;", options: ["Sí", "Sí, y aceptar ediciones — las del proyecto, sin preguntar más", "No"] } } }, { wait: 700 }, ...keys("esc"),
+      { event: { type: "settled", aborted: false } }],
   },
   {
     ...base, name: "editor y listas",

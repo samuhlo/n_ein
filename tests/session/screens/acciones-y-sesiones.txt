@@ -47,13 +47,13 @@ cursor [4,30]
  8│  «muted»/movimiento    «faint»completo, calmado o apagado                                       «structure»│  ✓ T2 test del recorte
  9│  «muted»/sesiones      «faint»otra sesión guardada de este proyecto                             «structure»│  «yellow»▸ «concrete»T3 partir el aviso por sus se…
 10│  «muted»/salir         «faint»cierra la sesión                                                  «structure»│    «faint»T4 notas de versión
-11│  «muted»alt+p          «faint»permisos de la sesión                                             «structure»│    «muted»T6 revisar en Herdr y por ssh
+11│  «muted»alt+p          «faint»elegir el modo de permisos                                        «structure»│    «muted»T6 revisar en Herdr y por ssh
 12│  «muted»ctrl+b         «faint»ocultar o mostrar el carril                                       «structure»│
 13│  «muted»ctrl+t         «faint»ocultar o mostrar el razonamiento                                 «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
 14│  «muted»ctrl+o         «faint»desplegar o plegar la salida de las herramientas                  «structure»│
 15│  «muted»alt+t          «faint»desplegar o plegar las tareas del carril                          «structure»│  «muted»go/cmd/n-ein/ui.go       «added»+9   «removed»−3
 16│  «muted»?              «faint»todas las teclas                                                  «structure»│  «muted»go/cmd/n-ein/ui_test.go «added»+14
-17│  «muted»/permisos      «faint»Cambiar permisos de esta sesión                                   «structure»│  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
+17│  «muted»/permisos      «faint»Cambiar el modo de permisos                                       «structure»│  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
 18│  «muted»/nein:estado   «faint»Estado del encargo                                                «structure»│  «muted»imagen.png
 19│  «muted»/skill:review  «faint»Review the changes since a fixed point against what was asked …   «structure»│
 30│  «yellow»▸ «faint»escribe para filtrar                                                           «structure»│
@@ -87,13 +87,13 @@ cursor null
  8│  «muted»/movimiento    «faint»completo, calmado o apagado                                                                                                     «structure»│  ✓ T2 test del recorte
  9│  «muted»/sesiones      «faint»otra sesión guardada de este proyecto                                                                                           «structure»│  «yellow»▸ «concrete»T3 partir el aviso por sus separadores sin cort…
 10│  «muted»/salir         «faint»cierra la sesión                                                                                                                «structure»│    «faint»T4 notas de versión
-11│  «muted»alt+p          «faint»permisos de la sesión                                                                                                           «structure»│    «muted»T6 revisar en Herdr y por ssh
+11│  «muted»alt+p          «faint»elegir el modo de permisos                                                                                                      «structure»│    «muted»T6 revisar en Herdr y por ssh
 12│  «muted»ctrl+b         «faint»ocultar o mostrar el carril                                                                                                     «structure»│
 13│«yellow/focusBand»▸«/focusBand» «concrete/focusBand»ctrl+t«/focusBand»         «faint/focusBand»ocultar«/focusBand» «faint/focusBand»o«/focusBand» «faint/focusBand»mostrar«/focusBand» «faint/focusBand»el«/focusBand» «faint/focusBand»razonamiento«/focusBand»                                                                                            «»   «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
 14│  «muted»ctrl+o         «faint»desplegar o plegar la salida de las herramientas                                                                                «structure»│
 15│  «muted»alt+t          «faint»desplegar o plegar las tareas del carril                                                                                        «structure»│  «muted»go/cmd/n-ein/ui.go                         «added»+9   «removed»−3
 16│  «muted»?              «faint»todas las teclas                                                                                                                «structure»│  «muted»go/cmd/n-ein/ui_test.go                   «added»+14
-17│  «muted»/permisos      «faint»Cambiar permisos de esta sesión                                                                                                 «structure»│  «muted»…ga/para/que/no/quepa/notas-de-version.md«added»+120«removed»−1040
+17│  «muted»/permisos      «faint»Cambiar el modo de permisos                                                                                                     «structure»│  «muted»…ga/para/que/no/quepa/notas-de-version.md«added»+120«removed»−1040
 18│  «muted»/nein:estado   «faint»Estado del encargo                                                                                                              «structure»│  «muted»imagen.png
 19│  «muted»/skill:review  «faint»Review the changes since a fixed point against what was asked and the repo's standards, probing the behaviour                   «structure»│
 20│                                                                                                                                                 «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
@@ -138,13 +138,13 @@ cursor null
  8│  «muted»/movimiento    «faint»completo, calmado o apagado                                       «structure»│  ✓ T2 test del recorte
  9│  «muted»/sesiones      «faint»otra sesión guardada de este proyecto                             «structure»│  «yellow»▸ «concrete»T3 partir el aviso por sus se…
 10│  «muted»/salir         «faint»cierra la sesión                                                  «structure»│    «faint»T4 notas de versión
-11│  «muted»alt+p          «faint»permisos de la sesión                                             «structure»│    «muted»T6 revisar en Herdr y por ssh
+11│  «muted»alt+p          «faint»elegir el modo de permisos                                        «structure»│    «muted»T6 revisar en Herdr y por ssh
 12│  «muted»ctrl+b         «faint»ocultar o mostrar el carril                                       «structure»│
 13│«yellow/focusBand»▸«/focusBand» «concrete/focusBand»ctrl+t«/focusBand»         «faint/focusBand»ocultar«/focusBand» «faint/focusBand»o«/focusBand» «faint/focusBand»mostrar«/focusBand» «faint/focusBand»el«/focusBand» «faint/focusBand»razonamiento«/focusBand»                              «»   «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
 14│  «muted»ctrl+o         «faint»desplegar o plegar la salida de las herramientas                  «structure»│
 15│  «muted»alt+t          «faint»desplegar o plegar las tareas del carril                          «structure»│  «muted»go/cmd/n-ein/ui.go       «added»+9   «removed»−3
 16│  «muted»?              «faint»todas las teclas                                                  «structure»│  «muted»go/cmd/n-ein/ui_test.go «added»+14
-17│  «muted»/permisos      «faint»Cambiar permisos de esta sesión                                   «structure»│  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
+17│  «muted»/permisos      «faint»Cambiar el modo de permisos                                       «structure»│  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
 18│  «muted»/nein:estado   «faint»Estado del encargo                                                «structure»│  «muted»imagen.png
 19│  «muted»/skill:review  «faint»Review the changes since a fixed point against what was asked …   «structure»│
 20│                                                                                   «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
@@ -173,13 +173,13 @@ cursor null
  8│  «muted»/movimiento    «faint»completo, calmado o apagado                             «structure»│  ✓ T2 test del recorte
  9│  «muted»/sesiones      «faint»otra sesión guardada de este proyecto                   «structure»│  «yellow»▸ «concrete»T3 partir el aviso por sus se…
 10│  «muted»/salir         «faint»cierra la sesión                                        «structure»│    «faint»T4 notas de versión
-11│  «muted»alt+p          «faint»permisos de la sesión                                   «structure»│    «muted»T6 revisar en Herdr y por ssh
+11│  «muted»alt+p          «faint»elegir el modo de permisos                              «structure»│    «muted»T6 revisar en Herdr y por ssh
 12│  «muted»ctrl+b         «faint»ocultar o mostrar el carril                             «structure»│
 13│«yellow/focusBand»▸«/focusBand» «concrete/focusBand»ctrl+t«/focusBand»         «faint/focusBand»ocultar«/focusBand» «faint/focusBand»o«/focusBand» «faint/focusBand»mostrar«/focusBand» «faint/focusBand»el«/focusBand» «faint/focusBand»razonamiento«/focusBand»                    «»   «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
 14│  «muted»ctrl+o         «faint»desplegar o plegar la salida de las herramientas        «structure»│
 15│  «muted»alt+t          «faint»desplegar o plegar las tareas del carril                «structure»│  «muted»go/cmd/n-ein/ui.go       «added»+9   «removed»−3
 16│  «muted»?              «faint»todas las teclas                                        «structure»│  «muted»go/cmd/n-ein/ui_test.go «added»+14
-17│  «muted»/permisos      «faint»Cambiar permisos de esta sesión                         «structure»│  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
+17│  «muted»/permisos      «faint»Cambiar el modo de permisos                             «structure»│  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
 18│  «muted»/nein:estado   «faint»Estado del encargo                                      «structure»│  «muted»imagen.png
 19│  «muted»/skill:review  «faint»Review the changes since a fixed point against what …   «structure»│
 20│                                                                         «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
@@ -203,13 +203,13 @@ cursor null
  8│  «muted»/movimiento    «faint»completo, calmado o apagado
  9│  «muted»/sesiones      «faint»otra sesión guardada de este proyecto
 10│  «muted»/salir         «faint»cierra la sesión
-11│  «muted»alt+p          «faint»permisos de la sesión
+11│  «muted»alt+p          «faint»elegir el modo de permisos
 12│  «muted»ctrl+b         «faint»ocultar o mostrar el carril
 13│«yellow/focusBand»▸«/focusBand» «concrete/focusBand»ctrl+t«/focusBand»         «faint/focusBand»ocultar«/focusBand» «faint/focusBand»o«/focusBand» «faint/focusBand»mostrar«/focusBand» «faint/focusBand»el«/focusBand» «faint/focusBand»razonamiento«/focusBand»                                                         
 14│  «muted»ctrl+o         «faint»desplegar o plegar la salida de las herramientas
 15│  «muted»alt+t          «faint»desplegar o plegar las tareas del carril
 16│  «muted»?              «faint»todas las teclas
-17│  «muted»/permisos      «faint»Cambiar permisos de esta sesión
+17│  «muted»/permisos      «faint»Cambiar el modo de permisos
 18│  «muted»/nein:estado   «faint»Estado del encargo
 19│  «muted»/skill:review  «faint»Review the changes since a fixed point against what was asked and the repo's standards, p…
 20│
@@ -239,7 +239,7 @@ cursor null
  6│  «muted»/movimiento    «faint»completo, calmado o apagado
  7│  «muted»/sesiones      «faint»otra sesión guardada de este proyecto
  8│  «muted»/salir         «faint»cierra la sesión
- 9│  «muted»alt+p          «faint»permisos de la sesión
+ 9│  «muted»alt+p          «faint»elegir el modo de permisos
 10│  «muted»ctrl+b         «faint»ocultar o mostrar el carril
 11│«yellow/focusBand»▸«/focusBand» «concrete/focusBand»ctrl+t«/focusBand»         «faint/focusBand»ocultar«/focusBand» «faint/focusBand»o«/focusBand» «faint/focusBand»mostrar«/focusBand» «faint/focusBand»el«/focusBand» «faint/focusBand»razonamiento«/focusBand»        
 12│
@@ -280,13 +280,13 @@ cursor null
  8│  «muted»/movimiento    «faint»completo, calmado o apagado                                       «structure»│  ✓ T2 test del recorte
  9│  «muted»/sesiones      «faint»otra sesión guardada de este proyecto                             «structure»│  «yellow»▸ «concrete»T3 partir el aviso por sus se…
 10│  «muted»/salir         «faint»cierra la sesión                                                  «structure»│    «faint»T4 notas de versión
-11│  «muted»alt+p          «faint»permisos de la sesión                                             «structure»│    «muted»T6 revisar en Herdr y por ssh
+11│  «muted»alt+p          «faint»elegir el modo de permisos                                        «structure»│    «muted»T6 revisar en Herdr y por ssh
 12│  «muted»ctrl+b         «faint»ocultar o mostrar el carril                                       «structure»│
 13│«yellow/focusBand»▸«/focusBand» «concrete/focusBand»ctrl+t«/focusBand»         «faint/focusBand»ocultar«/focusBand» «faint/focusBand»o«/focusBand» «faint/focusBand»mostrar«/focusBand» «faint/focusBand»el«/focusBand» «faint/focusBand»razonamiento«/focusBand»                              «»   «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
 14│  «muted»ctrl+o         «faint»desplegar o plegar la salida de las herramientas                  «structure»│
 15│  «muted»alt+t          «faint»desplegar o plegar las tareas del carril                          «structure»│  «muted»go/cmd/n-ein/ui.go       «added»+9   «removed»−3
 16│  «muted»?              «faint»todas las teclas                                                  «structure»│  «muted»go/cmd/n-ein/ui_test.go «added»+14
-17│  «muted»/permisos      «faint»Cambiar permisos de esta sesión                                   «structure»│  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
+17│  «muted»/permisos      «faint»Cambiar el modo de permisos                                       «structure»│  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
 18│  «muted»/nein:estado   «faint»Estado del encargo                                                «structure»│  «muted»imagen.png
 19│  «muted»/skill:review  «faint»Review the changes since a fixed point against what was asked …   «structure»│
 20│                                                                                   «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
@@ -362,13 +362,13 @@ cursor [4,30]
  8│  «muted»/movimiento    «faint»completo, calmado o apagado                                       «structure»│  ✓ T2 test del recorte
  9│  «muted»/sesiones      «faint»otra sesión guardada de este proyecto                             «structure»│  «yellow»▸ «concrete»T3 partir el aviso por sus
 10│  «muted»/salir         «faint»cierra la sesión                                                  «structure»│    «concrete»separadores sin cortar ninguna
-11│  «muted»alt+p          «faint»permisos de la sesión                                             «structure»│    «concrete»palabra
+11│  «muted»alt+p          «faint»elegir el modo de permisos                                        «structure»│    «concrete»palabra
 12│  «muted»ctrl+b         «faint»ocultar o mostrar el carril                                       «structure»│    «faint»T4 notas de versión
 13│  «muted»ctrl+t         «faint»ocultar o mostrar el razonamiento                                 «structure»│    «muted»T6 revisar en Herdr y por ssh
 14│  «muted»ctrl+o         «faint»desplegar o plegar la salida de las herramientas                  «structure»│  «faint»alt+t pliega
 15│  «muted»alt+t          «faint»desplegar o plegar las tareas del carril                          «structure»│
 16│  «muted»?              «faint»todas las teclas                                                  «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
-17│  «muted»/permisos      «faint»Cambiar permisos de esta sesión                                   «structure»│
+17│  «muted»/permisos      «faint»Cambiar el modo de permisos                                       «structure»│
 18│  «muted»/nein:estado   «faint»Estado del encargo                                                «structure»│  «muted»go/cmd/n-ein/ui.go       «added»+9   «removed»−3
 19│  «muted»/skill:review  «faint»Review the changes since a fixed point against what was asked …   «structure»│  «muted»go/cmd/n-ein/ui_test.go «added»+14
 30│  «yellow»▸ «faint»escribe para filtrar                                                           «structure»│
@@ -422,13 +422,13 @@ cursor [4,30]
  8│  «muted»/movimiento    «faint»completo, calmado o apagado                                       «structure»│  ✓ T2 test del recorte
  9│  «muted»/sesiones      «faint»otra sesión guardada de este proyecto                             «structure»│  «yellow»▸ «concrete»T3 partir el aviso por sus
 10│  «muted»/salir         «faint»cierra la sesión                                                  «structure»│    «concrete»separadores sin cortar ninguna
-11│  «muted»alt+p          «faint»permisos de la sesión                                             «structure»│    «concrete»palabra
+11│  «muted»alt+p          «faint»elegir el modo de permisos                                        «structure»│    «concrete»palabra
 12│  «muted»ctrl+b         «faint»ocultar o mostrar el carril                                       «structure»│    «faint»T4 notas de versión
 13│  «muted»ctrl+t         «faint»ocultar o mostrar el razonamiento                                 «structure»│    «muted»T6 revisar en Herdr y por ssh
 14│  «muted»ctrl+o         «faint»desplegar o plegar la salida de las herramientas                  «structure»│  «faint»alt+t pliega
 15│  «muted»alt+t          «faint»desplegar o plegar las tareas del carril                          «structure»│
 16│  «muted»?              «faint»todas las teclas                                                  «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
-17│  «muted»/permisos      «faint»Cambiar permisos de esta sesión                                   «structure»│
+17│  «muted»/permisos      «faint»Cambiar el modo de permisos                                       «structure»│
 18│  «muted»/nein:estado   «faint»Estado del encargo                                                «structure»│  «muted»go/cmd/n-ein/ui.go       «added»+9   «removed»−3
 19│  «muted»/skill:review  «faint»Review the changes since a fixed point against what was asked …   «structure»│  «muted»go/cmd/n-ein/ui_test.go «added»+14
 30│  «yellow»▸ «faint»escribe para filtrar                                                           «structure»│

@@ -1,0 +1,37 @@
+# Los modos de permisos de Claude Code en n_ein
+
+Estado: activo · Rama: feat/modos-permisos · Tests: ./scripts/check.sh (bun + go test)
+Autorización: implementación en esta rama y con commits (24 de diciembre). Push, PR, merge, versión e instalación quedan fuera.
+Objetivo: Pi y `nein tui` tienen los modos de Claude Code, se ven bajo la entrada, se cambian con `shift+tab` y dejan de preguntar de más.
+Siguiente: T4, y T5 cuando haya un modelo disponible en `dev`.
+
+## Pedidos
+
+- P1 «tener abajo como en claude code algo que indique en que modo esta» → pie de `nein tui` y línea de estado de Pi. Sonda: `tests/session/screens.ts` y una sesión real en pseudo-terminal con el modo bajo la entrada.
+- P2 «y el shortcut para cambiarlo» → `shift+tab` en los dos, también con ein trabajando; `alt+p` y `/permisos` siguen. En Pi el esfuerzo pasa a `alt+e`. Sonda: `tests/session/turn.ts` y Pi real en pseudo-terminal.
+- P3 «pregunta de mas» → en las 26 sesiones guardadas (2.837 comandos) la guarda habría preguntado en 50, 41 por `rm`. Sonda: repetir la cuenta con la guarda nueva, y que lo peligroso siga marcado.
+- P4 «que sea igual que en claude code, que tenga los mismos modos» → manual, aceptar ediciones, plan, automático, y saltarse los permisos solo si se abre así. Sonda: una tabla de casos por modo contra la [documentación](https://code.claude.com/docs/en/permission-modes) y Pi real con un proveedor determinista.
+- Comparten el código que cambia y deben seguir valiendo: `nein_job` (permiso del padre para su bash), Pi sin interfaz (sigue bloqueando lo destructivo), permiso exacto de la sesión, `/clear` lo olvida, trabajadores del equipo, avisos de Herdr y Moshi, preguntas de `nein_ask`.
+
+## Decisiones
+
+- Elegido por Samu: en automático, **un modelo pequeño revisa solo lo que marca la guarda**; tras 3 bloqueos seguidos (o 20 en total) pregunta. Las sesiones, nuevas o retomadas, arrancan en **automático**. Vale en `nein tui` **y en Pi**.
+- El modelo que revisa es el de la clase «mecánico» de la tabla. Ve los mensajes de Samu, sus respuestas a `nein_ask`, los últimos comandos y el que se juzga; nunca la salida de las herramientas, que puede traer instrucciones ajenas.
+- Si no contesta, no se entiende o no hay modelo, pregunta a Samu; sin interfaz, bloquea.
+- «Solo lectura» desaparece: su sitio lo ocupa «plan», que también deja ejecutar lo que el modelo considere que no cambia nada.
+- Borrar la raíz, el hogar o el proyecto entero se pregunta en todos los modos, también saltándose los permisos.
+- Leer fuera del proyecto no pregunta en ningún modo; en el manual de Claude, sí. Se quiere preguntar menos, no más.
+- Claude Code dentro de n_ein (`nein claude`) conserva sus modos nativos.
+
+## Tareas
+
+- [x] T1 · La guarda entiende variables y carpetas — `tests/guard.ts`; en las sesiones guardadas, de 41 avisos por `rm` a 21, y ve además lo que iba en bucles, `bash -c`, `sudo -u` y `find -delete`
+- [x] T2 · Los modos — `tests/permissions.ts` (una fila por caso y una columna por modo), `tests/guard.ts` y `tests/guard-pi.ts` (Pi real: aprueba, bloquea, no se entiende, manual y sin permisos)
+- [x] T3 · Indicador y tecla — guion «modos» de `tests/session/screens.ts`; `tests/session/turn.ts` (con ein trabajando) y `tests/session/launcher.ts` (`nein tui` y la interfaz de Pi en una pseudo-terminal)
+- [ ] T4 · Documentación y `review` de la rama. Blocked by: T3.
+- [ ] T5 · El que revisa, con un modelo real: 18 casos en los que se sabe qué debe contestar — espera: Samu, iniciar sesión de Claude en el canal `dev`
+
+## Registro
+
+- 24 de diciembre, petición: «Me gustaria tener abajo como en claude code algo que indique en que modo esta, y el shortcut para cambiarlo, tambien me he fijado que pregunta de mas, quiero que sea igual que en claude code, que tenga los mismos modos.»
+- 24 de diciembre: el primer intento con modelos reales falló entero, por fuera del código: la cuota semanal de Codex agotada (vuelve el 27) y el inicio de sesión de Claude del canal `dev` caducado. De ahí sale que, si el modelo pequeño no contesta, opinen los siguientes de la tabla.

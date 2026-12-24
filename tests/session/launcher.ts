@@ -64,6 +64,24 @@ assert.equal(await again.exited, 0);
 const plain = spawnSync(launcher, ["--print", "hola"], { cwd: project, env, encoding: "utf8" });
 assert.match(plain.stdout, /TUI_DONE sin herramienta\./, plain.stderr);
 
+// [UI] En la interfaz de Pi, el modo va en su línea de estado y shift+tab lo cambia: su tecla para el esfuerzo pasa a alt+e
+const pi = open([launcher]);
+await until("Pi con el modo a la vista", () => pi.text().includes("⏵⏵ automático (shift+tab)"), pi.text);
+pi.type("\x1b[Z");
+await until("manual en Pi", () => pi.text().includes("⏸ manual (shift+tab)"), pi.text);
+assert.doesNotMatch(pi.text(), /conflicts with built-in/);
+pi.type(KEY.ctrlD);
+assert.equal(await pi.exited, 0, pi.text().slice(-800));
+assert.deepEqual(JSON.parse(readFileSync(join(home, "keybindings.json"), "utf8")), { "app.thinking.cycle": "alt+e" });
+writeFileSync(join(home, "keybindings.json"), JSON.stringify({ "app.thinking.cycle": "ctrl+y" }));
+spawnSync(launcher, ["--print", "hola"], { cwd: project, env, encoding: "utf8" });
+assert.deepEqual(JSON.parse(readFileSync(join(home, "keybindings.json"), "utf8")), { "app.thinking.cycle": "ctrl+y" }, "la tecla que eligió el usuario se respeta");
+
+const planning = open([launcher, "--permission-mode", "plan"], { N_EIN_SESSION_APP: "nein" });
+await until("abierta en plan", () => planning.text().includes("⏸ plan (mayús+tab)"), planning.text);
+planning.type(KEY.ctrlD);
+assert.equal(await planning.exited, 0);
+
 // [FLOW] El relevo cierra la sesión y Claude recibe esta misma terminal, con el resumen
 writeFileSync(join(area, "claude"), `#!/bin/sh
 [ "$1" = --version ] && { echo "2.1.356 (Claude Code)"; exit 0; }

@@ -70,7 +70,7 @@ título ▸ n_ein · proyecto · running
 27│  «concrete»¿Lo ejecuto?                                                                     «structure»│
 29│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»no«/focusBand» «concrete/focusBand+»ejecutar«/focusBand»       «faint/focusBand»ein«/focusBand» «faint/focusBand»busca«/focusBand» «faint/focusBand»otra«/focusBand» «faint/focusBand»forma«/focusBand»                                      «»   «structure»│
 30│    «muted»ejecutar          «faint»solo esta vez                                                «structure»│
-32│  «faint»↑↓ mover · enter elegir · esc no ejecutar · tab plegar
+32│  «faint»↑↓ mover · enter elegir · esc rechazar · tab plegar
 título ? n_ein · proyecto
 cursor null
 ── 6 {"key":"down"}
@@ -126,7 +126,7 @@ cursor null
 45│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»no«/focusBand» «concrete/focusBand+»ejecutar«/focusBand»       «faint/focusBand»ein«/focusBand» «faint/focusBand»busca«/focusBand» «faint/focusBand»otra«/focusBand» «faint/focusBand»forma«/focusBand»                                                                                                    «»   «structure»│
 46│    «muted»ejecutar          «faint»solo esta vez                                                                                                              «structure»│
 47│                                                                                                                                                 «structure»│
-48│  «faint»↑↓ mover · enter elegir · esc no ejecutar · tab plegar
+48│  «faint»↑↓ mover · enter elegir · esc rechazar · tab plegar
 49│
 ── 11 {"resize":[120,34]}
 34 filas
@@ -161,7 +161,7 @@ cursor null
 29│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»no«/focusBand» «concrete/focusBand+»ejecutar«/focusBand»       «faint/focusBand»ein«/focusBand» «faint/focusBand»busca«/focusBand» «faint/focusBand»otra«/focusBand» «faint/focusBand»forma«/focusBand»                                      «»   «structure»│
 30│    «muted»ejecutar          «faint»solo esta vez                                                «structure»│
 31│                                                                                   «structure»│
-32│  «faint»↑↓ mover · enter elegir · esc no ejecutar · tab plegar
+32│  «faint»↑↓ mover · enter elegir · esc rechazar · tab plegar
 33│
 ── 12 {"resize":[110,30]}
 30 filas
@@ -192,7 +192,7 @@ cursor null
 25│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»no«/focusBand» «concrete/focusBand+»ejecutar«/focusBand»       «faint/focusBand»ein«/focusBand» «faint/focusBand»busca«/focusBand» «faint/focusBand»otra«/focusBand» «faint/focusBand»forma«/focusBand»                            «»   «structure»│  «faint»contexto   «muted»38% ━━━━«structure»━━━━━━
 26│    «muted»ejecutar          «faint»solo esta vez                                      «structure»│
 27│                                                                         «structure»│
-28│  «faint»↑↓ mover · enter elegir · esc no ejecutar · tab plegar
+28│  «faint»↑↓ mover · enter elegir · esc rechazar · tab plegar
 29│
 ── 13 {"resize":[109,30]}
  0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                         «faint»proyecto · preview
@@ -221,7 +221,7 @@ cursor null
 24│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»no«/focusBand» «concrete/focusBand+»ejecutar«/focusBand»       «faint/focusBand»ein«/focusBand» «faint/focusBand»busca«/focusBand» «faint/focusBand»otra«/focusBand» «faint/focusBand»forma«/focusBand»                                                                 
 25│    «muted»ejecutar          «faint»solo esta vez
 26│
-27│  «faint»↑↓ mover · enter elegir · esc no ejecutar · tab plegar
+27│  «faint»↑↓ mover · enter elegir · esc rechazar · tab plegar
 28│  «muted»2/5 «yellow»▸ «muted»T3 partir el aviso por sus separadores sin cortar ninguna palabra  «faint»·  4 cambios  ·  auto medium
 ── 14 {"resize":[80,24]}
 24 filas
@@ -235,7 +235,7 @@ cursor null
 18│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»no«/focusBand» «concrete/focusBand+»ejecutar«/focusBand»       «faint/focusBand»ein«/focusBand» «faint/focusBand»busca«/focusBand» «faint/focusBand»otra«/focusBand» «faint/focusBand»forma«/focusBand»                                    
 19│    «muted»ejecutar          «faint»solo esta vez
 20│
-21│  «faint»↑↓ mover · enter elegir · esc no ejecutar · tab plegar
+21│  «faint»↑↓ mover · enter elegir · esc rechazar · tab plegar
 22│  «muted»2/5 «yellow»▸ «muted»T3 partir el aviso por sus separadores sin cortar ninguna palabra
 ── 15 {"resize":[60,20]}
 20 filas
@@ -249,7 +249,7 @@ cursor null
 14│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»no«/focusBand» «concrete/focusBand+»ejecutar«/focusBand»       «faint/focusBand»ein«/focusBand» «faint/focusBand»busca«/focusBand» «faint/focusBand»otra«/focusBand» «faint/focusBand»forma«/focusBand»                
 15│    «muted»ejecutar          «faint»solo esta vez
 16│
-17│  «faint»↑↓ mover · enter elegir · esc no ejecutar · tab plegar
+17│  «faint»↑↓ mover · enter elegir · esc rechazar · tab plegar
 18│  «muted»2/5 «yellow»▸ «muted»T3 partir el aviso por sus separadores sin cortar…
 19│
 ── 16 {"resize":[40,10]}
@@ -304,7 +304,7 @@ cursor null
 29│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»no«/focusBand» «concrete/focusBand+»ejecutar«/focusBand»       «faint/focusBand»ein«/focusBand» «faint/focusBand»busca«/focusBand» «faint/focusBand»otra«/focusBand» «faint/focusBand»forma«/focusBand»                                      «»   «structure»│
 30│    «muted»ejecutar          «faint»solo esta vez                                                «structure»│
 31│                                                                                   «structure»│
-32│  «faint»↑↓ mover · enter elegir · esc no ejecutar · tab plegar
+32│  «faint»↑↓ mover · enter elegir · esc rechazar · tab plegar
 33│
 ── 19 {"key":"tab"}
 21│                                                                                   «structure»│
@@ -325,7 +325,7 @@ cursor null
 27│  «concrete»¿Lo ejecuto?                                                                     «structure»│
 29│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»no«/focusBand» «concrete/focusBand+»ejecutar«/focusBand»       «faint/focusBand»ein«/focusBand» «faint/focusBand»busca«/focusBand» «faint/focusBand»otra«/focusBand» «faint/focusBand»forma«/focusBand»                                      «»   «structure»│
 30│    «muted»ejecutar          «faint»solo esta vez                                                «structure»│
-32│  «faint»↑↓ mover · enter elegir · esc no ejecutar · tab plegar
+32│  «faint»↑↓ mover · enter elegir · esc rechazar · tab plegar
 33│
 ── 22 {"key":"pgup"}
 ── 23 {"key":"down"}

@@ -414,7 +414,7 @@ cursor [4,30]
 27│    «muted»/movimiento    «faint»completo, calmado o apagado                                     «structure»│
 28│    «muted»/sesiones      «faint»otra sesión guardada de este proyecto                           «structure»│
 29│    «muted»/salir         «faint»cierra la sesión                                                «structure»│
-30│    «muted»/permisos      «faint»Cambiar permisos de esta sesión                                 «structure»│
+30│    «muted»/permisos      «faint»Cambiar el modo de permisos                                     «structure»│
 32│  «faint»↑↓ elegir · tab completa · enter ejecuta · esc cierra
 cursor [5,22]
 ── 41 {"key":"down"}

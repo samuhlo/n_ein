@@ -12,10 +12,9 @@ import { C, heading } from "./paint.ts";
 import { statusLines } from "./rail.ts";
 import { band, cursor, field, fitKeys, rule } from "./screen.ts";
 import type { Key, Layer, Session } from "./session.ts";
+import { PERMISSION_TITLES } from "../../pi-package/extensions/permission-words.ts";
 import { clean, dropLast, limitRunes, space, truncate, width as cells, wrap } from "./text.ts";
 
-/** El título con el que pregunta pi-package/extensions/guard.ts. */
-const GUARD = "Comando destructivo";
 const HEADING_CELLS = 40;
 export const INPUT_LIMIT = 8_000;
 // Quien venía escribiendo no contesta con lo que ya tenía en los dedos.
@@ -35,11 +34,13 @@ export type Ask = {
   /** La herramienta por la que se pregunta, si se sabe: al terminar ella, ya no espera respuesta. */
   tool: string;
 };
+/** Pide permiso para algo: la guarda reúne en el título el encabezado y lo que se va a hacer. */
+const forPermission = ({ title }: Question): boolean => PERMISSION_TITLES.has(title);
 type Choice = { label: string; note: string; answer: Answer };
 
 function choicesOf(s: Session, q: Question): Choice[] {
   if (q.method === "confirm") {
-    const guard = q.title === GUARD;
+    const guard = forPermission(q);
     return [
       { label: guard ? s.w.dontRun : s.w.no, note: guard ? s.w.dontRunNote : "", answer: { confirmed: false } },
       { label: guard ? s.w.run : s.w.yes, note: guard ? s.w.runNote : "", answer: { confirmed: true } },
@@ -53,15 +54,14 @@ function choicesOf(s: Session, q: Question): Choice[] {
 }
 
 export function openAsk(s: Session, asked: Question): void {
-  // La guarda reúne el encabezado y el comando en el título de su selección.
   const [title = "", ...rest] = asked.title.split("\n");
-  const question = title === GUARD && asked.method === "select" && rest.length > 0 ? { ...asked, title, message: rest.join("\n") } : asked;
-  // La guarda pregunta por el comando en marcha y nein_ask es él mismo una herramienta: si es la única, es suya.
+  const question = PERMISSION_TITLES.has(title) && asked.method === "select" && rest.length > 0 ? { ...asked, title, message: rest.join("\n") } : asked;
+  // La guarda pregunta por la herramienta en marcha y nein_ask es él mismo una: si es la única, es suya.
   let tool = "";
   const [only] = s.tools;
   if (s.tools.size === 1 && only) {
     const name = s.entries[only[1]]?.tool ?? "";
-    if (name === "nein_ask" || (question.title === GUARD && (name === "bash" || name === "nein_job"))) tool = only[0];
+    if (name === "nein_ask" || forPermission(question)) tool = only[0];
   }
   s.asks.push({
     question, folded: false, cursor: 0, tool, since: 0,
@@ -107,7 +107,7 @@ function choose(s: Session, ask: Ask, name: string): void {
   const choices = choicesOf(s, ask.question);
   // RUIDO -> En una confirmación solo mueven las flechas: una «j» de lo que se estaba escribiendo no
   // puede dejar el cursor sobre «ejecutar».
-  const strict = ask.question.method === "confirm" || ask.question.title === GUARD;
+  const strict = ask.question.method === "confirm" || forPermission(ask.question);
   if (name === "down" || (name === "j" && !strict)) ask.cursor = Math.min(ask.cursor + 1, Math.max(0, choices.length - 1));
   else if (name === "up" || (name === "k" && !strict)) ask.cursor = Math.max(ask.cursor - 1, 0);
   else if (name === "enter") reply(s, choices[ask.cursor]?.answer);
@@ -187,7 +187,7 @@ function panel(s: Session, width: number, rows: number): { lines: string[]; offs
     keys = s.w.keysEditor;
   } else {
     ({ lines: controls, at, size } = choiceLines(s, ask, width));
-    keys = q.title === GUARD ? s.w.keysGuard : q.method === "confirm" ? s.w.keysConfirm : s.w.keysChoose;
+    keys = forPermission(q) ? s.w.keysGuard : q.method === "confirm" ? s.w.keysConfirm : s.w.keysChoose;
   }
   const span = Math.max(1, rows - FRAME);
   if (controls.length > span) {

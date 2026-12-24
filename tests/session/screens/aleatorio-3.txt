@@ -72,7 +72,7 @@ cursor [6,19]
  8│  /motion        full, calm or off
  9│  /sessions      another saved session of this project
 10│  /quit          closes the session
-11│  alt+p          session permissions
+11│  alt+p          choose the permission mode
 12│  ctrl+b         hide or show the rail
 13│  ctrl+t         hide or show the thinking
 14│  ctrl+o         unfold or fold the output of the tools

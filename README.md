@@ -127,7 +127,7 @@ Dentro de Pi:
 | `/nein:disenos` | Variantes, comentarios y comparación visual |
 | `/nein:contexto` · `/nein:continuar` | Medir contexto y continuar con guía y modelo conservados |
 | `/modelos` · `/nein:models` | Tabla de modelos y esfuerzo |
-| `Alt+P` · `/permisos` | Preguntar, automático para limpieza local o solo lectura |
+| `Shift+Tab` · `Alt+P` · `/permisos` | Modo de permisos, los de Claude Code: automático, manual, aceptar ediciones y plan |
 | `/clear` | Conversación nueva sin borrar la anterior |
 | `/nein:modo <clase>` · `/nein:nuevo` | Fijar la clase o empezar otro encargo |
 | `/todo done N` · `/todo add …` | Marcar o añadir tareas del documento de trabajo |

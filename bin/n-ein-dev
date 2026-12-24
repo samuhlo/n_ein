@@ -110,6 +110,13 @@ export N_EIN_ROOT="$repo_dir"
     if (!("quietStartup" in settings)) await Bun.write(path, JSON.stringify({ ...settings, quietStartup: true }, null, 2) + "\n");
   ' "$agent_dir/settings.json" 2>/dev/null || printf '[WARN] :: SETTINGS_SKIP :: path: %s\n' "$agent_dir/settings.json" >&2
 }
+# shift+tab cambia el modo de permisos, como en Claude Code. Pi la reserva para el esfuerzo del modelo, que
+# pasa a alt+e; si el usuario ya eligió tecla para él, se respeta.
+bun -e '
+  const path = process.argv[1], file = Bun.file(path);
+  const keys = (await file.exists()) ? await file.json() : {};
+  if (!("app.thinking.cycle" in keys)) await Bun.write(path, JSON.stringify({ ...keys, "app.thinking.cycle": "alt+e" }, null, 2) + "\n");
+' "$agent_dir/keybindings.json" 2>/dev/null || printf '[WARN] :: KEYBINDINGS_SKIP :: path: %s\n' "$agent_dir/keybindings.json" >&2
 # [FLOW] PUENTE DE CLAUDE
 # Con el runtime instalado, Pi ofrece los modelos de Claude con la suscripción, mediante el Claude
 # Code de n_ein y el mismo hogar y login que `nein claude`. Sin él, Pi arranca igual.

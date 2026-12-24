@@ -221,7 +221,7 @@ cursor [4,41]
 26│  «faint»session                                                                          «structure»│  «faint»branch    «muted»feat/aviso-80col
 27│  «concrete»alt+k                         «muted»list of actions                                    «structure»│
 28│  «concrete»ctrl+b                        «muted»hides or shows the rail                            «structure»│  «faint»context    «muted»38% ━━━━«structure»━━━━━━
-29│  «concrete»alt+p                         «muted»session permissions                                «structure»│
+29│  «concrete»shift+tab · alt+p             «muted»next permission mode · choose it from a list       «structure»│
 30│  «concrete»alt+t · click on them         «muted»unfolds or folds the tasks in the rail             «structure»│
 31│  «concrete»/models · /motion             «muted»models · how much the interface moves              «structure»│
 32│  «concrete»/new · /compact · /sessions   «muted»another conversation · frees context · another …   «structure»│
@@ -255,7 +255,7 @@ cursor null
 26│  «faint»session                                                                          «structure»│    título que pide más de una
 27│  «concrete»alt+k                         «muted»list of actions                                    «structure»│    línea en el carril
 28│  «concrete»ctrl+b                        «muted»hides or shows the rail                            «structure»│  ✓ T8 tarea número 8 con un
-29│  «concrete»alt+p                         «muted»session permissions                                «structure»│    título que pide más de una
+29│  «concrete»shift+tab · alt+p             «muted»next permission mode · choose it from a list       «structure»│    título que pide más de una
 30│  «concrete»alt+t · click on them         «muted»unfolds or folds the tasks in the rail             «structure»│    línea en el carril
 31│  «concrete»/models · /motion             «muted»models · how much the interface moves              «structure»│  ✓ T9 tarea número 9 con un
 32│  «concrete»/new · /compact · /sessions   «muted»another conversation · frees context · another …   «structure»│    título que pide más de una
