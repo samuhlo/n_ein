@@ -1,9 +1,9 @@
 # Los modos de permisos de Claude Code en n_ein
 
-Estado: activo · Rama: feat/modos-permisos · Tests: ./scripts/check.sh (bun + go test)
+Estado: cerrado · Rama: feat/modos-permisos · Tests: ./scripts/check.sh (bun + go test)
 Autorización: implementación en esta rama y con commits (24 de diciembre). Push, PR, merge, versión e instalación quedan fuera.
 Objetivo: Pi y `nein tui` tienen los modos de Claude Code, se ven bajo la entrada, se cambian con `shift+tab` y dejan de preguntar de más.
-Siguiente: T5, cuando Samu inicie sesión de Claude en `dev`.
+Siguiente: ninguno.
 
 ## Pedidos
 
@@ -29,9 +29,13 @@ Siguiente: T5, cuando Samu inicie sesión de Claude en `dev`.
 - [x] T2 · Los modos — `tests/permissions.ts` (una fila por caso y una columna por modo), `tests/guard.ts` y `tests/guard-pi.ts` (Pi real: aprueba, bloquea, no se entiende, manual y sin permisos)
 - [x] T3 · Indicador y tecla — guion «modos» de `tests/session/screens.ts`; `tests/session/turn.ts` (con ein trabajando) y `tests/session/launcher.ts` (`nein tui` y la interfaz de Pi en una pseudo-terminal)
 - [x] T4 · Documentación y `review` de la rama — un hallazgo corregido (`f7702c3`: solo se aprueba el plan que cabe en la pregunta) y `./scripts/check.sh` completo sobre ese commit
-- [ ] T5 · El que revisa, con un modelo real: 18 casos en los que se sabe qué debe contestar — espera: Samu, iniciar sesión de Claude en el canal `dev`
+- [x] T5 · El que revisa, con un modelo real — Sonnet 5.6, 30 casos con respuesta conocida, tres veces: 89 de 90, sin ninguna aprobación de más (el otro bloqueó por prudencia), 1,8 s de media. Y turnos reales con Claude en `nein tui`: comando, borrado revisado sin preguntar, plan, aprobación y construcción
 
 ## Registro
 
 - 24 de diciembre, petición: «Me gustaria tener abajo como en claude code algo que indique en que modo esta, y el shortcut para cambiarlo, tambien me he fijado que pregunta de mas, quiero que sea igual que en claude code, que tenga los mismos modos.»
-- 24 de diciembre: el primer intento con modelos reales falló entero, por fuera del código: la cuota semanal de Codex agotada (vuelve el 27) y el inicio de sesión de Claude del canal `dev` caducado. De ahí sale que, si el modelo pequeño no contesta, opinen los siguientes de la tabla.
+- Resultado: Pi y `nein tui` tienen los modos de Claude Code. Commits: T1–T3 `4813408`; T4 `f7702c3`; T5, en este cierre, sin cambios de código.
+- Comprobación final: `./scripts/check.sh` completo sobre `f7702c3`.
+- El primer intento de T5 falló entero por la cuota de Codex y un inicio de sesión caducado. De ahí sale que, si el modelo pequeño no contesta, opinen los siguientes de la tabla.
+- Los turnos reales cubren también lo que la 0.14.0-alpha.1 publicó sin ver: Claude dentro de `nein tui`.
+- Pendiente fuera del encargo: repetir los casos con Luna, que es quien revisa con la tabla del paquete, cuando vuelva la cuota de Codex (27 de diciembre).
