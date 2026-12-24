@@ -3,7 +3,7 @@
 Estado: activo · Rama: feat/arranque-e-instrucciones · Tests: ./scripts/check.sh (bun + go test)
 Autorización: implementación de los pedidos P1 a P9 en esta rama, elegida por Samu en el selector el 24 de diciembre. Push, PR, merge, versión e instalación personal quedan fuera.
 Objetivo: Pi abre en la mitad de tiempo, el agente lee lo que toca sin contradicciones, y salen del producto el equipo de agentes y los lanzadores en bash.
-Siguiente: T8.
+Siguiente: T9.
 
 ## Pedidos
 
@@ -34,7 +34,7 @@ Siguiente: T8.
 - [x] T5 · Suite en paralelo — tres `./scripts/check.sh` seguidos en verde, de 54 a 58 s con todo (75 pruebas en 24-26 s); con órdenes que fallan, `scripts/suite.ts` sale con 1 y enseña cuál y qué dijo
 - [x] T6 · Restos — búsqueda de cada nombre sin consumidores, tipos y las pruebas de lo tocado; se quedan las funciones de perfiles de `models.ts`, que hoy solo usan sus tests (los paneles escriben con `replaceModels`)
 - [x] T7 · Decisiones troceadas y ruta de lectura corta — `tests/docs.ts` (enlaces, índice completo y tamaño); comparación línea a línea con los originales: no falta ninguna; de 87 a 15 KB al empezar
-- [ ] T8 · Skills, enrutador y reglas repetidas. Pedidos: P6. Blocked by: T4.
+- [x] T8 · Skills, enrutador y reglas repetidas — `tests/skills.ts` y `tests/router.ts` (en rojo con los textos anteriores), y las frases quitadas comparadas una a una
 - [ ] T9 · Lanzadores en TypeScript. Pedidos: P9. Blocked by: T1, T4, T5.
 
 ## Registro

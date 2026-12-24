@@ -75,6 +75,14 @@ assert.equal(
   "documentación inglesa sin cambios de código sigue siendo mecánica",
 );
 
+// «Sesión» es también una conversación con el agente: solo es riesgo cuando habla de entrar, salir o caducar.
+for (const text of [
+  "Las sesiones de nein tui salen repetidas en el launcher", "Añade un buscador a la lista de sesiones", "Al retomar una sesión se pierde el borrador", "Mejora el resumen de la sesión anterior",
+]) assert.notEqual(classify(text).clase, "riesgo", text);
+for (const text of [
+  "El inicio de sesión falla con acentos", "Al iniciar sesión sale un error", "Cierra la sesión a los 30 minutos", "La sesión caduca demasiado pronto", "Que las sesiones expiren al cambiar la clave", "Guarda la cookie de sesión como httpOnly", "Invalida las sesiones abiertas", "Revoca todas las sesiones de una persona",
+]) assert.equal(classify(text).clase, "riesgo", text);
+
 // Peticiones reales etiquetadas: nunca un encargo de riesgo o abierto a un modelo barato.
 for (const [name, minimum] of [
   ["peticiones.json", 1],

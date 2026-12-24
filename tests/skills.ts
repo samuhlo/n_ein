@@ -49,12 +49,18 @@ for (const [rule, why] of [
   [/read the active work document up to its log/, "al retomar se lee hasta el registro"],
 ] as const) assert.match(flow, rule, `flow.md: ${why}`);
 assert.doesNotMatch(flow, /read `WORK\.md` in full/, "flow.md ya no pide leer el documento entero");
-const sketch = readFileSync(join(visionDir, "SKETCH.md"), "utf8");
-for (const [file, text] of [["SKILL.md", vision], ["SKETCH.md", sketch]]) {
-  for (const [, link] of text.matchAll(/\]\(([^)#]+)\)/g)) {
-    assert.ok(statSync(join(visionDir, link), { throwIfNoEntry: false })?.isFile(), `vision/${file} enlaza ${link}, que no existe`);
+// Una skill reparte su detalle en ficheros propios: un enlace que no llega a ninguno deja al agente sin él.
+for (const name of readdirSync(skillsDir)) {
+  for (const file of readdirSync(join(skillsDir, name)).filter((entry) => entry.endsWith(".md"))) {
+    const prose = readFileSync(join(skillsDir, name, file), "utf8").replace(/```[\s\S]*?```/g, "").replace(/`[^`\n]*`/g, "");
+    for (const [, link] of prose.matchAll(/\]\(([^)#]+)\)/g)) {
+      if (link && !link.includes(":")) assert.ok(statSync(join(skillsDir, name, link), { throwIfNoEntry: false })?.isFile(), `${name}/${file} enlaza ${link}, que no existe`);
+    }
   }
 }
+// Las cadenas solo hacen falta en unas pocas revisiones: van aparte, y la skill dice cuándo abrirlas.
+assert.match(readFileSync(join(skillsDir, "previewer/SKILL.md"), "utf8"), /chain[^\n]*\[CHAINS\.md\]\(CHAINS\.md\)/, "previewer señala las cadenas");
+assert.match(readFileSync(join(skillsDir, "previewer/CHAINS.md"), "utf8"), /chain --file <path> --plan[^]*handoff --chain/, "CHAINS.md lleva la revisión y su traspaso");
 // Los bocetos se abren desde disco y se guardan en el repositorio: el esqueleto no puede depender de la red.
 const skeleton = readFileSync(join(visionDir, "skeleton.html"), "utf8");
 assert.doesNotMatch(skeleton, /(?:src|href)\s*=\s*["']?(?:https?:)?\/\/|url\(\s*["']?(?:https?:)?\/\/|@import/i, "vision/skeleton.html carga recursos externos");
@@ -86,6 +92,7 @@ for (const path of shipped) {
 const intent = readFileSync(join(skillsDir, "intent", "SKILL.md"), "utf8");
 const piOnly = readFileSync(join(root, "pi-package/pi-only.md"), "utf8");
 const ask = readFileSync(join(root, "pi-package/extensions/ask.ts"), "utf8");
+const router = readFileSync(join(root, "pi-package/extensions/router.ts"), "utf8");
 for (const [text, rule, why] of [
   [flow, /Start `intent` yourself, without offering it first/, "flow.md: intent arranca sin ofrecerse"],
   [flow, /a decision that changes the result is still open/, "flow.md: ante una decisión abierta que cambia el resultado"],
@@ -102,6 +109,14 @@ for (const [text, rule, why] of [
   [flow, /at the end of an investigation or a proposal/, "flow.md: también al cerrar una investigación o una propuesta"],
   [flow, /in that same turn/, "flow.md: en el mismo turno, sin dejarlas para después"],
   [flow, /the reply ends on the selection/, "flow.md: la respuesta termina en el selector"],
+  // vision pregunta igual que intent: la regla de decisiones por selector no tiene excepciones por skill.
+  [vision, /`nein_ask` in Pi, `AskUserQuestion` in Claude/, "vision: las rondas van por la herramienta de selección"],
+  [vision, /confirmation through the selection tool/, "vision: el cierre también se elige"],
+  // Cuándo cambiar de modelo lo dicen las propias herramientas; pi-only.md solo añade lo que ellas no cubren.
+  [router, /Call before writing further when exploration reveals migrations or schema changes/, "nein_escalate dice cuándo"],
+  [router, /two corrective attempts at the same problem brought no new evidence/, "nein_escalate: también tras dos intentos sin evidencia"],
+  [router, /choose the class from the understood scope/, "nein_set_task: la clase sale del alcance entendido"],
+  [piOnly, /stays selected for that job/, "pi-only.md: la elección manual se respeta"],
   [intent, /confirmation through the selection tool/, "intent: la confirmación también se elige"],
   [ask, /would otherwise end listing decisions or questions/, "nein_ask: dice cuándo usarla"],
 ] as const) assert.match(text, rule, why);
@@ -109,6 +124,8 @@ for (const [text, rule, why] of [
   [flow, /offer it and say which uncertainty/, "flow.md ya no ofrece intent y espera"],
   [piOnly, /open questions and the reasoning around them in text/, "pi-only.md ya no manda las preguntas abiertas a texto"],
   [ask, /Ask open questions and explanations in text/, "nein_ask ya no manda las preguntas abiertas a texto"],
+  [vision, /each numbered with your recommendation underneath/, "vision ya no escribe las rondas en texto"],
+  [piOnly, /migrations or schema changes/, "pi-only.md no repite cuándo escalar"],
   [intent, /or accepts your offer/, "intent ya no espera a que se acepte una oferta"],
 ] as const) assert.doesNotMatch(text, rule, why);
 

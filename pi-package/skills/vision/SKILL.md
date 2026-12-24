@@ -8,13 +8,9 @@ The user has an idea and not yet a clear picture of how they want it or how far 
 
 ## Rounds
 
-Hold the conversation as a **decision tree** and work it in **rounds**, like an interview: each round asks only the decisions whose prerequisites are settled (the **frontier**), at most three, each numbered with your recommendation underneath, written in the conversation language:
+Hold the conversation as a **decision tree** and work it in **rounds**, like an interview: each round asks only the decisions whose prerequisites are settled (the **frontier**), at most three, in the conversation language.
 
-```
-**Q1 · <question title>** — <the question, with concrete options when they help>
-
-▸ I recommend: <your answer and why>
-```
+Ask each round as a **selection** (`nein_ask` in Pi, `AskUserQuestion` in Claude), all its questions in one call. Each offers two to four concrete options, your recommended one first and flagged the way the tool flags it, each with one line on what choosing it implies; turn an open question into candidate answers, and the user can always type another. While the idea gives you nothing to offer yet, ask one plain question in text. Without an interactive UI, write the round as text: questions numbered, options lettered and `▸ I recommend: <option and why>` under each.
 
 Then wait. Every answer reshapes the tree; recompute the frontier and open the next round. Start by restating the idea in two or three lines so the user can correct the premise before anything hangs off it.
 
@@ -32,7 +28,7 @@ Not a form to fill in order; these are the branches the tree usually needs. Skip
 
 ## Sketches
 
-When a frontier decision is visual or structural (a layout, a flow, what an entity holds), show it instead of describing it. Follow [SKETCH.md](SKETCH.md): one self-contained HTML file in grey, opened in the browser and iterated with small edits. Ask about what is on screen ("Q1 · Is sheet 2 the right flow?"). Do not sketch what words already settle.
+When a frontier decision is visual or structural (a layout, a flow, what an entity holds), show it instead of describing it. Follow [SKETCH.md](SKETCH.md): one self-contained HTML file in grey, opened in the browser and iterated with small edits. Ask about what is on screen, with the sheets as the options ("Which flow is right: 2A or 2B?"). Do not sketch what words already settle.
 
 ## Closing
 
@@ -45,6 +41,6 @@ The session is ready to close when v1 has a goal, a horizon, its material decisi
 - **Success**: observable criteria for v1.
 - **Deferred**: open questions that do not block v1.
 
-Remove sheets the user rejected so the sketch file shows only what was agreed. Summarize the brief in a few lines and ask once for confirmation.
+Remove sheets the user rejected so the sketch file shows only what was agreed. Summarize the brief in a few lines and ask once for confirmation through the selection tool.
 
 Confirming the brief is not permission to build. When the user asks to build ("go ahead / hazlo"), the ordinary workflow takes over: the work document links the brief and the sketches instead of copying them, and `spec` and `tasks` start from the brief without repeating the interview. If the user drops the session before confirming, say which draft files exist and leave them for the user to keep or delete.
