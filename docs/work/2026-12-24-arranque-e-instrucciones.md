@@ -3,7 +3,7 @@
 Estado: activo · Rama: feat/arranque-e-instrucciones · Tests: ./scripts/check.sh (bun + go test)
 Autorización: implementación de los pedidos P1 a P9 en esta rama, elegida por Samu en el selector el 24 de diciembre. Push, PR, merge, versión e instalación personal quedan fuera.
 Objetivo: Pi abre en la mitad de tiempo, el agente lee lo que toca sin contradicciones, y salen del producto el equipo de agentes y los lanzadores en bash.
-Siguiente: T5.
+Siguiente: T6.
 
 ## Pedidos
 
@@ -31,7 +31,7 @@ Siguiente: T5.
 - [x] T2 · Tildes del revisor — `tests/previewer-engine.ts`: un Pi que parte la «ñ» en dos escrituras (rojo con el código anterior)
 - [x] T3 · Revisión de acciones remotas en automático — `tests/guard.ts` (unas 75 órdenes que se marcan y otras tantas que no) y `tests/permissions.ts`; sobre 14.318 comandos guardados marca 141
 - [x] T4 · Retirar el equipo de agentes — `./scripts/check.sh` completo, con los relevos en los dos sentidos y el paquete instalado; búsqueda de cada nombre retirado sin consumidores
-- [ ] T5 · Suite en paralelo. Pedidos: P3. Blocked by: T4.
+- [x] T5 · Suite en paralelo — tres `./scripts/check.sh` seguidos en verde, de 54 a 58 s con todo (75 pruebas en 24-26 s); con órdenes que fallan, `scripts/suite.ts` sale con 1 y enseña cuál y qué dijo
 - [ ] T6 · Restos. Pedidos: P4. Blocked by: T4.
 - [ ] T7 · Decisiones troceadas y ruta de lectura corta. Pedidos: P5. Blocked by: T6.
 - [ ] T8 · Skills, enrutador y reglas repetidas. Pedidos: P6. Blocked by: T4.

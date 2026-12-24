@@ -33,11 +33,38 @@ export GOCACHE="$HOME/.n_ein/dev/go-cache/build"
 export GOPATH="$HOME/.n_ein/dev/go-cache/path"
 
 bash -n bin/nein bin/nein-setup bin/n-ein bin/n-ein-codegraph tests/codegraph-index.sh bin/n-ein-dev bin/n-ein-claude-dev bin/n-ein-claude-bridge bin/n-ein-prepare-pi bin/n-ein-previewer scripts/check.sh scripts/smoke-package.sh scripts/compile-launcher.sh scripts/build-preview.sh scripts/hotfix-preview.sh scripts/verify-hotfix-branch.sh
+bash -n install.sh scripts/build-release.sh scripts/installer-e2e.sh
+
+# El plugin de Claude se valida con el motor que lo cargará; sin Claude instalado no hay nada que validar.
+claude_tests=""
+if command -v claude >/dev/null 2>&1; then
+  claude_tests='claude plugin validate pi-package/claude-plugin && claude plugin test pi-package/claude-plugin'
+elif [[ "${N_EIN_REQUIRE_CLAUDE:-0}" == 1 ]]; then
+  printf '[ERR] :: CLAUDE_TEST :: required host missing\n' >&2; exit 69
+else
+  printf '[PEND] :: CLAUDE_TEST :: native plugin tests skipped; host unavailable\n'
+fi
+
+# [FLOW] Cada línea es una prueba que no depende de las demás; las más largas van delante para no quedarse solas
+# al final. Lo que compila o empaqueta en dist/ va después y en fila.
+export GOTOOLCHAIN=local N_EIN_GO="$go_bin"
+bun scripts/suite.ts <<TESTS
+cd go && "\$N_EIN_GO" test -count=1 ./... && "\$N_EIN_GO" vet ./...
+bun run tests/previewer-engine.ts
+$claude_tests
+bun run tests/session/launcher.ts
 tests/launcher.sh
+bun run tests/previewer-chains.ts
+bun run tests/reviewer/reach.ts
+bun run tests/launcher/open.ts
+bun run tests/reviewer/open.ts
+bun run tests/session/turn.ts
+bun run tests/launcher/state.ts
+bun run scripts/typecheck-agents.ts
+bun run tests/ordinary-pi.ts
 tests/handoff-launcher.sh
 tests/reverse-launcher.sh
 tests/codegraph-index.sh
-bash -n install.sh scripts/build-release.sh scripts/installer-e2e.sh
 bun run tests/work-doc.ts
 bun run tests/todo-core.ts
 bun run tests/work-core.ts
@@ -79,53 +106,28 @@ bun run tests/bench.ts
 bun run tests/session/screens.ts
 bun run tests/session/keys.ts
 bun run tests/session/demo.ts
-bun run tests/session/turn.ts
-bun run tests/session/launcher.ts
-bun run tests/launcher/state.ts
 bun run tests/launcher/screens.ts
-bun run tests/launcher/open.ts
 bun run tests/previewer-usage.ts
 bun run tests/previewer-store.ts
-bun run tests/previewer-engine.ts
 bun run tests/previewer-context.ts
 bun run tests/previewer-probes.ts
 bun run tests/previewer-probe-protocol.ts
 bun run tests/previewer-evidence-loop.ts
-bun run tests/previewer-chains.ts
 bun run tests/previewer-handoff.ts
 bun run tests/previewer-view.ts
 bun run tests/reviewer/screens.ts
-bun run tests/reviewer/reach.ts
-bun run tests/reviewer/open.ts
 bun run tests/previewer-bench.ts
 bun evals/previewer/security/validate.ts
-
-(
-  cd go
-  GOTOOLCHAIN=local "$go_bin" test -count=1 ./...
-  GOTOOLCHAIN=local "$go_bin" vet ./...
-  mkdir -p ../dist
-  GOTOOLCHAIN=local "$go_bin" build -o ../dist/n-ein-install ./cmd/n-ein-install
-)
-
-bun run tests/ordinary-pi.ts
 bun run tests/resume.ts
 bun run tests/resume-pi.ts
 bun run tests/ask.ts
 bun run tests/ask-pi.ts
 bun run tests/alerts.ts
 bun run tests/handoff.ts
-bun run scripts/typecheck-agents.ts
-# El plugin de Claude se valida con el motor que lo cargará; sin Claude instalado no hay nada que validar.
-if [[ "${N_EIN_REQUIRE_CLAUDE:-0}" == 1 ]] && ! command -v claude >/dev/null 2>&1; then
-  printf '[ERR] :: CLAUDE_TEST :: required host missing\n' >&2; exit 69
-fi
-if command -v claude >/dev/null 2>&1; then
-  claude plugin validate pi-package/claude-plugin > /dev/null
-  claude plugin test pi-package/claude-plugin
-else
-  printf '[PEND] :: CLAUDE_TEST :: native plugin tests skipped; host unavailable\n'
-fi
+TESTS
+
+mkdir -p dist
+(cd go && "$go_bin" build -o ../dist/n-ein-install ./cmd/n-ein-install)
 scripts/compile-launcher.sh
 scripts/smoke-package.sh
 

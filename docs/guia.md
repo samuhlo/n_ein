@@ -49,7 +49,7 @@ El contexto de origen y el plan están en [docs/START_HERE.md](START_HERE.md). L
 
 ### Checks locales y evaluaciones
 
-`./scripts/check.sh` instala las dependencias de `bun.lock`, ejecuta los checks locales deterministas de shell, Bun y Go (incluida una sesión entera de `nein tui` contra el Pi fijado, con un proveedor de prueba y sin modelo), compila el instalador y el launcher y prueba un paquete instalado fuera del checkout; las evaluaciones con modelos reales se lanzan por separado. El [workflow de GitHub](../.github/workflows/check.yml) ejecuta ese mismo recorrido sin credenciales ni llamadas a modelos.
+`./scripts/check.sh` instala las dependencias de `bun.lock`, ejecuta los checks locales deterministas de shell, Bun y Go (incluida una sesión entera de `nein tui` contra el Pi fijado, con un proveedor de prueba y sin modelo), compila el instalador y el launcher y prueba un paquete instalado fuera del checkout; las evaluaciones con modelos reales se lanzan por separado. Las pruebas van varias a la vez (seis como mucho, según los núcleos) y de la que falla se enseña su salida entera al final; `N_EIN_CHECK_JOBS=1 ./scripts/check.sh` las pone en fila, útil si una solo falla acompañada. El [workflow de GitHub](../.github/workflows/check.yml) ejecuta ese mismo recorrido sin credenciales ni llamadas a modelos.
 
 El [primer caso de regresión](../evals/results/2026-09-29-first-session.md) ya pasó con Sol high y, en una sesión directa separada, con Luna high.
 La [continuación SQLSTATE](../evals/results/2026-09-29-sqlstate.md) probó TDD ya elegido, delegación a Luna, regresión roja y verde, y un arreglo posterior en sesión nueva sin repetir la entrevista.
