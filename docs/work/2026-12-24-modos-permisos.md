@@ -3,7 +3,7 @@
 Estado: activo · Rama: feat/modos-permisos · Tests: ./scripts/check.sh (bun + go test)
 Autorización: implementación en esta rama y con commits (24 de diciembre). Push, PR, merge, versión e instalación quedan fuera.
 Objetivo: Pi y `nein tui` tienen los modos de Claude Code, se ven bajo la entrada, se cambian con `shift+tab` y dejan de preguntar de más.
-Siguiente: T4, y T5 cuando haya un modelo disponible en `dev`.
+Siguiente: T5, cuando Samu inicie sesión de Claude en `dev`.
 
 ## Pedidos
 
@@ -28,7 +28,7 @@ Siguiente: T4, y T5 cuando haya un modelo disponible en `dev`.
 - [x] T1 · La guarda entiende variables y carpetas — `tests/guard.ts`; en las sesiones guardadas, de 41 avisos por `rm` a 21, y ve además lo que iba en bucles, `bash -c`, `sudo -u` y `find -delete`
 - [x] T2 · Los modos — `tests/permissions.ts` (una fila por caso y una columna por modo), `tests/guard.ts` y `tests/guard-pi.ts` (Pi real: aprueba, bloquea, no se entiende, manual y sin permisos)
 - [x] T3 · Indicador y tecla — guion «modos» de `tests/session/screens.ts`; `tests/session/turn.ts` (con ein trabajando) y `tests/session/launcher.ts` (`nein tui` y la interfaz de Pi en una pseudo-terminal)
-- [ ] T4 · Documentación y `review` de la rama. Blocked by: T3.
+- [x] T4 · Documentación y `review` de la rama — un hallazgo corregido (`f7702c3`: solo se aprueba el plan que cabe en la pregunta) y `./scripts/check.sh` completo sobre ese commit
 - [ ] T5 · El que revisa, con un modelo real: 18 casos en los que se sabe qué debe contestar — espera: Samu, iniciar sesión de Claude en el canal `dev`
 
 ## Registro
