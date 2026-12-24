@@ -621,10 +621,9 @@ export class Session {
         if (!this.view) { this.search = { query: "", hits: [], at: 0 }; this.focus = false; }
         return true;
       case "f1": this.openHelp(); return true;
-      case "alt+p":
-        if (this.working) this.note("warning", this.w.busyFirst);
-        else this.run(async () => { await this.engine.prompt("/permisos"); });
-        return true;
+      // También con ein trabajando: el modo nuevo vale desde su próxima acción.
+      case "alt+p": this.run(async () => { await this.engine.prompt("/permisos"); }); return true;
+      case "shift+tab": this.run(async () => { await this.engine.prompt("/permisos siguiente"); }); return true;
       case "ctrl+b":
         if (this.width >= RAIL_FROM) {
           this.railHidden = !this.railHidden;

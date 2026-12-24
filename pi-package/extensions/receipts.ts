@@ -90,6 +90,8 @@ export function receiptFor(tool: string, rawArgs: unknown, cwd = ""): Receipt {
       const questions = Array.isArray(args.questions) ? args.questions.map((item) => oneLine(str(record(item).question))).filter(Boolean) : [];
       return { label: "pregunta", target: questions.join(` ${GLYPH.sep} `) };
     }
+    case "nein_plan":
+      return { label: "plan", target: oneLine(str(args.summary)) };
     case "nein_handoff":
       return { label: "relevo", target: `a ${str(args.destination) || "claude"}` };
     case "nein_team": {
@@ -161,6 +163,8 @@ export function outcomeFor(tool: string, rawArgs: unknown, result: ToolResultLik
     case "nein_escalate":
       if (bad) return { meta: /manual/i.test(text) ? "modelo manual: se mantiene" : "sin cambio", bad: !/manual/i.test(text) };
       return { meta: tool === "nein_escalate" ? "riesgo desde la próxima petición" : "desde la próxima petición", bad };
+    case "nein_plan":
+      return { meta: /^The user approved/.test(text) ? "aprobado" : "sin aprobar", bad };
     case "nein_ask": {
       if (bad) return { meta: lastLine(text) || "falló", bad };
       const answered = Number(details.answered) || 0;

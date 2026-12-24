@@ -282,6 +282,8 @@ Detalle en la [guía](guia.md) y en [su encargo](work/closed/2026-12-16-revisor-
 
 ### Permisos de sesión y launcher (17 de diciembre)
 
+Los modos los sustituyen desde el 24 de diciembre [los de Claude Code](#los-modos-de-permisos-de-claude-code-24-de-diciembre).
+
 Los permisos de Pi y `nein tui` duran solo en la sesión abierta. Samu eligió preguntar, automático para limpieza local acotada y solo lectura con consultas de terminal cerradas, en lugar de omitir todos los avisos o prohibir hasta `git status`. La política se aplica en las llamadas de herramientas de Pi: Go muestra el selector y su estado, no mantiene otra lista de permisos. `/clear` abre una sesión nueva sin borrar la anterior. `/modelos` es el nombre del panel y `/permisos` no altera el enrutado de modelos.
 
 Se descarta integrar Codex como runtime y desaparece su fila reservada en la portada. El proveedor `openai-codex` de Pi sigue disponible con sus modelos y cuotas.
@@ -339,6 +341,18 @@ Samu pidió «guardar perfiles de modelos para cada cosa. Por ejemplo, uno todo 
 - Fuera: perfiles con pin por repositorio (ya descartados el 3 de noviembre) y `nein claude`, que tiene su propio sistema de límites.
 
 Comprobado con Pi real por RPC y proveedores simulados; no se ha observado un corte real de cuota. Detalle en [su encargo](work/closed/2026-12-21-perfiles-modelos.md).
+
+### Los modos de permisos de Claude Code (24 de diciembre)
+
+Samu pidió ver el modo bajo la entrada, un atajo para cambiarlo y que n_ein dejara de preguntar de más: «quiero que sea igual que en claude code, que tenga los mismos modos». En sus 26 sesiones guardadas, la guarda habría preguntado en 50 de 2.837 comandos, y 41 eran `rm`, casi la mitad sobre una carpeta temporal guardada en una variable. Sustituye a los [permisos de sesión del 17 de diciembre](#permisos-de-sesión-y-launcher-17-de-diciembre).
+
+- **Los modos son los de Claude Code** en `nein tui` y en Pi: automático, manual, aceptar ediciones y plan, con `shift+tab` y en su orden. Saltarse los permisos solo entra si la sesión se abre así. «Solo lectura» deja su sitio a plan.
+- **Las sesiones empiezan en automático**, como en Claude Code desde su 2.1.283 (elegido frente a recordar el último o empezar en manual).
+- **En automático, un modelo pequeño revisa solo lo que marca la guarda** (elegido frente a revisar casi todo, como Claude, y frente a reglas sin modelo). Son unos pocos comandos de cada cien. El precio: lo que la guarda no reconoce sigue pasando sin que nadie lo mire.
+- **El que revisa no ve la salida de las herramientas**, porque ahí puede venir texto que intente convencerlo. Ve lo que dijo Samu, también al contestar preguntas, y lo que ejecutó el agente.
+- **Ante la duda, pregunta.** Sin modelo, sin respuesta o con una que no se entiende decide Samu; sin interfaz, se bloquea.
+- **Diferencias a propósito con Claude Code:** leer fuera del proyecto no pregunta en manual, y en «aceptar ediciones» un `rm` recursivo del proyecto sí pregunta.
+- **Pi reserva `shift+tab` para el esfuerzo**, y una extensión no puede quitársela: el lanzador mueve esa función a `alt+e` en el `keybindings.json` de n_ein, salvo que ya tenga otra tecla.
 
 ### macOS se prueba en main, no en cada PR (24 de diciembre)
 

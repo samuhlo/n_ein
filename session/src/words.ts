@@ -20,7 +20,7 @@ export type HelpGroup = { title: string; rows: Row[] };
 const spanish = {
   session: "sesión",
   invite: "cuéntame qué necesitas",
-  keysIdle: "enter envía", keysQuit: "ctrl+c salir", keysWorking: "esc interrumpe", keysGone: "cualquier tecla sale",
+  modeKey: "(mayús+tab)", keysIdle: "enter envía", keysQuit: "ctrl+c salir", keysWorking: "esc interrumpe", keysGone: "cualquier tecla sale",
   // Las fases del turno van en inglés en los dos idiomas, como en Pi y en Claude: son el modo de actividad.
   thinking: "thinking", writing: "writing", stopping: "interrumpiendo",
   closing: "cerrando la sesión…",
@@ -30,7 +30,7 @@ const spanish = {
   gone: "Pi se cerró",
   decision: "DECISIÓN", no: "no", yes: "sí",
   dontRun: "no ejecutar", dontRunNote: "ein busca otra forma", run: "ejecutar", runNote: "solo esta vez",
-  keysChoose: "j/k mover · enter elegir · esc cancelar", keysGuard: "↑↓ mover · enter elegir · esc no ejecutar", keysConfirm: "↑↓ mover · enter elegir · esc cancelar",
+  keysChoose: "j/k mover · enter elegir · esc cancelar", keysGuard: "↑↓ mover · enter elegir · esc rechazar", keysConfirm: "↑↓ mover · enter elegir · esc cancelar",
   noMatches: "sin coincidencias",
   foldQuestion: "tab plegar", unfoldQuestion: "tab abrir",
   keysAnswer: "enter responde · esc cancelar",
@@ -127,7 +127,7 @@ const spanish = {
   verbs: {
     "read": "lee", "bash": "ejecuta", "edit": "edita", "write": "escribe", "grep": "busca",
     "find": "localiza", "ls": "lista", "codegraph_explore": "explora",
-    "nein_set_task": "encargo", "nein_escalate": "escala", "nein_ask": "pregunta", "nein_handoff": "relevo",
+    "nein_set_task": "encargo", "nein_escalate": "escala", "nein_ask": "pregunta", "nein_plan": "plan", "nein_handoff": "relevo",
     "nein_job": "proceso", "nein_work": "trabajo", "nein_team": "equipo",
   },
   lines: (n: number) => plural(n, "línea", "líneas"),
@@ -174,7 +174,7 @@ const spanish = {
     { title: "sesión", rows: [
       ["alt+k", "lista de acciones"],
       ["ctrl+b", "oculta o muestra el carril"],
-      ["alt+p", "permisos de la sesión"],
+      ["mayús+tab · alt+p", "siguiente modo de permisos · elegirlo en una lista"],
       ["alt+t · clic en ellas", "despliega o pliega las tareas del carril"],
       ["/modelos · /movimiento", "modelos · cuánto se mueve la interfaz"],
       ["/nuevo · /compactar · /sesiones", "otra conversación · libera contexto · otra sesión guardada"],
@@ -183,7 +183,7 @@ const spanish = {
   ] satisfies HelpGroup[],
   paletteTitle: "acciones", paletteHeading: "ACCIONES",
   paletteKeys: [
-    ["alt+p", "permisos de la sesión"],
+    ["alt+p", "elegir el modo de permisos"],
     ["ctrl+b", "ocultar o mostrar el carril"], ["ctrl+t", "ocultar o mostrar el razonamiento"],
     ["ctrl+o", "desplegar o plegar la salida de las herramientas"],
     ["alt+t", "desplegar o plegar las tareas del carril"], ["?", "todas las teclas"],
@@ -221,7 +221,7 @@ type Table = "verbs" | "modelRows" | "modelHints" | "modelWhen" | "motionLevels"
 const english: Words = {
   session: "session",
   invite: "tell me what you need",
-  keysIdle: "enter sends", keysQuit: "ctrl+c quit", keysWorking: "esc interrupts", keysGone: "any key quits",
+  modeKey: "(shift+tab)", keysIdle: "enter sends", keysQuit: "ctrl+c quit", keysWorking: "esc interrupts", keysGone: "any key quits",
   thinking: "thinking", writing: "writing", stopping: "interrupting",
   closing: "closing the session…",
   interrupted: "interrupted",
@@ -230,7 +230,7 @@ const english: Words = {
   gone: "Pi exited",
   decision: "DECISION", no: "no", yes: "yes",
   dontRun: "do not run", dontRunNote: "ein finds another way", run: "run", runNote: "just this once",
-  keysChoose: "j/k move · enter choose · esc cancel", keysGuard: "↑↓ move · enter choose · esc do not run", keysConfirm: "↑↓ move · enter choose · esc cancel",
+  keysChoose: "j/k move · enter choose · esc cancel", keysGuard: "↑↓ move · enter choose · esc decline", keysConfirm: "↑↓ move · enter choose · esc cancel",
   noMatches: "no matches",
   foldQuestion: "tab fold", unfoldQuestion: "tab open",
   keysAnswer: "enter answers · esc cancel",
@@ -327,7 +327,7 @@ const english: Words = {
   verbs: {
     "read": "reads", "bash": "runs", "edit": "edits", "write": "writes", "grep": "searches",
     "find": "finds", "ls": "lists", "codegraph_explore": "explores",
-    "nein_set_task": "task", "nein_escalate": "escalates", "nein_ask": "asks", "nein_handoff": "handoff",
+    "nein_set_task": "task", "nein_escalate": "escalates", "nein_ask": "asks", "nein_plan": "plan", "nein_handoff": "handoff",
     "nein_job": "job", "nein_work": "work", "nein_team": "team",
   },
   lines: (n: number) => plural(n, "line", "lines"),
@@ -374,7 +374,7 @@ const english: Words = {
     { title: "session", rows: [
       ["alt+k", "list of actions"],
       ["ctrl+b", "hides or shows the rail"],
-      ["alt+p", "session permissions"],
+      ["shift+tab · alt+p", "next permission mode · choose it from a list"],
       ["alt+t · click on them", "unfolds or folds the tasks in the rail"],
       ["/models · /motion", "models · how much the interface moves"],
       ["/new · /compact · /sessions", "another conversation · frees context · another saved session"],
@@ -383,7 +383,7 @@ const english: Words = {
   ],
   paletteTitle: "actions", paletteHeading: "ACTIONS",
   paletteKeys: [
-    ["alt+p", "session permissions"],
+    ["alt+p", "choose the permission mode"],
     ["ctrl+b", "hide or show the rail"], ["ctrl+t", "hide or show the thinking"],
     ["ctrl+o", "unfold or fold the output of the tools"],
     ["alt+t", "unfold or fold the tasks in the rail"], ["?", "every key"],

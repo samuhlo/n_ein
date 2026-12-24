@@ -44,6 +44,7 @@ export function receiptOf(w: Words, tool: string, args: Args, project: string): 
       const questions = Array.isArray(args.questions) ? args.questions : [];
       return [verb, questions.map((item) => oneLine(str(record(item).question))).filter(Boolean).join(" · ")];
     }
+    case "nein_plan": return [verb, oneLine(str(args.summary))];
     case "nein_handoff": return [verb, `a ${str(args.destination) || "claude"}`];
     case "nein_job": return [verb, oneLine(str(args.command)) || oneLine(`${str(args.action)} ${str(args.id)}`)];
   }

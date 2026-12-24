@@ -293,7 +293,7 @@ cursor null
 26│  «faint»sesión                                                                                                                                         «structure»│
 27│  «concrete»alt+k                         «muted»lista de acciones                                                                                                «structure»│
 28│  «concrete»ctrl+b                        «muted»oculta o muestra el carril                                                                                       «structure»│
-29│  «concrete»alt+p                         «muted»permisos de la sesión                                                                                            «structure»│
+29│  «concrete»mayús+tab · alt+p             «muted»siguiente modo de permisos · elegirlo en una lista                                                               «structure»│
 30│  «concrete»alt+t · clic en ellas         «muted»despliega o pliega las tareas del carril                                                                         «structure»│
 31│  «concrete»/modelos · /movimiento        «muted»modelos · cuánto se mueve la interfaz                                                                            «structure»│
 32│  «concrete»/nuevo · /compactar · /sesi…  «muted»otra conversación · libera contexto · otra sesión guardada                                                       «structure»│
@@ -536,7 +536,7 @@ cursor null
 19│  «faint»sesión                                                                           «structure»│
 20│  «concrete»alt+k                         «muted»lista de acciones                                  «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
 21│  «concrete»ctrl+b                        «muted»oculta o muestra el carril                         «structure»│
-22│  «concrete»alt+p                         «muted»permisos de la sesión                              «structure»│  «faint»modelo    «muted»auto · medium
+22│  «concrete»mayús+tab · alt+p             «muted»siguiente modo de permisos · elegirlo en una li…   «structure»│  «faint»modelo    «muted»auto · medium
 23│  «concrete»alt+t · clic en ellas         «muted»despliega o pliega las tareas del carril           «structure»│  «faint»rama      «muted»feat/aviso-80col
 24│  «concrete»/modelos · /movimiento        «muted»modelos · cuánto se mueve la interfaz              «structure»│
 25│  «concrete»/nuevo · /compactar · /sesi…  «muted»otra conversación · libera contexto · otra sesi…   «structure»│  «faint»contexto   «muted»38% ━━━━«structure»━━━━━━
@@ -563,7 +563,7 @@ cursor null
 20│  «faint»sesión                                                                           «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
 21│  «concrete»alt+k                         «muted»lista de acciones                                  «structure»│
 22│  «concrete»ctrl+b                        «muted»oculta o muestra el carril                         «structure»│  «faint»modelo    «muted»auto · medium
-23│  «concrete»alt+p                         «muted»permisos de la sesión                              «structure»│  «faint»rama      «muted»feat/aviso-80col
+23│  «concrete»mayús+tab · alt+p             «muted»siguiente modo de permisos · elegirlo en una li…   «structure»│  «faint»rama      «muted»feat/aviso-80col
 24│  «concrete»alt+t · clic en ellas         «muted»despliega o pliega las tareas del carril           «structure»│
 25│  «concrete»/modelos · /movimiento        «muted»modelos · cuánto se mueve la interfaz              «structure»│  «faint»contexto   «muted»38% ━━━━«structure»━━━━━━
 26│  «concrete»/nuevo · /compactar · /sesi…  «muted»otra conversación · libera contexto · otra sesi…   «structure»│

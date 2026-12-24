@@ -37,7 +37,7 @@ assert.match(plain.stdout, /▸ Pi +p\n[\s\S]*n_ein 0\.13\.0-alpha\.5 · preview
 assert.ok(!plain.stdout.includes("\x1b"));
 assert.match(once("--view", "sesiones", "--once").stdout, /Pi 14\/12 12:01 +lo último/);
 for (const [args, why] of [[["--view", "otra"], /vista desconocida: otra/], [["nada"], /argumentos inesperados: nada[\s\S]*uso: nein/], [["--mal"], /opción desconocida: --mal/], [["--project"], /--project necesita un valor/], [["--project", "/no/existe"], /proyecto no disponible/],
-  [["--runtime", "pi", "--once"], /no se pueden combinar/], [["--runtime", "otro"], /runtime desconocido: otro/], [["tui"], /nein tui necesita una terminal/], [["tui", "--resume"], /uso: nein tui \[--continue/], [["tui", "--session", "--continue"], /uso: nein tui/], [["tui", "--demo", "más"], /uso: nein tui/]] as [string[], RegExp][]) {
+  [["--runtime", "pi", "--once"], /no se pueden combinar/], [["--runtime", "otro"], /runtime desconocido: otro/], [["tui"], /nein tui necesita una terminal/], [["tui", "--resume"], /uso: nein tui \[--continue/], [["tui", "--session", "--continue"], /uso: nein tui/], [["tui", "--demo", "más"], /uso: nein tui/], [["tui", "--permission-mode", "raro"], /uso: nein tui/], [["tui", "--continue", "--permission-mode", "plan"], /nein tui necesita una terminal/]] as [string[], RegExp][]) {
   const wrong = once(...args);
   assert.equal(wrong.status, 1, args.join(" "));
   assert.match(wrong.stderr, why);

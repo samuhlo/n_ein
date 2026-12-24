@@ -59,6 +59,15 @@ cursor null
 ── 7 {"text":"línea ñ"}
 ── 8 {"event":{"type":"toolEnd","id":"t1","name":"bash","output":"","failed":true,"ran":true}}
  2│  «yellow»▸ «muted»searches  «concrete»x · src/ñandú/índice.ts  «faint»· failed                                    «structure»│  «yellow»// «structure»001  «concrete»JOB
+24│                                                                                   «structure»│  «faint»… 13 more
+26│                                                                                   «structure»│  «yellow»// «structure»003  «concrete»SESSION
+28│                                                                                   «structure»│  «faint»model     «muted»auto · medium
+29│  «structure»──────────────────────────────────────────────────────────────────────────────   │  «faint»branch    «muted»feat/aviso-80col
+30│  «yellow»▸                                                                                «structure»│
+32│  «faint»enter sends · tab blocks · ? help · ctrl+c quit
+título n_ein · proyecto
+cursor [4,30]
+→ "responde p1 nada"
 ── 9 {"event":{"type":"toolStart","id":"t2","name":"ls","args":{"path":"README.md","command":"bun test","pattern":"x"}}}
  3│  «yellow»▸ «muted»lists     «concrete»README.md                                                            «structure»│
 ── 10 {"event":{"type":"toolStart","id":"t3","name":"edit","args":{"path":"go/cmd/n-ein/ui.go","command":"bun test","pattern":"x"}}}
@@ -69,17 +78,21 @@ cursor null
 ── 13 {"wait":700}
  2│  «removed»× «muted»searches  x · src/ñandú/índice.ts  «faint»· failed                                    «structure»│  «yellow»// «structure»001  «concrete»JOB
  3│  «added»✓ «muted»lists     README.md  «faint»· 2 results                                               «structure»│
-26│  «yellow»// «structure»001  «concrete»COMANDO DESTRUCTIVO                                                      «structure»│  «yellow»// «structure»003  «concrete»SESSION
 ── 14 {"key":"["}
-30│  «yellow»▸ «concrete»[«/concrete» «»                                                                             «structure»│
+30│  «yellow»▸ «concrete»[                                                                              «structure»│
+cursor [5,30]
 ── 15 {"text":"hola"}
-30│  «yellow»▸ «concrete»[hola«/concrete» «»                                                                         «structure»│
+30│  «yellow»▸ «concrete»[hola                                                                          «structure»│
+cursor [9,30]
 ── 16 {"key":"?"}
-30│  «yellow»▸ «concrete»[hola?«/concrete» «»                                                                        «structure»│
+30│  «yellow»▸ «concrete»[hola?                                                                         «structure»│
+cursor [10,30]
 ── 17 {"text":"corta el aviso en dos"}
-30│  «yellow»▸ «concrete»[hola?corta el aviso en dos«/concrete» «»                                                   «structure»│
+30│  «yellow»▸ «concrete»[hola?corta el aviso en dos                                                    «structure»│
+cursor [31,30]
 ── 18 {"key":"G"}
-30│  «yellow»▸ «concrete»[hola?corta el aviso en dosG«/concrete» «»                                                  «structure»│
+30│  «yellow»▸ «concrete»[hola?corta el aviso en dosG                                                   «structure»│
+cursor [32,30]
 ── 19 {"event":{"type":"toolEnd","id":"t3","name":"bash","output":"","failed":false,"ran":true}}
  4│  «yellow»▸ «muted»edits     «concrete»go/cmd/n-ein/ui.go  «faint»· edited                                         «structure»│  «muted»el aviso de versión nueva cabe
 ── 20 {"event":{"type":"settled","aborted":false}}
@@ -87,121 +100,179 @@ cursor null
 ── 22 {"event":{"type":"toolStart","id":"t4","name":"read","args":{"path":"docs/guia.md","command":"bun test","pattern":"x"}}}
  5│  «yellow»▸ «muted»reads     «concrete»docs/guia.md                                                         «structure»│  «muted»en 80 columnas sin mover el menú
 ── 23 {"key":"G"}
-30│  «yellow»▸ «concrete»[hola?corta el aviso en dosGG«/concrete» «»                                                 «structure»│
+30│  «yellow»▸ «concrete»[hola?corta el aviso en dosGG                                                  «structure»│
+cursor [33,30]
 ── 24 {"text":"/"}
-30│  «yellow»▸ «concrete»[hola?corta el aviso en dosGG/«/concrete» «»                                                «structure»│
+30│  «yellow»▸ «concrete»[hola?corta el aviso en dosGG/                                                 «structure»│
+cursor [34,30]
 ── 25 {"wait":160}
  4│  «concrete»✓ «muted»edits     «concrete»go/cmd/n-ein/ui.go  «faint»· edited                                         «structure»│  «muted»el aviso de versión nueva cabe
 ── 26 {"wheel":-1,"at":[150,8]}
 ── 27 {"text":"/sesiones"}
-30│  «yellow»▸ «concrete»[hola?corta el aviso en dosGG//sesiones«/concrete» «»                                       «structure»│
+30│  «yellow»▸ «concrete»[hola?corta el aviso en dosGG//sesiones                                        «structure»│
+cursor [43,30]
 ── 28 {"key":"backspace"}
-30│  «yellow»▸ «concrete»[hola?corta el aviso en dosGG//sesione«/concrete» «»                                        «structure»│
+30│  «yellow»▸ «concrete»[hola?corta el aviso en dosGG//sesione                                         «structure»│
+cursor [42,30]
 ── 29 {"key":"ctrl+o"}
+ 3│    «structure»│                                                                              │
+ 4│  «added»✓ «muted»lists     README.md  «faint»· 2 results                                               «structure»│  «muted»el aviso de versión nueva cabe
+ 5│    «structure»│ «muted»una                                                                          «structure»│  «muted»en 80 columnas sin mover el menú
+ 6│    «structure»│ «muted»dos                                                                          «structure»│
+ 7│  «concrete»✓ «muted»edits     «concrete»go/cmd/n-ein/ui.go  «faint»· edited                                         «structure»│  ✓ T5 tarea número 5 con un títu…
+ 8│    «structure»│                                                                              │  ✓ T6 tarea número 6 con un títu…
+ 9│  «yellow»▸ «muted»reads     «concrete»docs/guia.md                                                         «structure»│  ✓ T7 tarea número 7 con un títu…
+10│    «structure»│                                                                              │  ✓ T8 tarea número 8 con un títu…
 ── 30 {"event":{"type":"text","block":2,"text":"```ts\nconst a = 1; // x\n"}}
- 7│  «structure»┌─ «faint»ts                                                                            «structure»│  ✓ T5 tarea número 5 con un títu…
- 8│  «structure»│ «yellow»const «concrete»a «syntaxPunct»= «yellowDim»1«syntaxPunct»; «syntaxComment»// x                                                              «structure»│  ✓ T6 tarea número 6 con un títu…
- 9│  «structure»│                                                                                │  ✓ T7 tarea número 7 con un títu…
+12│  «structure»┌─ «faint»ts                                                                            «structure»│  «yellow»▸ «concrete»T10 tarea número 10 con un tí…
+13│  «structure»│ «yellow»const «concrete»a «syntaxPunct»= «yellowDim»1«syntaxPunct»; «syntaxComment»// x                                                              «structure»│    «muted»T11 tarea número 11 con un tí…
+14│  «structure»│                                                                                │    «muted»T12 tarea número 12 con un tí…
 ── 31 {"text":"/nuevo"}
-30│  «yellow»▸ «concrete»[hola?corta el aviso en dosGG//sesione/nuevo«/concrete» «»                                  «structure»│
+30│  «yellow»▸ «concrete»[hola?corta el aviso en dosGG//sesione/nuevo                                   «structure»│
+cursor [48,30]
 ── 32 {"text":"hola"}
-30│  «yellow»▸ «concrete»[hola?corta el aviso en dosGG//sesione/nuevohola«/concrete» «»                              «structure»│
+30│  «yellow»▸ «concrete»[hola?corta el aviso en dosGG//sesione/nuevohola                               «structure»│
+cursor [52,30]
 ── 33 {"resize":[80,14]}
 14 filas
  0│  «concrete»n«yellow»_«concrete»ein   «muted»session                                           «faint»proyecto · preview
  2│
- 3│  «structure»──────────────────────────────────────────────────────────── «faint»↑ wheel or pgup
- 4│
- 5│  «yellow»// «structure»001  «concrete»COMANDO DESTRUCTIVO
+ 3│  «structure»┌─ «faint»ts
+ 4│  «structure»│ «yellow»const «concrete»a «syntaxPunct»= «yellowDim»1«syntaxPunct»; «syntaxComment»// x
+ 5│  «structure»│                                                                            «muted»┃
  6│
- 7│  «concrete»un mensaje
- 8│
- 9│  «yellow»▸ «concrete»[hola?corta el aviso en dosGG//sesione/nuevohola«/concrete» 
+ 7│
+ 8│  «structure»──────────────────────────────────────────────────────────── «faint»↑ wheel or pgup
+ 9│  «yellow»▸ «concrete»[hola?corta el aviso en dosGG//sesione/nuevohola
 10│
-11│  «faint»enter answers · esc cancel · tab fold
+11│  «faint»enter sends · tab blocks · ? help · ctrl+c quit
 12│  «muted»9/24 «yellow»▸ «muted»T10 tarea número 10 con un título que pide más de una línea en el ca…
 13│
+cursor [52,9]
 ── 34 {"key":"right"}
 ── 35 {"key":"]"}
- 9│  «yellow»▸ «concrete»[hola?corta el aviso en dosGG//sesione/nuevohola]«/concrete» 
+ 9│  «yellow»▸ «concrete»[hola?corta el aviso en dosGG//sesione/nuevohola]
+cursor [53,9]
 ── 36 {"event":{"type":"thinking","block":2,"text":"// 003 Titulo\n"}}
+ 4│  «structure»│ «faint»const a = 1; // x
+ 5│  «structure»│ «faint»// 003 Titulo                                                              «muted»┃
 ── 37 {"wait":160}
 ── 38 {"key":"h"}
- 9│  «yellow»▸ «concrete»[hola?corta el aviso en dosGG//sesione/nuevohola]h«/concrete» 
+ 9│  «yellow»▸ «concrete»[hola?corta el aviso en dosGG//sesione/nuevohola]h
+cursor [54,9]
 ── 39 {"event":{"type":"toolEnd","id":"t4","name":"bash","output":"","failed":false,"ran":true}}
 ── 40 {"event":{"type":"text","block":2,"text":"> cita\n"}}
+ 2│  «structure»│ «yellow»const «concrete»a «syntaxPunct»= «yellowDim»1«syntaxPunct»; «syntaxComment»// x
+ 3│  «structure»│ «syntaxComment»// 003 Titulo
+ 4│  «structure»│ «syntaxPunct»> «concrete»cita
+ 5│  «structure»│                                                                            «muted»┃
 ── 41 {"key":"up"}
+ 2│  «structure»┌─ «faint»ts
+ 3│  «structure»│ «yellow»const «concrete»a «syntaxPunct»= «yellowDim»1«syntaxPunct»; «syntaxComment»// x
+ 4│  «structure»│ «syntaxComment»// 003 Titulo                                                              «muted»┃
+ 5│  «structure»│ «syntaxPunct»> «concrete»cita
+ 8│  «structure»──────────────────────────────────────────────────────────────────────── «faint»↓ 1
 ── 42 {"key":"ctrl+f"}
+ 9│  «yellow»▸ «faint»search the conversation
+11│  «faint»enter older · ↑↓ move · esc close
+cursor null
 ── 43 {"key":"ctrl+f"}
+ 9│  «yellow»▸ «concrete»[hola?corta el aviso en dosGG//sesione/nuevohola]h
+11│  «faint»enter sends · tab blocks · ? help · ctrl+c quit
+cursor [54,9]
 ── 44 {"event":{"type":"text","block":2,"text":"// 003 Titulo\n"}}
+ 8│  «structure»──────────────────────────────────────────────────────────────────────── «faint»↓ 2
 ── 45 {"survey":{"doc":true,"objective":"el aviso de versión nueva cabe en 80 columnas sin mover el menú","tasks":[{"state":"done","text":"T1 · reproducir en 80 columnas — test rojo"},{"state":"done","text":"T2 · test del recorte — verde"},{"state":"open","text":"T3 · partir el aviso por sus separadores sin cortar ninguna palabra — lo que entrega. Blocked by: T2."},{"state":"waiting","text":"T4 · notas de versión — espera: Samu"},{"state":"dropped","text":"T5 · otra cosa — descartada: no hace falta"},{"state":"open","text":"T6 · revisar en **Herdr** y por `ssh`"}],"changes":[{"path":"go/cmd/n-ein/ui.go","added":9,"removed":3},{"path":"go/cmd/n-ein/ui_test.go","added":14,"removed":0},{"path":"docs/una/carpeta/bastante/larga/para/que/no/quepa/notas-de-version.md","added":120,"removed":1040},{"path":"imagen.png","added":0,"removed":0}],"branch":"feat/aviso-80col","stats":{"session":"s-1","model":"nein/auto","thinking":"medium","contextPercent":38.2,"output":0}}}
 12│  «muted»2/5 «yellow»▸ «muted»T3 partir el aviso por sus separadores sin cortar ninguna palabra
 ── 46 {"key":"right"}
 ── 47 {"event":{"type":"message","stop":"toolUse","error":"","blocks":[]}}
 ── 48 {"event":{"type":"text","block":2,"text":"Un parrafo con **negrita** y `codigo`. "}}
+ 8│  «structure»──────────────────────────────────────────────────────────────────────── «faint»↓ 4
 ── 49 {"event":{"type":"toolStart","id":"t5","name":"ls","args":{"path":"notas.md","command":"bun test","pattern":"x"}}}
+ 3│  «structure»│ «yellow»const «concrete»a «syntaxPunct»= «yellowDim»1«syntaxPunct»; «syntaxComment»// x                                                          «muted»┃
+ 4│  «structure»│ «syntaxComment»// 003 Titulo
+ 8│  «structure»──────────────────────────────────────────────────────────────────────── «faint»↓ 7
 ── 50 {"event":{"type":"thinking","block":2,"text":"> cita\n"}}
 ── 51 {"key":"y"}
- 9│  «yellow»▸ «concrete»[hola?corta el aviso en dosGG//sesione/nuevohola]hy«/concrete» 
+ 9│  «yellow»▸ «concrete»[hola?corta el aviso en dosGG//sesione/nuevohola]hy
+cursor [55,9]
 ── 52 {"event":{"type":"text","block":2,"text":"// 003 Titulo\n"}}
+ 8│  «structure»──────────────────────────────────────────────────────────────────────── «faint»↓ 8
 ── 53 {"key":"ctrl+f"}
+ 9│  «yellow»▸ «faint»search the conversation
+11│  «faint»enter older · ↑↓ move · esc close
+cursor null
 ── 54 {"event":{"type":"settled","aborted":false}}
 ── 55 {"event":{"type":"toolStart","id":"t6","name":"read","args":{"path":"src/ñandú/índice.ts","command":"bun test","pattern":"x"}}}
+ 8│  «structure»─────────────────────────────────────────────────────────────────────── «faint»↓ 10
 ── 56 {"key":"home"}
  2│  «removed»× «muted»searches  x · src/ñandú/índice.ts  «faint»· failed                                «muted»┃
- 3│  «added»✓ «muted»3 tools   «faint»1 lists · 1 edits · 1 reads  · 1 s
- 5│  «structure»─────────────────────────────────────────────────────────────────────── «faint»↓ 13
- 7│  «yellow»// «structure»001  «concrete»COMANDO DESTRUCTIVO
+ 3│    «structure»│
+ 4│  «added»✓ «muted»lists     README.md  «faint»· 2 results
+ 5│    «structure»│ «muted»una
+ 8│  «structure»─────────────────────────────────────────────────────────────────────── «faint»↓ 20
 ── 57 {"event":{"type":"message","stop":"stop","error":"","blocks":[]}}
 ── 58 {"key":"shift+up"}
 ── 59 {"text":"@ui"}
- 9│  «yellow»▸ «concrete»[hola?corta el aviso en dosGG//sesione/nuevohola]hy@ui«/concrete» 
+ 9│  «yellow»▸ «concrete»@ui«/concrete» 
+11│  «faint»no matches · enter older · ↑↓ move · esc close
 ── 60 {"event":{"type":"text","block":1,"text":"texto suelto que sigue y sigue hasta que no cabe "}}
- 5│  «structure»─────────────────────────────────────────────────────────────────────── «faint»↓ 15
+ 8│  «structure»─────────────────────────────────────────────────────────────────────── «faint»↓ 22
 ── 61 {"event":{"type":"message","stop":"error","error":"","blocks":[]}}
- 5│  «structure»─────────────────────────────────────────────────────────────────────── «faint»↓ 17
+ 8│  «structure»─────────────────────────────────────────────────────────────────────── «faint»↓ 24
 ── 62 {"event":{"type":"text","block":2,"text":" "}}
 ── 63 {"event":{"type":"toolEnd","id":"t5","name":"bash","output":"línea 1\nlínea 2\nlínea 3\nlínea 4\nlínea 5\nlínea 6\nlínea 7\nlínea 8\nlínea 9\nlínea 10\nlínea 11\nlínea 12\nlínea 13\nlínea 14\nlínea 15\nlínea 16\nlínea 17\nlínea 18\nlínea 19\nlínea 20\nlínea 21\nlínea 22\nlínea 23\nlínea 24\nlínea 25\nlínea 26\nlínea 27\nlínea 28\nlínea 29\nlínea 30\nlínea 31\nlínea 32\nlínea 33\nlínea 34\nlínea 35\nlínea 36\nlínea 37\nlínea 38\nlínea 39\nlínea 40\nlínea 41\nlínea 42\nlínea 43\nlínea 44\nlínea 45\nlínea 46\nlínea 47\nlínea 48\nlínea 49\nlínea 50","failed":false,"ran":true}}
+ 8│  «structure»─────────────────────────────────────────────────────────────────────── «faint»↓ 64
 ── 64 {"key":"?"}
- 9│  «yellow»▸ «concrete»[hola?corta el aviso en dosGG//sesione/nuevohola]hy@ui?«/concrete» 
+ 9│  «yellow»▸ «concrete»@ui?«/concrete» 
 ── 65 {"event":{"type":"text","block":2,"text":"\n\n"}}
 ── 66 {"event":{"type":"text","block":2,"text":"Un parrafo con **negrita** y `codigo`. "}}
- 5│  «structure»─────────────────────────────────────────────────────────────────────── «faint»↓ 19
+ 8│  «structure»─────────────────────────────────────────────────────────────────────── «faint»↓ 66
 ── 67 {"key":"end"}
  2│
- 3│  «structure»──────────────────────────────────────────────────────────── «faint»↑ wheel or pgup
- 5│  «yellow»// «structure»001  «concrete»COMANDO DESTRUCTIVO
- 7│  «concrete»un mensaje
+ 3│  «removed»× failed
+ 4│
+ 5│  «concrete»Un parrafo con «concrete+»negrita «concrete»y «yellow»codigo«concrete».                                             «muted»┃
+ 8│  «structure»──────────────────────────────────────────────────────────── «faint»↑ wheel or pgup
 ── 68 {"event":{"type":"question","question":{"id":"p2","method":"select","title":"Comando destructivo","options":["una — con nota","dos"],"message":"un mensaje"}}}
- 5│  «yellow»// «structure»001  «concrete»COMANDO DESTRUCTIVO  «faint»· 1 of 2
+ 2│  «structure»──────────────────────────────────────────────────────────── «faint»↑ wheel or pgup
+ 3│
+ 4│  «yellow»// «structure»311  «concrete»COMANDO DESTRUCTIVO
+ 5│
+ 6│  «concrete»un mensaje
+ 8│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»una«/focusBand»               «faint/focusBand»con«/focusBand» «faint/focusBand»nota«/focusBand»                                                
+ 9│    «muted»dos
+11│  «faint»↑↓ move · enter choose · esc decline · tab fold
+título ? n_ein · proyecto
 ── 69 {"key":"ctrl+up"}
 ── 70 {"event":{"type":"message","stop":"stop","error":"","blocks":[]}}
 ── 71 {"key":"end"}
 ── 72 {"key":"shift+up"}
  2│  «concrete»texto suelto que sigue y sigue hasta que no cabe                             «muted»┃
- 3│
+ 4│
  5│  «structure»──────────────────────────────────────────────────────────────────────── «faint»↓ 3
- 7│  «yellow»// «structure»001  «concrete»COMANDO DESTRUCTIVO  «faint»· 1 of 2
+ 6│
+ 7│  «yellow»// «structure»311  «concrete»COMANDO DESTRUCTIVO
+ 8│
+ 9│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»una«/focusBand»               «faint/focusBand»con«/focusBand» «faint/focusBand»nota«/focusBand»                                                
 ── 73 {"wait":160}
+ 7│  «yellow»// «structure»205  «concrete»COMANDO DESTRUCTIVO
 ── 74 {"text":"hola"}
- 9│  «yellow»▸ «concrete»[hola?corta el aviso en dosGG//sesione/nuevohola]hy@ui?hola«/concrete» 
 ── 75 {"event":{"type":"text","block":2,"text":"> cita\n"}}
  5│  «structure»──────────────────────────────────────────────────────────────────────── «faint»↓ 5
 ── 76 {"event":{"type":"thinking","block":2,"text":"```\n"}}
 ── 77 {"event":{"type":"settled","aborted":false}}
 ── 78 {"text":"n"}
- 9│  «yellow»▸ «concrete»[hola?corta el aviso en dosGG//sesione/nuevohola]hy@ui?holan«/concrete» 
 ── 79 {"key":"tab"}
- 2│
- 3│  «concrete»Un parrafo con «concrete+»negrita «concrete»y «yellow»codigo«concrete». > cita
- 4│  «yellow+»// 003 Titulo
- 5│                                                                               «muted»┃
- 6│  «concrete»✓ «muted»lists     «concrete»notas.md  «faint»· 50 results                                           «muted»┃
- 7│  «yellow»▸ «muted»reads     «concrete»src/ñandú/índice.ts                                              «muted»┃
- 9│  «concrete»texto suelto que sigue y sigue hasta que no cabe
+ 2│    «structure»│ «muted»línea 38
+ 3│    «structure»│ «muted»línea 39
+ 4│    «structure»│ «muted»línea 40
+ 5│    «faint»… 10 more lines
+ 6│  «yellow»▸ «muted»reads     «concrete»src/ñandú/índice.ts
+ 7│    «structure»│
+ 9│  «concrete»texto suelto que sigue y sigue hasta que no cabe                             «muted»┃
 11│
 ── 80 {"wait":160}
- 6│  «added»✓ «muted»lists     notas.md  «faint»· 50 results                                           «muted»┃
 ── 81 {"resize":[38,45]}
 45 filas
  0│

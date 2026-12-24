@@ -104,7 +104,7 @@ título ▸ n_ein · proyecto · thinking
 27│  «concrete»¿Lo ejecuto?                                                                     «structure»│
 29│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»no«/focusBand» «concrete/focusBand+»ejecutar«/focusBand»       «faint/focusBand»ein«/focusBand» «faint/focusBand»busca«/focusBand» «faint/focusBand»otra«/focusBand» «faint/focusBand»forma«/focusBand»                                      «»   «structure»│
 30│    «muted»ejecutar          «faint»solo esta vez                                                «structure»│
-32│  «faint»↑↓ mover · enter elegir · esc no ejecutar · tab plegar
+32│  «faint»↑↓ mover · enter elegir · esc rechazar · tab plegar
 título ? n_ein · proyecto
 cursor null
 ── 30 {"wait":80}

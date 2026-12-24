@@ -4,6 +4,7 @@
 // terminal: la cabecera, la conversación o la vista abierta, la línea de
 // trabajo, la entrada y las teclas, siempre en el mismo sitio.
 // =============================================================================
+import { isBypassLabel } from "../../pi-package/extensions/permission-words.ts";
 import { askLayer } from "./ask.ts";
 import { anchored, body, topOf, total } from "./conversation.ts";
 import { shimmer, opening, toastLine } from "./motion.ts";
@@ -16,6 +17,8 @@ import { clean, oneLine, space, truncate, truncateLeft, width as cells, wrap } f
 
 // Por debajo de este tamaño no cabe ni la entrada con su regla: se dice y se espera.
 const LEAST_WIDTH = 40, LEAST_HEIGHT = 10;
+// Menos columnas que estas para las teclas las cortan a la segunda palabra.
+const LEAST_KEYS = 12;
 // La causa de una caída puede traer una traza entera.
 const CAUSE_LINES = 6;
 
@@ -91,6 +94,18 @@ export function plainFoot(s: Session, width: number, across: number, own: string
   return { lines: [truncate(workingLine(s), width), "", rule(s, width), ...own, s.p.fg(C.faint, fitKeys(keys, across)), ""], offset: 3 };
 }
 
+/** El modo de permisos con su tecla, siempre a la vista, y detrás las teclas del momento que quepan. */
+function modeAndKeys(s: Session, keys: string, width: number): string {
+  const { p, w } = s, label = s.status.get("nein-permissions") ?? "";
+  if (!label || s.gone !== undefined) return p.fg(C.faint, fitKeys(keys, width));
+  const color = isBypassLabel(label) ? C.removed : label.startsWith("⏸") ? C.muted : C.yellow;
+  const mode = truncate(label, width), hint = ` ${w.modeKey}`;
+  const used = cells(mode) + cells(hint);
+  if (used > width) return p.fg(color, mode);
+  const room = width - used - 5, rest = room < LEAST_KEYS ? "" : fitKeys(keys, room);
+  return p.fg(color, mode) + p.fg(C.faint, hint + (rest && `  ·  ${rest}`));
+}
+
 function footKeys(s: Session): string {
   const w = s.w;
   if (s.gone !== undefined) return s.options.reopen ? w.keysReopen : w.keysGone;
@@ -119,7 +134,7 @@ function footLines(s: Session, width: number, height: number): Foot {
   const menu = s.editing ? s.editor.menu : undefined;
   if (menu) lines.push(...s.editor.menuLines(s, width, height - lines.length - 6));
   const keys = !menu ? footKeys(s) : menu.kind === "file" ? w.keysFile : w.keysSlash;
-  lines.push("", p.fg(C.faint, fitKeys(keys, across)), "");
+  lines.push("", modeAndKeys(s, keys, across), "");
   return { lines, offset };
 }
 

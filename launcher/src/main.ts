@@ -9,6 +9,7 @@ import { existsSync, statSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { createInterface } from "node:readline";
 import { colorEnabled, painter, C } from "../../session/src/paint.ts";
+import { modeNamed } from "../../pi-package/extensions/permission-core.ts";
 import { useDependencies } from "./home.ts";
 import { Launcher, type World } from "./launcher.ts";
 import { screen } from "./screen.ts";
@@ -19,11 +20,11 @@ import { acquire, runWorker } from "./worker.ts";
 
 const USAGE = `uso: nein [--project CARPETA] [--view VISTA] [--once] [--no-intro]
      nein [--project CARPETA] --runtime pi|claude [-- argumentos]
-     nein [--project CARPETA] tui [--continue | --session ID | --demo]
+     nein [--project CARPETA] tui [--continue | --session ID | --demo] [--permission-mode MODO]
      nein [--project CARPETA] previewer [orden]
      nein [--project CARPETA] work [orden]
 vistas: inicio, estado, configuracion, sesiones, sistema`;
-const TUI_USAGE = "uso: nein tui [--continue | --session ID | --demo]";
+const TUI_USAGE = "uso: nein tui [--continue | --session ID | --demo] [--permission-mode auto|manual|acceptEdits|plan] [--dangerously-skip-permissions]";
 // runtime era la vista con Pi y Claude; ahora eso vive en la portada.
 const VIEWS: Record<string, number> = { inicio: 0, runtime: 0, estado: 1, configuracion: 2, sesiones: 3, sistema: 4 };
 
@@ -55,10 +56,20 @@ export function parseOptions(argv: string[]): { options: Options; rest: string[]
 
 /** Qué conversación abre `nein tui`: ninguna opción empieza una nueva. */
 export function tuiArgs(args: string[]): string[] {
-  const [option = "", id = ""] = args;
-  if (args.length === 0 || (args.length === 1 && (option === "--continue" || option === "--demo"))) return args;
-  if (args.length === 1 && option === "-c") return ["--continue"];
-  if (args.length === 2 && option === "--session" && id && !id.startsWith("-")) return args;
+  const which: string[] = [], permissions: string[] = [];
+  for (let at = 0; at < args.length; at++) {
+    const arg = args[at]!;
+    if (arg === "--dangerously-skip-permissions") permissions.push(arg);
+    else if (arg === "--permission-mode") {
+      const mode = args[++at] ?? "";
+      if (!modeNamed(mode)) throw new Error(TUI_USAGE);
+      permissions.push(arg, mode);
+    } else which.push(arg);
+  }
+  const [option = "", id = ""] = which;
+  if (which.length === 0 || (which.length === 1 && (option === "--continue" || option === "--demo"))) return [...which, ...permissions];
+  if (which.length === 1 && option === "-c") return ["--continue", ...permissions];
+  if (which.length === 2 && option === "--session" && id && !id.startsWith("-")) return [...which, ...permissions];
   throw new Error(TUI_USAGE);
 }
 

@@ -108,7 +108,6 @@ function statusLine(s: Session, width: number): string {
   const { p, w, rail } = s;
   const segments: Segment[] = [];
   const add = (text: string, color: string): void => { if (text) segments.push({ plain: text, painted: p.fg(color, text) }); };
-  add(truncate(s.status.get("nein-permissions") ?? "", width), C.yellow);
   // La continuación programada tras el límite de uso y el perfil elegido solo para esta sesión.
   add(truncate(s.status.get("nein-resume") ?? "", width), C.yellow);
   add(truncate(s.status.get("nein-profile") ?? "", width), C.muted);
@@ -168,8 +167,6 @@ function sessionLines(s: Session, width: number): string[] {
   const shown = contextShown(s);
   const lines = [heading(p, 3, w.railSession), "", row(w.railModel, model && thinking ? `${model} · ${thinking}` : model), row(w.railBranch, branchName(s))];
   if (s.rail.worktree) lines.push(row("worktree", s.rail.worktree));
-  const permissions = s.status.get("nein-permissions");
-  if (permissions) lines.push(row("alt+p", permissions));
   lines.push("", meter(s, w.railContext, shown < 0 ? -1 : Math.floor(shown + 0.5)));
   for (const quota of quotas(s.status.get("nein-usage"))) lines.push(meter(s, quota.label, quota.percent, quota.note));
   const resume = s.status.get("nein-resume"), profile = s.status.get("nein-profile");

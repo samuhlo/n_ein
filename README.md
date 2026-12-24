@@ -41,7 +41,7 @@ nein
   <img src="docs/assets/nein-setup.png" alt="Plan de nein-setup --dry-run" width="720" />
 </div>
 
-macOS arm64 y Linux amd64 (Ubuntu, Arch). Requisitos: Bash, curl, Git y ripgrep. El instalador verifica SHA-256 antes de ejecutar nada e instala como usuario, sin sudo, dentro de `~/.n_ein`: Node, Bun, Pi, Claude Code, el puente de Claude para Pi y CodeGraph fijados, sin tocar el `pi` ni el `claude` globales ni Ein legado. El primer arranque pide `/login` en el hogar aislado; ninguna credencial se copia. Mientras no haya release estable se instala la alpha del canal preview; [notas de 0.14.0-alpha.1](docs/releases/0.14.0-alpha.1.md).
+macOS arm64 y Linux amd64 (Ubuntu, Arch). Requisitos: Bash, curl, Git y ripgrep. El instalador verifica SHA-256 antes de ejecutar nada e instala como usuario, sin sudo, dentro de `~/.n_ein`: Node, Bun, Pi, Claude Code, el puente de Claude para Pi y CodeGraph fijados, sin tocar el `pi` ni el `claude` globales ni Ein legado. El primer arranque pide `/login` en el hogar aislado; ninguna credencial se copia. Mientras no haya release estable se instala la alpha del canal preview; [notas de 0.14.0-alpha.2](docs/releases/0.14.0-alpha.2.md).
 
 > _note: `curl -fsSL https://samuhlo.github.io/n_ein/install.sh | bash -s -- --dry-run` enseña el plan sin escribir. Sobre una preview anterior se actualiza con backup y `n-ein-install restore --channel preview` vuelve atrás. Desde el launcher, `u` actualiza cuando hay versión nueva (también las que solo suben Pi, Claude Code, el puente o CodeGraph, comprobadas antes en CI) y Sistema → «versión anterior» vuelve atrás._
 
@@ -127,7 +127,7 @@ Dentro de Pi:
 | `/nein:disenos` | Variantes, comentarios y comparación visual |
 | `/nein:contexto` · `/nein:continuar` | Medir contexto y continuar con guía y modelo conservados |
 | `/modelos` · `/nein:models` | Tabla de modelos y esfuerzo |
-| `Alt+P` · `/permisos` | Preguntar, automático para limpieza local o solo lectura |
+| `Shift+Tab` · `Alt+P` · `/permisos` | Modo de permisos, los de Claude Code: automático, manual, aceptar ediciones y plan |
 | `/clear` | Conversación nueva sin borrar la anterior |
 | `/nein:modo <clase>` · `/nein:nuevo` | Fijar la clase o empezar otro encargo |
 | `/todo done N` · `/todo add …` | Marcar o añadir tareas del documento de trabajo |
@@ -192,7 +192,7 @@ n_ein/
 
 ## // 09_ ESTADO
 
-Preview. La versión de esta entrega es [0.14.0-alpha.1](https://github.com/samuhlo/n_ein/releases/tag/v0.14.0-alpha.1); las notas de cada versión están en [docs/releases](docs/releases/). Pendientes: promoción a estable y aceptación gráfica de Omarchy. El modelo local sigue descartado.
+Preview. La versión de este checkout es [0.14.0-alpha.2](docs/releases/0.14.0-alpha.2.md); las notas de cada versión están en [docs/releases](docs/releases/). Pendientes: promoción a estable y aceptación gráfica de Omarchy. El modelo local sigue descartado.
 
 ---
 
