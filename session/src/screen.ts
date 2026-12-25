@@ -140,7 +140,7 @@ function footLines(s: Session, width: number, height: number): Foot {
   if (layer) return layer.foot(s, width, across, height);
   const { p, w } = s;
   const lines = [truncate(workingLine(s), width)];
-  for (const queued of s.queue) {
+  for (const queued of [...s.early, ...s.queue]) {
     lines.push(p.fg(C.faint, `· ${w.queued}  `) + p.fg(C.muted, truncate(oneLine(queued), Math.max(1, width - w.queued.length - 4))));
   }
   lines.push("", rule(s, width));

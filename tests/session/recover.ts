@@ -49,6 +49,31 @@ pi.arrive(engineWith());
 await s.idle();
 assert.ok(text(s).includes("lo de ayer") && !text(s).includes(LOADING), text(s));
 
+// [FLOW] Lo enviado mientras tanto espera en la cola y entra detrás de la historia, una vez y con ein trabajando
+const typed = (one: InstanceType<typeof Session>, said: string): void => { for (const char of said) one.key({ name: char === " " ? "space" : char, text: char }); press(one, "enter"); };
+{
+  const slow = later<Engine>(), one = opened(new LateEngine(slow.promise)), engine = engineWith();
+  typed(one, "sigue");
+  typed(one, "y prueba");
+  assert.match(text(one), /recuperando la sesión[^]*en cola {2}sigue[^]*en cola {2}y prueba/);
+  slow.arrive(engine);
+  await one.idle();
+  engine.tell({ type: "user", text: "sigue" });
+  assert.deepEqual(one.entries.map((entry) => entry.text), ["lo de ayer", "sigue"]);
+  assert.ok(one.working);
+  assert.deepEqual(engine.log, ["encargo sigue", "cola y prueba"]);
+}
+// esc lo devuelve a la entrada, y también que Pi no llegue
+for (const fails of [false, true]) {
+  const slow = later<Engine>(), one = opened(new LateEngine(slow.promise)), engine = engineWith();
+  typed(one, "sigue");
+  if (fails) slow.fail(new Error("no abre"));
+  else { press(one, "esc"); slow.arrive(engine); }
+  await one.idle();
+  assert.equal(one.editor.value, "sigue");
+  assert.deepEqual([engine.log, one.working], [[], false]);
+}
+
 // Una conversación nueva no recupera nada, y si Pi no llega se dice eso
 assert.ok(!text(opened(new LateEngine(new Promise(() => {})), { resumed: false })).includes(LOADING));
 const broken = later<Engine>(), b = opened(new LateEngine(broken.promise));

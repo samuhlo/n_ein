@@ -161,14 +161,20 @@ export class Editor {
     this.area.set(this.history[next] ?? this.draft);
   }
 
+  /** Devuelve a la entrada lo que no llegó a enviarse, delante de lo que haya. */
+  takeBack(prompts: string[]): void {
+    if (prompts.length > 0) this.area.set([...prompts, this.value].filter(Boolean).join("\n"));
+  }
+
   private interrupt(s: Session): void {
+    this.takeBack(s.early.splice(0));
     if (!s.working || s.stopping) return;
     s.stopping = true;
     s.run(async () => {
       // Lo que espera en la cola vuelve al editor: si no, Pi lo entregaría tras el corte.
       const queued = await s.engine.unqueue();
       if (queued.length > 0) {
-        this.area.set([...queued, this.value].filter(Boolean).join("\n"));
+        this.takeBack(queued);
         s.sent = [];
         s.changed();
       }
@@ -189,9 +195,7 @@ export class Editor {
     if (prompt === "/nein:models") return runOwn(s, "model");
     this.remember(prompt);
     s.scroll = 0;
-    if (!s.working) return s.startTurn(prompt);
-    s.sent.push(prompt);
-    s.run(async () => { await s.engine.prompt(prompt, true); });
+    s.send(prompt);
   }
 
   // ---------------------------------------------------------------------------

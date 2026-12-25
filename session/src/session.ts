@@ -143,6 +143,8 @@ export class Session {
   /** Lo que espera en Pi, lo encolado desde aquí tal como se escribió y los encargos que faltan por volver. */
   queue: string[] = [];
   sent: string[] = [];
+  /** Lo enviado antes de que llegara la conversación guardada: entra detrás de ella. */
+  early: string[] = [];
   echo = 0;
   rail: Survey = EMPTY_SURVEY;
   route: { model: string; thinking: string; job: string } | undefined;
@@ -270,9 +272,15 @@ export class Session {
     this.run(async () => {
       const events = await this.engine.history().catch(() => []);
       this.loaded = true;
-      this.recovering = 0;
       if (events.length > 0) this.replay(events);
+      this.recovered();
     });
+  }
+
+  /** Ya no se espera ninguna conversación: lo enviado entretanto entra en la que haya. */
+  recovered(): void {
+    this.recovering = 0;
+    if (this.gone === undefined) for (const prompt of this.early.splice(0)) this.send(prompt);
   }
 
   /** Vuelve a medir el carril; si ya hay una medida en marcha, se repite al terminar. */
@@ -496,6 +504,7 @@ export class Session {
     this.asks = [];
     this.queue = [];
     this.compacting = false;
+    this.editor.takeBack(this.early.splice(0));
     this.exited = true;
     if (this.closing) { this.options.leave(); return; }
     // Sin causa, Pi se cerró porque una extensión lo pidió: el relevo a Claude, por ejemplo.
@@ -525,6 +534,14 @@ export class Session {
   // ---------------------------------------------------------------------------
   // TURNOS
   // ---------------------------------------------------------------------------
+
+  /** Envía lo escrito: abre un turno, o espera al que hay o a la conversación que se recupera. */
+  send(prompt: string): void {
+    if (this.recovering) { this.early.push(prompt); return; }
+    if (!this.working) return this.startTurn(prompt);
+    this.sent.push(prompt);
+    this.run(async () => { await this.engine.prompt(prompt, true); });
+  }
 
   /** Abre un turno; `accepted` recibe si Pi lo aceptó. */
   startTurn(prompt: string, accepted?: (error?: unknown) => void): void {

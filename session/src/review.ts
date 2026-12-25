@@ -57,7 +57,7 @@ export async function within(root: string, path: string): Promise<boolean> {
 function refusal(s: Session): Verdict {
   if (s.closing || s.exited || s.gone !== undefined || s.reopening) return "no-agent";
   if (s.asks.length > 0) return "busy:blocked";
-  if (s.working || s.compacting) return "busy:working";
+  if (s.working || s.compacting || s.recovering) return "busy:working";
   return s.editor.value.trim() ? "draft" : "";
 }
 
