@@ -2,6 +2,8 @@
 
 Resumen de cada versión, la más reciente arriba. El detalle está en las notas de cada una, en esta carpeta, y su publicación, en su documento de [trabajo cerrado](../work/closed/).
 
+`0.14.0-alpha.2` trae a Pi y `nein tui` los modos de permisos de Claude Code, a la vista bajo la entrada y con `shift+tab`; las sesiones empiezan en automático, donde un modelo pequeño revisa lo arriesgado ([decisión](../decisiones/2026-12-24-modos-de-permisos.md)). Publicación verificada (adjuntos, attestation y Pages) en su documento de `docs/work/closed/`.
+
 `0.14.0-alpha.1` pasa `nein tui`, el revisor y el launcher de Go a TypeScript, con Bun 1.5; en Go queda el instalador ([decisión](../decisiones/2026-12-23-de-go-a-typescript.md)). Se ven y responden igual; el launcher abre antes y el carril de `nein tui` sigue al agente a otro worktree. Publicación verificada (adjuntos, attestation y Pages) en su documento de `docs/work/closed/`.
 
 `0.13.0-alpha.5` es una versión de mantenimiento subida a mano el 23 de diciembre para tener Claude Opus 5.6 y Sonnet 5.6: Pi 1.11.0, puente de Claude 0.13.4 y Claude Code 2.1.356, sin cambios en el código de n_ein ([notas](0.13.0-alpha.5.md)).
