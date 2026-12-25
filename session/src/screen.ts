@@ -4,10 +4,10 @@
 // terminal: la cabecera, la conversación o la vista abierta, la línea de
 // trabajo, la entrada y las teclas, siempre en el mismo sitio.
 // =============================================================================
-import { isBypassLabel } from "../../pi-package/extensions/permission-words.ts";
+import { labelTone, MODE_STATUS, type ModeTone } from "../../pi-package/extensions/permission-words.ts";
 import { askLayer } from "./ask.ts";
 import { anchored, body, topOf, total } from "./conversation.ts";
-import { shimmer, opening, toastLine } from "./motion.ts";
+import { shimmer, opening, toastLine, turning } from "./motion.ts";
 import { C, flapIndicator, INTRO_SECONDS, LARGE_HEIGHT, LARGE_WIDTH, panelLarge, wordmark } from "./paint.ts";
 import { branchName, RAIL_GAP, railOf, railShown, railWidth, statusLines } from "./rail.ts";
 import { searchLayer } from "./search.ts";
@@ -94,16 +94,20 @@ export function plainFoot(s: Session, width: number, across: number, own: string
   return { lines: [truncate(workingLine(s), width), "", rule(s, width), ...own, s.p.fg(C.faint, fitKeys(keys, across)), ""], offset: 3 };
 }
 
+// Las barras y el nombre de cada tono: lo que avanza solo se ve más que lo que se detiene.
+const MODE_COLORS: Record<ModeTone, [string, string]> = { works: [C.yellow, C.concrete], waits: [C.faint, C.muted], open: [C.removed, C.removed] };
+
 /** El modo de permisos con su tecla, siempre a la vista, y detrás las teclas del momento que quepan. */
 function modeAndKeys(s: Session, keys: string, width: number): string {
-  const { p, w } = s, label = s.status.get("nein-permissions") ?? "";
+  const { p, w } = s, label = s.status.get(MODE_STATUS) ?? "";
   if (!label || s.gone !== undefined) return p.fg(C.faint, fitKeys(keys, width));
-  const color = isBypassLabel(label) ? C.removed : label.startsWith("⏸") ? C.muted : C.yellow;
+  const [bar, name] = MODE_COLORS[labelTone(label)];
   const mode = truncate(label, width), hint = ` ${w.modeKey}`;
   const used = cells(mode) + cells(hint);
-  if (used > width) return p.fg(color, mode);
+  const shown = p.fg(bar, mode.slice(0, 2)) + turning(s, s.modeAt, mode.slice(2), name);
+  if (used > width) return shown;
   const room = width - used - 5, rest = room < LEAST_KEYS ? "" : fitKeys(keys, room);
-  return p.fg(color, mode) + p.fg(C.faint, hint + (rest && `  ·  ${rest}`));
+  return shown + p.fg(C.faint, hint + (rest && `  ·  ${rest}`));
 }
 
 function footKeys(s: Session): string {

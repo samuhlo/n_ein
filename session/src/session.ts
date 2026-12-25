@@ -7,6 +7,8 @@
 // terminal: entra un evento o una tecla y sale una pantalla.
 // =============================================================================
 import { activityOf } from "../../pi-package/claude-plugin/hooks/activity-core.ts";
+import { stepOf } from "../../pi-package/extensions/ask-core.ts";
+import { MODE_STATUS } from "../../pi-package/extensions/permission-words.ts";
 import { askLayer, dropAsk, expireAsks, openAsk, type Ask } from "./ask.ts";
 import { changesLayer, loadDiff, openChanges } from "./changes.ts";
 import {
@@ -16,7 +18,7 @@ import type { DiffRow } from "./difftext.ts";
 import { Editor } from "./editor.ts";
 import type { Args, Command, Engine, EngineEvent, Stats } from "./engine.ts";
 import { modelsLayer, type ModelsView } from "./models.ts";
-import { advance, animate, easeRail, SETTLE_MS, type Motion, type Toast } from "./motion.ts";
+import { advance, animate, easeRail, SETTLE_MS, TURN_MS, type Motion, type Toast } from "./motion.ts";
 import { helpLayer, openPalette, pickerLayer, type Picker } from "./navigate.ts";
 import type { Painter } from "./paint.ts";
 import { placesOf } from "./project.ts";
@@ -190,6 +192,8 @@ export class Session {
   until = 0;
   meter = { from: 0, at: 0 };
   flipped = { task: "", at: 0 };
+  /** Cuándo cambió el modo de permisos; cero si sigue el de apertura. */
+  modeAt = 0;
   stopping = false;
   compacting = false;
   closing = false;
@@ -418,7 +422,7 @@ export class Session {
         break;
       case "question":
         openAsk(this, event.question);
-        this.alert(this.w.alertAsks(oneLine(event.question.title)));
+        this.alert(this.w.alertAsks(oneLine(stepOf(event.question.title)?.question ?? event.question.title)));
         break;
       case "withdrawn":
         dropAsk(this, (ask) => ask.question.id === event.id);
@@ -427,6 +431,11 @@ export class Session {
         this.note(event.level, event.text);
         break;
       case "status":
+        // El primero no es un cambio: solo gira el que sustituye a otro.
+        if (event.key === MODE_STATUS && this.status.has(event.key) && this.status.get(event.key) !== event.text) {
+          this.modeAt = this.now;
+          animate(this, TURN_MS);
+        }
         if (event.text) this.status.set(event.key, event.text);
         else this.status.delete(event.key);
         break;

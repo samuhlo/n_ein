@@ -158,52 +158,73 @@ cursor null
 título ▸ n_ein · proyecto · thinking
 cursor [4,30]
 → "responde q1 nada"
-── 34 {"survey":{"doc":true,"objective":"el aviso de versión nueva cabe en 80 columnas sin mover el menú","tasks":[{"state":"done","text":"T1 · reproducir en 80 columnas — test rojo"},{"state":"done","text":"T2 · test del recorte — verde"},{"state":"done","text":"T3 · partir el aviso por sus separadores sin cortar ninguna palabra — lo que entrega. Blocked by: T2."},{"state":"waiting","text":"T4 · notas de versión — espera: Samu"},{"state":"dropped","text":"T5 · otra cosa — descartada: no hace falta"},{"state":"open","text":"T6 · revisar en **Herdr** y por `ssh`"}],"changes":[{"path":"go/cmd/n-ein/ui.go","added":9,"removed":3},{"path":"go/cmd/n-ein/ui_test.go","added":14,"removed":0},{"path":"docs/una/carpeta/bastante/larga/para/que/no/quepa/notas-de-version.md","added":120,"removed":1040},{"path":"imagen.png","added":0,"removed":0}],"branch":"feat/aviso-80col","stats":{"session":"s-1","model":"nein/auto","thinking":"medium","contextPercent":88,"output":900}}}
+── 34 {"event":{"type":"status","key":"nein-permissions","text":"// AUTOMÁTICO"}}
+32│  «yellow»// «concrete»AUTOMÁTICO «faint»(mayús+tab)  ·  enter encola · esc interrumpe · tab bloques · ? ayuda · ctrl+c salir
+── 35 {"event":{"type":"status","key":"nein-permissions","text":"// ACEPTAR EDICIONES"}}
+32│  «yellow»// «faint»LWHSDOZ VGRCNYJUF (mayús+tab)  ·  enter encola · esc interrumpe · tab bloques · ? ayuda · ctrl+c salir
+── 36 {"wait":80}
+27│  «/tileCard» «yellow/tileCard»y«/tileCard» «»  «muted»thinkin«concrete»g…  «faint»2 s · esc interrumpe                                             «structure»│
+32│  «yellow»// «concrete»AC«faint»OZKVG CNYJUFQBM (mayús+tab)  ·  enter encola · esc interrumpe · tab bloques · ? ayuda · ctrl+c salir
+── 37 {"wait":80}
+27│  «/tileCard» «yellow/tileCard»z«/tileCard» «»  «muted»thinking«concrete»…  «faint»2 s · esc interrumpe                                             «structure»│
+32│  «yellow»// «concrete»ACEPTA«faint»N JUFQBMXIT (mayús+tab)  ·  enter encola · esc interrumpe · tab bloques · ? ayuda · ctrl+c salir
+── 38 {"wait":80}
+27│  «/tileCard» «yellow/tileCard»a«/tileCard» «»  «muted»thinking…  «faint»2 s · esc interrumpe                                             «structure»│
+32│  «yellow»// «concrete»ACEPTAR E«faint»BMXITEPA (mayús+tab)  ·  enter encola · esc interrumpe · tab bloques · ? ayuda · ctrl+c salir
+── 39 {"wait":80}
+27│  «/tileCard» «yellow/tileCard»b«/tileCard» «»  «muted»thinking…  «faint»2 s · esc interrumpe                                             «structure»│
+32│  «yellow»// «concrete»ACEPTAR EDICI«faint»ALWH (mayús+tab)  ·  enter encola · esc interrumpe · tab bloques · ? ayuda · ctrl+c salir
+── 40 {"wait":80}
+27│  «/tileCard» «yellow/tileCard»c«/tileCard» «»  «muted»thinking…  «faint»2 s · esc interrumpe                                             «structure»│
+32│  «yellow»// «concrete»ACEPTAR EDICIONES «faint»(mayús+tab)  ·  enter encola · esc interrumpe · tab bloques · ? ayuda · ctrl+c salir
+── 41 {"wait":80}
+27│  «/tileCard» «yellow/tileCard»d«/tileCard» «»  «muted»thinking…  «faint»2 s · esc interrumpe                                             «structure»│
+── 42 {"survey":{"doc":true,"objective":"el aviso de versión nueva cabe en 80 columnas sin mover el menú","tasks":[{"state":"done","text":"T1 · reproducir en 80 columnas — test rojo"},{"state":"done","text":"T2 · test del recorte — verde"},{"state":"done","text":"T3 · partir el aviso por sus separadores sin cortar ninguna palabra — lo que entrega. Blocked by: T2."},{"state":"waiting","text":"T4 · notas de versión — espera: Samu"},{"state":"dropped","text":"T5 · otra cosa — descartada: no hace falta"},{"state":"open","text":"T6 · revisar en **Herdr** y por `ssh`"}],"changes":[{"path":"go/cmd/n-ein/ui.go","added":9,"removed":3},{"path":"go/cmd/n-ein/ui_test.go","added":14,"removed":0},{"path":"docs/una/carpeta/bastante/larga/para/que/no/quepa/notas-de-version.md","added":120,"removed":1040},{"path":"imagen.png","added":0,"removed":0}],"branch":"feat/aviso-80col","stats":{"session":"s-1","model":"nein/auto","thinking":"medium","contextPercent":88,"output":900}}}
 11│                                                                                   «structure»│  «yellow»▸ «concrete»T6 revisar en Herdr y por ssh
-27│  «/tileCard» «yellow/tileCard»x«/tileCard» «»  «muted»thinki«concrete»ng…  «faint»1 s · ↓ 900 · esc interrumpe                                     «structure»│
-── 35 {"wait":80}
+27│  «/tileCard» «yellow/tileCard»d«/tileCard» «»  «muted»thinking…  «faint»2 s · ↓ 900 · esc interrumpe                                     «structure»│
+── 43 {"wait":80}
  9│  «added»✓ «muted»ejecuta   bun test  «faint»· 1 línea                                                  «structure»│  «concrete»▪ T3 partir el aviso por sus se…
 25│                                                                                   «structure»│  «faint»contexto   «muted»56% ━━━━━━«structure»━━━━
-27│  «/tileCard» «yellow/tileCard»y«/tileCard» «»  «muted»thinkin«concrete»g…  «faint»2 s · ↓ 900 · esc interrumpe                                     «structure»│
-── 36 {"wait":80}
+27│  «/tileCard» «yellow/tileCard»e«/tileCard» «»  «concrete»t«muted»hinking…  «faint»2 s · ↓ 900 · esc interrumpe                                     «structure»│
+── 44 {"wait":80}
  9│  «added»✓ «muted»ejecuta   bun test  «faint»· 1 línea                                                  «structure»│  «concrete»✓ T3 partir el aviso por sus se…
 25│                                                                                   «structure»│  «faint»contexto   «muted»70% ━━━━━━━«structure»━━━
-27│  «/tileCard» «yellow/tileCard»z«/tileCard» «»  «muted»thinking«concrete»…  «faint»2 s · ↓ 900 · esc interrumpe                                     «structure»│
-── 37 {"wait":80}
+27│  «/tileCard» «yellow/tileCard»f«/tileCard» «»  «concrete»th«muted»inking…  «faint»2 s · ↓ 900 · esc interrumpe                                     «structure»│
+── 45 {"wait":80}
  9│  «added»✓ «muted»ejecuta   bun test  «faint»· 1 línea                                                  «structure»│  ✓ T3 partir el aviso por sus se…
 25│                                                                                   «structure»│  «faint»contexto   «yellow»80% ━━━━━━━━«structure»━━
-27│  «/tileCard» «yellow/tileCard»a«/tileCard» «»  «muted»thinking…  «faint»2 s · ↓ 900 · esc interrumpe                                     «structure»│
-── 38 {"wait":200}
+27│  «/tileCard» «yellow/tileCard»g«/tileCard» «»  «concrete»thi«muted»nking…  «faint»2 s · ↓ 900 · esc interrumpe                                     «structure»│
+── 46 {"wait":200}
 25│                                                                                   «structure»│  «faint»contexto   «yellow»88% ━━━━━━━━━«structure»━
-27│  «/tileCard» «yellow/tileCard»d«/tileCard» «»  «muted»thinking…  «faint»2 s · ↓ 900 · esc interrumpe                                     «structure»│
-── 39 {"event":{"type":"settled","aborted":false}}
+27│  «/tileCard» «yellow/tileCard»i«/tileCard» «»  «muted»th«concrete»ink«muted»ing…  «faint»2 s · ↓ 900 · esc interrumpe                                     «structure»│
+── 47 {"event":{"type":"settled","aborted":false}}
 11│  «structure»✓ «faint»2 s · 1 herramienta · ctx 88%                                                  «structure»│  «yellow»▸ «concrete»T6 revisar en Herdr y por ssh
 27│                                                                                   «structure»│
 30│  «yellow»▸                                                                                «structure»│
-32│  «faint»enter envía · tab bloques · ? ayuda · ctrl+c salir
+32│  «yellow»// «concrete»ACEPTAR EDICIONES «faint»(mayús+tab)  ·  enter envía · tab bloques · ? ayuda · ctrl+c salir
 título n_ein · proyecto
-── 40 {"text":"/movimiento"}
+── 48 {"text":"/movimiento"}
 28│  «structure»──────────────────────────────────────────────────────────────────────────────   │
 29│  «yellow»▸ «concrete»/movimiento                                                                    «structure»│
 30│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»/movimiento«/focusBand»  «faint/focusBand»completo,«/focusBand» «faint/focusBand»calmado«/focusBand» «faint/focusBand»o«/focusBand» «faint/focusBand»apagado«/focusBand»                                    «»   «structure»│
-32│  «faint»↑↓ elegir · tab completa · enter ejecuta · esc cierra
+32│  «yellow»// «concrete»ACEPTAR EDICIONES «faint»(mayús+tab)  ·  ↑↓ elegir · tab completa · enter ejecuta · esc cierra
 cursor [15,29]
-── 41 {"key":"enter"}
+── 49 {"key":"enter"}
 27│  «muted»· movimiento calmado                                                             «structure»│
 28│                                                                                   «structure»│
 29│  «structure»──────────────────────────────────────────────────────────────────────────────   │
 30│  «yellow»▸                                                                                «structure»│
-32│  «faint»enter envía · tab bloques · ? ayuda · ctrl+c salir
+32│  «yellow»// «concrete»ACEPTAR EDICIONES «faint»(mayús+tab)  ·  enter envía · tab bloques · ? ayuda · ctrl+c salir
 cursor [4,30]
-── 42 {"wait":3700}
-── 43 {"wait":100}
-── 44 {"wait":100}
-── 45 {"wait":200}
+── 50 {"wait":3700}
+── 51 {"wait":100}
+── 52 {"wait":100}
+── 53 {"wait":200}
 27│                                                                                   «structure»│
-── 46 {"text":"/movimiento nada"}
+── 54 {"text":"/movimiento nada"}
 30│  «yellow»▸ «concrete»/movimiento nada                                                               «structure»│
 cursor [20,30]
-── 47 {"key":"enter"}
+── 55 {"key":"enter"}
 27│  «yellow»? niveles: completo, calmado o apagado                                           «structure»│
 30│  «yellow»▸                                                                                «structure»│
 cursor [4,30]

@@ -3,7 +3,7 @@
 // que el agente recoja decisiones cerradas como hace Claude con AskUserQuestion.
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 import { Type } from "typebox";
-import { NO_UI, OTHER, answerFor, askProblem, choicesFor, formatAnswers, type AskAnswer } from "./ask-core.ts";
+import { NO_UI, OTHER, answerFor, askProblem, choicesFor, formatAnswers, titleFor, type AskAnswer } from "./ask-core.ts";
 
 const option = Type.Object({ label: Type.String(), description: Type.Optional(Type.String()) });
 const question = Type.Object({
@@ -29,10 +29,11 @@ export default function (pi: ExtensionAPI): void {
       if (problem) return { isError: true, content: [{ type: "text", text: problem }], details: undefined };
       if (!ctx.hasUI) return { content: [{ type: "text", text: NO_UI }], details: { answered: 0 } };
       const answers: AskAnswer[] = [];
-      for (const current of params.questions) {
-        let answer = answerFor(current, await ctx.ui.select(current.question, choicesFor(current), { signal }));
+      for (const [index, current] of params.questions.entries()) {
+        const title = titleFor(current, index, params.questions.length);
+        let answer = answerFor(current, await ctx.ui.select(title, choicesFor(current), { signal }));
         if (answer.kind === "other") {
-          const text = (await ctx.ui.input(current.question, OTHER, { signal }))?.trim();
+          const text = (await ctx.ui.input(title, OTHER, { signal }))?.trim();
           answer = text ? { kind: "other", text } : { kind: "none" };
         }
         answers.push(answer);

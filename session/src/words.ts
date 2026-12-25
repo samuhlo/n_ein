@@ -3,6 +3,7 @@
 // Español e inglés según lang.json, como el revisor. Las fases del turno van en
 // inglés en los dos idiomas: son el modo de actividad, el mismo de Pi y Claude.
 // =============================================================================
+import { stepText } from "../../pi-package/extensions/ask-core.ts";
 
 /** Abrevia una cuenta de tokens con una cifra decimal mientras ayuda: 850, 1.2k, 12k, 1.3M. */
 export function shortCount(count: number): string {
@@ -37,6 +38,7 @@ const spanish = {
   keysEditor: "ctrl+s guarda · enter salto de línea · esc cancelar",
   expired: "sin respuesta a tiempo",
   position: (index: number, total: number) => `${index} de ${total}`,
+  step: stepText,
   keysFocus: "j/k mueve · y copia · c código · tab vuelve · enter despliega · ← pliega", tabHint: "tab bloques",
   keysQueue: "enter encola", keysSlash: "↑↓ elegir · tab completa · enter ejecuta · esc cierra",
   keysFile: "↑↓ elegir · tab o enter completa · esc cierra",
@@ -237,6 +239,7 @@ const english: Words = {
   keysEditor: "ctrl+s saves · enter new line · esc cancel",
   expired: "no answer in time",
   position: (index: number, total: number) => `${index} of ${total}`,
+  step: (number, total) => (total === 1 ? "only one" : `${number} of ${total} · ${number === total ? "last" : `${total - number} left`}`),
   keysFocus: "j/k move · y copies · c code · tab back · enter unfolds · ← folds", tabHint: "tab blocks",
   keysQueue: "enter queues", keysSlash: "↑↓ choose · tab completes · enter runs · esc closes",
   keysFile: "↑↓ choose · tab or enter completes · esc closes",

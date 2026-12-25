@@ -15,7 +15,7 @@ import { loadLang } from "../lang.ts";
 import type { Danger, GuardContext } from "./guard-core.ts";
 import { jobCommand } from "./jobs-tools.ts";
 import { available, decide, modeNamed, nextMode, PLANNING, shellOf, type Call, type Mode, type Verdict } from "./permission-core.ts";
-import { modeLabel, permissionWords } from "./permission-words.ts";
+import { MODE_STATUS, modeLabel, modeTone, permissionWords } from "./permission-words.ts";
 import { review } from "./risk-review.ts";
 
 // Los límites de Claude Code: tras tantos bloqueos, automático deja de decidir y pregunta.
@@ -70,7 +70,10 @@ export default function (pi: ExtensionAPI): void {
     if (!ctx.hasUI) return;
     const label = modeLabel(mode, w);
     // `nein tui` pone su color y su tecla; en Pi los lleva el propio texto.
-    ctx.ui.setStatus("nein-permissions", ctx.mode === "tui" ? `${ctx.ui.theme.fg(mode === "manual" ? "muted" : mode === "bypass" ? "error" : "warning", label)} ${ctx.ui.theme.fg("dim", "(shift+tab)")}` : label);
+    if (ctx.mode !== "tui") return ctx.ui.setStatus(MODE_STATUS, label);
+    const { theme } = ctx.ui;
+    const [bar, name] = ({ works: ["warning", "text"], waits: ["dim", "muted"], open: ["error", "error"] } as const)[modeTone(mode)];
+    ctx.ui.setStatus(MODE_STATUS, `${theme.fg(bar, label.slice(0, 2))}${theme.fg(name, label.slice(2))} ${theme.fg("dim", "(shift+tab)")}`);
   };
   const enter = (next: Mode, ctx: ExtensionContext): void => {
     mode = next;

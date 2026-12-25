@@ -33,6 +33,23 @@ export function askProblem(questions: readonly AskQuestion[]): string | undefine
   return undefined;
 }
 
+/** Cuál es de las que se hacen, cuántas son y cuántas quedan después. */
+export function stepText(number: number, total: number): string {
+  const left = total - number;
+  return total === 1 ? "única" : `${number} de ${total} · ${left === 0 ? "última" : left === 1 ? "queda 1" : `quedan ${left}`}`;
+}
+
+/** Lo que encabeza el diálogo: su sitio entre las preguntas y, debajo, la pregunta. */
+export function titleFor(question: AskQuestion, index: number, total: number): string {
+  return `// ${String(index + 1).padStart(3, "0")}  DECISIÓN · ${stepText(index + 1, total)}\n${question.question}`;
+}
+
+/** Deshace `titleFor`: por los diálogos de Pi solo viaja el texto, y `nein tui` pinta el encabezado a su manera. */
+export function stepOf(title: string): { number: number; total: number; question: string } | undefined {
+  const found = /^\/\/ 0*(\d+)  DECISIÓN · (?:única|\d+ de (\d+) · [^\n]+)\n([^]*)$/.exec(title);
+  return found ? { number: Number(found[1]), total: Number(found[2] ?? 1), question: found[3] ?? "" } : undefined;
+}
+
 function choice(option: AskOption, recommended: boolean): string {
   return option.label + (recommended ? " (recomendada)" : "") + (option.description ? ` — ${option.description}` : "");
 }

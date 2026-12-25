@@ -1,6 +1,6 @@
 import { strict as assert } from "node:assert";
 import { ASK_TOOL } from "../pi-package/extensions/ask.ts";
-import { OTHER, answerFor, askProblem, choicesFor, formatAnswers, type AskQuestion } from "../pi-package/extensions/ask-core.ts";
+import { OTHER, answerFor, askProblem, choicesFor, formatAnswers, stepOf, titleFor, type AskQuestion } from "../pi-package/extensions/ask-core.ts";
 
 // [DATA] La declaración viaja en cada turno: nombre, descripción y parámetros caben en 1.200 bytes.
 const declared = JSON.stringify({ name: ASK_TOOL.name, description: ASK_TOOL.description, parameters: ASK_TOOL.parameters });
@@ -18,6 +18,16 @@ assert.deepEqual(answerFor(database, "SQLite"), { kind: "option", label: "SQLite
 assert.deepEqual(answerFor(database, "Postgres (recomendada) — relacional, ya en producción"), { kind: "option", label: "Postgres" });
 assert.deepEqual(answerFor(database, OTHER), { kind: "other" });
 assert.deepEqual(answerFor(database, undefined), { kind: "none" });
+
+// [UI] El título dice cuál es, cuántas son y cuántas quedan; quien lo pinta a su manera lo vuelve a separar.
+assert.equal(titleFor(database, 0, 1), "// 001  DECISIÓN · única\n¿Qué base de datos usamos?");
+assert.equal(titleFor(database, 0, 3), "// 001  DECISIÓN · 1 de 3 · quedan 2\n¿Qué base de datos usamos?");
+assert.equal(titleFor(database, 1, 3), "// 002  DECISIÓN · 2 de 3 · queda 1\n¿Qué base de datos usamos?");
+assert.equal(titleFor(database, 2, 3), "// 003  DECISIÓN · 3 de 3 · última\n¿Qué base de datos usamos?");
+assert.deepEqual(stepOf(titleFor(database, 1, 3)), { number: 2, total: 3, question: database.question });
+assert.deepEqual(stepOf(titleFor({ ...database, question: "Una\ny otra" }, 0, 1)), { number: 1, total: 1, question: "Una\ny otra" });
+assert.equal(stepOf("// 004 PROCESOS"), undefined);
+assert.equal(stepOf(database.question), undefined);
 
 // Lo que no se puede mostrar como una decisión cerrada vuelve al modelo como error, sin preguntar.
 assert.equal(askProblem([database]), undefined);

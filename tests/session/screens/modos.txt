@@ -36,24 +36,24 @@
 33│
 título n_ein · proyecto
 cursor [4,30]
-── 2 {"event":{"type":"status","key":"nein-permissions","text":"⏵⏵ automático"}}
-32│  «yellow»⏵⏵ automático «faint»(mayús+tab)  ·  enter envía · ? ayuda · ctrl+c salir
+── 2 {"event":{"type":"status","key":"nein-permissions","text":"// AUTOMÁTICO"}}
+32│  «yellow»// «concrete»AUTOMÁTICO «faint»(mayús+tab)  ·  enter envía · ? ayuda · ctrl+c salir
 ── 3 {"key":"shift+tab"}
 → "encargo /permisos siguiente"
-── 4 {"event":{"type":"status","key":"nein-permissions","text":"⏸ manual"}}
-32│  «muted»⏸ manual «faint»(mayús+tab)  ·  enter envía · ? ayuda · ctrl+c salir
+── 4 {"event":{"type":"status","key":"nein-permissions","text":"// MANUAL"}}
+32│  «faint»// «muted»MANUAL «faint»(mayús+tab)  ·  enter envía · ? ayuda · ctrl+c salir
 ── 5 {"key":"shift+tab"}
 → "encargo /permisos siguiente"
-── 6 {"event":{"type":"status","key":"nein-permissions","text":"⏵⏵ aceptar ediciones"}}
-32│  «yellow»⏵⏵ aceptar ediciones «faint»(mayús+tab)  ·  enter envía · ? ayuda · ctrl+c salir
+── 6 {"event":{"type":"status","key":"nein-permissions","text":"// ACEPTAR EDICIONES"}}
+32│  «yellow»// «concrete»ACEPTAR EDICIONES «faint»(mayús+tab)  ·  enter envía · ? ayuda · ctrl+c salir
 ── 7 {"key":"shift+tab"}
 → "encargo /permisos siguiente"
-── 8 {"event":{"type":"status","key":"nein-permissions","text":"⏸ plan"}}
-32│  «muted»⏸ plan «faint»(mayús+tab)  ·  enter envía · ? ayuda · ctrl+c salir
+── 8 {"event":{"type":"status","key":"nein-permissions","text":"// PLAN"}}
+32│  «faint»// «muted»PLAN «faint»(mayús+tab)  ·  enter envía · ? ayuda · ctrl+c salir
 ── 9 {"key":"shift+tab"}
 → "encargo /permisos siguiente"
-── 10 {"event":{"type":"status","key":"nein-permissions","text":"⏵⏵ sin permisos"}}
-32│  «removed»⏵⏵ sin permisos «faint»(mayús+tab)  ·  enter envía · ? ayuda · ctrl+c salir
+── 10 {"event":{"type":"status","key":"nein-permissions","text":"// SIN PERMISOS"}}
+32│  «removed»// SIN PERMISOS «faint»(mayús+tab)  ·  enter envía · ? ayuda · ctrl+c salir
 ── 11 {"key":"shift+tab"}
 → "encargo /permisos siguiente"
 ── 12 {"resize":[200,50]}
@@ -105,7 +105,7 @@ cursor [4,30]
 45│  «structure»────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────   │
 46│  «yellow»▸ «faint»cuéntame qué necesitas                                                                                                                       «structure»│
 47│                                                                                                                                                 «structure»│
-48│  «removed»⏵⏵ sin permisos «faint»(mayús+tab)  ·  enter envía · ? ayuda · ctrl+c salir
+48│  «removed»// SIN PERMISOS «faint»(mayús+tab)  ·  enter envía · ? ayuda · ctrl+c salir
 49│
 cursor [4,46]
 ── 13 {"resize":[120,34]}
@@ -141,7 +141,7 @@ cursor [4,46]
 29│  «structure»──────────────────────────────────────────────────────────────────────────────   │
 30│  «yellow»▸ «faint»cuéntame qué necesitas                                                         «structure»│
 31│                                                                                   «structure»│
-32│  «removed»⏵⏵ sin permisos «faint»(mayús+tab)  ·  enter envía · ? ayuda · ctrl+c salir
+32│  «removed»// SIN PERMISOS «faint»(mayús+tab)  ·  enter envía · ? ayuda · ctrl+c salir
 33│
 cursor [4,30]
 ── 14 {"resize":[110,30]}
@@ -173,7 +173,7 @@ cursor [4,30]
 25│  «structure»────────────────────────────────────────────────────────────────────   │
 26│  «yellow»▸ «faint»cuéntame qué necesitas                                               «structure»│
 27│                                                                         «structure»│
-28│  «removed»⏵⏵ sin permisos «faint»(mayús+tab)  ·  enter envía · ? ayuda · ctrl+c salir
+28│  «removed»// SIN PERMISOS «faint»(mayús+tab)  ·  enter envía · ? ayuda · ctrl+c salir
 29│
 cursor [4,26]
 ── 15 {"resize":[109,30]}
@@ -203,7 +203,7 @@ cursor [4,26]
 24│  «structure»─────────────────────────────────────────────────────────────────────────────────────────────────────────
 25│  «yellow»▸ «faint»cuéntame qué necesitas
 26│
-27│  «removed»⏵⏵ sin permisos «faint»(mayús+tab)  ·  enter envía · ? ayuda · ctrl+c salir
+27│  «removed»// SIN PERMISOS «faint»(mayús+tab)  ·  enter envía · ? ayuda · ctrl+c salir
 28│  «muted»2/5 «yellow»▸ «muted»T3 partir el aviso por sus separadores sin cortar ninguna palabra  «faint»·  2 cambios  ·  auto medium
 cursor [4,25]
 ── 16 {"resize":[80,24]}
@@ -211,7 +211,7 @@ cursor [4,25]
  0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                            «faint»proyecto · preview
 18│  «structure»────────────────────────────────────────────────────────────────────────────
 19│  «yellow»▸ «faint»cuéntame qué necesitas
-21│  «removed»⏵⏵ sin permisos «faint»(mayús+tab)  ·  enter envía · ? ayuda · ctrl+c salir
+21│  «removed»// SIN PERMISOS «faint»(mayús+tab)  ·  enter envía · ? ayuda · ctrl+c salir
 22│  «muted»2/5 «yellow»▸ «muted»T3 partir el aviso por sus separadores sin cortar ninguna palabra
 cursor [4,19]
 ── 17 {"resize":[60,20]}
@@ -229,7 +229,7 @@ cursor [4,19]
 12│
 14│  «structure»────────────────────────────────────────────────────────
 15│  «yellow»▸ «faint»cuéntame qué necesitas
-17│  «removed»⏵⏵ sin permisos «faint»(mayús+tab)  ·  enter envía · ? ayuda
+17│  «removed»// SIN PERMISOS «faint»(mayús+tab)  ·  enter envía · ? ayuda
 18│  «muted»2/5 «yellow»▸ «muted»T3 partir el aviso por sus separadores sin cortar…
 19│
 cursor [4,15]
@@ -240,7 +240,7 @@ cursor [4,15]
  3│
  4│  «structure»────────────────────────────────────
  5│  «yellow»▸ «faint»cuéntame qué necesitas
- 7│  «removed»⏵⏵ sin permisos «faint»(mayús+tab)
+ 7│  «removed»// SIN PERMISOS «faint»(mayús+tab)
  8│  «muted»2/5 «yellow»▸ «muted»T3 partir el aviso por sus se…
 cursor [4,5]
 ── 19 {"resize":[39,10]}
@@ -286,11 +286,11 @@ cursor null
 29│  «structure»──────────────────────────────────────────────────────────────────────────────   │
 30│  «yellow»▸ «faint»cuéntame qué necesitas                                                         «structure»│
 31│                                                                                   «structure»│
-32│  «removed»⏵⏵ sin permisos «faint»(mayús+tab)  ·  enter envía · ? ayuda · ctrl+c salir
+32│  «removed»// SIN PERMISOS «faint»(mayús+tab)  ·  enter envía · ? ayuda · ctrl+c salir
 33│
 cursor [4,30]
-── 21 {"event":{"type":"status","key":"nein-permissions","text":"⏸ manual"}}
-32│  «muted»⏸ manual «faint»(mayús+tab)  ·  enter envía · ? ayuda · ctrl+c salir
+── 21 {"event":{"type":"status","key":"nein-permissions","text":"// MANUAL"}}
+32│  «faint»// «muted»MANUAL «faint»(mayús+tab)  ·  enter envía · ? ayuda · ctrl+c salir
 ── 22 {"text":"compila"}
 30│  «yellow»▸ «concrete»compila                                                                        «structure»│
 cursor [11,30]
@@ -307,7 +307,7 @@ cursor [11,30]
 12│                                                                                   «structure»│
 27│  «/tileCard» «yellow/tileCard»a«/tileCard» «»  «concrete»thinking…  «faint»0 s · esc interrumpe                                             «structure»│
 30│  «concrete»▸ «faint»escribe para redirigir a ein · enter lo encola                                 «structure»│
-32│  «muted»⏸ manual «faint»(mayús+tab)  ·  enter encola · esc interrumpe · ? ayuda · ctrl+c salir
+32│  «faint»// «muted»MANUAL «faint»(mayús+tab)  ·  enter encola · esc interrumpe · ? ayuda · ctrl+c salir
 título ▸ n_ein · proyecto · thinking
 cursor [4,30]
 → "encargo compila"
@@ -322,7 +322,7 @@ cursor [4,30]
 28│  «concrete»▸ /mo                                                                            «structure»│
 29│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»/modelos«/focusBand»     «faint/focusBand»modelos«/focusBand» «faint/focusBand»de«/focusBand» «faint/focusBand»la«/focusBand» «faint/focusBand»sesión«/focusBand» «faint/focusBand»y«/focusBand» «faint/focusBand»de«/focusBand» «faint/focusBand»cada«/focusBand» «faint/focusBand»clase«/focusBand»                           «»   «structure»│
 30│    «muted»/movimiento  «faint»completo, calmado o apagado                                       «structure»│
-32│  «muted»⏸ manual «faint»(mayús+tab)  ·  ↑↓ elegir · tab completa · enter ejecuta · esc cierra
+32│  «faint»// «muted»MANUAL «faint»(mayús+tab)  ·  ↑↓ elegir · tab completa · enter ejecuta · esc cierra
 cursor [7,28]
 ── 28 {"key":"ctrl+u"}
 25│                                                                                   «structure»│
@@ -330,12 +330,12 @@ cursor [7,28]
 28│                                                                                   «structure»│
 29│  «structure»──────────────────────────────────────────────────────────────────────────────   │
 30│  «concrete»▸ «faint»escribe para redirigir a ein · enter lo encola                                 «structure»│
-32│  «muted»⏸ manual «faint»(mayús+tab)  ·  enter encola · esc interrumpe · ? ayuda · ctrl+c salir
+32│  «faint»// «muted»MANUAL «faint»(mayús+tab)  ·  enter encola · esc interrumpe · ? ayuda · ctrl+c salir
 cursor [4,30]
 ── 29 {"event":{"type":"toolStart","id":"t","name":"bash","args":{"command":"bun run build"}}}
  4│  «yellow»▸ «muted»ejecuta   «concrete»bun run build                                                        «structure»│  «muted»el aviso de versión nueva cabe
 27│  «/tileCard» «yellow/tileCard»a«/tileCard» «»  «concrete»building…  «faint»0 s · esc interrumpe                                             «structure»│
-32│  «muted»⏸ manual «faint»(mayús+tab)  ·  enter encola · esc interrumpe · tab bloques · ? ayuda · ctrl+c salir
+32│  «faint»// «muted»MANUAL «faint»(mayús+tab)  ·  enter encola · esc interrumpe · tab bloques · ? ayuda · ctrl+c salir
 título ▸ n_ein · proyecto · building
 ── 30 {"event":{"type":"question","question":{"id":"p1","method":"select","title":"Permiso para ejecutar\nbun run build","options":["Sí","Sí, siempre — este comando exacto, durante la sesión","Sí, y automático — en adelante un modelo revisa lo arriesgado","No"]}}}
 21│  «structure»──────────────────────────────────────────────────────────────────────────────   │  «faint»rama      «muted»feat/aviso-80col
@@ -593,7 +593,7 @@ cursor null
 28│                                                                                   «structure»│
 29│  «structure»──────────────────────────────────────────────────────────────────────────────   │
 30│  «concrete»▸ «faint»escribe para redirigir a ein · enter lo encola                                 «structure»│
-32│  «muted»⏸ manual «faint»(mayús+tab)  ·  enter encola · esc interrumpe · tab bloques · ? ayuda · ctrl+c salir
+32│  «faint»// «muted»MANUAL «faint»(mayús+tab)  ·  enter encola · esc interrumpe · tab bloques · ? ayuda · ctrl+c salir
 título ▸ n_ein · proyecto · building
 cursor [4,30]
 → "responde p1 Sí, siempre — este comando exacto, durante la sesión"
@@ -629,7 +629,7 @@ cursor null
 28│                                                                                   «structure»│
 29│  «structure»──────────────────────────────────────────────────────────────────────────────   │
 30│  «concrete»▸ «faint»escribe para redirigir a ein · enter lo encola                                 «structure»│
-32│  «muted»⏸ manual «faint»(mayús+tab)  ·  enter encola · esc interrumpe · tab bloques · ? ayuda · ctrl+c salir
+32│  «faint»// «muted»MANUAL «faint»(mayús+tab)  ·  enter encola · esc interrumpe · tab bloques · ? ayuda · ctrl+c salir
 título ▸ n_ein · proyecto · coding
 cursor [4,30]
 → "responde p2 nada"
@@ -637,5 +637,5 @@ cursor [4,30]
  7│  «structure»✓ «faint»1 s · 2 herramientas · ctx 38%                                                 «structure»│  ✓ T1 reproducir en 80 columnas
 27│                                                                                   «structure»│
 30│  «yellow»▸                                                                                «structure»│
-32│  «muted»⏸ manual «faint»(mayús+tab)  ·  enter envía · tab bloques · ? ayuda · ctrl+c salir
+32│  «faint»// «muted»MANUAL «faint»(mayús+tab)  ·  enter envía · tab bloques · ? ayuda · ctrl+c salir
 título n_ein · proyecto

@@ -23,6 +23,9 @@ const TICK_MS = 80;
 export const SETTLE_MS = 3 * TICK_MS;
 /** Lo que gira el número del título de una pregunta al abrirse. */
 export const SPIN_MS = 4 * TICK_MS;
+/** Lo que tardan en asentarse las letras del modo de permisos cuando cambia. */
+export const TURN_MS = 5 * TICK_MS;
+const FLAPS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 const EASE_MS = 400;
 // El final de un aviso pasajero, cuando se apaga; uno más ancho se va sin más, porque repinta sus celdas.
 const FADE_MS = 400;
@@ -56,6 +59,16 @@ export function spin(s: Session, since: number, number: number): number {
   const elapsed = s.now - since;
   if (s.motion !== "full" || !since || elapsed < 0 || elapsed >= SPIN_MS) return number;
   return 100 + ((Math.floor(elapsed / TICK_MS) * 397 + 211) % 900);
+}
+
+/** Un nombre que cambia como las palas de la marca: las letras giran y se asientan de izquierda a derecha. */
+export function turning(s: Session, since: number, name: string, color: string): string {
+  const elapsed = s.now - since;
+  if (s.motion !== "full" || !since || elapsed < 0 || elapsed >= TURN_MS) return s.p.fg(color, name);
+  const chars = [...name], step = Math.floor(elapsed / TICK_MS);
+  const settled = Math.floor((chars.length * step) / (TURN_MS / TICK_MS));
+  const loose = chars.slice(settled).map((char, index) => (char === " " ? char : FLAPS[(step * 7 + (settled + index) * 11) % FLAPS.length]));
+  return s.p.fg(color, chars.slice(0, settled).join("")) + s.p.fg(C.faint, loose.join(""));
 }
 
 /** Si la entrada es texto del mensaje que sigue llegando y se enseña a ritmo. */

@@ -344,9 +344,9 @@ cursor null
 título ▸ n_ein · proyecto · running
 cursor [4,30]
 → "responde q1 sí"
-── 25 {"event":{"type":"question","question":{"id":"q2","method":"select","title":"¿Dejo también el test?","options":["sí, con el caso de 80 columnas — añade el test que lo reproduce y deja constancia de todo lo que se ha visto por el camino","no, solo el arreglo","enséñame antes el diff — sin tocar nada"]}}}
+── 25 {"event":{"type":"question","question":{"id":"q2","method":"select","title":"// 002  DECISIÓN · 2 de 4 · quedan 2\n¿Dejo también el test?","options":["sí, con el caso de 80 columnas — añade el test que lo reproduce y deja constancia de todo lo que se ha visto por el camino","no, solo el arreglo","enséñame antes el diff — sin tocar nada"]}}}
 19│  «structure»──────────────────────────────────────────────────────────────────────────────   │
-21│  «yellow»// «structure»001  «concrete»DECISIÓN                                                                 «structure»│
+21│  «yellow»// «structure»002  «concrete»DECISIÓN  «faint»· 2 de 4 · quedan 2                                            «structure»│
 23│  «concrete»¿Dejo también el test?                                                           «structure»│  «faint»rama      «muted»feat/aviso-80col
 25│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»sí,«/focusBand» «concrete/focusBand+»con«/focusBand» «concrete/focusBand+»el«/focusBand» «concrete/focusBand+»caso«/focusBand» «concrete/focusBand+»de«/focusBand» «concrete/focusBand+»80«/focusBand» «concrete/focusBand+»columnas«/focusBand»                                              «»   «structure»│  «faint»contexto   «muted»38% ━━━━«structure»━━━━━━
 26│      «faint»añade el test que lo reproduce y deja constancia de todo lo que se ha        «structure»│
@@ -358,7 +358,6 @@ cursor [4,30]
 título ? n_ein · proyecto
 cursor null
 ── 26 {"event":{"type":"question","question":{"id":"q3","method":"select","title":"// 004 PROCESOS","options":["proceso 1 — detalle 1","proceso 2 — detalle 2","proceso 3 — detalle 3","proceso 4 — detalle 4","proceso 5 — detalle 5","proceso 6 — detalle 6","proceso 7 — detalle 7","proceso 8 — detalle 8","proceso 9 — detalle 9","proceso 10 — detalle 10","proceso 11 — detalle 11","proceso 12 — detalle 12","proceso 13 — detalle 13","proceso 14 — detalle 14","proceso 15 — detalle 15","proceso 16 — detalle 16","proceso 17 — detalle 17","proceso 18 — detalle 18","proceso 19 — detalle 19","proceso 20 — detalle 20","proceso 21 — detalle 21","proceso 22 — detalle 22","proceso 23 — detalle 23","proceso 24 — detalle 24","proceso 25 — detalle 25","proceso 26 — detalle 26","proceso 27 — detalle 27","proceso 28 — detalle 28","proceso 29 — detalle 29","proceso 30 — detalle 30"]}}}
-21│  «yellow»// «structure»001  «concrete»DECISIÓN  «faint»· 1 de 2                                                       «structure»│
 ── 27 {"wait":700}
 ── 28 {"resize":[200,50]}
 50 filas
@@ -401,7 +400,7 @@ cursor null
 37│                                                                                                                                                 «structure»│
 38│  «structure»────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────   │
 39│                                                                                                                                                 «structure»│
-40│  «yellow»// «structure»001  «concrete»DECISIÓN  «faint»· 1 de 2                                                                                                                     «structure»│
+40│  «yellow»// «structure»002  «concrete»DECISIÓN  «faint»· 2 de 4 · quedan 2                                                                                                          «structure»│
 41│                                                                                                                                                 «structure»│
 42│  «concrete»¿Dejo también el test?                                                                                                                         «structure»│
 43│                                                                                                                                                 «structure»│
@@ -433,7 +432,7 @@ cursor null
 18│                                                                                   «structure»│  «muted»imagen.png
 19│  «structure»──────────────────────────────────────────────────────────────────────────────   │
 20│                                                                                   «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
-21│  «yellow»// «structure»001  «concrete»DECISIÓN  «faint»· 1 de 2                                                       «structure»│
+21│  «yellow»// «structure»002  «concrete»DECISIÓN  «faint»· 2 de 4 · quedan 2                                            «structure»│
 22│                                                                                   «structure»│  «faint»modelo    «muted»auto · medium
 23│  «concrete»¿Dejo también el test?                                                           «structure»│  «faint»rama      «muted»feat/aviso-80col
 24│                                                                                   «structure»│
@@ -464,7 +463,7 @@ cursor null
 14│                                                                         «structure»│
 15│  «structure»────────────────────────────────────────────────────────────────────   │  «muted»go/cmd/n-ein/ui.go       «added»+9   «removed»−3
 16│                                                                         «structure»│  «muted»go/cmd/n-ein/ui_test.go «added»+14
-17│  «yellow»// «structure»001  «concrete»DECISIÓN  «faint»· 1 de 2                                             «structure»│  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
+17│  «yellow»// «structure»002  «concrete»DECISIÓN  «faint»· 2 de 4 · quedan 2                                  «structure»│  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
 18│                                                                         «structure»│  «muted»imagen.png
 19│  «concrete»¿Dejo también el test?                                                 «structure»│
 20│                                                                         «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
@@ -494,7 +493,7 @@ cursor null
 14│
 15│  «structure»─────────────────────────────────────────────────────────────────────────────────────────────────────────
 16│
-17│  «yellow»// «structure»001  «concrete»DECISIÓN  «faint»· 1 de 2
+17│  «yellow»// «structure»002  «concrete»DECISIÓN  «faint»· 2 de 4 · quedan 2
 18│
 19│  «concrete»¿Dejo también el test?
 20│
@@ -511,7 +510,7 @@ cursor null
  0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                            «faint»proyecto · preview
  2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»limpia«/tileCard»                                                                    
  8│  «structure»────────────────────────────────────────────────────────────────────────────
-10│  «yellow»// «structure»001  «concrete»DECISIÓN  «faint»· 1 de 2
+10│  «yellow»// «structure»002  «concrete»DECISIÓN  «faint»· 2 de 4 · quedan 2
 12│  «concrete»¿Dejo también el test?
 14│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»sí,«/focusBand» «concrete/focusBand+»con«/focusBand» «concrete/focusBand+»el«/focusBand» «concrete/focusBand+»caso«/focusBand» «concrete/focusBand+»de«/focusBand» «concrete/focusBand+»80«/focusBand» «concrete/focusBand+»columnas«/focusBand»                                            
 15│      «faint»añade el test que lo reproduce y deja constancia de todo lo que se ha
@@ -527,7 +526,7 @@ cursor null
  0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                        «faint»proyecto · preview
  2│  «yellow»▸ «muted»ejecuta   «concrete»rm -rf victima                               «muted»┃
  4│  «structure»─────────────────────────────────────── «faint»↑ rueda o re pág
- 6│  «yellow»// «structure»001  «concrete»DECISIÓN  «faint»· 1 de 2
+ 6│  «yellow»// «structure»002  «concrete»DECISIÓN  «faint»· 2 de 4 · quedan 2
  8│  «concrete»¿Dejo también el test?
 10│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»sí,«/focusBand» «concrete/focusBand+»con«/focusBand» «concrete/focusBand+»el«/focusBand» «concrete/focusBand+»caso«/focusBand» «concrete/focusBand+»de«/focusBand» «concrete/focusBand+»80«/focusBand» «concrete/focusBand+»columnas«/focusBand»                        
 11│      «faint»añade el test que lo reproduce y deja constancia de
@@ -544,7 +543,7 @@ cursor null
  0│
  1│  «structure»─────────────────── «faint»↑ rueda o re pág
  2│
- 3│  «yellow»// «structure»001  «concrete»DECISIÓN  «faint»· 1 de 2
+ 3│  «yellow»// «structure»002  «concrete»DECISIÓN  «faint»· 2 de 4 · quedan…
  4│
  5│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»sí,«/focusBand» «concrete/focusBand+»con«/focusBand» «concrete/focusBand+»el«/focusBand» «concrete/focusBand+»caso«/focusBand» «concrete/focusBand+»de«/focusBand» «concrete/focusBand+»80«/focusBand» «concrete/focusBand+»columnas«/focusBand»    
  6│
@@ -580,7 +579,7 @@ cursor null
 18│                                                                                   «structure»│  «muted»imagen.png
 19│  «structure»──────────────────────────────────────────────────────────────────────────────   │
 20│                                                                                   «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
-21│  «yellow»// «structure»001  «concrete»DECISIÓN  «faint»· 1 de 2                                                       «structure»│
+21│  «yellow»// «structure»002  «concrete»DECISIÓN  «faint»· 2 de 4 · quedan 2                                            «structure»│
 22│                                                                                   «structure»│  «faint»modelo    «muted»auto · medium
 23│  «concrete»¿Dejo también el test?                                                           «structure»│  «faint»rama      «muted»feat/aviso-80col
 24│                                                                                   «structure»│

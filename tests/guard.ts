@@ -249,7 +249,7 @@ const reset = (): void => { asked.length = notices.length = reviewed.length = 0;
 
 // Arranca en automático: lo corriente pasa sin preguntar a nadie.
 await start();
-assert.equal(status, "⏵⏵ automático");
+assert.equal(status, "// AUTOMÁTICO");
 assert.equal(await bash("bun test"), undefined);
 assert.equal(await call("edit", { path: "a.ts" }), undefined);
 assert.deepEqual([asked.length, reviewed.length], [0, 0]);
@@ -313,7 +313,7 @@ reset();
 opinions = [() => { cycle(); return yes; }];
 answers = ["No"];
 assert.equal((await bash("git stash drop"))?.block, true);
-assert.equal(status, "⏸ manual");
+assert.equal(status, "// MANUAL");
 assert.equal(asked.length, 1);
 
 // Manual: pregunta por ediciones y comandos, no por lecturas.
@@ -332,7 +332,7 @@ reset();
 answers = ["Sí, y aceptar ediciones — las del proyecto, sin preguntar más"];
 assert.equal(await call("edit", { path: "a.ts", edits: [{ oldText: "uno", newText: "dos\x1b[31m" }] }), undefined);
 assert.equal(asked[0]!.title, "Permiso para editar\na.ts\n- uno\n+ dos\\u001b[31m");
-assert.equal(status, "⏵⏵ aceptar ediciones");
+assert.equal(status, "// ACEPTAR EDICIONES");
 // Aceptar ediciones: dentro del proyecto pasan; los comandos siguen preguntando.
 assert.equal(await call("write", { path: "b.ts", content: "x" }), undefined);
 assert.equal(asked.length, 1);
@@ -343,7 +343,7 @@ assert.equal(asked.length, 3);
 // Plan: nada se edita, y un comando que no solo lee lo revisa el modelo con otra regla.
 reset();
 cycle();
-assert.equal(status, "⏸ plan");
+assert.equal(status, "// PLAN");
 assert.match((await call("edit", { path: "a.ts" }))!.reason!, /plan mode/);
 opinions = [yes, no];
 assert.equal(await bash("bun test"), undefined, "en plan no vale el permiso recordado, pero sí la revisión");
@@ -356,14 +356,14 @@ assert.match(prompt.systemPromptOptions.sections.plan_mode!, /nein_plan/);
 const plan = async (): Promise<string> => (await tools.get("nein_plan")!.execute(...(["id", { summary: "- hacer X" }, undefined, undefined, ctx()] as never[]))).content[0]!.text;
 answers = ["No, seguir planificando", "sin X"];
 assert.match(await plan(), /did not approve[^]*sin X/);
-assert.equal(status, "⏸ plan");
+assert.equal(status, "// PLAN");
 // Solo se aprueba lo que se ha enseñado: lo que no cabe en la pregunta no cuenta como autorizado.
 const hidden = await tools.get("nein_plan")!.execute(...(["id", { summary: `${"- paso\n".repeat(20)}- borrar producción` }, undefined, undefined, ctx()] as never[]));
 assert.match(hidden.content[0]!.text, /too long/);
-assert.equal(status, "⏸ plan");
+assert.equal(status, "// PLAN");
 answers = ["Sí, en automático — construye sin parar; un modelo revisa lo arriesgado"];
 assert.match(await plan(), /approved[^]*hacer X/);
-assert.equal(status, "⏵⏵ automático");
+assert.equal(status, "// AUTOMÁTICO");
 await hooks.get("before_agent_start")!(prompt as never, ctx() as never);
 assert.equal(prompt.systemPromptOptions.sections.plan_mode, undefined);
 assert.match(await plan(), /not in plan mode/);
@@ -371,12 +371,12 @@ assert.match(await plan(), /not in plan mode/);
 // `/permisos` elige por nombre o en una lista; saltárselos solo si la sesión se abrió así.
 reset();
 await permisos("manual");
-assert.equal(status, "⏸ manual");
+assert.equal(status, "// MANUAL");
 await permisos("siguiente");
-assert.equal(status, "⏵⏵ aceptar ediciones");
+assert.equal(status, "// ACEPTAR EDICIONES");
 await permisos("bypassPermissions");
 await permisos("loquesea");
-assert.equal(status, "⏵⏵ aceptar ediciones");
+assert.equal(status, "// ACEPTAR EDICIONES");
 assert.equal(notices.length, 2);
 answers = ["manual — pregunta antes de editar y de ejecutar"];
 await permisos("");
@@ -386,12 +386,12 @@ assert.equal((await bash("bun test"))?.block, true, "elegir en la lista olvida l
 answers = ["Sí, siempre — este comando exacto, durante la sesión"];
 assert.equal(await bash("bun test"), undefined);
 await start();
-assert.equal(status, "⏵⏵ automático");
+assert.equal(status, "// AUTOMÁTICO");
 await permisos("manual");
 assert.equal((await bash("bun test"))?.block, true);
 
 // Al abrir manda la opción; una que no se entiende no abre más de la cuenta.
-for (const [mode, skip, expected] of [["plan", false, "⏸ plan"], ["acceptEdits", false, "⏵⏵ aceptar ediciones"], ["raro", false, "⏸ manual"], [undefined, true, "⏵⏵ sin permisos"], ["plan", true, "⏸ plan"], ["bypassPermissions", false, "⏵⏵ sin permisos"]] as const) {
+for (const [mode, skip, expected] of [["plan", false, "// PLAN"], ["acceptEdits", false, "// ACEPTAR EDICIONES"], ["raro", false, "// MANUAL"], [undefined, true, "// SIN PERMISOS"], ["plan", true, "// PLAN"], ["bypassPermissions", false, "// SIN PERMISOS"]] as const) {
   flags.set("permission-mode", mode);
   flags.set("dangerously-skip-permissions", skip);
   await start();

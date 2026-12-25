@@ -12,6 +12,7 @@ import { C, heading } from "./paint.ts";
 import { statusLines } from "./rail.ts";
 import { band, cursor, field, fitKeys, rule } from "./screen.ts";
 import type { Key, Layer, Session } from "./session.ts";
+import { stepOf } from "../../pi-package/extensions/ask-core.ts";
 import { PERMISSION_TITLES } from "../../pi-package/extensions/permission-words.ts";
 import { clean, dropLast, limitRunes, space, truncate, width as cells, wrap } from "./text.ts";
 
@@ -24,6 +25,8 @@ const LEAST_LINES = 8;
 
 export type Ask = {
   question: Question;
+  /** Su sitio entre las que hace nein_ask de una vez. */
+  step: { number: number; total: number } | undefined;
   folded: boolean;
   cursor: number;
   text: string;
@@ -54,8 +57,10 @@ function choicesOf(s: Session, q: Question): Choice[] {
 }
 
 export function openAsk(s: Session, asked: Question): void {
+  const step = stepOf(asked.title);
   const [title = "", ...rest] = asked.title.split("\n");
-  const question = PERMISSION_TITLES.has(title) && asked.method === "select" && rest.length > 0 ? { ...asked, title, message: rest.join("\n") } : asked;
+  const question = step ? { ...asked, title: step.question }
+    : PERMISSION_TITLES.has(title) && asked.method === "select" && rest.length > 0 ? { ...asked, title, message: rest.join("\n") } : asked;
   // La guarda pregunta por la herramienta en marcha y nein_ask es él mismo una: si es la única, es suya.
   let tool = "";
   const [only] = s.tools;
@@ -64,7 +69,7 @@ export function openAsk(s: Session, asked: Question): void {
     if (name === "nein_ask" || forPermission(question)) tool = only[0];
   }
   s.asks.push({
-    question, folded: false, cursor: 0, tool, since: 0,
+    question, step, folded: false, cursor: 0, tool, since: 0,
     text: question.method === "editor" ? question.prefill ?? "" : "",
     deadline: question.timeout ? s.now + question.timeout : 0,
   });
@@ -175,7 +180,8 @@ function panel(s: Session, width: number, rows: number): { lines: string[]; offs
     return { lines: [p.fg(C.yellow, truncate(label, width))], offset: 1 };
   }
   const { head, question } = headingOf(s, q.title);
-  const title = heading(p, spin(s, ask.since, 1), head) + (s.asks.length > 1 ? p.fg(C.faint, `  · ${s.w.position(1, s.asks.length)}`) : "");
+  const place = ask.step ? s.w.step(ask.step.number, ask.step.total) : s.asks.length > 1 ? s.w.position(1, s.asks.length) : "";
+  const title = truncate(heading(p, spin(s, ask.since, ask.step?.number ?? 1), head) + (place && p.fg(C.faint, `  · ${place}`)), width);
   let text = `${question}\n${q.message ?? ""}`.split("\n").filter((line) => line.trim()).flatMap((line) => wrap(line, width));
 
   let controls: string[], keys: string, at = ask.cursor, size = 1;

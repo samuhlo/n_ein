@@ -70,7 +70,7 @@ título ▸ n_ein · proyecto · thinking
 21│  «faint»enter envía · ? ayuda · ctrl+c salir
 título ✓ n_ein · proyecto
 → "avisa n_ein · proyecto: ein ha terminado"
-── 11 {"event":{"type":"question","question":{"id":"q2","method":"select","title":"¿Dejo también el test?","options":["sí, con el caso de 80 columnas — añade el test que lo reproduce y deja constancia de todo lo que se ha visto por el camino","no, solo el arreglo","enséñame antes el diff — sin tocar nada"]}}}
+── 11 {"event":{"type":"question","question":{"id":"q2","method":"select","title":"// 002  DECISIÓN · 2 de 4 · quedan 2\n¿Dejo también el test?","options":["sí, con el caso de 80 columnas — añade el test que lo reproduce y deja constancia de todo lo que se ha visto por el camino","no, solo el arreglo","enséñame antes el diff — sin tocar nada"]}}}
  2│  «removed»× No API key found
  3│  «yellow»? sin credenciales: inicia sesión con nein-setup o desde la TUI de Pi
  4│  «yellow»? un aviso
@@ -79,7 +79,7 @@ título ✓ n_ein · proyecto
  7│
  8│  «structure»─────────────────────────────────────────────────────────── «faint»↑ rueda o re pág
  9│
-10│  «yellow»// «structure»001  «concrete»DECISIÓN
+10│  «yellow»// «structure»002  «concrete»DECISIÓN  «faint»· 2 de 4 · quedan 2
 12│  «concrete»¿Dejo también el test?
 14│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»sí,«/focusBand» «concrete/focusBand+»con«/focusBand» «concrete/focusBand+»el«/focusBand» «concrete/focusBand+»caso«/focusBand» «concrete/focusBand+»de«/focusBand» «concrete/focusBand+»80«/focusBand» «concrete/focusBand+»columnas«/focusBand»                                            
 15│      «faint»añade el test que lo reproduce y deja constancia de todo lo que se ha

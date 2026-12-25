@@ -49,6 +49,7 @@ async function worst(script: Partial<Script>, steps: Step[], beats: number, ever
 
 const settled: Step = { wait: 3_000 };
 const start: Step[] = [settled, { text: "hazlo" }, { key: "enter" }];
+const mode = (text: string): Step => ({ event: { type: "status", key: "nein-permissions", text } });
 const tool: Step = { event: { type: "toolStart", id: "a", name: "bash", args: { command: "go test ./..." } } };
 const ahead = { ...SURVEY, tasks: SURVEY.tasks.map((task, index) => (index === 2 ? { ...task, state: "done" as const } : task)), stats: { ...SURVEY.stats, contextPercent: 91 } };
 // Cero sería que no se movió nada. La marca al abrir es la excepción medida: cinco palas a la vez, una vez por sesión.
@@ -58,6 +59,7 @@ const budgets: [string, number, number][] = [
   ["recibo que se asienta", 40, await worst({}, [...start, tool, { event: { type: "toolEnd", id: "a", name: "bash", output: "x", ran: true } }], 6)],
   ["carril que avanza", 40, await worst({}, [settled, { survey: ahead }], 8)],
   ["pregunta que se abre", 40, await worst({}, [settled, { event: { type: "question", question: { id: "q", method: "select", title: "¿Cuál?", options: ["uno", "dos"] } } }], 6)],
+  ["modo que cambia", 40, await worst({}, [settled, mode("// AUTOMÁTICO"), mode("// ACEPTAR EDICIONES")], 6)],
   ["marca al abrir", 100, await worst({ resumed: false }, [], 29)],
   ["apagado: solo los segundos", 2, await worst({ motion: "off" }, [...start, tool], 8, 960)],
 ];

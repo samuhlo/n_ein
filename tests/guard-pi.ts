@@ -76,7 +76,7 @@ async function guarded(name: string, opinion: string, ...extra: string[]): Promi
 const approved = await guarded("revisado-si", '{"allow": true, "reason": "ok"}');
 assert.ok(!existsSync(join(approved.cwd, "victima")), "lo que aprueba quien revisa se ejecuta");
 assert.ok(!approved.out.includes('"method":"select"'), "y no se pregunta");
-assert.match(approved.out, /"statusText":"⏵⏵ automático"/);
+assert.match(approved.out, /"statusText":"\/\/ AUTOMÁTICO"/);
 const refused = await guarded("revisado-no", '{"allow": false, "reason": "It deletes victima."}');
 assert.ok(existsSync(join(refused.cwd, "victima")), "lo que bloquea no se ejecuta");
 assert.match(refused.out, /Blocked by auto mode: It deletes victima/);

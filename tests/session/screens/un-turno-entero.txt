@@ -43,8 +43,8 @@ cursor [4,30]
 26│                                                                                   «structure»│  «faint»codex 5h   «muted»23% ━━«structure»━━━━━━━━ «faint»1h 5m
 27│                                                                                   «structure»│  «faint»codex sem  «yellow»76% ━━━━━━━━«structure»━━ «faint»23h59m
 28│                                                                                   «structure»│  «faint»claude 5h  «removed»92% ━━━━━━━━━«structure»━
-── 4 {"event":{"type":"status","key":"nein-permissions","text":"⏵⏵ automático"}}
-32│  «yellow»⏵⏵ automático «faint»(mayús+tab)  ·  enter envía · ? ayuda · ctrl+c salir
+── 4 {"event":{"type":"status","key":"nein-permissions","text":"// AUTOMÁTICO"}}
+32│  «yellow»// «concrete»AUTOMÁTICO «faint»(mayús+tab)  ·  enter envía · ? ayuda · ctrl+c salir
 ── 5 {"event":{"type":"route","model":"openai-codex/gpt-6.2-sol","thinking":"high","job":"riesgo"}}
 22│                                                                                   «structure»│  «faint»modelo    «muted»gpt-6.2-sol · high
 ── 6 {"text":"corta el aviso en dos líneas"}
@@ -63,7 +63,7 @@ cursor [32,30]
 12│                                                                                   «structure»│
 27│  «/tileCard» «yellow/tileCard»a«/tileCard» «»  «concrete»thinking…  «faint»0 s · esc interrumpe                                             «structure»│  «faint»codex sem  «yellow»76% ━━━━━━━━«structure»━━ «faint»23h59m
 30│  «concrete»▸ «faint»escribe para redirigir a ein · enter lo encola                                 «structure»│
-32│  «yellow»⏵⏵ automático «faint»(mayús+tab)  ·  enter encola · esc interrumpe · ? ayuda · ctrl+c salir
+32│  «yellow»// «concrete»AUTOMÁTICO «faint»(mayús+tab)  ·  enter encola · esc interrumpe · ? ayuda · ctrl+c salir
 título ▸ n_ein · proyecto · thinking
 cursor [4,30]
 → "encargo corta el aviso en dos líneas"
@@ -75,7 +75,7 @@ cursor [4,30]
 ── 11 {"event":{"type":"toolStart","id":"a","name":"read","args":{"path":"/home/samu/proyecto/go/cmd/n-ein/ui.go","offset":30,"limit":60}}}
  6│  «yellow»▸ «muted»lee       «concrete»go/cmd/n-ein/ui.go:30-89                                             «structure»│
 27│  «/tileCard» «yellow/tileCard»d«/tileCard» «»  «concrete»exploring…  «faint»0 s · esc interrumpe                                            «structure»│  «faint»codex sem  «yellow»76% ━━━━━━━━«structure»━━ «faint»23h59m
-32│  «yellow»⏵⏵ automático «faint»(mayús+tab)  ·  enter encola · esc interrumpe · tab bloques · ? ayuda · ctrl+c salir
+32│  «yellow»// «concrete»AUTOMÁTICO «faint»(mayús+tab)  ·  enter encola · esc interrumpe · tab bloques · ? ayuda · ctrl+c salir
 título ▸ n_ein · proyecto · exploring
 ── 12 {"wait":700}
 27│  «/tileCard» «yellow/tileCard»m«/tileCard» «»  «concrete»exploring…  «faint»1 s · esc interrumpe                                            «structure»│  «faint»codex sem  «yellow»76% ━━━━━━━━«structure»━━ «faint»23h59m
@@ -275,7 +275,7 @@ título ▸ n_ein · proyecto · thinking
 26│  «structure»✓ «faint»10 s · 14 herramientas · ctx 38%                                               «muted»┃  «faint»codex 5h   «muted»23% ━━«structure»━━━━━━━━ «faint»1h 5m
 27│                                                                                   «structure»│  «faint»codex sem  «yellow»76% ━━━━━━━━«structure»━━ «faint»23h59m
 30│  «yellow»▸                                                                                «structure»│
-32│  «yellow»⏵⏵ automático «faint»(mayús+tab)  ·  enter envía · tab bloques · ? ayuda · ctrl+c salir
+32│  «yellow»// «concrete»AUTOMÁTICO «faint»(mayús+tab)  ·  enter envía · tab bloques · ? ayuda · ctrl+c salir
 título n_ein · proyecto
 ── 57 {"survey":{"doc":true,"objective":"el aviso de versión nueva cabe en 80 columnas sin mover el menú","tasks":[{"state":"done","text":"T1 · reproducir en 80 columnas — test rojo"},{"state":"done","text":"T2 · test del recorte — verde"},{"state":"open","text":"T3 · partir el aviso por sus separadores sin cortar ninguna palabra — lo que entrega. Blocked by: T2."},{"state":"waiting","text":"T4 · notas de versión — espera: Samu"},{"state":"dropped","text":"T5 · otra cosa — descartada: no hace falta"},{"state":"open","text":"T6 · revisar en **Herdr** y por `ssh`"}],"changes":[{"path":"go/cmd/n-ein/ui.go","added":9,"removed":3},{"path":"go/cmd/n-ein/ui_test.go","added":14,"removed":0},{"path":"docs/una/carpeta/bastante/larga/para/que/no/quepa/notas-de-version.md","added":120,"removed":1040},{"path":"imagen.png","added":0,"removed":0}],"branch":"feat/aviso-80col","stats":{"session":"s-1","model":"nein/auto","thinking":"medium","contextPercent":41.6,"output":1234}}}
 25│                                                                                   «muted»┃  «faint»contexto   «muted»42% ━━━━«structure»━━━━━━
@@ -328,7 +328,7 @@ título n_ein · proyecto
 45│  «structure»─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── «faint»↑ rueda o re pág   «structure»│
 46│  «yellow»▸                                                                                                                                              «structure»│
 47│                                                                                                                                                 «structure»│
-48│  «yellow»⏵⏵ automático «faint»(mayús+tab)  ·  enter envía · tab bloques · ? ayuda · ctrl+c salir
+48│  «yellow»// «concrete»AUTOMÁTICO «faint»(mayús+tab)  ·  enter envía · tab bloques · ? ayuda · ctrl+c salir
 49│
 cursor [4,46]
 ── 59 {"resize":[120,34]}
@@ -364,7 +364,7 @@ cursor [4,46]
 29│  «structure»───────────────────────────────────────────────────────────── «faint»↑ rueda o re pág   «structure»│
 30│  «yellow»▸                                                                                «structure»│
 31│                                                                                   «structure»│
-32│  «yellow»⏵⏵ automático «faint»(mayús+tab)  ·  enter envía · tab bloques · ? ayuda · ctrl+c salir
+32│  «yellow»// «concrete»AUTOMÁTICO «faint»(mayús+tab)  ·  enter envía · tab bloques · ? ayuda · ctrl+c salir
 33│
 cursor [4,30]
 ── 60 {"resize":[110,30]}
@@ -396,7 +396,7 @@ cursor [4,30]
 25│  «structure»─────────────────────────────────────────────────── «faint»↑ rueda o re pág   «structure»│  «faint»codex 5h   «muted»23% ━━«structure»━━━━━━━━ «faint»1h 5m
 26│  «yellow»▸                                                                      «structure»│  «faint»codex sem  «yellow»76% ━━━━━━━━«structure»━━ «faint»23h59m
 27│                                                                         «structure»│  «faint»claude 5h  «removed»92% ━━━━━━━━━«structure»━
-28│  «yellow»⏵⏵ automático «faint»(mayús+tab)  ·  enter envía · tab bloques · ? ayuda · ctrl+c salir
+28│  «yellow»// «concrete»AUTOMÁTICO «faint»(mayús+tab)  ·  enter envía · tab bloques · ? ayuda · ctrl+c salir
 29│
 cursor [4,26]
 ── 61 {"resize":[109,30]}
@@ -425,7 +425,7 @@ cursor [4,26]
 23│  «structure»──────────────────────────────────────────────────────────────────────────────────────── «faint»↑ rueda o re pág
 24│  «yellow»▸
 25│
-26│  «yellow»⏵⏵ automático «faint»(mayús+tab)  ·  enter envía · tab bloques · ? ayuda · ctrl+c salir
+26│  «yellow»// «concrete»AUTOMÁTICO «faint»(mayús+tab)  ·  enter envía · tab bloques · ? ayuda · ctrl+c salir
 27│  «muted»2/5 «yellow»▸ «muted»T3 partir el aviso por sus separadores sin cortar ninguna palabra  «faint»·  4 cambios
 28│  «faint»codex 5h «muted»23% «faint»1h 5m  ·  sem «yellow»76% «faint»23h 59m  ·  claude 5h «removed»92%
 cursor [4,24]
@@ -450,7 +450,7 @@ cursor [4,24]
 17│  «structure»─────────────────────────────────────────────────────────── «faint»↑ rueda o re pág
 18│  «yellow»▸
 19│
-20│  «yellow»⏵⏵ automático «faint»(mayús+tab)  ·  enter envía · tab bloques · ? ayuda
+20│  «yellow»// «concrete»AUTOMÁTICO «faint»(mayús+tab)  ·  enter envía · tab bloques · ? ayuda
 21│  «muted»2/5 «yellow»▸ «muted»T3 partir el aviso por sus separadores sin cortar ninguna palabra
 22│  «faint»codex 5h «muted»23% «faint»1h 5m  ·  sem «yellow»76% «faint»23h 59m  ·  claude 5h «removed»92%
 23│
@@ -471,7 +471,7 @@ cursor [4,18]
 12│
 13│  «structure»─────────────────────────────────────── «faint»↑ rueda o re pág
 14│  «yellow»▸
-16│  «yellow»⏵⏵ automático «faint»(mayús+tab)  ·  enter envía · tab bloques
+16│  «yellow»// «concrete»AUTOMÁTICO «faint»(mayús+tab)  ·  enter envía · tab bloques
 17│  «muted»2/5 «yellow»▸ «muted»T3 partir el aviso por sus separadores sin cortar…
 18│  «faint»codex 5h «muted»23% «faint»1h 5m  ·  sem «yellow»76% «faint»23h 59m  ·  claude 5h «removed»92%
 cursor [4,14]
@@ -482,7 +482,7 @@ cursor [4,14]
  3│  «structure»─────────────────── «faint»↑ rueda o re pág
  4│  «yellow»▸
  5│
- 6│  «yellow»⏵⏵ automático «faint»(mayús+tab)
+ 6│  «yellow»// «concrete»AUTOMÁTICO «faint»(mayús+tab)
  7│  «muted»2/5 «yellow»▸ «muted»T3 partir el aviso por sus se…
  8│  «faint»codex 5h «muted»23% «faint»1h 5m
 cursor [4,4]
@@ -529,7 +529,7 @@ cursor null
 29│  «structure»───────────────────────────────────────────────────────────── «faint»↑ rueda o re pág   «structure»│
 30│  «yellow»▸                                                                                «structure»│
 31│                                                                                   «structure»│
-32│  «yellow»⏵⏵ automático «faint»(mayús+tab)  ·  enter envía · tab bloques · ? ayuda · ctrl+c salir
+32│  «yellow»// «concrete»AUTOMÁTICO «faint»(mayús+tab)  ·  enter envía · tab bloques · ? ayuda · ctrl+c salir
 33│
 cursor [4,30]
 ── 67 {"key":"ctrl+o"}
@@ -589,7 +589,7 @@ cursor [4,30]
 45│  «structure»─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── «faint»↑ rueda o re pág   «structure»│
 46│  «yellow»▸                                                                                                                                              «structure»│
 47│                                                                                                                                                 «structure»│
-48│  «yellow»⏵⏵ automático «faint»(mayús+tab)  ·  enter envía · tab bloques · ? ayuda · ctrl+c salir
+48│  «yellow»// «concrete»AUTOMÁTICO «faint»(mayús+tab)  ·  enter envía · tab bloques · ? ayuda · ctrl+c salir
 49│
 cursor [4,46]
 ── 69 {"resize":[120,34]}
@@ -625,7 +625,7 @@ cursor [4,46]
 29│  «structure»───────────────────────────────────────────────────────────── «faint»↑ rueda o re pág   «structure»│
 30│  «yellow»▸                                                                                «structure»│
 31│                                                                                   «structure»│
-32│  «yellow»⏵⏵ automático «faint»(mayús+tab)  ·  enter envía · tab bloques · ? ayuda · ctrl+c salir
+32│  «yellow»// «concrete»AUTOMÁTICO «faint»(mayús+tab)  ·  enter envía · tab bloques · ? ayuda · ctrl+c salir
 33│
 cursor [4,30]
 ── 70 {"resize":[110,30]}
@@ -657,7 +657,7 @@ cursor [4,30]
 25│  «structure»─────────────────────────────────────────────────── «faint»↑ rueda o re pág   «structure»│  «faint»codex 5h   «muted»23% ━━«structure»━━━━━━━━ «faint»1h 5m
 26│  «yellow»▸                                                                      «structure»│  «faint»codex sem  «yellow»76% ━━━━━━━━«structure»━━ «faint»23h59m
 27│                                                                         «structure»│  «faint»claude 5h  «removed»92% ━━━━━━━━━«structure»━
-28│  «yellow»⏵⏵ automático «faint»(mayús+tab)  ·  enter envía · tab bloques · ? ayuda · ctrl+c salir
+28│  «yellow»// «concrete»AUTOMÁTICO «faint»(mayús+tab)  ·  enter envía · tab bloques · ? ayuda · ctrl+c salir
 29│
 cursor [4,26]
 ── 71 {"resize":[109,30]}
@@ -686,7 +686,7 @@ cursor [4,26]
 23│  «structure»──────────────────────────────────────────────────────────────────────────────────────── «faint»↑ rueda o re pág
 24│  «yellow»▸
 25│
-26│  «yellow»⏵⏵ automático «faint»(mayús+tab)  ·  enter envía · tab bloques · ? ayuda · ctrl+c salir
+26│  «yellow»// «concrete»AUTOMÁTICO «faint»(mayús+tab)  ·  enter envía · tab bloques · ? ayuda · ctrl+c salir
 27│  «muted»2/5 «yellow»▸ «muted»T3 partir el aviso por sus separadores sin cortar ninguna palabra  «faint»·  4 cambios
 28│  «faint»codex 5h «muted»23% «faint»1h 5m  ·  sem «yellow»76% «faint»23h 59m  ·  claude 5h «removed»92%
 cursor [4,24]
@@ -710,7 +710,7 @@ cursor [4,24]
 17│  «structure»─────────────────────────────────────────────────────────── «faint»↑ rueda o re pág
 18│  «yellow»▸
 19│
-20│  «yellow»⏵⏵ automático «faint»(mayús+tab)  ·  enter envía · tab bloques · ? ayuda
+20│  «yellow»// «concrete»AUTOMÁTICO «faint»(mayús+tab)  ·  enter envía · tab bloques · ? ayuda
 21│  «muted»2/5 «yellow»▸ «muted»T3 partir el aviso por sus separadores sin cortar ninguna palabra
 22│  «faint»codex 5h «muted»23% «faint»1h 5m  ·  sem «yellow»76% «faint»23h 59m  ·  claude 5h «removed»92%
 23│
@@ -731,7 +731,7 @@ cursor [4,18]
 12│
 13│  «structure»─────────────────────────────────────── «faint»↑ rueda o re pág
 14│  «yellow»▸
-16│  «yellow»⏵⏵ automático «faint»(mayús+tab)  ·  enter envía · tab bloques
+16│  «yellow»// «concrete»AUTOMÁTICO «faint»(mayús+tab)  ·  enter envía · tab bloques
 17│  «muted»2/5 «yellow»▸ «muted»T3 partir el aviso por sus separadores sin cortar…
 18│  «faint»codex 5h «muted»23% «faint»1h 5m  ·  sem «yellow»76% «faint»23h 59m  ·  claude 5h «removed»92%
 cursor [4,14]
@@ -742,7 +742,7 @@ cursor [4,14]
  3│  «structure»─────────────────── «faint»↑ rueda o re pág
  4│  «yellow»▸
  5│
- 6│  «yellow»⏵⏵ automático «faint»(mayús+tab)
+ 6│  «yellow»// «concrete»AUTOMÁTICO «faint»(mayús+tab)
  7│  «muted»2/5 «yellow»▸ «muted»T3 partir el aviso por sus se…
  8│  «faint»codex 5h «muted»23% «faint»1h 5m
 cursor [4,4]
@@ -789,7 +789,7 @@ cursor null
 29│  «structure»───────────────────────────────────────────────────────────── «faint»↑ rueda o re pág   «structure»│
 30│  «yellow»▸                                                                                «structure»│
 31│                                                                                   «structure»│
-32│  «yellow»⏵⏵ automático «faint»(mayús+tab)  ·  enter envía · tab bloques · ? ayuda · ctrl+c salir
+32│  «yellow»// «concrete»AUTOMÁTICO «faint»(mayús+tab)  ·  enter envía · tab bloques · ? ayuda · ctrl+c salir
 33│
 cursor [4,30]
 ── 77 {"key":"home"}
@@ -913,7 +913,7 @@ cursor [4,30]
 26│  «structure»┌─ «faint»diff                                                                          «structure»│  «faint»codex 5h   «muted»23% ━━«structure»━━━━━━━━ «faint»1h 5m
 29│  «structure»───────────────────────────────────────────────────────────────────────── «faint»↓ 15   «structure»│
 30│  «structure»▸                                                                                │
-32│  «yellow»⏵⏵ automático «faint»(mayús+tab)  ·  j/k mueve · y copia · c código · tab vuelve · enter despliega · ← pliega
+32│  «yellow»// «concrete»AUTOMÁTICO «faint»(mayús+tab)  ·  j/k mueve · y copia · c código · tab vuelve · enter despliega · ← pliega
 cursor null
 ── 84 {"key":"k"}
  2│«yellow/focusBand»▸«/focusBand» «added/focusBand»✓«/focusBand» «muted/focusBand»proceso«/focusBand»   «muted/focusBand»bun«/focusBand» «muted/focusBand»test«/focusBand»  «faint/focusBand»·«/focusBand» «faint/focusBand»listo«/focusBand»                                                 «»   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
@@ -1169,7 +1169,7 @@ cursor null
 26│  «structure»✓ «faint»10 s · 14 herramientas · ctx 38%                                               «muted»┃  «faint»codex 5h   «muted»23% ━━«structure»━━━━━━━━ «faint»1h 5m
 29│  «structure»───────────────────────────────────────────────────────────── «faint»↑ rueda o re pág   «structure»│
 30│  «structure»▸                                                                                │
-32│  «yellow»⏵⏵ automático «faint»(mayús+tab)  ·  j/k mueve · y copia · c código · tab vuelve · enter despliega · ← pliega
+32│  «yellow»// «concrete»AUTOMÁTICO «faint»(mayús+tab)  ·  j/k mueve · y copia · c código · tab vuelve · enter despliega · ← pliega
 ── 98 {"key":"tab"}
  0│  «concrete»n«yellow»_«concrete»ein   «muted»cambios                                                                                «faint»proyecto · feat/aviso
  2│  «concrete+»go/cmd/n-ein/ui.go   «added»+9 «removed»−3   «faint»1 de 4                                              «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
@@ -1240,7 +1240,7 @@ cursor null
 28│  «structure»───────────────────────────────────────────────────────────── «faint»↑ rueda o re pág   «structure»│  «faint»claude 5h  «removed»92% ━━━━━━━━━«structure»━
 29│  «yellow»▸ «concrete»go/cmd/n-ein/ui_test.go:40 `}`                                                 «structure»│
 30│                                                                                   «structure»│
-32│  «yellow»⏵⏵ automático «faint»(mayús+tab)  ·  enter envía · tab bloques · ? ayuda · ctrl+c salir
+32│  «yellow»// «concrete»AUTOMÁTICO «faint»(mayús+tab)  ·  enter envía · tab bloques · ? ayuda · ctrl+c salir
 cursor [4,30]
 ── 103 {"key":"ctrl+up"}
  2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»corta«/tileCard» «concrete/tileCard»el«/tileCard» «concrete/tileCard»aviso«/tileCard» «concrete/tileCard»en«/tileCard» «concrete/tileCard»dos«/tileCard» «concrete/tileCard»líneas«/tileCard»                                                «»   «muted»┃  «yellow»// «structure»001  «concrete»ENCARGO

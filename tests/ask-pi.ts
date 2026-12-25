@@ -16,6 +16,7 @@ const QUESTIONS = {
       options: [{ label: "Postgres", description: "relacional, ya en producción" }, { label: "SQLite" }],
       recommended: 0,
     },
+    { question: "¿Dónde desplegamos?", options: [{ label: "Vercel" }, { label: "Fly" }] },
   ],
 };
 const args = (mode: string[]) => [
@@ -71,18 +72,24 @@ try {
   // Elegir una opción: la lista lleva la recomendada marcada y «Otra respuesta» al final.
   send({ type: "prompt", message: "elige" });
   const select = await dialog("select");
-  assert.match(select.title ?? "", /¿Qué base de datos usamos\?/);
+  assert.equal(select.title, "// 001  DECISIÓN · 1 de 2 · queda 1\n¿Qué base de datos usamos?");
   assert.deepEqual(select.options, ["Postgres (recomendada) — relacional, ya en producción", "SQLite", "Otra respuesta"]);
   send({ type: "extension_ui_response", id: select.id, value: "SQLite" });
+  const last = await dialog("select");
+  assert.equal(last.title, "// 002  DECISIÓN · 2 de 2 · última\n¿Dónde desplegamos?");
+  send({ type: "extension_ui_response", id: last.id, value: "Fly" });
   const chosen = await answered();
   assert.equal(chosen.isError, false);
-  assert.match(text(chosen), /→ SQLite/);
+  assert.match(text(chosen), /→ SQLite\n.*→ Fly/);
   await until((event) => event.type === "agent_end");
 
   // «Otra respuesta» pide el texto y lo devuelve citado.
   send({ type: "prompt", message: "otra" });
   send({ type: "extension_ui_response", id: (await dialog("select")).id, value: "Otra respuesta" });
-  send({ type: "extension_ui_response", id: (await dialog("input")).id, value: "MySQL gestionado" });
+  const own = await dialog("input");
+  assert.match(own.title ?? "", /1 de 2/);
+  send({ type: "extension_ui_response", id: own.id, value: "MySQL gestionado" });
+  send({ type: "extension_ui_response", id: (await dialog("select")).id, value: "Vercel" });
   assert.match(text(await answered()), /other answer: "MySQL gestionado"/);
   await until((event) => event.type === "agent_end");
 
