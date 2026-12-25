@@ -190,7 +190,7 @@ n_ein/
 
 ## // 09_ ESTADO
 
-Preview. La versión de este checkout es [0.14.0-alpha.3](docs/releases/0.14.0-alpha.3.md); las notas de cada versión están en [docs/releases](docs/releases/). Pendientes: promoción a estable y aceptación gráfica de Omarchy. El modelo local sigue descartado.
+Preview. La versión de esta entrega es [0.14.0-alpha.3](https://github.com/samuhlo/n_ein/releases/tag/v0.14.0-alpha.3); las notas de cada versión están en [docs/releases](docs/releases/). Pendientes: promoción a estable y aceptación gráfica de Omarchy. El modelo local sigue descartado.
 
 ---
 

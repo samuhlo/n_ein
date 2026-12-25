@@ -15,7 +15,7 @@ El experimento de equipo [se retiró el 24 de diciembre](decisiones/2026-12-24-r
 ## Estado y continuidad
 
 - Rama del proyecto: consultar Git y el documento de trabajo de la rama en `docs/work/`; la conversación actual prevalece sobre propuestas anteriores.
-- Versión del checkout: consultar `VERSION`. Preview preparada: `0.14.0-alpha.3`. [Notas de versión](releases/0.14.0-alpha.3.md). La versión personal instalada se comprueba en su `install.json`; publicar no la actualiza por sí solo.
+- Versión del checkout: consultar `VERSION`. Entrega actual: `0.14.0-alpha.3`, canal preview. [Notas de versión](releases/0.14.0-alpha.3.md). La versión personal instalada se comprueba en su `install.json`; publicar no la actualiza por sí solo.
 - Pi, Claude Code, el puente de Claude y CodeGraph se fijan en `runtime.json`, con sus lockfiles; el vigía de runtimes los sube cuando la matriz pasa. No asumir que los binarios globales coinciden.
 - Preferencias y ajustes personales viven fuera del paquete, en `~/.n_ein`. Mantener credenciales en su hogar nativo; no copiarlas desde el banco.
 - Cada encargo que no se puede retomar desde el diff tiene su documento en `docs/work/`, única guía de ese encargo; al cerrarse pasa a `docs/work/closed/`. Decisiones duraderas, glosario e instrucciones del proyecto aportan memoria selectiva.
@@ -24,7 +24,7 @@ El experimento de equipo [se retiró el 24 de diciembre](decisiones/2026-12-24-r
 
 ## Entrega actual
 
-`0.14.0-alpha.3` abre Pi, Claude y `nein tui` en menos de la mitad de tiempo y dice que está recuperando una sesión; el modo de permisos y las preguntas tienen aspecto propio, automático revisa también lo que sale de esta máquina, y el equipo de agentes sale del producto. [El historial](releases/README.md) guarda las anteriores.
+`0.14.0-alpha.3` abre Pi, Claude y `nein tui` en menos de la mitad de tiempo y dice que está recuperando una sesión; el modo de permisos y las preguntas tienen aspecto propio, automático revisa también lo que sale de esta máquina, y el equipo de agentes sale del producto. Publicación verificada (adjuntos, attestation y Pages) en su documento de `docs/work/closed/`. [El historial](releases/README.md) guarda las anteriores.
 
 ## Ruta de lectura
 
