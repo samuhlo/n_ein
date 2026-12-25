@@ -4,7 +4,8 @@
 // lee los mismos argumentos que bin/n-ein-dev le da a Pi y devuelve la sesión
 // lista. No pinta ni pregunta: quien la abre decide cómo contar lo que pasó.
 // =============================================================================
-import { resolve } from "node:path";
+import { readdirSync, statSync } from "node:fs";
+import { join, resolve } from "node:path";
 import type {
   AgentSessionRuntime,
   AgentSessionRuntimeDiagnostic,
@@ -36,6 +37,22 @@ function parse(argv: string[]): Args {
   return args;
 }
 
+/** La sesión del proyecto con ese id entero, que Pi pone al final del nombre de su fichero. */
+function sessionNamed(id: string, cwd: string, dir: string | undefined): SessionManager | undefined {
+  if (!dir) return undefined;
+  // FRICTION CUT -> `list` lee enteras todas las sesiones guardadas para encontrar una: 90 ms con 46 MB, y crece.
+  try {
+    const name = readdirSync(dir).find((one) => one.endsWith(`_${id}.jsonl`)), path = name && join(dir, name);
+    // GUARD -> Pi escribe una cabecera nueva en un fichero vacío: ese no se abre.
+    if (!path || statSync(path).size === 0) return undefined;
+    const found = pi.SessionManager.open(path, dir);
+    return found.getSessionId() === id && resolve(found.getCwd()) === resolve(cwd) ? found : undefined;
+  } catch {
+    // Lo que no se pueda abrir así lo decide `list`, como con un id a medias.
+    return undefined;
+  }
+}
+
 async function sessionFor(args: Args, cwd: string, dir: string | undefined): Promise<SessionManager> {
   const sessions = pi.SessionManager;
   if (args.noSession) return sessions.inMemory(cwd);
@@ -43,6 +60,8 @@ async function sessionFor(args: Args, cwd: string, dir: string | undefined): Pro
   if (!args.session) return sessions.create(cwd, dir);
   const wanted = args.session;
   if (wanted.includes("/") || wanted.endsWith(".jsonl")) return sessions.open(resolve(cwd, wanted), dir);
+  const named = sessionNamed(wanted, cwd, dir);
+  if (named) return named;
   const local = await sessions.list(cwd, dir);
   const found = local.find((session) => session.id === wanted) ?? local.find((session) => session.id.startsWith(wanted));
   if (!found) throw new OpenError(`no hay ninguna sesión «${wanted}» en este proyecto`);

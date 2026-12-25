@@ -24,5 +24,3 @@ export function memoryDirective(path = preferencesPath()): string {
     return `${heading}\nThe preferences file could not be read. Say so if it matters to this request.`;
   }
 }
-
-if (import.meta.main) console.log(memoryDirective());

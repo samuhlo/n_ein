@@ -11,9 +11,7 @@ import type { ExtensionAPI, ExtensionContext } from "@earendil-works/pi-coding-a
 import { Type } from "typebox";
 import { parseWork, section, taskLabel, waitingFor } from "../claude-plugin/hooks/work-core.ts";
 import { resolveWorkDoc } from "./work-doc";
-import { stopTeam } from "../agents/runtime.ts";
 import { stopSessionJobs } from "./jobs-core.ts";
-import { teamSummary } from "../agents/summary.ts";
 
 type GitState = { root: string; head: string; status: string; diffStat: string };
 
@@ -107,10 +105,6 @@ function summary(cwd: string, branch: Array<any>): string {
     git.diffStat,
     "```",
     "",
-    "## Frentes del equipo pendientes",
-    teamSummary(cwd),
-    "El destino puede continuar secuencialmente en estos árboles; conserva sus cambios y comprueba la integración antes de cerrar el documento de trabajo.",
-    "",
     "## Comprobaciones",
     recentLog(work.log) || "No constan comprobaciones en el documento.",
     "Vigencia: desconocida hasta contrastar con el diff y el código actual. Los archivos nuevos también figuran en el estado Git. Conserva lo terminado; verifica solo lo que falte o haya quedado invalidado.",
@@ -124,7 +118,6 @@ function summary(cwd: string, branch: Array<any>): string {
 async function prepare(ctx: ExtensionContext, pi: ExtensionAPI): Promise<void> {
   const request = lastText(ctx.sessionManager.getBranch(), "user");
   await stopSessionJobs(ctx.sessionManager.getSessionId() ?? "");
-  await stopTeam(ctx.cwd, pi.events);
   if (ctx.signal?.aborted || ctx.hasPendingMessages?.() || lastText(ctx.sessionManager.getBranch(), "user") !== request) throw new Error("Nueva indicación durante la parada; se conserva este runtime.");
   const home = process.env.PI_CODING_AGENT_DIR;
   const dir = home ? join(home, "handoffs") : join(ctx.cwd, ".n_ein", "handoffs");
@@ -147,16 +140,13 @@ export default function (pi: ExtensionAPI) {
   pi.registerTool({
     name: "nein_handoff",
     label: "Continuar con Claude",
-    description: "Prepare the existing Pi→Claude handoff ONLY when the user explicitly asks to switch or continue with Claude, including ordinary language. A question about Claude is not a transfer request. Finish or stop writers and update the current work document before calling. Quote the relevant words from the latest user message. After calling, finish the response without more tools; Pi will save the summary and shut down when this agent loop settles and workers have stopped, then the launcher opens Claude. This does not grant implementation permission.",
+    description: "Prepare the existing Pi→Claude handoff ONLY when the user explicitly asks to switch or continue with Claude, including ordinary language. A question about Claude is not a transfer request. Finish or stop writers and update the current work document before calling. Quote the relevant words from the latest user message. After calling, finish the response without more tools; Pi will save the summary and shut down when this agent loop settles, then the launcher opens Claude. This does not grant implementation permission.",
     parameters: Type.Object({ destination: Type.Literal("claude"), request: Type.String({ description: "Exact words of the user's request to continue with Claude" }) }),
     async execute(_id, params, _signal, _update, ctx) {
       const request = lastText(ctx.sessionManager.getBranch(), "user");
       const normalize = (text: string) => text.trim().replace(/\s+/g, " ").toLowerCase();
       if (!normalize(params.request) || !normalize(request).includes(normalize(params.request))) return { isError: true, content: [{ type: "text", text: "The quoted transfer request is not in the latest user message. Keep this runtime and inspect what the user asked." }], details: undefined };
       if (!process.env.N_EIN_HANDOFF_SIGNAL) return { isError: true, content: [{ type: "text", text: "This session has no n_ein launcher to perform the switch. Keep the work saved; explain that opening it through nein enables automatic handoff." }], details: undefined };
-      try { await stopTeam(ctx.cwd, pi.events); }
-      catch (error) { return { isError: true, content: [{type:"text",text:String(error)}], details: undefined }; }
-      if (ctx.signal?.aborted) return { isError:true, content:[{type:"text",text:"Transfer cancelled while stopping workers."}], details:undefined };
       pending = { request };
       return { content: [{ type: "text", text: "Handoff queued for the end of this response. Finish now; the launcher will open Claude after Pi exits. Preserve the current authorization and pending work." }], details: undefined };
     },

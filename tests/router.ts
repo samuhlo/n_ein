@@ -1,5 +1,4 @@
 import { strict as assert } from "node:assert";
-import { execFileSync } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
@@ -9,7 +8,6 @@ import {
   DEFAULT_ROUTING,
   ROUTE_QUERY,
   SESSION_ROUTING,
-  loadRouting,
   parseOverride,
   type JobClass,
 } from "../pi-package/router.ts";
@@ -77,6 +75,14 @@ assert.equal(
   "documentación inglesa sin cambios de código sigue siendo mecánica",
 );
 
+// «Sesión» es también una conversación con el agente: solo es riesgo cuando habla de entrar, salir o caducar.
+for (const text of [
+  "Las sesiones de nein tui salen repetidas en el launcher", "Añade un buscador a la lista de sesiones", "Al retomar una sesión se pierde el borrador", "Mejora el resumen de la sesión anterior",
+]) assert.notEqual(classify(text).clase, "riesgo", text);
+for (const text of [
+  "El inicio de sesión falla con acentos", "Al iniciar sesión sale un error", "Cierra la sesión a los 30 minutos", "La sesión caduca demasiado pronto", "Que las sesiones expiren al cambiar la clave", "Guarda la cookie de sesión como httpOnly", "Invalida las sesiones abiertas", "Revoca todas las sesiones de una persona",
+]) assert.equal(classify(text).clase, "riesgo", text);
+
 // Peticiones reales etiquetadas: nunca un encargo de riesgo o abierto a un modelo barato.
 for (const [name, minimum] of [
   ["peticiones.json", 1],
@@ -106,13 +112,7 @@ assert.deepEqual(parseOverride("[luna] cambia el título"), {
 assert.deepEqual(parseOverride("[sol high] migra la tabla").clase, "riesgo");
 assert.deepEqual(parseOverride("sin prefijo"), { rest: "sin prefijo" });
 
-// La tabla de runtime.json manda por clase.
-assert.deepEqual(loadRouting(root).riesgo, {
-  model: "openai-codex/gpt-6.2-sol",
-  thinking: "high",
-});
-assert.deepEqual(loadRouting(join(root, "no-existe")), DEFAULT_ROUTING);
-assert.deepEqual(loadRouting(root), DEFAULT_ROUTING, "la tabla de partida y la de runtime.json dicen lo mismo");
+assert.deepEqual(JSON.parse(readFileSync(join(root, "runtime.json"), "utf8")).routing, DEFAULT_ROUTING, "la tabla de partida y la de runtime.json dicen lo mismo");
 
 // Pegajoso dentro del encargo, solo sube de clase, y el escalado y /nein:modo mandan sobre las reglas.
 const user = (text: string) => [{ role: "user", content: text }] as never;
@@ -357,20 +357,9 @@ let virtual: any,
   newJob: any,
   sessionStart: any;
 const sent: string[] = [];
-const taskRoot = mkdtempSync(join(tmpdir(), "nein-router-team-"));
-execFileSync("git", ["init", "-q", taskRoot]);
-let stoppedTeams = 0;
+const taskRoot = tmpdir();
 registerRouter({
-  events: {
-    on() { return () => {}; },
-    emit(_name: string, request: any) {
-      request.pending.push(
-        Promise.resolve().then(() => {
-          stoppedTeams++;
-        }),
-      );
-    },
-  },
+  events: { on() { return () => {}; }, emit() {} },
   on(name: string, handler: unknown) {
     if (name === "session_start") sessionStart = handler;
   },
@@ -523,11 +512,6 @@ await newJob.handler("Cambia el color del botón", {
   ui: { notify: (m: string) => notes.push(m) },
 });
 assert.ok(idle);
-assert.equal(
-  stoppedTeams,
-  1,
-  "manual new job stops the previous team before returning",
-);
 assert.deepEqual(sent, ["Cambia el color del botón"]);
 await virtual.route(
   { reason: "direct", messages: [], thinkingLevel: "medium" },
@@ -746,12 +730,6 @@ assert.notEqual(
   ).isError,
   true,
 );
-assert.equal(
-  stoppedTeams,
-  2,
-  "new jobs preserve a manual model but still stop previous workers",
-);
-rmSync(taskRoot, { recursive: true, force: true });
 
 // Opus como cabeza pensante: abierto va al puente de Claude y «hazlo» pasa la obra a Sol.
 {

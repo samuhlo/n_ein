@@ -6,9 +6,6 @@
 // van de lo más caro de equivocar a lo más barato: riesgo antes que mecánico.
 // =============================================================================
 
-import { existsSync, readFileSync } from "node:fs";
-import { join } from "node:path";
-
 export const CLASSES = ["mecanico", "ordinario", "riesgo", "abierto"] as const;
 export type JobClass = (typeof CLASSES)[number];
 export type Route = { model: string; thinking: string };
@@ -47,8 +44,9 @@ const fold = (text: string) => text.toLowerCase().normalize("NFD").replace(/[̀-
 const OPEN = /\b(como lo (enfocamos|planteamos|hacemos|harias)|que te parece|que opinas|propon(me)?|deberiamos|how (should|would) we|what do you think)\b|^\s*(quiero|me gustaria)\b[^.?!]*\?/;
 // Solo texto: lo dice la propia petición o su verbo principal es documentar.
 const DOCS_ONLY = /\b(solo (es )?documentacion|no cambies (el )?codigo|only docs?|docs? only|do not change (the )?code)\b|^\s*(documenta|redacta|reescribe el readme|actualiza (el readme|la documentacion|los docs)|document|rewrite (the )?readme|update (the )?(readme|documentation|docs))\b|^\s*(deja|compacta)\b[^.]*\b(documento|documentacion|diseno y (las )?tareas)\b/;
+// «Sesión» a secas suele ser una conversación con el agente: cuenta al entrar, salir o caducar.
 // Lo que la checklist de riesgo del flujo considera difícil de ver o de deshacer.
-const RISK = /\b(migraci\w*|base de datos|\bbd\b|esquema|tablas?|sql|drizzle|neon|produccion|deploy\w*|despliegue|release|publica[rd]?|\bci\b|e2e de release|instalador|actualizador|actualizacion|sube[^.]*version|ultima version|dependencia\w*|usuarios?|cuentas?|permisos?|da(r)? de alta|alta (de|manual)\w*|rechac\w*|lo que manda el cliente|cuerpo que manda|deje de mandar\w*|guardad[ao] del|en el servidor|roles? de|autentica\w*|\bauth\b|authentication|authorization|login|sesion(es)?|contrasena|token|credencial\w*|secretos?|seguridad|origen aceptado|cors|websocket|cifra\w*|pagos?|borra\w* (los |de )?datos|guarda[^.]*base de datos|persist\w*|contrato|api publica|formato de (la )?configuracion|de la configuracion|concurren\w*|verificada|solo se pueden?|no puede ser|databases?|migrations?|schemas?|tables?|permissions?|contracts?|credentials?|secrets?|passwords?|privileges?|public api|users?|accounts?|security|deploy|production)\b/;
+const RISK = /\b(migraci\w*|base de datos|\bbd\b|esquema|tablas?|sql|drizzle|neon|produccion|deploy\w*|despliegue|release|publica[rd]?|\bci\b|e2e de release|instalador|actualizador|actualizacion|sube[^.]*version|ultima version|dependencia\w*|usuarios?|cuentas?|permisos?|da(r)? de alta|alta (de|manual)\w*|rechac\w*|lo que manda el cliente|cuerpo que manda|deje de mandar\w*|guardad[ao] del|en el servidor|roles? de|autentica\w*|\bauth\b|authentication|authorization|login|(inici\w*|cerr\w*|cierr\w*|caduc\w*|expir\w*|invalid\w*|revo[cq]\w*) (de )?((la|las|una|su|sus|todas las) )?sesion(es)?|sesion(es)? (caduc|expir)\w*|cookies?|contrasena|token|credencial\w*|secretos?|seguridad|origen aceptado|cors|websocket|cifra\w*|pagos?|borra\w* (los |de )?datos|guarda[^.]*base de datos|persist\w*|contrato|api publica|formato de (la )?configuracion|de la configuracion|concurren\w*|verificada|solo se pueden?|no puede ser|databases?|migrations?|schemas?|tables?|permissions?|contracts?|credentials?|secrets?|passwords?|privileges?|public api|users?|accounts?|security|deploy|production)\b/;
 // Cambios sin lógica ni diseño: texto, estilo, rutas de import, configuración de una línea.
 const MECHANICAL = /\b(readme|documentacion|docs?\b|textos?|errata|typo|renombra\w*|traduc\w*|comentarios?|estilo|formato|color(es)?|iconos?|titulos?|etiquetas?|label|gitignore|git ignore|importacion|import\b|alinea el test|el mismo formato|mismo boton|se vean|que se vea|mensaje nuevo)\b/;
 // Una segunda acción de implementación invalida «documenta...» como señal de solo texto.
@@ -85,17 +83,4 @@ export function parseOverride(text: string): { clase?: JobClass; rest: string } 
   const key = fold(match[1]!);
   const clase: JobClass = key === "luna" ? "mecanico" : key === "sol" ? "ordinario" : key === "sol high" ? "riesgo" : key as JobClass;
   return { clase, rest: text.slice(match[0].length) };
-}
-
-/** Tabla efectiva: la de runtime.json por clase sobre la de partida. */
-export function loadRouting(packageRoot: string): RoutingTable {
-  const path = join(packageRoot, "runtime.json");
-  const table: RoutingTable = { ...DEFAULT_ROUTING };
-  if (!existsSync(path)) return table;
-  const routing = JSON.parse(readFileSync(path, "utf8"))?.routing ?? {};
-  for (const clase of CLASSES) {
-    const entry = routing[clase];
-    if (entry && typeof entry.model === "string" && typeof entry.thinking === "string") table[clase] = { model: entry.model, thinking: entry.thinking };
-  }
-  return table;
 }

@@ -1,0 +1,61 @@
+# Acuerdos de partida (29 de septiembre al 5 de octubre)
+
+## Acordado explícitamente
+
+El 21 de octubre Samu aclaró que debe poder abrir varias sesiones de Claude o Pi en el mismo proyecto, aunque otra siga abierta o suspendida en una terminal distinta. Se retira la exclusión general por árbol del launcher. El criterio de un agente por encargo se aplica a cada conversación; el relevo sigue esperando a su propio origen y sus herramientas, y el equipo experimental conserva la propiedad de sus trabajadores.
+
+| Decisión | Consecuencia |
+|---|---|
+| Crear proyecto independiente `n_ein` | El plan anterior de refactorizar Ein in situ deja de gobernar la ejecución. |
+| Conservar Ein como legado | Preservar historia, evaluaciones y fuentes; no resetear su árbol ni migrarlo masivamente. |
+| Integrar lo mejor de Matt, Gentle Shell y Ein | Selección y adaptación; no suma de todas sus obligaciones. |
+| Priorizar coste económico sin microdelegación absurda | Contar preparación, revisión, integración y rescates; permitir ejecución directa. |
+| Empezar con baratos alojados | La primera versión útil no depende del servidor local. |
+| Qwen3.8-27B en 24 GB como objetivo posterior | Ensayar cuantización y contexto; no prometer el resultado del paper con otra precisión. |
+| Mejorar pruebas, limpieza y despliegue | Verificar comportamiento completo y artefactos instalados; aislamiento de canales. |
+
+## Añadido el 29 de septiembre de 2026
+
+Samu pidió explícitamente conservar de Ein lo que ve y usa a diario, con la complejidad interna nueva. n_ein es **el mismo Ein por fuera y más simple por dentro**, no un Ein recortado.
+
+| Decisión | Consecuencia |
+|---|---|
+| Conservar el launcher con todas sus funciones | Vistas de estado, configuración, sesiones, sistema y runtime, alimentadas por el documento de trabajo, Git y la configuración nueva en lugar de SDD/OpenSpec. Ver [diseño](../02-diseno.md#launcher-e-instalador). |
+| Conservar el instalador | install, update con canales, doctor, restore y uninstall que conserva auth, secrets y sesiones; backup antes de tocar y `--dry-run` sin mutar. |
+| Launcher e instalador en **Go**; extensiones de Pi en **TypeScript** | Go vive fuera del agente; lo que corre dentro de Pi sigue en TS. Los dos lados solo se comunican por archivos neutros. Ver [frontera](../02-diseno.md#frontera-entre-lenguajes). |
+| Conservar la identidad visual | Títulos `// NNN`, paleta de cuatro colores, un acento por pantalla y gramática de terminal de Ein ([STYLE.md](../archive/ein-workspace/runtime/docs/STYLE.md)). |
+| Conservar la voz docente y el tono humano | Fácil de entender y que enseñe algo cuando aporte; **las rutinas que Samu ya domina no se explican** (crear una PR, un commit, una rama). |
+| Conservar el estilo personal de comentarios y logs | Recuperar `comment-style` y `logging-style`: código fácil de recorrer y entender, decisiones explicadas y eventos de consola reconocibles. Aplicarlo en n_ein y en el código que produzca para los proyectos de Samu; adaptar a Go y a las convenciones del proyecto. Ver [contrato](../02-diseno.md#comentarios-de-código-y-logs). |
+| Usar GPT-6 Sol high para pensar y GPT-6 Luna high para ejecutar, mediante suscripción | Fijar la selección de modelo; no heredar el proveedor por defecto de Pi. Comprobar el acceso de la instalación aislada antes de declarar una sesión real. |
+| `intent` como capacidad central desde la primera versión | Adaptar `grill-me`/`grilling` y el canal de intención de Ein para definir encargos y decisiones abiertas. Activación explícita o propuesta aceptada; rondas con recomendaciones; hechos investigados por el agente. El acuerdo alimenta el documento de trabajo cuando haga falta, sin OpenSpec ni expediente paralelo. Ver [contrato](../02-diseno.md#intent-definir-juntos-el-encargo). |
+| Conservar el TODO, adaptado | Vista del checklist del documento de trabajo, no otra fuente de verdad. |
+| Continuidad entre agentes como requisito central | Pi↔Claude como primer relevo probado. Facilitar Codex u OpenCode mediante adaptadores pequeños: configuración cuando baste y código mínimo cuando haga falta, con pruebas de aislamiento y continuidad. No crear otro supervisor por anticipación. |
+
+La facilidad de añadir agentes es el objetivo acordado. Que cada integración pueda resolverse solo con una entrada declarativa era una hipótesis de diseño; la revisión posterior la deja pendiente de demostrar con cada runtime. Un relevo requiere que las escrituras del origen y sus hijos hayan terminado o se hayan detenido antes de habilitarlas en destino.
+
+Samu aplazó expresamente el ensayo de Qwen local hasta disponer de la máquina con 24 GB. La prioridad actual sigue en el producto con modelos alojados; no hay que descargar pesos ni preparar un servidor mientras tanto.
+
+El 1 de octubre pidió recuperar un selector de modelos por rol como el de Ein: principal y cada trabajador que exista, con esfuerzo configurable. Los valores Sol/Luna high siguen siendo los predeterminados, no una limitación del selector. La configuración personal vive fuera del paquete para sobrevivir a las actualizaciones.
+
+También pidió hotfixes para evitar una nueva alpha por cada arreglo. El mecanismo local aplica un commit limpio y verificado al canal preview mediante el mismo paquete e instalador transaccional; marca versión `+hotfix.<commit>` y usa el restore existente. Después aclaró que quiere **también una release desde una rama**. Esa vía parte del tag publicado, lleva solo el arreglo, verifica su procedencia y publica una prerelease `.hotfix.N` independiente; el trabajo ordinario no hereda las fases SDD ni requiere rama `dev`.
+
+Ese mismo día pidió arrancar con `nein` y que Pi y n_ein quedaran dentro del hogar de n_ein, como en Ein: originales separados de las modificaciones y sitio previsto para futuros runtimes como Codex. El hogar es `~/.n_ein`, no el checkout, para que las actualizaciones no dependan del código fuente. Pi se instala versionado en `runtimes/pi/<versión>`, el código en `installations/<canal>` y credenciales y sesiones siguen en `<canal>/`. El único cambio fuera del hogar es el enlace `nein` en `~/.local/bin`; el Pi global y Ein legado no se tocan.
+
+También eligió la marca **004 Panel** para launcher e instalador y pidió conservar el resto de estilos de Ein. La portada del launcher pasa a ser el menú de runtimes. [Diseño](../02-diseno.md#estilo).
+
+Después pidió que **CodeGraph sea obligatorio**, no opcional como en Ein: instalado por n_ein, iniciado y al día en cada proyecto y usado por los agentes. Se fija como Pi, con versión y SHA-256 en `runtime.json`. El lanzador crea o sincroniza el índice al abrir Pi o Claude, Pi lo consulta con la herramienta `codegraph_explore` (también el trabajador) y Claude con el MCP y el hook de prompt de su hogar aislado. Un fallo del índice avisa y no impide trabajar. [Diseño](../02-diseno.md#codegraph-obligatorio).
+
+Sobre la paridad con Claude decidió: **sin delegación en Luna y sin selector de modelo**; Claude usa el modelo de Claude Code (hoy Opus 5.5). Sí lleva el TODO, en su barra de estado, y su **esfuerzo** se fija en `/nein:models` y llega como `--effort`; sin ajuste decide Claude Code.
+
+También precisó que n_ein es **un producto que cualquiera pueda usar**, aunque sea principalmente para él: lo que se instala (persona, skills, lanzadores) habla del usuario, nunca de Samu; `tests/skills.ts` lo comprueba. Y que las skills sigan de verdad la manera de trabajar de Matt Pocock: `intent` recupera la redacción de `grilling` (entrevista implacable, árbol de decisiones, rondas sobre la frontera, cada pregunta numerada con su recomendación, hechos a cargo del agente) con las adaptaciones ya acordadas, y las skills que solo se lanzan a mano llevan `disable-model-invocation`.
+
+El 2 de octubre pidió que n_ein sea de verdad **una mezcla de Matt y Gentle Shell**: el método en skills pequeñas de Matt y el flujo de trabajo de Gentle. Decisiones de esa ronda: **commit por tarea** en una rama de trabajo cuando el encargo está autorizado, sin push, merge ni PR sin pedirlo; **`WORK.md`** como única fuente de especificación y tareas, por ser lo que menos tokens gasta (sin gestor de incidencias ni memoria Engram); **idioma elegible en el launcher** en dos ejes, conversación y artefactos, como en Ein; y el orden **método y flujo primero**, después una prueba en un proyecto real y solo entonces roles y revisión. [Diseño](../02-diseno.md#recorrido-ordinario).
+
+Ese mismo día pidió **un producto más personal y no una copia**: tres roles con nombre propio y modelo asignable (`nein-scout`, `nein-worker`, `nein-reviewer`; por defecto Luna low, Luna high y Sol medium), sin volver a los agentes por fase de Ein; skills y flujo reescritos como propios, sin referencias a Gentle ni a Matt fuera de `NOTICE.md`, con nombres de n_ein (`diagnose`, `review`, `design`, `glossary`, `agent-docs`, `spec`, `tasks`, `tell-again`, `comments`, `logs`, `to-pi`); y **todo lo que lee el agente en inglés**, con las respuestas y los artefactos en el idioma elegido.
+
+El 5 de octubre, a la vista del [banco de modelos de trabajo](../../evals/results/2026-10-05-modelos-de-trabajo.md), aprobó un **cambio de rumbo** ([detalle](../09-rumbo.md)):
+- **Se retira la delegación económica.** Delegar en un modelo más barato salió más caro y falló más; se elige **un modelo por encargo completo** según su riesgo y complejidad (Luna para lo mecánico, Sol high para datos, usuarios, permisos o contratos), de forma automática, visible y anulable.
+- **Sin subagentes en el recorrido ordinario.**
+- **La calidad del código y la facilidad de revisión pesan tanto como el coste:** ahorrar no justifica código que él daría por bueno sin serlo. Se conservan en línea las prácticas que el banco validó (TDD, alcance y documentación, `WORK.md` con commit por tarea), y el cierre dice dónde mirar y cómo comprobarlo.
+- **El modelo local queda descartado.**
+- **El agente hace también las pruebas** que sustentan cada paso.

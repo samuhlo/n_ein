@@ -4,10 +4,10 @@
 // terminal: la cabecera, la conversación o la vista abierta, la línea de
 // trabajo, la entrada y las teclas, siempre en el mismo sitio.
 // =============================================================================
-import { isBypassLabel } from "../../pi-package/extensions/permission-words.ts";
+import { labelTone, MODE_STATUS, type ModeTone } from "../../pi-package/extensions/permission-words.ts";
 import { askLayer } from "./ask.ts";
 import { anchored, body, topOf, total } from "./conversation.ts";
-import { shimmer, opening, toastLine } from "./motion.ts";
+import { shimmer, opening, toastLine, turning } from "./motion.ts";
 import { C, flapIndicator, INTRO_SECONDS, LARGE_HEIGHT, LARGE_WIDTH, panelLarge, wordmark } from "./paint.ts";
 import { branchName, RAIL_GAP, railOf, railShown, railWidth, statusLines } from "./rail.ts";
 import { searchLayer } from "./search.ts";
@@ -60,6 +60,11 @@ export const cursor = (s: Session): string => (s.p.color ? s.p.bg(C.concrete, " 
 function workLine(s: Session): string {
   const { p, w } = s;
   if (s.closing) return p.fg(C.muted, w.closing);
+  // Sin esto, una conversación que aún no ha llegado parece una sesión colgada.
+  if (s.recovering) {
+    const waited = (s.now - s.recovering) / 1_000;
+    return flapLine(s, w.recovering, waited, w.seconds(Math.floor(waited)));
+  }
   if (!s.working && !s.compacting) return "";
   let elapsed = (s.now - s.since) / 1_000;
   let word = s.doing;
@@ -73,6 +78,12 @@ function workLine(s: Session): string {
     word = w.compacting;
     if (!s.working) { elapsed = (s.now % 60_000) / 1_000; rest = ""; }
   }
+  return flapLine(s, word, elapsed, rest);
+}
+
+/** La pala, lo que se hace y su detalle. */
+function flapLine(s: Session, word: string, elapsed: number, rest: string): string {
+  const p = s.p;
   // Sin movimiento la pala se queda en la marca: se reconoce el estado y no gira nada.
   const still = p.color ? p.bg(C.tileCard, p.fg(C.yellow, "_")) : "_";
   const flap = s.motion === "off" ? still : flapIndicator(p, elapsed);
@@ -94,16 +105,20 @@ export function plainFoot(s: Session, width: number, across: number, own: string
   return { lines: [truncate(workingLine(s), width), "", rule(s, width), ...own, s.p.fg(C.faint, fitKeys(keys, across)), ""], offset: 3 };
 }
 
+// Las barras y el nombre de cada tono: lo que avanza solo se ve más que lo que se detiene.
+const MODE_COLORS: Record<ModeTone, [string, string]> = { works: [C.yellow, C.concrete], waits: [C.faint, C.muted], open: [C.removed, C.removed] };
+
 /** El modo de permisos con su tecla, siempre a la vista, y detrás las teclas del momento que quepan. */
 function modeAndKeys(s: Session, keys: string, width: number): string {
-  const { p, w } = s, label = s.status.get("nein-permissions") ?? "";
+  const { p, w } = s, label = s.status.get(MODE_STATUS) ?? "";
   if (!label || s.gone !== undefined) return p.fg(C.faint, fitKeys(keys, width));
-  const color = isBypassLabel(label) ? C.removed : label.startsWith("⏸") ? C.muted : C.yellow;
+  const [bar, name] = MODE_COLORS[labelTone(label)];
   const mode = truncate(label, width), hint = ` ${w.modeKey}`;
   const used = cells(mode) + cells(hint);
-  if (used > width) return p.fg(color, mode);
+  const shown = p.fg(bar, mode.slice(0, 2)) + turning(s, s.modeAt, mode.slice(2), name);
+  if (used > width) return shown;
   const room = width - used - 5, rest = room < LEAST_KEYS ? "" : fitKeys(keys, room);
-  return p.fg(color, mode) + p.fg(C.faint, hint + (rest && `  ·  ${rest}`));
+  return shown + p.fg(C.faint, hint + (rest && `  ·  ${rest}`));
 }
 
 function footKeys(s: Session): string {
@@ -125,7 +140,7 @@ function footLines(s: Session, width: number, height: number): Foot {
   if (layer) return layer.foot(s, width, across, height);
   const { p, w } = s;
   const lines = [truncate(workingLine(s), width)];
-  for (const queued of s.queue) {
+  for (const queued of [...s.early, ...s.queue]) {
     lines.push(p.fg(C.faint, `· ${w.queued}  `) + p.fg(C.muted, truncate(oneLine(queued), Math.max(1, width - w.queued.length - 4))));
   }
   lines.push("", rule(s, width));

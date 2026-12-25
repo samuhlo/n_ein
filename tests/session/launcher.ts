@@ -66,9 +66,14 @@ assert.match(plain.stdout, /TUI_DONE sin herramienta\./, plain.stderr);
 
 // [UI] En la interfaz de Pi, el modo va en su línea de estado y shift+tab lo cambia: su tecla para el esfuerzo pasa a alt+e
 const pi = open([launcher]);
-await until("Pi con el modo a la vista", () => pi.text().includes("⏵⏵ automático (shift+tab)"), pi.text);
-pi.type("\x1b[Z");
-await until("manual en Pi", () => pi.text().includes("⏸ manual (shift+tab)"), pi.text);
+await until("Pi con el modo a la vista", () => pi.text().includes("// AUTOMÁTICO (shift+tab)"), pi.text);
+// BLINDAJE -> Pi enseña el modo antes de atender los atajos de las extensiones: lo pulsado en ese hueco se pierde.
+let pressed = 0;
+await until("manual en Pi", () => {
+  if (pi.text().includes("// MANUAL (shift+tab)")) return true;
+  if (Date.now() - pressed > 500) { pressed = Date.now(); pi.type("\x1b[Z"); }
+  return false;
+}, pi.text);
 assert.doesNotMatch(pi.text(), /conflicts with built-in/);
 pi.type(KEY.ctrlD);
 assert.equal(await pi.exited, 0, pi.text().slice(-800));
@@ -78,7 +83,7 @@ spawnSync(launcher, ["--print", "hola"], { cwd: project, env, encoding: "utf8" }
 assert.deepEqual(JSON.parse(readFileSync(join(home, "keybindings.json"), "utf8")), { "app.thinking.cycle": "ctrl+y" }, "la tecla que eligió el usuario se respeta");
 
 const planning = open([launcher, "--permission-mode", "plan"], { N_EIN_SESSION_APP: "nein" });
-await until("abierta en plan", () => planning.text().includes("⏸ plan (mayús+tab)"), planning.text);
+await until("abierta en plan", () => planning.text().includes("// PLAN (mayús+tab)"), planning.text);
 planning.type(KEY.ctrlD);
 assert.equal(await planning.exited, 0);
 
@@ -86,6 +91,7 @@ assert.equal(await planning.exited, 0);
 writeFileSync(join(area, "claude"), `#!/bin/sh
 [ "$1" = --version ] && { echo "2.1.356 (Claude Code)"; exit 0; }
 [ -t 0 ] && [ -t 1 ] && printf 'CLAUDE con terminal\\n'
+[ -n "\${N_EIN_REVIEW_SOCKET+x}" ] && printf 'CLAUDE con lo de otra sesión\\n'
 printf '%s\\n' "$@" > "${join(area, "relevo")}"
 `, { mode: 0o755 });
 const handoff = open([launcher], { N_EIN_SESSION_APP: "nein", N_EIN_CLAUDE_BIN: join(area, "claude"), N_EIN_CLAUDE_DIR: join(area, "claude-home") });
@@ -93,6 +99,7 @@ await until("la interfaz abierta", () => handoff.text().includes("enter envía")
 handoff.type("relevo: sigamos con Claude", KEY.enter);
 assert.equal(await handoff.exited, 0, handoff.text().slice(-1500));
 assert.match(handoff.text(), /CLAUDE con terminal/);
+assert.doesNotMatch(handoff.text(), /CLAUDE con lo de otra/, "el entorno del relevo no arrastra lo que puso la interfaz");
 assert.match(readFileSync(join(area, "relevo"), "utf8"), /relevo|handoff|resumen/i);
 
 // [FLOW] En Herdr el panel se anuncia como n_ein-tui, dice cuándo trabaja y se suelta al salir
@@ -149,6 +156,18 @@ const unprepared = open([launcher], { N_EIN_SESSION_APP: "nein", N_EIN_AGENT_DIR
 await until("lo que dijo el lanzador", () => unprepared.text().includes("HOME_INVALID"), unprepared.text);
 unprepared.type("q");
 assert.equal(await unprepared.exited, 64, "el fallo del lanzador es el de la orden");
+// [FLOW] Arreglado lo que lo impedía, reabrir lo prepara de nuevo: abre Pi con el hogar de n_ein, no con el del usuario
+writeFileSync(join(area, "models-roto.json"), "{");
+const mended = open([launcher], { N_EIN_SESSION_APP: "nein", N_EIN_MODELS_FILE: join(area, "models-roto.json") });
+await until("el ajuste que no se entiende", () => mended.text().includes("MODELS_BAD"), mended.text);
+writeFileSync(join(area, "models-roto.json"), readFileSync(join(area, "models.json"), "utf8"));
+mended.type("r");
+await until("la sesión tras arreglarlo", () => mended.text().includes("// AUTOMÁTICO"), mended.text);
+mended.type("bash: env > entorno.txt", KEY.enter);
+await until("el turno tras arreglarlo", () => mended.text().includes("TUI_DONE tras la herramienta."), mended.text);
+assert.match(readFileSync(join(project, "entorno.txt"), "utf8"), new RegExp(`^PI_CODING_AGENT_DIR=${home}$`, "m"));
+mended.type(KEY.ctrlD);
+assert.equal(await mended.exited, 0, mended.text().slice(-800));
 // [FLOW] Salir mientras se crea el índice no espera a que termine, ni lo deja en marcha
 writeFileSync(join(area, "codegraph-lento"), "#!/bin/sh\nsleep 47\n", { mode: 0o755 });
 const hurried = open([launcher], { N_EIN_SESSION_APP: "nein", N_EIN_CODEGRAPH_BIN: join(area, "codegraph-lento"), N_EIN_CODEGRAPH_ALLOW_TEMP: "1" });

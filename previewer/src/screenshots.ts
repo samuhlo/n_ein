@@ -12,7 +12,6 @@ import { git, tryGit } from "./git.ts";
 
 export const MAX_SCREENSHOTS = 6;
 const SCREENSHOT_LIMIT = 2 << 20;
-const NAME = /^\d+\.(png|jpeg|webp)$/;
 
 /** Lo que propone el revisor: una ruta de su copia. */
 export type ProposedScreenshot = { file: string; caption: string; command: string };
@@ -105,15 +104,4 @@ export function keepScreenshots(copy: string, dir: string, proposed: ProposedScr
     kept.push({ name, caption: item.caption, command: item.command, source: rel });
   }
   return { kept, rejected };
-}
-
-/** La captura como `data:` para incrustarla en la web; null si ya no está. */
-export function screenshotData(dir: string, shot: Screenshot): string | null {
-  const type = NAME.exec(shot.name)?.[1];
-  if (!type) return null;
-  try {
-    return `data:image/${type};base64,${readFileSync(join(dir, shot.name)).toString("base64")}`;
-  } catch {
-    return null;
-  }
 }

@@ -118,11 +118,11 @@ await idle("aceptación");
 assert.ok(!existsSync(join(project, "victima")), "ejecutar borra la carpeta");
 
 // [UI] shift+tab cambia el modo bajo la entrada, también con ein trabajando, y manual pregunta por cada comando
-await seen("⏵⏵ automático (mayús+tab)");
+await seen("// AUTOMÁTICO (mayús+tab)");
 send("bash: sleep 32");
 await until("el comando en marcha", () => spawnSync("pgrep", ["-f", "sleep 32"]).status === 0, screen);
 terminal.press("\x1b[Z");
-await seen("⏸ manual (mayús+tab)");
+await seen("// MANUAL (mayús+tab)");
 terminal.press(KEY.esc);
 await idle("interrumpido");
 send("bash: touch permiso.txt");
@@ -132,7 +132,7 @@ terminal.press(KEY.enter);
 await idle("permitido una vez");
 assert.ok(existsSync(join(project, "permiso.txt")));
 terminal.press("\x1b[Z", "\x1b[Z", "\x1b[Z");
-await seen("⏵⏵ automático (mayús+tab)");
+await seen("// AUTOMÁTICO (mayús+tab)");
 execFileSync("rm", [join(project, "permiso.txt")]);
 
 // [DATA] El carril sigue al worktree donde el agente trabaja: su nombre, su rama, su encargo y sus cambios

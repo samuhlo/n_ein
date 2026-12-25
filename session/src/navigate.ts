@@ -113,8 +113,11 @@ export function openSessions(s: Session): void {
 
 function switchTo(s: Session, path: string): void {
   s.run(async () => {
+    let switched = false;
+    s.recovering = s.now;
+    try { switched = await s.engine.switchSession(path); } finally { if (!switched) s.recovered(); }
     // La conversación pasa a ser la de la otra sesión: se pinta desde su historia.
-    if (await s.engine.switchSession(path)) s.reload();
+    if (switched) s.reload();
     else s.say("warning", s.w.switchRefused);
   });
 }

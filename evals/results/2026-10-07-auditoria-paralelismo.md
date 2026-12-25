@@ -6,7 +6,7 @@ Investigación del 7 de octubre de 2026, motivada por la pregunta de Samu sobre 
 
 El [piloto anterior](2026-10-06-paralelismo.md) mide un reparto concreto en n_ein. No compara n_ein con Gentle actual, no demuestra que el paralelismo sea generalmente ineficiente y no evalúa bien el ahorro de contexto durante sesiones prolongadas. Mantener provisionalmente la preview anterior sigue siendo coherente con esa evidencia; descartar la capacidad o fijar los umbrales propuestos como requisitos del usuario no lo sería.
 
-Hay dos beneficios que medir por separado: solapar trabajo independiente y evitar que el principal arrastre toda la investigación de cada unidad durante los turnos siguientes. El segundo puede justificar un solo ayudante. Nuestro mecanismo y sus instrucciones actuales se centran en escritores para implementaciones, con base confirmada y WORK.md; no ofrecen todavía un encargo ligero de investigación sin escritura. Fuente: [descripción de la herramienta](../../pi-package/extensions/team.ts), [flujo](../../pi-package/flow.md), [instrucciones del trabajador](../../pi-package/agents/worker.md).
+Hay dos beneficios que medir por separado: solapar trabajo independiente y evitar que el principal arrastre toda la investigación de cada unidad durante los turnos siguientes. El segundo puede justificar un solo ayudante. Nuestro mecanismo y sus instrucciones actuales se centran en escritores para implementaciones, con base confirmada y WORK.md; no ofrecen todavía un encargo ligero de investigación sin escritura. Fuente: `pi-package/extensions/team.ts` (en Git hasta `v0.14.0-alpha.2`), [flujo](../../pi-package/flow.md), `pi-package/agents/worker.md` (en Git hasta `v0.14.0-alpha.2`).
 
 ## Qué dice realmente la evidencia de Gentle
 

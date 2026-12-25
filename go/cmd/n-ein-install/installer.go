@@ -160,7 +160,7 @@ func collect(source, self string) ([]sourceFile, error) {
 			return nil, err
 		}
 	}
-	for _, rel := range []string{"pi-package/workspace", "pi-package/extensions", "pi-package/themes", "pi-package/agents", "pi-package/claude-plugin", "session/src", "launcher/src", "previewer/src", "previewer/agent"} {
+	for _, rel := range []string{"pi-package/workspace", "pi-package/extensions", "pi-package/themes", "pi-package/claude-plugin", "session/src", "launcher/src", "previewer/src", "previewer/agent"} {
 		if err := walkFiles(filepath.Join(source, rel), source, add); err != nil {
 			return nil, err
 		}

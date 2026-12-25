@@ -35,7 +35,6 @@
   ["codegraph_explore",{"query":"todo"},"exploring"],
   ["mcp__codegraph__codegraph_explore",{"query":"todo"},"exploring"],
   ["Agent",{"prompt":"busca"},"orchestrating"],
-  ["nein_team",{"action":"start"},"orchestrating"],
   ["TodoWrite",{"todos":[]},"planning"],
   ["nein_set_task",{"class":"ordinario"},"planning"],
   ["WebSearch",{"query":"pi tui"},"researching"],

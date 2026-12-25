@@ -15,7 +15,6 @@ import type {
 } from "@earendil-works/pi-coding-agent";
 import { Type } from "typebox";
 import { loadModels } from "../models.ts";
-import { stopTeam } from "../agents/runtime.ts";
 import {
   CLASSES,
   classify,
@@ -302,7 +301,7 @@ export default function (pi: ExtensionAPI, fixedTable?: RoutingTable) {
     name: "nein_set_task",
     label: "Elegir modelo del encargo",
     description:
-      "Adjust the model class when the understood task needs it. The first request and clear 'another task' prefixes are already routed: do not call just to announce or repeat that choice. A new_job transition also stops previous workers while retaining a manual model. With nein/auto, use this for another explicit job not already recognized, after an agreed design is authorized for implementation, when exploration changes the assessed risk, or when the user explicitly requests a different model. Quote their latest request. Mechanical means text/style without new logic; ordinary means bounded behaviour; risk means stored data, permissions, existing contracts or deployment; open means unresolved design. Reassessing ongoing work only raises capability. This never grants implementation permission or discards pending work.",
+      "Adjust the model class when the understood task needs it. The first request and clear 'another task' prefixes are already routed: do not call just to announce or repeat that choice. A new_job transition retains a manual model. With nein/auto, use this for another explicit job not already recognized, after an agreed design is authorized for implementation, when exploration changes the assessed risk, or when the user explicitly requests a different model. Quote their latest request and choose the class from the understood scope. Mechanical means text/style without new logic; ordinary means bounded behaviour; risk means stored data, permissions, existing contracts or deployment; open means unresolved design. Reassessing ongoing work only raises capability. This never grants implementation permission or discards pending work.",
     parameters: Type.Object({
       clase: Type.Union(CLASSES.map((value) => Type.Literal(value))),
       transition: Type.Union(
@@ -368,14 +367,13 @@ export default function (pi: ExtensionAPI, fixedTable?: RoutingTable) {
           ],
           details: undefined,
         };
-      if (params.transition === "new_job") await stopTeam(ctx.cwd, pi.events);
       if (!automatic) {
         pending.newJob = true;
         return {
           content: [
             {
               type: "text",
-              text: "New job recorded; previous workers stopped with their work preserved. Keep the manually selected model.",
+              text: "New job recorded; the previous work is preserved. Keep the manually selected model.",
             },
           ],
           details: undefined,
@@ -424,7 +422,7 @@ export default function (pi: ExtensionAPI, fixedTable?: RoutingTable) {
     name: "nein_escalate",
     label: "Escalar el encargo",
     description:
-      "Pass the rest of this job to the high-risk model. Call before writing further when exploration reveals migrations, changes to existing stored data, users, permissions, authentication, existing contracts, concurrency or delivery. Also use it when two corrective attempts brought no new evidence and model capability is the limit; expected red TDD tests do not count. Saving new records or adding an optional field alone is not high risk. Harmless if already on that model.",
+      "Pass the rest of this job to the high-risk model. Call before writing further when exploration reveals migrations or schema changes, changes to or deletion of data that already exists, users, permissions, authentication, contracts others consume, concurrency or delivery. Also use it when two corrective attempts at the same problem brought no new evidence and model capability is the limit; expected red TDD tests do not count. Saving the records a feature is meant to save, or adding an optional field, is not high risk by itself. Harmless if already on that model.",
     parameters: Type.Object({
       reason: Type.String({
         description: "What makes this change high risk, in a few words",
@@ -501,7 +499,6 @@ export default function (pi: ExtensionAPI, fixedTable?: RoutingTable) {
     description:
       "Comienza otro encargo y elige de nuevo su modelo: /nein:nuevo [petición]",
     handler: async (args, ctx) => {
-      await stopTeam(ctx.cwd, pi.events);
       await ctx.waitForIdle();
       delete pending.escalate;
       delete pending.force;

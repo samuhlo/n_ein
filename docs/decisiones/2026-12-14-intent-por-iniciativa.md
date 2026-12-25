@@ -1,0 +1,10 @@
+# Intent salta solo y pregunta con opciones (14 de diciembre)
+
+Samu, tras usar la 0.11.0-alpha.1: «todo lo de intent (que deberia saltar mas a la hora de montar cosas y antes de hacer algo, para aclarar cosas que no tenga tan seguras o si ve que tengo dudas yo), deberia hacerlas en formato de seleccion, no que tenga que ponerlas yo a mano».
+
+- **Arranca por iniciativa del agente.** Antes de construir, si queda abierta una decisión que cambia el resultado o Samu deja ver dudas sobre lo que quiere, el agente entra en `intent` sin ofrecerlo y esperar. Sustituye a lo acordado el 6 de octubre («se activa cuando Samu lo pide o acepta la propuesta»).
+- **A la medida de la duda.** Una decisión abierta es una pregunta; varias, una ronda. Una petición clara y pequeña va directa, y los hechos y las elecciones técnicas reversibles siguen siendo del agente.
+- **Siempre como selección.** Opciones concretas con la recomendada primero, por `nein_ask` en Pi (panel propio en `nein tui`) y `AskUserQuestion` en Claude. Una pregunta abierta se convierte en respuestas candidatas; siempre se puede escribir otra. El formato de texto queda para cuando no hay interfaz interactiva.
+- **Dentro de un encargo ya autorizado** pregunta solo lo que bloquea la primera escritura y sigue con las respuestas, sin pedir otro permiso.
+- Comprobado con el modelo real en `nein tui`, no con un banco: si pregunta de más o de menos en encargos reales, se ajusta el texto de `flow.md` y de la skill.
+- **Ajuste del mismo día: cualquier decisión pendiente va por el selector.** En la primera sesión real con la 0.11.0-alpha.3 (un modelo de Claude por el puente), el agente investigó, dio su plan y cerró con «Lo que necesito que decidas» como cinco puntos en texto («sigue sin sacar las preguntas de intent»). El texto solo pedía el selector antes de construir. Ahora es una regla general de `flow.md`: lo que el usuario tenga que elegir o contestar para seguir, también al final de una investigación o de una propuesta, se pregunta en ese mismo turno por el selector, y la descripción de `nein_ask` lo repite.

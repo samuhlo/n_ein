@@ -110,6 +110,17 @@ bun -e '
   const denied = JSON.stringify(JSON.parse(args[args.indexOf("--settings") + 1]).deniedMcpServers);
   if (denied !== JSON.stringify([{ serverName: "claude.ai Gmail" }])) throw new Error("El proyecto no encendió Neon: " + denied);
 ' "$N_EIN_TEST_ARGS"
+# [FLOW] Con el índice ya hecho, Claude no espera a CodeGraph: se pone al día mientras arranca.
+mkdir -p "$project/.codegraph"
+: > "$project/.codegraph/codegraph.db"
+printf '#!/bin/sh\nif [ "$1" = sync ]; then sleep 2; fi\nprintf "%%s\\n" "$*" >> "%s"\n' "$test_dir/codegraph-log" > "$test_dir/codegraph-lento"
+chmod +x "$test_dir/codegraph-lento"
+printf '%s\n' "$test_dir/codegraph-lento" > "$project/.codegraph/n-ein-binary"
+(cd "$project" && N_EIN_CODEGRAPH_ALLOW_TEMP=1 N_EIN_CODEGRAPH_BIN="$test_dir/codegraph-lento" "$repo_dir/bin/n-ein-claude-dev")
+test ! -e "$test_dir/codegraph-log"
+for _ in $(seq 1 60); do if [[ -s "$test_dir/codegraph-log" ]]; then break; fi; sleep 0.1; done
+test "$(< "$test_dir/codegraph-log")" == "sync --quiet $(cd "$project" && pwd -P)"
+rm -r "$project/.codegraph"
 # Un Claude anterior a los hooks de función se abre sin plugin: aspecto nativo, mismo trabajo.
 N_EIN_TEST_CLAUDE_VERSION=2.1.200 "$repo_dir/bin/n-ein-claude-dev"
 if rg -q -- '--plugin-dir' "$N_EIN_TEST_ARGS"; then

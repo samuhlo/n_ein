@@ -3,6 +3,7 @@
 // Español e inglés según lang.json, como el revisor. Las fases del turno van en
 // inglés en los dos idiomas: son el modo de actividad, el mismo de Pi y Claude.
 // =============================================================================
+import { stepText } from "../../pi-package/extensions/ask-core.ts";
 
 /** Abrevia una cuenta de tokens con una cifra decimal mientras ayuda: 850, 1.2k, 12k, 1.3M. */
 export function shortCount(count: number): string {
@@ -37,6 +38,7 @@ const spanish = {
   keysEditor: "ctrl+s guarda · enter salto de línea · esc cancelar",
   expired: "sin respuesta a tiempo",
   position: (index: number, total: number) => `${index} de ${total}`,
+  step: stepText,
   keysFocus: "j/k mueve · y copia · c código · tab vuelve · enter despliega · ← pliega", tabHint: "tab bloques",
   keysQueue: "enter encola", keysSlash: "↑↓ elegir · tab completa · enter ejecuta · esc cierra",
   keysFile: "↑↓ elegir · tab o enter completa · esc cierra",
@@ -108,7 +110,7 @@ const spanish = {
   logIn: "sin credenciales: inicia sesión con nein-setup o desde la TUI de Pi",
   keysReopen: "r reabre la sesión · otra tecla sale",
   tooSmall: "terminal demasiado pequeña",
-  retrying: "reintentando", compacting: "compactando el contexto",
+  retrying: "reintentando", compacting: "compactando el contexto", recovering: "recuperando la sesión",
   retry: (attempt: number, limit: number, wait: string, reason: string) => `reintento ${attempt} de ${limit} en ${wait}: ${reason}`,
   exhausted: (reason: string) => "reintentos agotados: " + reason,
   compactFailed: (reason: string) => "no se pudo compactar: " + reason,
@@ -128,7 +130,7 @@ const spanish = {
     "read": "lee", "bash": "ejecuta", "edit": "edita", "write": "escribe", "grep": "busca",
     "find": "localiza", "ls": "lista", "codegraph_explore": "explora",
     "nein_set_task": "encargo", "nein_escalate": "escala", "nein_ask": "pregunta", "nein_plan": "plan", "nein_handoff": "relevo",
-    "nein_job": "proceso", "nein_work": "trabajo", "nein_team": "equipo",
+    "nein_job": "proceso", "nein_work": "trabajo",
   },
   lines: (n: number) => plural(n, "línea", "líneas"),
   results: (n: number) => plural(n, "resultado", "resultados"),
@@ -237,6 +239,7 @@ const english: Words = {
   keysEditor: "ctrl+s saves · enter new line · esc cancel",
   expired: "no answer in time",
   position: (index: number, total: number) => `${index} of ${total}`,
+  step: (number, total) => (total === 1 ? "only one" : `${number} of ${total} · ${number === total ? "last" : `${total - number} left`}`),
   keysFocus: "j/k move · y copies · c code · tab back · enter unfolds · ← folds", tabHint: "tab blocks",
   keysQueue: "enter queues", keysSlash: "↑↓ choose · tab completes · enter runs · esc closes",
   keysFile: "↑↓ choose · tab or enter completes · esc closes",
@@ -308,7 +311,7 @@ const english: Words = {
   logIn: "no credentials: log in with nein-setup or from Pi's own TUI",
   keysReopen: "r reopens the session · any other key quits",
   tooSmall: "terminal too small",
-  retrying: "retrying", compacting: "compacting the context",
+  retrying: "retrying", compacting: "compacting the context", recovering: "recovering the session",
   retry: (attempt: number, limit: number, wait: string, reason: string) => `retry ${attempt} of ${limit} in ${wait}: ${reason}`,
   exhausted: (reason: string) => "retries exhausted: " + reason,
   compactFailed: (reason: string) => "could not compact: " + reason,
@@ -328,7 +331,7 @@ const english: Words = {
     "read": "reads", "bash": "runs", "edit": "edits", "write": "writes", "grep": "searches",
     "find": "finds", "ls": "lists", "codegraph_explore": "explores",
     "nein_set_task": "task", "nein_escalate": "escalates", "nein_ask": "asks", "nein_plan": "plan", "nein_handoff": "handoff",
-    "nein_job": "job", "nein_work": "work", "nein_team": "team",
+    "nein_job": "job", "nein_work": "work",
   },
   lines: (n: number) => plural(n, "line", "lines"),
   results: (n: number) => plural(n, "result", "results"),

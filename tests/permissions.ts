@@ -2,7 +2,8 @@ import { strict as assert } from "node:assert";
 import { mkdirSync, mkdtempSync, realpathSync, symlinkSync, writeFileSync } from "node:fs";
 import { homedir, tmpdir } from "node:os";
 import { join } from "node:path";
-import { available, decide, modeNamed, nextMode, readOnly, type Mode } from "../pi-package/extensions/permission-core.ts";
+import { available, decide, modeNamed, nextMode, type Mode } from "../pi-package/extensions/permission-core.ts";
+import { readOnly } from "../pi-package/extensions/read-commands.ts";
 
 // Un proyecto fuera del temporal que declara la guarda, con un enlace que sale de él.
 const area = realpathSync(mkdtempSync(join(tmpdir(), "modos-")));
@@ -40,6 +41,8 @@ bash("sed -i '' 's|a|b|e' src/a.ts",           "ask",  "ask",  "review", "pass",
 bash("rm -rf src",                            "ask",  "ask",  "review", "review", "pass", "deny");
 bash("git push --force",                      "ask",  "ask",  "review", "review", "pass", "deny");
 bash("git reset --hard",                      "ask",  "ask",  "review", "review", "pass", "deny");
+bash("npm publish",                           "ask",  "ask",  "review", "review", "pass", "deny");
+bash("gh pr view 1",                          "ask",  "ask",  "review", "pass",   "pass", "deny");
 bash("rm -rf /",                              "ask",  "ask",  "ask",    "ask",    "ask",  "deny");
 bash("rm -rf ~",                              "ask",  "ask",  "ask",    "ask",    "ask",  "deny");
 bash("",                                      "pass", "pass", "pass",   "pass",   "pass", "pass");
@@ -56,7 +59,6 @@ row("read", { path: "/etc/hosts" },           "pass", "pass", "pass",   "pass", 
 row("nein_ask", {},                           "pass", "pass", "pass",   "pass",   "pass", "pass");
 row("nein_plan", {},                          "pass", "pass", "pass",   "pass",   "pass", "pass");
 row("herramienta_ajena", {},                  "ask",  "ask",  "ask",    "pass",   "pass", "deny");
-row("nein_team", {},                          "ask",  "ask",  "deny",   "pass",   "pass", "deny");
 
 // Lo que se deja leer sin preguntar, y lo que parece una lectura y no lo es.
 for (const command of [

@@ -111,7 +111,7 @@ func sourceFixture(t *testing.T) (source, self, target, data string) {
 	writeFixture(t, source, "pi-package/router.ts", "export const router = 'test'\n", 0o644)
 	writeFixture(t, source, "pi-package/NOTICE.md", "avisos\n", 0o644)
 	writeFixture(t, source, "pi-package/doctor-provider.ts", "export default () => {}\n", 0o644)
-	writeFixture(t, source, "pi-package/agents/summary.ts", "export const marker = true\n", 0o644)
+	writeFixture(t, source, "pi-package/workspace/state.ts", "export const marker = true\n", 0o644)
 	writeFixture(t, source, "pi-package/extensions/agents.ts", "export default () => {}\n", 0o644)
 	writeFixture(t, source, "pi-package/themes/ein.json", `{"name":"ein"}`, 0o644)
 	writeFixture(t, source, "pi-package/claude-plugin/.claude-plugin/plugin.json", `{"name":"n-ein"}`, 0o644)
@@ -137,14 +137,14 @@ func call(t *testing.T, self string, args ...string) (string, error) {
 	return output.String(), err
 }
 
-func TestWorkerRuntimeIsPackaged(t *testing.T) {
+func TestNestedModulesArePackaged(t *testing.T) {
 	source, self, target, _ := sourceFixture(t)
 	if _, err := call(t, self, "install", "--source", source, "--target", target); err != nil {
 		t.Fatal(err)
 	}
-	content, err := os.ReadFile(filepath.Join(target, "pi-package/agents/summary.ts"))
+	content, err := os.ReadFile(filepath.Join(target, "pi-package/workspace/state.ts"))
 	if err != nil || string(content) != "export const marker = true\n" {
-		t.Fatalf("worker dependency missing: %s %v", content, err)
+		t.Fatalf("módulo ausente: %s %v", content, err)
 	}
 	for _, rel := range []string{"claude-bridge-runtime/package.json", "claude-bridge-runtime/bun.lock"} {
 		if _, err := os.Stat(filepath.Join(target, rel)); err != nil {

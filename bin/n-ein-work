@@ -2,8 +2,8 @@
 set -euo pipefail
 
 # [FLOW] ENCARGO Y SESIONES
-# Revisar una rama y traspasar lo seleccionado. Lee el mismo canal que el
-# launcher para que la sesión del agente y la de la revisión sean la misma.
+# Estado del encargo, comprobaciones, sesiones y diseños, para Claude, Pi y el
+# launcher. Lee el canal de su instalación para compartir los mismos datos.
 repo_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)"
 # El paquete instalado encuentra sus dependencias sin pedir cambios globales de PATH.
 if [[ -x "$repo_dir/bin/n-ein-install" ]]; then

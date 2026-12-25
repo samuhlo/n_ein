@@ -7,6 +7,8 @@
 // terminal: entra un evento o una tecla y sale una pantalla.
 // =============================================================================
 import { activityOf } from "../../pi-package/claude-plugin/hooks/activity-core.ts";
+import { stepOf } from "../../pi-package/extensions/ask-core.ts";
+import { MODE_STATUS } from "../../pi-package/extensions/permission-words.ts";
 import { askLayer, dropAsk, expireAsks, openAsk, type Ask } from "./ask.ts";
 import { changesLayer, loadDiff, openChanges } from "./changes.ts";
 import {
@@ -16,7 +18,7 @@ import type { DiffRow } from "./difftext.ts";
 import { Editor } from "./editor.ts";
 import type { Args, Command, Engine, EngineEvent, Stats } from "./engine.ts";
 import { modelsLayer, type ModelsView } from "./models.ts";
-import { advance, animate, easeRail, SETTLE_MS, type Motion, type Toast } from "./motion.ts";
+import { advance, animate, easeRail, SETTLE_MS, TURN_MS, type Motion, type Toast } from "./motion.ts";
 import { helpLayer, openPalette, pickerLayer, type Picker } from "./navigate.ts";
 import type { Painter } from "./paint.ts";
 import { placesOf } from "./project.ts";
@@ -141,6 +143,8 @@ export class Session {
   /** Lo que espera en Pi, lo encolado desde aquí tal como se escribió y los encargos que faltan por volver. */
   queue: string[] = [];
   sent: string[] = [];
+  /** Lo enviado antes de que llegara la conversación guardada: entra detrás de ella. */
+  early: string[] = [];
   echo = 0;
   rail: Survey = EMPTY_SURVEY;
   route: { model: string; thinking: string; job: string } | undefined;
@@ -190,11 +194,15 @@ export class Session {
   until = 0;
   meter = { from: 0, at: 0 };
   flipped = { task: "", at: 0 };
+  /** Cuándo cambió el modo de permisos; cero si sigue el de apertura. */
+  modeAt = 0;
   stopping = false;
   compacting = false;
   closing = false;
   exited = false;
   reopening = false;
+  /** Desde cuándo se espera una conversación guardada; cero si no se espera ninguna. */
+  recovering = 0;
   /** Por qué terminó Pi sin que se le pidiera. */
   gone: string | undefined;
   loaded = false;
@@ -222,6 +230,7 @@ export class Session {
   /** Escucha al motor y le pregunta lo que hace falta para empezar. */
   start(): void {
     const engine = this.engine;
+    if (this.options.resumed) this.recovering ||= this.now;
     engine.listen((event) => { if (engine === this.engine) this.receive(event); });
     this.loadCommands();
     this.loadHistory();
@@ -264,7 +273,15 @@ export class Session {
       const events = await this.engine.history().catch(() => []);
       this.loaded = true;
       if (events.length > 0) this.replay(events);
+      this.recovered();
     });
+  }
+
+  /** Ya no se espera ninguna conversación: lo enviado entretanto entra en la que haya. */
+  recovered(): void {
+    this.recovering = 0;
+    // GUARD -> En una sesión que se cierra o ya cayó no se abre un turno.
+    if (!this.closing && this.gone === undefined) for (const prompt of this.early.splice(0)) this.send(prompt);
   }
 
   /** Vuelve a medir el carril; si ya hay una medida en marcha, se repite al terminar. */
@@ -418,7 +435,7 @@ export class Session {
         break;
       case "question":
         openAsk(this, event.question);
-        this.alert(this.w.alertAsks(oneLine(event.question.title)));
+        this.alert(this.w.alertAsks(oneLine(stepOf(event.question.title)?.question ?? event.question.title)));
         break;
       case "withdrawn":
         dropAsk(this, (ask) => ask.question.id === event.id);
@@ -427,6 +444,11 @@ export class Session {
         this.note(event.level, event.text);
         break;
       case "status":
+        // El primero no es un cambio: solo gira el que sustituye a otro.
+        if (event.key === MODE_STATUS && this.status.has(event.key) && this.status.get(event.key) !== event.text) {
+          this.modeAt = this.now;
+          animate(this, TURN_MS);
+        }
         if (event.text) this.status.set(event.key, event.text);
         else this.status.delete(event.key);
         break;
@@ -483,6 +505,7 @@ export class Session {
     this.asks = [];
     this.queue = [];
     this.compacting = false;
+    this.editor.takeBack(this.early.splice(0));
     this.exited = true;
     if (this.closing) { this.options.leave(); return; }
     // Sin causa, Pi se cerró porque una extensión lo pidió: el relevo a Claude, por ejemplo.
@@ -512,6 +535,14 @@ export class Session {
   // ---------------------------------------------------------------------------
   // TURNOS
   // ---------------------------------------------------------------------------
+
+  /** Envía lo escrito: abre un turno, o espera al que hay o a la conversación que se recupera. */
+  send(prompt: string): void {
+    if (this.recovering) { this.early.push(prompt); return; }
+    if (!this.working) return this.startTurn(prompt);
+    this.sent.push(prompt);
+    this.run(async () => { await this.engine.prompt(prompt, true); });
+  }
 
   /** Abre un turno; `accepted` recibe si Pi lo aceptó. */
   startTurn(prompt: string, accepted?: (error?: unknown) => void): void {
@@ -816,6 +847,7 @@ export class Session {
 
   private reopen(): void {
     this.reopening = true;
+    this.recovering = this.now;
     this.run(async () => {
       try {
         // La sesión vuelve tal como la guardó Pi: se pinta de nuevo desde su historia.
@@ -826,6 +858,7 @@ export class Session {
         this.reset();
         this.start();
       } catch (error) {
+        this.recovering = 0;
         this.gone = clean(error instanceof Error ? error.message : String(error));
       } finally {
         this.reopening = false;

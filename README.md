@@ -41,7 +41,7 @@ nein
   <img src="docs/assets/nein-setup.png" alt="Plan de nein-setup --dry-run" width="720" />
 </div>
 
-macOS arm64 y Linux amd64 (Ubuntu, Arch). Requisitos: Bash, curl, Git y ripgrep. El instalador verifica SHA-256 antes de ejecutar nada e instala como usuario, sin sudo, dentro de `~/.n_ein`: Node, Bun, Pi, Claude Code, el puente de Claude para Pi y CodeGraph fijados, sin tocar el `pi` ni el `claude` globales ni Ein legado. El primer arranque pide `/login` en el hogar aislado; ninguna credencial se copia. Mientras no haya release estable se instala la alpha del canal preview; [notas de 0.14.0-alpha.2](docs/releases/0.14.0-alpha.2.md).
+macOS arm64 y Linux amd64 (Ubuntu, Arch). Requisitos: Bash, curl, Git y ripgrep. El instalador verifica SHA-256 antes de ejecutar nada e instala como usuario, sin sudo, dentro de `~/.n_ein`: Node, Bun, Pi, Claude Code, el puente de Claude para Pi y CodeGraph fijados, sin tocar el `pi` ni el `claude` globales ni Ein legado. El primer arranque pide `/login` en el hogar aislado; ninguna credencial se copia. Mientras no haya release estable se instala la alpha del canal preview; [notas de 0.14.0-alpha.3](docs/releases/0.14.0-alpha.3.md).
 
 > _note: `curl -fsSL https://samuhlo.github.io/n_ein/install.sh | bash -s -- --dry-run` enseña el plan sin escribir. Sobre una preview anterior se actualiza con backup y `n-ein-install restore --channel preview` vuelve atrás. Desde el launcher, `u` actualiza cuando hay versión nueva (también las que solo suben Pi, Claude Code, el puente o CodeGraph, comprobadas antes en CI) y Sistema → «versión anterior» vuelve atrás._
 
@@ -143,7 +143,7 @@ En Claude, `/nein-comandos` ofrece el buscador nativo; `/nein-estado`, `/nein-se
 n_ein/
 ├── bin/          # nein, nein-setup y lanzadores de desarrollo
 ├── go/           # instalador (n-ein-install)
-├── launcher/     # la portada y sus vistas (nein)
+├── launcher/     # la portada (nein) y cómo se abren Pi y Claude
 ├── session/      # la interfaz de sesión (nein tui)
 ├── previewer/    # el revisor (nein previewer)
 ├── pi-package/   # lo que corre en Pi: extensiones, flujo, persona, tema y skills
@@ -173,8 +173,6 @@ n_ein/
 
 `./scripts/check.sh` ejecuta los checks deterministas de shell, Bun y Go y prueba un paquete instalado fuera del checkout, sin llamadas a modelos; el [workflow](.github/workflows/check.yml) repite ese recorrido. Las evaluaciones con modelos se lanzan aparte.
 
-> _note: el equipo de dos trabajadores en worktrees es experimental y solo se activa con `N_EIN_TEAM=1`. Sus [resultados](evals/results/2026-10-07-coordinacion-contexto.md) no justifican activarlo por defecto._
-
 ---
 
 ## // 08_ DOCS
@@ -183,7 +181,7 @@ n_ein/
 | :--- | :--- |
 | [Guía de uso](docs/guia.md) | todo el detalle: modelos, relevo, memoria, instalación, hotfix y launcher |
 | [Empieza aquí](docs/START_HERE.md) | contexto del proyecto y estado de cada corte |
-| [Decisiones](docs/01-decisiones.md) | qué está acordado y qué se descartó |
+| [Decisiones](docs/01-decisiones.md) | índice de lo acordado, con un archivo por decisión |
 | [Diseño](docs/02-diseno.md) | recorrido, skills, continuidad, voz y estilo |
 | [Despliegue](docs/05-despliegue.md) | canales, hogar gestionado y releases |
 | [Evidencia](evals/results/) | qué se ha comprobado y con qué resultado |
@@ -192,7 +190,7 @@ n_ein/
 
 ## // 09_ ESTADO
 
-Preview. La versión de esta entrega es [0.14.0-alpha.2](https://github.com/samuhlo/n_ein/releases/tag/v0.14.0-alpha.2); las notas de cada versión están en [docs/releases](docs/releases/). Pendientes: promoción a estable y aceptación gráfica de Omarchy. El modelo local sigue descartado.
+Preview. La versión de este checkout es [0.14.0-alpha.3](docs/releases/0.14.0-alpha.3.md); las notas de cada versión están en [docs/releases](docs/releases/). Pendientes: promoción a estable y aceptación gráfica de Omarchy. El modelo local sigue descartado.
 
 ---
 

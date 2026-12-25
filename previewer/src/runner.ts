@@ -11,6 +11,7 @@ import { spawn, spawnSync } from "node:child_process";
 import { createWriteStream, existsSync, mkdirSync, readFileSync, realpathSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
+import { StringDecoder } from "node:string_decoder";
 import { langDirective, loadLang } from "../../pi-package/lang.ts";
 import { channelDir, loadModels } from "../../pi-package/models.ts";
 import type { Usage } from "./store.ts";
@@ -183,10 +184,12 @@ export function piRunner(packageRoot: string): AgentRunner {
     const stderr = createWriteStream(join(request.runDir, "stderr.log"));
     const lines: string[] = [];
     let pending = "";
+    // BLINDAJE -> Un trozo puede cortar una letra por la mitad: el decodificador la guarda hasta tenerla entera.
+    const said = new StringDecoder("utf8"), complained = new StringDecoder("utf8");
     const child = spawn(pi, args, { cwd: request.cwd, env, stdio: ["ignore", "pipe", "pipe"], detached: true });
     child.stdout.on("data", (chunk: Buffer) => {
       events.write(chunk);
-      pending += chunk.toString("utf8");
+      pending += said.write(chunk);
       const parts = pending.split("\n");
       pending = parts.pop() ?? "";
       lines.push(...parts);
@@ -194,7 +197,7 @@ export function piRunner(packageRoot: string): AgentRunner {
     let complaint = "";
     child.stderr.on("data", (chunk: Buffer) => {
       stderr.write(chunk);
-      complaint = (complaint + chunk.toString("utf8")).slice(-STDERR_TAIL);
+      complaint = (complaint + complained.write(chunk)).slice(-STDERR_TAIL);
     });
 
     let stopped: string | null = null;

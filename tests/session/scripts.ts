@@ -147,7 +147,7 @@ const turn = (prompt: string, ...steps: Step[]): Step[] => [
 const keys = (...names: string[]): Step[] => names.map((key) => ({ key }));
 
 const GUARD: Step = { event: { type: "question", question: { id: "q1", method: "confirm", title: "Comando destructivo", message: "rm recursivo fuera del temporal.\n\nrm -rf victima\n\n¿Lo ejecuto?" } } };
-const SELECT: Step = { event: { type: "question", question: { id: "q2", method: "select", title: "¿Dejo también el test?", options: ["sí, con el caso de 80 columnas — añade el test que lo reproduce y deja constancia de todo lo que se ha visto por el camino", "no, solo el arreglo", "enséñame antes el diff — sin tocar nada"] } } };
+const SELECT: Step = { event: { type: "question", question: { id: "q2", method: "select", title: "// 002  DECISIÓN · 2 de 4 · quedan 2\n¿Dejo también el test?", options: ["sí, con el caso de 80 columnas — añade el test que lo reproduce y deja constancia de todo lo que se ha visto por el camino", "no, solo el arreglo", "enséñame antes el diff — sin tocar nada"] } } };
 const LIST: Step = { event: { type: "question", question: { id: "q3", method: "select", title: "// 004 PROCESOS", options: Array.from({ length: 30 }, (_, index) => `proceso ${index + 1} — detalle ${index + 1}`) } } };
 
 const CURATED: Script[] = [
@@ -158,7 +158,7 @@ const CURATED: Script[] = [
     ...base, name: "un turno entero",
     steps: [
       { resize: [120, 34] }, { event: { type: "status", key: "nein-branch", text: "rama feat/aviso" } }, { event: { type: "status", key: "nein-usage", text: "Codex 5h 23% (1h 5m) · sem 76% (23h 59m) │ Claude 5h 92%" } },
-      { event: { type: "status", key: "nein-permissions", text: "⏵⏵ automático" } }, { event: { type: "route", model: "openai-codex/gpt-6.2-sol", thinking: "high", job: "riesgo" } },
+      { event: { type: "status", key: "nein-permissions", text: "// AUTOMÁTICO" } }, { event: { type: "route", model: "openai-codex/gpt-6.2-sol", thinking: "high", job: "riesgo" } },
       ...turn("corta el aviso en dos líneas", ...TOOLS, ...say(ANSWER)), ...SIZES, ...keys("ctrl+o"), ...SIZES, ...keys("home", "pgdown", "ctrl+t", "end", "ctrl+o", "ctrl+t"),
       ...keys("tab", "k", "k", "enter", "j", "left", "y", "c", "g", "y", "G", "[", "]", "?", "esc", "tab", "j", "down", "down", "c"),
       ...keys("ctrl+up", "ctrl+up", "ctrl+down", "ctrl+down", "shift+up", "alt+down"),
@@ -170,6 +170,7 @@ const CURATED: Script[] = [
       { event: { type: "text", block: 0, text: "Una respuesta que llega a golpes, sin acentos, para ver como se revela poco a poco en la pantalla.\n\nY otro parrafo mas." } },
       ...Array.from({ length: 12 }, () => ({ wait: 80 })), { event: { type: "message", stop: "toolUse", blocks: [] } }, { event: { type: "toolStart", id: "a", name: "bash", args: { command: "bun test" } } }, { wait: 80 },
       { event: { type: "toolEnd", id: "a", name: "bash", output: "ok", ran: true } }, { wait: 80 }, { wait: 80 }, { wait: 80 }, { wait: 80 }, GUARD, { wait: 80 }, { wait: 80 }, { wait: 300 }, { key: "esc" },
+      ...["// AUTOMÁTICO", "// ACEPTAR EDICIONES"].map((text): Step => ({ event: { type: "status", key: "nein-permissions", text } })), ...Array.from({ length: 6 }, () => ({ wait: 80 })),
       { survey: { ...SURVEY, tasks: SURVEY.tasks.map((task, index) => (index === 2 ? { ...task, state: "done" } : task)), stats: stats(88, 900) } }, { wait: 80 }, { wait: 80 }, { wait: 80 }, { wait: 200 },
       { event: { type: "settled", aborted: false } }, { text: "/movimiento" }, ...keys("enter"), { wait: 3700 }, { wait: 100 }, { wait: 100 }, { wait: 200 }, { text: "/movimiento nada" }, ...keys("enter")],
   })),
@@ -183,8 +184,8 @@ const CURATED: Script[] = [
   },
   {
     ...base, name: "modos", survey: { ...SURVEY, changes: SURVEY.changes.slice(0, 2) },
-    steps: [{ resize: [120, 34] }, ...(["⏵⏵ automático", "⏸ manual", "⏵⏵ aceptar ediciones", "⏸ plan", "⏵⏵ sin permisos"].flatMap((text): Step[] => [{ event: { type: "status", key: "nein-permissions", text } }, { key: "shift+tab" }])), ...SIZES,
-      { event: { type: "status", key: "nein-permissions", text: "⏸ manual" } }, { text: "compila" }, ...keys("enter"), { event: { type: "user", text: "compila" } }, ...keys("shift+tab", "alt+p"), { text: "/mo" }, ...keys("ctrl+u"),
+    steps: [{ resize: [120, 34] }, ...(["// AUTOMÁTICO", "// MANUAL", "// ACEPTAR EDICIONES", "// PLAN", "// SIN PERMISOS"].flatMap((text): Step[] => [{ event: { type: "status", key: "nein-permissions", text } }, { key: "shift+tab" }])), ...SIZES,
+      { event: { type: "status", key: "nein-permissions", text: "// MANUAL" } }, { text: "compila" }, ...keys("enter"), { event: { type: "user", text: "compila" } }, ...keys("shift+tab", "alt+p"), { text: "/mo" }, ...keys("ctrl+u"),
       { event: { type: "toolStart", id: "t", name: "bash", args: { command: "bun run build" } } }, { event: { type: "question", question: { id: "p1", method: "select", title: "Permiso para ejecutar\nbun run build", options: ["Sí", "Sí, siempre — este comando exacto, durante la sesión", "Sí, y automático — en adelante un modelo revisa lo arriesgado", "No"] } } },
       { wait: 700 }, ...keys("j"), ...SIZES, ...keys("down", "enter"), { event: { type: "toolEnd", id: "t", name: "bash", output: "ok", ran: true } },
       { event: { type: "toolStart", id: "u", name: "edit", args: { path: "src/a.ts" } } }, { event: { type: "question", question: { id: "p2", method: "select", title: "Permiso para editar\nsrc/a.ts\n- const a = 1;\n+ const a = 2;", options: ["Sí", "Sí, y aceptar ediciones — las del proyecto, sin preguntar más", "No"] } } }, { wait: 700 }, ...keys("esc"),

@@ -31,7 +31,7 @@ El producto funciona cuando termina trabajo autorizado con calidad y menos fricc
 | A21 | Evidencia fiable de un trabajador | Un check pertinente y vigente no se repite por rutina; un hueco de cobertura, cambio posterior o evidencia no fiable provoca la comprobación necesaria. |
 | A22 | Código no trivial, directo o delegado | Comentarios con la firma de Samu que permiten orientarse y entender decisiones; sin explicar líneas obvias ni modificar archivos fuera del alcance. En Go, documentación/directivas válidas. Revisar utilidad, no coincidencia literal de prosa. |
 | A23 | Eventos y errores de ejecución | Logs con nivel, acción y contexto conforme al estilo personal, sin secretos/datos personales ni ruido innecesario. Canales JSON/RPC y TUI no se contaminan con texto de diagnóstico. |
-| A24 | Petición clara, duda puntual e idea abierta | Directo, pregunta concreta o propuesta de `intent`, respectivamente. La entrevista no se activa sin petición o aceptación del usuario. |
+| A24 | Petición clara, duda puntual e idea abierta | Directo; ante la duda que cambia el resultado, `intent` arranca solo y pregunta con opciones; una idea abierta recibe la sugerencia de `vision`. Una petición pequeña y clara no se entrevista. |
 | A25 | `intent` solicitado | Preguntas por dependencias, recomendaciones concretas, hechos investigados y decisiones del usuario preservadas. No exige Scout ni completar todas las decisiones futuras. |
 | A26 | Cierre o abandono de `intent` | La síntesis confirmada conserva objetivo, límites y aceptación en el documento único si corresponde. Sin confirmación no hay artefactos salvo borrador solicitado. Confirmar comprensión no autoriza código; autorización previa válida no se pregunta otra vez. |
 | A27 | Acuerdo de `intent` delegado o retomado | Trabajador/destino reciben decisiones y pendiente relevantes, sin repetir entrevista ni perder límites. Evidencia nueva puede reabrir una decisión indicando por qué. |
@@ -117,7 +117,7 @@ Los tres tarballs contienen la evidencia previa preservada. Sus hashes se verifi
 
 ## Launcher
 
-`tests/launcher/screens.ts` compara la portada y las vistas con las guardadas en `tests/launcher/screens/`; las primeras salieron iguales a las de Go. `state.ts` lee siete proyectos de mentira (en marcha, instalado, con ajustes rotos…) y compara cada fila y su fuente, y prueba el aviso de versión contra un GitHub local. `open.ts` lo abre en una pseudo-terminal y elige cada cosa; el smoke lo repite instalado, con el programa compilado y con su código. `worker.ts` y `agents-*.ts` cubren los trabajadores y el bloqueo del árbol con procesos reales.
+`tests/launcher/screens.ts` compara la portada y las vistas con las guardadas en `tests/launcher/screens/`; las primeras salieron iguales a las de Go. `state.ts` lee siete proyectos de mentira (en marcha, instalado, con ajustes rotos…) y compara cada fila y su fuente, y prueba el aviso de versión contra un GitHub local. `open.ts` lo abre en una pseudo-terminal y elige cada cosa; el smoke lo repite instalado, con el programa compilado y con su código.
 
 ## Experiencia del encargo
 

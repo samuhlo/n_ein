@@ -46,7 +46,7 @@ writeFileSync(
     },
   }),
 );
-function run(prompt: string, team?: string) {
+function run(prompt: string) {
   const sessionDir = mkdtempSync(join(area, "sessions-"));
   const env = {
     ...process.env,
@@ -58,8 +58,6 @@ function run(prompt: string, team?: string) {
     N_EIN_CODEGRAPH_BIN: index,
     PI_SKIP_VERSION_CHECK: "1",
   };
-  delete env.N_EIN_TEAM;
-  if (team !== undefined) env.N_EIN_TEAM = team;
   const output = execFileSync(
     join(root, "bin/n-ein-dev"),
     ["--mode", "json", "--print", "--session-dir", sessionDir, prompt],
@@ -109,11 +107,6 @@ assert.deepEqual(
   selected.models,
   ["capable", "capable"],
   "manual job class survives an attempted automatic escalation",
-);
-const experimental = run("[sol] Solo informa de la selección", "1");
-assert.ok(
-  experimental.tools.includes("nein_team"),
-  "experimental tooling requires opt-in",
 );
 console.log(
   "native ordinary session: default tools, automatic escalation and explicit class: OK",

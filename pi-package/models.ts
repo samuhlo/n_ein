@@ -272,14 +272,3 @@ function updateSettings(packageRoot: string, requestedChannel: string | undefine
   }
   return path;
 }
-
-if (import.meta.main) {
-  try {
-    const effective = loadModels(process.argv[2], process.argv[3]);
-    // `-` marca el esfuerzo de Claude sin ajustar: los lanzadores leen campos fijos.
-    console.log([effective.version, effective.principal.model, effective.principal.thinking, effective.claudeEffort ?? "-"].join("	"));
-  } catch (error) {
-    console.error(`[ERR] :: MODELS_BAD :: reason: ${error instanceof Error ? error.message : String(error)}`);
-    process.exitCode = 64;
-  }
-}

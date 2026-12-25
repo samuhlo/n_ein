@@ -1,17 +1,20 @@
 // =============================================================================
-// [AUTH] COMANDOS DESTRUCTIVOS
+// [AUTH] COMANDOS QUE PIDEN CUIDADO
 // Reconoce las formas directas de lo que no se deshace: historia publicada,
-// ramas, cambios sin guardar, borrados recursivos y datos. No interpreta shell:
+// ramas, cambios sin guardar, borrados recursivos y datos; y lo que cambia algo
+// fuera de esta máquina (remote-core.ts). No interpreta shell:
 // sigue las variables y los `cd` que la propia orden deja a la vista, y lo que no
 // puede leer se trata como dudoso.
 // =============================================================================
 
 import { spawnSync } from "node:child_process";
 import { existsSync, lstatSync } from "node:fs";
-import { basename, dirname, isAbsolute, join, normalize, relative, resolve, sep } from "node:path";
+import { dirname, isAbsolute, join, normalize, relative, resolve, sep } from "node:path";
+import { remoteEffect } from "./remote-core.ts";
+import { has, KEYWORDS, program, segments, shortFlags, type Segment } from "./shell-words.ts";
 
 export type Danger = {
-  kind: "git" | "archivos" | "datos";
+  kind: "git" | "archivos" | "datos" | "remoto";
   /** Para el diálogo del usuario, en el idioma de la interfaz. */
   label: string;
   /** Para el agente: qué hace el comando y por qué se detuvo. */
@@ -22,13 +25,7 @@ export type Danger = {
 
 /** El primer directorio de `scratch` es el TMPDIR de los comandos. */
 export type GuardContext = { cwd: string; scratch: readonly string[]; home: string };
-/** Un comando simple y el operador que lo une con el anterior. */
-type Segment = { words: string[]; after: string };
 
-const OPERATORS = [";", "&&", "||", "|&", "|", "&", "\n", "(", ")", "`"];
-const WRAPPERS = new Set(["sudo", "env", "command", "exec", "nohup", "time", "nice", "xargs", "timeout"]);
-// Van delante de un comando sin serlo: `do rm …`, `then git …`.
-const KEYWORDS = new Set(["do", "then", "else", "elif", "if", "while", "until", "!", "{"]);
 // Carpetas que el proyecto regenera: borrarlas no pierde trabajo.
 const GENERATED = new Set(["node_modules", "dist", "build", "coverage", ".nuxt", ".next", ".output", ".turbo", ".cache", "__pycache__", ".pytest_cache", "target"]);
 const DB_CLIENTS = new Set(["psql", "mysql", "mariadb", "sqlite3", "duckdb", "sqlcmd"]);
@@ -42,82 +39,29 @@ function withoutHeredocs(command: string): string {
   return command.replace(/<<-?\s*(['"]?)([A-Za-z_]\w*)\1([^\n]*)\n[\s\S]*?\n\s*\2(?=\n|$)/g, (raw) => raw.slice(0, raw.indexOf("\n")));
 }
 
-/** Palabras de cada comando simple, con las comillas resueltas y los operadores como frontera. */
-export function segments(command: string): Segment[] {
-  const result: Segment[] = [];
-  let after = "";
-  let words: string[] = [];
-  let word = "";
-  let started = false;
-  let quote: "'" | '"' | null = null;
-  const endWord = () => {
-    if (started) words.push(word);
-    word = "";
-    started = false;
+// Lo que se empuja aquí suele llegar a producción o publicar una versión.
+const DELIVERS = /^(main|master|production)$|^v?\d+\.\d+/;
+
+/** La rama o la etiqueta remota a la que llega un `git push` corriente, si es de las que entregan. */
+function delivers(rest: string[], dir: string | undefined): boolean {
+  if (has(rest, "--tags", "--follow-tags", "--all")) return true;
+  const [, ...refs] = rest.filter((arg, at) => !arg.startsWith("-") && !/^(-o|--push-option|--repo|--receive-pack|--exec)$/.test(rest[at - 1] ?? ""));
+  if (refs[0] === "tag") return true;
+  const current = (): string => {
+    const head = dir === undefined ? undefined : spawnSync("git", ["symbolic-ref", "--short", "HEAD"], { cwd: dir, encoding: "utf8", timeout: 2000, stdio: ["ignore", "pipe", "ignore"] });
+    return head?.stdout?.trim() ?? "";
   };
-  const endSegment = () => {
-    endWord();
-    if (words.length) { result.push({ words, after }); after = ""; }
-    words = [];
-  };
-  for (let i = 0; i < command.length; i++) {
-    const char = command[i]!;
-    if (quote) {
-      if (char === quote) quote = null;
-      else if (char === "\\" && quote === '"' && i + 1 < command.length) word += command[++i];
-      else word += char;
-      continue;
-    }
-    if (char === "'" || char === '"') {
-      quote = char;
-      started = true;
-      continue;
-    }
-    if (char === "\\" && i + 1 < command.length) {
-      word += command[++i];
-      started = true;
-      continue;
-    }
-    const operator = OPERATORS.find((op) => command.startsWith(op, i));
-    if (operator) {
-      endSegment();
-      after += operator;
-      i += operator.length - 1;
-      continue;
-    }
-    if (char === " " || char === "\t") {
-      endWord();
-      continue;
-    }
-    word += char;
-    started = true;
-  }
-  endSegment();
-  return result;
+  return (refs.length > 0 ? refs : ["HEAD"]).some((ref) => {
+    const target = ref.split(":").at(-1)!;
+    return target.startsWith("refs/tags/") || DELIVERS.test(target === "HEAD" || target === "@" ? current() : target.replace(/^refs\/heads\//, ""));
+  });
 }
 
-/** El comando real tras asignaciones y envoltorios como `sudo` o `env`. */
-export function program(words: string[]): { name: string; args: string[] } | undefined {
-  let index = 0, wrapped = false;
-  while (index < words.length) {
-    const word = words[index]!;
-    if (/^[A-Za-z_][A-Za-z0-9_]*=/.test(word) || KEYWORDS.has(word)) index++;
-    else if (WRAPPERS.has(basename(word))) wrapped = ++index > 0;
-    // Las opciones del envoltorio, con su valor: `nice -n 5`, `timeout -k 2 10s`, `sudo -u root`.
-    else if (wrapped && (word.startsWith("-") || /^-[ug]$/.test(words[index - 1]!) || /^\d+(\.\d+)?[smhd]?$/.test(word))) index++;
-    else break;
-  }
-  const name = words[index];
-  return name === undefined ? undefined : { name: basename(name), args: words.slice(index + 1) };
-}
-
-const shortFlags = (args: string[]) => args.filter((arg) => /^-[A-Za-z]+$/.test(arg)).join("");
-const has = (args: string[], ...names: string[]) => args.some((arg) => names.some((name) => arg === name || arg.startsWith(`${name}=`)));
-
-function git(args: string[]): Danger | undefined {
-  let index = 0;
+function git(args: string[], dirs: string[] | undefined): Danger | undefined {
+  let index = 0, dir = dirs?.at(-1);
   // Opciones globales antes del subcomando: `-C dir`, `-c clave=valor`, `--git-dir=...`.
   while (index < args.length && args[index]!.startsWith("-")) {
+    if (args[index] === "-C" && dir !== undefined) dir = resolve(dir, args[index + 1] ?? "");
     index += ["-C", "-c", "--git-dir", "--work-tree", "--namespace"].includes(args[index]!) ? 2 : 1;
   }
   const sub = args[index];
@@ -132,7 +76,9 @@ function git(args: string[]): Danger | undefined {
         return stop("git push borra ramas o tags remotos", "this push deletes remote branches or tags");
       if (rest.some((arg) => arg.startsWith("+")))
         return stop("git push con + fuerza la referencia remota", "a + refspec force-updates the remote ref");
-      return undefined;
+      return !has(rest, "--dry-run") && !flags.includes("n") && delivers(rest, dir)
+        ? { kind: "remoto", label: "git push a la rama principal o de una versión", reason: "this pushes to the main branch or a version tag, outside this machine" }
+        : undefined;
     case "reset":
       return has(rest, "--hard") ? stop("git reset --hard descarta cambios sin guardar", "reset --hard discards uncommitted work") : undefined;
     case "clean":
@@ -336,14 +282,14 @@ function find(args: string[], dirs: string[] | undefined, values: Values, contex
     : { kind: "archivos", label: "find borra lo que encuentra fuera del temporal", reason: "this find deletes files outside the temporary directory or generated folders" };
 }
 
-/** Lo destructivo que contiene el comando, o nada. */
+/** Lo que pide cuidado en el comando, o nada. */
 export function dangerous(command: string, context: GuardContext): Danger | undefined {
   const all = segments(withoutHeredocs(command).replace(MKTEMP, "$TMPDIR/mktemp"));
   const values = assigned(all);
   let first: Danger | undefined;
   for (const { words, dirs } of located(all, values, context)) {
     const danger = dangerOf(words, command, dirs, values, context);
-    // Lo crítico manda aunque antes haya otra cosa destructiva.
+    // Lo crítico manda aunque antes haya otra cosa.
     if (danger?.critical) return danger;
     first ??= danger;
   }
@@ -354,7 +300,7 @@ function dangerOf(words: string[], command: string, dirs: string[] | undefined, 
   const found = program(words);
   if (!found) return undefined;
   const { name, args } = found;
-  if (name === "git") return git(args);
+  if (name === "git") return git(args, dirs);
   if (name === "rm") return rm(args, dirs, values, context);
   if (name === "find") return find(args, dirs, values, context);
   if (SHELLS.has(name) || name === "eval") {
@@ -369,5 +315,6 @@ function dangerOf(words: string[], command: string, dirs: string[] | undefined, 
   if (DB_CLIENTS.has(name) && SQL_DESTRUCTION.test(command)) {
     return { kind: "datos", label: "SQL que borra tablas o filas", reason: "this SQL drops or truncates data, or deletes rows without WHERE" };
   }
-  return undefined;
+  const effect = remoteEffect(name, args);
+  return effect && { kind: "remoto", ...effect };
 }

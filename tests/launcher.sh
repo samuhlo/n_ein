@@ -38,7 +38,7 @@ exit "${N_EIN_FAKE_EXIT:-0}"
 FAKE_PI
 chmod +x "$test_dir/pi"
 
-# CodeGraph falso: registra cada orden y crea .codegraph/ en init, como el real.
+# CodeGraph falso: registra cada orden y crea la base de .codegraph/ en init, como el real.
 cat > "$test_dir/codegraph" <<'FAKE_CODEGRAPH'
 #!/usr/bin/env bash
 printf '%s\n' "$*" >> "$N_EIN_CODEGRAPH_LOG"
@@ -47,7 +47,7 @@ case "$1" in
   status) if [[ -d "$3/.codegraph" ]]; then printf '{"initialized":true,"projectPath":"%s","index":{"reindexRecommended":false}}\n' "$3";
     elif [[ -n "${N_EIN_TEST_PARENT_INDEX:-}" ]]; then printf '{"initialized":true,"projectPath":"%s"}\n' "$N_EIN_TEST_PARENT_INDEX";
     else printf '{"initialized":false}\n'; fi ;;
-  init) mkdir -p "$3/.codegraph" ;;
+  init) mkdir -p "$3/.codegraph"; : > "$3/.codegraph/codegraph.db" ;;
 esac
 FAKE_CODEGRAPH
 chmod +x "$test_dir/codegraph"
@@ -102,11 +102,6 @@ $N_EIN_TEST_PI_THINKING
 cambia este texto
 EOF
 diff -u "$test_dir/expected" "$N_EIN_CAPTURE"
-absent 'pi-package/agents/team.md' "$N_EIN_CAPTURE"
-N_EIN_TEAM=1 "$repo_dir/bin/n-ein-dev" --print 'experimento explícito'
-rg -Fxq "$repo_dir/pi-package/agents/team.md" "$N_EIN_CAPTURE"
-N_EIN_TEAM=0 "$repo_dir/bin/n-ein-dev" --print 'trabajo directo'
-absent 'pi-package/agents/team.md' "$N_EIN_CAPTURE"
 
 cat > "$N_EIN_MODELS_FILE" <<'MODELS'
 {"schema":1,"agents":{"principal":{"model":"openai-codex/gpt-6-luna","thinking":"medium"}}}
@@ -237,6 +232,20 @@ ln -s "$(command -v bun)" "$minimal_path/bun/bun"
 PATH="$minimal_path:$minimal_path/bun" "$repo_dir/bin/n-ein-dev" --print 'path mínimo'
 rg -Fxq 'path mínimo' "$N_EIN_CAPTURE"
 
+# [FLOW] El Pi gestionado dice su versión en su manifiesto, sin arrancarlo; uno que no coincide se rechaza igual.
+managed_pi="$test_dir/gestionado"
+manifest="$managed_pi/global/node_modules/@earendil-works/pi-coding-agent/package.json"
+mkdir -p "$managed_pi/bin" "$(dirname "$manifest")"
+printf '#!/usr/bin/env bash\nif [[ "${1:-}" == --version ]]; then : > "%s"; fi\nexec "%s" "$@"\n' "$test_dir/preguntado" "$test_dir/pi" > "$managed_pi/bin/pi"
+chmod +x "$managed_pi/bin/pi"
+printf '{\n  "name": "x",\n\t"version": "%s"\n}\n' "$N_EIN_TEST_PI_VERSION" > "$manifest"
+N_EIN_PI_BIN="$managed_pi/bin/pi" "$repo_dir/bin/n-ein-dev" --print 'versión del manifiesto'
+rg -Fxq 'versión del manifiesto' "$N_EIN_CAPTURE"
+test ! -e "$test_dir/preguntado"
+printf '{\n  "version": "0.88.0"\n}\n' > "$manifest"
+if N_EIN_PI_BIN="$managed_pi/bin/pi" "$repo_dir/bin/n-ein-dev" 2> "$test_dir/err"; then exit 1; fi
+rg -q 'PI_VERSION :: .* actual: 0.88.0' "$test_dir/err"
+
 export N_EIN_FAKE_VERSION=0.88.0
 if "$repo_dir/bin/n-ein-dev" > "$test_dir/out" 2> "$test_dir/err"; then
   printf 'Versiones incompatibles deben fallar.\n' >&2
@@ -252,7 +261,8 @@ if "$repo_dir/bin/n-ein-dev" > "$test_dir/out" 2> "$test_dir/err"; then
 fi
 rg -q 'HOME_INVALID' "$test_dir/err"
 
-# [FLOW] El índice se crea en la primera apertura y se sincroniza en la siguiente.
+# [FLOW] El índice se crea en la primera apertura. Las siguientes no esperan a CodeGraph: la herramienta
+# de Pi sincroniza en cada consulta. Con otro CodeGraph se vuelve a mirar si toca reindexar.
 unset N_EIN_AGENT_DIR
 export N_EIN_AGENT_DIR="$test_dir/agent"
 git init -q "$test_dir/repo"
@@ -262,7 +272,13 @@ N_EIN_CODEGRAPH_ALLOW_TEMP=1 "$repo_dir/bin/n-ein-dev" --print 'primera' 2> "$te
 rg -q '^init --yes ' "$N_EIN_CODEGRAPH_LOG"
 rg -q 'CODEGRAPH · creando índice' "$test_dir/err"
 test "$(< "$N_EIN_CAPTURE.codegraph")" == "$N_EIN_CODEGRAPH_BIN"
+rm "$N_EIN_CODEGRAPH_LOG"
 N_EIN_CODEGRAPH_ALLOW_TEMP=1 "$repo_dir/bin/n-ein-dev" --print 'segunda'
+test ! -e "$N_EIN_CODEGRAPH_LOG"
+test "$(< "$N_EIN_CAPTURE.codegraph")" == "$N_EIN_CODEGRAPH_BIN"
+cp "$N_EIN_CODEGRAPH_BIN" "$test_dir/codegraph-nuevo"
+N_EIN_CODEGRAPH_BIN="$test_dir/codegraph-nuevo" N_EIN_CODEGRAPH_ALLOW_TEMP=1 "$repo_dir/bin/n-ein-dev" --print 'tras actualizar'
+rg -q '^status ' "$N_EIN_CODEGRAPH_LOG"
 rg -q '^sync --quiet ' "$N_EIN_CODEGRAPH_LOG"
 # Un repo anidado todavía sin índice no debe sincronizar el del padre.
 mkdir nested
@@ -318,5 +334,25 @@ rg -q 'BRIDGE_CLAUDE_MISSING' "$test_dir/err"
 rm "$N_EIN_AGENT_DIR/claude-bridge.json"
 "$repo_dir/bin/n-ein-dev" --print 'puente nuevo'
 test "$(bun -e 'console.log((await Bun.file(process.argv[1]).json()).askClaude.enabled)' "$N_EIN_AGENT_DIR/claude-bridge.json")" == false
+
+# [FLOW] Una señal al lanzador le llega a Pi, que guarda antes de salir; su código es el de la orden.
+cat > "$test_dir/pi-guarda" <<'FAKE_PI'
+#!/usr/bin/env bash
+if [[ "${1:-}" == "--version" ]]; then printf '%s\n' "$N_EIN_TEST_PI_VERSION"; exit 0; fi
+trap 'printf "guardado\n"; exit 9' TERM HUP
+printf 'listo\n'
+while true; do sleep 0.05; done
+FAKE_PI
+chmod +x "$test_dir/pi-guarda"
+for signal in TERM HUP; do
+  N_EIN_PI_BIN="$test_dir/pi-guarda" "$repo_dir/bin/n-ein-dev" > "$test_dir/senal" 2>/dev/null &
+  launcher_pid=$!
+  for _ in $(seq 1 100); do if rg -q listo "$test_dir/senal"; then break; fi; sleep 0.05; done
+  kill -"$signal" "$launcher_pid"
+  code=0
+  wait "$launcher_pid" || code=$?
+  test "$code" == 9
+  rg -Fxq guardado "$test_dir/senal"
+done
 
 printf 'launcher: OK\n'

@@ -2,7 +2,7 @@
 
 Fechas: 21 y 22 de diciembre de 2026. Preguntas de Samu: con el compilador de TypeScript a código máquina de Bun 1.5, ¿qué tal sería pasar todo n_ein de Go a Bun + TypeScript, con qué ventajas e inconvenientes, y se podría migrar sin problemas? Y después: ¿dejar el launcher en Go y pasar el resto?
 
-Estado: investigación con dos pruebas medidas y un prototipo desechable, corregida y ampliada el 23 de diciembre ([medidas](#medidas-del-23-de-diciembre)). Ese día Samu decidió [pasar a TypeScript por fases](../01-decisiones.md#de-go-a-typescript-por-fases-23-de-diciembre); lo que sigue es lo que se sabía antes de decidir.
+Estado: investigación con dos pruebas medidas y un prototipo desechable, corregida y ampliada el 23 de diciembre ([medidas](#medidas-del-23-de-diciembre)). Ese día Samu decidió [pasar a TypeScript por fases](../decisiones/2026-12-23-de-go-a-typescript.md); lo que sigue es lo que se sabía antes de decidir.
 
 ## Respuesta corta
 
@@ -81,7 +81,7 @@ Lectura: sustituir el launcher por TS compilado daría binarios unas 3,5 veces m
 
 ### Por qué esta pieza es distinta
 
-La [investigación del 10 de diciembre](2026-12-10-pi-bajo-tui-go.md) lista lo que no cruza el RPC de Pi, y todo eso está hoy repintado en Go: recibos de herramientas, banner, TODO, paneles de modelos y acciones. Además `nein tui` duplica el tema `ein` en `go/internal/brand`, tiene su propio Markdown, resaltado y tablas, y el reconocimiento de títulos `// NNN` existe dos veces (`headings.ts` y `markdown.go`), como recoge la [decisión del 11 de diciembre](../01-decisiones.md#interfaz-de-sesión-propia-en-go-con-pi-como-motor-11-de-diciembre).
+La [investigación del 10 de diciembre](2026-12-10-pi-bajo-tui-go.md) lista lo que no cruza el RPC de Pi, y todo eso está hoy repintado en Go: recibos de herramientas, banner, TODO, paneles de modelos y acciones. Además `nein tui` duplica el tema `ein` en `go/internal/brand`, tiene su propio Markdown, resaltado y tablas, y el reconocimiento de títulos `// NNN` existe dos veces (`headings.ts` y `markdown.go`), como recoge la [decisión del 11 de diciembre](../decisiones/2026-12-11-nein-tui.md).
 
 Pi ofrece lo necesario para no duplicarlo (fuente: paquetes de Pi 1.10.0 instalados):
 

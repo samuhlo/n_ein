@@ -3,7 +3,7 @@
 import type { Mode } from "./permission-core.ts";
 
 type Words = {
-  destructive: string; run: string; edit: string; tool: string; plan: string;
+  destructive: string; remote: string; run: string; edit: string; tool: string; plan: string;
   modes: Record<Mode, { name: string; note: string }>;
   choose: string; unknown: string; bypassClosed: string; unsafeFlag: string;
   no: string; dontRun: string; yes: string; once: string; remember: string; toAuto: string; toEdits: string;
@@ -12,7 +12,7 @@ type Words = {
 };
 
 const es: Words = {
-  destructive: "Comando destructivo", run: "Permiso para ejecutar", edit: "Permiso para editar", tool: "Permiso para usar", plan: "Plan listo",
+  destructive: "Comando destructivo", remote: "Acción fuera de esta máquina", run: "Permiso para ejecutar", edit: "Permiso para editar", tool: "Permiso para usar", plan: "Plan listo",
   modes: {
     auto: { name: "automático", note: "trabaja sin preguntar; un modelo revisa lo arriesgado" },
     manual: { name: "manual", note: "pregunta antes de editar y de ejecutar" },
@@ -29,7 +29,7 @@ const es: Words = {
   planAuto: "Sí, en automático — construye sin parar; un modelo revisa lo arriesgado", planManual: "Sí, en manual — apruebas cada edición y cada comando", planMore: "No, seguir planificando", planChange: "¿Qué cambiarías del plan?",
 };
 const en: Words = {
-  destructive: "Destructive command", run: "Permission to run", edit: "Permission to edit", tool: "Permission to use", plan: "Plan ready",
+  destructive: "Destructive command", remote: "Action outside this machine", run: "Permission to run", edit: "Permission to edit", tool: "Permission to use", plan: "Plan ready",
   modes: {
     auto: { name: "auto", note: "works without asking; a model reviews risky actions" },
     manual: { name: "manual", note: "asks before editing and running" },
@@ -49,10 +49,20 @@ const en: Words = {
 export const permissionWords = (lang: string): Words => (lang === "en" ? en : es);
 
 /** Los títulos con los que se pide permiso, en los dos idiomas. */
-export const PERMISSION_TITLES: ReadonlySet<string> = new Set([es, en].flatMap(({ destructive, run, edit, tool, plan }) => [destructive, run, edit, tool, plan]));
+export const PERMISSION_TITLES: ReadonlySet<string> = new Set([es, en].flatMap(({ destructive, remote, run, edit, tool, plan }) => [destructive, remote, run, edit, tool, plan]));
 
-/** La marca del modo que lo permite todo, en los dos idiomas: se pinta como un peligro. */
-export const isBypassLabel = (label: string): boolean => [es, en].some((words) => label === modeLabel("bypass", words));
+/** Con qué clave llega el modo a la línea de estado de Pi y a `nein tui`. */
+export const MODE_STATUS = "nein-permissions";
 
-/** Como en Claude Code: `⏵⏵` trabaja sin parar en lo que cubre, `⏸` se detiene. */
-export const modeLabel = (mode: Mode, words: Words): string => `${mode === "manual" || mode === "plan" ? "⏸" : "⏵⏵"} ${words.modes[mode].name}`;
+/** El modo a la vista, con la gramática de los títulos de n_ein. */
+export const modeLabel = (mode: Mode, words: Words): string => `// ${words.modes[mode].name.toUpperCase()}`;
+
+/** Cómo se pinta un modo: `works` avanza solo en lo que cubre, `waits` se detiene y `open` lo permite todo. */
+export type ModeTone = "works" | "waits" | "open";
+export const modeTone = (mode: Mode): ModeTone => (mode === "bypass" ? "open" : mode === "manual" || mode === "plan" ? "waits" : "works");
+
+/** El tono de un modo del que solo llega su texto, en cualquiera de los dos idiomas. */
+export function labelTone(label: string): ModeTone {
+  const mode = (Object.keys(es.modes) as Mode[]).find((one) => [es, en].some((words) => modeLabel(one, words) === label));
+  return mode ? modeTone(mode) : "works";
+}

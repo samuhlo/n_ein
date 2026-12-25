@@ -87,20 +87,6 @@ export function panelCells(t: number): PanelCell[][] {
   });
 }
 
-export type PanelRun = { text: string; fg?: BrandTone; bg?: BrandTone };
-
-/** Una fila en tramos del mismo tono: menos elementos que pintar que celda a celda. */
-export function panelRuns(row: readonly PanelCell[]): PanelRun[] {
-  const runs: PanelRun[] = [];
-  for (const cell of row) {
-    const last = runs.at(-1);
-    if (last && last.fg === cell.fg && last.bg === cell.bg) last.text += cell.glyph;
-    else runs.push({ text: cell.glyph, fg: cell.fg, bg: cell.bg });
-  }
-  return runs;
-}
-
-export const SMALL_WIDTH = 19;
 export type TileTone = "tileHigh" | "tileCard" | "tileLow";
 export type SmallRun = { text: string; fg?: BrandTone; bg?: TileTone };
 
