@@ -96,6 +96,22 @@ for (const accepted of [true, false]) {
   assert.ok(text(one).includes("lo de ayer") && !text(one).includes(LOADING), text(one));
 }
 
+// Quien sale en pleno cambio no deja un encargo en marcha detrás
+{
+  const change = later<boolean>(), engine = Object.assign(engineWith(), { switchSession: () => change.promise, close: () => new Promise<void>(() => {}) }), one = opened(engine);
+  await one.idle();
+  typed(one, "/sesiones");
+  await one.idle();
+  press(one, "enter");
+  await Bun.sleep(0);
+  typed(one, "borra todo");
+  assert.deepEqual(one.early, ["borra todo"]);
+  one.quit();
+  change.arrive(true);
+  await Bun.sleep(20);
+  assert.deepEqual(engine.log, []);
+}
+
 // Y al reabrir tras una caída, llegue o no
 for (const fails of [false, true]) {
   const again = later<Engine>(), engine = engineWith(), one = opened(engine, { reopen: () => again.promise });

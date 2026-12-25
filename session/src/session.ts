@@ -280,7 +280,8 @@ export class Session {
   /** Ya no se espera ninguna conversación: lo enviado entretanto entra en la que haya. */
   recovered(): void {
     this.recovering = 0;
-    if (this.gone === undefined) for (const prompt of this.early.splice(0)) this.send(prompt);
+    // GUARD -> En una sesión que se cierra o ya cayó no se abre un turno.
+    if (!this.closing && this.gone === undefined) for (const prompt of this.early.splice(0)) this.send(prompt);
   }
 
   /** Vuelve a medir el carril; si ya hay una medida en marcha, se repite al terminar. */
