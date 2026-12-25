@@ -244,7 +244,7 @@ Está escrita en TypeScript y lleva Pi dentro del proceso ([decisión](decisione
 
 La respuesta se lee con los colores del tema de Pi: títulos, código en línea y viñetas en amarillo, bloques de código resaltados según su lenguaje, que dicen en la línea que los abre (`┌─ go`), y tablas con las columnas alineadas, que parten sus celdas cuando no caben. Desplegado, un recibo enseña lo que hizo la herramienta: el diff de una edición en verde y rojo, o el fichero leído con su resaltado. `ctrl+o` y `ctrl+t` son las mismas teclas que en Pi.
 
-Antes del primer encargo, la sesión enseña la marca y las teclas que no se adivinan (`/`, `@`, `ctrl+t`, `ctrl+o`); en una terminal baja o estrecha la marca cede y quedan las teclas. Al reanudar una sesión se pinta directamente su conversación.
+Antes del primer encargo, la sesión enseña la marca y las teclas que no se adivinan (`/`, `@`, `ctrl+t`, `ctrl+o`); en una terminal baja o estrecha la marca cede y quedan las teclas. Al reanudar una sesión, la línea sobre la entrada dice `recuperando la sesión…` con el tiempo que lleva hasta que Pi está listo, igual que al cambiar con `/sesiones` o reabrir con `r`; la pala avanza a saltos porque Pi carga en el mismo proceso. Después se pinta directamente su conversación.
 
 Cada turno se encuentra de un vistazo: tu encargo va sobre una banda que cruza la conversación y, cuando ein termina, una línea lo cierra con lo que tardó, las herramientas que usó y el contexto que lleva la sesión (`✓ 42 s · 6 herramientas · ctx 38%`). Un turno interrumpido o que acaba en error no lleva ese cierre: ya dice cómo terminó.
 

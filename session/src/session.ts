@@ -199,6 +199,8 @@ export class Session {
   closing = false;
   exited = false;
   reopening = false;
+  /** Desde cuándo se espera una conversación guardada; cero si no se espera ninguna. */
+  recovering = 0;
   /** Por qué terminó Pi sin que se le pidiera. */
   gone: string | undefined;
   loaded = false;
@@ -226,6 +228,7 @@ export class Session {
   /** Escucha al motor y le pregunta lo que hace falta para empezar. */
   start(): void {
     const engine = this.engine;
+    if (this.options.resumed) this.recovering ||= this.now;
     engine.listen((event) => { if (engine === this.engine) this.receive(event); });
     this.loadCommands();
     this.loadHistory();
@@ -267,6 +270,7 @@ export class Session {
     this.run(async () => {
       const events = await this.engine.history().catch(() => []);
       this.loaded = true;
+      this.recovering = 0;
       if (events.length > 0) this.replay(events);
     });
   }
@@ -825,6 +829,7 @@ export class Session {
 
   private reopen(): void {
     this.reopening = true;
+    this.recovering = this.now;
     this.run(async () => {
       try {
         // La sesión vuelve tal como la guardó Pi: se pinta de nuevo desde su historia.
@@ -835,6 +840,7 @@ export class Session {
         this.reset();
         this.start();
       } catch (error) {
+        this.recovering = 0;
         this.gone = clean(error instanceof Error ? error.message : String(error));
       } finally {
         this.reopening = false;

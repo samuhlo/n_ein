@@ -60,6 +60,11 @@ export const cursor = (s: Session): string => (s.p.color ? s.p.bg(C.concrete, " 
 function workLine(s: Session): string {
   const { p, w } = s;
   if (s.closing) return p.fg(C.muted, w.closing);
+  // Sin esto, una conversación que aún no ha llegado parece una sesión colgada.
+  if (s.recovering) {
+    const waited = (s.now - s.recovering) / 1_000;
+    return flapLine(s, w.recovering, waited, w.seconds(Math.floor(waited)));
+  }
   if (!s.working && !s.compacting) return "";
   let elapsed = (s.now - s.since) / 1_000;
   let word = s.doing;
@@ -73,6 +78,12 @@ function workLine(s: Session): string {
     word = w.compacting;
     if (!s.working) { elapsed = (s.now % 60_000) / 1_000; rest = ""; }
   }
+  return flapLine(s, word, elapsed, rest);
+}
+
+/** La pala, lo que se hace y su detalle. */
+function flapLine(s: Session, word: string, elapsed: number, rest: string): string {
+  const p = s.p;
   // Sin movimiento la pala se queda en la marca: se reconoce el estado y no gira nada.
   const still = p.color ? p.bg(C.tileCard, p.fg(C.yellow, "_")) : "_";
   const flap = s.motion === "off" ? still : flapIndicator(p, elapsed);

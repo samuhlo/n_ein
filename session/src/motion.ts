@@ -150,7 +150,7 @@ export const opening = (s: Session): boolean => s.motion === "full" && welcoming
 
 /** Si hay algo en pantalla que cambia solo con el tiempo. */
 export function animated(s: Session): boolean {
-  return s.working || s.compacting || (s.closing && !s.exited) || opening(s) || (s.motion === "full" && s.now < s.until)
+  return s.working || s.compacting || s.recovering > 0 || (s.closing && !s.exited) || opening(s) || (s.motion === "full" && s.now < s.until)
     || toasting(s) || s.asks.some((ask) => ask.deadline > 0);
 }
 
