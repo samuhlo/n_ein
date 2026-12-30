@@ -1,9 +1,9 @@
 # El encargo y los cambios, siempre a la vista
 
 Estado: activo · Rama: docs/publicacion-0.15.0-alpha.1 · Tests: `./scripts/check.sh`
-Autorización: investigar y proponer una solución («investiga esto, y busca una solucion que sea vistosa y buena», 30 dic). Construirla espera a que Samu elija y lo pida.
+Autorización: investigar y proponer una solución («investiga esto, y busca una solucion que sea vistosa y buena», 30 dic). Después, por el selector: «Por pasos», «Solo cuando empieza otro» y «Sí, en la conversación nueva», que autoriza construirlo. Subir la rama, PR, fusionar y publicar esperan a que lo pida.
 Objetivo: que el encargo no desaparezca del panel y que los cambios se lean de un vistazo
-Siguiente: que Samu elija entre los tres bocetos de `docs/design/carril-encargo-y-cambios/`.
+Siguiente: T2, en una rama nueva que salga de esta (lleva este documento y los bocetos; `main` no los tiene). Contarle a Samu cada paso en palabras normales.
 
 ## Pedidos
 
@@ -20,11 +20,14 @@ Siguiente: que Samu elija entre los tres bocetos de `docs/design/carril-encargo-
 
 ## Decisiones
 
-- **Propuesta, sin confirmar.** El panel conserva el último encargo de la sesión, terminado o no, hasta que empieza otro; sin documento, enseña lo último que se pidió. Los cambios van en grupos con título, y pruebas y documentación en una línea.
+- **El encargo solo desaparece cuando empieza otro.** Al terminar se queda con su ✓, y aguanta los cambios de rama y la fusión. Si lo pedido es pequeño y no tiene documento, se ve la petición del usuario.
+- **Los cambios van por pasos** (`01-por-pasos.html`): lo que está sin guardar, arriba y abierto; debajo, cada commit con su título en palabras, sin `feat(…):`, el más reciente primero. Se abre y enseña sus ficheros, con pruebas y documentación en una sola línea. Tras fusionar siguen ahí, con «ya en main».
+- Descartados: por zonas (dice dónde, no qué se hizo) y todo junto (depende de que cada commit nombre su tarea).
+- **Sin comandos ni ajustes nuevos.**
 
 ## Tareas
 
-- [ ] T1 · Elegir cómo se agrupan los cambios. Blocked by: none. — espera: Samu
+- [x] T1 · Elegir cómo se agrupan los cambios — «Por pasos», por el selector.
 - [ ] T2 · El encargo no desaparece. Blocked by: T1.
 - [ ] T3 · Los cambios, agrupados. Blocked by: T1.
 
