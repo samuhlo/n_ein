@@ -25,7 +25,7 @@ cursor [4,10]
 ── 3 {"key":"ctrl+down"}
 ── 4 {"key":"alt+k"}
  0│  «concrete»n«yellow»_«concrete»ein   «muted»acciones                                                                                  «faint»proyecto · preview
- 2│  «yellow»// «structure»001  «concrete»ACCIONES  «faint»1 de 16                                                        «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «yellow»// «structure»001  «concrete»ACCIONES  «faint»1 de 17                                                        «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
  4│«yellow/focusBand»▸«/focusBand» «concrete/focusBand»/nuevo«/focusBand»         «faint/focusBand»empieza«/focusBand» «faint/focusBand»una«/focusBand» «faint/focusBand»conversación«/focusBand» «faint/focusBand»nueva«/focusBand»                                 «»   «structure»│  «muted»el aviso de versión nueva cabe
  5│  «muted»/clear         «faint»empieza una conversación nueva                                    «structure»│  «muted»en 80 columnas sin mover el menú
  6│  «muted»/modelos       «faint»modelos de la sesión y de cada clase                              «structure»│

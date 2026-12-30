@@ -109,6 +109,7 @@ bun run tests/bench.ts
 bun run tests/session/screens.ts
 bun run tests/session/keys.ts
 bun run tests/session/recover.ts
+bun run tests/session/project.ts
 bun run tests/session/demo.ts
 bun run tests/launcher/screens.ts
 bun run tests/previewer-usage.ts

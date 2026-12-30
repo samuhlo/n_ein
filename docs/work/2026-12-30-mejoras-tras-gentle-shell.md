@@ -3,7 +3,7 @@
 Estado: activo · Rama: feat/segunda-revision · Tests: `./scripts/check.sh`
 Autorización: el plan y su orden (30 dic). En T1, por el selector del 30 de diciembre: subir la rama y abrir la PR sin fusionar, probar el disparo desde Claude Code y lanzar otra revisión completa. Tras esa revisión, corregir sus diez hallazgos y cerrar con sondas y CI, sin otra revisión. Después, por el mismo medio: fusionar la PR #72 (hecho), subir T2 (PR #73) y construir T3. Construir las demás tareas, fusionar, publicar y actualizar la instalación esperan a que Samu lo pida.
 Objetivo: llevar a n_ein lo que marca diferencia de gentle-shell 5.6.1 sin perder su esencia: un agente, un modelo por encargo y Samu decidiendo.
-Siguiente: fusionar #73 y #75 cuando Samu lo pida; después, T4.
+Siguiente: fusionar #73 y #75 cuando pase macOS en `main` (lo pidió Samu); T4 en `feat/avisos-al-commit`.
 
 ## Pedidos
 
@@ -29,7 +29,7 @@ La primera parte, el revisor por riesgo (A1, A2, B2 y B5), está hecha en esta r
 
 ## Tareas
 
-- [ ] T1 · Cerrar la rama del revisor — P1: PR, CI en Linux y disparo desde Claude Code. Blocked by: none.
+- [x] T1 · Cerrar la rama del revisor — PR #72 fusionada en `7a488da`; CI de `main` en verde en Linux, con `bwrap`, y en macOS; disparo desde Claude Code con un encargo real.
   Hallazgos de Astra sobre `919e7f2`, elegidos por Samu («Los diez»):
 - [x] H1 · Buscar no enseña lo que no se puede abrir — `previewer-private` y la sonda de Astra.
 - [x] H2 · La suite no escribe en `~/.bun/bin` ni `~/go/bin` — `previewer-private` y una escritura real en `~/.bun/bin`, rechazada.
@@ -41,7 +41,7 @@ La primera parte, el revisor por riesgo (A1, A2, B2 y B5), está hecha en esta r
 - [x] H8 · Parar espera a que muera todo el grupo — `previewer-suite` y la sonda de Astra; cubre también la salida de Pi.
 - [x] H9 · `bun run ./archivo.ts` vale como suite — `previewer-suite` y la sonda de Astra; también programas de `node_modules/.bin`.
 - [x] H10 · Los avisos de la suite salen sin controles de terminal — `previewer-suite` y la sonda de Astra.
-- [ ] T2 · Cambios de toda la rama en el carril — P2. Blocked by: T1.
+- [x] T2 · Cambios de toda la rama en el carril — `tests/session/project.ts` (tras un commit, lo hecho sigue a la vista), pantallas nuevas y la rama del revisor en un clon: sus 99 ficheros cuadran con Git. `alt+c` alterna.
 - [x] T3 · Segunda revisión incremental — `tests/previewer-followup.ts` y dos medidas con Astra: 13,6 y 9,5 min frente a 14,2 de la entera.
 - [ ] T4 · Avisos al hacer commit — P4. Blocked by: T1.
 - [ ] T5 · Línea `Añadidos:` al cerrar — P5. Blocked by: T1.
