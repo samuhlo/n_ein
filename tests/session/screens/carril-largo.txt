@@ -22,9 +22,9 @@
 19│                                                                                   │
 20│                                                                                   │  // 002  CAMBIOS
 21│                                                                                   │
-22│                                                                                   │  src/modulo-0/fichero.ts
-23│                                                                                   │  src/modulo-1/fichero.ts  +3   −1
-24│                                                                                   │  … 13 más
+22│                                                                                   │  sin guardar todavía    +315 −105
+23│                                                                                   │    …/modulo-0/fichero.ts
+24│                                                                                   │    …
 25│                                                                                   │
 26│                                                                                   │  // 003  SESIÓN
 27│                                                                                   │
@@ -65,21 +65,21 @@ cursor [4,30]
 31│                                                                                   │
 32│                                                                                   │  // 002  CAMBIOS
 33│                                                                                   │
-34│                                                                                   │  src/modulo-0/fichero.ts
-35│                                                                                   │  src/modulo-1/fichero.ts  +3   −1
-36│                                                                                   │  src/modulo-2/fichero.ts  +6   −2
-37│                                                                                   │  src/modulo-3/fichero.ts  +9   −3
-38│                                                                                   │  src/modulo-4/fichero.ts +12   −4
-39│                                                                                   │  src/modulo-5/fichero.ts +15   −5
-40│                                                                                   │  src/modulo-6/fichero.ts +18   −6
-41│                                                                                   │  … 8 más
-42│                                                                                   │
-43│                                                                                   │  // 003  SESIÓN
+34│                                                                                   │  sin guardar todavía    +315 −105
+35│                                                                                   │    …/modulo-0/fichero.ts
+36│                                                                                   │    …/modulo-1/fichero.ts  +3   −1
+37│                                                                                   │    …/modulo-2/fichero.ts  +6   −2
+38│                                                                                   │    … 12 más
+39│                                                                                   │
+40│                                                                                   │  // 003  SESIÓN
+41│                                                                                   │
+42│                                                                                   │  modelo    auto · medium
+43│                                                                                   │  rama      feat/aviso-80col
 44│                                                                                   │
-45│                                                                                   │  modelo    auto · medium
-46│                                                                                   │  rama      feat/aviso-80col
+45│                                                                                   │  contexto   38% ━━━━──────
+46│                                                                                   │
 47│                                                                                   │
-48│                                                                                   │  contexto   38% ━━━━──────
+48│                                                                                   │
 49│                                                                                   │
 50│                                                                                   │
 51│                                                                                   │
@@ -105,9 +105,9 @@ cursor [4,56]
  9│  /        comandos, skills y plantillas                                                                           │
 10│  @        un fichero del proyecto                                                                                 │  // 002  CAMBIOS
 11│  ctrl+t   ver u ocultar el razonamiento                                                                           │
-12│  ctrl+o   desplegar la salida de las herramientas                                                                 │  src/modulo-0/fichero.ts
-13│                                                                                                                   │  src/modulo-1/fichero.ts          +3   −1
-14│                                                                                                                   │  … 13 más
+12│  ctrl+o   desplegar la salida de las herramientas                                                                 │  sin guardar todavía            +315 −105
+13│                                                                                                                   │    src/modulo-0/fichero.ts
+14│                                                                                                                   │    …
 15│                                                                                                                   │
 16│                                                                                                                   │  // 003  SESIÓN
 17│                                                                                                                   │
@@ -187,201 +187,498 @@ cursor [4,20]
 cursor [4,36]
 ── 10 {"key":"tab"}
  0│  n_ein   cambios                                                                                                                                                                                                           proyecto · preview
- 2│  src/modulo-0/fichero.ts   1 de 15                                                                                                                                                │  ↑ 24 más
- 3│                                                                                                                                                                                   │    línea en el carril
- 4│  @@ func notice(parts []string) string {                                                                                                                                          │    T11 tarea número 11 con un título que pide más de una
- 5│▸   38     if len(parts) == 0 {                                                                                                                                                    │    línea en el carril
- 6│    39       return ""                                                                                                                                                             │    T12 tarea número 12 con un título que pide más de una
- 7│    40     }                                                                                                                                                                       │    línea en el carril
- 8│    41 −   return center(strings.Join(parts, " · "), width)                                                                                                                        │    T13 tarea número 13 con un título que pide más de una
- 9│    41 +   // Parte por los separadores.                                                                                                                                           │    línea en el carril
-10│    42 +   return wrapParts(parts, " · ", width-4)                                                                                                                                 │    T14 tarea número 14 con un título que pide más de una
-11│    43   }                                                                                                                                                                         │    línea en el carril
-12│  @@ 92                                                                                                                                                                            │    T15 tarea número 15 con un título que pide más de una
-13│    92   func otra() {                                                                                                                                                             │    línea en el carril
-14│    93 +   linea0 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    T16 tarea número 16 con un título que pide más de una
-15│    94 +   linea1 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    línea en el carril
-16│    95 +   linea2 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    T17 tarea número 17 con un título que pide más de una
-17│    96 +   linea3 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    línea en el carril
-18│    97 +   linea4 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    T18 tarea número 18 con un título que pide más de una
-19│    98 +   linea5 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    línea en el carril
-20│    99 +   linea6 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    T19 tarea número 19 con un título que pide más de una
-21│   100 +   linea7 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    línea en el carril
-22│   101 +   linea8 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    T20 tarea número 20 con un título que pide más de una
-23│   102 +   linea9 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    línea en el carril
-24│   103 +   linea10 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │    T21 tarea número 21 con un título que pide más de una
-25│   104 +   linea11 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │    línea en el carril
-26│   105 +   linea12 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │    T22 tarea número 22 con un título que pide más de una
-27│   106 +   linea13 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │    línea en el carril
-28│   107 +   linea14 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │    T23 tarea número 23 con un título que pide más de una
-29│   108 +   linea15 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │    línea en el carril
-30│   109 +   linea16 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │    T24 tarea número 24 con un título que pide más de una
-31│   110 +   linea17 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │    línea en el carril
-32│   111 +   linea18 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │  alt+t pliega
-33│                                                                                                                                                                                   │
-34│                                                                                                                                                                                   │  // 002  CAMBIOS
-35│  ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────   │
-36│    la conversación sigue debajo · esc vuelve a ella                                                                                                                               │▸ src/modulo-0/fichero.ts
-37│                                                                                                                                                                                   │  ↓ 9 más
+ 2│  src/modulo-0/fichero.ts   1 de 15                                                                                                                                                │  ↑ 25 más
+ 3│  sin guardar todavía                                                                                                                                                              │    T11 tarea número 11 con un título que pide más de una
+ 4│                                                                                                                                                                                   │    línea en el carril
+ 5│  @@ func notice(parts []string) string {                                                                                                                                          │    T12 tarea número 12 con un título que pide más de una
+ 6│▸   38     if len(parts) == 0 {                                                                                                                                                    │    línea en el carril
+ 7│    39       return ""                                                                                                                                                             │    T13 tarea número 13 con un título que pide más de una
+ 8│    40     }                                                                                                                                                                       │    línea en el carril
+ 9│    41 −   return center(strings.Join(parts, " · "), width)                                                                                                                        │    T14 tarea número 14 con un título que pide más de una
+10│    41 +   // Parte por los separadores.                                                                                                                                           │    línea en el carril
+11│    42 +   return wrapParts(parts, " · ", width-4)                                                                                                                                 │    T15 tarea número 15 con un título que pide más de una
+12│    43   }                                                                                                                                                                         │    línea en el carril
+13│  @@ 92                                                                                                                                                                            │    T16 tarea número 16 con un título que pide más de una
+14│    92   func otra() {                                                                                                                                                             │    línea en el carril
+15│    93 +   linea0 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    T17 tarea número 17 con un título que pide más de una
+16│    94 +   linea1 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    línea en el carril
+17│    95 +   linea2 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    T18 tarea número 18 con un título que pide más de una
+18│    96 +   linea3 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    línea en el carril
+19│    97 +   linea4 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    T19 tarea número 19 con un título que pide más de una
+20│    98 +   linea5 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    línea en el carril
+21│    99 +   linea6 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    T20 tarea número 20 con un título que pide más de una
+22│   100 +   linea7 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    línea en el carril
+23│   101 +   linea8 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    T21 tarea número 21 con un título que pide más de una
+24│   102 +   linea9 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    línea en el carril
+25│   103 +   linea10 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │    T22 tarea número 22 con un título que pide más de una
+26│   104 +   linea11 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │    línea en el carril
+27│   105 +   linea12 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │    T23 tarea número 23 con un título que pide más de una
+28│   106 +   linea13 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │    línea en el carril
+29│   107 +   linea14 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │    T24 tarea número 24 con un título que pide más de una
+30│   108 +   linea15 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │    línea en el carril
+31│   109 +   linea16 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │  alt+t pliega
+32│   110 +   linea17 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │
+33│                                                                                                                                                                                   │  // 002  CAMBIOS
+34│                                                                                                                                                                                   │
+35│  ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────   │  sin guardar todavía                            +315 −105
+36│    la conversación sigue debajo · esc vuelve a ella                                                                                                                               │▸   src/modulo-0/fichero.ts
+37│                                                                                                                                                                                   │  ↓ 21 más
 38│  j/k fichero · ↑↓ línea · enter abre en $EDITOR · c comenta la línea · esc conversación
 cursor null
 ── 11 {"key":"j"}
- 2│  src/modulo-1/fichero.ts   +3 −1   2 de 15                                                                                                                                        │  ↑ 25 más
- 3│                                                                                                                                                                                   │    T11 tarea número 11 con un título que pide más de una
- 4│  @@ func notice(parts []string) string {                                                                                                                                          │    línea en el carril
- 5│▸   38     if len(parts) == 0 {                                                                                                                                                    │    T12 tarea número 12 con un título que pide más de una
- 6│    39       return ""                                                                                                                                                             │    línea en el carril
- 7│    40     }                                                                                                                                                                       │    T13 tarea número 13 con un título que pide más de una
- 8│    41 −   return center(strings.Join(parts, " · "), width)                                                                                                                        │    línea en el carril
- 9│    41 +   // Parte por los separadores.                                                                                                                                           │    T14 tarea número 14 con un título que pide más de una
-10│    42 +   return wrapParts(parts, " · ", width-4)                                                                                                                                 │    línea en el carril
-11│    43   }                                                                                                                                                                         │    T15 tarea número 15 con un título que pide más de una
-12│  @@ 92                                                                                                                                                                            │    línea en el carril
-13│    92   func otra() {                                                                                                                                                             │    T16 tarea número 16 con un título que pide más de una
-14│    93 +   linea0 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    línea en el carril
-15│    94 +   linea1 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    T17 tarea número 17 con un título que pide más de una
-16│    95 +   linea2 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    línea en el carril
-17│    96 +   linea3 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    T18 tarea número 18 con un título que pide más de una
-18│    97 +   linea4 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    línea en el carril
-19│    98 +   linea5 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    T19 tarea número 19 con un título que pide más de una
-20│    99 +   linea6 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    línea en el carril
-21│   100 +   linea7 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    T20 tarea número 20 con un título que pide más de una
-22│   101 +   linea8 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    línea en el carril
-23│   102 +   linea9 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    T21 tarea número 21 con un título que pide más de una
-24│   103 +   linea10 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │    línea en el carril
-25│   104 +   linea11 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │    T22 tarea número 22 con un título que pide más de una
-26│   105 +   linea12 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │    línea en el carril
-27│   106 +   linea13 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │    T23 tarea número 23 con un título que pide más de una
-28│   107 +   linea14 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │    línea en el carril
-29│   108 +   linea15 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │    T24 tarea número 24 con un título que pide más de una
-30│   109 +   linea16 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │    línea en el carril
-31│   110 +   linea17 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │  alt+t pliega
-32│   111 +   linea18 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │
-33│                                                                                                                                                                                   │  // 002  CAMBIOS
-34│                                                                                                                                                                                   │
-35│  ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────   │  src/modulo-0/fichero.ts
-36│    la conversación sigue debajo · esc vuelve a ella                                                                                                                               │▸ src/modulo-1/fichero.ts                          +3   −1
-37│                                                                                                                                                                                   │  ↓ 8 más
+ 2│  src/modulo-1/fichero.ts   +3 −1   2 de 15                                                                                                                                        │  ↑ 26 más
+ 3│  sin guardar todavía                                                                                                                                                              │    línea en el carril
+ 4│                                                                                                                                                                                   │    T12 tarea número 12 con un título que pide más de una
+ 5│  @@ func notice(parts []string) string {                                                                                                                                          │    línea en el carril
+ 6│▸   38     if len(parts) == 0 {                                                                                                                                                    │    T13 tarea número 13 con un título que pide más de una
+ 7│    39       return ""                                                                                                                                                             │    línea en el carril
+ 8│    40     }                                                                                                                                                                       │    T14 tarea número 14 con un título que pide más de una
+ 9│    41 −   return center(strings.Join(parts, " · "), width)                                                                                                                        │    línea en el carril
+10│    41 +   // Parte por los separadores.                                                                                                                                           │    T15 tarea número 15 con un título que pide más de una
+11│    42 +   return wrapParts(parts, " · ", width-4)                                                                                                                                 │    línea en el carril
+12│    43   }                                                                                                                                                                         │    T16 tarea número 16 con un título que pide más de una
+13│  @@ 92                                                                                                                                                                            │    línea en el carril
+14│    92   func otra() {                                                                                                                                                             │    T17 tarea número 17 con un título que pide más de una
+15│    93 +   linea0 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    línea en el carril
+16│    94 +   linea1 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    T18 tarea número 18 con un título que pide más de una
+17│    95 +   linea2 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    línea en el carril
+18│    96 +   linea3 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    T19 tarea número 19 con un título que pide más de una
+19│    97 +   linea4 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    línea en el carril
+20│    98 +   linea5 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    T20 tarea número 20 con un título que pide más de una
+21│    99 +   linea6 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    línea en el carril
+22│   100 +   linea7 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    T21 tarea número 21 con un título que pide más de una
+23│   101 +   linea8 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    línea en el carril
+24│   102 +   linea9 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    T22 tarea número 22 con un título que pide más de una
+25│   103 +   linea10 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │    línea en el carril
+26│   104 +   linea11 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │    T23 tarea número 23 con un título que pide más de una
+27│   105 +   linea12 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │    línea en el carril
+28│   106 +   linea13 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │    T24 tarea número 24 con un título que pide más de una
+29│   107 +   linea14 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │    línea en el carril
+30│   108 +   linea15 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │  alt+t pliega
+31│   109 +   linea16 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │
+32│   110 +   linea17 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │  // 002  CAMBIOS
+33│                                                                                                                                                                                   │
+34│                                                                                                                                                                                   │  sin guardar todavía                            +315 −105
+35│  ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────   │    src/modulo-0/fichero.ts
+36│    la conversación sigue debajo · esc vuelve a ella                                                                                                                               │▸   src/modulo-1/fichero.ts                        +3   −1
+37│                                                                                                                                                                                   │  ↓ 20 más
 ── 12 {"key":"j"}
- 2│  src/modulo-2/fichero.ts   +6 −2   3 de 15                                                                                                                                        │  ↑ 25 más
-35│  ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────   │  src/modulo-1/fichero.ts                          +3   −1
-36│    la conversación sigue debajo · esc vuelve a ella                                                                                                                               │▸ src/modulo-2/fichero.ts                          +6   −2
+ 2│  src/modulo-2/fichero.ts   +6 −2   3 de 15                                                                                                                                        │  ↑ 27 más
+ 3│  sin guardar todavía                                                                                                                                                              │    T12 tarea número 12 con un título que pide más de una
+ 4│                                                                                                                                                                                   │    línea en el carril
+ 5│  @@ func notice(parts []string) string {                                                                                                                                          │    T13 tarea número 13 con un título que pide más de una
+ 6│▸   38     if len(parts) == 0 {                                                                                                                                                    │    línea en el carril
+ 7│    39       return ""                                                                                                                                                             │    T14 tarea número 14 con un título que pide más de una
+ 8│    40     }                                                                                                                                                                       │    línea en el carril
+ 9│    41 −   return center(strings.Join(parts, " · "), width)                                                                                                                        │    T15 tarea número 15 con un título que pide más de una
+10│    41 +   // Parte por los separadores.                                                                                                                                           │    línea en el carril
+11│    42 +   return wrapParts(parts, " · ", width-4)                                                                                                                                 │    T16 tarea número 16 con un título que pide más de una
+12│    43   }                                                                                                                                                                         │    línea en el carril
+13│  @@ 92                                                                                                                                                                            │    T17 tarea número 17 con un título que pide más de una
+14│    92   func otra() {                                                                                                                                                             │    línea en el carril
+15│    93 +   linea0 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    T18 tarea número 18 con un título que pide más de una
+16│    94 +   linea1 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    línea en el carril
+17│    95 +   linea2 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    T19 tarea número 19 con un título que pide más de una
+18│    96 +   linea3 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    línea en el carril
+19│    97 +   linea4 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    T20 tarea número 20 con un título que pide más de una
+20│    98 +   linea5 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    línea en el carril
+21│    99 +   linea6 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    T21 tarea número 21 con un título que pide más de una
+22│   100 +   linea7 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    línea en el carril
+23│   101 +   linea8 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    T22 tarea número 22 con un título que pide más de una
+24│   102 +   linea9 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    línea en el carril
+25│   103 +   linea10 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │    T23 tarea número 23 con un título que pide más de una
+26│   104 +   linea11 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │    línea en el carril
+27│   105 +   linea12 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │    T24 tarea número 24 con un título que pide más de una
+28│   106 +   linea13 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │    línea en el carril
+29│   107 +   linea14 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │  alt+t pliega
+30│   108 +   linea15 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │
+31│   109 +   linea16 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │  // 002  CAMBIOS
+32│   110 +   linea17 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │
+33│                                                                                                                                                                                   │  sin guardar todavía                            +315 −105
+34│                                                                                                                                                                                   │    src/modulo-0/fichero.ts
+35│  ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────   │    src/modulo-1/fichero.ts                        +3   −1
+36│    la conversación sigue debajo · esc vuelve a ella                                                                                                                               │▸   src/modulo-2/fichero.ts                        +6   −2
+37│                                                                                                                                                                                   │  ↓ 19 más
 ── 13 {"key":"j"}
- 2│  src/modulo-3/fichero.ts   +9 −3   4 de 15                                                                                                                                        │  ↑ 25 más
-35│  ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────   │  src/modulo-2/fichero.ts                          +6   −2
-36│    la conversación sigue debajo · esc vuelve a ella                                                                                                                               │▸ src/modulo-3/fichero.ts                          +9   −3
+ 2│  src/modulo-3/fichero.ts   +9 −3   4 de 15                                                                                                                                        │  ↑ 28 más
+ 3│  sin guardar todavía                                                                                                                                                              │    línea en el carril
+ 4│                                                                                                                                                                                   │    T13 tarea número 13 con un título que pide más de una
+ 5│  @@ func notice(parts []string) string {                                                                                                                                          │    línea en el carril
+ 6│▸   38     if len(parts) == 0 {                                                                                                                                                    │    T14 tarea número 14 con un título que pide más de una
+ 7│    39       return ""                                                                                                                                                             │    línea en el carril
+ 8│    40     }                                                                                                                                                                       │    T15 tarea número 15 con un título que pide más de una
+ 9│    41 −   return center(strings.Join(parts, " · "), width)                                                                                                                        │    línea en el carril
+10│    41 +   // Parte por los separadores.                                                                                                                                           │    T16 tarea número 16 con un título que pide más de una
+11│    42 +   return wrapParts(parts, " · ", width-4)                                                                                                                                 │    línea en el carril
+12│    43   }                                                                                                                                                                         │    T17 tarea número 17 con un título que pide más de una
+13│  @@ 92                                                                                                                                                                            │    línea en el carril
+14│    92   func otra() {                                                                                                                                                             │    T18 tarea número 18 con un título que pide más de una
+15│    93 +   linea0 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    línea en el carril
+16│    94 +   linea1 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    T19 tarea número 19 con un título que pide más de una
+17│    95 +   linea2 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    línea en el carril
+18│    96 +   linea3 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    T20 tarea número 20 con un título que pide más de una
+19│    97 +   linea4 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    línea en el carril
+20│    98 +   linea5 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    T21 tarea número 21 con un título que pide más de una
+21│    99 +   linea6 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    línea en el carril
+22│   100 +   linea7 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    T22 tarea número 22 con un título que pide más de una
+23│   101 +   linea8 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    línea en el carril
+24│   102 +   linea9 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    T23 tarea número 23 con un título que pide más de una
+25│   103 +   linea10 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │    línea en el carril
+26│   104 +   linea11 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │    T24 tarea número 24 con un título que pide más de una
+27│   105 +   linea12 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │    línea en el carril
+28│   106 +   linea13 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │  alt+t pliega
+29│   107 +   linea14 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │
+30│   108 +   linea15 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │  // 002  CAMBIOS
+31│   109 +   linea16 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │
+32│   110 +   linea17 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │  sin guardar todavía                            +315 −105
+33│                                                                                                                                                                                   │    src/modulo-0/fichero.ts
+34│                                                                                                                                                                                   │    src/modulo-1/fichero.ts                        +3   −1
+35│  ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────   │    src/modulo-2/fichero.ts                        +6   −2
+36│    la conversación sigue debajo · esc vuelve a ella                                                                                                                               │▸   src/modulo-3/fichero.ts                        +9   −3
+37│                                                                                                                                                                                   │  ↓ 18 más
 ── 14 {"key":"j"}
- 2│  src/modulo-4/fichero.ts   +12 −4   5 de 15                                                                                                                                       │  ↑ 25 más
-35│  ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────   │  src/modulo-3/fichero.ts                          +9   −3
-36│    la conversación sigue debajo · esc vuelve a ella                                                                                                                               │▸ src/modulo-4/fichero.ts                         +12   −4
+ 2│  src/modulo-4/fichero.ts   +12 −4   5 de 15                                                                                                                                       │  ↑ 29 más
+ 3│  sin guardar todavía                                                                                                                                                              │    T13 tarea número 13 con un título que pide más de una
+ 4│                                                                                                                                                                                   │    línea en el carril
+ 5│  @@ func notice(parts []string) string {                                                                                                                                          │    T14 tarea número 14 con un título que pide más de una
+ 6│▸   38     if len(parts) == 0 {                                                                                                                                                    │    línea en el carril
+ 7│    39       return ""                                                                                                                                                             │    T15 tarea número 15 con un título que pide más de una
+ 8│    40     }                                                                                                                                                                       │    línea en el carril
+ 9│    41 −   return center(strings.Join(parts, " · "), width)                                                                                                                        │    T16 tarea número 16 con un título que pide más de una
+10│    41 +   // Parte por los separadores.                                                                                                                                           │    línea en el carril
+11│    42 +   return wrapParts(parts, " · ", width-4)                                                                                                                                 │    T17 tarea número 17 con un título que pide más de una
+12│    43   }                                                                                                                                                                         │    línea en el carril
+13│  @@ 92                                                                                                                                                                            │    T18 tarea número 18 con un título que pide más de una
+14│    92   func otra() {                                                                                                                                                             │    línea en el carril
+15│    93 +   linea0 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    T19 tarea número 19 con un título que pide más de una
+16│    94 +   linea1 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    línea en el carril
+17│    95 +   linea2 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    T20 tarea número 20 con un título que pide más de una
+18│    96 +   linea3 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    línea en el carril
+19│    97 +   linea4 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    T21 tarea número 21 con un título que pide más de una
+20│    98 +   linea5 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    línea en el carril
+21│    99 +   linea6 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    T22 tarea número 22 con un título que pide más de una
+22│   100 +   linea7 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    línea en el carril
+23│   101 +   linea8 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    T23 tarea número 23 con un título que pide más de una
+24│   102 +   linea9 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    línea en el carril
+25│   103 +   linea10 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │    T24 tarea número 24 con un título que pide más de una
+26│   104 +   linea11 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │    línea en el carril
+27│   105 +   linea12 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │  alt+t pliega
+28│   106 +   linea13 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │
+29│   107 +   linea14 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │  // 002  CAMBIOS
+30│   108 +   linea15 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │
+31│   109 +   linea16 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │  sin guardar todavía                            +315 −105
+32│   110 +   linea17 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │    src/modulo-0/fichero.ts
+33│                                                                                                                                                                                   │    src/modulo-1/fichero.ts                        +3   −1
+34│                                                                                                                                                                                   │    src/modulo-2/fichero.ts                        +6   −2
+35│  ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────   │    src/modulo-3/fichero.ts                        +9   −3
+36│    la conversación sigue debajo · esc vuelve a ella                                                                                                                               │▸   src/modulo-4/fichero.ts                       +12   −4
+37│                                                                                                                                                                                   │  ↓ 17 más
 ── 15 {"key":"j"}
- 2│  src/modulo-5/fichero.ts   +15 −5   6 de 15                                                                                                                                       │  ↑ 25 más
-35│  ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────   │  src/modulo-4/fichero.ts                         +12   −4
-36│    la conversación sigue debajo · esc vuelve a ella                                                                                                                               │▸ src/modulo-5/fichero.ts                         +15   −5
+ 2│  src/modulo-5/fichero.ts   +15 −5   6 de 15                                                                                                                                       │  ↑ 30 más
+ 3│  sin guardar todavía                                                                                                                                                              │    línea en el carril
+ 4│                                                                                                                                                                                   │    T14 tarea número 14 con un título que pide más de una
+ 5│  @@ func notice(parts []string) string {                                                                                                                                          │    línea en el carril
+ 6│▸   38     if len(parts) == 0 {                                                                                                                                                    │    T15 tarea número 15 con un título que pide más de una
+ 7│    39       return ""                                                                                                                                                             │    línea en el carril
+ 8│    40     }                                                                                                                                                                       │    T16 tarea número 16 con un título que pide más de una
+ 9│    41 −   return center(strings.Join(parts, " · "), width)                                                                                                                        │    línea en el carril
+10│    41 +   // Parte por los separadores.                                                                                                                                           │    T17 tarea número 17 con un título que pide más de una
+11│    42 +   return wrapParts(parts, " · ", width-4)                                                                                                                                 │    línea en el carril
+12│    43   }                                                                                                                                                                         │    T18 tarea número 18 con un título que pide más de una
+13│  @@ 92                                                                                                                                                                            │    línea en el carril
+14│    92   func otra() {                                                                                                                                                             │    T19 tarea número 19 con un título que pide más de una
+15│    93 +   linea0 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    línea en el carril
+16│    94 +   linea1 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    T20 tarea número 20 con un título que pide más de una
+17│    95 +   linea2 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    línea en el carril
+18│    96 +   linea3 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    T21 tarea número 21 con un título que pide más de una
+19│    97 +   linea4 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    línea en el carril
+20│    98 +   linea5 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    T22 tarea número 22 con un título que pide más de una
+21│    99 +   linea6 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    línea en el carril
+22│   100 +   linea7 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    T23 tarea número 23 con un título que pide más de una
+23│   101 +   linea8 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    línea en el carril
+24│   102 +   linea9 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    T24 tarea número 24 con un título que pide más de una
+25│   103 +   linea10 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │    línea en el carril
+26│   104 +   linea11 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │  alt+t pliega
+27│   105 +   linea12 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │
+28│   106 +   linea13 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │  // 002  CAMBIOS
+29│   107 +   linea14 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │
+30│   108 +   linea15 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │  sin guardar todavía                            +315 −105
+31│   109 +   linea16 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │    src/modulo-0/fichero.ts
+32│   110 +   linea17 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │    src/modulo-1/fichero.ts                        +3   −1
+33│                                                                                                                                                                                   │    src/modulo-2/fichero.ts                        +6   −2
+34│                                                                                                                                                                                   │    src/modulo-3/fichero.ts                        +9   −3
+35│  ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────   │    src/modulo-4/fichero.ts                       +12   −4
+36│    la conversación sigue debajo · esc vuelve a ella                                                                                                                               │▸   src/modulo-5/fichero.ts                       +15   −5
+37│                                                                                                                                                                                   │  ↓ 16 más
 ── 16 {"key":"j"}
- 2│  src/modulo-6/fichero.ts   +18 −6   7 de 15                                                                                                                                       │  ↑ 25 más
-35│  ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────   │  src/modulo-5/fichero.ts                         +15   −5
-36│    la conversación sigue debajo · esc vuelve a ella                                                                                                                               │▸ src/modulo-6/fichero.ts                         +18   −6
+ 2│  src/modulo-6/fichero.ts   +18 −6   7 de 15                                                                                                                                       │  ↑ 31 más
+ 3│  sin guardar todavía                                                                                                                                                              │    T14 tarea número 14 con un título que pide más de una
+ 4│                                                                                                                                                                                   │    línea en el carril
+ 5│  @@ func notice(parts []string) string {                                                                                                                                          │    T15 tarea número 15 con un título que pide más de una
+ 6│▸   38     if len(parts) == 0 {                                                                                                                                                    │    línea en el carril
+ 7│    39       return ""                                                                                                                                                             │    T16 tarea número 16 con un título que pide más de una
+ 8│    40     }                                                                                                                                                                       │    línea en el carril
+ 9│    41 −   return center(strings.Join(parts, " · "), width)                                                                                                                        │    T17 tarea número 17 con un título que pide más de una
+10│    41 +   // Parte por los separadores.                                                                                                                                           │    línea en el carril
+11│    42 +   return wrapParts(parts, " · ", width-4)                                                                                                                                 │    T18 tarea número 18 con un título que pide más de una
+12│    43   }                                                                                                                                                                         │    línea en el carril
+13│  @@ 92                                                                                                                                                                            │    T19 tarea número 19 con un título que pide más de una
+14│    92   func otra() {                                                                                                                                                             │    línea en el carril
+15│    93 +   linea0 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    T20 tarea número 20 con un título que pide más de una
+16│    94 +   linea1 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    línea en el carril
+17│    95 +   linea2 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    T21 tarea número 21 con un título que pide más de una
+18│    96 +   linea3 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    línea en el carril
+19│    97 +   linea4 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    T22 tarea número 22 con un título que pide más de una
+20│    98 +   linea5 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    línea en el carril
+21│    99 +   linea6 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    T23 tarea número 23 con un título que pide más de una
+22│   100 +   linea7 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    línea en el carril
+23│   101 +   linea8 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    T24 tarea número 24 con un título que pide más de una
+24│   102 +   linea9 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    línea en el carril
+25│   103 +   linea10 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │  alt+t pliega
+26│   104 +   linea11 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │
+27│   105 +   linea12 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │  // 002  CAMBIOS
+28│   106 +   linea13 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │
+29│   107 +   linea14 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │  sin guardar todavía                            +315 −105
+30│   108 +   linea15 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │    src/modulo-0/fichero.ts
+31│   109 +   linea16 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │    src/modulo-1/fichero.ts                        +3   −1
+32│   110 +   linea17 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │    src/modulo-2/fichero.ts                        +6   −2
+33│                                                                                                                                                                                   │    src/modulo-3/fichero.ts                        +9   −3
+34│                                                                                                                                                                                   │    src/modulo-4/fichero.ts                       +12   −4
+35│  ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────   │    src/modulo-5/fichero.ts                       +15   −5
+36│    la conversación sigue debajo · esc vuelve a ella                                                                                                                               │▸   src/modulo-6/fichero.ts                       +18   −6
+37│                                                                                                                                                                                   │  ↓ 15 más
 ── 17 {"key":"j"}
- 2│  src/modulo-7/fichero.ts   +21 −7   8 de 15                                                                                                                                       │  ↑ 25 más
-35│  ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────   │  src/modulo-6/fichero.ts                         +18   −6
-36│    la conversación sigue debajo · esc vuelve a ella                                                                                                                               │▸ src/modulo-7/fichero.ts                         +21   −7
+ 2│  src/modulo-7/fichero.ts   +21 −7   8 de 15                                                                                                                                       │  ↑ 32 más
+ 3│  sin guardar todavía                                                                                                                                                              │    línea en el carril
+ 4│                                                                                                                                                                                   │    T15 tarea número 15 con un título que pide más de una
+ 5│  @@ func notice(parts []string) string {                                                                                                                                          │    línea en el carril
+ 6│▸   38     if len(parts) == 0 {                                                                                                                                                    │    T16 tarea número 16 con un título que pide más de una
+ 7│    39       return ""                                                                                                                                                             │    línea en el carril
+ 8│    40     }                                                                                                                                                                       │    T17 tarea número 17 con un título que pide más de una
+ 9│    41 −   return center(strings.Join(parts, " · "), width)                                                                                                                        │    línea en el carril
+10│    41 +   // Parte por los separadores.                                                                                                                                           │    T18 tarea número 18 con un título que pide más de una
+11│    42 +   return wrapParts(parts, " · ", width-4)                                                                                                                                 │    línea en el carril
+12│    43   }                                                                                                                                                                         │    T19 tarea número 19 con un título que pide más de una
+13│  @@ 92                                                                                                                                                                            │    línea en el carril
+14│    92   func otra() {                                                                                                                                                             │    T20 tarea número 20 con un título que pide más de una
+15│    93 +   linea0 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    línea en el carril
+16│    94 +   linea1 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    T21 tarea número 21 con un título que pide más de una
+17│    95 +   linea2 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    línea en el carril
+18│    96 +   linea3 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    T22 tarea número 22 con un título que pide más de una
+19│    97 +   linea4 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    línea en el carril
+20│    98 +   linea5 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    T23 tarea número 23 con un título que pide más de una
+21│    99 +   linea6 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    línea en el carril
+22│   100 +   linea7 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    T24 tarea número 24 con un título que pide más de una
+23│   101 +   linea8 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    línea en el carril
+24│   102 +   linea9 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │  alt+t pliega
+25│   103 +   linea10 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │
+26│   104 +   linea11 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │  // 002  CAMBIOS
+27│   105 +   linea12 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │
+28│   106 +   linea13 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │  sin guardar todavía                            +315 −105
+29│   107 +   linea14 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │    src/modulo-0/fichero.ts
+30│   108 +   linea15 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │    src/modulo-1/fichero.ts                        +3   −1
+31│   109 +   linea16 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │    src/modulo-2/fichero.ts                        +6   −2
+32│   110 +   linea17 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │    src/modulo-3/fichero.ts                        +9   −3
+33│                                                                                                                                                                                   │    src/modulo-4/fichero.ts                       +12   −4
+34│                                                                                                                                                                                   │    src/modulo-5/fichero.ts                       +15   −5
+35│  ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────   │    src/modulo-6/fichero.ts                       +18   −6
+36│    la conversación sigue debajo · esc vuelve a ella                                                                                                                               │▸   src/modulo-7/fichero.ts                       +21   −7
+37│                                                                                                                                                                                   │  ↓ 14 más
 ── 18 {"key":"j"}
- 2│  src/modulo-8/fichero.ts   +24 −8   9 de 15                                                                                                                                       │  ↑ 25 más
-35│  ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────   │  src/modulo-7/fichero.ts                         +21   −7
-36│    la conversación sigue debajo · esc vuelve a ella                                                                                                                               │▸ src/modulo-8/fichero.ts                         +24   −8
+ 2│  src/modulo-8/fichero.ts   +24 −8   9 de 15                                                                                                                                       │  ↑ 33 más
+ 3│  sin guardar todavía                                                                                                                                                              │    T15 tarea número 15 con un título que pide más de una
+ 4│                                                                                                                                                                                   │    línea en el carril
+ 5│  @@ func notice(parts []string) string {                                                                                                                                          │    T16 tarea número 16 con un título que pide más de una
+ 6│▸   38     if len(parts) == 0 {                                                                                                                                                    │    línea en el carril
+ 7│    39       return ""                                                                                                                                                             │    T17 tarea número 17 con un título que pide más de una
+ 8│    40     }                                                                                                                                                                       │    línea en el carril
+ 9│    41 −   return center(strings.Join(parts, " · "), width)                                                                                                                        │    T18 tarea número 18 con un título que pide más de una
+10│    41 +   // Parte por los separadores.                                                                                                                                           │    línea en el carril
+11│    42 +   return wrapParts(parts, " · ", width-4)                                                                                                                                 │    T19 tarea número 19 con un título que pide más de una
+12│    43   }                                                                                                                                                                         │    línea en el carril
+13│  @@ 92                                                                                                                                                                            │    T20 tarea número 20 con un título que pide más de una
+14│    92   func otra() {                                                                                                                                                             │    línea en el carril
+15│    93 +   linea0 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    T21 tarea número 21 con un título que pide más de una
+16│    94 +   linea1 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    línea en el carril
+17│    95 +   linea2 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    T22 tarea número 22 con un título que pide más de una
+18│    96 +   linea3 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    línea en el carril
+19│    97 +   linea4 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    T23 tarea número 23 con un título que pide más de una
+20│    98 +   linea5 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    línea en el carril
+21│    99 +   linea6 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    T24 tarea número 24 con un título que pide más de una
+22│   100 +   linea7 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    línea en el carril
+23│   101 +   linea8 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │  alt+t pliega
+24│   102 +   linea9 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │
+25│   103 +   linea10 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │  // 002  CAMBIOS
+26│   104 +   linea11 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │
+27│   105 +   linea12 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │  sin guardar todavía                            +315 −105
+28│   106 +   linea13 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │    src/modulo-0/fichero.ts
+29│   107 +   linea14 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │    src/modulo-1/fichero.ts                        +3   −1
+30│   108 +   linea15 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │    src/modulo-2/fichero.ts                        +6   −2
+31│   109 +   linea16 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │    src/modulo-3/fichero.ts                        +9   −3
+32│   110 +   linea17 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │    src/modulo-4/fichero.ts                       +12   −4
+33│                                                                                                                                                                                   │    src/modulo-5/fichero.ts                       +15   −5
+34│                                                                                                                                                                                   │    src/modulo-6/fichero.ts                       +18   −6
+35│  ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────   │    src/modulo-7/fichero.ts                       +21   −7
+36│    la conversación sigue debajo · esc vuelve a ella                                                                                                                               │▸   src/modulo-8/fichero.ts                       +24   −8
+37│                                                                                                                                                                                   │  ↓ 13 más
 ── 19 {"key":"j"}
- 2│  src/modulo-9/fichero.ts   +27 −9   10 de 15                                                                                                                                      │  ↑ 25 más
-35│  ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────   │  src/modulo-8/fichero.ts                         +24   −8
-36│    la conversación sigue debajo · esc vuelve a ella                                                                                                                               │▸ src/modulo-9/fichero.ts                         +27   −9
+ 2│  src/modulo-9/fichero.ts   +27 −9   10 de 15                                                                                                                                      │  ↑ 34 más
+ 3│  sin guardar todavía                                                                                                                                                              │    línea en el carril
+ 4│                                                                                                                                                                                   │    T16 tarea número 16 con un título que pide más de una
+ 5│  @@ func notice(parts []string) string {                                                                                                                                          │    línea en el carril
+ 6│▸   38     if len(parts) == 0 {                                                                                                                                                    │    T17 tarea número 17 con un título que pide más de una
+ 7│    39       return ""                                                                                                                                                             │    línea en el carril
+ 8│    40     }                                                                                                                                                                       │    T18 tarea número 18 con un título que pide más de una
+ 9│    41 −   return center(strings.Join(parts, " · "), width)                                                                                                                        │    línea en el carril
+10│    41 +   // Parte por los separadores.                                                                                                                                           │    T19 tarea número 19 con un título que pide más de una
+11│    42 +   return wrapParts(parts, " · ", width-4)                                                                                                                                 │    línea en el carril
+12│    43   }                                                                                                                                                                         │    T20 tarea número 20 con un título que pide más de una
+13│  @@ 92                                                                                                                                                                            │    línea en el carril
+14│    92   func otra() {                                                                                                                                                             │    T21 tarea número 21 con un título que pide más de una
+15│    93 +   linea0 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    línea en el carril
+16│    94 +   linea1 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    T22 tarea número 22 con un título que pide más de una
+17│    95 +   linea2 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    línea en el carril
+18│    96 +   linea3 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    T23 tarea número 23 con un título que pide más de una
+19│    97 +   linea4 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    línea en el carril
+20│    98 +   linea5 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    T24 tarea número 24 con un título que pide más de una
+21│    99 +   linea6 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    línea en el carril
+22│   100 +   linea7 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │  alt+t pliega
+23│   101 +   linea8 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │
+24│   102 +   linea9 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │  // 002  CAMBIOS
+25│   103 +   linea10 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │
+26│   104 +   linea11 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │  sin guardar todavía                            +315 −105
+27│   105 +   linea12 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │    src/modulo-0/fichero.ts
+28│   106 +   linea13 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │    src/modulo-1/fichero.ts                        +3   −1
+29│   107 +   linea14 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │    src/modulo-2/fichero.ts                        +6   −2
+30│   108 +   linea15 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │    src/modulo-3/fichero.ts                        +9   −3
+31│   109 +   linea16 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │    src/modulo-4/fichero.ts                       +12   −4
+32│   110 +   linea17 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │    src/modulo-5/fichero.ts                       +15   −5
+33│                                                                                                                                                                                   │    src/modulo-6/fichero.ts                       +18   −6
+34│                                                                                                                                                                                   │    src/modulo-7/fichero.ts                       +21   −7
+35│  ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────   │    src/modulo-8/fichero.ts                       +24   −8
+36│    la conversación sigue debajo · esc vuelve a ella                                                                                                                               │▸   src/modulo-9/fichero.ts                       +27   −9
+37│                                                                                                                                                                                   │  ↓ 12 más
 ── 20 {"key":"k"}
- 2│  src/modulo-8/fichero.ts   +24 −8   9 de 15                                                                                                                                       │  ↑ 25 más
-35│  ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────   │  src/modulo-7/fichero.ts                         +21   −7
-36│    la conversación sigue debajo · esc vuelve a ella                                                                                                                               │▸ src/modulo-8/fichero.ts                         +24   −8
+ 2│  src/modulo-8/fichero.ts   +24 −8   9 de 15                                                                                                                                       │  ↑ 33 más
+ 3│  sin guardar todavía                                                                                                                                                              │    T15 tarea número 15 con un título que pide más de una
+ 4│                                                                                                                                                                                   │    línea en el carril
+ 5│  @@ func notice(parts []string) string {                                                                                                                                          │    T16 tarea número 16 con un título que pide más de una
+ 6│▸   38     if len(parts) == 0 {                                                                                                                                                    │    línea en el carril
+ 7│    39       return ""                                                                                                                                                             │    T17 tarea número 17 con un título que pide más de una
+ 8│    40     }                                                                                                                                                                       │    línea en el carril
+ 9│    41 −   return center(strings.Join(parts, " · "), width)                                                                                                                        │    T18 tarea número 18 con un título que pide más de una
+10│    41 +   // Parte por los separadores.                                                                                                                                           │    línea en el carril
+11│    42 +   return wrapParts(parts, " · ", width-4)                                                                                                                                 │    T19 tarea número 19 con un título que pide más de una
+12│    43   }                                                                                                                                                                         │    línea en el carril
+13│  @@ 92                                                                                                                                                                            │    T20 tarea número 20 con un título que pide más de una
+14│    92   func otra() {                                                                                                                                                             │    línea en el carril
+15│    93 +   linea0 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    T21 tarea número 21 con un título que pide más de una
+16│    94 +   linea1 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    línea en el carril
+17│    95 +   linea2 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    T22 tarea número 22 con un título que pide más de una
+18│    96 +   linea3 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    línea en el carril
+19│    97 +   linea4 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    T23 tarea número 23 con un título que pide más de una
+20│    98 +   linea5 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    línea en el carril
+21│    99 +   linea6 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    T24 tarea número 24 con un título que pide más de una
+22│   100 +   linea7 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    línea en el carril
+23│   101 +   linea8 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │  alt+t pliega
+24│   102 +   linea9 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │
+25│   103 +   linea10 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │  // 002  CAMBIOS
+26│   104 +   linea11 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │
+27│   105 +   linea12 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │  sin guardar todavía                            +315 −105
+28│   106 +   linea13 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │    src/modulo-0/fichero.ts
+29│   107 +   linea14 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │    src/modulo-1/fichero.ts                        +3   −1
+30│   108 +   linea15 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │    src/modulo-2/fichero.ts                        +6   −2
+31│   109 +   linea16 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │    src/modulo-3/fichero.ts                        +9   −3
+32│   110 +   linea17 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │    src/modulo-4/fichero.ts                       +12   −4
+33│                                                                                                                                                                                   │    src/modulo-5/fichero.ts                       +15   −5
+34│                                                                                                                                                                                   │    src/modulo-6/fichero.ts                       +18   −6
+35│  ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────   │    src/modulo-7/fichero.ts                       +21   −7
+36│    la conversación sigue debajo · esc vuelve a ella                                                                                                                               │▸   src/modulo-8/fichero.ts                       +24   −8
+37│                                                                                                                                                                                   │  ↓ 13 más
 ── 21 {"wheel":1,"at":[20,5]}
- 5│    38     if len(parts) == 0 {                                                                                                                                                    │    T12 tarea número 12 con un título que pide más de una
- 8│▸   41 −   return center(strings.Join(parts, " · "), width)                                                                                                                        │    línea en el carril
+ 6│    38     if len(parts) == 0 {                                                                                                                                                    │    línea en el carril
+ 9│▸   41 −   return center(strings.Join(parts, " · "), width)                                                                                                                        │    T18 tarea número 18 con un título que pide más de una
 ── 22 {"key":"pgdown"}
- 8│    41 −   return center(strings.Join(parts, " · "), width)                                                                                                                        │    línea en el carril
-23│▸  102 +   linea9 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    T21 tarea número 21 con un título que pide más de una
+ 9│    41 −   return center(strings.Join(parts, " · "), width)                                                                                                                        │    T18 tarea número 18 con un título que pide más de una
+24│▸  102 +   linea9 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │
 ── 23 {"key":"pgup"}
- 8│▸   41 −   return center(strings.Join(parts, " · "), width)                                                                                                                        │    línea en el carril
-23│   102 +   linea9 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    T21 tarea número 21 con un título que pide más de una
+ 9│▸   41 −   return center(strings.Join(parts, " · "), width)                                                                                                                        │    T18 tarea número 18 con un título que pide más de una
+24│   102 +   linea9 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │
 ── 24 {"key":"ctrl+b"}
  2│  src/modulo-8/fichero.ts   +24 −8   9 de 15
- 3│
- 4│  @@ func notice(parts []string) string {
- 5│    38     if len(parts) == 0 {
- 6│    39       return ""
- 7│    40     }
- 8│▸   41 −   return center(strings.Join(parts, " · "), width)
- 9│    41 +   // Parte por los separadores.
-10│    42 +   return wrapParts(parts, " · ", width-4)
-11│    43   }
-12│  @@ 92
-13│    92   func otra() {
-14│    93 +   linea0 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"
-15│    94 +   linea1 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"
-16│    95 +   linea2 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"
-17│    96 +   linea3 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"
-18│    97 +   linea4 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"
-19│    98 +   linea5 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"
-20│    99 +   linea6 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"
-21│   100 +   linea7 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"
-22│   101 +   linea8 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"
-23│   102 +   linea9 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"
-24│   103 +   linea10 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"
-25│   104 +   linea11 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"
-26│   105 +   linea12 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"
-27│   106 +   linea13 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"
-28│   107 +   linea14 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"
-29│   108 +   linea15 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"
-30│   109 +   linea16 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"
-31│   110 +   linea17 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"
+ 3│  sin guardar todavía
+ 4│
+ 5│  @@ func notice(parts []string) string {
+ 6│    38     if len(parts) == 0 {
+ 7│    39       return ""
+ 8│    40     }
+ 9│▸   41 −   return center(strings.Join(parts, " · "), width)
+10│    41 +   // Parte por los separadores.
+11│    42 +   return wrapParts(parts, " · ", width-4)
+12│    43   }
+13│  @@ 92
+14│    92   func otra() {
+15│    93 +   linea0 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"
+16│    94 +   linea1 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"
+17│    95 +   linea2 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"
+18│    96 +   linea3 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"
+19│    97 +   linea4 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"
+20│    98 +   linea5 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"
+21│    99 +   linea6 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"
+22│   100 +   linea7 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"
+23│   101 +   linea8 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"
+24│   102 +   linea9 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"
+25│   103 +   linea10 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"
+26│   104 +   linea11 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"
+27│   105 +   linea12 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"
+28│   106 +   linea13 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"
+29│   107 +   linea14 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"
+30│   108 +   linea15 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"
+31│   109 +   linea16 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"
 32│
 33│
 34│  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 35│    la conversación sigue debajo · esc vuelve a ella
 36│
 37│  j/k fichero · ↑↓ línea · enter abre en $EDITOR · c comenta la línea · esc conversación
-38│  9/24 ▸ T10 tarea número 10 con un título que pide más de una línea en el carril  ·  15 cambios  ·  auto medium  ·  ctx 38%
+38│  9/24 ▸ T10 tarea número 10 con un título que pide más de una línea en el carril  ·  15 sin guardar  ·  auto medium  ·  ctx 38%
 ── 25 {"key":"ctrl+b"}
- 2│  src/modulo-8/fichero.ts   +24 −8   9 de 15                                                                                                                                       │  ↑ 25 más
- 3│                                                                                                                                                                                   │    T11 tarea número 11 con un título que pide más de una
- 4│  @@ func notice(parts []string) string {                                                                                                                                          │    línea en el carril
- 5│    38     if len(parts) == 0 {                                                                                                                                                    │    T12 tarea número 12 con un título que pide más de una
- 6│    39       return ""                                                                                                                                                             │    línea en el carril
- 7│    40     }                                                                                                                                                                       │    T13 tarea número 13 con un título que pide más de una
- 8│▸   41 −   return center(strings.Join(parts, " · "), width)                                                                                                                        │    línea en el carril
- 9│    41 +   // Parte por los separadores.                                                                                                                                           │    T14 tarea número 14 con un título que pide más de una
-10│    42 +   return wrapParts(parts, " · ", width-4)                                                                                                                                 │    línea en el carril
-11│    43   }                                                                                                                                                                         │    T15 tarea número 15 con un título que pide más de una
-12│  @@ 92                                                                                                                                                                            │    línea en el carril
-13│    92   func otra() {                                                                                                                                                             │    T16 tarea número 16 con un título que pide más de una
-14│    93 +   linea0 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    línea en el carril
-15│    94 +   linea1 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    T17 tarea número 17 con un título que pide más de una
-16│    95 +   linea2 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    línea en el carril
-17│    96 +   linea3 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    T18 tarea número 18 con un título que pide más de una
-18│    97 +   linea4 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    línea en el carril
-19│    98 +   linea5 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    T19 tarea número 19 con un título que pide más de una
-20│    99 +   linea6 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    línea en el carril
-21│   100 +   linea7 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    T20 tarea número 20 con un título que pide más de una
-22│   101 +   linea8 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    línea en el carril
-23│   102 +   linea9 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    T21 tarea número 21 con un título que pide más de una
-24│   103 +   linea10 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │    línea en el carril
-25│   104 +   linea11 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │    T22 tarea número 22 con un título que pide más de una
-26│   105 +   linea12 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │    línea en el carril
-27│   106 +   linea13 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │    T23 tarea número 23 con un título que pide más de una
-28│   107 +   linea14 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │    línea en el carril
-29│   108 +   linea15 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │    T24 tarea número 24 con un título que pide más de una
-30│   109 +   linea16 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │    línea en el carril
-31│   110 +   linea17 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │  alt+t pliega
-32│   111 +   linea18 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │
-33│                                                                                                                                                                                   │  // 002  CAMBIOS
-34│                                                                                                                                                                                   │
-35│  ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────   │  src/modulo-7/fichero.ts                         +21   −7
-36│    la conversación sigue debajo · esc vuelve a ella                                                                                                                               │▸ src/modulo-8/fichero.ts                         +24   −8
-37│                                                                                                                                                                                   │  ↓ 8 más
+ 2│  src/modulo-8/fichero.ts   +24 −8   9 de 15                                                                                                                                       │  ↑ 33 más
+ 3│  sin guardar todavía                                                                                                                                                              │    T15 tarea número 15 con un título que pide más de una
+ 4│                                                                                                                                                                                   │    línea en el carril
+ 5│  @@ func notice(parts []string) string {                                                                                                                                          │    T16 tarea número 16 con un título que pide más de una
+ 6│    38     if len(parts) == 0 {                                                                                                                                                    │    línea en el carril
+ 7│    39       return ""                                                                                                                                                             │    T17 tarea número 17 con un título que pide más de una
+ 8│    40     }                                                                                                                                                                       │    línea en el carril
+ 9│▸   41 −   return center(strings.Join(parts, " · "), width)                                                                                                                        │    T18 tarea número 18 con un título que pide más de una
+10│    41 +   // Parte por los separadores.                                                                                                                                           │    línea en el carril
+11│    42 +   return wrapParts(parts, " · ", width-4)                                                                                                                                 │    T19 tarea número 19 con un título que pide más de una
+12│    43   }                                                                                                                                                                         │    línea en el carril
+13│  @@ 92                                                                                                                                                                            │    T20 tarea número 20 con un título que pide más de una
+14│    92   func otra() {                                                                                                                                                             │    línea en el carril
+15│    93 +   linea0 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    T21 tarea número 21 con un título que pide más de una
+16│    94 +   linea1 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    línea en el carril
+17│    95 +   linea2 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    T22 tarea número 22 con un título que pide más de una
+18│    96 +   linea3 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    línea en el carril
+19│    97 +   linea4 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    T23 tarea número 23 con un título que pide más de una
+20│    98 +   linea5 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    línea en el carril
+21│    99 +   linea6 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    T24 tarea número 24 con un título que pide más de una
+22│   100 +   linea7 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │    línea en el carril
+23│   101 +   linea8 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │  alt+t pliega
+24│   102 +   linea9 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                           │
+25│   103 +   linea10 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │  // 002  CAMBIOS
+26│   104 +   linea11 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │
+27│   105 +   linea12 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │  sin guardar todavía                            +315 −105
+28│   106 +   linea13 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │    src/modulo-0/fichero.ts
+29│   107 +   linea14 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │    src/modulo-1/fichero.ts                        +3   −1
+30│   108 +   linea15 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │    src/modulo-2/fichero.ts                        +6   −2
+31│   109 +   linea16 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │    src/modulo-3/fichero.ts                        +9   −3
+32│   110 +   linea17 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"                                                          │    src/modulo-4/fichero.ts                       +12   −4
+33│                                                                                                                                                                                   │    src/modulo-5/fichero.ts                       +15   −5
+34│                                                                                                                                                                                   │    src/modulo-6/fichero.ts                       +18   −6
+35│  ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────   │    src/modulo-7/fichero.ts                       +21   −7
+36│    la conversación sigue debajo · esc vuelve a ella                                                                                                                               │▸   src/modulo-8/fichero.ts                       +24   −8
+37│                                                                                                                                                                                   │  ↓ 13 más
 38│  j/k fichero · ↑↓ línea · enter abre en $EDITOR · c comenta la línea · esc conversación
 ── 26 {"key":"esc"}
  0│  n_ein   sesión                                                                                                                                                                                                            proyecto · preview
@@ -450,9 +747,9 @@ cursor [4,36]
 25│                                                                                                                                                                                   │
 26│                                                                                                                                                                                   │  // 002  CAMBIOS
 27│                                                                                                                                                                                   │
-28│                                                                                                                                                                                   │  src/modulo-0/fichero.ts
-29│                                                                                                                                                                                   │  src/modulo-1/fichero.ts                          +3   −1
-30│                                                                                                                                                                                   │  … 13 más
+28│                                                                                                                                                                                   │  sin guardar todavía                            +315 −105
+29│                                                                                                                                                                                   │    src/modulo-0/fichero.ts
+30│                                                                                                                                                                                   │    …
 31│                                                                                                                                                                                   │
 32│                                                                                                                                                                                   │  // 003  SESIÓN
 33│                                                                                                                                                                                   │
@@ -530,7 +827,7 @@ cursor [4,36]
 35│  ▸ cuéntame qué necesitas
 36│
 37│  enter envía · ? ayuda · ctrl+c salir
-38│  9/24 ▸ T10 tarea número 10 con un título que pide más de una línea en el carril  ·  15 cambios  ·  auto medium  ·  ctx 38%
+38│  9/24 ▸ T10 tarea número 10 con un título que pide más de una línea en el carril  ·  15 sin guardar  ·  auto medium  ·  ctx 38%
 cursor [4,35]
 ── 31 {"key":"alt+t"}
  2│                                                                                                                                                                                   │  ↑ 6 más
@@ -600,7 +897,7 @@ cursor [4,36]
 25│  ▸ cuéntame qué necesitas
 26│
 27│  enter envía · ? ayuda · ctrl+c salir
-28│  9/24 ▸ T10 tarea número 10 con un título que pide más de una línea en el carril  ·  15 cambios
+28│  9/24 ▸ T10 tarea número 10 con un título que pide más de una línea en el carril
 29│
 cursor [4,25]
 ── 33 {"key":"alt+t"}

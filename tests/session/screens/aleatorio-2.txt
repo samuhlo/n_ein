@@ -96,9 +96,9 @@ cursor [7,30]
 17│                                                                                                                           «structure»│    «muted»T15 tarea número 15 con un título que p…
 18│                                                                                                                           «structure»│  «faint»… 13 más · alt+t
 20│                                                                                                                           «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
-22│                                                                                                                           «structure»│  «muted»src/modulo-0/fichero.ts
-23│                                                                                                                           «structure»│  «muted»src/modulo-1/fichero.ts            «added»+3   «removed»−1
-24│                                                                                                                           «structure»│  «faint»… 13 más
+22│                                                                                                                           «structure»│  «concrete»sin guardar todavía              «added»+315 «removed»−105
+23│                                                                                                                           «structure»│    «muted»src/modulo-0/fichero.ts
+24│                                                                                                                           «structure»│    «faint»…
 26│                                                                                                                           «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
 28│                                                                                                                           «structure»│  «faint»modelo    «muted»auto · medium
 29│  «structure»──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────   │  «faint»rama      «muted»feat/aviso-80col
@@ -110,8 +110,8 @@ cursor [10,30]
  6│  «removed»× falló                                                                                                                  «structure»│
 ── 16 {"event":{"type":"text","block":1,"text":"\n\n"}}
 ── 17 {"event":{"type":"question","question":{"id":"p1","method":"select","title":"¿Sigo?","options":["una — con nota","dos"],"message":"un mensaje"}}}
-22│  «structure»──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────   │  «muted»src/modulo-0/fichero.ts
-24│  «yellow»// «structure»001  «concrete»DECISIÓN                                                                                                         «structure»│  «faint»… 13 más
+22│  «structure»──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────   │  «concrete»sin guardar todavía              «added»+315 «removed»−105
+24│  «yellow»// «structure»001  «concrete»DECISIÓN                                                                                                         «structure»│    «faint»…
 26│  «concrete»¿Sigo?                                                                                                                   «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
 27│  «concrete»un mensaje                                                                                                               «structure»│
 29│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»una«/focusBand»               «faint/focusBand»con«/focusBand» «faint/focusBand»nota«/focusBand»                                                                                          «»   «structure»│  «faint»rama      «muted»feat/aviso-80col
@@ -153,9 +153,9 @@ cursor null
 30│                                                                           «structure»│
 31│                                                                           «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
 32│                                                                           «structure»│
-33│  «structure»──────────────────────────────────────────────────────────────────────   │  «muted»src/modulo-0/fichero.ts
-34│                                                                           «structure»│  «muted»src/modulo-1/fichero.ts  «added»+3   «removed»−1
-35│  «yellow»// «structure»001  «concrete»DECISIÓN                                                         «structure»│  «faint»… 13 más
+33│  «structure»──────────────────────────────────────────────────────────────────────   │  «concrete»sin guardar todavía    «added»+315 «removed»−105
+34│                                                                           «structure»│    «muted»…/modulo-0/fichero.ts
+35│  «yellow»// «structure»001  «concrete»DECISIÓN                                                         «structure»│    «faint»…
 36│                                                                           «structure»│
 37│  «concrete»¿Sigo?                                                                   «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
 38│  «concrete»un mensaje                                                               «structure»│

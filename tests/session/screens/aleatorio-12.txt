@@ -88,9 +88,9 @@ cursor [4,19]
 30│                                                                                                                           │
 31│                                                                                                                           │  // 002  CHANGES
 32│                                                                                                                           │
-33│                                                                                                                           │  src/modulo-0/fichero.ts
-34│                                                                                                                           │  src/modulo-1/fichero.ts            +3   −1
-35│                                                                                                                           │  … 13 more
+33│                                                                                                                           │  not committed yet                +315 −105
+34│                                                                                                                           │    src/modulo-0/fichero.ts
+35│                                                                                                                           │    …
 36│                                                                                                                           │
 37│                                                                                                                           │  // 003  SESSION
 38│  ? tasks show in the rail, from 110 columns                                                                               │
@@ -134,10 +134,10 @@ cursor null
 12│                                                                                   │
 13│                                                                                   │  // 002  CHANGES
 14│                                                                                   │
-15│                                                                                   │  go/cmd/n-ein/ui.go       +9   −3
-16│                                                                                   │  go/cmd/n-ein/ui_test.go +14
-17│                                                                                   │  …pa/notas-de-version.md+120−1040
-18│                                                                                   │  imagen.png
+15│                                                                                   │  not committed yet     +143 −1043
+16│                                                                                   │    go/cmd/n-ein/ui.go     +9   −3
+17│                                                                                   │    imagen.png
+18│                                                                                   │    + 1 for tests · 1 for docs
 19│                                                                                   │
 20│                                                                                   │  // 003  SESSION
 21│                                                                                   │
@@ -204,10 +204,10 @@ cursor [6,41]
 12│                                                                                                                           │
 13│                                                                                                                           │  // 002  CHANGES
 14│                                                                                                                           │
-15│                                                                                                                           │  go/cmd/n-ein/ui.go                 +9   −3
-16│                                                                                                                           │  go/cmd/n-ein/ui_test.go           +14
-17│                                                                                                                           │  …que/no/quepa/notas-de-version.md+120−1040
-18│                                                                                                                           │  imagen.png
+15│                                                                                                                           │  not committed yet               +143 −1043
+16│                                                                                                                           │    go/cmd/n-ein/ui.go               +9   −3
+17│                                                                                                                           │    imagen.png
+18│                                                                                                                           │    + 1 for tests · 1 for docs
 19│                                                                                                                           │
 20│                                                                                                                           │  // 003  SESSION
 21│                                                                                                                           │
@@ -243,7 +243,7 @@ cursor [6,41]
 ── 41 {"event":{"type":"text","block":1,"text":"// 003 Titulo\n"}}
 14│  // 003 Titulo                                                                                                            │
 ── 42 {"event":{"type":"text","block":1,"text":"```\n"}}
-15│  │                                                                                                                        │  go/cmd/n-ein/ui.go                 +9   −3
+15│  │                                                                                                                        │  not committed yet               +143 −1043
 ── 43 {"event":{"type":"toolEnd","id":"t4","name":"bash","output":"línea 1\nlínea 2\nlínea 3\nlínea 4\nlínea 5\nlínea 6\nlínea 7\nlínea 8\nlínea 9\nlínea 10\nlínea 11\nlínea 12\nlínea 13\nlínea 14\nlínea 15\nlínea 16\nlínea 17\nlínea 18\nlínea 19\nlínea 20\nlínea 21\nlínea 22\nlínea 23\nlínea 24\nlínea 25\nlínea 26\nlínea 27\nlínea 28\nlínea 29\nlínea 30\nlínea 31\nlínea 32\nlínea 33\nlínea 34\nlínea 35\nlínea 36\nlínea 37\nlínea 38\nlínea 39\nlínea 40\nlínea 41\nlínea 42\nlínea 43\nlínea 44\nlínea 45\nlínea 46\nlínea 47\nlínea 48\nlínea 49\nlínea 50","failed":false,"ran":true}}
 12│  ▸ searches  x · notas.md  · 50 results                                                                                   │
 ── 44 {"wait":80}
@@ -252,7 +252,7 @@ cursor [6,41]
 11│  ▪ lists     docs/guia.md  · no results                                                                                   │    T6 revisar en Herdr y por ssh
 12│  ▪ searches  x · notas.md  · 50 results                                                                                   │
 ── 45 {"event":{"type":"text","block":1,"text":"Un parrafo con **negrita** y `codigo`. "}}
-15│  │ Un parrafo con **negrita** y `codigo`.                                                                                 │  go/cmd/n-ein/ui.go                 +9   −3
+15│  │ Un parrafo con **negrita** y `codigo`.                                                                                 │  not committed yet               +143 −1043
 ── 46 {"text":"corta el aviso en dos"}
 41│  ▸ shcorta el aviso en dos                                                                                                │
 cursor [27,41]
@@ -271,9 +271,9 @@ cursor [4,41]
  9│  ▪ asks        · no answer                                                                                                │
 10│  · interrupted                                                                                                            │  // 002  CHANGES
 11│  ▪ lists     docs/guia.md  · no results                                                                                   │
-12│  ▪ searches  x · notas.md  · 50 results                                                                                   │  go/cmd/n-ein/ui.go                 +9   −3
-13│                                                                                                                           │  go/cmd/n-ein/ui_test.go           +14
-14│  // 003 Titulo                                                                                                            │  … 2 more
+12│  ▪ searches  x · notas.md  · 50 results                                                                                   │  not committed yet               +143 −1043
+13│                                                                                                                           │    go/cmd/n-ein/ui.go               +9   −3
+14│  // 003 Titulo                                                                                                            │    …
 15│  │ Un parrafo con **negrita** y `codigo`.                                                                                 │
 16│  ? tasks show in the rail, from 110 columns                                                                               │  // 003  SESSION
 17│                                                                                                                           │
@@ -288,7 +288,7 @@ cursor [4,20]
  8│  ✓ edits     docs/guia.md  · edited                                                                                       │  … 4 more · alt+t
  9│  ✓ asks        · no answer                                                                                                │
 11│  ✓ lists     docs/guia.md  · no results                                                                                   │
-12│  ✓ searches  x · notas.md  · 50 results                                                                                   │  go/cmd/n-ein/ui.go                 +9   −3
+12│  ✓ searches  x · notas.md  · 50 results                                                                                   │  not committed yet               +143 −1043
 ── 51 {"key":"ctrl+b"}
  2│  ──┼──────────
  3│  1 │ dos y mas                                                                                                                                                          ┃
@@ -310,7 +310,7 @@ cursor [4,20]
 19│
 20│
 21│  enter sends · tab blocks · ? help · ctrl+c quit
-22│  2/5 ▸ T3 partir el aviso por sus separadores sin cortar ninguna palabra  ·  4 changes  ·  auto medium  ·  ctx 38%
+22│  2/5 ▸ T3 partir el aviso por sus separadores sin cortar ninguna palabra  ·  4 unsaved  ·  auto medium  ·  ctx 38%
 cursor [4,19]
 ── 52 {"key":"ctrl+o"}
  2│    │ línea 32

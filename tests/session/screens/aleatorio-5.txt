@@ -109,7 +109,7 @@ título ▸ n_ein · proyecto · exploring
 13│  ctrl+t         ocultar o mostrar el razonamiento
 14│  ctrl+o         desplegar o plegar la salida de las herramientas
 15│  alt+t          desplegar o plegar las tareas del carril
-16│  alt+c          ver toda la rama o solo lo que está sin commit
+16│  alt+c          abrir o plegar los pasos de CAMBIOS
 17│  ?              todas las teclas
 18│  /permisos      Cambiar el modo de permisos
 19│  /nein:estado   Estado del encargo
@@ -137,7 +137,7 @@ cursor null
 13│  ctrl+t         ocultar o mostrar el razonamiento                                 │
 14│  ctrl+o         desplegar o plegar la salida de las herramientas                  │  modelo    auto · medium
 15│  alt+t          desplegar o plegar las tareas del carril                          │  rama
-16│  alt+c          ver toda la rama o solo lo que está sin commit                    │
+16│  alt+c          abrir o plegar los pasos de CAMBIOS                               │
 17│   _   exploring…  2 s · esc interrumpe                                            │  contexto     –
 18│                                                                                   │
 19│  ──────────────────────────────────────────────────────────────────────────────   │
@@ -150,7 +150,7 @@ cursor null
 12│  ctrl+t         ocultar o mostrar el razonamiento                                 │  // 003  SESIÓN
 13│  ctrl+o         desplegar o plegar la salida de las herramientas                  │
 14│  alt+t          desplegar o plegar las tareas del carril                          │  modelo    auto · medium
-15│  alt+c          ver toda la rama o solo lo que está sin commit                    │  rama
+15│  alt+c          abrir o plegar los pasos de CAMBIOS                               │  rama
 16│  ?              todas las teclas                                                  │
 20│  ▸ c█                                                                             │
 ── 20 {"key":"ctrl+o"}
@@ -192,9 +192,9 @@ título n_ein · proyecto
  7│                                                                                   │  ▸ T3 partir el aviso por sus se…
  8│                                                                                   │  … 4 más · alt+t
 10│                                                                                   │  // 002  CAMBIOS
-12│                                                                                   │  go/cmd/n-ein/ui.go       +9   −3
-13│                                                                                   │  go/cmd/n-ein/ui_test.go +14
-14│                                                                                   │  … 2 más
+12│                                                                                   │  sin guardar todavía   +143 −1043
+13│                                                                                   │    go/cmd/n-ein/ui.go     +9   −3
+14│                                                                                   │    …
 15│                                                                                   │
 16│                                                                                   │  // 003  SESIÓN
 17│                                                                                   │
@@ -214,7 +214,7 @@ título n_ein · proyecto
  9│                                                                                   ┃
 10│  ▸ lee       README.md                                                            ┃  // 002  CAMBIOS
 11│  · interrumpido                                                                   ┃
-13│  ───────────────────────────────────────────────────────────── ↑ rueda o re pág   │  go/cmd/n-ein/ui_test.go +14
+13│  ───────────────────────────────────────────────────────────── ↑ rueda o re pág   │    go/cmd/n-ein/ui.go     +9   −3
 15│  // 001  DECISIÓN                                                                 │
 17│  ¿Sigo?                                                                           │
 18│  un mensaje                                                                       │  modelo    auto · medium
@@ -408,7 +408,7 @@ título ? n_ein · proyecto
  5│  // 001  PERFIL                                                           │  … 4 más · alt+t
  7│  un mensaje                                                               │  // 002  CAMBIOS
  8│                                                                           │
- 9│  ▸ no                                                                     │  … 4 más
+ 9│  ▸ no                                                                     │  sin guardar todavía   +143 −1043
 10│    sí                                                                     │
 11│                                                                           │  ↓ 6 más
 ── 89 {"event":{"type":"toolStart","id":"t9","name":"write","args":{"path":"go/cmd/n-ein/ui_test.go","command":"bun test","pattern":"x"}}}

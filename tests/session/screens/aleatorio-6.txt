@@ -257,9 +257,9 @@ cursor null
 30│                                                                                   «structure»│
 31│                                                                                   «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
 32│                                                                                   «structure»│
-33│                                                                                   «structure»│  «muted»src/modulo-0/fichero.ts
-34│                                                                                   «structure»│  «muted»src/modulo-1/fichero.ts  «added»+3   «removed»−1
-35│                                                                                   «structure»│  «faint»… 13 más
+33│                                                                                   «structure»│  «concrete»sin guardar todavía    «added»+315 «removed»−105
+34│                                                                                   «structure»│    «muted»…/modulo-0/fichero.ts
+35│                                                                                   «structure»│    «faint»…
 36│                                                                                   «structure»│
 37│                                                                                   «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
 38│                                                                                   «structure»│

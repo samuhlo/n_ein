@@ -15,10 +15,10 @@
 12│  «muted»ctrl+o   «faint»desplegar la salida de las herramientas                                 «structure»│
 13│                                                                                   «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
 14│                                                                                   «structure»│
-15│                                                                                   «structure»│  «muted»go/cmd/n-ein/ui.go       «added»+9   «removed»−3
-16│                                                                                   «structure»│  «muted»go/cmd/n-ein/ui_test.go «added»+14
-17│                                                                                   «structure»│  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
-18│                                                                                   «structure»│  «muted»imagen.png
+15│                                                                                   «structure»│  «concrete»sin guardar todavía   «added»+143 «removed»−1043
+16│                                                                                   «structure»│    «muted»go/cmd/n-ein/ui.go     «added»+9   «removed»−3
+17│                                                                                   «structure»│    «muted»imagen.png
+18│                                                                                   «structure»│    «faint»+ 1 de pruebas · 1 de documen…
 19│                                                                                   «structure»│
 20│                                                                                   «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
 21│                                                                                   «structure»│
@@ -51,10 +51,10 @@ cursor [4,30]
 12│  «muted»ctrl+b         «faint»ocultar o mostrar el carril                                       «structure»│
 13│  «muted»ctrl+t         «faint»ocultar o mostrar el razonamiento                                 «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
 14│  «muted»ctrl+o         «faint»desplegar o plegar la salida de las herramientas                  «structure»│
-15│  «muted»alt+t          «faint»desplegar o plegar las tareas del carril                          «structure»│  «muted»go/cmd/n-ein/ui.go       «added»+9   «removed»−3
-16│  «muted»alt+c          «faint»ver toda la rama o solo lo que está sin commit                    «structure»│  «muted»go/cmd/n-ein/ui_test.go «added»+14
-17│  «muted»?              «faint»todas las teclas                                                  «structure»│  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
-18│  «muted»/permisos      «faint»Cambiar el modo de permisos                                       «structure»│  «muted»imagen.png
+15│  «muted»alt+t          «faint»desplegar o plegar las tareas del carril                          «structure»│  «concrete»sin guardar todavía   «added»+143 «removed»−1043
+16│  «muted»alt+c          «faint»abrir o plegar los pasos de CAMBIOS                               «structure»│    «muted»go/cmd/n-ein/ui.go     «added»+9   «removed»−3
+17│  «muted»?              «faint»todas las teclas                                                  «structure»│    «muted»imagen.png
+18│  «muted»/permisos      «faint»Cambiar el modo de permisos                                       «structure»│    «faint»+ 1 de pruebas · 1 de documen…
 19│  «muted»/nein:estado   «faint»Estado del encargo                                                «structure»│
 20│  «muted»/skill:review  «faint»Review the changes since a fixed point against what was asked …   «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
 30│  «yellow»▸ «faint»escribe para filtrar                                                           «structure»│
@@ -92,10 +92,10 @@ cursor null
 12│  «muted»ctrl+b         «faint»ocultar o mostrar el carril                                                                                                     «structure»│
 13│«yellow/focusBand»▸«/focusBand» «concrete/focusBand»ctrl+t«/focusBand»         «faint/focusBand»ocultar«/focusBand» «faint/focusBand»o«/focusBand» «faint/focusBand»mostrar«/focusBand» «faint/focusBand»el«/focusBand» «faint/focusBand»razonamiento«/focusBand»                                                                                            «»   «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
 14│  «muted»ctrl+o         «faint»desplegar o plegar la salida de las herramientas                                                                                «structure»│
-15│  «muted»alt+t          «faint»desplegar o plegar las tareas del carril                                                                                        «structure»│  «muted»go/cmd/n-ein/ui.go                         «added»+9   «removed»−3
-16│  «muted»alt+c          «faint»ver toda la rama o solo lo que está sin commit                                                                                  «structure»│  «muted»go/cmd/n-ein/ui_test.go                   «added»+14
-17│  «muted»?              «faint»todas las teclas                                                                                                                «structure»│  «muted»…ga/para/que/no/quepa/notas-de-version.md«added»+120«removed»−1040
-18│  «muted»/permisos      «faint»Cambiar el modo de permisos                                                                                                     «structure»│  «muted»imagen.png
+15│  «muted»alt+t          «faint»desplegar o plegar las tareas del carril                                                                                        «structure»│  «concrete»sin guardar todavía                     «added»+143 «removed»−1043
+16│  «muted»alt+c          «faint»abrir o plegar los pasos de CAMBIOS                                                                                             «structure»│    «muted»go/cmd/n-ein/ui.go                       «added»+9   «removed»−3
+17│  «muted»?              «faint»todas las teclas                                                                                                                «structure»│    «muted»imagen.png
+18│  «muted»/permisos      «faint»Cambiar el modo de permisos                                                                                                     «structure»│    «faint»+ 1 de pruebas · 1 de documentación
 19│  «muted»/nein:estado   «faint»Estado del encargo                                                                                                              «structure»│
 20│  «muted»/skill:review  «faint»Review the changes since a fixed point against what was asked and the repo's standards, probing the behaviour                   «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
 21│                                                                                                                                                 «structure»│
@@ -143,10 +143,10 @@ cursor null
 12│  «muted»ctrl+b         «faint»ocultar o mostrar el carril                                       «structure»│
 13│«yellow/focusBand»▸«/focusBand» «concrete/focusBand»ctrl+t«/focusBand»         «faint/focusBand»ocultar«/focusBand» «faint/focusBand»o«/focusBand» «faint/focusBand»mostrar«/focusBand» «faint/focusBand»el«/focusBand» «faint/focusBand»razonamiento«/focusBand»                              «»   «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
 14│  «muted»ctrl+o         «faint»desplegar o plegar la salida de las herramientas                  «structure»│
-15│  «muted»alt+t          «faint»desplegar o plegar las tareas del carril                          «structure»│  «muted»go/cmd/n-ein/ui.go       «added»+9   «removed»−3
-16│  «muted»alt+c          «faint»ver toda la rama o solo lo que está sin commit                    «structure»│  «muted»go/cmd/n-ein/ui_test.go «added»+14
-17│  «muted»?              «faint»todas las teclas                                                  «structure»│  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
-18│  «muted»/permisos      «faint»Cambiar el modo de permisos                                       «structure»│  «muted»imagen.png
+15│  «muted»alt+t          «faint»desplegar o plegar las tareas del carril                          «structure»│  «concrete»sin guardar todavía   «added»+143 «removed»−1043
+16│  «muted»alt+c          «faint»abrir o plegar los pasos de CAMBIOS                               «structure»│    «muted»go/cmd/n-ein/ui.go     «added»+9   «removed»−3
+17│  «muted»?              «faint»todas las teclas                                                  «structure»│    «muted»imagen.png
+18│  «muted»/permisos      «faint»Cambiar el modo de permisos                                       «structure»│    «faint»+ 1 de pruebas · 1 de documen…
 19│  «muted»/nein:estado   «faint»Estado del encargo                                                «structure»│
 20│  «muted»/skill:review  «faint»Review the changes since a fixed point against what was asked …   «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
 21│                                                                                   «structure»│
@@ -178,10 +178,10 @@ cursor null
 12│  «muted»ctrl+b         «faint»ocultar o mostrar el carril                             «structure»│
 13│«yellow/focusBand»▸«/focusBand» «concrete/focusBand»ctrl+t«/focusBand»         «faint/focusBand»ocultar«/focusBand» «faint/focusBand»o«/focusBand» «faint/focusBand»mostrar«/focusBand» «faint/focusBand»el«/focusBand» «faint/focusBand»razonamiento«/focusBand»                    «»   «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
 14│  «muted»ctrl+o         «faint»desplegar o plegar la salida de las herramientas        «structure»│
-15│  «muted»alt+t          «faint»desplegar o plegar las tareas del carril                «structure»│  «muted»go/cmd/n-ein/ui.go       «added»+9   «removed»−3
-16│  «muted»alt+c          «faint»ver toda la rama o solo lo que está sin commit          «structure»│  «muted»go/cmd/n-ein/ui_test.go «added»+14
-17│  «muted»?              «faint»todas las teclas                                        «structure»│  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
-18│  «muted»/permisos      «faint»Cambiar el modo de permisos                             «structure»│  «muted»imagen.png
+15│  «muted»alt+t          «faint»desplegar o plegar las tareas del carril                «structure»│  «concrete»sin guardar todavía   «added»+143 «removed»−1043
+16│  «muted»alt+c          «faint»abrir o plegar los pasos de CAMBIOS                     «structure»│    «muted»go/cmd/n-ein/ui.go     «added»+9   «removed»−3
+17│  «muted»?              «faint»todas las teclas                                        «structure»│    «muted»imagen.png
+18│  «muted»/permisos      «faint»Cambiar el modo de permisos                             «structure»│    «faint»+ 1 de pruebas · 1 de documen…
 19│  «muted»/nein:estado   «faint»Estado del encargo                                      «structure»│
 20│  «muted»/skill:review  «faint»Review the changes since a fixed point against what …   «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
 21│                                                                         «structure»│
@@ -209,7 +209,7 @@ cursor null
 13│«yellow/focusBand»▸«/focusBand» «concrete/focusBand»ctrl+t«/focusBand»         «faint/focusBand»ocultar«/focusBand» «faint/focusBand»o«/focusBand» «faint/focusBand»mostrar«/focusBand» «faint/focusBand»el«/focusBand» «faint/focusBand»razonamiento«/focusBand»                                                         
 14│  «muted»ctrl+o         «faint»desplegar o plegar la salida de las herramientas
 15│  «muted»alt+t          «faint»desplegar o plegar las tareas del carril
-16│  «muted»alt+c          «faint»ver toda la rama o solo lo que está sin commit
+16│  «muted»alt+c          «faint»abrir o plegar los pasos de CAMBIOS
 17│  «muted»?              «faint»todas las teclas
 18│  «muted»/permisos      «faint»Cambiar el modo de permisos
 19│  «muted»/nein:estado   «faint»Estado del encargo
@@ -221,7 +221,7 @@ cursor null
 25│  «yellow»▸ «faint»escribe para filtrar
 26│
 27│  «faint»↑↓ mover · enter elige · esc vuelve
-28│  «muted»2/5 «yellow»▸ «muted»T3 partir el aviso por sus separadores sin cortar ninguna palabra  «faint»·  4 cambios  ·  auto medium
+28│  «muted»2/5 «yellow»▸ «muted»T3 partir el aviso por sus separadores sin cortar ninguna palabra  «faint»·  4 sin guardar  ·  auto medium
 ── 11 {"resize":[80,24]}
 24 filas
  0│  «concrete»n«yellow»_«concrete»ein   «muted»acciones                                          «faint»proyecto · preview
@@ -286,10 +286,10 @@ cursor null
 12│  «muted»ctrl+b         «faint»ocultar o mostrar el carril                                       «structure»│
 13│«yellow/focusBand»▸«/focusBand» «concrete/focusBand»ctrl+t«/focusBand»         «faint/focusBand»ocultar«/focusBand» «faint/focusBand»o«/focusBand» «faint/focusBand»mostrar«/focusBand» «faint/focusBand»el«/focusBand» «faint/focusBand»razonamiento«/focusBand»                              «»   «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
 14│  «muted»ctrl+o         «faint»desplegar o plegar la salida de las herramientas                  «structure»│
-15│  «muted»alt+t          «faint»desplegar o plegar las tareas del carril                          «structure»│  «muted»go/cmd/n-ein/ui.go       «added»+9   «removed»−3
-16│  «muted»alt+c          «faint»ver toda la rama o solo lo que está sin commit                    «structure»│  «muted»go/cmd/n-ein/ui_test.go «added»+14
-17│  «muted»?              «faint»todas las teclas                                                  «structure»│  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
-18│  «muted»/permisos      «faint»Cambiar el modo de permisos                                       «structure»│  «muted»imagen.png
+15│  «muted»alt+t          «faint»desplegar o plegar las tareas del carril                          «structure»│  «concrete»sin guardar todavía   «added»+143 «removed»−1043
+16│  «muted»alt+c          «faint»abrir o plegar los pasos de CAMBIOS                               «structure»│    «muted»go/cmd/n-ein/ui.go     «added»+9   «removed»−3
+17│  «muted»?              «faint»todas las teclas                                                  «structure»│    «muted»imagen.png
+18│  «muted»/permisos      «faint»Cambiar el modo de permisos                                       «structure»│    «faint»+ 1 de pruebas · 1 de documen…
 19│  «muted»/nein:estado   «faint»Estado del encargo                                                «structure»│
 20│  «muted»/skill:review  «faint»Review the changes since a fixed point against what was asked …   «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
 21│                                                                                   «structure»│
@@ -318,10 +318,10 @@ cursor null
 12│                                                                                   «structure»│
 13│                                                                                   «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
 14│                                                                                   «structure»│
-15│                                                                                   «structure»│  «muted»go/cmd/n-ein/ui.go       «added»+9   «removed»−3
-16│                                                                                   «structure»│  «muted»go/cmd/n-ein/ui_test.go «added»+14
-17│                                                                                   «structure»│  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
-18│                                                                                   «structure»│  «muted»imagen.png
+15│                                                                                   «structure»│  «concrete»sin guardar todavía   «added»+143 «removed»−1043
+16│                                                                                   «structure»│    «muted»go/cmd/n-ein/ui.go     «added»+9   «removed»−3
+17│                                                                                   «structure»│    «muted»imagen.png
+18│                                                                                   «structure»│    «faint»+ 1 de pruebas · 1 de documen…
 19│                                                                                   «structure»│
 20│                                                                                   «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
 30│  «yellow»▸ «concrete»tare«/concrete» «»                                                                          «structure»│
@@ -342,10 +342,10 @@ cursor null
 15│                                                                                   «structure»│
 16│                                                                                   «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
 17│                                                                                   «structure»│
-18│                                                                                   «structure»│  «muted»go/cmd/n-ein/ui.go       «added»+9   «removed»−3
-19│                                                                                   «structure»│  «muted»go/cmd/n-ein/ui_test.go «added»+14
-20│                                                                                   «structure»│  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
-21│                                                                                   «structure»│  «muted»imagen.png
+18│                                                                                   «structure»│  «concrete»sin guardar todavía   «added»+143 «removed»−1043
+19│                                                                                   «structure»│    «muted»go/cmd/n-ein/ui.go     «added»+9   «removed»−3
+20│                                                                                   «structure»│    «muted»imagen.png
+21│                                                                                   «structure»│    «faint»+ 1 de pruebas · 1 de documen…
 22│                                                                                   «structure»│
 23│                                                                                   «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
 25│                                                                                   «structure»│  «faint»modelo    «muted»auto · medium
@@ -370,11 +370,11 @@ cursor [4,30]
 13│  «muted»ctrl+t         «faint»ocultar o mostrar el razonamiento                                 «structure»│    «muted»T6 revisar en Herdr y por ssh
 14│  «muted»ctrl+o         «faint»desplegar o plegar la salida de las herramientas                  «structure»│  «faint»alt+t pliega
 15│  «muted»alt+t          «faint»desplegar o plegar las tareas del carril                          «structure»│
-16│  «muted»alt+c          «faint»ver toda la rama o solo lo que está sin commit                    «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
+16│  «muted»alt+c          «faint»abrir o plegar los pasos de CAMBIOS                               «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
 17│  «muted»?              «faint»todas las teclas                                                  «structure»│
-18│  «muted»/permisos      «faint»Cambiar el modo de permisos                                       «structure»│  «muted»go/cmd/n-ein/ui.go       «added»+9   «removed»−3
-19│  «muted»/nein:estado   «faint»Estado del encargo                                                «structure»│  «muted»go/cmd/n-ein/ui_test.go «added»+14
-20│  «muted»/skill:review  «faint»Review the changes since a fixed point against what was asked …   «structure»│  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
+18│  «muted»/permisos      «faint»Cambiar el modo de permisos                                       «structure»│  «concrete»sin guardar todavía   «added»+143 «removed»−1043
+19│  «muted»/nein:estado   «faint»Estado del encargo                                                «structure»│    «muted»go/cmd/n-ein/ui.go     «added»+9   «removed»−3
+20│  «muted»/skill:review  «faint»Review the changes since a fixed point against what was asked …   «structure»│    «muted»imagen.png
 30│  «yellow»▸ «faint»escribe para filtrar                                                           «structure»│
 32│  «faint»↑↓ mover · enter elige · esc vuelve
 cursor null
@@ -394,9 +394,9 @@ cursor null
 15│                                                                                   «structure»│
 16│                                                                                   «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
 17│                                                                                   «structure»│
-18│                                                                                   «structure»│  «muted»go/cmd/n-ein/ui.go       «added»+9   «removed»−3
-19│                                                                                   «structure»│  «muted»go/cmd/n-ein/ui_test.go «added»+14
-20│                                                                                   «structure»│  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
+18│                                                                                   «structure»│  «concrete»sin guardar todavía   «added»+143 «removed»−1043
+19│                                                                                   «structure»│    «muted»go/cmd/n-ein/ui.go     «added»+9   «removed»−3
+20│                                                                                   «structure»│    «muted»imagen.png
 30│  «yellow»▸ «concrete»revi«/concrete» «»                                                                          «structure»│
 ── 20 {"key":"enter"}
  0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                                    «faint»proyecto · preview
@@ -432,11 +432,11 @@ cursor [4,30]
 13│  «muted»ctrl+t         «faint»ocultar o mostrar el razonamiento                                 «structure»│    «muted»T6 revisar en Herdr y por ssh
 14│  «muted»ctrl+o         «faint»desplegar o plegar la salida de las herramientas                  «structure»│  «faint»alt+t pliega
 15│  «muted»alt+t          «faint»desplegar o plegar las tareas del carril                          «structure»│
-16│  «muted»alt+c          «faint»ver toda la rama o solo lo que está sin commit                    «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
+16│  «muted»alt+c          «faint»abrir o plegar los pasos de CAMBIOS                               «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
 17│  «muted»?              «faint»todas las teclas                                                  «structure»│
-18│  «muted»/permisos      «faint»Cambiar el modo de permisos                                       «structure»│  «muted»go/cmd/n-ein/ui.go       «added»+9   «removed»−3
-19│  «muted»/nein:estado   «faint»Estado del encargo                                                «structure»│  «muted»go/cmd/n-ein/ui_test.go «added»+14
-20│  «muted»/skill:review  «faint»Review the changes since a fixed point against what was asked …   «structure»│  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
+18│  «muted»/permisos      «faint»Cambiar el modo de permisos                                       «structure»│  «concrete»sin guardar todavía   «added»+143 «removed»−1043
+19│  «muted»/nein:estado   «faint»Estado del encargo                                                «structure»│    «muted»go/cmd/n-ein/ui.go     «added»+9   «removed»−3
+20│  «muted»/skill:review  «faint»Review the changes since a fixed point against what was asked …   «structure»│    «muted»imagen.png
 30│  «yellow»▸ «faint»escribe para filtrar                                                           «structure»│
 32│  «faint»↑↓ mover · enter elige · esc vuelve
 cursor null
@@ -456,9 +456,9 @@ cursor null
 15│                                                                                   «structure»│
 16│                                                                                   «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
 17│                                                                                   «structure»│
-18│                                                                                   «structure»│  «muted»go/cmd/n-ein/ui.go       «added»+9   «removed»−3
-19│                                                                                   «structure»│  «muted»go/cmd/n-ein/ui_test.go «added»+14
-20│                                                                                   «structure»│  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
+18│                                                                                   «structure»│  «concrete»sin guardar todavía   «added»+143 «removed»−1043
+19│                                                                                   «structure»│    «muted»go/cmd/n-ein/ui.go     «added»+9   «removed»−3
+20│                                                                                   «structure»│    «muted»imagen.png
 30│  «yellow»▸ «concrete»zzzz«/concrete» «»                                                                          «structure»│
 ── 24 {"key":"enter"}
 ── 25 {"key":"backspace"}
@@ -519,10 +519,10 @@ cursor null
 14│                                                                                                                                                 «structure»│
 15│                                                                                                                                                 «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
 16│                                                                                                                                                 «structure»│
-17│                                                                                                                                                 «structure»│  «muted»go/cmd/n-ein/ui.go                         «added»+9   «removed»−3
-18│                                                                                                                                                 «structure»│  «muted»go/cmd/n-ein/ui_test.go                   «added»+14
-19│                                                                                                                                                 «structure»│  «muted»…ga/para/que/no/quepa/notas-de-version.md«added»+120«removed»−1040
-20│                                                                                                                                                 «structure»│  «muted»imagen.png
+17│                                                                                                                                                 «structure»│  «concrete»sin guardar todavía                     «added»+143 «removed»−1043
+18│                                                                                                                                                 «structure»│    «muted»go/cmd/n-ein/ui.go                       «added»+9   «removed»−3
+19│                                                                                                                                                 «structure»│    «muted»imagen.png
+20│                                                                                                                                                 «structure»│    «faint»+ 1 de pruebas · 1 de documentación
 21│                                                                                                                                                 «structure»│
 22│                                                                                                                                                 «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
 23│                                                                                                                                                 «structure»│
@@ -571,10 +571,10 @@ cursor null
 15│                                                                                   «structure»│
 16│                                                                                   «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
 17│                                                                                   «structure»│
-18│                                                                                   «structure»│  «muted»go/cmd/n-ein/ui.go       «added»+9   «removed»−3
-19│                                                                                   «structure»│  «muted»go/cmd/n-ein/ui_test.go «added»+14
-20│                                                                                   «structure»│  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
-21│                                                                                   «structure»│  «muted»imagen.png
+18│                                                                                   «structure»│  «concrete»sin guardar todavía   «added»+143 «removed»−1043
+19│                                                                                   «structure»│    «muted»go/cmd/n-ein/ui.go     «added»+9   «removed»−3
+20│                                                                                   «structure»│    «muted»imagen.png
+21│                                                                                   «structure»│    «faint»+ 1 de pruebas · 1 de documen…
 22│                                                                                   «structure»│
 23│                                                                                   «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
 24│                                                                                   «structure»│
@@ -606,9 +606,9 @@ cursor null
 15│                                                                         «structure»│
 16│                                                                         «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
 17│                                                                         «structure»│
-18│                                                                         «structure»│  «muted»go/cmd/n-ein/ui.go       «added»+9   «removed»−3
-19│                                                                         «structure»│  «muted»go/cmd/n-ein/ui_test.go «added»+14
-20│                                                                         «structure»│  «faint»… 2 más
+18│                                                                         «structure»│  «concrete»sin guardar todavía   «added»+143 «removed»−1043
+19│                                                                         «structure»│    «muted»go/cmd/n-ein/ui.go     «added»+9   «removed»−3
+20│                                                                         «structure»│    «faint»…
 21│                                                                         «structure»│
 22│                                                                         «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
 23│                                                                         «structure»│
@@ -646,7 +646,7 @@ cursor null
 25│  «yellow»▸ «faint»escribe para filtrar
 26│
 27│  «faint»↑↓ mover · enter elige · esc vuelve
-28│  «muted»2/5 «yellow»▸ «muted»T3 partir el aviso por sus separadores sin cortar ninguna palabra  «faint»·  4 cambios  ·  auto medium
+28│  «muted»2/5 «yellow»▸ «muted»T3 partir el aviso por sus separadores sin cortar ninguna palabra  «faint»·  4 sin guardar  ·  auto medium
 ── 33 {"resize":[80,24]}
 24 filas
  0│  «concrete»n«yellow»_«concrete»ein   «muted»sesiones                                          «faint»proyecto · preview
@@ -700,10 +700,10 @@ cursor null
 15│                                                                                   «structure»│
 16│                                                                                   «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
 17│                                                                                   «structure»│
-18│                                                                                   «structure»│  «muted»go/cmd/n-ein/ui.go       «added»+9   «removed»−3
-19│                                                                                   «structure»│  «muted»go/cmd/n-ein/ui_test.go «added»+14
-20│                                                                                   «structure»│  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
-21│                                                                                   «structure»│  «muted»imagen.png
+18│                                                                                   «structure»│  «concrete»sin guardar todavía   «added»+143 «removed»−1043
+19│                                                                                   «structure»│    «muted»go/cmd/n-ein/ui.go     «added»+9   «removed»−3
+20│                                                                                   «structure»│    «muted»imagen.png
+21│                                                                                   «structure»│    «faint»+ 1 de pruebas · 1 de documen…
 22│                                                                                   «structure»│
 23│                                                                                   «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
 24│                                                                                   «structure»│

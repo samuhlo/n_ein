@@ -7,13 +7,13 @@
 import { WHEEL_LINES } from "./conversation.ts";
 import { diffRow } from "./difftext.ts";
 import { C } from "./paint.ts";
-import { changesShown } from "./rail.ts";
 import { plainFoot, viewport } from "./screen.ts";
 import type { Session, View } from "./session.ts";
+import { changesShown } from "./steps.ts";
 import { truncate } from "./text.ts";
 
 // La cabecera de la pantalla, el pie de la vista y la del fichero.
-const AROUND = 2 + 7 + 2;
+const AROUND = 2 + 7 + 3;
 
 // La primera fila que no es cabecera de bloque, desde `from` y en ese sentido.
 function lineFrom(s: Session, from: number, step: number): number | undefined {
@@ -24,15 +24,16 @@ function lineFrom(s: Session, from: number, step: number): number | undefined {
 const moveLine = (s: Session, step: number): void => { s.line = lineFrom(s, s.line + step, step) ?? s.line; };
 
 export function loadDiff(s: Session): void {
-  const { list, since } = changesShown(s), file = list[s.picked], root = s.rail.root || s.options.project;
+  const file = changesShown(s)[s.picked], root = s.rail.root || s.options.project;
   if (!file) return;
-  const { path } = file;
+  const { path, commit } = file;
   s.run(async () => {
-    const rows = await s.options.diff(root, file, since);
-    // CORTE -> Mientras se cargaba pudo elegirse otro fichero, o cambiar contra qué se compara.
-    const now = changesShown(s);
-    if (!s.changes || now.list[s.picked]?.path !== path || now.since !== since) return;
-    const fresh = s.diffPath !== path;
+    const rows = await s.options.diff(root, file);
+    // CORTE -> Mientras se cargaba pudo elegirse otro fichero, o guardarse este en un commit.
+    const now = changesShown(s)[s.picked];
+    if (!s.changes || now?.path !== path || now.commit !== commit) return;
+    const fresh = s.diffPath !== path || s.diffCommit !== commit;
+    s.diffCommit = commit;
     s.diffPath = path;
     s.diffRows = rows;
     if (fresh || s.line >= rows.length) s.line = lineFrom(s, 0, 1) ?? 0;
@@ -49,16 +50,7 @@ function pick(s: Session, index: number): void {
 export function openChanges(s: Session, index = s.picked): void {
   s.changes = true;
   s.focus = false;
-  pick(s, Math.min(index, changesShown(s).list.length - 1));
-}
-
-/** Alterna entre toda la rama y lo que está sin commit; con la vista abierta, sigue en el mismo fichero si está en las dos. */
-export function turnScope(s: Session): void {
-  if (!s.rail.own) return s.say("warning", s.w.noOwnCommits);
-  // Con la vista delante, pasar a una lista vacía la cerraría sin decir por qué.
-  if (s.changes && !s.looseOnly && s.rail.changes.length === 0) return s.say("warning", s.w.allCommitted);
-  s.looseOnly = !s.looseOnly;
-  if (s.changes) pick(s, Math.max(0, changesShown(s).list.findIndex(({ path }) => path === s.diffPath)));
+  pick(s, Math.min(index, changesShown(s).length - 1));
 }
 
 function comment(s: Session): void {
@@ -80,7 +72,7 @@ export const changesLayer: View = {
     const move = (step: number, times = 1): void => { while (times-- > 0) moveLine(s, step); };
     switch (name) {
       case "esc": s.changes = false; break;
-      case "j": if (s.picked + 1 < changesShown(s).list.length) pick(s, s.picked + 1); break;
+      case "j": if (s.picked + 1 < changesShown(s).length) pick(s, s.picked + 1); break;
       case "k": if (s.picked > 0) pick(s, s.picked - 1); break;
       case "down": move(1); break;
       case "up": move(-1); break;
@@ -96,12 +88,14 @@ export const changesLayer: View = {
     }
   },
   body(s, width, rows) {
-    const p = s.p, { list } = changesShown(s), file = list[s.picked];
+    const p = s.p, list = changesShown(s), file = list[s.picked];
     if (!file) return { lines: [p.fg(C.faint, s.w.railNoChanges)], marked: -1 };
     const added = file.added > 0 ? p.fg(C.added, `   +${file.added}`) : "";
     const removed = file.removed > 0 ? p.fg(C.removed, `${added ? " " : "   "}−${file.removed}`) : "";
     const position = p.fg(C.faint, `   ${s.w.position(s.picked + 1, list.length)}`);
-    const lines = [p.bold(p.fg(C.concrete, truncate(file.path, Math.max(8, width - 24)))) + added + removed + position, ""];
+    // De qué paso es: el diff de un commit es lo que cambió en él, no lo que hay ahora.
+    const step = s.rail.commits.find(({ id }) => id === file.commit), from = step ? `${s.w.ago(s.now - step.when)} · ${step.title}` : s.w.unsavedYet;
+    const lines = [p.bold(p.fg(C.concrete, truncate(file.path, Math.max(8, width - 24)))) + added + removed + position, p.fg(C.faint, truncate(from, width)), ""];
     const room = Math.max(1, rows - lines.length);
     // La cabecera de bloque que precede a la línea se ve con ella.
     const top = Math.max(0, Math.min(s.line < 1 ? s.line - 1 : s.line >= room ? s.line - room + 1 : 0, s.diffRows.length - room));
@@ -113,5 +107,5 @@ export const changesLayer: View = {
     return { lines, marked };
   },
   foot: (s, width, across) =>
-    plainFoot(s, width, across, [`  ${s.p.fg(C.faint, truncate(s.w.changesHint, Math.max(1, width - 2)))}`, ""], s.rail.own ? s.w.keysOwnChanges : s.w.keysChanges),
+    plainFoot(s, width, across, [`  ${s.p.fg(C.faint, truncate(s.w.changesHint, Math.max(1, width - 2)))}`, ""], s.w.keysChanges),
 };

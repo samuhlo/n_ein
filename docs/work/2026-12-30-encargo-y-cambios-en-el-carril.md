@@ -3,7 +3,7 @@
 Estado: activo · Rama: feat/encargo-que-permanece · Tests: `./scripts/check.sh`
 Autorización: investigar y proponer una solución («investiga esto, y busca una solucion que sea vistosa y buena», 30 dic). Después, por el selector: «Por pasos», «Solo cuando empieza otro» y «Sí, en la conversación nueva», que autoriza construirlo. Subir la rama, PR, fusionar y publicar esperan a que lo pida.
 Objetivo: que el encargo no desaparezca del panel y que los cambios se lean de un vistazo
-Siguiente: T3, los cambios por pasos. Contarle a Samu cada paso en palabras normales.
+Siguiente: que Samu decida si se sube la rama y se abre la PR; P3 sigue en su [plan](2026-12-30-mejoras-tras-gentle-shell.md). Contarle a Samu cada paso en palabras normales.
 
 ## Pedidos
 
@@ -25,13 +25,15 @@ Siguiente: T3, los cambios por pasos. Contarle a Samu cada paso en palabras norm
 - Descartados: por zonas (dice dónde, no qué se hizo) y todo junto (depende de que cada commit nombre su tarea).
 - **Enseñar no es continuar.** Las vistas usan `chooseShownDoc`; escribir, relevar y `nein_work` siguen con `chooseWorkDoc`, para no tocar un encargo cerrado.
 - **Cuándo empieza otro:** cuando la rama tiene otro abierto, o cuando, ya terminado, Samu pide algo y ein edita un fichero fuera de `docs/work/`. Una pregunta o una publicación no lo quitan.
+- **`alt+c` cambia de función:** abría «toda la rama o solo lo que está sin commit»; ahora abre y pliega los pasos, porque lo que está sin guardar ya va aparte. El diff de un fichero pasa a ser el de su paso, no el acumulado de la rama.
+- **En la principal, y en una rama sin commits propios, se ve lo último que entró**, hasta que la rama abre su encargo: «desaparece cuando empieza otro», también aquí.
 - **Sin comandos ni ajustes nuevos.**
 
 ## Tareas
 
 - [x] T1 · Elegir cómo se agrupan los cambios — «Por pasos», por el selector.
 - [x] T2 · El encargo no desaparece — repositorio real que cambia de rama, cierra y fusiona sin vaciarse (`tests/session/project.ts`), guion «encargo terminado» y `./scripts/check.sh`
-- [ ] T3 · Los cambios, agrupados. Blocked by: T1.
+- [x] T3 · Los cambios, por pasos — commits, fusión y rama siguiente en un repositorio real (`tests/session/project.ts`), guiones «cambios de la rama» y «pasos uno a uno», y `./scripts/check.sh`
 
 ## Registro
 

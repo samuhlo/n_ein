@@ -28,7 +28,7 @@
 25│  «yellow»▸ «faint»cuéntame qué necesitas
 26│
 27│  «faint»enter envía · ? ayuda · ctrl+c salir
-28│  «muted»2/5 «yellow»▸ «muted»T3 partir el aviso por sus separadores sin cortar ninguna palabra  «faint»·  4 cambios
+28│  «muted»2/5 «yellow»▸ «muted»T3 partir el aviso por sus separadores sin cortar ninguna palabra  «faint»·  4 sin guardar
 29│
 título n_ein · proyecto
 cursor [4,25]

@@ -59,10 +59,10 @@ cursor [4,41]
 11│  «muted»ctrl+t   «faint»show or hide the thinking                                               «structure»│    «muted»T6 revisar en Herdr y por ssh
 12│  «muted»ctrl+o   «faint»unfold the output of the tools                                          «structure»│
 13│                                                                                   «structure»│  «yellow»// «structure»002  «concrete»CHANGES
-15│                                                                                   «structure»│  «muted»go/cmd/n-ein/ui.go       «added»+9   «removed»−3
-16│                                                                                   «structure»│  «muted»go/cmd/n-ein/ui_test.go «added»+14
-17│                                                                                   «structure»│  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
-18│                                                                                   «structure»│  «muted»imagen.png
+15│                                                                                   «structure»│  «concrete»not committed yet     «added»+143 «removed»−1043
+16│                                                                                   «structure»│    «muted»go/cmd/n-ein/ui.go     «added»+9   «removed»−3
+17│                                                                                   «structure»│    «muted»imagen.png
+18│                                                                                   «structure»│    «faint»+ 1 for tests · 1 for docs
 20│                                                                                   «structure»│  «yellow»// «structure»003  «concrete»SESSION
 22│                                                                                   «structure»│  «faint»model     «muted»auto · medium
 23│                                                                                   «structure»│  «faint»branch    «muted»feat/aviso-80col
@@ -81,10 +81,10 @@ cursor [5,41]
 15│                                                                                   «structure»│
 16│                                                                                   «structure»│  «yellow»// «structure»002  «concrete»CHANGES
 17│                                                                                   «structure»│
-18│                                                                                   «structure»│  «muted»go/cmd/n-ein/ui.go       «added»+9   «removed»−3
-19│                                                                                   «structure»│  «muted»go/cmd/n-ein/ui_test.go «added»+14
-20│                                                                                   «structure»│  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
-21│                                                                                   «structure»│  «muted»imagen.png
+18│                                                                                   «structure»│  «concrete»not committed yet     «added»+143 «removed»−1043
+19│                                                                                   «structure»│    «muted»go/cmd/n-ein/ui.go     «added»+9   «removed»−3
+20│                                                                                   «structure»│    «muted»imagen.png
+21│                                                                                   «structure»│    «faint»+ 1 for tests · 1 for docs
 22│                                                                                   «structure»│
 23│                                                                                   «structure»│  «yellow»// «structure»003  «concrete»SESSION
 25│                                                                                   «structure»│  «faint»model     «muted»auto · medium
@@ -213,9 +213,9 @@ cursor [4,41]
 15│  «concrete»pgup · pgdn · home · end      «muted»half a screen, start and end                       «structure»│
 16│  «concrete»ctrl+↑ · ctrl+↓               «muted»previous and next request                          «structure»│  «yellow»// «structure»002  «concrete»CHANGES
 17│  «concrete»ctrl+f                        «muted»searches the conversation                          «structure»│
-18│  «concrete»ctrl+t · ctrl+o               «muted»hides the thinking · unfolds the output of the …   «structure»│  «muted»go/cmd/n-ein/ui.go       «added»+9   «removed»−3
-20│  «faint»blocks                                                                           «structure»│  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
-21│  «concrete»tab                           «muted»moves the focus to the blocks, the changes and …   «structure»│  «muted»imagen.png
+18│  «concrete»ctrl+t · ctrl+o               «muted»hides the thinking · unfolds the output of the …   «structure»│  «concrete»not committed yet     «added»+143 «removed»−1043
+20│  «faint»blocks                                                                           «structure»│    «muted»imagen.png
+21│  «concrete»tab                           «muted»moves the focus to the blocks, the changes and …   «structure»│    «faint»+ 1 for tests · 1 for docs
 22│  «concrete»j k · [ ]                     «muted»next and previous block · previous and next req…   «structure»│
 23│  «concrete»y · c                         «muted»copies the block · only its code                   «structure»│  «yellow»// «structure»003  «concrete»SESSION
 24│  «concrete»enter · ←                     «muted»unfolds a receipt or opens a run · folds it        «structure»│
@@ -224,7 +224,7 @@ cursor [4,41]
 28│  «concrete»ctrl+b                        «muted»hides or shows the rail                            «structure»│  «faint»context    «muted»38% ━━━━«structure»━━━━━━
 29│  «concrete»shift+tab · alt+p             «muted»next permission mode · choose it from a list       «structure»│
 30│  «concrete»alt+t · click on them         «muted»unfolds or folds the tasks in the rail             «structure»│
-31│  «concrete»alt+c · click on CHANGES      «muted»the whole branch or only the uncommitted           «structure»│
+31│  «concrete»alt+c · click on CHANGES      «muted»unfolds or folds the steps; a click on one, onl…   «structure»│
 32│  «concrete»/models · /motion             «muted»models · how much the interface moves              «structure»│
 33│  «concrete»/new · /compact · /sessions   «muted»another conversation · frees context · another …   «structure»│
 34│  «concrete»ctrl+c twice · /quit          «muted»quits                                              «structure»│
@@ -260,7 +260,7 @@ cursor null
 28│  «concrete»ctrl+b                        «muted»hides or shows the rail                            «structure»│  ✓ T8 tarea número 8 con un
 29│  «concrete»shift+tab · alt+p             «muted»next permission mode · choose it from a list       «structure»│    título que pide más de una
 30│  «concrete»alt+t · click on them         «muted»unfolds or folds the tasks in the rail             «structure»│    línea en el carril
-31│  «concrete»alt+c · click on CHANGES      «muted»the whole branch or only the uncommitted           «structure»│  ✓ T9 tarea número 9 con un
+31│  «concrete»alt+c · click on CHANGES      «muted»unfolds or folds the steps; a click on one, onl…   «structure»│  ✓ T9 tarea número 9 con un
 32│  «concrete»/models · /motion             «muted»models · how much the interface moves              «structure»│    título que pide más de una
 33│  «concrete»/new · /compact · /sessions   «muted»another conversation · frees context · another …   «structure»│    línea en el carril
 34│  «concrete»ctrl+c twice · /quit          «muted»quits                                              «structure»│  «yellow»▸ «concrete»T10 tarea número 10 con un

@@ -15,10 +15,10 @@
 12│  «muted»ctrl+o   «faint»desplegar la salida de las herramientas                                 «structure»│
 13│                                                                                   «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
 14│                                                                                   «structure»│
-15│                                                                                   «structure»│  «muted»go/cmd/n-ein/ui.go       «added»+9   «removed»−3
-16│                                                                                   «structure»│  «muted»go/cmd/n-ein/ui_test.go «added»+14
-17│                                                                                   «structure»│  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
-18│                                                                                   «structure»│  «muted»imagen.png
+15│                                                                                   «structure»│  «concrete»sin guardar todavía   «added»+143 «removed»−1043
+16│                                                                                   «structure»│    «muted»go/cmd/n-ein/ui.go     «added»+9   «removed»−3
+17│                                                                                   «structure»│    «muted»imagen.png
+18│                                                                                   «structure»│    «faint»+ 1 de pruebas · 1 de documen…
 19│                                                                                   «structure»│
 20│                                                                                   «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
 21│                                                                                   «structure»│
@@ -78,10 +78,10 @@ cursor null
 12│                                                                                                                                                 «structure»│
 13│                                                                                                                                                 «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
 14│                                                                                                                                                 «structure»│
-15│                                                                                                                                                 «structure»│  «muted»go/cmd/n-ein/ui.go                         «added»+9   «removed»−3
-16│                                                                                                                                                 «structure»│  «muted»go/cmd/n-ein/ui_test.go                   «added»+14
-17│                                                                                                                                                 «structure»│  «muted»…ga/para/que/no/quepa/notas-de-version.md«added»+120«removed»−1040
-18│                                                                                                                                                 «structure»│  «muted»imagen.png
+15│                                                                                                                                                 «structure»│  «concrete»sin guardar todavía                     «added»+143 «removed»−1043
+16│                                                                                                                                                 «structure»│    «muted»go/cmd/n-ein/ui.go                       «added»+9   «removed»−3
+17│                                                                                                                                                 «structure»│    «muted»imagen.png
+18│                                                                                                                                                 «structure»│    «faint»+ 1 de pruebas · 1 de documentación
 19│                                                                                                                                                 «structure»│
 20│                                                                                                                                                 «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
 21│                                                                                                                                                 «structure»│
@@ -129,10 +129,10 @@ cursor null
 12│                                                                                   «structure»│
 13│                                                                                   «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
 14│                                                                                   «structure»│
-15│                                                                                   «structure»│  «muted»go/cmd/n-ein/ui.go       «added»+9   «removed»−3
-16│                                                                                   «structure»│  «muted»go/cmd/n-ein/ui_test.go «added»+14
-17│                                                                                   «structure»│  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
-18│                                                                                   «structure»│  «muted»imagen.png
+15│                                                                                   «structure»│  «concrete»sin guardar todavía   «added»+143 «removed»−1043
+16│                                                                                   «structure»│    «muted»go/cmd/n-ein/ui.go     «added»+9   «removed»−3
+17│                                                                                   «structure»│    «muted»imagen.png
+18│                                                                                   «structure»│    «faint»+ 1 de pruebas · 1 de documen…
 19│                                                                                   «structure»│
 20│                                                                                   «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
 21│                                                                                   «structure»│
@@ -164,10 +164,10 @@ cursor null
 12│                                                                         «structure»│
 13│                                                                         «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
 14│                                                                         «structure»│
-15│                                                                         «structure»│  «muted»go/cmd/n-ein/ui.go       «added»+9   «removed»−3
-16│                                                                         «structure»│  «muted»go/cmd/n-ein/ui_test.go «added»+14
-17│                                                                         «structure»│  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
-18│                                                                         «structure»│  «muted»imagen.png
+15│                                                                         «structure»│  «concrete»sin guardar todavía   «added»+143 «removed»−1043
+16│                                                                         «structure»│    «muted»go/cmd/n-ein/ui.go     «added»+9   «removed»−3
+17│                                                                         «structure»│    «muted»imagen.png
+18│                                                                         «structure»│    «faint»+ 1 de pruebas · 1 de documen…
 19│                                                                         «structure»│
 20│                                                                         «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
 21│                                                                         «structure»│
@@ -207,7 +207,7 @@ cursor null
 25│    «faint»ahora responde gpt-6-luna · high (mecanico) · cambia al guardar, solo aquí
 26│
 27│  «faint»↑↓ mover · enter modelo · e esfuerzo · r restablece · s guarda · esc cierra
-28│  «muted»2/5 «yellow»▸ «muted»T3 partir el aviso por sus separadores sin cortar ninguna palabra  «faint»·  4 cambios  ·  gpt-6-luna high
+28│  «muted»2/5 «yellow»▸ «muted»T3 partir el aviso por sus separadores sin cortar ninguna palabra  «faint»·  4 sin guardar
 ── 9 {"resize":[80,24]}
 24 filas
  0│  «concrete»n«yellow»_«concrete»ein   «muted»modelos                                           «faint»proyecto · preview
@@ -275,10 +275,10 @@ cursor null
 12│                                                                                   «structure»│
 13│                                                                                   «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
 14│                                                                                   «structure»│
-15│                                                                                   «structure»│  «muted»go/cmd/n-ein/ui.go       «added»+9   «removed»−3
-16│                                                                                   «structure»│  «muted»go/cmd/n-ein/ui_test.go «added»+14
-17│                                                                                   «structure»│  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
-18│                                                                                   «structure»│  «muted»imagen.png
+15│                                                                                   «structure»│  «concrete»sin guardar todavía   «added»+143 «removed»−1043
+16│                                                                                   «structure»│    «muted»go/cmd/n-ein/ui.go     «added»+9   «removed»−3
+17│                                                                                   «structure»│    «muted»imagen.png
+18│                                                                                   «structure»│    «faint»+ 1 de pruebas · 1 de documen…
 19│                                                                                   «structure»│
 20│                                                                                   «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
 21│                                                                                   «structure»│
@@ -346,10 +346,10 @@ cursor null
 12│                                                                                   «structure»│
 13│                                                                                   «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
 14│                                                                                   «structure»│
-15│                                                                                   «structure»│  «muted»go/cmd/n-ein/ui.go       «added»+9   «removed»−3
-16│                                                                                   «structure»│  «muted»go/cmd/n-ein/ui_test.go «added»+14
-17│                                                                                   «structure»│  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
-18│                                                                                   «structure»│  «muted»imagen.png
+15│                                                                                   «structure»│  «concrete»sin guardar todavía   «added»+143 «removed»−1043
+16│                                                                                   «structure»│    «muted»go/cmd/n-ein/ui.go     «added»+9   «removed»−3
+17│                                                                                   «structure»│    «muted»imagen.png
+18│                                                                                   «structure»│    «faint»+ 1 de pruebas · 1 de documen…
 19│                                                                                   «structure»│
 20│                                                                                   «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
 21│                                                                                   «structure»│
@@ -394,10 +394,10 @@ cursor null
 12│                                                                                                                                                 «structure»│
 13│                                                                                                                                                 «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
 14│                                                                                                                                                 «structure»│
-15│                                                                                                                                                 «structure»│  «muted»go/cmd/n-ein/ui.go                         «added»+9   «removed»−3
-16│                                                                                                                                                 «structure»│  «muted»go/cmd/n-ein/ui_test.go                   «added»+14
-17│                                                                                                                                                 «structure»│  «muted»…ga/para/que/no/quepa/notas-de-version.md«added»+120«removed»−1040
-18│                                                                                                                                                 «structure»│  «muted»imagen.png
+15│                                                                                                                                                 «structure»│  «concrete»sin guardar todavía                     «added»+143 «removed»−1043
+16│                                                                                                                                                 «structure»│    «muted»go/cmd/n-ein/ui.go                       «added»+9   «removed»−3
+17│                                                                                                                                                 «structure»│    «muted»imagen.png
+18│                                                                                                                                                 «structure»│    «faint»+ 1 de pruebas · 1 de documentación
 19│                                                                                                                                                 «structure»│
 20│                                                                                                                                                 «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
 21│                                                                                                                                                 «structure»│
@@ -445,10 +445,10 @@ cursor null
 12│                                                                                   «structure»│
 13│                                                                                   «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
 14│                                                                                   «structure»│
-15│                                                                                   «structure»│  «muted»go/cmd/n-ein/ui.go       «added»+9   «removed»−3
-16│                                                                                   «structure»│  «muted»go/cmd/n-ein/ui_test.go «added»+14
-17│                                                                                   «structure»│  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
-18│                                                                                   «structure»│  «muted»imagen.png
+15│                                                                                   «structure»│  «concrete»sin guardar todavía   «added»+143 «removed»−1043
+16│                                                                                   «structure»│    «muted»go/cmd/n-ein/ui.go     «added»+9   «removed»−3
+17│                                                                                   «structure»│    «muted»imagen.png
+18│                                                                                   «structure»│    «faint»+ 1 de pruebas · 1 de documen…
 19│                                                                                   «structure»│
 20│                                                                                   «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
 21│                                                                                   «structure»│
@@ -480,10 +480,10 @@ cursor null
 12│                                                                         «structure»│
 13│                                                                         «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
 14│                                                                         «structure»│
-15│                                                                         «structure»│  «muted»go/cmd/n-ein/ui.go       «added»+9   «removed»−3
-16│                                                                         «structure»│  «muted»go/cmd/n-ein/ui_test.go «added»+14
-17│                                                                         «structure»│  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
-18│                                                                         «structure»│  «muted»imagen.png
+15│                                                                         «structure»│  «concrete»sin guardar todavía   «added»+143 «removed»−1043
+16│                                                                         «structure»│    «muted»go/cmd/n-ein/ui.go     «added»+9   «removed»−3
+17│                                                                         «structure»│    «muted»imagen.png
+18│                                                                         «structure»│    «faint»+ 1 de pruebas · 1 de documen…
 19│                                                                         «structure»│
 20│                                                                         «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
 21│                                                                         «structure»│
@@ -523,7 +523,7 @@ cursor null
 25│  «yellow»▸ «faint»escribe para filtrar
 26│
 27│  «faint»↑↓ mover · enter elige · esc vuelve
-28│  «muted»2/5 «yellow»▸ «muted»T3 partir el aviso por sus separadores sin cortar ninguna palabra  «faint»·  4 cambios  ·  gpt-6-luna high
+28│  «muted»2/5 «yellow»▸ «muted»T3 partir el aviso por sus separadores sin cortar ninguna palabra  «faint»·  4 sin guardar
 ── 23 {"resize":[80,24]}
 24 filas
  0│  «concrete»n«yellow»_«concrete»ein   «muted»modelos                                           «faint»proyecto · preview
@@ -579,10 +579,10 @@ cursor null
 12│                                                                                   «structure»│
 13│                                                                                   «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
 14│                                                                                   «structure»│
-15│                                                                                   «structure»│  «muted»go/cmd/n-ein/ui.go       «added»+9   «removed»−3
-16│                                                                                   «structure»│  «muted»go/cmd/n-ein/ui_test.go «added»+14
-17│                                                                                   «structure»│  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
-18│                                                                                   «structure»│  «muted»imagen.png
+15│                                                                                   «structure»│  «concrete»sin guardar todavía   «added»+143 «removed»−1043
+16│                                                                                   «structure»│    «muted»go/cmd/n-ein/ui.go     «added»+9   «removed»−3
+17│                                                                                   «structure»│    «muted»imagen.png
+18│                                                                                   «structure»│    «faint»+ 1 de pruebas · 1 de documen…
 19│                                                                                   «structure»│
 20│                                                                                   «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
 21│                                                                                   «structure»│
@@ -669,10 +669,10 @@ cursor null
 12│                                                                                                                                                 «structure»│
 13│                                                                                                                                                 «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
 14│                                                                                                                                                 «structure»│
-15│                                                                                                                                                 «structure»│  «muted»go/cmd/n-ein/ui.go                         «added»+9   «removed»−3
-16│                                                                                                                                                 «structure»│  «muted»go/cmd/n-ein/ui_test.go                   «added»+14
-17│                                                                                                                                                 «structure»│  «muted»…ga/para/que/no/quepa/notas-de-version.md«added»+120«removed»−1040
-18│                                                                                                                                                 «structure»│  «muted»imagen.png
+15│                                                                                                                                                 «structure»│  «concrete»sin guardar todavía                     «added»+143 «removed»−1043
+16│                                                                                                                                                 «structure»│    «muted»go/cmd/n-ein/ui.go                       «added»+9   «removed»−3
+17│                                                                                                                                                 «structure»│    «muted»imagen.png
+18│                                                                                                                                                 «structure»│    «faint»+ 1 de pruebas · 1 de documentación
 19│                                                                                                                                                 «structure»│
 20│                                                                                                                                                 «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
 21│                                                                                                                                                 «structure»│
@@ -720,10 +720,10 @@ cursor null
 12│                                                                                   «structure»│
 13│                                                                                   «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
 14│                                                                                   «structure»│
-15│                                                                                   «structure»│  «muted»go/cmd/n-ein/ui.go       «added»+9   «removed»−3
-16│                                                                                   «structure»│  «muted»go/cmd/n-ein/ui_test.go «added»+14
-17│                                                                                   «structure»│  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
-18│                                                                                   «structure»│  «muted»imagen.png
+15│                                                                                   «structure»│  «concrete»sin guardar todavía   «added»+143 «removed»−1043
+16│                                                                                   «structure»│    «muted»go/cmd/n-ein/ui.go     «added»+9   «removed»−3
+17│                                                                                   «structure»│    «muted»imagen.png
+18│                                                                                   «structure»│    «faint»+ 1 de pruebas · 1 de documen…
 19│                                                                                   «structure»│
 20│                                                                                   «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
 21│                                                                                   «structure»│
@@ -755,10 +755,10 @@ cursor null
 12│                                                                         «structure»│
 13│                                                                         «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
 14│                                                                         «structure»│
-15│                                                                         «structure»│  «muted»go/cmd/n-ein/ui.go       «added»+9   «removed»−3
-16│                                                                         «structure»│  «muted»go/cmd/n-ein/ui_test.go «added»+14
-17│                                                                         «structure»│  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
-18│                                                                         «structure»│  «muted»imagen.png
+15│                                                                         «structure»│  «concrete»sin guardar todavía   «added»+143 «removed»−1043
+16│                                                                         «structure»│    «muted»go/cmd/n-ein/ui.go     «added»+9   «removed»−3
+17│                                                                         «structure»│    «muted»imagen.png
+18│                                                                         «structure»│    «faint»+ 1 de pruebas · 1 de documen…
 19│                                                                         «structure»│
 20│                                                                         «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
 21│                                                                         «structure»│
@@ -798,7 +798,7 @@ cursor null
 25│  «yellow»▸ «concrete»otro/modelo:x«/concrete» 
 26│
 27│  «faint»↑↓ mover · enter elige · esc vuelve
-28│  «muted»2/5 «yellow»▸ «muted»T3 partir el aviso por sus separadores sin cortar ninguna palabra  «faint»·  4 cambios  ·  gpt-6-luna high
+28│  «muted»2/5 «yellow»▸ «muted»T3 partir el aviso por sus separadores sin cortar ninguna palabra  «faint»·  4 sin guardar
 ── 43 {"resize":[80,24]}
 24 filas
  0│  «concrete»n«yellow»_«concrete»ein   «muted»modelos                                           «faint»proyecto · preview
@@ -849,10 +849,10 @@ cursor null
 12│                                                                                   «structure»│
 13│                                                                                   «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
 14│                                                                                   «structure»│
-15│                                                                                   «structure»│  «muted»go/cmd/n-ein/ui.go       «added»+9   «removed»−3
-16│                                                                                   «structure»│  «muted»go/cmd/n-ein/ui_test.go «added»+14
-17│                                                                                   «structure»│  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
-18│                                                                                   «structure»│  «muted»imagen.png
+15│                                                                                   «structure»│  «concrete»sin guardar todavía   «added»+143 «removed»−1043
+16│                                                                                   «structure»│    «muted»go/cmd/n-ein/ui.go     «added»+9   «removed»−3
+17│                                                                                   «structure»│    «muted»imagen.png
+18│                                                                                   «structure»│    «faint»+ 1 de pruebas · 1 de documen…
 19│                                                                                   «structure»│
 20│                                                                                   «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
 21│                                                                                   «structure»│
@@ -925,10 +925,10 @@ cursor null
 12│                                                                                                                                                 «structure»│
 13│                                                                                                                                                 «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
 14│                                                                                                                                                 «structure»│
-15│                                                                                                                                                 «structure»│  «muted»go/cmd/n-ein/ui.go                         «added»+9   «removed»−3
-16│                                                                                                                                                 «structure»│  «muted»go/cmd/n-ein/ui_test.go                   «added»+14
-17│                                                                                                                                                 «structure»│  «muted»…ga/para/que/no/quepa/notas-de-version.md«added»+120«removed»−1040
-18│                                                                                                                                                 «structure»│  «muted»imagen.png
+15│                                                                                                                                                 «structure»│  «concrete»sin guardar todavía                     «added»+143 «removed»−1043
+16│                                                                                                                                                 «structure»│    «muted»go/cmd/n-ein/ui.go                       «added»+9   «removed»−3
+17│                                                                                                                                                 «structure»│    «muted»imagen.png
+18│                                                                                                                                                 «structure»│    «faint»+ 1 de pruebas · 1 de documentación
 19│                                                                                                                                                 «structure»│
 20│                                                                                                                                                 «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
 21│                                                                                                                                                 «structure»│
@@ -976,10 +976,10 @@ cursor null
 12│                                                                                   «structure»│
 13│                                                                                   «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
 14│                                                                                   «structure»│
-15│                                                                                   «structure»│  «muted»go/cmd/n-ein/ui.go       «added»+9   «removed»−3
-16│                                                                                   «structure»│  «muted»go/cmd/n-ein/ui_test.go «added»+14
-17│                                                                                   «structure»│  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
-18│                                                                                   «structure»│  «muted»imagen.png
+15│                                                                                   «structure»│  «concrete»sin guardar todavía   «added»+143 «removed»−1043
+16│                                                                                   «structure»│    «muted»go/cmd/n-ein/ui.go     «added»+9   «removed»−3
+17│                                                                                   «structure»│    «muted»imagen.png
+18│                                                                                   «structure»│    «faint»+ 1 de pruebas · 1 de documen…
 19│                                                                                   «structure»│
 20│                                                                                   «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
 21│                                                                                   «structure»│
@@ -1011,10 +1011,10 @@ cursor null
 12│                                                                         «structure»│
 13│                                                                         «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
 14│                                                                         «structure»│
-15│                                                                         «structure»│  «muted»go/cmd/n-ein/ui.go       «added»+9   «removed»−3
-16│                                                                         «structure»│  «muted»go/cmd/n-ein/ui_test.go «added»+14
-17│                                                                         «structure»│  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
-18│                                                                         «structure»│  «muted»imagen.png
+15│                                                                         «structure»│  «concrete»sin guardar todavía   «added»+143 «removed»−1043
+16│                                                                         «structure»│    «muted»go/cmd/n-ein/ui.go     «added»+9   «removed»−3
+17│                                                                         «structure»│    «muted»imagen.png
+18│                                                                         «structure»│    «faint»+ 1 de pruebas · 1 de documen…
 19│                                                                         «structure»│
 20│                                                                         «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
 21│                                                                         «structure»│
@@ -1054,7 +1054,7 @@ cursor null
 25│  «yellow»▸ «concrete»día uno«/concrete» 
 26│
 27│  «faint»enter guarda · esc vuelve
-28│  «muted»2/5 «yellow»▸ «muted»T3 partir el aviso por sus separadores sin cortar ninguna palabra  «faint»·  4 cambios  ·  gpt-6-luna high
+28│  «muted»2/5 «yellow»▸ «muted»T3 partir el aviso por sus separadores sin cortar ninguna palabra  «faint»·  4 sin guardar
 ── 64 {"resize":[80,24]}
 24 filas
  0│  «concrete»n«yellow»_«concrete»ein   «muted»modelos                                           «faint»proyecto · preview
@@ -1122,10 +1122,10 @@ cursor null
 12│                                                                                   «structure»│
 13│                                                                                   «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
 14│                                                                                   «structure»│
-15│                                                                                   «structure»│  «muted»go/cmd/n-ein/ui.go       «added»+9   «removed»−3
-16│                                                                                   «structure»│  «muted»go/cmd/n-ein/ui_test.go «added»+14
-17│                                                                                   «structure»│  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
-18│                                                                                   «structure»│  «muted»imagen.png
+15│                                                                                   «structure»│  «concrete»sin guardar todavía   «added»+143 «removed»−1043
+16│                                                                                   «structure»│    «muted»go/cmd/n-ein/ui.go     «added»+9   «removed»−3
+17│                                                                                   «structure»│    «muted»imagen.png
+18│                                                                                   «structure»│    «faint»+ 1 de pruebas · 1 de documen…
 19│                                                                                   «structure»│
 20│                                                                                   «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
 21│                                                                                   «structure»│

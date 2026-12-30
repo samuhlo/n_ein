@@ -99,9 +99,9 @@ título ? n_ein · proyecto
  9│  «structure»──┼──────────                                                                    «muted»┃
 10│  «concrete»1 «structure»│ «concrete»dos y más                                                                    «muted»┃  «yellow»// «structure»002  «concrete»CAMBIOS
 11│  «yellow»▏ «muted»cita                                                                           ┃
-12│                                                                                   «structure»│  «muted»go/cmd/n-ein/ui.go       «added»+9   «removed»−3
-13│  «structure»───────────────────────────────────────────────────────────── «faint»↑ rueda o re pág   «structure»│  «muted»go/cmd/n-ein/ui_test.go «added»+14
-14│                                                                                   «structure»│  «faint»… 2 más
+12│                                                                                   «structure»│  «concrete»sin guardar todavía   «added»+143 «removed»−1043
+13│  «structure»───────────────────────────────────────────────────────────── «faint»↑ rueda o re pág   «structure»│    «muted»go/cmd/n-ein/ui.go     «added»+9   «removed»−3
+14│                                                                                   «structure»│    «faint»…
 15│  «yellow»// «structure»001  «concrete»PERFIL                                                                   «structure»│
 16│                                                                                   «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
 17│  «concrete»un mensaje                                                                       «structure»│
@@ -163,7 +163,7 @@ título ? n_ein · proyecto
  9│                                                                                   «structure»│
 10│                                                                                   «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
 11│                                                                                   «structure»│
-13│                                                                                   «structure»│  «muted»go/cmd/n-ein/ui_test.go «added»+14
+13│                                                                                   «structure»│    «muted»go/cmd/n-ein/ui.go     «added»+9   «removed»−3
 15│                                                                                   «structure»│
 17│                                                                                   «structure»│
 19│  «structure»──────────────────────────────────────────────────────────────────────────────   │  «faint»rama      «muted»feat/aviso-80col
@@ -184,8 +184,8 @@ título n_ein · proyecto
  9│  «structure»│ «faint»| 1 | dos y más |                                                              «muted»┃
 10│                                                                                   «muted»┃  «yellow»// «structure»002  «concrete»CAMBIOS
 11│  «added»✓ «muted»busca     x · notas.md  «faint»· 2 resultados                                         «muted»┃
-12│  «yellow»▸ «muted»escribe   «concrete»notas.md                                                             «muted»┃  go/cmd/n-ein/ui.go       «added»+9   «removed»−3
-14│  «structure»───────────────────────────────────────────────────────────── «faint»↑ rueda o re pág   «structure»│  «faint»… 2 más
+12│  «yellow»▸ «muted»escribe   «concrete»notas.md                                                             «muted»┃  «concrete»sin guardar todavía   «added»+143 «removed»−1043
+14│  «structure»───────────────────────────────────────────────────────────── «faint»↑ rueda o re pág   «structure»│    «faint»…
 16│  «yellow»// «structure»001  «concrete»PERFIL                                                                   «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
 18│  «concrete»un mensaje                                                                       «structure»│  «faint»modelo    «muted»auto · medium
 19│                                                                                   «structure»│  «faint»rama      «muted»feat/aviso-80col
@@ -205,7 +205,7 @@ título ? n_ein · proyecto
  9│                                                                                   «muted»┃
 10│  «added»✓ «muted»busca     x · notas.md  «faint»· 2 resultados                                         «muted»┃  «yellow»// «structure»002  «concrete»CAMBIOS
 11│  «yellow»▸ «muted»escribe   «concrete»notas.md                                                             «muted»┃
-12│  «yellow»▸ «muted»ejecuta   «concrete»bun test                                                             «muted»┃  go/cmd/n-ein/ui.go       «added»+9   «removed»−3
+12│  «yellow»▸ «muted»ejecuta   «concrete»bun test                                                             «muted»┃  «concrete»sin guardar todavía   «added»+143 «removed»−1043
 ── 60 {"event":{"type":"toolEnd","id":"t3","name":"bash","output":"una\ndos","failed":false,"ran":true}}
 11│  «added»✓ «muted»escribe   notas.md  «faint»· 0 líneas                                                 «muted»┃
 ── 61 {"event":{"type":"toolStart","id":"t5","name":"read","args":{"path":"notas.md","command":"bun test","pattern":"x"}}}
@@ -219,7 +219,7 @@ título ? n_ein · proyecto
  9│  «added»✓ «muted»busca     x · notas.md  «faint»· 2 resultados                                         «muted»┃
 10│  «added»✓ «muted»escribe   notas.md  «faint»· 0 líneas                                                 «muted»┃  «yellow»// «structure»002  «concrete»CAMBIOS
 11│  «yellow»▸ «muted»ejecuta   «concrete»bun test                                                             «muted»┃
-12│  «yellow»▸ «muted»lee       «concrete»notas.md                                                             «muted»┃  go/cmd/n-ein/ui.go       «added»+9   «removed»−3
+12│  «yellow»▸ «muted»lee       «concrete»notas.md                                                             «muted»┃  «concrete»sin guardar todavía   «added»+143 «removed»−1043
 ── 62 {"key":"ctrl+b"}
 ── 63 {"text":"hola"}
 20│  «yellow»▸ «concrete»hola«/concrete» «»                                                                          «structure»│
@@ -234,7 +234,7 @@ título ? n_ein · proyecto
  9│  «added»✓ «muted»escribe   notas.md  «faint»· 0 líneas                                                 «muted»┃
 10│  «yellow»▸ «muted»ejecuta   «concrete»bun test                                                             «muted»┃  «yellow»// «structure»002  «concrete»CAMBIOS
 11│  «yellow»▸ «muted»lee       «concrete»notas.md                                                             «muted»┃
-12│  «yellow»▸ «muted»edita     «concrete»notas.md                                                             «muted»┃  go/cmd/n-ein/ui.go       «added»+9   «removed»−3
+12│  «yellow»▸ «muted»edita     «concrete»notas.md                                                             «muted»┃  «concrete»sin guardar todavía   «added»+143 «removed»−1043
 ── 65 {"key":"alt+k"}
 ── 66 {"text":"/nuevo"}
 20│  «yellow»▸ «concrete»hola/nuevo«/concrete» «»                                                                    «structure»│
@@ -272,8 +272,8 @@ título ? n_ein · proyecto
  9│  «structure»│ «syntaxPunct»| «concrete»a «syntaxPunct»| «concrete»b «syntaxPunct»|                                                                      «muted»┃
 10│  «structure»│ «syntaxPunct»|---|---|                                                                      «muted»┃  «yellow»// «structure»002  «concrete»CAMBIOS
 11│  «structure»│ «syntaxPunct»| «yellowDim»1 «syntaxPunct»| «concrete»dos y más «syntaxPunct»|                                                              «structure»│
-12│                                                                                   «structure»│  «muted»go/cmd/n-ein/ui.go       «added»+9   «removed»−3
-14│  «structure»────────────────────────────────────────────────────────────────────────── «faint»↓ 3   «structure»│  «faint»… 2 más
+12│                                                                                   «structure»│  «concrete»sin guardar todavía   «added»+143 «removed»−1043
+14│  «structure»────────────────────────────────────────────────────────────────────────── «faint»↓ 3   «structure»│    «faint»…
 ── 76 {"key":"k"}
 20│  «yellow»▸ «concrete»hola/nuevon/modk«/concrete» «»                                                              «structure»│
 ── 77 {"event":{"type":"question","question":{"id":"p3","method":"confirm","title":"PERFIL","options":["una — con nota","dos"],"message":"un mensaje"}}}
@@ -289,8 +289,8 @@ título ? n_ein · proyecto
  9│  «structure»│ «syntaxPunct»|---|---|                                                                      «muted»┃
 10│  «structure»│ «syntaxPunct»| «yellowDim»1 «syntaxPunct»| «concrete»dos y más «syntaxPunct»|                                                              «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
 11│                                                                                   «structure»│
-13│  «structure»────────────────────────────────────────────────────────────────────────── «faint»↓ 3   «structure»│  «muted»go/cmd/n-ein/ui_test.go «added»+14
-14│                                                                                   «structure»│  «faint»… 2 más
+13│  «structure»────────────────────────────────────────────────────────────────────────── «faint»↓ 3   «structure»│    «muted»go/cmd/n-ein/ui.go     «added»+9   «removed»−3
+14│                                                                                   «structure»│    «faint»…
 15│  «yellow»// «structure»001  «concrete»PERFIL                                                                   «structure»│
 16│                                                                                   «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
 17│  «concrete»un mensaje                                                                       «structure»│
@@ -300,7 +300,7 @@ título ? n_ein · proyecto
 22│  «faint»↑↓ mover · enter elegir · esc cancelar · tab plegar
 → "responde p2 hola/nuevon/modk"
 ── 79 {"event":{"type":"settled","aborted":true}}
-13│  «structure»────────────────────────────────────────────────────────────────────────── «faint»↓ 4   «structure»│  «muted»go/cmd/n-ein/ui_test.go «added»+14
+13│  «structure»────────────────────────────────────────────────────────────────────────── «faint»↓ 4   «structure»│    «muted»go/cmd/n-ein/ui.go     «added»+9   «removed»−3
 ── 80 {"key":"]"}
 ── 81 {"key":"ctrl+down"}
  2│  «structure»┌─ «faint»ts                                                                            «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
@@ -313,7 +313,7 @@ título ? n_ein · proyecto
  9│  «yellow»▸ «muted»lee       «concrete»notas.md                                                             «muted»┃
 10│  «yellow»▸ «muted»edita     «concrete»notas.md                                                             «muted»┃  «yellow»// «structure»002  «concrete»CAMBIOS
 11│  «faint»· interrumpido                                                                   «muted»┃
-13│  «structure»───────────────────────────────────────────────────────────── «faint»↑ rueda o re pág   «structure»│  «muted»go/cmd/n-ein/ui_test.go «added»+14
+13│  «structure»───────────────────────────────────────────────────────────── «faint»↑ rueda o re pág   «structure»│    «muted»go/cmd/n-ein/ui.go     «added»+9   «removed»−3
 ── 82 {"event":{"type":"toolStart","id":"t7","name":"ls","args":{"path":"go/cmd/n-ein/ui.go","command":"bun test","pattern":"x"}}}
  2│  «structure»│ «yellow»const «concrete»a «syntaxPunct»= «yellowDim»1«syntaxPunct»; «syntaxComment»// x                                                              «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│  «structure»│ «syntaxPunct»| «concrete»a «syntaxPunct»| «concrete»b «syntaxPunct»|                                                                      «structure»│

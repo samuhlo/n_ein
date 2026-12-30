@@ -27,7 +27,7 @@ const engineWith = (): FakeEngine => Object.assign(new FakeEngine({ ...STILL, na
 function opened(engine: Engine, extra: Partial<Options> = {}) {
   const options = {
     project, packageRoot: "", channel: "dev", lang: "es", motion: "full", hideThinking: false, resumed: true, mouse: true, notifications: false, copyTo: "", now: () => now,
-    survey: async () => ({ path: "", closed: false, ...SURVEY, root: "", worktree: "", tasks: [] }), diff: async () => [], files: async () => [], sessions: async () => [{ id: "s-2", path: "/s/2", last: "la otra", when: new Date(0) }],
+    survey: async () => ({ path: "", closed: false, commits: [], merged: "", ...SURVEY, root: "", worktree: "", tasks: [] }), diff: async () => [], files: async () => [], sessions: async () => [{ id: "s-2", path: "/s/2", last: "la otra", when: new Date(0) }],
     remember() {}, saveHideThinking() {}, saveMotion() {}, copy() {}, notify() {}, edit: async () => {}, leave() {}, ...extra,
   } satisfies Options;
   const s = new Session(engine, options, painter(false));

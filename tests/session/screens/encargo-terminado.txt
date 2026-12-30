@@ -15,10 +15,10 @@
 12│  ctrl+o   desplegar la salida de las herramientas                                 │
 13│                                                                                   │  // 002  CAMBIOS
 14│                                                                                   │
-15│                                                                                   │  go/cmd/n-ein/ui.go       +9   −3
-16│                                                                                   │  go/cmd/n-ein/ui_test.go +14
-17│                                                                                   │  …pa/notas-de-version.md+120−1040
-18│                                                                                   │  imagen.png
+15│                                                                                   │  sin guardar todavía   +143 −1043
+16│                                                                                   │    go/cmd/n-ein/ui.go     +9   −3
+17│                                                                                   │    imagen.png
+18│                                                                                   │    + 1 de pruebas · 1 de documen…
 19│                                                                                   │
 20│                                                                                   │  // 003  SESIÓN
 21│                                                                                   │
@@ -75,10 +75,10 @@ título n_ein · proyecto
 11│                                                                                   │
 12│                                                                                   │  // 002  CAMBIOS
 13│                                                                                   │
-14│                                                                                   │  go/cmd/n-ein/ui.go       +9   −3
-15│                                                                                   │  go/cmd/n-ein/ui_test.go +14
-16│                                                                                   │  …pa/notas-de-version.md+120−1040
-17│                                                                                   │  imagen.png
+14│                                                                                   │  sin guardar todavía   +143 −1043
+15│                                                                                   │    go/cmd/n-ein/ui.go     +9   −3
+16│                                                                                   │    imagen.png
+17│                                                                                   │    + 1 de pruebas · 1 de documen…
 18│                                                                                   │
 19│                                                                                   │  // 003  SESIÓN
 20│                                                                                   │
@@ -102,10 +102,10 @@ título n_ein · proyecto
 11│                                                                                                                                                 │
 12│                                                                                                                                                 │  // 002  CAMBIOS
 13│                                                                                                                                                 │
-14│                                                                                                                                                 │  go/cmd/n-ein/ui.go                         +9   −3
-15│                                                                                                                                                 │  go/cmd/n-ein/ui_test.go                   +14
-16│                                                                                                                                                 │  …ga/para/que/no/quepa/notas-de-version.md+120−1040
-17│                                                                                                                                                 │  imagen.png
+14│                                                                                                                                                 │  sin guardar todavía                     +143 −1043
+15│                                                                                                                                                 │    go/cmd/n-ein/ui.go                       +9   −3
+16│                                                                                                                                                 │    imagen.png
+17│                                                                                                                                                 │    + 1 de pruebas · 1 de documentación
 18│                                                                                                                                                 │
 19│                                                                                                                                                 │  // 003  SESIÓN
 20│                                                                                                                                                 │
@@ -154,10 +154,10 @@ cursor [4,46]
 11│                                                                                   │
 12│                                                                                   │  // 002  CAMBIOS
 13│                                                                                   │
-14│                                                                                   │  go/cmd/n-ein/ui.go       +9   −3
-15│                                                                                   │  go/cmd/n-ein/ui_test.go +14
-16│                                                                                   │  …pa/notas-de-version.md+120−1040
-17│                                                                                   │  imagen.png
+14│                                                                                   │  sin guardar todavía   +143 −1043
+15│                                                                                   │    go/cmd/n-ein/ui.go     +9   −3
+16│                                                                                   │    imagen.png
+17│                                                                                   │    + 1 de pruebas · 1 de documen…
 18│                                                                                   │
 19│                                                                                   │  // 003  SESIÓN
 20│                                                                                   │
@@ -190,10 +190,10 @@ cursor [4,30]
 11│                                                                         │
 12│                                                                         │  // 002  CAMBIOS
 13│                                                                         │
-14│                                                                         │  go/cmd/n-ein/ui.go       +9   −3
-15│                                                                         │  go/cmd/n-ein/ui_test.go +14
-16│                                                                         │  …pa/notas-de-version.md+120−1040
-17│                                                                         │  imagen.png
+14│                                                                         │  sin guardar todavía   +143 −1043
+15│                                                                         │    go/cmd/n-ein/ui.go     +9   −3
+16│                                                                         │    imagen.png
+17│                                                                         │    + 1 de pruebas · 1 de documen…
 18│                                                                         │
 19│                                                                         │  // 003  SESIÓN
 20│                                                                         │
@@ -235,7 +235,7 @@ cursor [4,26]
 25│  ▸
 26│
 27│  enter envía · ? ayuda · ctrl+c salir
-28│  ✓ 4/4  ·  4 cambios  ·  auto medium  ·  ctx 38%
+28│  ✓ 4/4  ·  4 sin guardar  ·  auto medium  ·  ctx 38%
 cursor [4,25]
 ── 14 {"resize":[80,24]}
 24 filas
@@ -243,7 +243,7 @@ cursor [4,25]
 18│  ────────────────────────────────────────────────────────────────────────────
 19│  ▸
 21│  enter envía · ? ayuda · ctrl+c salir
-22│  ✓ 4/4  ·  4 cambios  ·  auto medium  ·  ctx 38%
+22│  ✓ 4/4  ·  4 sin guardar  ·  auto medium  ·  ctx 38%
 cursor [4,19]
 ── 15 {"resize":[60,20]}
 20 filas
@@ -251,7 +251,7 @@ cursor [4,19]
 14│  ────────────────────────────────────────────────────────
 15│  ▸
 17│  enter envía · ? ayuda · ctrl+c salir
-18│  ✓ 4/4  ·  4 cambios  ·  auto medium  ·  ctx 38%
+18│  ✓ 4/4  ·  4 sin guardar  ·  auto medium  ·  ctx 38%
 19│
 cursor [4,15]
 ── 16 {"resize":[40,10]}
@@ -262,7 +262,7 @@ cursor [4,15]
  5│  ▸
  6│
  7│  enter envía · ? ayuda · ctrl+c salir
- 8│  ✓ 4/4  ·  4 cambios  ·  auto medium
+ 8│  ✓ 4/4  ·  4 sin guardar
 cursor [4,5]
 ── 17 {"resize":[39,10]}
  0│
@@ -289,10 +289,10 @@ cursor null
 11│                                                                                   │
 12│                                                                                   │  // 002  CAMBIOS
 13│                                                                                   │
-14│                                                                                   │  go/cmd/n-ein/ui.go       +9   −3
-15│                                                                                   │  go/cmd/n-ein/ui_test.go +14
-16│                                                                                   │  …pa/notas-de-version.md+120−1040
-17│                                                                                   │  imagen.png
+14│                                                                                   │  sin guardar todavía   +143 −1043
+15│                                                                                   │    go/cmd/n-ein/ui.go     +9   −3
+16│                                                                                   │    imagen.png
+17│                                                                                   │    + 1 de pruebas · 1 de documen…
 18│                                                                                   │
 19│                                                                                   │  // 003  SESIÓN
 20│                                                                                   │
@@ -361,9 +361,9 @@ cursor [4,30]
 30│    cancelar y el de cancelar                                                      │
 cursor [30,30]
 ── 30 {"key":"enter"}
-15│  ▏ cambia el color del botón de guardar y el de cancelar y el de cancelar y el    │  go/cmd/n-ein/ui_test.go +14
-16│  ▏ de cancelar y el de cancelar y el de cancelar y el de cancelar y el de         │  …pa/notas-de-version.md+120−1040
-17│  ▏ cancelar y el de cancelar y el de cancelar y el de cancelar y el de cancelar   │  imagen.png
+15│  ▏ cambia el color del botón de guardar y el de cancelar y el de cancelar y el    │    go/cmd/n-ein/ui.go     +9   −3
+16│  ▏ de cancelar y el de cancelar y el de cancelar y el de cancelar y el de         │    imagen.png
+17│  ▏ cancelar y el de cancelar y el de cancelar y el de cancelar y el de cancelar   │    + 1 de pruebas · 1 de documen…
 18│  ▏ y el de cancelar                                                               │
 24│                                                                                   │  contexto   38% ━━━━──────
 26│                                                                                   │
@@ -387,10 +387,10 @@ cursor [4,30]
 10│  ✓ ejecuta   git log  · 1 línea                                                   │
 11│  ✓ edita     docs/work/closed/aviso.md  · editado                                 │  // 002  CAMBIOS
 12│                                                                                   │
-13│  ✓ 0 s · 2 herramientas · ctx 38%                                                 │  go/cmd/n-ein/ui.go       +9   −3
-14│                                                                                   │  go/cmd/n-ein/ui_test.go +14
-15│  ▏ cambia el color del botón de guardar y el de cancelar y el de cancelar y el    │  …pa/notas-de-version.md+120−1040
-16│  ▏ de cancelar y el de cancelar y el de cancelar y el de cancelar y el de         │  imagen.png
+13│  ✓ 0 s · 2 herramientas · ctx 38%                                                 │  sin guardar todavía   +143 −1043
+14│                                                                                   │    go/cmd/n-ein/ui.go     +9   −3
+15│  ▏ cambia el color del botón de guardar y el de cancelar y el de cancelar y el    │    imagen.png
+16│  ▏ de cancelar y el de cancelar y el de cancelar y el de cancelar y el de         │    + 1 de pruebas · 1 de documen…
 17│  ▏ cancelar y el de cancelar y el de cancelar y el de cancelar y el de cancelar   │
 18│  ▏ y el de cancelar                                                               │  // 003  SESIÓN
 19│                                                                                   │
@@ -424,10 +424,10 @@ título n_ein · proyecto
  9│                                                                                                                                                 │
 10│  ✓ ejecuta   git log  · 1 línea                                                                                                                 │  // 002  CAMBIOS
 11│  ✓ edita     docs/work/closed/aviso.md  · editado                                                                                               │
-12│                                                                                                                                                 │  go/cmd/n-ein/ui.go                         +9   −3
-13│  ✓ 0 s · 2 herramientas · ctx 38%                                                                                                               │  go/cmd/n-ein/ui_test.go                   +14
-14│                                                                                                                                                 │  …ga/para/que/no/quepa/notas-de-version.md+120−1040
-15│  ▏ cambia el color del botón de guardar y el de cancelar y el de cancelar y el de cancelar y el de cancelar y el de cancelar y el de cancelar   │  imagen.png
+12│                                                                                                                                                 │  sin guardar todavía                     +143 −1043
+13│  ✓ 0 s · 2 herramientas · ctx 38%                                                                                                               │    go/cmd/n-ein/ui.go                       +9   −3
+14│                                                                                                                                                 │    imagen.png
+15│  ▏ cambia el color del botón de guardar y el de cancelar y el de cancelar y el de cancelar y el de cancelar y el de cancelar y el de cancelar   │    + 1 de pruebas · 1 de documentación
 16│  ▏ y el de cancelar y el de cancelar y el de cancelar y el de cancelar y el de cancelar y el de cancelar                                        │
 17│                                                                                                                                                 │  // 003  SESIÓN
 18│  ✓ edita     Boton.vue  · editado                                                                                                               │
@@ -477,10 +477,10 @@ cursor [4,46]
 10│  ✓ ejecuta   git log  · 1 línea                                                   │
 11│  ✓ edita     docs/work/closed/aviso.md  · editado                                 │  // 002  CAMBIOS
 12│                                                                                   │
-13│  ✓ 0 s · 2 herramientas · ctx 38%                                                 │  go/cmd/n-ein/ui.go       +9   −3
-14│                                                                                   │  go/cmd/n-ein/ui_test.go +14
-15│  ▏ cambia el color del botón de guardar y el de cancelar y el de cancelar y el    │  …pa/notas-de-version.md+120−1040
-16│  ▏ de cancelar y el de cancelar y el de cancelar y el de cancelar y el de         │  imagen.png
+13│  ✓ 0 s · 2 herramientas · ctx 38%                                                 │  sin guardar todavía   +143 −1043
+14│                                                                                   │    go/cmd/n-ein/ui.go     +9   −3
+15│  ▏ cambia el color del botón de guardar y el de cancelar y el de cancelar y el    │    imagen.png
+16│  ▏ de cancelar y el de cancelar y el de cancelar y el de cancelar y el de         │    + 1 de pruebas · 1 de documen…
 17│  ▏ cancelar y el de cancelar y el de cancelar y el de cancelar y el de cancelar   │
 18│  ▏ y el de cancelar                                                               │  // 003  SESIÓN
 19│                                                                                   │
@@ -513,10 +513,10 @@ cursor [4,30]
 10│  ✓ ejecuta   git log  · 1 línea                                         │
 11│  ✓ edita     docs/work/closed/aviso.md  · editado                       │  // 002  CAMBIOS
 12│                                                                         │
-13│  ✓ 0 s · 2 herramientas · ctx 38%                                       │  go/cmd/n-ein/ui.go       +9   −3
-14│                                                                         │  go/cmd/n-ein/ui_test.go +14
-15│  ▏ cambia el color del botón de guardar y el de cancelar y el de        │  …pa/notas-de-version.md+120−1040
-16│  ▏ cancelar y el de cancelar y el de cancelar y el de cancelar y el     │  imagen.png
+13│  ✓ 0 s · 2 herramientas · ctx 38%                                       │  sin guardar todavía   +143 −1043
+14│                                                                         │    go/cmd/n-ein/ui.go     +9   −3
+15│  ▏ cambia el color del botón de guardar y el de cancelar y el de        │    imagen.png
+16│  ▏ cancelar y el de cancelar y el de cancelar y el de cancelar y el     │    + 1 de pruebas · 1 de documen…
 17│  ▏ de cancelar y el de cancelar y el de cancelar y el de cancelar y     │
 18│  ▏ el de cancelar y el de cancelar y el de cancelar                     │  // 003  SESIÓN
 19│                                                                         │
@@ -559,7 +559,7 @@ cursor [4,26]
 25│  ▸
 26│
 27│  enter envía · tab bloques · ? ayuda · ctrl+c salir
-28│  4 cambios  ·  auto medium  ·  ctx 38%
+28│  4 sin guardar  ·  auto medium  ·  ctx 38%
 cursor [4,25]
 ── 39 {"resize":[80,24]}
 24 filas
@@ -582,7 +582,7 @@ cursor [4,25]
 18│  ─────────────────────────────────────────────────────────── ↑ rueda o re pág
 19│  ▸
 21│  enter envía · tab bloques · ? ayuda · ctrl+c salir
-22│  4 cambios  ·  auto medium  ·  ctx 38%
+22│  4 sin guardar  ·  auto medium  ·  ctx 38%
 cursor [4,19]
 ── 40 {"resize":[60,20]}
 20 filas
@@ -602,7 +602,7 @@ cursor [4,19]
 15│  ▸
 16│
 17│  enter envía · tab bloques · ? ayuda · ctrl+c salir
-18│  4 cambios  ·  auto medium  ·  ctx 38%
+18│  4 sin guardar  ·  auto medium  ·  ctx 38%
 19│
 cursor [4,15]
 ── 41 {"resize":[40,10]}
@@ -614,7 +614,7 @@ cursor [4,15]
  5│  ▸
  6│
  7│  enter envía · tab bloques · ? ayuda
- 8│  4 cambios  ·  auto medium
+ 8│  4 sin guardar  ·  auto medium
  9│
 cursor [4,5]
 ── 42 {"resize":[39,10]}
@@ -641,10 +641,10 @@ cursor null
 10│  ✓ ejecuta   git log  · 1 línea                                                   │
 11│  ✓ edita     docs/work/closed/aviso.md  · editado                                 │  // 002  CAMBIOS
 12│                                                                                   │
-13│  ✓ 0 s · 2 herramientas · ctx 38%                                                 │  go/cmd/n-ein/ui.go       +9   −3
-14│                                                                                   │  go/cmd/n-ein/ui_test.go +14
-15│  ▏ cambia el color del botón de guardar y el de cancelar y el de cancelar y el    │  …pa/notas-de-version.md+120−1040
-16│  ▏ de cancelar y el de cancelar y el de cancelar y el de cancelar y el de         │  imagen.png
+13│  ✓ 0 s · 2 herramientas · ctx 38%                                                 │  sin guardar todavía   +143 −1043
+14│                                                                                   │    go/cmd/n-ein/ui.go     +9   −3
+15│  ▏ cambia el color del botón de guardar y el de cancelar y el de cancelar y el    │    imagen.png
+16│  ▏ de cancelar y el de cancelar y el de cancelar y el de cancelar y el de         │    + 1 de pruebas · 1 de documen…
 17│  ▏ cancelar y el de cancelar y el de cancelar y el de cancelar y el de cancelar   │
 18│  ▏ y el de cancelar                                                               │  // 003  SESIÓN
 19│                                                                                   │
@@ -677,10 +677,10 @@ cursor [4,30]
 11│  ✓ edita     docs/work/closed/aviso.md  · editado                                 │    T6 revisar en Herdr y por ssh
 13│  ✓ 0 s · 2 herramientas · ctx 38%                                                 │  // 002  CAMBIOS
 14│                                                                                   │
-15│  ▏ cambia el color del botón de guardar y el de cancelar y el de cancelar y el    │  go/cmd/n-ein/ui.go       +9   −3
-16│  ▏ de cancelar y el de cancelar y el de cancelar y el de cancelar y el de         │  go/cmd/n-ein/ui_test.go +14
-17│  ▏ cancelar y el de cancelar y el de cancelar y el de cancelar y el de cancelar   │  …pa/notas-de-version.md+120−1040
-18│  ▏ y el de cancelar                                                               │  imagen.png
+15│  ▏ cambia el color del botón de guardar y el de cancelar y el de cancelar y el    │  sin guardar todavía   +143 −1043
+16│  ▏ de cancelar y el de cancelar y el de cancelar y el de cancelar y el de         │    go/cmd/n-ein/ui.go     +9   −3
+17│  ▏ cancelar y el de cancelar y el de cancelar y el de cancelar y el de cancelar   │    imagen.png
+18│  ▏ y el de cancelar                                                               │    + 1 de pruebas · 1 de documen…
 20│  ✓ edita     Boton.vue  · editado                                                 │  // 003  SESIÓN
 21│                                                                                   │
 22│  ✓ 0 s · 1 herramienta · ctx 38%                                                  │  modelo    auto · medium
@@ -693,10 +693,10 @@ cursor [4,30]
 11│  ✓ edita     docs/work/closed/aviso.md  · editado                                 │
 12│                                                                                   │  // 002  CAMBIOS
 13│  ✓ 0 s · 2 herramientas · ctx 38%                                                 │
-14│                                                                                   │  go/cmd/n-ein/ui.go       +9   −3
-15│  ▏ cambia el color del botón de guardar y el de cancelar y el de cancelar y el    │  go/cmd/n-ein/ui_test.go +14
-16│  ▏ de cancelar y el de cancelar y el de cancelar y el de cancelar y el de         │  …pa/notas-de-version.md+120−1040
-17│  ▏ cancelar y el de cancelar y el de cancelar y el de cancelar y el de cancelar   │  imagen.png
+14│                                                                                   │  sin guardar todavía   +143 −1043
+15│  ▏ cambia el color del botón de guardar y el de cancelar y el de cancelar y el    │    go/cmd/n-ein/ui.go     +9   −3
+16│  ▏ de cancelar y el de cancelar y el de cancelar y el de cancelar y el de         │    imagen.png
+17│  ▏ cancelar y el de cancelar y el de cancelar y el de cancelar y el de cancelar   │    + 1 de pruebas · 1 de documen…
 18│  ▏ y el de cancelar                                                               │
 19│                                                                                   │  // 003  SESIÓN
 20│  ✓ edita     Boton.vue  · editado                                                 │

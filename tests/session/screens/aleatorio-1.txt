@@ -12,9 +12,9 @@
  9│  /        commands, skills and templates                                  │
 10│  @        a file of the project                                           │  // 002  CHANGES
 11│  ctrl+t   show or hide the thinking                                       │
-12│  ctrl+o   unfold the output of the tools                                  │  src/modulo-0/fichero.ts
-13│                                                                           │  src/modulo-1/fichero.ts  +3   −1
-14│                                                                           │  … 13 more
+12│  ctrl+o   unfold the output of the tools                                  │  not committed yet      +315 −105
+13│                                                                           │    …/modulo-0/fichero.ts
+14│                                                                           │    …
 15│                                                                           │
 16│                                                                           │  // 003  SESSION
 17│                                                                           │
@@ -41,7 +41,7 @@ cursor [6,20]
  9│                                                                           │
 10│                                                                           │  // 002  CHANGES
 11│                                                                           │
-12│                                                                           │  src/modulo-0/fichero.ts
+12│                                                                           │  not committed yet      +315 −105
 22│  enter sends · tab blocks · ? help · ctrl+c quit
 ── 6 {"event":{"type":"text","block":0,"text":"| a | b |\n|---|---|\n| 1 | dos y más |\n"}}
  4│  a │ b                                                                    │  el aviso de versión nueva cabe
@@ -59,9 +59,9 @@ cursor [6,20]
  9│                                                                                                                           │
 10│                                                                                                                           │  // 002  CHANGES
 11│                                                                                                                           │
-12│                                                                                                                           │  src/modulo-0/fichero.ts
-13│                                                                                                                           │  src/modulo-1/fichero.ts            +3   −1
-14│                                                                                                                           │  … 13 more
+12│                                                                                                                           │  not committed yet                +315 −105
+13│                                                                                                                           │    src/modulo-0/fichero.ts
+14│                                                                                                                           │    …
 15│                                                                                                                           │
 16│                                                                                                                           │  // 003  SESSION
 17│                                                                                                                           │
@@ -94,9 +94,8 @@ cursor [11,20]
  2│  ▸ searches  x · go/cmd/n-ein/ui.go                                                                                       │  // 001  JOB  2 of 5
  7│                                                                                                                           │  ▸ T3 partir el aviso por sus separadores …
  8│  ▏ G                                                                                                                      │  … 4 more · alt+t
-12│                                                                                                                           │  go/cmd/n-ein/ui.go                 +9   −3
-13│                                                                                                                           │  go/cmd/n-ein/ui_test.go           +14
-14│                                                                                                                           │  … 2 more
+12│                                                                                                                           │  not committed yet               +143 −1043
+13│                                                                                                                           │    go/cmd/n-ein/ui.go               +9   −3
 ── 15 {"key":"]"}
 20│  ▸ línea ñ]                                                                                                               │
 cursor [12,20]
@@ -119,10 +118,10 @@ título ▸ n_ein · proyecto · thinking
 12│                                                                                   │
 13│                                                                                   │  // 002  CHANGES
 14│                                                                                   │
-15│                                                                                   │  go/cmd/n-ein/ui.go       +9   −3
-16│                                                                                   │  go/cmd/n-ein/ui_test.go +14
-17│                                                                                   │  …pa/notas-de-version.md+120−1040
-18│                                                                                   │  imagen.png
+15│                                                                                   │  not committed yet     +143 −1043
+16│                                                                                   │    go/cmd/n-ein/ui.go     +9   −3
+17│                                                                                   │    imagen.png
+18│                                                                                   │    + 1 for tests · 1 for docs
 19│                                                                                   │
 20│                                                                                   │  // 003  SESSION
 21│                                                                                   │
@@ -178,14 +177,14 @@ cursor null
 ── 26 {"event":{"type":"toolEnd","id":"t1","name":"bash","output":"","failed":false,"ran":true}}
  2│  ✓ searches  x · go/cmd/n-ein/ui.go  · no results                                 │  // 001  JOB  2 of 5
 ── 27 {"event":{"type":"text","block":0,"text":"> cita\n"}}
-15│  ▏ cita                                                                           │  go/cmd/n-ein/ui.go       +9   −3
+15│  ▏ cita                                                                           │  not committed yet     +143 −1043
 ── 28 {"key":"]"}
 ── 29 {"wheel":1,"at":[10,8]}
 ── 30 {"event":{"type":"question","question":{"id":"p2","method":"select","title":"PERFIL","options":["una — con nota","dos"],"message":"un mensaje"}}}
 ── 31 {"key":"ctrl+up"}
 ── 32 {"event":{"type":"thinking","block":0,"text":"```ts\nconst a = 1; // x\n"}}
-16│  ┌─ ts                                                                            │  go/cmd/n-ein/ui_test.go +14
-17│  │ const a = 1; // x                                                              │  …pa/notas-de-version.md+120−1040
+16│  ┌─ ts                                                                            │    go/cmd/n-ein/ui.go     +9   −3
+17│  │ const a = 1; // x                                                              │    imagen.png
 ── 33 {"key":"k"}
 ── 34 {"text":"/sesiones"}
 ── 35 {"key":"backspace"}
@@ -245,9 +244,9 @@ cursor null
 28│                                                                                   │    T22 tarea número 22 con un tí…
 29│                                                                                   │  … 2 more · alt+t
 31│                                                                                   │  // 002  CHANGES
-33│                                                                                   │  src/modulo-0/fichero.ts
-34│                                                                                   │  src/modulo-1/fichero.ts  +3   −1
-35│                                                                                   │  … 13 more
+33│                                                                                   │  not committed yet      +315 −105
+34│                                                                                   │    …/modulo-0/fichero.ts
+35│                                                                                   │    …
 37│                                                                                   │  // 003  SESSION
 39│                                                                                   │  model     auto · medium
 40│                                                                                   │  branch    feat/aviso-80col
@@ -320,12 +319,12 @@ cursor null
 31│  · interrupted                                                                    │  // 002  CHANGES
 32│  ▸ reads     notas.md                                                             │
 ── 89 {"event":{"type":"toolStart","id":"t7","name":"edit","args":{"path":"go/cmd/n-ein/ui_test.go","command":"bun test","pattern":"x"}}}
-33│  ▸ edits     go/cmd/n-ein/ui_test.go                                              │  src/modulo-0/fichero.ts
+33│  ▸ edits     go/cmd/n-ein/ui_test.go                                              │  not committed yet      +315 −105
 ── 90 {"event":{"type":"text","block":2,"text":"// 003 Título\n"}}
 28│  // 003 Título                                                                    │    T22 tarea número 22 con un tí…
 29│                                                                                   │  … 2 more · alt+t
 30│  ✓ 2 s · 4 tools · ctx 38%                                                        │
 31│                                                                                   │  // 002  CHANGES
 32│  · interrupted                                                                    │
-33│  ▸ reads     notas.md                                                             │  src/modulo-0/fichero.ts
-34│  ▸ edits     go/cmd/n-ein/ui_test.go                                              │  src/modulo-1/fichero.ts  +3   −1
+33│  ▸ reads     notas.md                                                             │  not committed yet      +315 −105
+34│  ▸ edits     go/cmd/n-ein/ui_test.go                                              │    …/modulo-0/fichero.ts
