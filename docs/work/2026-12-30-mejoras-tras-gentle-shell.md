@@ -38,7 +38,7 @@ La primera parte, el revisor por riesgo (A1, A2, B2 y B5), está hecha en esta r
 - [x] H6 · Dos peticiones simultáneas del mismo commit pagan una revisión — `previewer-background` y la sonda de Astra.
 - [x] H7 · Un `stop` rechazado conserva la cola — `previewer-background` y la sonda de Astra.
 - [x] H8 · Parar espera a que muera todo el grupo — `previewer-suite` y la sonda de Astra; cubre también la salida de Pi.
-- [ ] H9 · `bun run ./archivo.ts` vale como suite. Blocked by: none.
+- [x] H9 · `bun run ./archivo.ts` vale como suite — `previewer-suite` y la sonda de Astra; también programas de `node_modules/.bin`.
 - [ ] H10 · Los avisos de la suite salen sin controles de terminal. Blocked by: none.
 - [ ] T2 · Cambios de toda la rama en el carril — P2. Blocked by: T1.
 - [ ] T3 · Segunda revisión incremental — P3. Blocked by: T1.

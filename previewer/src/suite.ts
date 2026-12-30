@@ -7,7 +7,7 @@
 // cuenta como fallo ni detiene la revisión.
 // =============================================================================
 
-import { appendFileSync } from "node:fs";
+import { appendFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { record, str } from "../../pi-package/claude-plugin/hooks/receipt-core.ts";
 import { parseHeader } from "../../pi-package/claude-plugin/hooks/work-core.ts";
@@ -45,8 +45,16 @@ function scriptIn(manifest: string | null, name: string): string {
   try { return str(record(record(JSON.parse(manifest ?? "{}")).scripts)[name]); } catch { return ""; }
 }
 
-/** El script de package.json que lanza un comando, si es uno: `npm test`, `pnpm run check`. `bun test` es el ejecutor de bun. */
-const scriptOf = (command: string): string => /^(?:npm|pnpm|yarn|bun) run ([\w:.-]+)/.exec(command)?.[1] ?? (/^(?:npm|pnpm|yarn) (?:t|test)\b/.test(command) ? "test" : "");
+/** El script de package.json que un comando nombra y no está: `npm test`, `pnpm run check`. Vacío si se puede ejecutar o no se sabe. */
+function absentScript(command: string, manifest: string | null, copy: string): string {
+  // `bun test` es el ejecutor de bun, y con opciones delante no se adivina cuál es el nombre.
+  const [, manager, name = "test"] = /^(npm|pnpm|yarn|bun) run (?!-)([\w:./@-]+)/.exec(command) ?? /^(npm|pnpm|yarn) (?:t|test)\b/.exec(command) ?? [];
+  if (!manager || scriptIn(manifest, name)) return "";
+  // Bun y yarn buscan después entre los programas de las dependencias, y Bun también un archivo, con o sin extensión.
+  if ((manager === "bun" || manager === "yarn") && existsSync(join(copy, "node_modules/.bin", name))) return "";
+  if (manager === "bun") try { Bun.resolveSync(name.startsWith("/") ? name : `./${name}`, copy); return ""; } catch { /* tampoco es un archivo */ }
+  return name;
+}
 
 /** El comando que declara el proyecto: la línea `Tests:` del encargo o el script `test` de package.json. No se adivina otro. */
 export function declaredSuite(workDoc: string | null, files: Files): { command: string; from: string } | null {
@@ -97,14 +105,14 @@ export async function runSuite({ range, spec, id, runDir, sandbox, signal, timeo
     };
     const blocked = guard("bash", { command }, copy.path);
     if (blocked) return { missing: `la copia de revisión no admite ese comando: ${blocked.reason}` };
-    // Un script que no está sale con 1, como un fallo de verdad: se mira antes de ejecutar.
-    const script = scriptOf(command);
-    if (script && !scriptIn(at(sha)(MANIFEST), script)) return { missing: `el proyecto no declara el script \`${script}\`` };
     const manager = at(sha)(MANIFEST) === null ? undefined : MANAGERS.find(({ lock }) => at(sha)(lock) !== null);
     if (manager) {
       const ready = await execute(manager.install);
       if (ready.exitCode !== 0) return { missing: `no se pudieron instalar las dependencias con \`${manager.install}\`:\n${ready.output}` };
     }
+    // Un script que no está sale con 1, como un fallo de verdad: se mira antes de ejecutar, ya con las dependencias.
+    const script = absentScript(command, at(sha)(MANIFEST), copy.path);
+    if (script) return { missing: `el proyecto no declara el script \`${script}\`` };
     const ran = await execute(command);
     return ran.timedOut ? { missing: `no terminó en ${Math.round(timeoutMs / 1000)} s` } : { ran };
   };

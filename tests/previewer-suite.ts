@@ -117,6 +117,18 @@ try {
     const named = await run(project({ "package.json": "{}" }, { "package.json": JSON.stringify({ scripts: { [name]: "exit 3" } }), ...doc(`\`${command}\``) }));
     assert.deepEqual([named.suite?.outcome, /en la base, .*no declara el script/.test(named.suite?.reason ?? "")], ["failed", true], JSON.stringify(named.suite));
   }
+  // [FLOW] `bun run` también ejecuta archivos y programas de las dependencias, sin que nadie los declare
+  const file = { "comprueba.ts": 'console.log("corre")' }, tool = { "node_modules/.bin/herramienta": "#!/bin/sh\necho corre\n" };
+  for (const command of ["bun run ./comprueba.ts", "bun run comprueba.ts", "bun run comprueba", "bun run --silent ./comprueba.ts"])
+    assert.equal((await run(project({ a: "1" }, { ...file, ...doc(`\`${command}\``) }))).suite?.outcome, "passed", command);
+  const installed = project({ a: "1" }, { ...tool, ...doc("`bun run herramienta`") });
+  execFileSync("git", ["-C", installed, "update-index", "--chmod=+x", "node_modules/.bin/herramienta"]);
+  execFileSync("git", ["-C", installed, "-c", "user.name=t", "-c", "user.email=t@t", "-c", "commit.gpgsign=false", "commit", "-qm", "x"]);
+  assert.equal((await run(installed)).suite?.outcome, "passed");
+  // Y si la base no tiene el archivo, no estaba rota.
+  const newFile = await run(project({ a: "1" }, { "comprueba.ts": "process.exit(3)", ...doc("`bun run ./comprueba.ts`") }));
+  assert.deepEqual([newFile.suite?.outcome, /en la base, .*no declara el script/.test(newFile.suite?.reason ?? "")], ["failed", true], JSON.stringify(newFile.suite));
+
   // `bun test` no es un script: es el ejecutor de bun, y no necesita que nadie lo declare.
   assert.equal((await run(project({ "a.test.ts": 'import { test } from "bun:test"; test("x", () => {});' }, { b: "1", ...doc("`bun test`") }))).suite?.outcome, "passed");
 
