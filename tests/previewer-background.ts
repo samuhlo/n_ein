@@ -13,6 +13,9 @@ import { identityOf } from "../previewer/src/process.ts";
 import { ReviewStore } from "../previewer/src/store.ts";
 import { readOrigin } from "../previewer/src/tui/origin.ts";
 
+// Quien ejecuta la prueba puede ser un agente: su modelo no es el autor de estos repositorios.
+for (const name of ["N_EIN_AUTHOR_MODEL", "CLAUDECODE"]) delete process.env[name];
+
 const bin = join(resolve("."), "bin/n-ein-previewer");
 const area = realpathSync(mkdtempSync(join(tmpdir(), "nein-previewer-background-")));
 const repo = join(area, "project"), gate = join(area, "gate"), pi = join(area, "pi");
@@ -24,9 +27,9 @@ commit("base");
 git("switch", "-qc", "feat/riesgo");
 const headSha = commit("cambio");
 
-const report = (sha: string): string => `\`\`\`json\n${JSON.stringify({ summary: "Cambia un texto.", tour: [], findings: [{ kind: "bug", severity: "high", title: "Pierde la base", plain: "x", condition: "siempre",
+const report = (sha: string, title: string): string => `\`\`\`json\n${JSON.stringify({ summary: "Cambia un texto.", tour: [], findings: [{ kind: "bug", severity: "high", title, plain: "x", condition: "siempre",
   consequence: "falta", citations: [`a.txt@${sha}:L1`], verification: "" }], gaps: [] })}\n\`\`\``;
-const answer = (sha: string): void => writeFileSync(join(area, "event"), `${JSON.stringify({ type: "message_end", message: { role: "assistant", content: [{ type: "text", text: report(sha) }], usage: {} } })}\n`);
+const answer = (sha: string, title = "Pierde la base"): void => writeFileSync(join(area, "event"), `${JSON.stringify({ type: "message_end", message: { role: "assistant", content: [{ type: "text", text: report(sha, title) }], usage: {} } })}\n`);
 answer(headSha);
 writeFileSync(pi, `#!/bin/sh\nwhile [ ! -f "${gate}" ]; do sleep 0.05; done\ncat "${join(area, "event")}"\n`, { mode: 0o755 });
 
@@ -89,6 +92,17 @@ try {
   assert.equal(again.status, 0, again.stderr);
   assert.match(again.stderr, /COPY_SWEPT/, "la copia de la interrumpida se recoge");
   assert.equal(last()?.status, "done");
+
+  // [FLOW] Lo que escribe la rama o el modelo no mueve la terminal de quien lee la salida
+  mkdirSync(join(repo, "docs/work"), { recursive: true });
+  writeFileSync(join(repo, "docs/work/x.md"), "# X\n\nEstado: activo · Rama: feat/riesgo\nTests: `true \x1b[31mrojo\x1b[0m\x1b[2J`\n");
+  git("add", "."); git("commit", "-qm", "documento");
+  answer(git("rev-parse", "HEAD"), "Pierde \x1b[2J\x1b]0;otro\x07la base");
+  const printed = run("review", "--no-open");
+  assert.equal(printed.status, 0, printed.stderr);
+  assert.match(printed.stdout, /true rojo[^]*Pierde la base/);
+  assert.doesNotMatch(printed.stdout, /[\x00-\x08\x0b-\x1f\x7f-\x9f]/);
+  git("reset", "-q", "--hard", headSha);
 
   // [FLOW] Lo ya revisado no se repite sin pedirlo: cerrar dos veces un encargo no paga dos revisiones
   const same = run("review", "--background", "--risk", "datos");

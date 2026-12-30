@@ -25,6 +25,7 @@ import { ChainStore, planChain, reviewChain } from "./chains.ts";
 import { ReviewData } from "./data.ts";
 import { openReviewer, printOnce, type Opened } from "./tui/open.ts";
 import { wordsFor } from "./tui/words.ts";
+import { clean, cleanValue } from "../../session/src/text.ts";
 
 const packageRoot = resolve(import.meta.dir, "../..");
 const USAGE = "uso: n-ein-previewer review [--base REF] [--head REF] [--pr URL] [--risk TEXTO] [--background | --no-open] [--json]\n       n-ein-previewer chain --file MANIFIESTO [--plan] [--again] [--no-open] [--json]\n       n-ein-previewer chains\n       n-ein-previewer open [--chain NOMBRE] [--once]\n       n-ein-previewer handoff [--chain NOMBRE] [--json]\n       n-ein-previewer status [--chain NOMBRE | --branch RAMA]\n       n-ein-previewer stop [--chain NOMBRE]\n       n-ein-previewer check\n";
@@ -98,11 +99,12 @@ if (positionals[0] === "chain") {
     const open = async (): Promise<string | null> => values["no-open"] ? null : (await show(result.chain.name)).message;
     if (values.json) console.log(JSON.stringify({ ...result, opened: await open() }, null, 2));
     else {
-      console.log(`// 000 CADENA · ${result.chain.name} · ${result.chain.complete ? "integración revisada" : "parcial: integración pendiente"}`);
-      result.chain.stages.forEach((stage, i) => console.log(`▏ ${i + 1}. ${stage.name} · ${stage.status} · ${stage.baseSha.slice(0, 12)} → ${stage.headSha.slice(0, 12)}${stage.error ? ` · ${stage.error}` : ""}`));
-      if (result.chain.drift.length) console.log(`▏ referencias cambiadas desde el snapshot: ${result.chain.drift.join(", ")}`);
-      result.findings.forEach(f => {
-        const history = result.chain.history[f.thread] ?? [];
+      const { chain, findings } = cleanValue(result) as typeof result;
+      console.log(`// 000 CADENA · ${chain.name} · ${chain.complete ? "integración revisada" : "parcial: integración pendiente"}`);
+      chain.stages.forEach((stage, i) => console.log(`▏ ${i + 1}. ${stage.name} · ${stage.status} · ${stage.baseSha.slice(0, 12)} → ${stage.headSha.slice(0, 12)}${stage.error ? ` · ${stage.error}` : ""}`));
+      if (chain.drift.length) console.log(`▏ referencias cambiadas desde el snapshot: ${chain.drift.join(", ")}`);
+      findings.forEach(f => {
+        const history = chain.history[f.thread] ?? [];
         console.log(`\n${f.status} · ${f.title}\n▏ ${f.plain}\n▏ ${history.map(e => `${e.stage}: ${e.outcome}`).join(" → ")}`);
       });
       const opened = await open();
@@ -264,7 +266,8 @@ try {
   const open = async (): Promise<string | null> => outcome.run.status === "done" && !values["no-open"] ? (await show()).message : null;
   if (values.json) process.stdout.write(`${JSON.stringify({ ...outcome, opened: await open() }, null, 2)}\n`);
   else {
-    const { run, findings } = outcome;
+    // La rama escribe parte de esto (el comando de la suite, su salida, los hallazgos que la citan): sin controles de terminal.
+    const { run, findings } = cleanValue(outcome) as typeof outcome;
     console.log(`// 000  REVISIÓN ${run.status.toUpperCase()}`);
     if (run.error) console.log(`▏ ${run.error}`);
     console.log(`▏ modelo: ${run.model} · ${run.thinking}`);
@@ -307,6 +310,6 @@ try {
   }
   process.exit(outcome.run.status === "done" ? 0 : 1);
 } catch (error) {
-  process.stderr.write(`[ERR] :: REVIEW_FAIL :: reason: ${error instanceof Error ? error.message : String(error)}\n`);
+  process.stderr.write(`[ERR] :: REVIEW_FAIL :: reason: ${clean(error instanceof Error ? error.message : String(error))}\n`);
   process.exit(1);
 }
