@@ -5,6 +5,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, writeFi
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { planChain, reviewChain, ChainStore } from "../previewer/src/chains.ts";
+import { identityOf } from "../previewer/src/process.ts";
 import { ReviewStore } from "../previewer/src/store.ts";
 import { handoffBrief } from "../previewer/src/handoff.ts";
 import { buildView } from "../previewer/src/view-model.ts";
@@ -140,7 +141,10 @@ assert.equal(resumed.chain.revision, 3);
 assert.equal(resumed.chain.complete, true);
 assert.equal(store.run(stopped.id)?.status, "failed");
 assert.match(store.run(stopped.id)?.error ?? "", /interrumpida/);
-store.db.query("UPDATE chains SET lease_pid=?,lease_token=? WHERE session_id=?")
+// Dentro del aislamiento del sistema no se puede ejecutar `ps`, y sin él un pid reutilizado no se distingue: lo dice y sigue.
+const identified = identityOf(process.pid) !== null;
+if (!identified) console.log("[PEND] :: REUSED_PID_TEST :: reason: ps no se puede ejecutar aquí");
+if (identified) store.db.query("UPDATE chains SET lease_pid=?,lease_token=? WHERE session_id=?")
   .run(process.pid, JSON.stringify({ nonce: "abandoned", identity: "different old process" }), completed.session.id);
 const reusedPid = await reviewChain({ ...options, runner });
 assert.equal(reusedPid.chain.complete, true, "un PID reutilizado no deja bloqueada una cadena abandonada");
