@@ -47,11 +47,15 @@ function scriptIn(manifest: string | null, name: string): string {
   return /no test specified/.test(script) ? "" : script;
 }
 
+/** Opciones de los gestores que no llevan valor detrás: con otras no se adivina cuál es el nombre. */
+const PLAIN_FLAGS = new Set(["--silent", "-s", "--if-present", "--bun", "-b", "--smol"]);
+
 /** El script de package.json que un comando nombra y no está: `npm test`, `pnpm run check`. Vacío si se puede ejecutar o no se sabe. */
 function absentScript(command: string, manifest: string | null, copy: string): string {
-  // `bun test` es el ejecutor de bun, y con opciones delante no se adivina cuál es el nombre.
-  const [, manager, name = "test"] = /^(npm|pnpm|yarn|bun) run (?!-)([\w:./@-]+)/.exec(command) ?? /^(npm|pnpm|yarn) (?:t|test)\b/.exec(command) ?? [];
-  if (!manager || scriptIn(manifest, name)) return "";
+  const [manager = "", ...rest] = command.split(/\s+/), [verb = "", named = ""] = rest.filter((word) => !PLAIN_FLAGS.has(word));
+  // `bun test` es el ejecutor de bun.
+  const name = verb === "run" ? named : manager !== "bun" && /^(t|test)$/.test(verb) ? "test" : "";
+  if (!["npm", "pnpm", "yarn", "bun"].includes(manager) || !name || /^-|["'`$;|&<>()*?\\]/.test(name) || scriptIn(manifest, name)) return "";
   // Bun y yarn buscan después entre los programas de las dependencias, y Bun también un archivo, con o sin extensión.
   if ((manager === "bun" || manager === "yarn") && existsSync(join(copy, "node_modules/.bin", name))) return "";
   if (manager === "bun") try { Bun.resolveSync(name.startsWith("/") ? name : `./${name}`, copy); return ""; } catch { /* tampoco es un archivo */ }

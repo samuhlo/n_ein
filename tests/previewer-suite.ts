@@ -134,6 +134,10 @@ try {
   const newFile = await run(project({ a: "1" }, { "comprueba.ts": "process.exit(3)", ...doc("`bun run ./comprueba.ts`") }));
   assert.deepEqual([newFile.suite?.outcome, /en la base, .*no declara el script/.test(newFile.suite?.reason ?? "")], ["failed", true], JSON.stringify(newFile.suite));
 
+  const quiet = await run(project({ a: "1" }, { "comprueba.ts": "process.exit(3)", ...doc("`bun run --silent ./comprueba.ts`") }));
+  assert.deepEqual([quiet.suite?.outcome, /en la base, .*no declara el script/.test(quiet.suite?.reason ?? "")], ["failed", true], JSON.stringify(quiet.suite));
+  assert.equal((await run(project({ a: "1" }, { "pruébame.ts": 'console.log("corre")', ...doc("`bun run ./pruébame.ts`") }))).suite?.outcome, "passed");
+
   // [FLOW] Lo que la rama escribe en su comando no mueve la terminal de quien mira los avisos
   const write = process.stderr.write;
   let warned = "";
@@ -187,15 +191,19 @@ try {
     await ending;
     await silent();
   }
-  // Pi puede salir con una orden del revisor en marcha: se va con él.
-  const leaving = spawn(process.execPath, ["-e", `const { sandboxedOperations } = await import(${JSON.stringify(join(packageRoot, "previewer/src/sandbox.ts"))});
-    process.once("SIGTERM", () => process.exit(0));
-    await sandboxedOperations({ kind: "injected", wrap: (command) => ({ file: "/bin/bash", args: ["-c", command] }) }).exec(${JSON.stringify(stubborn)}, ${JSON.stringify(area)}, { onData() {} });`], { cwd: packageRoot, stdio: "ignore" });
-  const left = new Promise((done) => leaving.once("close", done));
-  await beating();
-  leaving.kill("SIGTERM");
-  await left;
-  await silent();
+  // Pi puede salir con una orden del revisor en marcha, o con lo que otra ya terminada dejó en segundo plano: se va con él.
+  for (const line of [stubborn, stubborn.replace(/wait$/, "sleep 0.1")]) {
+    const leaving = spawn(process.execPath, ["-e", `const { sandboxedOperations } = await import(${JSON.stringify(join(packageRoot, "previewer/src/sandbox.ts"))});
+      process.once("SIGTERM", () => process.exit(0));
+      await sandboxedOperations({ kind: "injected", wrap: (command) => ({ file: "/bin/bash", args: ["-c", command] }) }).exec(${JSON.stringify(line)}, ${JSON.stringify(area)}, { onData() {} });
+      await Bun.sleep(30_000);`], { cwd: packageRoot, stdio: "ignore" });
+    const left = new Promise((done) => leaving.once("close", done));
+    await beating();
+    await Bun.sleep(300);
+    leaving.kill("SIGTERM");
+    await left;
+    await silent();
+  }
   await Bun.sleep(2_000);
   assert.ok(!existsSync(late), "ninguna prueba sigue viva");
   const controller = new AbortController(), began = Date.now();
