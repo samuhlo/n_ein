@@ -39,7 +39,9 @@ export function cacheEnv(cache: string): Record<string, string> {
   const browsers = ["Library/Caches/ms-playwright", ".cache/ms-playwright"].map((path) => join(homedir(), path)).find((path) => existsSync(path));
   return {
     BUN_INSTALL_CACHE_DIR: own("bun"), npm_config_cache: own("npm"), YARN_CACHE_FOLDER: own("yarn"), PIP_CACHE_DIR: own("pip"), XDG_CACHE_HOME: own("xdg"),
-    GOPATH: own("go"), GOMODCACHE: own("go/pkg/mod"), GOCACHE: own("go-build"), PLAYWRIGHT_BROWSERS_PATH: process.env.PLAYWRIGHT_BROWSERS_PATH || browsers || own("ms-playwright"),
+    GOPATH: own("go"), GOMODCACHE: own("go/pkg/mod"), GOCACHE: own("go-build"),
+    // Go deja sus módulos en solo lectura, y borrar la carpeta fallaría.
+    GOFLAGS: "-modcacherw", PLAYWRIGHT_BROWSERS_PATH: process.env.PLAYWRIGHT_BROWSERS_PATH || browsers || own("ms-playwright"),
   };
 }
 
