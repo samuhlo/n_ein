@@ -55,9 +55,18 @@ export function declaredSuite(workDoc: string | null, files: Files): { command: 
 /** El motivo en una línea; el detalle que lo sigue queda guardado. */
 export const headline = (reason: string): string => (reason.split("\n")[0] ?? "").replace(/:$/, "");
 
-/** El entorno de quien pidió la revisión no es el de la suite: ni su panel, ni su almacén, ni su canal. */
+/** Lo que hace falta para encontrar herramientas y cachés; nada de esto es una credencial. */
+const SUITE_ENV = new Set([
+  "PATH", "HOME", "USER", "LOGNAME", "SHELL", "TERM", "TMPDIR", "TZ", "LANG", "N_EIN_HOME", "XDG_CACHE_HOME", "NO_COLOR",
+  "BUN_INSTALL", "PNPM_HOME", "NVM_DIR", "VOLTA_HOME", "GOPATH", "GOROOT", "GOCACHE", "GOMODCACHE", "CARGO_HOME", "RUSTUP_HOME",
+  "JAVA_HOME", "ANDROID_HOME", "PYENV_ROOT", "RBENV_ROOT", "DEVELOPER_DIR", "SDKROOT", "PLAYWRIGHT_BROWSERS_PATH",
+]);
+/**
+ * FAIL CLOSED -> El código de la rama y de sus dependencias corre solo, sin que nadie lo lea antes: recibe esta
+ * lista y nada más. Quitar las claves conocidas dejaría pasar la que nadie previó.
+ */
 const suiteEnv = (): NodeJS.ProcessEnv => ({
-  ...Object.fromEntries(Object.entries(process.env).filter(([name]) => name === "N_EIN_HOME" || !/^(HERDR|N_EIN)_/.test(name))), CI: "1",
+  ...Object.fromEntries(Object.entries(process.env).filter(([name]) => SUITE_ENV.has(name) || name.startsWith("LC_"))), CI: "1",
 });
 
 export type SuiteRequest = { range: Range; spec: TaskSpec; id: string; runDir: string; sandbox?: Sandbox; signal: AbortSignal; timeoutMs: number; log(line: string): void };

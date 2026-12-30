@@ -111,11 +111,14 @@ try {
   const uninstallable = await run(project({ a: "1" }, { a: "2", "package.json": JSON.stringify({ scripts: { test: "true" }, dependencies: { x: "file:./no-esta" } }), "bun.lock": "roto" }));
   assert.deepEqual([uninstallable.suite?.outcome, /dependencias/.test(uninstallable.suite?.reason ?? "")], ["not_run", true], JSON.stringify(uninstallable.suite));
 
-  // [FLOW] El entorno de la sesión no llega a la suite: ni su panel ni su almacén
-  Object.assign(process.env, { HERDR_ENV: "1", N_EIN_MOSHI: "1", N_EIN_PREVIEWER_DB: "/x" });
-  const env = await run(project({ a: "1" }, { a: "2", ...doc("`echo \"[$HERDR_ENV$N_EIN_MOSHI$N_EIN_PREVIEWER_DB]\"; exit 1`") }));
-  for (const name of ["HERDR_ENV", "N_EIN_MOSHI", "N_EIN_PREVIEWER_DB"]) delete process.env[name];
-  assert.match(env.suite?.head?.output ?? "", /\[\]/);
+  // [FLOW] El entorno de la sesión no llega a la suite: ni su panel, ni su almacén, ni sus claves
+  const foreign = { HERDR_ENV: "1", N_EIN_MOSHI: "1", N_EIN_PREVIEWER_DB: "/x", OPENAI_API_KEY: "sk", GH_TOKEN: "gh", DATABASE_URL: "postgres://x", ALGO_PRIVADO: "p" };
+  Object.assign(process.env, foreign);
+  const env = await run(project({ a: "1" }, { a: "2", ...doc("`env | cut -d= -f1; exit 1`") }));
+  for (const name of Object.keys(foreign)) delete process.env[name];
+  const received = (env.suite?.head?.output ?? "").split("\n");
+  assert.deepEqual(Object.keys(foreign).filter((name) => received.includes(name)), [], "ni credenciales de quien revisa, tengan el nombre que tengan");
+  assert.deepEqual(["PATH", "HOME", "CI"].filter((name) => !received.includes(name)), [], "lo que hace falta para ejecutar sí llega");
 
   // [FLOW] Si el modelo falla, el resultado de la suite no se pierde; parar la revisión para también la suite
   const failed = await run(project({ value: "good", "t.sh": SUITE }, { value: "bad", ...doc("`bash t.sh`") }), { runner: async () => { throw new Error("caído"); } });
