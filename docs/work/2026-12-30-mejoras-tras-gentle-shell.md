@@ -3,7 +3,7 @@
 Estado: activo · Rama: feat/segunda-revision · Tests: `./scripts/check.sh`
 Autorización: el plan y su orden (30 dic). En T1, por el selector del 30 de diciembre: subir la rama y abrir la PR sin fusionar, probar el disparo desde Claude Code y lanzar otra revisión completa. Tras esa revisión, corregir sus diez hallazgos y cerrar con sondas y CI, sin otra revisión. Después, por el mismo medio: fusionar la PR #72 (hecho), subir T2 (PR #73) y construir T3. Construir las demás tareas, fusionar, publicar y actualizar la instalación esperan a que Samu lo pida.
 Objetivo: llevar a n_ein lo que marca diferencia de gentle-shell 5.6.1 sin perder su esencia: un agente, un modelo por encargo y Samu decidiendo.
-Siguiente: T3 no cumple aún su sonda de tiempo; Samu decide cómo sigue y si se corrigen los tres hallazgos vivos en `main`.
+Siguiente: subir T3 si Samu la da por buena; decidir los ocho hallazgos de la segunda medida.
 
 ## Pedidos
 
@@ -60,3 +60,5 @@ La primera parte, el revisor por riesgo (A1, A2, B2 y B5), está hecha en esta r
 - T1, 30 dic. Revisión de Astra sobre `919e7f2` (14 min): nueve de los diez arreglos anteriores se mantienen y salen diez hallazgos, uno de ellos el que vuelve (H5). Corregidos los diez, las ocho sondas que traía pasan; H2 y H3 venían sin sonda y se confirmaron aparte. `check.sh` en verde fuera y dentro del aislamiento, y las seis pruebas del revisor en Ubuntu 24.04. Sin otra revisión completa, por decisión de Samu.
 - T3, 30 dic. Medida con Astra: la última revisión de la rama del revisor (`919e7f2`), repetida solo con lo nuevo desde `ed66a03`. 13,6 min frente a 14,2 entera; 3,33 $ frente a 4,92 $ (estimados). Vuelve a encontrar ocho de los diez hallazgos y añade tres. El tiempo se va en pensar (9,8 de 11,9 min, frente a 9,4 de 12,3), no en leer: lo nuevo eran 33 ficheros con diez fallos reales. Un solo caso.
 - Los tres que añade siguen vivos en `main` y su sonda los reproduce en `01b125d`: `read` y `write` de Pi con una dirección `file://` se saltan la guarda del revisor (leer y escribir fuera de la copia; ya pasaba antes); `~/.config/git/credentials` se puede leer; y el script de ejemplo de npm cuenta como una base rota.
+- Los tres vivos en `main` se corrigen en la PR #74, por elección de Samu.
+- T3, segunda medida: los diez arreglos (`919e7f2` a `834e5a0`, 18 ficheros, 265 líneas), que nadie había revisado. 9,5 min y 2,35 $, frente a 14,2 min y 4,92 $ de la entera anterior. Diez hallazgos: dos ya están en la PR #74 y ocho siguen vivos, siete reproducidos.
