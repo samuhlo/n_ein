@@ -2,6 +2,8 @@
 
 Resumen de cada versión, la más reciente arriba. El detalle está en las notas de cada una, en esta carpeta, y su publicación, en su documento de [trabajo cerrado](../work/closed/).
 
+`0.15.0-alpha.2` deja el encargo a la vista hasta que empieza otro, ordena los cambios por pasos, dice al cerrar lo que nadie pidió y abre la portada sin esperas. Publicación verificada (adjuntos, attestation y Pages) en su documento de `docs/work/closed/`.
+
 `0.15.0-alpha.1` hace que otro modelo revise los cambios de riesgo sin pedirlo, y que la segunda vez mire solo lo nuevo; el carril enseña toda la rama, y un aviso dice cuándo se hace grande. Publicación verificada (adjuntos, attestation y Pages) en su documento de `docs/work/closed/`.
 
 `0.14.0-alpha.3` abre Pi, Claude y `nein tui` en menos de la mitad de tiempo y dice que está recuperando una sesión; el modo de permisos y las preguntas tienen aspecto propio, automático revisa también lo que sale de esta máquina, y el equipo de agentes sale del producto. Publicación verificada (adjuntos, attestation y Pages) en su documento de `docs/work/closed/`.
