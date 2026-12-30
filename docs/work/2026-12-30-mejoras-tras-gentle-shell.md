@@ -3,7 +3,7 @@
 Estado: en espera · Rama: feat/avisos-al-commit · Tests: `./scripts/check.sh`
 Autorización: el plan y su orden (30 dic). En T1, por el selector del 30 de diciembre: subir la rama y abrir la PR sin fusionar, probar el disparo desde Claude Code y lanzar otra revisión completa. Tras esa revisión, corregir sus diez hallazgos y cerrar con sondas y CI, sin otra revisión. Después, por el mismo medio: fusionar la PR #72 (hecho), subir T2 (PR #73) y construir T3. Construir las demás tareas, fusionar, publicar y actualizar la instalación esperan a que Samu lo pida.
 Objetivo: llevar a n_ein lo que marca diferencia de gentle-shell 5.6.1 sin perder su esencia: un agente, un modelo por encargo y Samu decidiendo.
-Siguiente: que Samu use la 0.15.0-alpha.1 unos días. T5 a T8, solo si las pide, explicando antes en dos frases qué gana.
+Siguiente: que Samu use la 0.15.0-alpha.2, que ya lleva T5. T6 a T8, solo si las pide, explicando antes en dos frases qué gana.
 
 ## Pedidos
 
