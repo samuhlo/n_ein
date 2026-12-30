@@ -68,6 +68,9 @@ export function reviewGuard(copy: string, origin: string): (tool: string, input:
       const target = canonical(resolve(cwd, String(fields.path ?? "").replace(/^~(?=\/|$)/, homedir())));
       if (hidden.closed.some((path) => inside(path, target)) && !hidden.open.some((path) => inside(path, target)))
         return { block: true, reason: "That path holds the author's credentials; a review never needs it." };
+      // GUARD -> Buscar en una carpeta lee lo que hay dentro: Pi lo hace fuera del aislamiento, archivos ocultos incluidos.
+      if ((tool === "grep" || tool === "find") && hidden.closed.some((path) => inside(target, path)))
+        return { block: true, reason: "That folder holds the author's credentials; search inside the review copy." };
       return undefined;
     }
     if (tool !== "bash") return undefined;

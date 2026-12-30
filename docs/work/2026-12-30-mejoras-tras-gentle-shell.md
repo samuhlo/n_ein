@@ -1,9 +1,9 @@
 # Mejoras tras comparar con gentle-shell
 
 Estado: activo · Rama: feat/revisor-por-riesgo · Tests: `./scripts/check.sh`
-Autorización: el plan y su orden (30 dic). En T1, por el selector del 30 de diciembre: subir la rama y abrir la PR sin fusionar, probar el disparo desde Claude Code y lanzar otra revisión completa. Construir las demás tareas, fusionar, publicar y actualizar la instalación esperan a que Samu lo pida.
+Autorización: el plan y su orden (30 dic). En T1, por el selector del 30 de diciembre: subir la rama y abrir la PR sin fusionar, probar el disparo desde Claude Code y lanzar otra revisión completa. Tras esa revisión, corregir sus diez hallazgos y cerrar con sondas y CI, sin otra revisión. Construir las demás tareas, fusionar, publicar y actualizar la instalación esperan a que Samu lo pida.
 Objetivo: llevar a n_ein lo que marca diferencia de gentle-shell 5.6.1 sin perder su esencia: un agente, un modelo por encargo y Samu decidiendo.
-Siguiente: T1, hallazgos de la revisión de `919e7f2`, que decide Samu; después, fusionar la PR #72 si lo pide.
+Siguiente: corregir H1 a H10; después, sus sondas, la suite, subir la rama y la CI. Fusionar la PR #72 lo pide Samu.
 
 ## Pedidos
 
@@ -29,6 +29,17 @@ La primera parte, el revisor por riesgo (A1, A2, B2 y B5), está hecha en esta r
 ## Tareas
 
 - [ ] T1 · Cerrar la rama del revisor — P1: PR, CI en Linux y disparo desde Claude Code. Blocked by: none.
+  Hallazgos de Astra sobre `919e7f2`, elegidos por Samu («Los diez»):
+- [x] H1 · Buscar no enseña lo que no se puede abrir — `previewer-private` y la sonda de Astra.
+- [ ] H2 · La suite no escribe en `~/.bun/bin` ni `~/go/bin` — solo en sus cachés. Blocked by: none.
+- [ ] H3 · En Linux no se ven los procesos del usuario — espacio de procesos propio en `bwrap`. Blocked by: none.
+- [ ] H4 · Una revisión antigua no tapa a la más reciente — orden de la cola. Blocked by: none.
+- [ ] H5 · Las carpetas propias de Pi y Claude también se cierran — `N_EIN_AGENT_DIR` y `N_EIN_CLAUDE_DIR`. Blocked by: none.
+- [ ] H6 · Dos peticiones simultáneas del mismo commit pagan una revisión. Blocked by: H4.
+- [ ] H7 · Un `stop` rechazado conserva la cola. Blocked by: none.
+- [ ] H8 · Parar espera a que muera todo el grupo. Blocked by: none.
+- [ ] H9 · `bun run ./archivo.ts` vale como suite. Blocked by: none.
+- [ ] H10 · Los avisos de la suite salen sin controles de terminal. Blocked by: none.
 - [ ] T2 · Cambios de toda la rama en el carril — P2. Blocked by: T1.
 - [ ] T3 · Segunda revisión incremental — P3. Blocked by: T1.
 - [ ] T4 · Avisos al hacer commit — P4. Blocked by: T1.

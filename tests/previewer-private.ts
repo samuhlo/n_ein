@@ -58,6 +58,12 @@ const { runGrouped } = await import("../previewer/src/grouped.ts");
     assert.equal(decide(tool, {}, copy), undefined);
   }
 
+  // Buscar en una carpeta enseña lo que hay dentro: vale lo mismo que abrirlo.
+  for (const tool of ["grep", "find"]) {
+    for (const path of [origin, "../../proyecto", "~", home, "/"]) assert.ok(decide(tool, { path }, copy), `${tool} en ${path}`);
+    for (const path of [copy, ".", "src", join(home, ".n_ein/runtimes")]) assert.equal(decide(tool, { path }, copy), undefined, `${tool} en ${path}`);
+  }
+
   // [DATA] Un hogar de n_ein en otro sitio también se cierra
   process.env.N_EIN_HOME = join(home, "nein-aparte");
   mkdirSync(join(process.env.N_EIN_HOME, "runtimes"), { recursive: true });
