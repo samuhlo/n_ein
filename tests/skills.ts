@@ -52,6 +52,7 @@ for (const [rule, why] of [
 const previewer = readFileSync(join(skillsDir, "previewer/SKILL.md"), "utf8");
 for (const [text, rule, why] of [
   [flow, /`Riesgo: <item> — <what it touches>`, or `Riesgo: ninguno`/, "la línea de riesgo cierra cada cambio de código"],
+  [flow, /`Añadidos: <what> — <why>`, or `Añadidos: ninguno`/, "lo que nadie pidió se dice al cerrar"],
   [flow, /start p_reviewer after the last commit, without asking: `"\$N_EIN_ROOT\/bin\/n-ein-previewer" review --background --risk/, "el riesgo alto lanza el revisor"],
   [flow, /do not wait for it or poll it, and fix nothing it finds until the user says/, "ni espera ni corrige por su cuenta"],
   [flow, /those fixes do not launch another one/, "aplicar una revisión no encadena otra"],
