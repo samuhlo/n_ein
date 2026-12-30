@@ -7,17 +7,14 @@
 
 import type { TourStep } from "./finding.ts";
 import { tryGit, type Range } from "./git.ts";
-import type { Run } from "./store.ts";
-
-type Commits = { baseSha: string; headSha: string };
-export const sameCommits = (one: Commits | null, other: Commits): boolean => one?.headSha === other.headSha && one.baseSha === other.baseSha;
+import { sameCommits, type Run } from "./store.ts";
 
 /** La revisión desde la que se puede partir, o null si hay que mirar la rama entera. */
-export function reviewedBefore(runs: Run[], range: Range, full = false): Run | null {
+export function reviewedBefore(runs: Run[], range: Range): Run | null {
   // Con la base cambiada, lo posterior trae trabajo ajeno: no se puede separar de lo nuevo.
   const done = runs.filter((run) => run.status === "done" && run.baseSha === range.baseSha);
   // Repetir los mismos commits es pedir otra mirada: no hay nada nuevo que enseñar.
-  if (full || done.some((run) => sameCommits(run, range))) return null;
+  if (done.some((run) => sameCommits(run, range))) return null;
   // Tras reescribir la historia puede quedar dentro de la rama una revisión más antigua.
   return done.findLast((run) => tryGit(range.repo, "merge-base", "--is-ancestor", run.headSha, range.headSha) !== null) ?? null;
 }

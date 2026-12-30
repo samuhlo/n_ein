@@ -28,9 +28,10 @@ if [[ ! -x "$go_bin" ]]; then
   exit 69
 fi
 bun install --frozen-lockfile
-export GOMODCACHE="$HOME/.n_ein/dev/go-cache/mod"
-export GOCACHE="$HOME/.n_ein/dev/go-cache/build"
-export GOPATH="$HOME/.n_ein/dev/go-cache/path"
+# Una revisión trae las suyas: en estas no puede escribir.
+export GOMODCACHE="${GOMODCACHE:-$HOME/.n_ein/dev/go-cache/mod}"
+export GOCACHE="${GOCACHE:-$HOME/.n_ein/dev/go-cache/build}"
+export GOPATH="${GOPATH:-$HOME/.n_ein/dev/go-cache/path}"
 
 bash -n bin/nein bin/nein-setup bin/n-ein bin/n-ein-codegraph tests/codegraph-index.sh bin/n-ein-dev bin/n-ein-claude-dev bin/n-ein-claude-bridge bin/n-ein-prepare-pi bin/n-ein-previewer scripts/check.sh scripts/smoke-package.sh scripts/compile-launcher.sh scripts/build-preview.sh scripts/hotfix-preview.sh scripts/verify-hotfix-branch.sh
 bash -n install.sh scripts/build-release.sh scripts/installer-e2e.sh

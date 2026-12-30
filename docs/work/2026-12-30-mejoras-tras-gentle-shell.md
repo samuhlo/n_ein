@@ -3,7 +3,7 @@
 Estado: activo · Rama: feat/segunda-revision · Tests: `./scripts/check.sh`
 Autorización: el plan y su orden (30 dic). En T1, por el selector del 30 de diciembre: subir la rama y abrir la PR sin fusionar, probar el disparo desde Claude Code y lanzar otra revisión completa. Tras esa revisión, corregir sus diez hallazgos y cerrar con sondas y CI, sin otra revisión. Después, por el mismo medio: fusionar la PR #72 (hecho), subir T2 (PR #73) y construir T3. Construir las demás tareas, fusionar, publicar y actualizar la instalación esperan a que Samu lo pida.
 Objetivo: llevar a n_ein lo que marca diferencia de gentle-shell 5.6.1 sin perder su esencia: un agente, un modelo por encargo y Samu decidiendo.
-Siguiente: corregir en la PR #74 los ocho hallazgos de la segunda medida («Los ocho»), que la revise Astra y poner T3 al día con ella. Fusionar #73, #74 y T3 lo pide Samu.
+Siguiente: fusionar #73 y #75 cuando Samu lo pida; después, T4.
 
 ## Pedidos
 
@@ -62,3 +62,5 @@ La primera parte, el revisor por riesgo (A1, A2, B2 y B5), está hecha en esta r
 - Los tres que añade siguen vivos en `main` y su sonda los reproduce en `01b125d`: `read` y `write` de Pi con una dirección `file://` se saltan la guarda del revisor (leer y escribir fuera de la copia; ya pasaba antes); `~/.config/git/credentials` se puede leer; y el script de ejemplo de npm cuenta como una base rota.
 - Los tres vivos en `main` se corrigen en la PR #74, por elección de Samu.
 - T3, segunda medida: los diez arreglos (`919e7f2` a `834e5a0`, 18 ficheros, 265 líneas), que nadie había revisado. 9,5 min y 2,35 $, frente a 14,2 min y 4,92 $ de la entera anterior. Diez hallazgos: dos ya están en la PR #74 y ocho siguen vivos, siete reproducidos.
+- La PR #74 creció con los ocho hallazgos de la segunda medida y los siete de su propia revisión (10,6 min, 2,47 $): [encargo cerrado](closed/2026-12-30-guarda-del-revisor.md). Samu: fusionarla con la CI en verde y poner #75 al día, sin otra revisión completa.
+- Al poner T3 al día, pedir la rama entera se decide en la misma operación que el turno: si alguien la pidió, la que empiece lo es.

@@ -13,30 +13,35 @@ import { basename, dirname, join } from "node:path";
 import { channelDir } from "../../pi-package/models.ts";
 import { review, type ReviewOptions, type ReviewOutcome } from "./engine.ts";
 import { resolveRange, tryGit, type Range } from "./git.ts";
-import { sameCommits } from "./scope.ts";
-import { BusyError, ReviewStore, type Queued, type Run } from "./store.ts";
+import { BusyError, CoveredError, ReviewStore, sameCommits, type Queued, type Run } from "./store.ts";
 import { Herdr } from "./tui/herdr.ts";
 import { originsPath, rememberOrigin } from "./tui/origin.ts";
 
+/** Lo que se fijó al pedirla: los commits y el momento. */
+export type Detached = { range: Range; asked: number };
 export type Launch = { packageRoot: string; project: string; base?: string; head?: string; pr?: string; risk?: string; full?: boolean };
 
 const START_MS = 20_000;
 /** Cada cuánto mira si le toca. */
 const TURN_MS = 1_000;
 const LOG_BYTES = 1 << 20;
-const RISK_LIMIT = 300;
-
-/** El riesgo declarado, en una línea: se guarda, se enseña y viaja en el prompt del revisor. */
-export const riskLine = (text: string): string => text.replace(/[\s\p{Cc}]+/gu, " ").trim().slice(0, RISK_LIMIT);
 
 const logPath = (packageRoot: string): string => join(channelDir(packageRoot), "previewer", "background.log");
 
 /** Si `run` ya mira lo que se pide. Una de solo lo nuevo no vale por la rama entera. */
 const covers = (run: Run | null, range: Range, full = false): boolean => sameCommits(run, range) && (!full || run!.since === null);
 
+/** Los commits que se piden y un momento en el que eran la punta: se mira el reloj entre dos lecturas que coinciden. */
+function pinned(project: string, options: { base?: string; head?: string }): Detached {
+  while (true) {
+    const tip = tryGit(project, "rev-parse", "--verify", `${options.head ?? "HEAD"}^{commit}`), asked = Date.now(), range = resolveRange(project, options);
+    if (range.headSha === tip) return { range, asked };
+  }
+}
+
 /** Lanza la revisión y dice en qué quedó; falla si no llegó a empezar. */
 export async function launch({ packageRoot, project, base, head, pr, risk, full }: Launch): Promise<string> {
-  const range = resolveRange(project, { base, head }), name = range.branch || `detached@${range.headSha.slice(0, 12)}`;
+  const { range, asked } = pinned(project, { base, head }), name = range.branch || `detached@${range.headSha.slice(0, 12)}`;
   const said = (what: string, ...more: string[]): string => [`// 003 REVISOR · ${what} · ${name}`, ...more.map((line) => `▏ ${line}`)].join("\n");
   const store = ReviewStore.forPackage(packageRoot);
   try {
@@ -57,7 +62,7 @@ export async function launch({ packageRoot, project, base, head, pr, risk, full 
     const log = openSync(path, existsSync(path) && statSync(path).size > LOG_BYTES ? "w" : "a", 0o600), from = statSync(path).size;
     const { N_EIN_SYSTEM_TMPDIR: system } = process.env;
     const child = spawn(process.execPath, [join(packageRoot, "previewer/src/cli.ts"), "review", "--no-open", "--project", range.repo,
-      `--detached=${JSON.stringify(range)}`,
+      `--detached=${JSON.stringify({ range, asked } satisfies Detached)}`,
       ...Object.entries({ pr, risk }).flatMap(([key, value]) => (value ? [`--${key}=${value}`] : [])), ...(full ? ["--full"] : [])], {
       // BLINDAJE -> Grupo propio: quien mate los comandos del agente no la alcanza. Y el temporal del sistema, porque
       // el de la sesión se borra cuando ella termina.
@@ -96,33 +101,32 @@ export async function launch({ packageRoot, project, base, head, pr, risk, full 
 }
 
 /** Revisa los commits fijados cuando le toque; null si otra ya los lleva, una más nueva ocupó su sitio en la cola o la vaciaron. */
-export async function reviewInTurn(options: ReviewOptions & { range: Range; signal: AbortSignal; risk: string }): Promise<ReviewOutcome | null> {
-  const { range, signal, risk, full } = options, name = range.branch || `detached@${range.headSha.slice(0, 12)}`;
+export async function reviewInTurn(options: ReviewOptions & { range: Range; signal: AbortSignal; risk: string; asked: number }): Promise<ReviewOutcome | null> {
+  const { range, signal, risk, asked, full } = options, name = range.branch || `detached@${range.headSha.slice(0, 12)}`;
   const store = ReviewStore.forPackage(options.packageRoot);
   try {
     const { id } = store.openSession({ repo: range.repo, branch: name, prUrl: options.prUrl });
-    // Casi siempre no hay a quién esperar: se intenta y solo se hace cola si la rama está ocupada.
     let waiting: Queued | null = null;
     while (true) {
-      store.reap();
-      // RUIDO -> Dos sesiones pueden pedir lo mismo a la vez: la segunda lo descubre aquí, ya con la primera apuntada.
-      if (store.runs(id).some((run) => (run.status === "running" || run.status === "done") && covers(run, range, waiting?.full ?? full))) {
-        if (waiting) store.dequeue(id, waiting);
-        return null;
-      }
+      // Casi siempre no hay a quién esperar: se intenta y solo se hace cola si la rama está ocupada.
       try {
-        return await review({ ...options, risk: riskLine(waiting?.risk ?? risk), full: waiting?.full ?? full, store, turn: waiting ?? undefined });
+        return await review({ ...options, store, turn: waiting ?? undefined });
       } catch (error) {
+        if (error instanceof CoveredError) {
+          // El riesgo de quien se retira lo hereda la más nueva, si aún espera.
+          if (waiting) store.dequeue(id, waiting);
+          else if (store.queued(id)) store.enqueue(id, range, risk, asked, full);
+          return null;
+        }
         if (!(error instanceof BusyError)) throw error;
-        if (covers(store.running(id), range, full)) continue;
       }
-      waiting ??= store.enqueue(id, range, risk, full);
-      while (store.running(id)) {
+      waiting ??= store.enqueue(id, range, risk, asked, full);
+      if (!waiting) return null;
+      do {
         await Bun.sleep(TURN_MS);
         if (signal.aborted || !store.holds(id, waiting)) { store.dequeue(id, waiting); return null; }
         store.reap();
-      }
-      if (!store.holds(id, waiting)) return null;
+      } while (store.running(id));
     }
   } finally {
     store.close();

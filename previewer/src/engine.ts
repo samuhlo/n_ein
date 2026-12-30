@@ -53,7 +53,9 @@ export type ReviewOptions = {
   runner?: AgentRunner;
   store?: ReviewStore;
   signal?: AbortSignal;
-  /** El sitio en la cola de quien esperó: lo deja al empezar, y sin él no empieza. */
+  /** Cuándo se pidió, si puede esperar turno: no empieza si otra más nueva ya la lleva. */
+  asked?: number;
+  /** El sitio que tenía en la cola: si ya no es suyo, no empieza. */
   turn?: Queued;
   timeoutMs?: number;
   probeTimeoutMs?: number;
@@ -259,8 +261,11 @@ export async function review(options: ReviewOptions): Promise<ReviewOutcome> {
   const model = chosen.model;
   const thinking = options.thinking ?? chosen.thinking;
   // Una cadena fija sus propios tramos.
-  const before = options.chain ? null : reviewedBefore(store.runs(session.id), range, options.full);
-  const run = store.startRun({ sessionId: session.id, baseSha: range.baseSha, headSha: range.headSha, model, thinking, chain: options.chain, alone: !options.chain, turn: options.turn, risk: options.risk, author, since: before?.headSha });
+  const reviewed = options.chain ? null : reviewedBefore(store.runs(session.id), range);
+  const run = store.startRun({ sessionId: session.id, baseSha: range.baseSha, headSha: range.headSha, model, thinking, chain: options.chain, alone: !options.chain, asked: options.asked, turn: options.turn, risk: options.risk, author,
+    full: options.full, since: reviewed?.headSha });
+  // Quien esperaba turno pudo pedir la rama entera: lo decide el almacén al empezar.
+  const before = run.since ? reviewed : null;
   const runDir = runDirOf(options.packageRoot, run.id);
   mkdirSync(runDir, { recursive: true, mode: 0o700 });
   log(`[REVIEW] >> RUN_START :: run: ${run.id.slice(0, 8)} | head: ${short(range.headSha)} | base: ${short(range.baseSha)}${before ? ` | since: ${short(before.headSha)}` : ""} | model: ${model} | author: ${author ?? "unknown"} | spec: ${spec.source}`);
@@ -297,7 +302,7 @@ export async function review(options: ReviewOptions): Promise<ReviewOutcome> {
     // Se guarda ya: si el modelo falla, lo que dijo la suite sigue valiendo.
     if (suite) store.recordSuite(run.id, suite);
     signal.throwIfAborted();
-    const prompt = [reviewPrompt(range, execute, previous, spec, options.risk, before), suite ? suiteSection(suite) : "", options.chain ? chainPrompt(options.chain) : ""].filter(Boolean).join("\n\n");
+    const prompt = [reviewPrompt(range, execute, previous, spec, run.risk ?? "", before), suite ? suiteSection(suite) : "", options.chain ? chainPrompt(options.chain) : ""].filter(Boolean).join("\n\n");
     const ask = (choice: ModelChoice): ReturnType<AgentRunner> => runner({
       cwd: reviewCopy, origin: range.repo, prompt, runDir, model: choice.model, thinking: choice.thinking, signal, execute,
       timeoutMs: options.timeoutMs ?? DEFAULT_TIMEOUT_MS,
