@@ -109,7 +109,7 @@ título ▸ n_ein · proyecto · exploring
 13│  ctrl+t         ocultar o mostrar el razonamiento
 14│  ctrl+o         desplegar o plegar la salida de las herramientas
 15│  alt+t          desplegar o plegar las tareas del carril
-16│  alt+c          ver toda la rama o solo lo que está sin commit
+16│  alt+c          abrir o plegar los pasos de CAMBIOS
 17│  ?              todas las teclas
 18│  /permisos      Cambiar el modo de permisos
 19│  /nein:estado   Estado del encargo
@@ -125,20 +125,20 @@ cursor null
  0│  n_ein   acciones                                                                                  proyecto · preview
  2│  // 001  ACCIONES  1 de 17                                                        │  // 001  ENCARGO
  3│                                                                                   │
- 4│▸ /nuevo         empieza una conversación nueva                                    │  sin documento de trabajo
- 5│  /clear         empieza una conversación nueva                                    │
- 6│  /modelos       modelos de la sesión y de cada clase                              │  // 002  CAMBIOS
+ 4│▸ /nuevo         empieza una conversación nueva                                    │  «hola»
+ 5│  /clear         empieza una conversación nueva                                    │  sin documento: es lo último que
+ 6│  /modelos       modelos de la sesión y de cada clase                              │  pediste
  7│  /compactar     resume la conversación para liberar contexto                      │
- 8│  /movimiento    completo, calmado o apagado                                       │  sin cambios
+ 8│  /movimiento    completo, calmado o apagado                                       │  // 002  CAMBIOS
  9│  /sesiones      otra sesión guardada de este proyecto                             │
-10│  /salir         cierra la sesión                                                  │  // 003  SESIÓN
+10│  /salir         cierra la sesión                                                  │  sin cambios
 11│  alt+p          elegir el modo de permisos                                        │
-12│  ctrl+b         ocultar o mostrar el carril                                       │  modelo    auto · medium
-13│  ctrl+t         ocultar o mostrar el razonamiento                                 │  rama
-14│  ctrl+o         desplegar o plegar la salida de las herramientas                  │
-15│  alt+t          desplegar o plegar las tareas del carril                          │  contexto     –
-16│  alt+c          ver toda la rama o solo lo que está sin commit                    │
-17│   _   exploring…  2 s · esc interrumpe                                            │
+12│  ctrl+b         ocultar o mostrar el carril                                       │  // 003  SESIÓN
+13│  ctrl+t         ocultar o mostrar el razonamiento                                 │
+14│  ctrl+o         desplegar o plegar la salida de las herramientas                  │  modelo    auto · medium
+15│  alt+t          desplegar o plegar las tareas del carril                          │  rama
+16│  alt+c          abrir o plegar los pasos de CAMBIOS                               │
+17│   _   exploring…  2 s · esc interrumpe                                            │  contexto     –
 18│                                                                                   │
 19│  ──────────────────────────────────────────────────────────────────────────────   │
 20│  ▸ escribe para filtrar                                                           │
@@ -147,37 +147,37 @@ cursor null
 ── 19 {"key":"c"}
  2│  // 001  ACCIONES  1 de 16                                                        │  // 001  ENCARGO
 11│  ctrl+b         ocultar o mostrar el carril                                       │
-12│  ctrl+t         ocultar o mostrar el razonamiento                                 │  modelo    auto · medium
-13│  ctrl+o         desplegar o plegar la salida de las herramientas                  │  rama
-14│  alt+t          desplegar o plegar las tareas del carril                          │
-15│  alt+c          ver toda la rama o solo lo que está sin commit                    │  contexto     –
+12│  ctrl+t         ocultar o mostrar el razonamiento                                 │  // 003  SESIÓN
+13│  ctrl+o         desplegar o plegar la salida de las herramientas                  │
+14│  alt+t          desplegar o plegar las tareas del carril                          │  modelo    auto · medium
+15│  alt+c          abrir o plegar los pasos de CAMBIOS                               │  rama
 16│  ?              todas las teclas                                                  │
 20│  ▸ c█                                                                             │
 ── 20 {"key":"ctrl+o"}
 ── 21 {"wait":2500}
-17│   _   exploring…  5 s · esc interrumpe                                            │
+17│   _   exploring…  5 s · esc interrumpe                                            │  contexto     –
 ── 22 {"event":{"type":"text","block":0,"text":"Un párrafo con **negrita** y `código`. "}}
-17│   _   writing…  5 s · esc interrumpe                                              │
+17│   _   writing…  5 s · esc interrumpe                                              │  contexto     –
 título ▸ n_ein · proyecto · writing
 ── 23 {"text":"línea ñ"}
  2│  // 001  ACCIONES                                                                 │  // 001  ENCARGO
- 4│  sin coincidencias                                                                │  sin documento de trabajo
- 5│                                                                                   │
- 6│                                                                                   │  // 002  CAMBIOS
+ 4│  sin coincidencias                                                                │  «hola»
+ 5│                                                                                   │  sin documento: es lo último que
+ 6│                                                                                   │  pediste
  7│                                                                                   │
- 8│                                                                                   │  sin cambios
+ 8│                                                                                   │  // 002  CAMBIOS
  9│                                                                                   │
-10│                                                                                   │  // 003  SESIÓN
+10│                                                                                   │  sin cambios
 11│                                                                                   │
-12│                                                                                   │  modelo    auto · medium
-13│                                                                                   │  rama
-14│                                                                                   │
-15│                                                                                   │  contexto     –
+12│                                                                                   │  // 003  SESIÓN
+13│                                                                                   │
+14│                                                                                   │  modelo    auto · medium
+15│                                                                                   │  rama
 16│                                                                                   │
 20│  ▸ clínea ñ█                                                                      │
 ── 24 {"key":"ctrl+o"}
 ── 25 {"event":{"type":"settled","aborted":true}}
-17│                                                                                   │
+17│                                                                                   │  contexto     –
 título n_ein · proyecto
 ── 26 {"key":"shift+enter"}
 ── 27 {"event":{"type":"text","block":0,"text":"```\n"}}
@@ -185,24 +185,26 @@ título n_ein · proyecto
 ── 29 {"text":"hola"}
 20│  ▸ clínea ñhola█                                                                  │
 ── 30 {"survey":{"doc":true,"objective":"el aviso de versión nueva cabe en 80 columnas sin mover el menú","tasks":[{"state":"done","text":"T1 · reproducir en 80 columnas — test rojo"},{"state":"done","text":"T2 · test del recorte — verde"},{"state":"open","text":"T3 · partir el aviso por sus separadores sin cortar ninguna palabra — lo que entrega. Blocked by: T2."},{"state":"waiting","text":"T4 · notas de versión — espera: Samu"},{"state":"dropped","text":"T5 · otra cosa — descartada: no hace falta"},{"state":"open","text":"T6 · revisar en **Herdr** y por `ssh`"}],"changes":[{"path":"go/cmd/n-ein/ui.go","added":9,"removed":3},{"path":"go/cmd/n-ein/ui_test.go","added":14,"removed":0},{"path":"docs/una/carpeta/bastante/larga/para/que/no/quepa/notas-de-version.md","added":120,"removed":1040},{"path":"imagen.png","added":0,"removed":0}],"branch":"feat/aviso-80col","stats":{"session":"s-1","model":"nein/auto","thinking":"medium","contextPercent":38.2,"output":0}}}
+ 2│  // 001  ACCIONES                                                                 │  // 001  ENCARGO  2 de 5
  4│  sin coincidencias                                                                │  el aviso de versión nueva cabe
  5│                                                                                   │  en 80 columnas sin mover el menú
  6│                                                                                   │
  7│                                                                                   │  ▸ T3 partir el aviso por sus se…
  8│                                                                                   │  … 4 más · alt+t
 10│                                                                                   │  // 002  CAMBIOS
-12│                                                                                   │  go/cmd/n-ein/ui.go       +9   −3
-13│                                                                                   │  go/cmd/n-ein/ui_test.go +14
-14│                                                                                   │  … 2 más
+12│                                                                                   │  sin guardar todavía   +143 −1043
+13│                                                                                   │    go/cmd/n-ein/ui.go     +9   −3
+14│                                                                                   │    …
 15│                                                                                   │
 16│                                                                                   │  // 003  SESIÓN
+17│                                                                                   │
 18│                                                                                   │  modelo    auto · medium
 19│  ──────────────────────────────────────────────────────────────────────────────   │  rama      feat/aviso-80col
 21│                                                                                   │  contexto   38% ━━━━──────
 ── 31 {"wait":160}
 ── 32 {"key":"alt+down"}
 ── 33 {"event":{"type":"question","question":{"id":"p1","method":"input","title":"¿Sigo?","options":["una — con nota","dos"],"message":"un mensaje"}}}
- 2│  ▸ pregunta                                                                       │  // 001  ENCARGO
+ 2│  ▸ pregunta                                                                       │  // 001  ENCARGO  2 de 5
  3│  ▸ lista     src/ñandú/índice.ts                                                  │
  4│                                                                                   ┃  el aviso de versión nueva cabe
  5│  Un párrafo con negrita y `código`. | a | b |                                     ┃  en 80 columnas sin mover el menú
@@ -212,7 +214,7 @@ título n_ein · proyecto
  9│                                                                                   ┃
 10│  ▸ lee       README.md                                                            ┃  // 002  CAMBIOS
 11│  · interrumpido                                                                   ┃
-13│  ───────────────────────────────────────────────────────────── ↑ rueda o re pág   │  go/cmd/n-ein/ui_test.go +14
+13│  ───────────────────────────────────────────────────────────── ↑ rueda o re pág   │    go/cmd/n-ein/ui.go     +9   −3
 15│  // 001  DECISIÓN                                                                 │
 17│  ¿Sigo?                                                                           │
 18│  un mensaje                                                                       │  modelo    auto · medium
@@ -319,7 +321,7 @@ título ? n_ein · proyecto
 ── 64 {"resize":[112,14]}
 14 filas
  0│  n_ein   acciones                                                                          proyecto · preview
- 2│                                                                           │  // 001  ENCARGO
+ 2│                                                                           │  // 001  ENCARGO  2 de 5
  3│  · elemento                                                               │
  4│                                                                           │  el aviso de versión nueva cabe
  5│  ▏ cita                                                                   │  en 80 columnas sin mover el menú
@@ -332,7 +334,7 @@ título ? n_ein · proyecto
 12│  ▸ ejecuta   bun test
 13│  tab abrir · ¿Sigo?
 ── 65 {"event":{"type":"text","block":0,"text":"Un párrafo con **negrita** y `código`. "}}
- 2│  · elemento                                                               │  // 001  ENCARGO
+ 2│  · elemento                                                               │  // 001  ENCARGO  2 de 5
  3│                                                                           │
  4│  ▏ cita                                                                   │  el aviso de versión nueva cabe
  5│  ┌─ ts                                                                    │  en 80 columnas sin mover el menú
@@ -349,7 +351,7 @@ título ? n_ein · proyecto
 ── 69 {"event":{"type":"message","stop":"stop","error":"","blocks":[]}}
 ── 70 {"wait":80}
 ── 71 {"event":{"type":"toolStart","id":"t5","name":"nein_ask","args":{"path":"notas.md","command":"bun test","pattern":"x"}}}
- 2│                                                                           │  // 001  ENCARGO
+ 2│                                                                           │  // 001  ENCARGO  2 de 5
  3│  ▏ cita                                                                   │
  4│  ┌─ ts                                                                    │  el aviso de versión nueva cabe
  5│  │ const a = 1; // x                                                      │  en 80 columnas sin mover el menú
@@ -362,7 +364,7 @@ título ? n_ein · proyecto
 12│  ▸ pregunta
 ── 72 {"key":"ctrl+down"}
 ── 73 {"event":{"type":"toolStart","id":"t6","name":"write","args":{"path":"go/cmd/n-ein/ui.go","command":"bun test","pattern":"x"}}}
- 2│  ▏ cita                                                                   │  // 001  ENCARGO
+ 2│  ▏ cita                                                                   │  // 001  ENCARGO  2 de 5
  3│  ┌─ ts                                                                    │
  4│  │ const a = 1; // x                                                      │  el aviso de versión nueva cabe
  5│  │ 日本語                                                                 │  en 80 columnas sin mover el menú
@@ -374,7 +376,7 @@ título ? n_ein · proyecto
 11│  ▸ pregunta                                                               ┃  ↓ 9 más
 12│  ▸ escribe   go/cmd/n-ein/ui.go
 ── 74 {"key":"esc"}
- 2│                                                                           │  // 001  ENCARGO
+ 2│                                                                           │  // 001  ENCARGO  2 de 5
  3│  ───────────────────────────────────────────────────── ↑ rueda o re pág   │
  4│                                                                           │  el aviso de versión nueva cabe
  5│  // 001  PERFIL                                                           │  en 80 columnas sin mover el menú
@@ -406,7 +408,7 @@ título ? n_ein · proyecto
  5│  // 001  PERFIL                                                           │  … 4 más · alt+t
  7│  un mensaje                                                               │  // 002  CAMBIOS
  8│                                                                           │
- 9│  ▸ no                                                                     │  … 4 más
+ 9│  ▸ no                                                                     │  sin guardar todavía   +143 −1043
 10│    sí                                                                     │
 11│                                                                           │  ↓ 6 más
 ── 89 {"event":{"type":"toolStart","id":"t9","name":"write","args":{"path":"go/cmd/n-ein/ui_test.go","command":"bun test","pattern":"x"}}}

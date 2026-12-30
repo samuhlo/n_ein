@@ -1,13 +1,13 @@
 // [DATA] Guiones de la sesión: lo que se teclea, lo que cuenta el motor y los tamaños por los que pasa.
 // Los escritos a mano recorren cada función; los aleatorios buscan lo que a nadie se le ocurrió.
 import type { EngineEvent, Stats } from "../../session/src/engine.ts";
-import type { Change } from "../../session/src/rail.ts";
+import type { Change, Commit } from "../../session/src/steps.ts";
 import type { TaskState } from "../../pi-package/claude-plugin/hooks/work-core.ts";
 
 export type SurveyData = {
-  doc: boolean; objective: string; branch: string; stats: Stats;
+  doc: boolean; path?: string; closed?: boolean; objective: string; branch: string; stats: Stats;
   tasks: { state: TaskState; text: string }[];
-  changes: Change[]; own?: { base: string; changes: Change[] };
+  changes: Change[]; commits?: Commit[]; merged?: string;
 };
 /** `differs`: Go deja el cursor fuera de la vista al pegar o recuperar más filas de las que caben, hasta la tecla siguiente. */
 export type Step =
@@ -44,14 +44,26 @@ export const SURVEY: SurveyData = {
   branch: "feat/aviso-80col",
   stats: stats(38.2),
 };
+const FINISHED: SurveyData = { ...SURVEY, path: "docs/work/closed/aviso.md", closed: true, tasks: SURVEY.tasks.filter((task) => task.state !== "waiting").map((task) => (task.state === "open" ? { ...task, state: "done" } : task)) };
 const BARE: SurveyData = { doc: false, objective: "", tasks: [], changes: [], branch: "", stats: { ...stats(-1), session: "" } };
 const LONG: SurveyData = {
   ...SURVEY,
   tasks: Array.from({ length: 24 }, (_, index) => ({ state: index < 9 ? "done" : "open", text: `T${index + 1} · tarea número ${index + 1} con un título que pide más de una línea en el carril — detalle` })),
   changes: Array.from({ length: 15 }, (_, index) => ({ path: `src/modulo-${index}/fichero.ts`, added: index * 3, removed: index })),
 };
-/** Una rama con commits propios: dos ficheros se están tocando y otros tres ya tienen commit. */
-const OWN: SurveyData = { ...SURVEY, changes: SURVEY.changes.slice(0, 2), own: { base: "abc123", changes: [{ ...SURVEY.changes[0]!, added: 40 }, ...SURVEY.changes.slice(1), { path: "docs/closed/plan.md", from: "docs/plan.md", added: 1, removed: 0 }] } };
+/** Una rama con commits propios: dos ficheros se están tocando y debajo hay seis pasos, uno de ellos con pruebas y documentación. */
+const HOUR = 3_600_000, MORNING = Date.UTC(2026, 11, 11, 9);
+const OWN: SurveyData = {
+  ...SURVEY, changes: SURVEY.changes.slice(0, 2),
+  commits: [
+    { id: "c6", title: "el aviso sale una vez y se cambia con /limite", when: MORNING - HOUR / 12, changes: [{ path: "src/avisos.ts", added: 41, removed: 18 }, { path: "tests/avisos.ts", added: 9, removed: 0 }, { path: "tests/limite.ts", added: 5, removed: 0 }, { path: "docs/guia.md", added: 1, removed: 0 }] },
+    { id: "c5", title: "corto", when: MORNING - HOUR, changes: [{ path: "docs/closed/plan.md", from: "docs/plan.md", added: 1, removed: 0 }] },
+    { id: "c4", title: "un título tan largo que ni en dos líneas del carril más ancho cabe entero, así que se corta donde toca y lo dice con sus puntos", when: MORNING - 30 * HOUR, changes: SURVEY.changes.slice(2) },
+    ...["c3", "c2", "c1"].map((id) => ({ id, title: `paso ${id}`, when: MORNING - 90 * HOUR, changes: [{ path: `src/${id}.ts`, added: 2, removed: 1 }] })),
+  ],
+};
+/** Con todo guardado y la rama ya en main. */
+const LANDED: SurveyData = { ...OWN, changes: [], merged: "main" };
 const PATCH = `diff --git a/ui.go b/ui.go
 --- a/ui.go
 +++ b/ui.go
@@ -219,13 +231,27 @@ const CURATED: Script[] = [
       { mouse: "press", at: [100, 14] }, { mouse: "release", at: [100, 14] }, ...keys("esc"), ...keys("ctrl+f"), { text: "línea" }, ...keys("enter", "down", "up", "backspace"), { text: "zzz" }, ...SIZES, ...keys("esc", "ctrl+f"), { paste: "aviso" }, ...keys("esc")],
   },
   {
+    ...base, name: "encargo terminado", color: false,
+    // Terminado, sigue ahí al preguntar; al editar tras otra petición cede el sitio, y el siguiente abierto manda.
+    steps: [{ resize: [120, 34] }, ...turn("cierra el encargo"), { survey: FINISHED }, ...SIZES, { text: "¿qué cambió?" }, ...keys("enter"), { event: { type: "user", text: "¿qué cambió?" } },
+      { event: { type: "toolStart", id: "l", name: "bash", args: { command: "git log" } } }, { event: { type: "toolEnd", id: "l", name: "bash", output: "ok", ran: true } },
+      { event: { type: "toolStart", id: "d", name: "edit", args: { path: "docs/work/closed/aviso.md" } } }, { event: { type: "toolEnd", id: "d", name: "edit", output: "", ran: true } }, { event: { type: "settled", aborted: false } },
+      { text: "/movimiento nada" }, ...keys("enter"), { text: `cambia el color del botón de guardar ${"y el de cancelar ".repeat(12)}` }, ...keys("enter"), { event: { type: "user", text: "" } },
+      { event: { type: "toolStart", id: "e", name: "edit", args: { path: "Boton.vue" } } }, { event: { type: "toolEnd", id: "e", name: "edit", output: "", ran: true } }, { event: { type: "settled", aborted: false } }, ...SIZES, ...keys("alt+t"), { survey: SURVEY }, { survey: FINISHED }],
+  },
+  {
     ...base, name: "cambios",
     steps: [{ resize: [120, 34] }, ...keys("tab"), ...SIZES, ...keys("down", "down", "down", "down", "down", "pgdown", "pgdown", "pgdown", "up", "j", "j", "k", "c"), ...keys("tab", "down", "c"), ...keys("tab"), { survey: { ...SURVEY, changes: SURVEY.changes.slice(1) } }, { survey: { ...SURVEY, changes: [] } }],
   },
   {
     ...base, name: "cambios de la rama", survey: OWN,
     steps: [{ resize: [120, 34] }, ...keys("alt+c"), { resize: [80, 24] }, ...keys("alt+c"), { resize: [120, 34] }, { mouse: "press", at: [90, 13] }, { mouse: "release", at: [90, 13] }, ...keys("alt+c", "tab"), ...SIZES,
-      ...keys("j", "alt+c", "alt+c", "j", "j", "j", "alt+c"), { survey: { ...OWN, changes: [] } }, ...keys("tab", "alt+c", "tab", "alt+c", "tab"), { survey: SURVEY }, ...keys("tab", "alt+c")],
+      ...keys("j", "alt+c", "alt+c", "j", "j", "j", "alt+c"), { survey: LANDED }, ...keys("tab", "alt+c", "tab", "alt+c", "tab"), { survey: { ...OWN, merged: "main" } }, { survey: SURVEY }, ...keys("tab", "alt+c")],
+  },
+  {
+    ...base, name: "pasos uno a uno", survey: OWN, color: false, lang: "en",
+    // Un clic abre un paso y otro lo pliega; el de su línea de pruebas y documentación enseña la primera.
+    steps: [{ resize: [120, 50] }, { mouse: "press", at: [90, 20] }, { mouse: "release", at: [90, 20] }, { mouse: "press", at: [90, 25] }, { mouse: "release", at: [90, 25] }, ...keys("j", "j", "esc"), { mouse: "press", at: [90, 20] }, { mouse: "release", at: [90, 20] }, { survey: LANDED }, ...SIZES],
   },
   {
     ...base, name: "acciones y sesiones", sessions: [{ id: "s-1", path: "/s/1", last: "la abierta", when: 1_797_000_000_000 }, { id: "s-2", path: "/s/2", last: "corta el aviso\nen dos", when: 1_796_900_000_000 }],

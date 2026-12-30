@@ -112,6 +112,18 @@ try {
   assert.equal(readWorkDoc(doc).tasks.at(-1)?.text, "Comprobar el resultado");
   assert.equal(notifications.some((message) => message.includes("Tarea añadida")), true);
 
+  // Cerrado y sin estar en la rama, el TODO sigue enseñando el encargo; /todo ya no lo edita.
+  rmSync(doc);
+  mkdirSync(join(dir, "docs/work/closed"), { recursive: true });
+  const closed = join(dir, "docs/work/closed/2026-12-01-a.md");
+  writeFileSync(closed, "# Cerrado\n\nEstado: cerrado · Rama: feat/a\n\n## Tareas\n- [x] T1 · Uno\n");
+  sessionStart({}, ctx);
+  assert.match(plain(), /Cerrado +✓ 1\/1/);
+  rmSync(closed);
+  toolEnd({}, ctx);
+  assert.match(plain(), /Cerrado +✓ 1\/1/, "sin su documento queda lo último que se vio");
+  assert.equal(resolveWorkDoc(nested), null);
+
   const existingDoc = join(dir, "plan.md");
   writeFileSync(existingDoc, "# Plan existente\n\n## Checklist\n- [ ] Revisar\n");
   process.env.N_EIN_WORK_DOC = existingDoc;

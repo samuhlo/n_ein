@@ -4,15 +4,15 @@ c Claude Code · no disponible →
 t n_ein-tui · no disponible → 
 r Revisor · sin hallazgos → previewer:open
 s Elegir una sesión · sin sesiones → view:3
-e Estado del proyecto · sin documento → view:1
+e Estado del proyecto · sin tareas → view:1
 w Encargo y evidencia · vista local → work:open
 ESTADO · proyecto · $PROYECTO [cwd] → 
 ESTADO · rama · main [Git] → 
 ESTADO · cambios · limpio [Git] → 
-ESTADO · objetivo · sin documento [documento de trabajo] → 
-ESTADO · tareas · sin documento [documento de trabajo] → 
-ESTADO · siguiente · sin documento [documento de trabajo] → 
-ESTADO · comprobación · desconocida [documento de trabajo] → 
+ESTADO · objetivo · desconocido [docs/work/b.md] → 
+ESTADO · tareas · sin tareas [docs/work/b.md] → 
+ESTADO · siguiente · sin tareas [docs/work/b.md] → 
+ESTADO · comprobación · sin comprobaciones [docs/work/b.md] → 
 ESTADO · índice · se creará al abrir Pi o Claude [CodeGraph] → 
 CONFIGURACIÓN · principal · nein/auto · medium [runtime.json] → 
 CONFIGURACIÓN · mecánico · openai-codex/gpt-6-luna · high [runtime.json] → 

@@ -126,4 +126,12 @@ try {
   rmSync(project, { recursive: true, force: true });
 }
 
+// [UI] Un encargo cerrado enseña su resultado: lo que quedó en espera ya no se ofrece como lo siguiente.
+{
+  const view = { title: "Encargo", tasks: parseTasks(checklist("- [x] T1 · Uno", "- [ ] T2 · Dos", "- [ ] T3 · Tres — espera: Samu")), finished: true };
+  const text = (parts: readonly TodoSegment[]): string => parts.map((part) => part.text).join("");
+  assert.equal(text(todoCompact(view)), "✓ 1/3 tareas");
+  assert.deepEqual(todoRows(view, { width: 40 }).map(text), [`  Encargo${" ".repeat(26)}✓ 1/3`]);
+}
+
 console.log("todo core: la tarea actual sigue a lo hecho y se lee como id y título");

@@ -2,7 +2,7 @@
 34 filas
  0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                                    «faint»proyecto · preview
  1│
- 2│                                                                                   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│                                                                                   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│                                                                                   «structure»│
  4│                                                                                   «structure»│  «muted»el aviso de versión nueva cabe
  5│                                                                                   «structure»│  «muted»en 80 columnas sin mover el menú
@@ -15,10 +15,10 @@
 12│  «muted»ctrl+o   «faint»desplegar la salida de las herramientas                                 «structure»│
 13│                                                                                   «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
 14│                                                                                   «structure»│
-15│                                                                                   «structure»│  «muted»go/cmd/n-ein/ui.go       «added»+9   «removed»−3
-16│                                                                                   «structure»│  «muted»go/cmd/n-ein/ui_test.go «added»+14
-17│                                                                                   «structure»│  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
-18│                                                                                   «structure»│  «muted»imagen.png
+15│                                                                                   «structure»│  «concrete»sin guardar todavía   «added»+143 «removed»−1043
+16│                                                                                   «structure»│    «muted»go/cmd/n-ein/ui.go     «added»+9   «removed»−3
+17│                                                                                   «structure»│    «muted»imagen.png
+18│                                                                                   «structure»│    «faint»+ 1 de pruebas · 1 de documen…
 19│                                                                                   «structure»│
 20│                                                                                   «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
 21│                                                                                   «structure»│
@@ -38,28 +38,28 @@ título n_ein · proyecto
 cursor [4,30]
 ── 2 {"wait":80}
 ── 3 {"wait":80}
- 2│  «/tileHigh»       «»                                                                          «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «/tileHigh»       «»                                                                          «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│  «/tileHigh»   «muted/tileHigh»▀«/tileHigh»   «»                                                                          «structure»│
  4│  «/tileHigh»  «muted/tileHigh»▀█«/tileHigh»   «»                                                                          «structure»│  «muted»el aviso de versión nueva cabe
  5│  «/tileLow»   «muted/tileLow»█«/tileLow»   «»                                                                          «structure»│  «muted»en 80 columnas sin mover el menú
  6│  «/tileLow»  «muted/tileLow»▀▀▀«/tileLow»  «»                                                                          «structure»│
  7│  «/tileLow»       «»                                                                          «structure»│  ✓ T1 reproducir en 80 columnas
 ── 4 {"wait":80}
- 2│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «»                                                          «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «»                                                          «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «»                                                          «structure»│
  4│  «/tileHigh»       «» «/tileHigh» «muted/tileHigh»█▄▀▀▄«/tileHigh» «» «/tileHigh» «muted/tileHigh»█«/tileHigh»   «muted/tileHigh»█«/tileHigh» «»                                                          «structure»│  «muted»el aviso de versión nueva cabe
  5│  «/tileLow»       «» «/tileLow» «muted/tileLow»█«/tileLow»     «» «/tileLow» «muted/tileLow»█«/tileLow»   «muted/tileLow»█«/tileLow» «»                                                          «structure»│  «muted»en 80 columnas sin mover el menú
  6│  «/tileLow» «muted/tileLow»▀▀▀▀▀«/tileLow» «» «/tileLow» «muted/tileLow»▀«/tileLow»     «» «/tileLow»  «muted/tileLow»▀▀▀▀«/tileLow» «»                                                          «structure»│
  7│  «/tileLow»       «» «/tileLow»       «» «/tileLow»       «»                                                          «structure»│  ✓ T1 reproducir en 80 columnas
 ── 5 {"wait":80}
- 2│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «»                                                  «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «»                                                  «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»   «muted/tileHigh»▀«/tileHigh»   «» «/tileHigh»  «muted/tileHigh»█«/tileHigh»    «»                                                  «structure»│
  4│  «/tileHigh» «muted/tileHigh»▄▀▀▀▀«/tileHigh» «» «/tileHigh»  «muted/tileHigh»▀▀▀▄«/tileHigh» «» «/tileHigh»  «muted/tileHigh»▀█«/tileHigh»   «» «/tileHigh» «muted/tileHigh»▀█▀▀«/tileHigh»  «»                                                  «structure»│  «muted»el aviso de versión nueva cabe
  5│  «/tileLow»  «muted/tileLow»▀▀▀▄«/tileLow» «» «/tileLow» «muted/tileLow»▄▀▀▀█«/tileLow» «» «/tileLow»   «muted/tileLow»█«/tileLow»   «» «/tileLow»  «muted/tileLow»█«/tileLow»    «»                                                  «structure»│  «muted»en 80 columnas sin mover el menú
  6│  «/tileLow» «muted/tileLow»▀▀▀▀«/tileLow»  «» «/tileLow»  «muted/tileLow»▀▀▀▀«/tileLow» «» «/tileLow»  «muted/tileLow»▀▀▀«/tileLow»  «» «/tileLow»   «muted/tileLow»▀▀«/tileLow»  «»                                                  «structure»│
  7│  «/tileLow»       «» «/tileLow»       «» «/tileLow»       «» «/tileLow»       «»                                                  «structure»│  ✓ T1 reproducir en 80 columnas
 ── 6 {"wait":80}
- 2│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «»                                          «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «»                                          «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»  «muted/tileHigh»█«/tileHigh»    «» «/tileHigh»   «muted/tileHigh»▀«/tileHigh»   «» «/tileHigh»  «muted/tileHigh»█«/tileHigh»    «»                                          «structure»│
  4│  «/tileHigh» «muted/tileHigh»▄▀▀▀▄«/tileHigh» «» «/tileHigh»  «muted/tileHigh»▀▀▀▄«/tileHigh» «» «/tileHigh» «muted/tileHigh»▀█▀▀«/tileHigh»  «» «/tileHigh»  «muted/tileHigh»▀█«/tileHigh»   «» «/tileHigh» «muted/tileHigh»▀█▀▀«/tileHigh»  «»                                          «structure»│  «muted»el aviso de versión nueva cabe
  5│  «/tileLow» «muted/tileLow»█«/tileLow»   «muted/tileLow»█«/tileLow» «» «/tileLow» «muted/tileLow»▄▀▀▀█«/tileLow» «» «/tileLow»  «muted/tileLow»█«/tileLow»    «» «/tileLow»   «muted/tileLow»█«/tileLow»   «» «/tileLow»  «muted/tileLow»█«/tileLow»    «»                                          «structure»│  «muted»en 80 columnas sin mover el menú

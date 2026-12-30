@@ -10,7 +10,7 @@
 
 import { fitSegments, STATUS_COLUMNS, todoCompact, type TodoSegment, type TodoTone } from "../pi-package/claude-plugin/hooks/todo-core.ts";
 import { branchOf, branchSegments } from "../pi-package/extensions/git-branch.ts";
-import { readTodoView, readWorkDoc, resolveWorkDoc } from "../pi-package/extensions/work-doc.ts";
+import { readTodoView, readWorkDoc, resolveShownDoc, resolveWorkDoc } from "../pi-package/extensions/work-doc.ts";
 
 const color = !("NO_COLOR" in process.env);
 // Escala de STYLE: acento, primario, gris de cuerpo, apagado y estructura.
@@ -23,7 +23,7 @@ const paint = (part: TodoSegment): string => {
 const GAP: TodoSegment = { tone: "text", text: "   " };
 
 function todoParts(cwd: string): TodoSegment[] {
-  const path = resolveWorkDoc(cwd);
+  const path = resolveShownDoc(cwd);
   if (!path) return [];
   try {
     const view = readTodoView(path);

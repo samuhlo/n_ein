@@ -132,7 +132,7 @@ cursor [4,18]
 ── 28 {"resize":[200,50]}
 50 filas
  0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                                                                                                                    «faint»proyecto · preview
- 2│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «»                                                                                                        «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «»                                                                                                        «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»   «concrete/tileHigh»▀«/tileHigh»   «» «/tileHigh»       «»                                                                                                        «structure»│
  4│  «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «» «/tileHigh»       «» «/tileHigh» «concrete/tileHigh»▄▀▀▀▄«/tileHigh» «» «/tileHigh»  «concrete/tileHigh»▀█«/tileHigh»   «» «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «»                                                                                                        «structure»│  «muted»el aviso de versión nueva cabe en 80 columnas sin
  5│  «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «» «/tileLow»       «» «/tileLow» «concrete/tileLow»█▀▀▀▀«/tileLow» «» «/tileLow»   «concrete/tileLow»█«/tileLow»   «» «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «»                                                                                                        «structure»│  «muted»mover el menú
@@ -145,10 +145,10 @@ cursor [4,18]
 12│  «muted»ctrl+o   «faint»desplegar la salida de las herramientas                                                                                               «structure»│
 13│                                                                                                                                                 «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
 14│                                                                                                                                                 «structure»│
-15│                                                                                                                                                 «structure»│  «muted»go/cmd/n-ein/ui.go                         «added»+9   «removed»−3
-16│                                                                                                                                                 «structure»│  «muted»go/cmd/n-ein/ui_test.go                   «added»+14
-17│                                                                                                                                                 «structure»│  «muted»…ga/para/que/no/quepa/notas-de-version.md«added»+120«removed»−1040
-18│                                                                                                                                                 «structure»│  «muted»imagen.png
+15│                                                                                                                                                 «structure»│  «concrete»sin guardar todavía                     «added»+143 «removed»−1043
+16│                                                                                                                                                 «structure»│    «muted»go/cmd/n-ein/ui.go                       «added»+9   «removed»−3
+17│                                                                                                                                                 «structure»│    «muted»imagen.png
+18│                                                                                                                                                 «structure»│    «faint»+ 1 de pruebas · 1 de documentación
 19│                                                                                                                                                 «structure»│
 20│                                                                                                                                                 «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
 21│                                                                                                                                                 «structure»│
@@ -184,7 +184,7 @@ cursor [4,45]
 ── 29 {"resize":[120,34]}
 34 filas
  0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                                    «faint»proyecto · preview
- 2│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «»                                          «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «»                                          «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»   «concrete/tileHigh»▀«/tileHigh»   «» «/tileHigh»       «»                                          «structure»│
  4│  «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «» «/tileHigh»       «» «/tileHigh» «concrete/tileHigh»▄▀▀▀▄«/tileHigh» «» «/tileHigh»  «concrete/tileHigh»▀█«/tileHigh»   «» «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «»                                          «structure»│  «muted»el aviso de versión nueva cabe
  5│  «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «» «/tileLow»       «» «/tileLow» «concrete/tileLow»█▀▀▀▀«/tileLow» «» «/tileLow»   «concrete/tileLow»█«/tileLow»   «» «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «»                                          «structure»│  «muted»en 80 columnas sin mover el menú
@@ -197,10 +197,10 @@ cursor [4,45]
 12│  «muted»ctrl+o   «faint»desplegar la salida de las herramientas                                 «structure»│
 13│                                                                                   «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
 14│                                                                                   «structure»│
-15│                                                                                   «structure»│  «muted»go/cmd/n-ein/ui.go       «added»+9   «removed»−3
-16│                                                                                   «structure»│  «muted»go/cmd/n-ein/ui_test.go «added»+14
-17│                                                                                   «structure»│  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
-18│                                                                                   «structure»│  «muted»imagen.png
+15│                                                                                   «structure»│  «concrete»sin guardar todavía   «added»+143 «removed»−1043
+16│                                                                                   «structure»│    «muted»go/cmd/n-ein/ui.go     «added»+9   «removed»−3
+17│                                                                                   «structure»│    «muted»imagen.png
+18│                                                                                   «structure»│    «faint»+ 1 de pruebas · 1 de documen…
 19│                                                                                   «structure»│
 20│                                                                                   «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
 21│                                                                                   «structure»│
@@ -220,7 +220,7 @@ cursor [4,29]
 ── 30 {"resize":[110,30]}
 30 filas
  0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                          «faint»proyecto · preview
- 2│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «»                                «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «»                                «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»   «concrete/tileHigh»▀«/tileHigh»   «» «/tileHigh»       «»                                «structure»│
  4│  «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «» «/tileHigh»       «» «/tileHigh» «concrete/tileHigh»▄▀▀▀▄«/tileHigh» «» «/tileHigh»  «concrete/tileHigh»▀█«/tileHigh»   «» «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «»                                «structure»│  «muted»el aviso de versión nueva cabe
  5│  «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «» «/tileLow»       «» «/tileLow» «concrete/tileLow»█▀▀▀▀«/tileLow» «» «/tileLow»   «concrete/tileLow»█«/tileLow»   «» «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «»                                «structure»│  «muted»en 80 columnas sin mover el menú
@@ -233,10 +233,10 @@ cursor [4,29]
 12│  «muted»ctrl+o   «faint»desplegar la salida de las herramientas                       «structure»│
 13│                                                                         «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
 14│                                                                         «structure»│
-15│                                                                         «structure»│  «muted»go/cmd/n-ein/ui.go       «added»+9   «removed»−3
-16│                                                                         «structure»│  «muted»go/cmd/n-ein/ui_test.go «added»+14
-17│                                                                         «structure»│  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
-18│                                                                         «structure»│  «muted»imagen.png
+15│                                                                         «structure»│  «concrete»sin guardar todavía   «added»+143 «removed»−1043
+16│                                                                         «structure»│    «muted»go/cmd/n-ein/ui.go     «added»+9   «removed»−3
+17│                                                                         «structure»│    «muted»imagen.png
+18│                                                                         «structure»│    «faint»+ 1 de pruebas · 1 de documen…
 19│                                                                         «structure»│
 20│  «structure»────────────────────────────────────────────────────────────────────   │  «yellow»// «structure»003  «concrete»SESIÓN
 21│  «yellow»▸ «concrete»un                                                                   «structure»│
@@ -277,7 +277,7 @@ cursor [4,25]
 25│    «concrete»cinco
 26│
 27│  «faint»enter envía · ? ayuda · ctrl+c salir
-28│  «muted»2/5 «yellow»▸ «muted»T3 partir el aviso por sus separadores sin cortar ninguna palabra  «faint»·  4 cambios  ·  auto medium
+28│  «muted»2/5 «yellow»▸ «muted»T3 partir el aviso por sus separadores sin cortar ninguna palabra  «faint»·  4 sin guardar  ·  auto medium
 cursor [4,24]
 ── 32 {"resize":[80,24]}
 24 filas
@@ -342,7 +342,7 @@ cursor null
 34 filas
  0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                                    «faint»proyecto · preview
  1│
- 2│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «»                                          «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «»                                          «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»   «concrete/tileHigh»▀«/tileHigh»   «» «/tileHigh»       «»                                          «structure»│
  4│  «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «» «/tileHigh»       «» «/tileHigh» «concrete/tileHigh»▄▀▀▀▄«/tileHigh» «» «/tileHigh»  «concrete/tileHigh»▀█«/tileHigh»   «» «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «»                                          «structure»│  «muted»el aviso de versión nueva cabe
  5│  «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «» «/tileLow»       «» «/tileLow» «concrete/tileLow»█▀▀▀▀«/tileLow» «» «/tileLow»   «concrete/tileLow»█«/tileLow»   «» «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «»                                          «structure»│  «muted»en 80 columnas sin mover el menú
@@ -355,10 +355,10 @@ cursor null
 12│  «muted»ctrl+o   «faint»desplegar la salida de las herramientas                                 «structure»│
 13│                                                                                   «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
 14│                                                                                   «structure»│
-15│                                                                                   «structure»│  «muted»go/cmd/n-ein/ui.go       «added»+9   «removed»−3
-16│                                                                                   «structure»│  «muted»go/cmd/n-ein/ui_test.go «added»+14
-17│                                                                                   «structure»│  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
-18│                                                                                   «structure»│  «muted»imagen.png
+15│                                                                                   «structure»│  «concrete»sin guardar todavía   «added»+143 «removed»−1043
+16│                                                                                   «structure»│    «muted»go/cmd/n-ein/ui.go     «added»+9   «removed»−3
+17│                                                                                   «structure»│    «muted»imagen.png
+18│                                                                                   «structure»│    «faint»+ 1 de pruebas · 1 de documen…
 19│                                                                                   «structure»│
 20│                                                                                   «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
 21│                                                                                   «structure»│
@@ -442,7 +442,7 @@ cursor [7,28]
 ── 45 {"resize":[200,50]}
 50 filas
  0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                                                                                                                    «faint»proyecto · preview
- 2│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «»                                                                                                        «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «»                                                                                                        «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»   «concrete/tileHigh»▀«/tileHigh»   «» «/tileHigh»       «»                                                                                                        «structure»│
  4│  «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «» «/tileHigh»       «» «/tileHigh» «concrete/tileHigh»▄▀▀▀▄«/tileHigh» «» «/tileHigh»  «concrete/tileHigh»▀█«/tileHigh»   «» «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «»                                                                                                        «structure»│  «muted»el aviso de versión nueva cabe en 80 columnas sin
  5│  «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «» «/tileLow»       «» «/tileLow» «concrete/tileLow»█▀▀▀▀«/tileLow» «» «/tileLow»   «concrete/tileLow»█«/tileLow»   «» «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «»                                                                                                        «structure»│  «muted»mover el menú
@@ -455,10 +455,10 @@ cursor [7,28]
 12│  «muted»ctrl+o   «faint»desplegar la salida de las herramientas                                                                                               «structure»│
 13│                                                                                                                                                 «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
 14│                                                                                                                                                 «structure»│
-15│                                                                                                                                                 «structure»│  «muted»go/cmd/n-ein/ui.go                         «added»+9   «removed»−3
-16│                                                                                                                                                 «structure»│  «muted»go/cmd/n-ein/ui_test.go                   «added»+14
-17│                                                                                                                                                 «structure»│  «muted»…ga/para/que/no/quepa/notas-de-version.md«added»+120«removed»−1040
-18│                                                                                                                                                 «structure»│  «muted»imagen.png
+15│                                                                                                                                                 «structure»│  «concrete»sin guardar todavía                     «added»+143 «removed»−1043
+16│                                                                                                                                                 «structure»│    «muted»go/cmd/n-ein/ui.go                       «added»+9   «removed»−3
+17│                                                                                                                                                 «structure»│    «muted»imagen.png
+18│                                                                                                                                                 «structure»│    «faint»+ 1 de pruebas · 1 de documentación
 19│                                                                                                                                                 «structure»│
 20│                                                                                                                                                 «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
 21│                                                                                                                                                 «structure»│
@@ -494,7 +494,7 @@ cursor [7,44]
 ── 46 {"resize":[120,34]}
 34 filas
  0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                                    «faint»proyecto · preview
- 2│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «»                                          «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «»                                          «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»   «concrete/tileHigh»▀«/tileHigh»   «» «/tileHigh»       «»                                          «structure»│
  4│  «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «» «/tileHigh»       «» «/tileHigh» «concrete/tileHigh»▄▀▀▀▄«/tileHigh» «» «/tileHigh»  «concrete/tileHigh»▀█«/tileHigh»   «» «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «»                                          «structure»│  «muted»el aviso de versión nueva cabe
  5│  «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «» «/tileLow»       «» «/tileLow» «concrete/tileLow»█▀▀▀▀«/tileLow» «» «/tileLow»   «concrete/tileLow»█«/tileLow»   «» «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «»                                          «structure»│  «muted»en 80 columnas sin mover el menú
@@ -507,10 +507,10 @@ cursor [7,44]
 12│  «muted»ctrl+o   «faint»desplegar la salida de las herramientas                                 «structure»│
 13│                                                                                   «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
 14│                                                                                   «structure»│
-15│                                                                                   «structure»│  «muted»go/cmd/n-ein/ui.go       «added»+9   «removed»−3
-16│                                                                                   «structure»│  «muted»go/cmd/n-ein/ui_test.go «added»+14
-17│                                                                                   «structure»│  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
-18│                                                                                   «structure»│  «muted»imagen.png
+15│                                                                                   «structure»│  «concrete»sin guardar todavía   «added»+143 «removed»−1043
+16│                                                                                   «structure»│    «muted»go/cmd/n-ein/ui.go     «added»+9   «removed»−3
+17│                                                                                   «structure»│    «muted»imagen.png
+18│                                                                                   «structure»│    «faint»+ 1 de pruebas · 1 de documen…
 19│                                                                                   «structure»│
 20│                                                                                   «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
 21│                                                                                   «structure»│
@@ -530,7 +530,7 @@ cursor [7,28]
 ── 47 {"resize":[110,30]}
 30 filas
  0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                          «faint»proyecto · preview
- 2│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «»                                «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «»                                «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»   «concrete/tileHigh»▀«/tileHigh»   «» «/tileHigh»       «»                                «structure»│
  4│  «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «» «/tileHigh»       «» «/tileHigh» «concrete/tileHigh»▄▀▀▀▄«/tileHigh» «» «/tileHigh»  «concrete/tileHigh»▀█«/tileHigh»   «» «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «»                                «structure»│  «muted»el aviso de versión nueva cabe
  5│  «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «» «/tileLow»       «» «/tileLow» «concrete/tileLow»█▀▀▀▀«/tileLow» «» «/tileLow»   «concrete/tileLow»█«/tileLow»   «» «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «»                                «structure»│  «muted»en 80 columnas sin mover el menú
@@ -543,10 +543,10 @@ cursor [7,28]
 12│  «muted»ctrl+o   «faint»desplegar la salida de las herramientas                       «structure»│
 13│                                                                         «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
 14│                                                                         «structure»│
-15│                                                                         «structure»│  «muted»go/cmd/n-ein/ui.go       «added»+9   «removed»−3
-16│                                                                         «structure»│  «muted»go/cmd/n-ein/ui_test.go «added»+14
-17│                                                                         «structure»│  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
-18│                                                                         «structure»│  «muted»imagen.png
+15│                                                                         «structure»│  «concrete»sin guardar todavía   «added»+143 «removed»−1043
+16│                                                                         «structure»│    «muted»go/cmd/n-ein/ui.go     «added»+9   «removed»−3
+17│                                                                         «structure»│    «muted»imagen.png
+18│                                                                         «structure»│    «faint»+ 1 de pruebas · 1 de documen…
 19│                                                                         «structure»│
 20│                                                                         «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
 21│  «muted»· borrador guardado · ctrl+p lo recupera                               «structure»│
@@ -587,7 +587,7 @@ cursor [7,24]
 25│    «muted»/movimiento  «faint»completo, calmado o apagado
 26│
 27│  «faint»↑↓ elegir · tab completa · enter ejecuta · esc cierra
-28│  «muted»2/5 «yellow»▸ «muted»T3 partir el aviso por sus separadores sin cortar ninguna palabra  «faint»·  4 cambios  ·  auto medium
+28│  «muted»2/5 «yellow»▸ «muted»T3 partir el aviso por sus separadores sin cortar ninguna palabra  «faint»·  4 sin guardar  ·  auto medium
 cursor [7,23]
 ── 49 {"resize":[80,24]}
 24 filas
@@ -647,7 +647,7 @@ cursor null
 34 filas
  0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                                    «faint»proyecto · preview
  1│
- 2│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «»                                          «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «»                                          «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»   «concrete/tileHigh»▀«/tileHigh»   «» «/tileHigh»       «»                                          «structure»│
  4│  «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «» «/tileHigh»       «» «/tileHigh» «concrete/tileHigh»▄▀▀▀▄«/tileHigh» «» «/tileHigh»  «concrete/tileHigh»▀█«/tileHigh»   «» «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «»                                          «structure»│  «muted»el aviso de versión nueva cabe
  5│  «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «» «/tileLow»       «» «/tileLow» «concrete/tileLow»█▀▀▀▀«/tileLow» «» «/tileLow»   «concrete/tileLow»█«/tileLow»   «» «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «»                                          «structure»│  «muted»en 80 columnas sin mover el menú
@@ -660,10 +660,10 @@ cursor null
 12│  «muted»ctrl+o   «faint»desplegar la salida de las herramientas                                 «structure»│
 13│                                                                                   «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
 14│                                                                                   «structure»│
-15│                                                                                   «structure»│  «muted»go/cmd/n-ein/ui.go       «added»+9   «removed»−3
-16│                                                                                   «structure»│  «muted»go/cmd/n-ein/ui_test.go «added»+14
-17│                                                                                   «structure»│  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
-18│                                                                                   «structure»│  «muted»imagen.png
+15│                                                                                   «structure»│  «concrete»sin guardar todavía   «added»+143 «removed»−1043
+16│                                                                                   «structure»│    «muted»go/cmd/n-ein/ui.go     «added»+9   «removed»−3
+17│                                                                                   «structure»│    «muted»imagen.png
+18│                                                                                   «structure»│    «faint»+ 1 de pruebas · 1 de documen…
 19│                                                                                   «structure»│
 20│                                                                                   «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
 21│                                                                                   «structure»│
@@ -734,7 +734,7 @@ cursor [13,28]
 ── 61 {"resize":[200,50]}
 50 filas
  0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                                                                                                                    «faint»proyecto · preview
- 2│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «»                                                                                                        «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «»                                                                                                        «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»   «concrete/tileHigh»▀«/tileHigh»   «» «/tileHigh»       «»                                                                                                        «structure»│
  4│  «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «» «/tileHigh»       «» «/tileHigh» «concrete/tileHigh»▄▀▀▀▄«/tileHigh» «» «/tileHigh»  «concrete/tileHigh»▀█«/tileHigh»   «» «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «»                                                                                                        «structure»│  «muted»el aviso de versión nueva cabe en 80 columnas sin
  5│  «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «» «/tileLow»       «» «/tileLow» «concrete/tileLow»█▀▀▀▀«/tileLow» «» «/tileLow»   «concrete/tileLow»█«/tileLow»   «» «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «»                                                                                                        «structure»│  «muted»mover el menú
@@ -747,10 +747,10 @@ cursor [13,28]
 12│  «muted»ctrl+o   «faint»desplegar la salida de las herramientas                                                                                               «structure»│
 13│                                                                                                                                                 «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
 14│                                                                                                                                                 «structure»│
-15│                                                                                                                                                 «structure»│  «muted»go/cmd/n-ein/ui.go                         «added»+9   «removed»−3
-16│                                                                                                                                                 «structure»│  «muted»go/cmd/n-ein/ui_test.go                   «added»+14
-17│                                                                                                                                                 «structure»│  «muted»…ga/para/que/no/quepa/notas-de-version.md«added»+120«removed»−1040
-18│                                                                                                                                                 «structure»│  «muted»imagen.png
+15│                                                                                                                                                 «structure»│  «concrete»sin guardar todavía                     «added»+143 «removed»−1043
+16│                                                                                                                                                 «structure»│    «muted»go/cmd/n-ein/ui.go                       «added»+9   «removed»−3
+17│                                                                                                                                                 «structure»│    «muted»imagen.png
+18│                                                                                                                                                 «structure»│    «faint»+ 1 de pruebas · 1 de documentación
 19│                                                                                                                                                 «structure»│
 20│                                                                                                                                                 «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
 21│                                                                                                                                                 «structure»│
@@ -786,7 +786,7 @@ cursor [13,44]
 ── 62 {"resize":[120,34]}
 34 filas
  0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                                    «faint»proyecto · preview
- 2│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «»                                          «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «»                                          «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»   «concrete/tileHigh»▀«/tileHigh»   «» «/tileHigh»       «»                                          «structure»│
  4│  «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «» «/tileHigh»       «» «/tileHigh» «concrete/tileHigh»▄▀▀▀▄«/tileHigh» «» «/tileHigh»  «concrete/tileHigh»▀█«/tileHigh»   «» «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «»                                          «structure»│  «muted»el aviso de versión nueva cabe
  5│  «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «» «/tileLow»       «» «/tileLow» «concrete/tileLow»█▀▀▀▀«/tileLow» «» «/tileLow»   «concrete/tileLow»█«/tileLow»   «» «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «»                                          «structure»│  «muted»en 80 columnas sin mover el menú
@@ -799,10 +799,10 @@ cursor [13,44]
 12│  «muted»ctrl+o   «faint»desplegar la salida de las herramientas                                 «structure»│
 13│                                                                                   «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
 14│                                                                                   «structure»│
-15│                                                                                   «structure»│  «muted»go/cmd/n-ein/ui.go       «added»+9   «removed»−3
-16│                                                                                   «structure»│  «muted»go/cmd/n-ein/ui_test.go «added»+14
-17│                                                                                   «structure»│  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
-18│                                                                                   «structure»│  «muted»imagen.png
+15│                                                                                   «structure»│  «concrete»sin guardar todavía   «added»+143 «removed»−1043
+16│                                                                                   «structure»│    «muted»go/cmd/n-ein/ui.go     «added»+9   «removed»−3
+17│                                                                                   «structure»│    «muted»imagen.png
+18│                                                                                   «structure»│    «faint»+ 1 de pruebas · 1 de documen…
 19│                                                                                   «structure»│
 20│                                                                                   «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
 21│                                                                                   «structure»│
@@ -822,7 +822,7 @@ cursor [13,28]
 ── 63 {"resize":[110,30]}
 30 filas
  0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                          «faint»proyecto · preview
- 2│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «»                                «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «»                                «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»   «concrete/tileHigh»▀«/tileHigh»   «» «/tileHigh»       «»                                «structure»│
  4│  «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «» «/tileHigh»       «» «/tileHigh» «concrete/tileHigh»▄▀▀▀▄«/tileHigh» «» «/tileHigh»  «concrete/tileHigh»▀█«/tileHigh»   «» «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «»                                «structure»│  «muted»el aviso de versión nueva cabe
  5│  «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «» «/tileLow»       «» «/tileLow» «concrete/tileLow»█▀▀▀▀«/tileLow» «» «/tileLow»   «concrete/tileLow»█«/tileLow»   «» «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «»                                «structure»│  «muted»en 80 columnas sin mover el menú
@@ -835,10 +835,10 @@ cursor [13,28]
 12│  «muted»ctrl+o   «faint»desplegar la salida de las herramientas                       «structure»│
 13│                                                                         «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
 14│                                                                         «structure»│
-15│                                                                         «structure»│  «muted»go/cmd/n-ein/ui.go       «added»+9   «removed»−3
-16│                                                                         «structure»│  «muted»go/cmd/n-ein/ui_test.go «added»+14
-17│                                                                         «structure»│  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
-18│                                                                         «structure»│  «muted»imagen.png
+15│                                                                         «structure»│  «concrete»sin guardar todavía   «added»+143 «removed»−1043
+16│                                                                         «structure»│    «muted»go/cmd/n-ein/ui.go     «added»+9   «removed»−3
+17│                                                                         «structure»│    «muted»imagen.png
+18│                                                                         «structure»│    «faint»+ 1 de pruebas · 1 de documen…
 19│                                                                         «structure»│
 20│                                                                         «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
 21│  «muted»· borrador guardado · ctrl+p lo recupera                               «structure»│
@@ -879,7 +879,7 @@ cursor [13,24]
 25│    «muted»go/cmd/n-ein/ui_test.go
 26│
 27│  «faint»↑↓ elegir · tab o enter completa · esc cierra
-28│  «muted»2/5 «yellow»▸ «muted»T3 partir el aviso por sus separadores sin cortar ninguna palabra  «faint»·  4 cambios  ·  auto medium
+28│  «muted»2/5 «yellow»▸ «muted»T3 partir el aviso por sus separadores sin cortar ninguna palabra  «faint»·  4 sin guardar  ·  auto medium
 cursor [13,23]
 ── 65 {"resize":[80,24]}
 24 filas
@@ -939,7 +939,7 @@ cursor null
 34 filas
  0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                                    «faint»proyecto · preview
  1│
- 2│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «»                                          «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «»                                          «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»   «concrete/tileHigh»▀«/tileHigh»   «» «/tileHigh»       «»                                          «structure»│
  4│  «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «» «/tileHigh»       «» «/tileHigh» «concrete/tileHigh»▄▀▀▀▄«/tileHigh» «» «/tileHigh»  «concrete/tileHigh»▀█«/tileHigh»   «» «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «»                                          «structure»│  «muted»el aviso de versión nueva cabe
  5│  «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «» «/tileLow»       «» «/tileLow» «concrete/tileLow»█▀▀▀▀«/tileLow» «» «/tileLow»   «concrete/tileLow»█«/tileLow»   «» «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «»                                          «structure»│  «muted»en 80 columnas sin mover el menú
@@ -952,10 +952,10 @@ cursor null
 12│  «muted»ctrl+o   «faint»desplegar la salida de las herramientas                                 «structure»│
 13│                                                                                   «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
 14│                                                                                   «structure»│
-15│                                                                                   «structure»│  «muted»go/cmd/n-ein/ui.go       «added»+9   «removed»−3
-16│                                                                                   «structure»│  «muted»go/cmd/n-ein/ui_test.go «added»+14
-17│                                                                                   «structure»│  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
-18│                                                                                   «structure»│  «muted»imagen.png
+15│                                                                                   «structure»│  «concrete»sin guardar todavía   «added»+143 «removed»−1043
+16│                                                                                   «structure»│    «muted»go/cmd/n-ein/ui.go     «added»+9   «removed»−3
+17│                                                                                   «structure»│    «muted»imagen.png
+18│                                                                                   «structure»│    «faint»+ 1 de pruebas · 1 de documen…
 19│                                                                                   «structure»│
 20│                                                                                   «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
 21│                                                                                   «structure»│
@@ -1000,7 +1000,7 @@ cursor [40,29]
 32│  «faint»enter envía · ? ayuda · ctrl+c salir
 cursor [57,30]
 ── 74 {"key":"enter"}
- 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»mira«/tileCard» «concrete/tileCard»@go/cmd/n-ein/ui_test.go«/tileCard» «concrete/tileCard»y«/tileCard» «concrete/tileCard»@src/ñandú/índice.ts«/tileCard»                        «»   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»mira«/tileCard» «concrete/tileCard»@go/cmd/n-ein/ui_test.go«/tileCard» «concrete/tileCard»y«/tileCard» «concrete/tileCard»@src/ñandú/índice.ts«/tileCard»                        «»   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│                                                                                   «structure»│
  4│                                                                                   «structure»│  «muted»el aviso de versión nueva cabe
  5│                                                                                   «structure»│  «muted»en 80 columnas sin mover el menú
@@ -1031,7 +1031,7 @@ cursor [4,30]
 ── 78 {"resize":[200,50]}
 50 filas
  0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                                                                                                                    «faint»proyecto · preview
- 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»mira«/tileCard» «concrete/tileCard»@go/cmd/n-ein/ui_test.go«/tileCard» «concrete/tileCard»y«/tileCard» «concrete/tileCard»@src/ñandú/índice.ts«/tileCard»                                                                                      «»   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»mira«/tileCard» «concrete/tileCard»@go/cmd/n-ein/ui_test.go«/tileCard» «concrete/tileCard»y«/tileCard» «concrete/tileCard»@src/ñandú/índice.ts«/tileCard»                                                                                      «»   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│                                                                                                                                                 «structure»│
  4│                                                                                                                                                 «structure»│  «muted»el aviso de versión nueva cabe en 80 columnas sin
  5│                                                                                                                                                 «structure»│  «muted»mover el menú
@@ -1044,10 +1044,10 @@ cursor [4,30]
 12│                                                                                                                                                 «structure»│
 13│                                                                                                                                                 «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
 14│                                                                                                                                                 «structure»│
-15│                                                                                                                                                 «structure»│  «muted»go/cmd/n-ein/ui.go                         «added»+9   «removed»−3
-16│                                                                                                                                                 «structure»│  «muted»go/cmd/n-ein/ui_test.go                   «added»+14
-17│                                                                                                                                                 «structure»│  «muted»…ga/para/que/no/quepa/notas-de-version.md«added»+120«removed»−1040
-18│                                                                                                                                                 «structure»│  «muted»imagen.png
+15│                                                                                                                                                 «structure»│  «concrete»sin guardar todavía                     «added»+143 «removed»−1043
+16│                                                                                                                                                 «structure»│    «muted»go/cmd/n-ein/ui.go                       «added»+9   «removed»−3
+17│                                                                                                                                                 «structure»│    «muted»imagen.png
+18│                                                                                                                                                 «structure»│    «faint»+ 1 de pruebas · 1 de documentación
 19│                                                                                                                                                 «structure»│
 20│                                                                                                                                                 «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
 21│                                                                                                                                                 «structure»│
@@ -1083,7 +1083,7 @@ cursor [4,46]
 ── 79 {"resize":[120,34]}
 34 filas
  0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                                    «faint»proyecto · preview
- 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»mira«/tileCard» «concrete/tileCard»@go/cmd/n-ein/ui_test.go«/tileCard» «concrete/tileCard»y«/tileCard» «concrete/tileCard»@src/ñandú/índice.ts«/tileCard»                        «»   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»mira«/tileCard» «concrete/tileCard»@go/cmd/n-ein/ui_test.go«/tileCard» «concrete/tileCard»y«/tileCard» «concrete/tileCard»@src/ñandú/índice.ts«/tileCard»                        «»   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│                                                                                   «structure»│
  4│                                                                                   «structure»│  «muted»el aviso de versión nueva cabe
  5│                                                                                   «structure»│  «muted»en 80 columnas sin mover el menú
@@ -1096,10 +1096,10 @@ cursor [4,46]
 12│                                                                                   «structure»│
 13│                                                                                   «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
 14│                                                                                   «structure»│
-15│                                                                                   «structure»│  «muted»go/cmd/n-ein/ui.go       «added»+9   «removed»−3
-16│                                                                                   «structure»│  «muted»go/cmd/n-ein/ui_test.go «added»+14
-17│                                                                                   «structure»│  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
-18│                                                                                   «structure»│  «muted»imagen.png
+15│                                                                                   «structure»│  «concrete»sin guardar todavía   «added»+143 «removed»−1043
+16│                                                                                   «structure»│    «muted»go/cmd/n-ein/ui.go     «added»+9   «removed»−3
+17│                                                                                   «structure»│    «muted»imagen.png
+18│                                                                                   «structure»│    «faint»+ 1 de pruebas · 1 de documen…
 19│                                                                                   «structure»│
 20│                                                                                   «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
 21│                                                                                   «structure»│
@@ -1119,7 +1119,7 @@ cursor [4,30]
 ── 80 {"resize":[110,30]}
 30 filas
  0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                          «faint»proyecto · preview
- 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»mira«/tileCard» «concrete/tileCard»@go/cmd/n-ein/ui_test.go«/tileCard» «concrete/tileCard»y«/tileCard» «concrete/tileCard»@src/ñandú/índice.ts«/tileCard»              «»   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»mira«/tileCard» «concrete/tileCard»@go/cmd/n-ein/ui_test.go«/tileCard» «concrete/tileCard»y«/tileCard» «concrete/tileCard»@src/ñandú/índice.ts«/tileCard»              «»   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│                                                                         «structure»│
  4│                                                                         «structure»│  «muted»el aviso de versión nueva cabe
  5│                                                                         «structure»│  «muted»en 80 columnas sin mover el menú
@@ -1132,10 +1132,10 @@ cursor [4,30]
 12│                                                                         «structure»│
 13│                                                                         «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
 14│                                                                         «structure»│
-15│                                                                         «structure»│  «muted»go/cmd/n-ein/ui.go       «added»+9   «removed»−3
-16│                                                                         «structure»│  «muted»go/cmd/n-ein/ui_test.go «added»+14
-17│                                                                         «structure»│  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
-18│                                                                         «structure»│  «muted»imagen.png
+15│                                                                         «structure»│  «concrete»sin guardar todavía   «added»+143 «removed»−1043
+16│                                                                         «structure»│    «muted»go/cmd/n-ein/ui.go     «added»+9   «removed»−3
+17│                                                                         «structure»│    «muted»imagen.png
+18│                                                                         «structure»│    «faint»+ 1 de pruebas · 1 de documen…
 19│                                                                         «structure»│
 20│  «/tileCard» «yellow/tileCard»a«/tileCard» «»  «concrete»thinking…  «faint»0 s · esc interrumpe   «muted»· borrador guardado · ctrl+p…   «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
 21│  «faint»· en cola  «muted»otra cosa                                                   «structure»│
@@ -1176,7 +1176,7 @@ cursor [4,26]
 25│  «concrete»▸ «faint»escribe para redirigir a ein · enter lo encola
 26│
 27│  «faint»enter encola · esc interrumpe · ? ayuda · ctrl+c salir
-28│  «muted»2/5 «yellow»▸ «muted»T3 partir el aviso por sus separadores sin cortar ninguna palabra  «faint»·  4 cambios  ·  auto medium
+28│  «muted»2/5 «yellow»▸ «muted»T3 partir el aviso por sus separadores sin cortar ninguna palabra  «faint»·  4 sin guardar  ·  auto medium
 cursor [4,25]
 ── 82 {"resize":[80,24]}
 24 filas
@@ -1232,7 +1232,7 @@ cursor null
 34 filas
  0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                                    «faint»proyecto · preview
  1│
- 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»mira«/tileCard» «concrete/tileCard»@go/cmd/n-ein/ui_test.go«/tileCard» «concrete/tileCard»y«/tileCard» «concrete/tileCard»@src/ñandú/índice.ts«/tileCard»                        «»   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»mira«/tileCard» «concrete/tileCard»@go/cmd/n-ein/ui_test.go«/tileCard» «concrete/tileCard»y«/tileCard» «concrete/tileCard»@src/ñandú/índice.ts«/tileCard»                        «»   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│                                                                                   «structure»│
  4│                                                                                   «structure»│  «muted»el aviso de versión nueva cabe
  5│                                                                                   «structure»│  «muted»en 80 columnas sin mover el menú
@@ -1245,10 +1245,10 @@ cursor null
 12│                                                                                   «structure»│
 13│                                                                                   «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
 14│                                                                                   «structure»│
-15│                                                                                   «structure»│  «muted»go/cmd/n-ein/ui.go       «added»+9   «removed»−3
-16│                                                                                   «structure»│  «muted»go/cmd/n-ein/ui_test.go «added»+14
-17│                                                                                   «structure»│  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
-18│                                                                                   «structure»│  «muted»imagen.png
+15│                                                                                   «structure»│  «concrete»sin guardar todavía   «added»+143 «removed»−1043
+16│                                                                                   «structure»│    «muted»go/cmd/n-ein/ui.go     «added»+9   «removed»−3
+17│                                                                                   «structure»│    «muted»imagen.png
+18│                                                                                   «structure»│    «faint»+ 1 de pruebas · 1 de documen…
 19│                                                                                   «structure»│
 20│                                                                                   «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
 21│                                                                                   «structure»│

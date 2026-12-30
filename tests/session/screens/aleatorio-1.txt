@@ -2,7 +2,7 @@
 24 filas
  0│  n_ein   session                                                                           proyecto · preview
  1│
- 2│                                                                           │  // 001  JOB
+ 2│                                                                           │  // 001  JOB  9 of 24
  3│                             ▀                                             │
  4│   █▀▀▀▄           ▄▀▀▀▄    ▀█     █▀▀▀▄                                   │  el aviso de versión nueva cabe
  5│   █   █           █▀▀▀▀     █     █   █                                   │  en 80 columnas sin mover el menú
@@ -12,9 +12,9 @@
  9│  /        commands, skills and templates                                  │
 10│  @        a file of the project                                           │  // 002  CHANGES
 11│  ctrl+t   show or hide the thinking                                       │
-12│  ctrl+o   unfold the output of the tools                                  │  src/modulo-0/fichero.ts
-13│                                                                           │  src/modulo-1/fichero.ts  +3   −1
-14│                                                                           │  … 13 more
+12│  ctrl+o   unfold the output of the tools                                  │  not committed yet      +315 −105
+13│                                                                           │    …/modulo-0/fichero.ts
+14│                                                                           │    …
 15│                                                                           │
 16│                                                                           │  // 003  SESSION
 17│                                                                           │
@@ -33,7 +33,7 @@ cursor [5,20]
 ── 4 {"text":" "}
 cursor [6,20]
 ── 5 {"event":{"type":"toolStart","id":"t1","name":"grep","args":{"path":"go/cmd/n-ein/ui.go","command":"bun test","pattern":"x"}}}
- 2│  ▸ searches  x · go/cmd/n-ein/ui.go                                       │  // 001  JOB
+ 2│  ▸ searches  x · go/cmd/n-ein/ui.go                                       │  // 001  JOB  9 of 24
  3│                                                                           │
  4│                                                                           │  el aviso de versión nueva cabe
  5│                                                                           │  en 80 columnas sin mover el menú
@@ -41,7 +41,7 @@ cursor [6,20]
  9│                                                                           │
 10│                                                                           │  // 002  CHANGES
 11│                                                                           │
-12│                                                                           │  src/modulo-0/fichero.ts
+12│                                                                           │  not committed yet      +315 −105
 22│  enter sends · tab blocks · ? help · ctrl+c quit
 ── 6 {"event":{"type":"text","block":0,"text":"| a | b |\n|---|---|\n| 1 | dos y más |\n"}}
  4│  a │ b                                                                    │  el aviso de versión nueva cabe
@@ -49,7 +49,7 @@ cursor [6,20]
  6│  1 │ dos y más                                                            │
 ── 7 {"resize":[170,24]}
  0│  n_ein   session                                                                                                                                     proyecto · preview
- 2│  ▸ searches  x · go/cmd/n-ein/ui.go                                                                                       │  // 001  JOB
+ 2│  ▸ searches  x · go/cmd/n-ein/ui.go                                                                                       │  // 001  JOB  9 of 24
  3│                                                                                                                           │
  4│  a │ b                                                                                                                    │  el aviso de versión nueva cabe en 80
  5│  ──┼──────────                                                                                                            │  columnas sin mover el menú
@@ -59,9 +59,9 @@ cursor [6,20]
  9│                                                                                                                           │
 10│                                                                                                                           │  // 002  CHANGES
 11│                                                                                                                           │
-12│                                                                                                                           │  src/modulo-0/fichero.ts
-13│                                                                                                                           │  src/modulo-1/fichero.ts            +3   −1
-14│                                                                                                                           │  … 13 more
+12│                                                                                                                           │  not committed yet                +315 −105
+13│                                                                                                                           │    src/modulo-0/fichero.ts
+14│                                                                                                                           │    …
 15│                                                                                                                           │
 16│                                                                                                                           │  // 003  SESSION
 17│                                                                                                                           │
@@ -91,11 +91,11 @@ título ▸ n_ein · proyecto · testing
 20│  ▸ línea ñ                                                                                                                │
 cursor [11,20]
 ── 14 {"survey":{"doc":true,"objective":"el aviso de versión nueva cabe en 80 columnas sin mover el menú","tasks":[{"state":"done","text":"T1 · reproducir en 80 columnas — test rojo"},{"state":"done","text":"T2 · test del recorte — verde"},{"state":"open","text":"T3 · partir el aviso por sus separadores sin cortar ninguna palabra — lo que entrega. Blocked by: T2."},{"state":"waiting","text":"T4 · notas de versión — espera: Samu"},{"state":"dropped","text":"T5 · otra cosa — descartada: no hace falta"},{"state":"open","text":"T6 · revisar en **Herdr** y por `ssh`"}],"changes":[{"path":"go/cmd/n-ein/ui.go","added":9,"removed":3},{"path":"go/cmd/n-ein/ui_test.go","added":14,"removed":0},{"path":"docs/una/carpeta/bastante/larga/para/que/no/quepa/notas-de-version.md","added":120,"removed":1040},{"path":"imagen.png","added":0,"removed":0}],"branch":"feat/aviso-80col","stats":{"session":"s-1","model":"nein/auto","thinking":"medium","contextPercent":38.2,"output":0}}}
+ 2│  ▸ searches  x · go/cmd/n-ein/ui.go                                                                                       │  // 001  JOB  2 of 5
  7│                                                                                                                           │  ▸ T3 partir el aviso por sus separadores …
  8│  ▏ G                                                                                                                      │  … 4 more · alt+t
-12│                                                                                                                           │  go/cmd/n-ein/ui.go                 +9   −3
-13│                                                                                                                           │  go/cmd/n-ein/ui_test.go           +14
-14│                                                                                                                           │  … 2 more
+12│                                                                                                                           │  not committed yet               +143 −1043
+13│                                                                                                                           │    go/cmd/n-ein/ui.go               +9   −3
 ── 15 {"key":"]"}
 20│  ▸ línea ñ]                                                                                                               │
 cursor [12,20]
@@ -105,7 +105,7 @@ título ▸ n_ein · proyecto · thinking
 ── 17 {"resize":[120,45]}
 45 filas
  0│  n_ein   session                                                                                   proyecto · preview
- 2│  ▸ searches  x · go/cmd/n-ein/ui.go                                               │  // 001  JOB
+ 2│  ▸ searches  x · go/cmd/n-ein/ui.go                                               │  // 001  JOB  2 of 5
  3│                                                                                   │
  4│  a │ b                                                                            │  el aviso de versión nueva cabe
  5│  ──┼──────────                                                                    │  en 80 columnas sin mover el menú
@@ -118,10 +118,10 @@ título ▸ n_ein · proyecto · thinking
 12│                                                                                   │
 13│                                                                                   │  // 002  CHANGES
 14│                                                                                   │
-15│                                                                                   │  go/cmd/n-ein/ui.go       +9   −3
-16│                                                                                   │  go/cmd/n-ein/ui_test.go +14
-17│                                                                                   │  …pa/notas-de-version.md+120−1040
-18│                                                                                   │  imagen.png
+15│                                                                                   │  not committed yet     +143 −1043
+16│                                                                                   │    go/cmd/n-ein/ui.go     +9   −3
+17│                                                                                   │    imagen.png
+18│                                                                                   │    + 1 for tests · 1 for docs
 19│                                                                                   │
 20│                                                                                   │  // 003  SESSION
 21│                                                                                   │
@@ -175,16 +175,16 @@ cursor null
 13│  × failed                                                                         │  // 002  CHANGES
 ── 25 {"text":"/sesiones"}
 ── 26 {"event":{"type":"toolEnd","id":"t1","name":"bash","output":"","failed":false,"ran":true}}
- 2│  ✓ searches  x · go/cmd/n-ein/ui.go  · no results                                 │  // 001  JOB
+ 2│  ✓ searches  x · go/cmd/n-ein/ui.go  · no results                                 │  // 001  JOB  2 of 5
 ── 27 {"event":{"type":"text","block":0,"text":"> cita\n"}}
-15│  ▏ cita                                                                           │  go/cmd/n-ein/ui.go       +9   −3
+15│  ▏ cita                                                                           │  not committed yet     +143 −1043
 ── 28 {"key":"]"}
 ── 29 {"wheel":1,"at":[10,8]}
 ── 30 {"event":{"type":"question","question":{"id":"p2","method":"select","title":"PERFIL","options":["una — con nota","dos"],"message":"un mensaje"}}}
 ── 31 {"key":"ctrl+up"}
 ── 32 {"event":{"type":"thinking","block":0,"text":"```ts\nconst a = 1; // x\n"}}
-16│  ┌─ ts                                                                            │  go/cmd/n-ein/ui_test.go +14
-17│  │ const a = 1; // x                                                              │  …pa/notas-de-version.md+120−1040
+16│  ┌─ ts                                                                            │    go/cmd/n-ein/ui.go     +9   −3
+17│  │ const a = 1; // x                                                              │    imagen.png
 ── 33 {"key":"k"}
 ── 34 {"text":"/sesiones"}
 ── 35 {"key":"backspace"}
@@ -219,6 +219,7 @@ cursor null
 ── 47 {"event":{"type":"toolStart","id":"t5","name":"bash","args":{"path":"go/cmd/n-ein/ui_test.go","command":"bun test","pattern":"x"}}}
 21│  ▸ runs      bun test                                                             │
 ── 48 {"survey":{"doc":true,"objective":"el aviso de versión nueva cabe en 80 columnas sin mover el menú","tasks":[{"state":"done","text":"T1 · tarea número 1 con un título que pide más de una línea en el carril — detalle"},{"state":"done","text":"T2 · tarea número 2 con un título que pide más de una línea en el carril — detalle"},{"state":"done","text":"T3 · tarea número 3 con un título que pide más de una línea en el carril — detalle"},{"state":"done","text":"T4 · tarea número 4 con un título que pide más de una línea en el carril — detalle"},{"state":"done","text":"T5 · tarea número 5 con un título que pide más de una línea en el carril — detalle"},{"state":"done","text":"T6 · tarea número 6 con un título que pide más de una línea en el carril — detalle"},{"state":"done","text":"T7 · tarea número 7 con un título que pide más de una línea en el carril — detalle"},{"state":"done","text":"T8 · tarea número 8 con un título que pide más de una línea en el carril — detalle"},{"state":"done","text":"T9 · tarea número 9 con un título que pide más de una línea en el carril — detalle"},{"state":"open","text":"T10 · tarea número 10 con un título que pide más de una línea en el carril — detalle"},{"state":"open","text":"T11 · tarea número 11 con un título que pide más de una línea en el carril — detalle"},{"state":"open","text":"T12 · tarea número 12 con un título que pide más de una línea en el carril — detalle"},{"state":"open","text":"T13 · tarea número 13 con un título que pide más de una línea en el carril — detalle"},{"state":"open","text":"T14 · tarea número 14 con un título que pide más de una línea en el carril — detalle"},{"state":"open","text":"T15 · tarea número 15 con un título que pide más de una línea en el carril — detalle"},{"state":"open","text":"T16 · tarea número 16 con un título que pide más de una línea en el carril — detalle"},{"state":"open","text":"T17 · tarea número 17 con un título que pide más de una línea en el carril — detalle"},{"state":"open","text":"T18 · tarea número 18 con un título que pide más de una línea en el carril — detalle"},{"state":"open","text":"T19 · tarea número 19 con un título que pide más de una línea en el carril — detalle"},{"state":"open","text":"T20 · tarea número 20 con un título que pide más de una línea en el carril — detalle"},{"state":"open","text":"T21 · tarea número 21 con un título que pide más de una línea en el carril — detalle"},{"state":"open","text":"T22 · tarea número 22 con un título que pide más de una línea en el carril — detalle"},{"state":"open","text":"T23 · tarea número 23 con un título que pide más de una línea en el carril — detalle"},{"state":"open","text":"T24 · tarea número 24 con un título que pide más de una línea en el carril — detalle"}],"changes":[{"path":"src/modulo-0/fichero.ts","added":0,"removed":0},{"path":"src/modulo-1/fichero.ts","added":3,"removed":1},{"path":"src/modulo-2/fichero.ts","added":6,"removed":2},{"path":"src/modulo-3/fichero.ts","added":9,"removed":3},{"path":"src/modulo-4/fichero.ts","added":12,"removed":4},{"path":"src/modulo-5/fichero.ts","added":15,"removed":5},{"path":"src/modulo-6/fichero.ts","added":18,"removed":6},{"path":"src/modulo-7/fichero.ts","added":21,"removed":7},{"path":"src/modulo-8/fichero.ts","added":24,"removed":8},{"path":"src/modulo-9/fichero.ts","added":27,"removed":9},{"path":"src/modulo-10/fichero.ts","added":30,"removed":10},{"path":"src/modulo-11/fichero.ts","added":33,"removed":11},{"path":"src/modulo-12/fichero.ts","added":36,"removed":12},{"path":"src/modulo-13/fichero.ts","added":39,"removed":13},{"path":"src/modulo-14/fichero.ts","added":42,"removed":14}],"branch":"feat/aviso-80col","stats":{"session":"s-1","model":"nein/auto","thinking":"medium","contextPercent":38.2,"output":0}}}
+ 2│  ✓ searches  x · go/cmd/n-ein/ui.go  · no results                                 │  // 001  JOB  9 of 24
  7│                                                                                   │  ✓ T1 tarea número 1 con un títu…
  8│  ▏ G                                                                              │  ✓ T2 tarea número 2 con un títu…
  9│                                                                                   │  ✓ T3 tarea número 3 con un títu…
@@ -243,9 +244,9 @@ cursor null
 28│                                                                                   │    T22 tarea número 22 con un tí…
 29│                                                                                   │  … 2 more · alt+t
 31│                                                                                   │  // 002  CHANGES
-33│                                                                                   │  src/modulo-0/fichero.ts
-34│                                                                                   │  src/modulo-1/fichero.ts  +3   −1
-35│                                                                                   │  … 13 more
+33│                                                                                   │  not committed yet      +315 −105
+34│                                                                                   │    …/modulo-0/fichero.ts
+35│                                                                                   │    …
 37│                                                                                   │  // 003  SESSION
 39│                                                                                   │  model     auto · medium
 40│                                                                                   │  branch    feat/aviso-80col
@@ -318,12 +319,12 @@ cursor null
 31│  · interrupted                                                                    │  // 002  CHANGES
 32│  ▸ reads     notas.md                                                             │
 ── 89 {"event":{"type":"toolStart","id":"t7","name":"edit","args":{"path":"go/cmd/n-ein/ui_test.go","command":"bun test","pattern":"x"}}}
-33│  ▸ edits     go/cmd/n-ein/ui_test.go                                              │  src/modulo-0/fichero.ts
+33│  ▸ edits     go/cmd/n-ein/ui_test.go                                              │  not committed yet      +315 −105
 ── 90 {"event":{"type":"text","block":2,"text":"// 003 Título\n"}}
 28│  // 003 Título                                                                    │    T22 tarea número 22 con un tí…
 29│                                                                                   │  … 2 more · alt+t
 30│  ✓ 2 s · 4 tools · ctx 38%                                                        │
 31│                                                                                   │  // 002  CHANGES
 32│  · interrupted                                                                    │
-33│  ▸ reads     notas.md                                                             │  src/modulo-0/fichero.ts
-34│  ▸ edits     go/cmd/n-ein/ui_test.go                                              │  src/modulo-1/fichero.ts  +3   −1
+33│  ▸ reads     notas.md                                                             │  not committed yet      +315 −105
+34│  ▸ edits     go/cmd/n-ein/ui_test.go                                              │    …/modulo-0/fichero.ts

@@ -12,7 +12,7 @@ import { atom, read, update } from "claude-code";
 import type { EngineInterface, RenderInput } from "claude-code";
 
 import { todoRows, type TodoTone, type TodoView } from "./todo-core.ts";
-import { branchFromHead, byteLength, chooseWorkDoc, docTitle, gitdirFrom, parseHeader, parseTasks, WORK_DIR, type WorkCandidate } from "./work-core.ts";
+import { branchFromHead, byteLength, chooseShownDoc, chooseWorkDoc, CLOSED_DIR, docTitle, gitdirFrom, isFinished, parseHeader, parseTasks, WORK_DIR, type ShownCandidate } from "./work-core.ts";
 
 const NO_TODO: TodoView | null = null;
 const todo = atom({ plugin: "n-ein", key: "todo" } as const, NO_TODO);
@@ -37,18 +37,21 @@ async function headBranch($: EngineInterface, root: string): Promise<string | nu
   }
 }
 
-async function workCandidates($: EngineInterface, root: string): Promise<WorkCandidate[]> {
-  const dir = `${root}/${WORK_DIR}`;
+// El documento que se enseña: sigue ahí al cerrarse o al cambiar a una rama que no lo tiene.
+let last: string | undefined;
+
+async function candidatesIn($: EngineInterface, root: string, folder: string): Promise<ShownCandidate[]> {
+  const dir = `${root}/${folder}`;
   if (!(await $.fs.exists(dir))) return [];
   const entries = (await $.fs.list(dir)).filter((entry) => entry.kind === "file" && entry.name.endsWith(".md"));
   return Promise.all(entries.map(async (entry) => {
     const path = `${dir}/${entry.name}`;
     const { status, branch } = parseHeader(await $.fs.read(path));
-    return { path, status, branch };
+    return { path, status: isFinished(path, status) ? "closed" as const : status, branch, touched: entry.mtimeMs };
   }));
 }
 
-/** Como resolveWorkDoc de work-doc.ts: N_EIN_WORK_DOC, o el documento de docs/work/ que elige la rama. */
+/** Como resolveShownDoc de work-doc.ts: N_EIN_WORK_DOC, o el documento de docs/work/ que elige la rama. */
 async function workDocPath($: EngineInterface): Promise<string | null> {
   const cwd = await $.session.cwd();
   const configured = await $.env.get("N_EIN_WORK_DOC");
@@ -59,17 +62,23 @@ async function workDocPath($: EngineInterface): Promise<string | null> {
     if (dir === "/") break;
   }
   const legacy = `${root}/WORK.md`;
-  return chooseWorkDoc(await workCandidates($, root), await headBranch($, root), (await $.fs.exists(legacy)) ? legacy : null);
+  const branch = await headBranch($, root), open = await candidatesIn($, root, WORK_DIR);
+  // CORTE -> con uno abierto en la rama no se leen los terminados, que se acumulan.
+  const own = chooseWorkDoc(open.filter((candidate) => candidate.branch === branch), branch, null);
+  if (own) return own;
+  return chooseShownDoc([...open, ...await candidatesIn($, root, CLOSED_DIR)], branch, (await $.fs.exists(legacy)) ? legacy : null, last);
 }
 
 export async function reloadTodo($: EngineInterface): Promise<void> {
   let next: TodoView | null = null;
   try {
     const path = await workDocPath($);
+    if (path && path === last && !(await $.fs.exists(path))) return;
+    last = path ?? undefined;
     if (path && (await $.fs.exists(path))) {
       const content = await $.fs.read(path);
       const tasks = parseTasks(content);
-      if (tasks.length) next = { title: docTitle(content), tasks, bytes: byteLength(content) };
+      if (tasks.length) next = { title: docTitle(content), tasks, bytes: byteLength(content), finished: isFinished(path, parseHeader(content).status) };
     }
   } catch { /* Un documento ilegible deja la franja al motor; el trabajo sigue. */ }
   // Solo un cambio real redibuja la franja.
@@ -98,6 +107,7 @@ let reloading: { cancel: () => void } | undefined;
 
 /** Al abrir la sesión: primera lectura y pasada periódica. Lo llama el session.start de register.tsx. */
 export async function startTodo($: EngineInterface): Promise<void> {
+  last = undefined;
   await reloadTodo($);
   reloading?.cancel();
   reloading = $.clock.every(RELOAD_MS, () => { void reloadTodo($).catch(() => {}); });

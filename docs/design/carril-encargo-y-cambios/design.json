@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "title": "Encargo y cambios en el carril",
+  "brief": "Que el encargo no desaparezca y los cambios se lean de un vistazo",
+  "artboards": [
+    {
+      "file": "01-por-pasos.html",
+      "title": "Por pasos",
+      "tradeoff": "Se lee como un diario: qué se hizo y en qué orden. Un encargo muy largo deja muchos pasos, y solo se ven los últimos."
+    },
+    {
+      "file": "02-por-zonas.html",
+      "title": "Por zonas",
+      "tradeoff": "Se ve de un vistazo qué partes del proyecto se han tocado. No dice qué se hizo ni para qué."
+    },
+    {
+      "file": "03-todo-junto.html",
+      "title": "Todo junto",
+      "tradeoff": "Un solo sitio que mirar. Depende de que cada commit diga de qué tarea es; lo que no lo diga cae en «otros»."
+    }
+  ]
+}

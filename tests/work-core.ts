@@ -1,10 +1,10 @@
 import { strict as assert } from "node:assert";
 import { execFileSync } from "node:child_process";
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, utimesSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, relative } from "node:path";
-import { branchFromHead, chooseWorkDoc, focusOf, parseWork, taskLabel, taskParts, waitingFor } from "../pi-package/claude-plugin/hooks/work-core.ts";
-import { resolveWorkDoc } from "../pi-package/extensions/work-doc.ts";
+import { branchFromHead, chooseShownDoc, chooseWorkDoc, focusOf, parseWork, taskLabel, taskParts, waitingFor } from "../pi-package/claude-plugin/hooks/work-core.ts";
+import { resolveShownDoc, resolveWorkDoc } from "../pi-package/extensions/work-doc.ts";
 
 const DOC = [
   "# Un documento por encargo",
@@ -109,6 +109,21 @@ assert.equal(chooseWorkDoc([...docs, { path: "docs/work/2026-11-23-b2.md", statu
 assert.equal(chooseWorkDoc([{ path: "docs/work/x.md", status: "closed", branch: "feat/x" }], "feat/x", null), null, "un cerrado no vuelve solo");
 assert.equal(chooseWorkDoc([], null, null), null);
 
+// [CORE] El que se enseña: el abierto de la rama; si no, el que ya se veía; si no, el último que se tocó.
+const seenDoc = (name: string, status: "active" | "waiting" | "closed", branch: string, touched = 0) => ({ path: `docs/work/${status === "closed" ? "closed/" : ""}${name}.md`, status, branch, touched });
+const a = seenDoc("a", "active", "feat/a", 10_000), b = seenDoc("b", "active", "feat/b", 90_000), done = seenDoc("a", "closed", "feat/a", 10_000);
+assert.equal(chooseShownDoc([a, b], "feat/a", null), a.path);
+assert.equal(chooseShownDoc([a, b], "main", null, a.path), a.path, "cambiar de rama no lo quita");
+assert.equal(chooseShownDoc([a, b], "feat/b", null, a.path), b.path, "en la rama de otro abierto empieza otro");
+assert.equal(chooseShownDoc([done, b], "main", null, a.path), done.path, "al cerrarse se le sigue a closed/");
+assert.equal(chooseShownDoc([b], "main", null, a.path), a.path, "aunque la rama nueva no lo tenga");
+assert.equal(chooseShownDoc([done, b], "feat/a", null), done.path, "en su rama, el terminado es el suyo");
+assert.equal(chooseShownDoc([a, b], "main", null), b.path, "sin haber visto ninguno, el último que se tocó");
+assert.equal(chooseShownDoc([seenDoc("viejo", "closed", "main", 5), seenDoc("nuevo", "closed", "feat/n", 50_000)], "main", null), "docs/work/closed/nuevo.md", "en la principal, uno viejo no se queda para siempre");
+assert.equal(chooseShownDoc([seenDoc("z", "waiting", "feat/z", 10_900), done], "main", null), done.path, "tocados a la vez, uno en espera cede");
+assert.equal(chooseShownDoc([done], "main", "WORK.md"), "WORK.md");
+assert.equal(chooseShownDoc([], "main", null), null);
+
 // [FLOW] En un repositorio real, cada rama ve su documento; los cerrados no cuentan.
 const repo = mkdtempSync(join(tmpdir(), "n-ein-work-core-"));
 const previous = process.env.N_EIN_WORK_DOC;
@@ -126,6 +141,10 @@ try {
   assert.equal(resolveWorkDoc(repo), join(repo, "docs/work/2026-11-21-b.md"));
   writeFileSync(join(repo, ".git/HEAD"), "ref: refs/heads/main\n");
   assert.equal(resolveWorkDoc(repo), null, "en main, con dos abiertos y ninguno suyo, no se adivina");
+  utimesSync(join(repo, "docs/work/2026-11-20-a.md"), 1, 1);
+  utimesSync(join(repo, "docs/work/closed/2026-11-01-viejo.md"), 2, 2);
+  assert.equal(resolveShownDoc(repo), join(repo, "docs/work/2026-11-21-b.md"), "en la vista, el último que se tocó");
+  assert.equal(resolveShownDoc(repo, join(repo, "docs/work/2026-11-01-viejo.md")), join(repo, "docs/work/closed/2026-11-01-viejo.md"));
   writeFileSync(join(repo, "WORK.md"), "# Viejo formato\n\n## Tareas\n- [ ] T1 · X\n");
   assert.equal(resolveWorkDoc(repo), join(repo, "WORK.md"), "el WORK.md de la raíz sigue funcionando");
   // Un worktree tiene un archivo .git que apunta a su HEAD propio.

@@ -3,13 +3,14 @@
 // Las casillas markdown son la fuente de verdad del TODO, dentro y fuera de Pi.
 // Cada encargo tiene su documento en docs/work/; el activo se elige por la rama
 // (work-core.ts), y el WORK.md de la raíz sigue valiendo en proyectos anteriores.
+// Las vistas enseñan además el último terminado, hasta que empieza otro.
 // =============================================================================
 
 import { closeSync, existsSync, openSync, readdirSync, readFileSync, readSync, statSync, writeFileSync } from "node:fs";
 import { dirname, isAbsolute, join, resolve } from "node:path";
 
 import type { TodoView } from "../claude-plugin/hooks/todo-core.ts";
-import { branchFromHead, chooseWorkDoc, docTitle, gitdirFrom, parseHeader, parseTasks, TASKS_HEADING, WORK_DIR, type WorkCandidate, type WorkTask } from "../claude-plugin/hooks/work-core.ts";
+import { branchFromHead, chooseShownDoc, chooseWorkDoc, CLOSED_DIR, docTitle, gitdirFrom, isFinished, parseHeader, parseTasks, TASKS_HEADING, WORK_DIR, type ShownCandidate, type WorkTask } from "../claude-plugin/hooks/work-core.ts";
 
 export type { WorkTask };
 export type WorkDoc = { path: string; tasks: WorkTask[] };
@@ -56,26 +57,41 @@ function currentBranch(root: string): string | null {
   }
 }
 
-function workCandidates(root: string): WorkCandidate[] {
-  const dir = join(root, WORK_DIR);
+function candidatesIn(root: string, folder: string): ShownCandidate[] {
+  const dir = join(root, folder);
   if (!existsSync(dir)) return [];
   return readdirSync(dir, { withFileTypes: true })
     .filter((entry) => entry.isFile() && entry.name.endsWith(".md"))
     .map((entry) => {
       const path = join(dir, entry.name);
       const { status, branch } = parseHeader(readStart(path));
-      return { path, status, branch };
+      return { path, status: isFinished(path, status) ? "closed" : status, branch, touched: statSync(path).mtimeMs };
     });
 }
 
+function configuredDoc(cwd: string, configured: string): string | null {
+  const path = isAbsolute(configured) ? configured : resolve(cwd, configured);
+  return isFile(path) ? path : null;
+}
+
+function legacyDoc(root: string): string | null {
+  const path = join(root, "WORK.md");
+  return isFile(path) ? path : null;
+}
+
 export function resolveWorkDoc(cwd: string, configured = process.env.N_EIN_WORK_DOC): string | null {
-  if (configured) {
-    const path = isAbsolute(configured) ? configured : resolve(cwd, configured);
-    return isFile(path) ? path : null;
-  }
+  if (configured) return configuredDoc(cwd, configured);
   const root = projectRoot(cwd);
-  const legacy = join(root, "WORK.md");
-  return chooseWorkDoc(workCandidates(root), currentBranch(root), isFile(legacy) ? legacy : null);
+  return chooseWorkDoc(candidatesIn(root, WORK_DIR), currentBranch(root), legacyDoc(root));
+}
+
+/** El documento que enseñan las vistas; `last` es el que ya se veía, y vuelve tal cual si esta rama no lo tiene. */
+export function resolveShownDoc(cwd: string, last?: string, configured = process.env.N_EIN_WORK_DOC): string | null {
+  if (configured) return configuredDoc(cwd, configured);
+  const root = projectRoot(cwd), branch = currentBranch(root), open = candidatesIn(root, WORK_DIR);
+  // CORTE -> con uno abierto en la rama no se leen los terminados: esto corre tras cada herramienta y se acumulan.
+  return chooseWorkDoc(open.filter((candidate) => candidate.branch === branch), branch, null)
+    ?? chooseShownDoc([...open, ...candidatesIn(root, CLOSED_DIR)], branch, legacyDoc(root), last);
 }
 
 export function readWorkDoc(path: string): WorkDoc {
@@ -85,7 +101,7 @@ export function readWorkDoc(path: string): WorkDoc {
 /** Lo que dibuja el TODO: el título del encargo y sus casillas. */
 export function readTodoView(path: string): TodoView {
   const content = readFileSync(path, "utf8");
-  return { title: docTitle(content), tasks: parseTasks(content), bytes: Buffer.byteLength(content) };
+  return { title: docTitle(content), tasks: parseTasks(content), bytes: Buffer.byteLength(content), finished: isFinished(path, parseHeader(content).status) };
 }
 
 export function markWorkTask(path: string, index: number): WorkDoc {

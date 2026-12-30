@@ -27,6 +27,8 @@ export type Work = WorkHeader & {
 };
 export type Focus = { current?: WorkTask; behind: WorkTask[]; waiting: WorkTask[]; done: number; total: number };
 export type WorkCandidate = { path: string; status: WorkStatus; branch: string };
+/** `touched`: cuándo se escribió el fichero, en milisegundos. */
+export type ShownCandidate = WorkCandidate & { touched: number };
 
 /**
  * Por encima de esto el documento ya pesa en cada lectura: el TODO avisa y el
@@ -34,8 +36,11 @@ export type WorkCandidate = { path: string; status: WorkStatus; branch: string }
  */
 export const WORK_BUDGET_BYTES = 25 * 1024;
 
-/** Abiertos aquí, uno por encargo; al cerrarse pasan a closed/ y ya no se eligen. */
+/** Abiertos aquí, uno por encargo; al cerrarse pasan a closed/ y solo se eligen para enseñarlos. */
 export const WORK_DIR = "docs/work";
+export const CLOSED_DIR = `${WORK_DIR}/closed`;
+// Al cambiar de rama, Git escribe a la vez los ficheros que difieren: entre ellos no hay uno más reciente.
+const SAME_MOMENT_MS = 2_000;
 
 // Los documentos siguen el idioma de los artefactos: cada título y clave vale en castellano o en inglés.
 export const TASKS_HEADING = /^##\s+(Tareas|Tasks|Checklist)\s*$/i;
@@ -226,4 +231,38 @@ export function chooseWorkDoc(candidates: readonly WorkCandidate[], branch: stri
   if (legacy) return legacy;
   const active = open.filter((candidate) => candidate.status !== "waiting");
   return active.length === 1 ? (active[0]?.path ?? null) : null;
+}
+
+const nameOf = (path: string): string => path.slice(path.lastIndexOf("/") + 1);
+
+/** Terminado: lo dice su cabecera o la carpeta en la que está. */
+export function isFinished(path: string, status: WorkStatus): boolean {
+  return status === "closed" || path.includes(`${CLOSED_DIR}/`);
+}
+
+/** El último que se tocó; entre los tocados a la vez, antes uno abierto que uno terminado o en espera. */
+function latest(candidates: readonly ShownCandidate[]): string | null {
+  const newest = Math.max(...candidates.map((candidate) => candidate.touched));
+  const rank = ({ status }: ShownCandidate): number => (status === "waiting" ? 2 : status === "closed" ? 1 : 0);
+  const tied = candidates.filter((candidate) => newest - candidate.touched <= SAME_MOMENT_MS);
+  return tied.sort((a, b) => rank(a) - rank(b) || (nameOf(a.path) < nameOf(b.path) ? 1 : -1))[0]?.path ?? null;
+}
+
+/**
+ * El documento que se enseña, que no es siempre el activo: el encargo solo
+ * desaparece de la vista cuando empieza otro. Manda el abierto de la rama; si
+ * no lo hay, sigue `last`, el que ya se veía, aunque se haya cerrado o esta
+ * rama no lo tenga (entonces vuelve su misma ruta). Sin `last`, el terminado
+ * de la rama, el WORK.md de la raíz o el último que se tocó.
+ *
+ * POR QUÉ -> escribir y relevar siguen con chooseWorkDoc: uno terminado se mira, no se continúa.
+ */
+export function chooseShownDoc(candidates: readonly ShownCandidate[], branch: string | null, legacy: string | null, last?: string): string | null {
+  const own = candidates.filter((candidate) => branch !== null && candidate.branch === branch);
+  const open = chooseWorkDoc(own, branch, null);
+  if (open) return open;
+  if (last) return candidates.find((candidate) => nameOf(candidate.path) === nameOf(last))?.path ?? last;
+  // En la principal, uno que se cerró en ella taparía para siempre a los que se fusionan después.
+  if (own.length > 0 && branch !== "main" && branch !== "master") return latest(own);
+  return legacy ?? latest(candidates);
 }

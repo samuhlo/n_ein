@@ -1,9 +1,9 @@
 # Mejoras tras comparar con gentle-shell
 
-Estado: activo · Rama: feat/avisos-al-commit · Tests: `./scripts/check.sh`
+Estado: en espera · Rama: feat/avisos-al-commit · Tests: `./scripts/check.sh`
 Autorización: el plan y su orden (30 dic). En T1, por el selector del 30 de diciembre: subir la rama y abrir la PR sin fusionar, probar el disparo desde Claude Code y lanzar otra revisión completa. Tras esa revisión, corregir sus diez hallazgos y cerrar con sondas y CI, sin otra revisión. Después, por el mismo medio: fusionar la PR #72 (hecho), subir T2 (PR #73) y construir T3. Construir las demás tareas, fusionar, publicar y actualizar la instalación esperan a que Samu lo pida.
 Objetivo: llevar a n_ein lo que marca diferencia de gentle-shell 5.6.1 sin perder su esencia: un agente, un modelo por encargo y Samu decidiendo.
-Siguiente: fusionar la PR #76 (T4) si Samu lo pide. T5 a T8, una a una y explicando antes en dos frases qué gana Samu.
+Siguiente: que Samu use la 0.15.0-alpha.1 unos días. T5 a T8, solo si las pide, explicando antes en dos frases qué gana.
 
 ## Pedidos
 
@@ -67,3 +67,4 @@ La primera parte, el revisor por riesgo (A1, A2, B2 y B5), está hecha en esta r
 - Al poner T3 al día, pedir la rama entera se decide en la misma operación que el turno: si alguien la pidió, la que empiece lo es.
 - 30 dic. Samu, sobre T4: «Pondria el limite ajustable con alguna opcion, y mas alto en 777». Y sobre las explicaciones: «todo suena a chino. Un humano no lo entiende».
 - Fusionadas #73 (`304697c`) y #75, y la CI de `main` en verde en macOS sobre `9875eb4`.
+- T1 a T4 publicadas en la 0.15.0-alpha.1 (PR #72 a #77).

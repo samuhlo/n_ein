@@ -2,7 +2,7 @@
 14 filas
  0│  n_ein   session                                                                                                                                     proyecto · preview
  1│
- 2│  /        commands, skills and templates                                                                                  │  // 001  JOB
+ 2│  /        commands, skills and templates                                                                                  │  // 001  JOB  2 of 5
  3│  @        a file of the project                                                                                           │
  4│  ctrl+t   show or hide the thinking                                                                                       │  el aviso de versión nueva cabe en 80
  5│  ctrl+o   unfold the output of the tools                                                                                  │  columnas sin mover el menú
@@ -17,7 +17,7 @@
 título n_ein · proyecto
 cursor [4,10]
 ── 2 {"event":{"type":"text","block":0,"text":"texto suelto que sigue y sigue hasta que no cabe "}}
- 2│  texto suelto que sigue y sigue hasta que no cabe                                                                         │  // 001  JOB
+ 2│  texto suelto que sigue y sigue hasta que no cabe                                                                         │  // 001  JOB  2 of 5
  3│                                                                                                                           │
  4│                                                                                                                           │  el aviso de versión nueva cabe en 80
  5│                                                                                                                           │  columnas sin mover el menú
@@ -35,7 +35,7 @@ cursor [8,10]
 10│  ▸ hola@ui                                                                                                                │  // 002  CHANGES
 cursor [11,10]
 ── 9 {"event":{"type":"text","block":0,"text":"```ts\nconst a = 1; // x\n"}}
- 2│  texto suelto que sigue y sigue hasta que no cabe ```ts const a = 1; // x                                                 │  // 001  JOB
+ 2│  texto suelto que sigue y sigue hasta que no cabe ```ts const a = 1; // x                                                 │  // 001  JOB  2 of 5
 ── 10 {"text":"n"}
 10│  ▸ hola@uin                                                                                                               │  // 002  CHANGES
 cursor [12,10]
@@ -50,7 +50,7 @@ cursor [12,10]
  9│  ▸ hola@uin
 10│
 11│  enter sends · tab blocks · ? help · ctrl+c quit
-12│  2/5 ▸ T3 partir el aviso por sus separadores sin cortar ninguna palabra  ·  4 changes  ·  auto medium  ·  ctx 38%
+12│  2/5 ▸ T3 partir el aviso por sus separadores sin cortar ninguna palabra  ·  4 unsaved  ·  auto medium  ·  ctx 38%
 cursor [12,9]
 ── 12 {"event":{"type":"text","block":0,"text":"// 003 Título\n"}}
  3│  // 003 Título
@@ -125,7 +125,7 @@ cursor null
 45 filas
  0│  n_ein   session                                                                                                                                     proyecto · preview
  1│
- 2│  texto suelto que sigue y sigue hasta que no cabe ```ts const a = 1; // x                                                 │  // 001  JOB
+ 2│  texto suelto que sigue y sigue hasta que no cabe ```ts const a = 1; // x                                                 │  // 001  JOB  2 of 5
  3│  // 003 Título                                                                                                            │
  4│  · elemento                                                                                                               │  el aviso de versión nueva cabe en 80
  5│  ▏ cita                                                                                                                   │  columnas sin mover el menú
@@ -140,10 +140,10 @@ cursor null
 14│  · interrupted                                                                                                            │
 15│                                                                                                                           │  // 002  CHANGES
 16│                                                                                                                           │
-17│                                                                                                                           │  go/cmd/n-ein/ui.go                 +9   −3
-18│                                                                                                                           │  go/cmd/n-ein/ui_test.go           +14
-19│                                                                                                                           │  …que/no/quepa/notas-de-version.md+120−1040
-20│                                                                                                                           │  imagen.png
+17│                                                                                                                           │  not committed yet               +143 −1043
+18│                                                                                                                           │    go/cmd/n-ein/ui.go               +9   −3
+19│                                                                                                                           │    imagen.png
+20│                                                                                                                           │    + 1 for tests · 1 for docs
 21│                                                                                                                           │
 22│                                                                                                                           │  // 003  SESSION
 23│                                                                                                                           │
@@ -170,42 +170,42 @@ cursor null
 44│
 ── 44 {"key":"tab"}
  0│  n_ein   changes                                                                                                                                     proyecto · preview
- 2│  go/cmd/n-ein/ui.go   +9 −3   1 of 4                                                                                      │  // 001  JOB
- 3│                                                                                                                           │
- 4│  @@ func notice(parts []string) string {                                                                                  │  el aviso de versión nueva cabe en 80
- 5│▸   38     if len(parts) == 0 {                                                                                            │  columnas sin mover el menú
- 6│    39       return ""                                                                                                     │
- 7│    40     }                                                                                                               │  ✓ T1 reproducir en 80 columnas
- 8│    41 −   return center(strings.Join(parts, " · "), width)                                                                │  ✓ T2 test del recorte
- 9│    41 +   // Parte por los separadores.                                                                                   │  ▸ T3 partir el aviso por sus separadores
-10│    42 +   return wrapParts(parts, " · ", width-4)                                                                         │    sin cortar ninguna palabra
-11│    43   }                                                                                                                 │    T4 notas de versión
-12│  @@ 92                                                                                                                    │    T6 revisar en Herdr y por ssh
-13│    92   func otra() {                                                                                                     │  alt+t folds
-14│    93 +   linea0 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"   │
-15│    94 +   linea1 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"   │  // 002  CHANGES
-16│    95 +   linea2 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"   │
-17│    96 +   linea3 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"   │▸ go/cmd/n-ein/ui.go                 +9   −3
-18│    97 +   linea4 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"   │  go/cmd/n-ein/ui_test.go           +14
-19│    98 +   linea5 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"   │  …que/no/quepa/notas-de-version.md+120−1040
-20│    99 +   linea6 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"   │  imagen.png
-21│   100 +   linea7 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"   │
-22│   101 +   linea8 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"   │  // 003  SESSION
-23│   102 +   linea9 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"   │
-24│   103 +   linea10 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columna…   │  model     auto · medium
-25│   104 +   linea11 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columna…   │  branch    feat/aviso-80col
-26│   105 +   linea12 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columna…   │
-27│   106 +   linea13 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columna…   │  context    38% ━━━━──────
-28│   107 +   linea14 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columna…   │
-29│   108 +   linea15 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columna…   │
-30│   109 +   linea16 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columna…   │
-31│   110 +   linea17 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columna…   │
-32│   111 +   linea18 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columna…   │
-33│   112 +   linea19 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columna…   │
-34│   113 +   linea20 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columna…   │
-35│   114 +   linea21 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columna…   │
-36│   115 +   linea22 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columna…   │
-37│   116 +   linea23 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columna…   │
+ 2│  go/cmd/n-ein/ui.go   +9 −3   1 of 4                                                                                      │  // 001  JOB  2 of 5
+ 3│  not committed yet                                                                                                        │
+ 4│                                                                                                                           │  el aviso de versión nueva cabe en 80
+ 5│  @@ func notice(parts []string) string {                                                                                  │  columnas sin mover el menú
+ 6│▸   38     if len(parts) == 0 {                                                                                            │
+ 7│    39       return ""                                                                                                     │  ✓ T1 reproducir en 80 columnas
+ 8│    40     }                                                                                                               │  ✓ T2 test del recorte
+ 9│    41 −   return center(strings.Join(parts, " · "), width)                                                                │  ▸ T3 partir el aviso por sus separadores
+10│    41 +   // Parte por los separadores.                                                                                   │    sin cortar ninguna palabra
+11│    42 +   return wrapParts(parts, " · ", width-4)                                                                         │    T4 notas de versión
+12│    43   }                                                                                                                 │    T6 revisar en Herdr y por ssh
+13│  @@ 92                                                                                                                    │  alt+t folds
+14│    92   func otra() {                                                                                                     │
+15│    93 +   linea0 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"   │  // 002  CHANGES
+16│    94 +   linea1 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"   │
+17│    95 +   linea2 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"   │  not committed yet               +143 −1043
+18│    96 +   linea3 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"   │▸   go/cmd/n-ein/ui.go               +9   −3
+19│    97 +   linea4 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"   │    imagen.png
+20│    98 +   linea5 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"   │    + 1 for tests · 1 for docs
+21│    99 +   linea6 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"   │
+22│   100 +   linea7 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"   │  // 003  SESSION
+23│   101 +   linea8 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"   │
+24│   102 +   linea9 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columnas"   │  model     auto · medium
+25│   103 +   linea10 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columna…   │  branch    feat/aviso-80col
+26│   104 +   linea11 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columna…   │
+27│   105 +   linea12 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columna…   │  context    38% ━━━━──────
+28│   106 +   linea13 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columna…   │
+29│   107 +   linea14 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columna…   │
+30│   108 +   linea15 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columna…   │
+31│   109 +   linea16 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columna…   │
+32│   110 +   linea17 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columna…   │
+33│   111 +   linea18 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columna…   │
+34│   112 +   linea19 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columna…   │
+35│   113 +   linea20 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columna…   │
+36│   114 +   linea21 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columna…   │
+37│   115 +   linea22 := "una línea añadida bastante larga para que haya que recortarla en una terminal de ochenta columna…   │
 41│    the conversation continues below · esc returns to it                                                                   │
 43│  j/k file · ↑↓ line · enter opens $EDITOR · c comments the line · esc conversation
 ── 45 {"event":{"type":"toolStart","id":"t2","name":"grep","args":{"path":"docs/guia.md","command":"bun test","pattern":"x"}}}
@@ -215,19 +215,19 @@ cursor null
 24 filas
  0│  n_ein   changes                       proyecto · preview
  2│  go/cmd/n-ein/ui.go   +9 −3   1 of 4
- 3│
- 4│  @@ func notice(parts []string) string {
- 5│▸   38     if len(parts) == 0 {
- 6│    39       return ""
- 7│    40     }
- 8│    41 −   return center(strings.Join(parts, " · "), widt…
- 9│    41 +   // Parte por los separadores.
-10│    42 +   return wrapParts(parts, " · ", width-4)
-11│    43   }
-12│  @@ 92
-13│    92   func otra() {
-14│    93 +   linea0 := "una línea añadida bastante larga pa…
-15│    94 +   linea1 := "una línea añadida bastante larga pa…
+ 3│  not committed yet
+ 4│
+ 5│  @@ func notice(parts []string) string {
+ 6│▸   38     if len(parts) == 0 {
+ 7│    39       return ""
+ 8│    40     }
+ 9│    41 −   return center(strings.Join(parts, " · "), widt…
+10│    41 +   // Parte por los separadores.
+11│    42 +   return wrapParts(parts, " · ", width-4)
+12│    43   }
+13│  @@ 92
+14│    92   func otra() {
+15│    93 +   linea0 := "una línea añadida bastante larga pa…
 16│  ? no code to copy
 17│
 18│  ────────────────────────────────────────────────────────
@@ -326,7 +326,7 @@ título ? n_ein · proyecto
 45 filas
  0│  n_ein   changes                                                                           proyecto · preview
  1│
- 2│  texto suelto que sigue y sigue hasta que no cabe ```ts const a = 1; //   │  // 001  JOB
+ 2│  texto suelto que sigue y sigue hasta que no cabe ```ts const a = 1; //   │  // 001  JOB  2 of 5
  3│  x                                                                        │
  4│  // 003 Título                                                            │  el aviso de versión nueva cabe
  5│  · elemento                                                               │  en 80 columnas sin mover el menú
@@ -342,10 +342,10 @@ título ? n_ein · proyecto
 15│  · interrupted                                                            │
 16│  · interrupted                                                            │  // 002  CHANGES
 17│  ✓ searches  x · docs/guia.md  · 50 results                               │
-18│  × failed                                                                 │▸ go/cmd/n-ein/ui.go       +9   −3
-19│  ✓ runs      bun test  · no output                                        │  go/cmd/n-ein/ui_test.go +14
-20│  ▸ reads     go/cmd/n-ein/ui_test.go                                      │  …pa/notas-de-version.md+120−1040
-21│  ▸ reads     src/ñandú/índice.ts                                          │  imagen.png
+18│  × failed                                                                 │  not committed yet     +143 −1043
+19│  ✓ runs      bun test  · no output                                        │▸   go/cmd/n-ein/ui.go     +9   −3
+20│  ▸ reads     go/cmd/n-ein/ui_test.go                                      │    imagen.png
+21│  ▸ reads     src/ñandú/índice.ts                                          │    + 1 for tests · 1 for docs
 22│  ▸ lists     go/cmd/n-ein/ui_test.go                                      │
 23│  ▸ asks                                                                   │  // 003  SESSION
 24│  ▸ runs      bun test                                                     │
