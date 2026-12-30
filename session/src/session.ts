@@ -206,6 +206,8 @@ export class Session {
   toast: Toast = { level: "info", text: "", at: 0, lasts: 0 };
   /** Hasta cuándo hay alguna transición en marcha. */
   until = 0;
+  /** Cuándo se enseñó el último trozo del texto que llega. */
+  revealed = 0;
   meter = { from: 0, at: 0 };
   flipped = { task: "", at: 0 };
   /** Cuándo cambió el modo de permisos; cero si sigue el de apertura. */

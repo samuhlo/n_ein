@@ -64,8 +64,8 @@ export class Launcher {
     this.changed();
   }
 
-  /** Arranca el parpadeo la primera vez que el aviso puede verse: con la portada asentada. */
-  private showNotice(): void { if (this.update && !this.intro) this.noticedAt ||= this.world.now(); }
+  /** Arranca el parpadeo la primera vez que el aviso puede verse. */
+  private showNotice(): void { if (this.update) this.noticedAt ||= this.world.now(); }
 
   start(): void { this.ask(false, (found) => { if (found) this.found(found); }); }
 
@@ -128,7 +128,7 @@ export class Launcher {
   }
 
   private dispatch(name: string): void {
-    // Cualquier tecla asienta el Panel: la apertura nunca hace esperar.
+    // Cualquier tecla asienta el Panel.
     this.intro = false;
     this.showNotice();
     if (name === "ctrl+c") return this.world.leave("");

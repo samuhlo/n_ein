@@ -27,6 +27,10 @@ seen.set("novedades", notesText(painter(true), NOTES).split("\n").map(written).j
 const wrong = compareRecorded(join(import.meta.dir, "screens"), seen, update);
 for (const one of wrong) console.log(`× ${one}`);
 
+// [UI] La portada no hace esperar: con la marca aún girando, el menú ya está.
+const [opened = ""] = (seen.get("apertura") ?? "").split("\n── 2 ");
+for (const text of ["no hace falta tanto", "Claude", "salir"]) assert.ok(opened.includes(text), `primer fotograma sin «${text}»`);
+
 assert.deepEqual(wrapParts(["uno dos", "tres", "una parte que no cabe"], 14), ["uno dos · tres", "una parte que…"]);
 for (const [data, keys] of [
   ["j", ["j"]], ["\x1b[A\x1b[B", ["up", "down"]], ["\x1bOA", ["up"]], ["\x1b[Z", ["shift+tab"]], ["\x1b", ["esc"]], ["\r", ["enter"]], ["\x7f", ["backspace"]], ["\x03", ["ctrl+c"]],

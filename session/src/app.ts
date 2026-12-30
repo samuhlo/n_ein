@@ -9,7 +9,7 @@ import type { Terminal } from "@earendil-works/pi-tui";
 import { Display } from "./display.ts";
 import type { Engine } from "./engine.ts";
 import { kit } from "./kit.ts";
-import { animated, pace } from "./motion.ts";
+import { animated, frameDelay, pace } from "./motion.ts";
 import { colorEnabled, painter } from "./paint.ts";
 import { openEditor } from "./external.ts";
 import { diffOf, filesOf, survey } from "./project.ts";
@@ -30,15 +30,13 @@ export type AppOptions = {
   terminal?: Terminal;
 };
 
-// Los cambios que llegan juntos se pintan una vez.
-const FRAME_MS = 16;
-
 export class App {
   readonly closed: Promise<void>;
   readonly session: Session;
   private readonly display: Display;
   private frame: ReturnType<typeof setTimeout> | undefined;
   private clock: ReturnType<typeof setTimeout> | undefined;
+  private paintedAt = 0;
   private lent = false;
 
   constructor(engine: Engine, options: AppOptions) {
@@ -82,9 +80,10 @@ export class App {
   private later(): void {
     this.frame ??= setTimeout(() => {
       this.frame = undefined;
+      this.paintedAt = performance.now();
       if (!this.lent) this.display.paint(screen(this.session), this.session.title);
       this.wind();
-    }, FRAME_MS);
+    }, frameDelay(performance.now() - this.paintedAt));
   }
 
   // Un solo reloj, y solo mientras algo de la pantalla cambie con el tiempo.

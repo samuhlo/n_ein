@@ -6,7 +6,10 @@
 // final se mide el movimiento: lo que cambia sin que llegue nada nuevo.
 // uso: bun tests/session/screens.ts [--update]
 // =============================================================================
+import { strict as assert } from "node:assert";
 import { join } from "node:path";
+import { advance, frameDelay, pace } from "../../session/src/motion.ts";
+import type { Session } from "../../session/src/session.ts";
 import { cellsOf, compareRecorded, recorded } from "../screens.ts";
 import { play } from "./player.ts";
 import { scripts, STILL, SURVEY, type Script, type Step } from "./scripts.ts";
@@ -65,5 +68,16 @@ const budgets: [string, number, number][] = [
 ];
 for (const [what, budget, cells] of budgets) if (cells > budget || cells === 0) wrong.push(`movimiento, ${what}: ${cells} celdas en un fotograma (presupuesto ${budget})`);
 for (const one of wrong) console.log(`× ${one}`);
+// [UI] El texto que llega a ráfagas avanza seguido y tarda lo mismo en alcanzar al proveedor, lata como lata el reloj; una tecla suelta se pinta al momento.
+{
+  const reveal = (beat: number): number[] => {
+    const s = { motion: "full", working: true, turnAt: 0, message: 0, now: 1_000, revealed: 1_000, entries: [{ kind: "text", message: 0, text: "a".repeat(900), seen: 0, rev: 0 }] } as unknown as Session;
+    assert.equal(pace(s), 33);
+    return Array.from({ length: 240 / beat }, () => { (s as { now: number }).now += beat; advance(s); return s.entries[0]!.seen; });
+  };
+  assert.deepEqual(reveal(80), [300, 500, 633]);
+  assert.ok(Math.abs(reveal(30).at(-1)! - 633) < 12, `${reveal(30)}`);
+  assert.deepEqual([frameDelay(1_000), frameDelay(16), frameDelay(4)], [0, 0, 12]);
+}
 console.log(`sesión: ${seen.size} guiones y ${frames} pantallas ${update ? "guardadas" : "comparadas"}, movimiento medido, ${wrong.length} fallos`);
 process.exit(wrong.length > 0 ? 1 : 0);
