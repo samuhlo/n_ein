@@ -4,7 +4,7 @@
 // suya: arrastrar marca lo elegido y al soltar queda copiado tal como se ve. El
 // carril, que comparte las mismas filas, nunca entra en lo copiado.
 // =============================================================================
-import { openChanges } from "./changes.ts";
+import { openChanges, turnScope } from "./changes.ts";
 import { body, foldedAt, maxScroll, room, scrollBy, topOf, total } from "./conversation.ts";
 import { C } from "./paint.ts";
 import { overRail, railOf, railRoom, toggleTasks } from "./rail.ts";
@@ -105,7 +105,8 @@ function click(s: Session, x: number, y: number): void {
       const top = s.railTop;
       toggleTasks(s, false);
       s.railTop = Math.min(top, railOf(s, railRoom(s)).over);
-    } else if (line?.file !== undefined) openChanges(s, line.file);
+    } else if (line?.scope) turnScope(s);
+    else if (line?.file !== undefined) openChanges(s, line.file);
     return;
   }
   const rows = room(s);

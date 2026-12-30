@@ -223,9 +223,10 @@ cursor [4,41]
 28│  «concrete»ctrl+b                        «muted»hides or shows the rail                            «structure»│  «faint»context    «muted»38% ━━━━«structure»━━━━━━
 29│  «concrete»shift+tab · alt+p             «muted»next permission mode · choose it from a list       «structure»│
 30│  «concrete»alt+t · click on them         «muted»unfolds or folds the tasks in the rail             «structure»│
-31│  «concrete»/models · /motion             «muted»models · how much the interface moves              «structure»│
-32│  «concrete»/new · /compact · /sessions   «muted»another conversation · frees context · another …   «structure»│
-33│  «concrete»ctrl+c twice · /quit          «muted»quits                                              «structure»│
+31│  «concrete»alt+c · click on CHANGES      «muted»the whole branch or only the uncommitted           «structure»│
+32│  «concrete»/models · /motion             «muted»models · how much the interface moves              «structure»│
+33│  «concrete»/new · /compact · /sessions   «muted»another conversation · frees context · another …   «structure»│
+34│  «concrete»ctrl+c twice · /quit          «muted»quits                                              «structure»│
 41│    «faint»alt+k opens the list of actions, filtered as you type                          «structure»│
 43│  «faint»↑↓ scroll · esc close
 cursor null
@@ -257,10 +258,10 @@ cursor null
 28│  «concrete»ctrl+b                        «muted»hides or shows the rail                            «structure»│  ✓ T8 tarea número 8 con un
 29│  «concrete»shift+tab · alt+p             «muted»next permission mode · choose it from a list       «structure»│    título que pide más de una
 30│  «concrete»alt+t · click on them         «muted»unfolds or folds the tasks in the rail             «structure»│    línea en el carril
-31│  «concrete»/models · /motion             «muted»models · how much the interface moves              «structure»│  ✓ T9 tarea número 9 con un
-32│  «concrete»/new · /compact · /sessions   «muted»another conversation · frees context · another …   «structure»│    título que pide más de una
-33│  «concrete»ctrl+c twice · /quit          «muted»quits                                              «structure»│    línea en el carril
-34│                                                                                   «structure»│  «yellow»▸ «concrete»T10 tarea número 10 con un
+31│  «concrete»alt+c · click on CHANGES      «muted»the whole branch or only the uncommitted           «structure»│  ✓ T9 tarea número 9 con un
+32│  «concrete»/models · /motion             «muted»models · how much the interface moves              «structure»│    título que pide más de una
+33│  «concrete»/new · /compact · /sessions   «muted»another conversation · frees context · another …   «structure»│    línea en el carril
+34│  «concrete»ctrl+c twice · /quit          «muted»quits                                              «structure»│  «yellow»▸ «concrete»T10 tarea número 10 con un
 35│                                                                                   «structure»│    «concrete»título que pide más de una
 36│                                                                                   «structure»│    «concrete»línea en el carril
 37│                                                                                   «structure»│    «muted»T11 tarea número 11 con un
@@ -312,6 +313,7 @@ cursor null
 31│                                                                                   «structure»│  ✓ T9 tarea número 9 con un
 32│                                                                                   «structure»│    título que pide más de una
 33│                                                                                   «structure»│    línea en el carril
+34│                                                                                   «structure»│  «yellow»▸ «concrete»T10 tarea número 10 con un
 35│  «structure»──────────────────────────────────────────────────────────────────────────────   │    «concrete»título que pide más de una
 37│  «yellow»// «structure»001  «concrete»PERFIL                                                                   «structure»│    «muted»T11 tarea número 11 con un
 39│  «concrete»un mensaje                                                                       «structure»│    «muted»línea en el carril

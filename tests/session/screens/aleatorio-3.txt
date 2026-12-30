@@ -63,7 +63,7 @@ cursor [6,19]
  7│  ▸ edits     docs/guia.md  · edited
 ── 12 {"key":"alt+k"}
  0│  n_ein   actions                                           proyecto · preview
- 2│  // 001  ACTIONS  1 of 16
+ 2│  // 001  ACTIONS  1 of 17
  3│
  4│▸ /new           starts a new conversation
  5│  /clear         starts a new conversation

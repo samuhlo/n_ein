@@ -17,7 +17,7 @@ const cases: [string, string, string?][] = [
   ["\r", "enter"], ["\n", "ctrl+j"], ["\t", "tab"], ["\x1b", "esc"], ["\x7f", "backspace"], ["\x03", "ctrl+c"], ["\x0f", "ctrl+o"], ["\x15", "ctrl+u"],
   ["\x1b[A", "up"], ["\x1b[B", "down"], ["\x1b[C", "right"], ["\x1b[D", "left"], ["\x1b[5~", "pgup"], ["\x1b[6~", "pgdown"], ["\x1b[H", "home"], ["\x1b[F", "end"], ["\x1b[3~", "delete"],
   ["\x1b[1;2A", "shift+up"], ["\x1b[1;2B", "shift+down"], ["\x1b[1;3A", "alt+up"], ["\x1b[1;5A", "ctrl+up"], ["\x1b[1;5D", "ctrl+left"], ["\x1b[1;3C", "alt+right"],
-  ["\x1b\r", "alt+enter"], ["\x1bk", "alt+k"], ["\x1bt", "alt+t"], ["\x1bp", "alt+p"], ["\x1bb", "alt+b"], ["\x1b\x7f", "alt+backspace"], ["\x1bOP", "f1"], ["\x1b[13;2u", "shift+enter"],
+  ["\x1b\r", "alt+enter"], ["\x1bk", "alt+k"], ["\x1bt", "alt+t"], ["\x1bc", "alt+c"], ["\x1bp", "alt+p"], ["\x1bb", "alt+b"], ["\x1b\x7f", "alt+backspace"], ["\x1bOP", "f1"], ["\x1b[13;2u", "shift+enter"],
 ];
 for (const [data, name, text = ""] of cases) assert.deepEqual(keyOf(data), { name, text }, JSON.stringify(data));
 

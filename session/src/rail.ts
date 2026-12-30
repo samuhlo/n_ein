@@ -1,8 +1,8 @@
 // =============================================================================
 // [UI] CARRIL
 // A la derecha de la conversación en una terminal ancha: el encargo y por dónde
-// van sus tareas, lo que ha cambiado en el árbol y la sesión (modelo, rama,
-// contexto y cuotas). En una estrecha se pliega en un resumen de dos líneas.
+// van sus tareas, lo que ha cambiado en la rama o lo que está sin commit y la
+// sesión (modelo, rama, contexto y cuotas). En una estrecha se pliega en un resumen de dos líneas.
 // =============================================================================
 import { focusOf, taskParts, type WorkTask } from "../../pi-package/claude-plugin/hooks/work-core.ts";
 import { total, WHEEL_LINES } from "./conversation.ts";
@@ -13,13 +13,17 @@ import { tooSmall, viewport } from "./screen.ts";
 import type { Session } from "./session.ts";
 import { space, truncate, truncateLeft, width as cells, wrap } from "./text.ts";
 
-export type Change = { path: string; added: number; removed: number };
+/** `from`: el nombre que tenía, si se movió. */
+export type Change = { path: string; from?: string; added: number; removed: number };
 /** Lo que el carril enseña y no llega por eventos. `worktree` solo se nombra si no es el principal. */
 export type Survey = {
   doc: boolean;
   objective: string;
   tasks: WorkTask[];
+  /** Lo que el árbol lleva sin commit. */
   changes: Change[];
+  /** Todo lo que cambia en la rama desde su base, con commit o sin él; no está si no tiene commits propios. */
+  own?: { base: string; changes: Change[] };
   branch: string;
   root: string;
   worktree: string;
@@ -38,6 +42,11 @@ const LABEL = 10;
 
 export const railWidth = (s: Session): number => Math.max(NARROWEST, Math.min(Math.floor(s.width / 4), WIDEST));
 export const railShown = (s: Session): boolean => !s.railHidden && s.width >= RAIL_FROM;
+
+/** Los cambios que se enseñan y desde qué commit: los de la rama, salvo que se haya pedido solo lo que está sin commit. */
+export function changesShown({ rail, looseOnly }: Session): { list: Change[]; since: string } {
+  return rail.own && !looseOnly ? { list: rail.own.changes, since: rail.own.base } : { list: rail.changes, since: "HEAD" };
+}
 
 /** El modelo que responde, sin su proveedor, y su esfuerzo: el del enrutador o, si no hay, el de la sesión. */
 function answering(s: Session): { model: string; thinking: string } {
@@ -126,7 +135,8 @@ function statusLine(s: Session, width: number): string {
     }
     segments.push(segment);
   }
-  if (rail.changes.length > 0) add(w.changed(rail.changes.length), C.faint);
+  const { length: changed } = changesShown(s).list;
+  if (changed > 0) add(rail.own && s.looseOnly ? w.loose(changed) : w.changed(changed), C.faint);
   const { model, thinking } = answering(s);
   if (model) add(`${model} ${thinking}`.trim(), C.faint);
   if (rail.stats.contextPercent >= 0) add(`ctx ${Math.floor(rail.stats.contextPercent + 0.5)}%`, C.faint);
@@ -158,7 +168,7 @@ export function statusLines(s: Session, width: number): string[] {
 // EL CARRIL
 // -----------------------------------------------------------------------------
 
-type RailLine = { text: string; /** Qué cambio hay en la línea, para abrirlo con un clic. */ file?: number; /** Es de las tareas. */ task?: boolean };
+type RailLine = { text: string; /** Qué cambio hay en la línea, para abrirlo con un clic. */ file?: number; /** Es de las tareas. */ task?: boolean; /** La cabecera que alterna entre la rama y lo que está sin commit. */ scope?: boolean };
 export type Rail = { lines: RailLine[]; /** La del fichero elegido, o -1. */ marked: number; /** Líneas que no caben. */ over: number; /** La de la tarea en curso, o -1. */ current: number };
 
 function sessionLines(s: Session, width: number): string[] {
@@ -236,8 +246,9 @@ export function railOf(s: Session, rows: number): Rail {
     : [p.fg(C.faint, truncate(w.railNoJob, width))];
   const job = [heading(p, 1, w.railJob), "", ...objective];
   let { lines: tasks, current } = rail.doc ? taskLines(s, width) : { lines: [], current: -1 };
-  let files: RailLine[] = rail.changes.map((change, file) => ({ text: changeLine(s, change, width), file }));
-  if (files.length === 0) files = [{ text: p.fg(C.faint, w.railNoChanges) }];
+  const { list } = changesShown(s);
+  let files: RailLine[] = list.map((change, file) => ({ text: changeLine(s, change, width), file }));
+  if (files.length === 0) files = [{ text: p.fg(C.faint, rail.own && s.looseOnly ? w.allCommitted : w.railNoChanges) }];
 
   // Reparto del alto: la sesión entera, las cabeceras, y lo que quede entre tareas y cambios.
   const fixed = job.length + 2 + session.length + 2 + (tasks.length > 0 ? 1 : 0);
@@ -255,7 +266,7 @@ export function railOf(s: Session, rows: number): Rail {
     tasks = [...tasks.slice(start, start + size), p.fg(C.faint, `${w.others(tasks.length - size)} · ${w.tasksKey}`)];
     current = -1;
   }
-  const chosen = s.changes && s.picked < rail.changes.length ? s.picked : -1;
+  const chosen = s.changes && s.picked < list.length ? s.picked : -1;
   if (files.length > fileRoom) {
     // La ventana de ficheros sigue al elegido.
     const size = fileRoom - 1;
@@ -264,13 +275,14 @@ export function railOf(s: Session, rows: number): Rail {
   }
 
   const plain = (text: string): RailLine => ({ text });
+  const scope = rail.own ? p.fg(C.faint, `  ${s.looseOnly ? w.scopeLoose : w.scopeBranch}`) : "";
   let lines: RailLine[] = job.map(plain);
   if (tasks.length > 0) {
     lines.push(plain(""));
     if (current >= 0) current += lines.length;
     lines.push(...tasks.map((text) => ({ text, task: true })));
   }
-  lines.push(plain(""), plain(heading(p, 2, w.railChanges)), plain(""), ...files, plain(""), ...session.map(plain));
+  lines.push(plain(""), { text: heading(p, 2, w.railChanges) + scope, scope: !!rail.own }, plain(""), ...files, plain(""), ...session.map(plain));
   let marked = chosen < 0 ? -1 : lines.findIndex((line) => line.file === chosen);
   const shown = Math.max(0, rows);
   const over = Math.max(0, lines.length - shown);

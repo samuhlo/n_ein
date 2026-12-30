@@ -295,10 +295,10 @@ cursor null
 28│  «concrete»ctrl+b                        «muted»oculta o muestra el carril                                                                                       «structure»│
 29│  «concrete»mayús+tab · alt+p             «muted»siguiente modo de permisos · elegirlo en una lista                                                               «structure»│
 30│  «concrete»alt+t · clic en ellas         «muted»despliega o pliega las tareas del carril                                                                         «structure»│
-31│  «concrete»/modelos · /movimiento        «muted»modelos · cuánto se mueve la interfaz                                                                            «structure»│
-32│  «concrete»/nuevo · /compactar · /sesi…  «muted»otra conversación · libera contexto · otra sesión guardada                                                       «structure»│
-33│  «concrete»ctrl+c dos veces · /salir     «muted»sale                                                                                                             «structure»│
-34│                                                                                                                                                 «structure»│
+31│  «concrete»alt+c · clic en CAMBIOS       «muted»toda la rama o solo lo que está sin commit                                                                       «structure»│
+32│  «concrete»/modelos · /movimiento        «muted»modelos · cuánto se mueve la interfaz                                                                            «structure»│
+33│  «concrete»/nuevo · /compactar · /sesi…  «muted»otra conversación · libera contexto · otra sesión guardada                                                       «structure»│
+34│  «concrete»ctrl+c dos veces · /salir     «muted»sale                                                                                                             «structure»│
 35│                                                                                                                                                 «structure»│
 36│                                                                                                                                                 «structure»│
 37│                                                                                                                                                 «structure»│
@@ -517,6 +517,32 @@ cursor null
 25│  «faint»sesión                                                                           «structure»│  «faint»contexto   «muted»38% ━━━━«structure»━━━━━━
 26│  «concrete»alt+k                         «muted»lista de acciones                                  «structure»│
 ── 23 {"key":"pgdown"}
+ 2│  «concrete»esc                           «muted»interrumpe el turno                                «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 3│                                                                                   «structure»│
+ 4│  «faint»conversación                                                                     «structure»│  «muted»el aviso de versión nueva cabe
+ 5│  «concrete»rueda · mayús+↑ ↓             «muted»desplaza tres líneas                               «structure»│  «muted»en 80 columnas sin mover el menú
+ 6│  «concrete»arrastrar con el ratón        «muted»copia lo elegido al soltar                         «structure»│
+ 7│  «concrete»re pág · av pág · inicio · …  «muted»media pantalla, principio y final                  «structure»│  ✓ T1 reproducir en 80 columnas
+ 8│  «concrete»ctrl+↑ · ctrl+↓               «muted»encargo anterior y siguiente                       «structure»│  ✓ T2 test del recorte
+ 9│  «concrete»ctrl+f                        «muted»busca en la conversación                           «structure»│  «yellow»▸ «concrete»T3 partir el aviso por sus se…
+10│  «concrete»ctrl+t · ctrl+o               «muted»oculta el razonamiento · despliega la salida de…   «structure»│    «faint»T4 notas de versión
+11│                                                                                   «structure»│    «muted»T6 revisar en Herdr y por ssh
+12│  «faint»bloques                                                                          «structure»│
+13│  «concrete»tab                           «muted»lleva el foco a los bloques, a los cambios y de…   «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
+14│  «concrete»j k · [ ]                     «muted»bloque siguiente y anterior · encargo anterior …   «structure»│
+15│  «concrete»y · c                         «muted»copia el bloque · solo su código                   «structure»│  «muted»go/cmd/n-ein/ui.go       «added»+9   «removed»−3
+16│  «concrete»enter · ←                     «muted»despliega un recibo o abre una racha · la pliega   «structure»│  «muted»go/cmd/n-ein/ui_test.go «added»+14
+17│                                                                                   «structure»│  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
+18│  «faint»sesión                                                                           «structure»│  «muted»imagen.png
+19│  «concrete»alt+k                         «muted»lista de acciones                                  «structure»│
+20│  «concrete»ctrl+b                        «muted»oculta o muestra el carril                         «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
+21│  «concrete»mayús+tab · alt+p             «muted»siguiente modo de permisos · elegirlo en una li…   «structure»│
+22│  «concrete»alt+t · clic en ellas         «muted»despliega o pliega las tareas del carril           «structure»│  «faint»modelo    «muted»auto · medium
+23│  «concrete»alt+c · clic en CAMBIOS       «muted»toda la rama o solo lo que está sin commit         «structure»│  «faint»rama      «muted»feat/aviso-80col
+24│  «concrete»/modelos · /movimiento        «muted»modelos · cuánto se mueve la interfaz              «structure»│
+25│  «concrete»/nuevo · /compactar · /sesi…  «muted»otra conversación · libera contexto · otra sesi…   «structure»│  «faint»contexto   «muted»38% ━━━━«structure»━━━━━━
+26│  «concrete»ctrl+c dos veces · /salir     «muted»sale                                               «structure»│
+── 24 {"key":"k"}
  2│  «concrete»/ · @                         «muted»comandos, skills y plantillas · un fichero del …   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
  3│  «concrete»esc                           «muted»interrumpe el turno                                «structure»│
  4│                                                                                   «structure»│  «muted»el aviso de versión nueva cabe
@@ -533,38 +559,13 @@ cursor null
 15│  «concrete»j k · [ ]                     «muted»bloque siguiente y anterior · encargo anterior …   «structure»│  «muted»go/cmd/n-ein/ui.go       «added»+9   «removed»−3
 16│  «concrete»y · c                         «muted»copia el bloque · solo su código                   «structure»│  «muted»go/cmd/n-ein/ui_test.go «added»+14
 17│  «concrete»enter · ←                     «muted»despliega un recibo o abre una racha · la pliega   «structure»│  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
+18│                                                                                   «structure»│  «muted»imagen.png
 19│  «faint»sesión                                                                           «structure»│
 20│  «concrete»alt+k                         «muted»lista de acciones                                  «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
 21│  «concrete»ctrl+b                        «muted»oculta o muestra el carril                         «structure»│
 22│  «concrete»mayús+tab · alt+p             «muted»siguiente modo de permisos · elegirlo en una li…   «structure»│  «faint»modelo    «muted»auto · medium
 23│  «concrete»alt+t · clic en ellas         «muted»despliega o pliega las tareas del carril           «structure»│  «faint»rama      «muted»feat/aviso-80col
-24│  «concrete»/modelos · /movimiento        «muted»modelos · cuánto se mueve la interfaz              «structure»│
-25│  «concrete»/nuevo · /compactar · /sesi…  «muted»otra conversación · libera contexto · otra sesi…   «structure»│  «faint»contexto   «muted»38% ━━━━«structure»━━━━━━
-26│  «concrete»ctrl+c dos veces · /salir     «muted»sale                                               «structure»│
-── 24 {"key":"k"}
- 2│  «concrete»↑ ↓                           «muted»mueven el cursor; en el borde, la conversación     «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
- 3│  «concrete»/ · @                         «muted»comandos, skills y plantillas · un fichero del …   «structure»│
- 4│  «concrete»esc                           «muted»interrumpe el turno                                «structure»│  «muted»el aviso de versión nueva cabe
- 5│                                                                                   «structure»│  «muted»en 80 columnas sin mover el menú
- 6│  «faint»conversación                                                                     «structure»│
- 7│  «concrete»rueda · mayús+↑ ↓             «muted»desplaza tres líneas                               «structure»│  ✓ T1 reproducir en 80 columnas
- 8│  «concrete»arrastrar con el ratón        «muted»copia lo elegido al soltar                         «structure»│  ✓ T2 test del recorte
- 9│  «concrete»re pág · av pág · inicio · …  «muted»media pantalla, principio y final                  «structure»│  «yellow»▸ «concrete»T3 partir el aviso por sus se…
-10│  «concrete»ctrl+↑ · ctrl+↓               «muted»encargo anterior y siguiente                       «structure»│    «faint»T4 notas de versión
-11│  «concrete»ctrl+f                        «muted»busca en la conversación                           «structure»│    «muted»T6 revisar en Herdr y por ssh
-12│  «concrete»ctrl+t · ctrl+o               «muted»oculta el razonamiento · despliega la salida de…   «structure»│
-13│                                                                                   «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
-14│  «faint»bloques                                                                          «structure»│
-15│  «concrete»tab                           «muted»lleva el foco a los bloques, a los cambios y de…   «structure»│  «muted»go/cmd/n-ein/ui.go       «added»+9   «removed»−3
-16│  «concrete»j k · [ ]                     «muted»bloque siguiente y anterior · encargo anterior …   «structure»│  «muted»go/cmd/n-ein/ui_test.go «added»+14
-17│  «concrete»y · c                         «muted»copia el bloque · solo su código                   «structure»│  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
-18│  «concrete»enter · ←                     «muted»despliega un recibo o abre una racha · la pliega   «structure»│  «muted»imagen.png
-19│                                                                                   «structure»│
-20│  «faint»sesión                                                                           «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
-21│  «concrete»alt+k                         «muted»lista de acciones                                  «structure»│
-22│  «concrete»ctrl+b                        «muted»oculta o muestra el carril                         «structure»│  «faint»modelo    «muted»auto · medium
-23│  «concrete»mayús+tab · alt+p             «muted»siguiente modo de permisos · elegirlo en una li…   «structure»│  «faint»rama      «muted»feat/aviso-80col
-24│  «concrete»alt+t · clic en ellas         «muted»despliega o pliega las tareas del carril           «structure»│
+24│  «concrete»alt+c · clic en CAMBIOS       «muted»toda la rama o solo lo que está sin commit         «structure»│
 25│  «concrete»/modelos · /movimiento        «muted»modelos · cuánto se mueve la interfaz              «structure»│  «faint»contexto   «muted»38% ━━━━«structure»━━━━━━
 26│  «concrete»/nuevo · /compactar · /sesi…  «muted»otra conversación · libera contexto · otra sesi…   «structure»│
 ── 25 {"key":"esc"}
@@ -580,11 +581,12 @@ cursor null
 10│  «muted»@        «faint»un fichero del proyecto                                                 «structure»│    «faint»T4 notas de versión
 11│  «muted»ctrl+t   «faint»ver u ocultar el razonamiento                                           «structure»│    «muted»T6 revisar en Herdr y por ssh
 12│  «muted»ctrl+o   «faint»desplegar la salida de las herramientas                                 «structure»│
+13│                                                                                   «structure»│  «yellow»// «structure»002  «concrete»CAMBIOS
 14│                                                                                   «structure»│
 15│                                                                                   «structure»│  «muted»go/cmd/n-ein/ui.go       «added»+9   «removed»−3
 16│                                                                                   «structure»│  «muted»go/cmd/n-ein/ui_test.go «added»+14
 17│                                                                                   «structure»│  «muted»…pa/notas-de-version.md«added»+120«removed»−1040
-18│                                                                                   «structure»│  «muted»imagen.png
+19│                                                                                   «structure»│
 20│                                                                                   «structure»│  «yellow»// «structure»003  «concrete»SESIÓN
 21│                                                                                   «structure»│
 22│                                                                                   «structure»│  «faint»modelo    «muted»auto · medium

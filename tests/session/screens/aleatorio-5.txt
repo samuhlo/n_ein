@@ -96,7 +96,7 @@ título ▸ n_ein · proyecto · exploring
 ── 13 {"key":"pgup"}
 ── 14 {"key":"alt+k"}
  0│  n_ein   acciones                                          proyecto · preview
- 2│  // 001  ACCIONES  1 de 16
+ 2│  // 001  ACCIONES  1 de 17
  4│▸ /nuevo         empieza una conversación nueva
  5│  /clear         empieza una conversación nueva
  6│  /modelos       modelos de la sesión y de cada clase
@@ -109,10 +109,11 @@ título ▸ n_ein · proyecto · exploring
 13│  ctrl+t         ocultar o mostrar el razonamiento
 14│  ctrl+o         desplegar o plegar la salida de las herramientas
 15│  alt+t          desplegar o plegar las tareas del carril
-16│  ?              todas las teclas
-17│  /permisos      Cambiar el modo de permisos
-18│  /nein:estado   Estado del encargo
-19│  /skill:review  Review the changes since a fixed point against what was aske…
+16│  alt+c          ver toda la rama o solo lo que está sin commit
+17│  ?              todas las teclas
+18│  /permisos      Cambiar el modo de permisos
+19│  /nein:estado   Estado del encargo
+20│  /skill:review  Review the changes since a fixed point against what was aske…
 40│  ▸ escribe para filtrar
 42│  ↑↓ mover · enter elige · esc vuelve
 cursor null
@@ -122,7 +123,7 @@ cursor null
 ── 18 {"resize":[120,24]}
 24 filas
  0│  n_ein   acciones                                                                                  proyecto · preview
- 2│  // 001  ACCIONES  1 de 16                                                        │  // 001  ENCARGO
+ 2│  // 001  ACCIONES  1 de 17                                                        │  // 001  ENCARGO
  3│                                                                                   │
  4│▸ /nuevo         empieza una conversación nueva                                    │  sin documento de trabajo
  5│  /clear         empieza una conversación nueva                                    │
@@ -136,7 +137,7 @@ cursor null
 13│  ctrl+t         ocultar o mostrar el razonamiento                                 │  rama
 14│  ctrl+o         desplegar o plegar la salida de las herramientas                  │
 15│  alt+t          desplegar o plegar las tareas del carril                          │  contexto     –
-16│  ?              todas las teclas                                                  │
+16│  alt+c          ver toda la rama o solo lo que está sin commit                    │
 17│   _   exploring…  2 s · esc interrumpe                                            │
 18│                                                                                   │
 19│  ──────────────────────────────────────────────────────────────────────────────   │
@@ -144,13 +145,13 @@ cursor null
 21│                                                                                   │
 22│  ↑↓ mover · enter elige · esc vuelve
 ── 19 {"key":"c"}
- 2│  // 001  ACCIONES  1 de 15                                                        │  // 001  ENCARGO
+ 2│  // 001  ACCIONES  1 de 16                                                        │  // 001  ENCARGO
 11│  ctrl+b         ocultar o mostrar el carril                                       │
 12│  ctrl+t         ocultar o mostrar el razonamiento                                 │  modelo    auto · medium
 13│  ctrl+o         desplegar o plegar la salida de las herramientas                  │  rama
 14│  alt+t          desplegar o plegar las tareas del carril                          │
-15│  ?              todas las teclas                                                  │  contexto     –
-16│  /permisos      Cambiar el modo de permisos                                       │
+15│  alt+c          ver toda la rama o solo lo que está sin commit                    │  contexto     –
+16│  ?              todas las teclas                                                  │
 20│  ▸ c█                                                                             │
 ── 20 {"key":"ctrl+o"}
 ── 21 {"wait":2500}
