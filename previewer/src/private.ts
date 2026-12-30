@@ -30,7 +30,7 @@ const PRIVATE_INSIDE = [
 ];
 /** Pi y Claude pueden guardar sesiones y credenciales donde digan estas variables. */
 const AGENT_HOMES = ["N_EIN_AGENT_DIR", "N_EIN_CLAUDE_DIR", "PI_CODING_AGENT_DIR", "PI_CODING_AGENT_SESSION_DIR", "CLAUDE_CONFIG_DIR"];
-/** Dentro de lo cerrado, lo que las herramientas necesitan: la configuración de Git y lo que n_ein instala. */
+/** Dentro de lo cerrado, lo que las herramientas necesitan: lo que n_ein instala. */
 const OPEN_NEIN = ["runtimes", "installations", "cache", "dev/go-cache", "dev/toolchain"];
 /** Las claves en la raíz del propio proyecto: la copia no las lleva, el original sí. */
 const PROJECT_ENV = /^\.(env|dev\.vars)($|\.)/;
@@ -43,6 +43,8 @@ const names = (dir: string): string[] => { try { return readdirSync(dir); } catc
 export function privatePaths(copy: string, origin: string, home = homedir()): Private {
   const nein = process.env.N_EIN_HOME || join(home, ".n_ein");
   const real = (paths: string[]): string[] => [...new Set(paths.filter((path) => existsSync(path)).flatMap((path) => [path, realpathSync(path)]))];
+  // Git necesita su configuración, con lo que incluya; al lado, `git-credential-store` guarda contraseñas sin cifrar.
+  const git = join(home, ".config/git"), settings = names(git).filter((name) => !/credential/i.test(name)).map((name) => join(git, name));
   return {
     closed: real([
       ...names(home).filter((name) => PRIVATE_HOME.test(name)).map((name) => join(home, name)),
@@ -51,6 +53,6 @@ export function privatePaths(copy: string, origin: string, home = homedir()): Pr
       ...AGENT_HOMES.flatMap((name) => process.env[name] || []),
       ...names(origin).filter((name) => PROJECT_ENV.test(name)).map((name) => join(origin, name)),
     ]),
-    open: real([copy, join(home, ".config/git"), ...OPEN_NEIN.map((path) => join(nein, path))]),
+    open: real([copy, ...settings, ...OPEN_NEIN.map((path) => join(nein, path))]),
   };
 }

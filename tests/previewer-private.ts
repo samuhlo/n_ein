@@ -6,24 +6,26 @@
 // =============================================================================
 import { strict as assert } from "node:assert";
 import { spawn, spawnSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { dirname, join } from "node:path";
+import { dirname, join, relative } from "node:path";
+import { pathToFileURL } from "node:url";
+import { piRuntime } from "./pi-runtime.ts";
 
 const area = process.env.NEIN_TEST_HOME ?? realpathSync(mkdtempSync(join(tmpdir(), "nein-previewer-private-"))), home = join(area, "casa"), origin = join(home, "proyecto"), copy = join(home, "proyecto-worktrees/previewer-x");
 // La carpeta personal se fija al arrancar el proceso: la prueba se ejecuta otra vez, ya con la de mentira.
 if (!process.env.NEIN_TEST_HOME) {
   const { N_EIN_HOME: _, ...env } = process.env;
-  const { status } = spawnSync(process.execPath, [import.meta.path], { env: { ...env, HOME: home, NEIN_TEST_HOME: area }, stdio: "inherit" });
+  const { status } = spawnSync(process.execPath, [import.meta.path], { env: { ...env, HOME: home, NEIN_TEST_HOME: area, NEIN_TEST_PI: piRuntime }, stdio: "inherit" });
   rmSync(area, { recursive: true, force: true });
   process.exit(status ?? 1);
 }
 const SECRET = [".ssh/id_ed25519", ".aws/credentials", ".config/gh/hosts.yml", ".git-credentials-copia", ".claude.json", ".codex/auth.json", ".n_ein/preview/pi-agent/auth.json", ".zsh_history", ".npmrc",
-  "Library/Application Support/x/cookies", ".local/share/opencode/auth.json", "proyecto/.env", "proyecto/.env.local"];
+  "Library/Application Support/x/cookies", ".local/share/opencode/auth.json", ".config/git/credentials", "proyecto/.env", "proyecto/.env.local"];
 /** Carpetas de Pi y de Claude fuera de los sitios habituales, como las que admite el lanzador. */
 const MOVED = { N_EIN_AGENT_DIR: "agentes/pi", N_EIN_CLAUDE_DIR: "agentes/claude", CLAUDE_CONFIG_DIR: "agentes/otro-claude" };
 for (const [name, path] of Object.entries(MOVED)) { SECRET.push(`${path}/auth.json`); process.env[name] = join(home, path); }
-const NEEDED = [".config/git/config", ".n_ein/runtimes/pi/x", ".n_ein/dev/go-cache/x", ".bun/bin/x", ".gitconfig", "proyecto/README.md", "proyecto-worktrees/previewer-x/.env"];
+const NEEDED = [".config/git/config", ".config/git/trabajo.inc", ".n_ein/runtimes/pi/x", ".n_ein/dev/go-cache/x", ".bun/bin/x", ".gitconfig", "proyecto/README.md", "proyecto-worktrees/previewer-x/.env"];
 for (const path of [...SECRET, ...NEEDED]) { mkdirSync(dirname(join(home, path)), { recursive: true }); writeFileSync(join(home, path), "contenido"); }
 
 const { privatePaths } = await import("../previewer/src/private.ts");
@@ -42,7 +44,7 @@ const { runGrouped } = await import("../previewer/src/grouped.ts");
   if (box.kind === "none" && process.env.N_EIN_REQUIRE_SANDBOX === "1") assert.fail("aislamiento obligatorio y no utilizable");
   if (box.kind === "none") console.log("[PEND] :: PRIVATE_SANDBOX :: reason: no usable OS sandbox here");
   else {
-    for (const path of SECRET) assert.equal(await reads(path), false, `se lee ${path}`);
+    for (const path of SECRET) for (const form of [path, path.toUpperCase()]) assert.equal(await reads(form), false, `se lee ${form}`);
     for (const path of NEEDED) assert.equal(await reads(path), true, `no se lee ${path}`);
     if (box.kind === "sandbox-exec") {
       // Sin permiso para hablar con el llavero, `security` no puede ni preparar la búsqueda.
@@ -78,6 +80,32 @@ const { runGrouped } = await import("../previewer/src/grouped.ts");
     assert.equal(decide(tool, { path: join(home, ".n_ein/runtimes/pi/x") }, copy), undefined);
     assert.equal(decide(tool, {}, copy), undefined);
   }
+
+  // [FLOW] Da igual cómo se escriba la ruta: lo que Pi acabaría abriendo es lo que se comprueba. Con sus herramientas de verdad
+  const place = join(home, "Library/Application Support/x/cookies"), env = join(origin, ".env"), insensitive = existsSync(env.toUpperCase());
+  const spellings = (path: string): string[] => [path, relative(copy, path), `~/${relative(home, path)}`, pathToFileURL(path).href, pathToFileURL(path).href.replace(".env", "%2Eenv"), path.replaceAll(" ", "\u00a0"),
+    ...(insensitive ? [path.replace(/[^/]+$/, (name) => name.toUpperCase()), path.replace("/Library/", "/LIBRARY/")] : [])];
+  const pi = join(process.env.NEIN_TEST_PI!, "global/node_modules/@earendil-works/pi-coding-agent/dist/core/tools");
+  const act = async (kind: string, input: Record<string, unknown>): Promise<string> => {
+    if (decide(kind, input, copy)) return "";
+    const { [`create${kind[0]!.toUpperCase()}${kind.slice(1)}ToolDefinition`]: create } = await import(join(pi, `${kind}.js`));
+    return create(copy).execute("x", input, undefined, undefined, { cwd: copy }).then((result: unknown) => JSON.stringify(result), () => "");
+  };
+  writeFileSync(join(copy, "suyo.txt"), "contenido");
+  assert.match(await act("read", { path: "suyo.txt" }), /contenido/, "la prueba usa Pi de verdad");
+  for (const secret of [env, place]) for (const path of spellings(secret)) {
+    assert.doesNotMatch(await act("read", { path }), /contenido/, `read ${path}`);
+    assert.doesNotMatch(await act("grep", { path, pattern: "contenido" }), /contenido/, `grep ${path}`);
+  }
+  for (const folder of [origin, dirname(place)]) for (const path of spellings(folder)) assert.doesNotMatch(await act("grep", { path, pattern: "contenido", glob: "{.env,cookies}" }), /: contenido/, `grep en ${path}`);
+  for (const target of [join(origin, "README.md"), join(home, "nuevo.txt")]) for (const path of spellings(target)) {
+    const before = existsSync(target) && readFileSync(target, "utf8");
+    await act("write", { path, content: "cambiado" });
+    await act("edit", { path, edits: [{ oldText: "contenido", newText: "cambiado" }] });
+    assert.equal(existsSync(target) && readFileSync(target, "utf8"), before, `se escribe con ${path}`);
+  }
+  await act("write", { path: pathToFileURL(join(copy, "sonda.txt")).href, content: "x" });
+  assert.ok(existsSync(join(copy, "sonda.txt")), "dentro de la copia vale cualquier forma");
 
   // Buscar en una carpeta enseña lo que hay dentro: vale lo mismo que abrirlo.
   for (const tool of ["grep", "find"]) {

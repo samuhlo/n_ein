@@ -7,7 +7,8 @@
 import { privatePaths } from "./private.ts";
 import { existsSync, lstatSync, readlinkSync, realpathSync } from "node:fs";
 import { homedir } from "node:os";
-import { basename, dirname, isAbsolute, relative, resolve } from "node:path";
+import { basename, dirname, isAbsolute, join, relative, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 
 /** Git que publica, trae o cambia la configuración o el árbol de worktrees. */
 const OUTWARD_GIT = /\bgit\b[^|;&\n]*\b(push|pull|fetch|remote|clone|worktree|config|submodule)\b/;
@@ -40,7 +41,19 @@ function canonical(path: string, depth = 0): string {
   }
   if (lstatSync(ancestor).isSymbolicLink() && !existsSync(ancestor))
     return canonical(resolve(dirname(ancestor), readlinkSync(ancestor), ...rest), depth + 1);
-  return resolve(realpathSync(ancestor), ...rest);
+  // La nativa devuelve el nombre guardado: en macOS `.ENV` abre `.env`.
+  return resolve(realpathSync.native(ancestor), ...rest);
+}
+
+/**
+ * Los sitios que Pi puede acabar abriendo con esa ruta: entiende `~` y `file://` y, si no existe tal cual, prueba
+ * otras grafías del mismo nombre. Falla si la ruta no se puede interpretar.
+ */
+function places(given: string, cwd: string): string[] {
+  const path = /^file:\/\//.test(given) ? fileURLToPath(given) : given.replace(/^~(?=\/|$)/, homedir());
+  const forms = [path, path.replace(/[\u00A0\u2000-\u200A\u202F\u205F\u3000]/g, " ")].flatMap((text) => [text, text.replace(/ (AM|PM)\./gi, "\u202F$1.")])
+    .flatMap((text) => [text, text.replace(/'/g, "\u2019")]).flatMap((text) => [text, text.normalize("NFD")]);
+  return [...new Set(forms.map((form) => canonical(resolve(cwd, form))))];
 }
 
 function inside(root: string, path: string): boolean {
@@ -52,24 +65,26 @@ export type Verdict = { block: true; reason: string } | undefined;
 
 /** Decide si una llamada a herramienta sale de la copia. Separada de Pi para poder probarla. */
 export function reviewGuard(copy: string, origin: string): (tool: string, input: unknown, cwd: string) => Verdict {
-  const root = realpathSync(copy);
+  const root = realpathSync.native(copy);
   // La copia vive en `<repo>-worktrees/`: nombrar la copia no es nombrar el original.
   const escape = (text: string): string => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const originPath = new RegExp(`(${[...new Set([origin, realpathSync(origin)])].map(escape).join("|")})(?![\\w.-])`);
   const hidden = privatePaths(copy, origin);
   return (tool, input, cwd) => {
     const fields: Record<string, unknown> = typeof input === "object" && input !== null ? { ...input } : {};
-    if (tool === "write" || tool === "edit") {
-      const target = canonical(resolve(cwd, String(fields.path ?? "")));
-      if (!inside(root, target)) return { block: true, reason: "Review probes are written only inside the review copy." };
+    const files = ["read", "grep", "find", "ls"].includes(tool), writes = tool === "write" || tool === "edit";
+    let targets: string[] = [];
+    // FAIL CLOSED -> Lo que aquí no se entiende, Pi podría entenderlo.
+    if (files || writes) try { targets = places(String(fields.path ?? ""), cwd); } catch { return { block: true, reason: "That path cannot be resolved; use a plain path inside the review copy." }; }
+    if (writes) {
+      if (targets.some((target) => !inside(root, target))) return { block: true, reason: "Review probes are written only inside the review copy." };
       return undefined;
     }
-    if (["read", "grep", "find", "ls"].includes(tool)) {
-      const target = canonical(resolve(cwd, String(fields.path ?? "").replace(/^~(?=\/|$)/, homedir())));
-      if (hidden.closed.some((path) => inside(path, target)) && !hidden.open.some((path) => inside(path, target)))
+    if (files) {
+      if (targets.some((target) => hidden.closed.some((path) => inside(path, target)) && !hidden.open.some((path) => inside(path, target))))
         return { block: true, reason: "That path holds the author's credentials; a review never needs it." };
       // GUARD -> Buscar en una carpeta lee lo que hay dentro: Pi lo hace fuera del aislamiento, archivos ocultos incluidos.
-      if ((tool === "grep" || tool === "find") && hidden.closed.some((path) => inside(target, path)))
+      if ((tool === "grep" || tool === "find") && targets.some((target) => hidden.closed.some((path) => inside(target, path))))
         return { block: true, reason: "That folder holds the author's credentials; search inside the review copy." };
       return undefined;
     }
