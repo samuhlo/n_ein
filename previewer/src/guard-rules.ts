@@ -4,10 +4,10 @@
 // la extensión del agente y el motor al repetir sondas.
 // =============================================================================
 
-import { privatePaths } from "./private.ts";
+import { inside, privatePaths } from "./private.ts";
 import { existsSync, lstatSync, readlinkSync, realpathSync } from "node:fs";
 import { homedir } from "node:os";
-import { basename, dirname, isAbsolute, join, relative, resolve } from "node:path";
+import { dirname, isAbsolute, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 /** Git que publica, trae o cambia la configuración o el árbol de worktrees. */
@@ -27,22 +27,26 @@ function present(path: string): boolean {
 }
 
 /**
- * Ruta real de un destino que quizá no existe todavía. Sigue también enlaces
- * rotos: `write` sobre un enlace a un archivo inexistente crearía ese archivo
- * donde apunta el enlace, no dentro de la copia.
+ * Ruta real de un destino que quizá no existe todavía. Sigue los enlaces como el sistema, uno a uno y también los
+ * rotos: `write` sobre uno crea el archivo donde apunta, y un `..` tras otro enlace sale del sitio al que este llevó.
  */
-function canonical(path: string, depth = 0): string {
-  if (depth > MAX_LINKS) throw new Error(`demasiados enlaces simbólicos: ${path}`);
-  let ancestor = path;
-  const rest: string[] = [];
-  while (!present(ancestor) && dirname(ancestor) !== ancestor) {
-    rest.unshift(basename(ancestor));
-    ancestor = dirname(ancestor);
+function canonical(path: string): string {
+  let at = "/", links = 0;
+  const pending = path.split("/").filter(Boolean);
+  for (let name = pending.shift(); name !== undefined; name = pending.shift()) {
+    if (name === ".") continue;
+    if (name === "..") { at = dirname(at); continue; }
+    const next = join(at, name);
+    let target: string;
+    try { target = readlinkSync(next); } catch { at = next; continue; }
+    if (++links > MAX_LINKS) throw new Error(`demasiados enlaces simbólicos: ${path}`);
+    if (isAbsolute(target)) at = "/";
+    pending.unshift(...target.split("/").filter(Boolean));
   }
-  if (lstatSync(ancestor).isSymbolicLink() && !existsSync(ancestor))
-    return canonical(resolve(dirname(ancestor), readlinkSync(ancestor), ...rest), depth + 1);
+  let ancestor = at;
+  while (!present(ancestor) && dirname(ancestor) !== ancestor) ancestor = dirname(ancestor);
   // La nativa devuelve el nombre guardado: en macOS `.ENV` abre `.env`.
-  return resolve(realpathSync.native(ancestor), ...rest);
+  return join(realpathSync.native(ancestor), relative(ancestor, at));
 }
 
 /**
@@ -54,11 +58,6 @@ function places(given: string, cwd: string): string[] {
   const forms = [path, path.replace(/[\u00A0\u2000-\u200A\u202F\u205F\u3000]/g, " ")].flatMap((text) => [text, text.replace(/ (AM|PM)\./gi, "\u202F$1.")])
     .flatMap((text) => [text, text.replace(/'/g, "\u2019")]).flatMap((text) => [text, text.normalize("NFD")]);
   return [...new Set(forms.map((form) => canonical(resolve(cwd, form))))];
-}
-
-function inside(root: string, path: string): boolean {
-  const rel = relative(root, path);
-  return rel === "" || (!rel.startsWith("..") && !isAbsolute(rel));
 }
 
 export type Verdict = { block: true; reason: string } | undefined;

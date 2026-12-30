@@ -6,9 +6,11 @@
 // legible, y la red está abierta: hace falta para instalar.
 // =============================================================================
 
-import { existsSync, readdirSync, realpathSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { existsSync, lstatSync, readdirSync, realpathSync } from "node:fs";
 import { homedir } from "node:os";
-import { join } from "node:path";
+import { basename, dirname, isAbsolute, join, relative } from "node:path";
+import { tryGit } from "./git.ts";
 
 /** Lo que hace falta para encontrar herramientas y cachés; nada de esto es una credencial. */
 const TOOL_ENV = new Set([
@@ -20,13 +22,19 @@ const TOOL_ENV = new Set([
 const neinHome = (): string => process.env.N_EIN_HOME || join(homedir(), ".n_ein");
 
 /**
- * Las cachés de las revisiones. En las del usuario no se escribe: de ahí salen los paquetes de su próxima instalación,
- * y Bun puede compartir el mismo archivo entre su caché y un programa ya instalado.
+ * Las cachés de las revisiones de un proyecto. En las del usuario no se escribe: de ahí salen los paquetes de su próxima
+ * instalación, y Bun puede compartir el mismo archivo entre su caché y un programa ya instalado. Una rama sí puede
+ * alterar lo que usarán otras revisiones del mismo proyecto: una caché nueva cada vez descargaría siempre todo.
  */
-export const reviewCache = (): string => join(neinHome(), "cache/previewer");
+export function reviewCache(origin: string): string {
+  // Los worktrees de un repositorio comparten la suya.
+  const project = tryGit(origin, "rev-parse", "--path-format=absolute", "--git-common-dir") ?? origin, name = basename(project) === ".git" ? basename(dirname(project)) : basename(project);
+  return join(neinHome(), "cache/previewer", `${name.replace(/[^\w.-]/g, "_")}-${createHash("sha256").update(project).digest("hex").slice(0, 8)}`);
+}
 
-function cacheEnv(): Record<string, string> {
-  const own = (name: string): string => join(reviewCache(), name);
+/** Dónde guarda cada herramienta lo que descarga y compila en una revisión. */
+export function cacheEnv(cache: string): Record<string, string> {
+  const own = (name: string): string => join(cache, name);
   // Los navegadores ya descargados se usan donde están: pesan demasiado para bajarlos otra vez.
   const browsers = ["Library/Caches/ms-playwright", ".cache/ms-playwright"].map((path) => join(homedir(), path)).find((path) => existsSync(path));
   return {
@@ -37,7 +45,7 @@ function cacheEnv(): Record<string, string> {
 
 /** FAIL CLOSED -> Una lista de lo permitido: quitar las claves conocidas dejaría pasar la que nadie previó. */
 export const cleanEnv = (env: NodeJS.ProcessEnv = process.env): NodeJS.ProcessEnv => ({
-  ...Object.fromEntries(Object.entries(env).filter(([name]) => TOOL_ENV.has(name) || name.startsWith("LC_"))), ...cacheEnv(), CI: "1",
+  ...Object.fromEntries(Object.entries(env).filter(([name]) => TOOL_ENV.has(name) || name.startsWith("LC_"))), CI: "1",
 });
 
 /** Entradas de la carpeta personal que guardan sesiones, claves o lo que se tecleó, también sus copias (`.codex-prueba`, `.git-credentials-x`). */
@@ -57,6 +65,25 @@ export type Rule = { path: string; open: boolean };
 
 const names = (dir: string): string[] => { try { return readdirSync(dir); } catch { return []; } };
 
+export function inside(root: string, path: string): boolean {
+  const rel = relative(root, path);
+  return rel === "" || (!rel.startsWith("..") && !isAbsolute(rel));
+}
+
+/** A dónde llevan los enlaces que hay en una carpeta privada: quien guarda su configuración en otro sitio la enlaza aquí. */
+function linked(dir: string, depth: number, home: string): string[] {
+  return names(dir).flatMap((name) => {
+    const path = join(dir, name);
+    try {
+      const entry = lstatSync(path);
+      if (!entry.isSymbolicLink()) return depth > 1 && entry.isDirectory() ? linked(path, depth - 1, home) : [];
+      const target = realpathSync(path);
+      // Un enlace a la carpeta personal, o más arriba, cerraría también las herramientas.
+      return inside(target, home) ? [] : [target];
+    } catch { return []; }
+  });
+}
+
 /**
  * Qué se lee en esta máquina: solo rutas que existen, ya resueltas, de la más general a la más concreta. Manda la
  * última que contiene a un archivo: dentro de lo cerrado puede haber algo abierto, y dentro de eso, algo cerrado.
@@ -64,9 +91,10 @@ const names = (dir: string): string[] => { try { return readdirSync(dir); } catc
 export function privatePaths(copy: string, origin: string, home = homedir()): Rule[] {
   const nein = neinHome();
   // Git necesita su configuración, con lo que incluya; al lado, `git-credential-store` guarda contraseñas sin cifrar.
-  const git = join(home, ".config/git"), settings = names(git).filter((name) => !/credential/i.test(name)).map((name) => join(git, name));
+  const git = join(home, ".config/git"), [settings, passwords] = [false, true].map((secret) => names(git).filter((name) => /credential/i.test(name) === secret).map((name) => join(git, name))) as [string[], string[]];
+  const homes = names(home).filter((name) => PRIVATE_HOME.test(name)).map((name) => join(home, name));
   const closed = [
-    ...names(home).filter((name) => PRIVATE_HOME.test(name)).map((name) => join(home, name)),
+    ...homes, ...homes.flatMap((path) => linked(path, path === join(home, ".config") ? 2 : 1, realpathSync(home))), ...passwords,
     ...PRIVATE_INSIDE.map((path) => join(home, path)),
     nein,
     ...AGENT_HOMES.flatMap((name) => process.env[name] || []),
@@ -74,5 +102,5 @@ export function privatePaths(copy: string, origin: string, home = homedir()): Ru
   ];
   const real = (paths: string[], open: boolean): Rule[] => [...new Set(paths.filter((path) => existsSync(path)).flatMap((path) => [path, realpathSync(path)]))].map((path) => ({ path, open }));
   // Con la misma ruta en los dos lados gana cerrar: va después.
-  return [...real([copy, ...settings, ...OPEN_NEIN.map((path) => join(nein, path)), reviewCache()], true), ...real(closed, false)].sort((a, b) => a.path.length - b.path.length);
+  return [...real([copy, ...settings, ...OPEN_NEIN.map((path) => join(nein, path)), reviewCache(origin)], true), ...real(closed, false)].sort((a, b) => a.path.length - b.path.length);
 }

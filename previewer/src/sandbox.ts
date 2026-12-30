@@ -9,7 +9,7 @@
 // aislamiento que no deja anidar, queda la guardia de texto y la revisión lo dice.
 // =============================================================================
 
-import { cleanEnv, privatePaths, reviewCache } from "./private.ts";
+import { cacheEnv, cleanEnv, privatePaths, reviewCache } from "./private.ts";
 import { spawn, spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, realpathSync, statSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -29,10 +29,11 @@ function findBwrap(): string | null {
 }
 
 /** Dónde puede escribir el revisor: su copia, los temporales y sus cachés. Solo las rutas que existen, ya resueltas. */
-export function writablePaths(copy: string): string[] {
+export function writablePaths(copy: string, origin: string): string[] {
+  const cache = reviewCache(origin);
   // Dentro de otro aislamiento puede no dejar crearla: sin ella se instala sin caché.
-  try { mkdirSync(reviewCache(), { recursive: true, mode: 0o700 }); } catch { /* se queda fuera de la lista */ }
-  const candidates = [copy, tmpdir(), "/tmp", "/private/tmp", "/private/var/folders", "/dev", reviewCache()];
+  try { mkdirSync(cache, { recursive: true, mode: 0o700 }); } catch { /* se queda fuera de la lista */ }
+  const candidates = [copy, tmpdir(), "/tmp", "/private/tmp", "/private/var/folders", "/dev", cache];
   return [...new Set(candidates.filter((path) => existsSync(path)).map((path) => realpathSync(path)))];
 }
 
@@ -47,7 +48,9 @@ const usable = (file: string, args: string[]): boolean => spawnSync(file, [...ar
 export function sandboxFor(copy: string, origin: string): Sandbox {
   const plain = (command: string) => ({ file: "/bin/bash", args: ["-c", command] });
   if (process.env.N_EIN_PREVIEWER_SANDBOX === "none") return { kind: "none", wrap: plain };
-  const writable = writablePaths(copy);
+  const writable = writablePaths(copy, origin);
+  // Las rutas de las cachés van en la orden: solo valen dentro del aislamiento que deja escribir en ellas.
+  const shell = ["/usr/bin/env", ...Object.entries(cacheEnv(reviewCache(origin))).map(([name, value]) => `${name}=${value}`), "/bin/bash", "-c"];
   // BLINDAJE -> El original se cierra al final aunque viva bajo una ruta permitida (un temporal, una caché).
   const closed = [...new Set([origin, realpathSync(origin)])];
   const rules = privatePaths(copy, origin);
@@ -57,7 +60,7 @@ export function sandboxFor(copy: string, origin: string): Sandbox {
     const subpaths = (paths: string[]): string => paths.map((path) => `(subpath ${quote(path)})`).join(" ");
     const profile = `(version 1)(allow default)(deny file-write*)(allow file-write* ${subpaths(writable)})(deny file-write* ${subpaths(closed)})${rules.map(({ path, open }) => `(${open ? "allow" : "deny"} file-read-data ${subpaths([path])})`).join("")}(deny mach-lookup ${KEYCHAIN})${OTHER_PROCESSES}`;
     const args = ["-p", profile];
-    if (usable(SANDBOX_EXEC, args)) return { kind: "sandbox-exec", wrap: (command) => ({ file: SANDBOX_EXEC, args: [...args, "/bin/bash", "-c", command] }) };
+    if (usable(SANDBOX_EXEC, args)) return { kind: "sandbox-exec", wrap: (command) => ({ file: SANDBOX_EXEC, args: [...args, ...shell, command] }) };
   }
   const bwrap = process.platform === "linux" ? findBwrap() : null;
   if (bwrap) {
@@ -65,7 +68,7 @@ export function sandboxFor(copy: string, origin: string): Sandbox {
     const args = ["--unshare-pid", "--ro-bind", "/", "/", "--dev", "/dev", "--proc", "/proc", ...writable.filter((path) => path !== "/dev").flatMap((path) => ["--bind", path, path]), ...closed.flatMap((path) => ["--ro-bind", path, path]),
       // Una carpeta se tapa con una vacía y un archivo con nada; encima se vuelve a poner lo que hace falta, de fuera adentro.
       ...rules.flatMap(({ path, open }) => (open ? [writable.includes(path) ? "--bind" : "--ro-bind", path, path] : statSync(path).isDirectory() ? ["--tmpfs", path] : ["--ro-bind", "/dev/null", path]))];
-    if (usable(bwrap, args)) return { kind: "bwrap", wrap: (command) => ({ file: bwrap, args: [...args, "/bin/bash", "-c", command] }) };
+    if (usable(bwrap, args)) return { kind: "bwrap", wrap: (command) => ({ file: bwrap, args: [...args, ...shell, command] }) };
   }
   return { kind: "none", wrap: plain };
 }
