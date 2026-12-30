@@ -3,7 +3,7 @@
 Estado: activo · Rama: feat/revisor-por-riesgo · Tests: `./scripts/check.sh`
 Autorización: «Sí, constrúyelo» (30 dic), con el alcance de abajo. Sin fusionar, publicar ni tocar la instalación personal.
 Objetivo: que un encargo de riesgo alto reciba siempre una revisión independiente de p_reviewer, sin que Samu tenga que pedirla ni esperarla, y que decidir los hallazgos siga siendo suyo.
-Siguiente: T5.
+Siguiente: Samu elige qué hallazgos de la revisión de esta rama se corrigen.
 
 ## Pedidos
 
@@ -32,9 +32,11 @@ Costuras de prueba: `ReviewStore`, `review()` con agente falso, la CLI como proc
 - [x] T2 · Riesgo declarado y disparo — `previewer-background` (sobrevive a su grupo de procesos) y `skills`; el disparo por un agente real, en T5.
 - [x] T3 · Tests antes del modelo — `previewer-suite` con repositorios reales y pantallas nuevas del revisor.
 - [x] T4 · Estado en el carril — `reviewer-status`, pantallas nuevas de la sesión y dos lugares nuevos del launcher.
-- [ ] T5 · Aceptación — revisión real de principio a fin, decisión y guía. Blocked by: T1, T2, T3, T4.
+- [x] T5 · Aceptación — tres encargos con Pi real (riesgo: lanzó; ninguno: ofreció; «no gastes»: no lanzó), dos revisiones reales en segundo plano y `check.sh` en verde en `791e088`.
 
 ## Registro
 
 - 30 dic. Petición inicial: «Ha hecho bastantes avences. Quiero que le hagas un analisis completo a su forma de trabajar, hagas comparacion con nein y me propongas los cambios que si marcarian diferencia sin perder la propia esencia de nein.» Después, por el selector: lanzarse solo con decisión de Samu, empezar por el revisor por riesgo, y construirlo.
 - El modelo de la sesión estaba elegido a mano y se conserva.
+- 30 dic. Revisión independiente de `791e088` (Sol 6.2 alto, 9,7 min): cinco hallazgos con sonda reproducida, sin valorar. La suite sale «falla, y en la base también»: `check.sh` no pasa entero dentro del aislamiento de macOS, que no deja ejecutar `ps`; fuera pasa.
+- El disparo desde Claude Code no se ha ejecutado: recibe el mismo `flow.md`, pero la aceptación se hizo con Pi.
