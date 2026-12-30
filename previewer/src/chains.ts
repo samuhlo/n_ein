@@ -7,7 +7,8 @@ import { createHash, randomUUID } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { git } from "./git.ts";
-import { review, reviewerChoice, type ReviewOptions } from "./engine.ts";
+import { review, type ReviewOptions } from "./engine.ts";
+import { authorHere, reviewersFor } from "./reviewer.ts";
 import { alive, self } from "./process.ts";
 import { ReviewStore, type RunStatus, type Session, type StoredFinding } from "./store.ts";
 
@@ -179,13 +180,16 @@ export async function reviewChain(options: ChainOptions): Promise<{ session: Ses
   const store = options.store ?? ReviewStore.forPackage(options.packageRoot);
   const ownStore = !options.store;
   const chains = new ChainStore(store);
+  // Reanudar una cadena desde otro agente no cambia quién escribió sus tramos.
+  const known = chains.find(plan.repo, plan.name);
+  const author = options.author ?? (known && !options.again ? store.author(known.id) : null) ?? authorHere();
   const fingerprint = () => {
-    // El modelo pedido forma parte de la evaluación: cambiar la clase de riesgo de la tabla abre otra.
-    const chosen = options.model ? { model: options.model, thinking: "high" } : reviewerChoice(options.packageRoot);
+    // El modelo pedido forma parte de la evaluación: cambiar de revisor abre otra.
+    const chosen = options.model ? { model: options.model, thinking: "high" } : reviewersFor(options.packageRoot, author)[0];
     const hash = createHash("sha256").update(JSON.stringify([plan, chosen.model, options.thinking ?? chosen.thinking]));
     for (const path of ["runtime.json", "previewer/src/engine.ts", "previewer/src/chains.ts", "previewer/src/store.ts",
       "previewer/src/probe-result.ts", "previewer/src/report.ts", "previewer/agent/reviewer.md", "previewer/src/runner.ts",
-      "previewer/agent/guard.ts", "previewer/src/guard-rules.ts", "previewer/src/sandbox.ts", "previewer/src/process.ts", "previewer/src/suite.ts", "previewer/src/grouped.ts",
+      "previewer/agent/guard.ts", "previewer/src/guard-rules.ts", "previewer/src/sandbox.ts", "previewer/src/process.ts", "previewer/src/suite.ts", "previewer/src/grouped.ts", "previewer/src/reviewer.ts",
       "pi-package/persona.md", "pi-package/extensions/codegraph.ts", "launcher/src/open/codegraph.ts"])
       hash.update(readFileSync(join(options.packageRoot, path)));
     return hash.digest("hex");
@@ -199,7 +203,7 @@ export async function reviewChain(options: ChainOptions): Promise<{ session: Ses
       if (fingerprint() !== lease.revision.fingerprint) throw new Error("el revisor cambió durante la cadena; reanuda con un snapshot nuevo");
       if (chains.view(lease.session.id)!.stages[position]!.status === "done") continue;
       log(`[CHAIN] >> STAGE_START :: stage: ${position + 1}/${plan.stages.length} | name: ${stage.name}`);
-      const result = await review({ ...options, store, cwd: plan.repo, base: stage.baseSha, head: stage.headSha,
+      const result = await review({ ...options, author, store, cwd: plan.repo, base: stage.baseSha, head: stage.headSha,
         chain: { sessionId: lease.session.id, revisionId: lease.revision.id, position, token: lease.token, stages: plan.stages } });
       if (result.run.status !== "done") break;
     }

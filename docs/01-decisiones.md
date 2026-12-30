@@ -35,9 +35,10 @@ La fuerza debe estar en elegir el trabajo adecuado, dar contexto suficiente, eje
 | Fecha | Decisión | Qué queda en vigor |
 |---|---|---|
 | 3 nov | [Opus piensa, GPT ejecuta](decisiones/2026-11-03-opus-piensa.md) | Opus como opción en la clase `abierto`, por el puente de Claude; nunca se cambia de modelo en silencio |
-| 11 dic | [Sol 6.2 y panel de modelos](decisiones/2026-12-11-sol-6-2-y-panel-de-modelos.md) | Tabla de `nein/auto` y `/modelo` como panel entero |
+| 11 dic | [Sol 6.2 y panel de modelos](decisiones/2026-12-11-sol-6-2-y-panel-de-modelos.md) | `/modelo` como panel entero; la tabla la cambia la del 30 de diciembre |
 | 17 dic | [Permisos de sesión y launcher](decisiones/2026-12-17-permisos-de-sesion.md) | Los permisos no sobreviven a la sesión y Codex no es un runtime; los modos los sustituye la del 24 de diciembre |
 | 21 dic | [Perfiles de modelos y salida por cuota](decisiones/2026-12-21-perfiles-de-modelos.md) | La tabla con nombre; el cambio por cuota vale solo para esa sesión |
+| 30 dic | [Revisa otro modelo, y Opus 5.6 para lo demás](decisiones/2026-12-30-otro-modelo-revisa.md) | Las cuatro clases en Opus 5.6 medium; lo que escribe Claude lo revisa Astra 6.3 high, y al revés Opus 5.6 high |
 | 24 dic | [Modos de permisos de Claude Code](decisiones/2026-12-24-modos-de-permisos.md) | Automático al abrir; un modelo pequeño revisa lo destructivo y lo que sale de esta máquina |
 
 ## Interfaces
@@ -58,7 +59,7 @@ La fuerza debe estar en elegir el trabajo adecuado, dar contexto suficiente, eje
 | 20 oct | [p_reviewer](decisiones/2026-10-20-p-reviewer.md) | Samu valora cada hallazgo y solo lo seleccionado vuelve al agente; cuándo se lanza lo cambia la del 30 de diciembre |
 | 2 nov | [Especificación, pendiente y comprobaciones](decisiones/2026-11-02-revisor-especificacion.md) | Juzga contra el documento del encargo y dice lo que no pudo comprobar |
 | 3 dic | [El revisor en la terminal](decisiones/2026-12-03-revisor-en-la-terminal.md) | TUI en lugar de web, en una pestaña de Herdr |
-| 16 dic | [Mejor modelo y pasada de seguridad](decisiones/2026-12-16-revisor-modelo-y-seguridad.md) | Revisa la clase `riesgo`; si no arranca, Sol 6.2 y lo dice |
+| 16 dic | [Mejor modelo y pasada de seguridad](decisiones/2026-12-16-revisor-modelo-y-seguridad.md) | Pasada de seguridad en cada revisión; quién revisa lo cambia la del 30 de diciembre |
 | 21 dic | [Entrega de la selección a `nein tui`](decisiones/2026-12-21-entrega-del-revisor.md) | Por un socket privado, sin depender de Herdr |
 | 30 dic | [El riesgo alto se revisa sin pedirlo](decisiones/2026-12-30-revisor-por-riesgo.md) | Cada cambio declara su riesgo; el alto lanza p_reviewer en segundo plano y Samu decide los hallazgos |
 

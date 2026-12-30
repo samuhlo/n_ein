@@ -80,7 +80,8 @@ function modelRows(config: Record<string, unknown>, channel: string): Models {
     const rows = USES.map(([label, use]) => {
       const fixed = record(use === "principal" ? config.pi : record(config.routing)[use]);
       const choice: ModelChoice = agents[use] ?? { model: str(fixed.model), thinking: str(fixed.thinking) };
-      return row(label, `${known(choice.model)} · ${known(choice.thinking)}`, agents[use] ? own : "runtime.json");
+      // El puente no se nombra: con él, el esfuerzo no cabía en la columna.
+      return row(label, `${known(choice.model.replace(/^claude-bridge\//, ""))} · ${known(choice.thinking)}`, agents[use] ? own : "runtime.json");
     });
     // Claude no elige modelo en n_ein: solo su esfuerzo, si se fijó.
     return { rows: [...rows, effort ? row("claude", `modelo de Claude Code · ${effort}`, "models.json") : row("claude", "modelo de Claude Code · esfuerzo por defecto", "Claude Code")], problem: "" };

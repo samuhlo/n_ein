@@ -32,7 +32,7 @@ function readText(path: string): string {
 }
 
 function shortModel(model: string, thinking: string): string {
-  return `${model.replace(/^openai-codex\//, "")} · ${thinking}`;
+  return `${model.replace(/^(openai-codex|claude-bridge)\//, "")} · ${thinking}`;
 }
 
 function initialData(cwd: string): BannerData {

@@ -19,6 +19,7 @@ process.env.N_EIN_CHANNEL = "dev";
 const fable = { model: "claude-bridge/claude-fable-5-2", thinking: "medium" };
 const fableHigh = { model: "claude-bridge/claude-fable-5-2", thinking: "high" };
 const solHigh = { model: "openai-codex/gpt-6.2-sol", thinking: "high" };
+const opusMedium = { model: "claude-bridge/claude-opus-5-6", thinking: "medium" };
 const written = (): unknown => JSON.parse(readFileSync(modelsFile, "utf8"));
 
 try {
@@ -31,8 +32,8 @@ try {
   // A qué se puede pasar desde el perfil activo: los otros guardados y el paquete, con su tabla completa.
   const others = otherProfiles(root);
   assert.deepEqual(others.map((other) => other.name), ["chatgpt", "paquete"]);
-  assert.deepEqual([others[0]!.principal, others[0]!.routing.riesgo], [solHigh, { model: "openai-codex/gpt-6.2-sol", thinking: "high" }]);
-  assert.deepEqual([others[1]!.principal.model, others[1]!.routing.mecanico.model], ["nein/auto", "openai-codex/gpt-6-luna"]);
+  assert.deepEqual([others[0]!.principal, others[0]!.routing.riesgo], [solHigh, opusMedium]);
+  assert.deepEqual([others[1]!.principal.model, others[1]!.routing.mecanico.model], ["nein/auto", opusMedium.model]);
   process.env.N_EIN_MODELS_FILE = modelsFile;
   assert.deepEqual(otherProfiles(root), [], "sin ajustes ni perfiles, el paquete ya es lo que hay");
 
@@ -55,7 +56,7 @@ try {
   let effective = loadModels(root);
   assert.equal(effective.profile, "chatgpt");
   assert.deepEqual(effective.principal, solHigh);
-  assert.deepEqual(effective.routing.riesgo, { model: "openai-codex/gpt-6.2-sol", thinking: "high" }, "lo que el perfil no fija vale lo del paquete");
+  assert.deepEqual(effective.routing.riesgo, opusMedium, "lo que el perfil no fija vale lo del paquete");
   assert.deepEqual(effective.overridden, ["principal"]);
   assert.deepEqual(effective.profiles["todo claude"], { principal: fable, riesgo: fableHigh });
 
@@ -182,8 +183,8 @@ try {
   await run([[KEYS.down, "e", "p", "p", "p", KEYS["ctrl+s"]]]);
   saved = loadModels(root);
   assert.equal(saved.profile, "chatgpt");
-  assert.deepEqual(saved.profiles.chatgpt, { principal: solHigh, mecanico: { model: "openai-codex/gpt-6-luna", thinking: "xhigh" } });
-  assert.deepEqual(saved.routing.mecanico, { model: "openai-codex/gpt-6-luna", thinking: "xhigh" });
+  assert.deepEqual(saved.profiles.chatgpt, { principal: solHigh, mecanico: { ...opusMedium, thinking: "high" } });
+  assert.deepEqual(saved.routing.mecanico, { ...opusMedium, thinking: "high" });
 
   // Renombrar no pisa otro perfil; borrar el activo deja la tabla sin nombre, con sus modelos.
   await run([["n"], ["n"], [KEYS["ctrl+s"]]], ["todo claude", "gpt"]);

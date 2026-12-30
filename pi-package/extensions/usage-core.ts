@@ -200,6 +200,6 @@ export function reachedNotice(reading: Reading, now: number): string {
   const reset = fullest?.resetsAt !== undefined && fullest.resetsAt > now ? `; se reinicia en ${until(fullest.resetsAt - now)}` : "";
   const paid = reading.overage ? " Las respuestas se están cobrando como uso extra." : "";
   return reading.provider === "Claude"
-    ? `Cuota de Claude agotada${reset}.${paid} Para seguir sin Opus, escribe [sol high] al principio del mensaje o cambia «abierto» en /nein:models.`
+    ? `Cuota de Claude agotada${reset}.${paid} Para seguir sin Opus, escribe [sol high] al principio del mensaje o elige otro modelo en /nein:models.`
     : `Cuota de Codex agotada${reset}. Los modelos de OpenAI no responderán hasta entonces; /nein:models permite elegir otro modelo.`;
 }

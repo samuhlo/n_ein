@@ -45,7 +45,8 @@ const es = {
   specHead: (path: string): string => `especificación: ${path} del head`,
   specNone: (note: string): string => `sin especificación: ${note}`,
   specWorktree: (path: string, modified: string): string => `especificación: ${path} del árbol de trabajo, fuera de git · modificado ${modified}`,
-  modelFallback: (used: string, requested: string, reason: string): string => `revisó ${used}, el modelo de respaldo: ${requested} no estaba disponible (${reason})`,
+  modelFallback: (used: string, requested: string, reason: string, own: boolean): string =>
+    `revisó ${used}, el modelo de respaldo${own ? " y de la misma familia que escribió el código" : ""}: ${requested} no estaba disponible (${reason})`,
   noLines: "sin líneas de texto que mostrar", truncated: "el diff no cabía entero: se ve hasta el último archivo completo", folded: "plegado · enter abre",
   picked: (n: number): string => (n === 0 ? "espacio marca «enviar a n_ein» en lo que quieras corregir" : `${n} para corregir · a se lo pasa a n_ein, o di «aplica la revisión»`),
   snapshot: "evaluación", integration: "Integración", integrated: "Integración revisada", partial: "Revisión parcial · integración pendiente",
@@ -151,7 +152,8 @@ const en: Words = {
   specHead: (path) => `specification: ${path} at the head`,
   specNone: (note) => `no specification: ${note}`,
   specWorktree: (path, modified) => `specification: ${path} from the working tree, outside git · modified ${modified}`,
-  modelFallback: (used, requested, reason) => `reviewed by ${used}, the fallback model: ${requested} was not available (${reason})`,
+  modelFallback: (used, requested, reason, own) =>
+    `reviewed by ${used}, the fallback model${own ? " and the same family that wrote the code" : ""}: ${requested} was not available (${reason})`,
   noLines: "no text lines to show", truncated: "the diff did not fit: it shows up to the last whole file", folded: "folded · enter opens",
   picked: (n) => (n === 0 ? "space marks «send to n_ein» on what you want fixed" : `${n} to fix · a hands it to n_ein, or say «apply the review»`),
   snapshot: "evaluation", integration: "Integration", integrated: "Integration reviewed", partial: "Partial review · integration pending",

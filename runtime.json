@@ -14,19 +14,29 @@
   },
   "routing": {
     "mecanico": {
-      "model": "openai-codex/gpt-6-luna",
-      "thinking": "high"
+      "model": "claude-bridge/claude-opus-5-6",
+      "thinking": "medium"
     },
     "ordinario": {
-      "model": "openai-codex/gpt-6.2-sol",
+      "model": "claude-bridge/claude-opus-5-6",
       "thinking": "medium"
     },
     "riesgo": {
-      "model": "openai-codex/gpt-6.2-sol",
-      "thinking": "high"
+      "model": "claude-bridge/claude-opus-5-6",
+      "thinking": "medium"
     },
     "abierto": {
-      "model": "openai-codex/gpt-6.2-sol",
+      "model": "claude-bridge/claude-opus-5-6",
+      "thinking": "medium"
+    }
+  },
+  "reviewers": {
+    "claude": {
+      "model": "claude-bridge/claude-opus-5-6",
+      "thinking": "high"
+    },
+    "gpt": {
+      "model": "openai-codex/gpt-6.3-astra",
       "thinking": "high"
     }
   },

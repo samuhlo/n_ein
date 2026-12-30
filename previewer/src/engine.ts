@@ -23,7 +23,8 @@ import { keepScreenshots } from "./screenshots.ts";
 import { readSpec, specSection, type TaskSpec } from "./spec.ts";
 import { runSuite, suiteSection } from "./suite.ts";
 import { piRunner, type AgentRunner } from "./runner.ts";
-import { loadModels, type ModelChoice } from "../../pi-package/models.ts";
+import type { ModelChoice } from "../../pi-package/models.ts";
+import { authorHere, reviewersFor } from "./reviewer.ts";
 import { ReviewStore, runDirOf, type Run, type RunResult, type Session, type StoredFinding } from "./store.ts";
 import type { ChainStage } from "./chains.ts";
 
@@ -40,7 +41,9 @@ export type ReviewOptions = {
   prUrl?: string;
   /** El riesgo alto que declaró el encargo: por ahí empieza el revisor. */
   risk?: string;
-  /** Sin él revisa el modelo de la clase de riesgo, con respaldo. Pedido a mano (el banco) no se sustituye. */
+  /** El modelo que escribió el código. Sin él, el de la sesión que lanza la revisión o el de la revisión anterior. */
+  author?: string | null;
+  /** Sin él revisa la otra familia que el autor, con respaldo. Pedido a mano (el banco) no se sustituye. */
   model?: string;
   thinking?: string;
   runner?: AgentRunner;
@@ -63,16 +66,6 @@ export type ReviewOutcome = { session: Session; run: Run; findings: StoredFindin
 /** Hallazgos abiertos de revisiones anteriores; `key` es como los ve el agente (`P1`…). */
 export type Previous = { pending: { key: string; item: StoredFinding }[]; dismissed: StoredFinding[] };
 
-/**
- * Decisión del usuario (16 de diciembre): revisa el mejor modelo, el de la clase de riesgo de la
- * tabla de modelos. Sustituye al Sol 6.1 fijo del 21 de octubre.
- */
-export function reviewerChoice(packageRoot: string): ModelChoice {
-  const { model, thinking } = loadModels(packageRoot).routing.riesgo;
-  return { model, thinking };
-}
-/** Si ese modelo no llega a arrancar (sin puente, sin sesión, sin cuota), revisa este y la revisión lo dice. */
-export const FALLBACK: ModelChoice = { model: "openai-codex/gpt-6.2-sol", thinking: "high" };
 /** Lo que deja un intento en la carpeta de la ejecución; el del modelo que no arrancó se aparta. */
 const ATTEMPT_FILES = ["events.jsonl", "session.jsonl", "stderr.log"];
 const DIFF_LIMIT = 80_000;
@@ -237,18 +230,19 @@ export async function review(options: ReviewOptions): Promise<ReviewOutcome> {
   const log = options.log ?? ((line: string) => process.stderr.write(`${line}\n`));
   const range = options.range ?? resolveRange(options.cwd, { base: options.base, head: options.head });
   const store = options.store ?? ReviewStore.forPackage(options.packageRoot);
-  const chosen = options.model ? { model: options.model, thinking: "high" } : reviewerChoice(options.packageRoot);
-  const model = chosen.model;
-  const thinking = options.thinking ?? chosen.thinking;
   const signal = options.signal ?? new AbortController().signal;
   const spec = readSpec(range);
   const session = options.chain ? store.session(options.chain.sessionId)
     : store.openSession({ repo: range.repo, branch: range.branch || `detached@${short(range.headSha)}`, prUrl: options.prUrl });
   if (!session || session.repo !== range.repo) throw new Error("la sesión de revisión no pertenece a este repositorio");
-  const run = store.startRun({ sessionId: session.id, baseSha: range.baseSha, headSha: range.headSha, model, thinking, chain: options.chain, alone: !options.chain, risk: options.risk });
+  const author = options.author ?? authorHere() ?? store.author(session.id);
+  const [chosen, backup] = options.model ? [{ model: options.model, thinking: "high" }, null] : reviewersFor(options.packageRoot, author);
+  const model = chosen.model;
+  const thinking = options.thinking ?? chosen.thinking;
+  const run = store.startRun({ sessionId: session.id, baseSha: range.baseSha, headSha: range.headSha, model, thinking, chain: options.chain, alone: !options.chain, risk: options.risk, author });
   const runDir = runDirOf(options.packageRoot, run.id);
   mkdirSync(runDir, { recursive: true, mode: 0o700 });
-  log(`[REVIEW] >> RUN_START :: run: ${run.id.slice(0, 8)} | head: ${short(range.headSha)} | base: ${short(range.baseSha)} | model: ${model} | spec: ${spec.source}`);
+  log(`[REVIEW] >> RUN_START :: run: ${run.id.slice(0, 8)} | head: ${short(range.headSha)} | base: ${short(range.baseSha)} | model: ${model} | author: ${author ?? "unknown"} | spec: ${spec.source}`);
 
   // Lo abierto de revisiones anteriores; lo descartado por el usuario solo se menciona para no repetirlo.
   const open = store.findings(session.id).filter((item) => options.chain || item.status !== "resolved");
@@ -290,14 +284,14 @@ export async function review(options: ReviewOptions): Promise<ReviewOutcome> {
     let agent = await ask({ model, thinking });
     if (agent.unavailable && !signal.aborted) {
       const reason = agent.unavailable;
-      if (options.model || model === FALLBACK.model) agent = { ...agent, error: `${model} no está disponible: ${reason}` };
+      if (!backup || backup.model === model) agent = { ...agent, error: `${model} no está disponible: ${reason}` };
       else {
-        log(`[WARN] :: MODEL_FALLBACK :: requested: ${model} | using: ${FALLBACK.model} | reason: ${reason}`);
+        log(`[WARN] :: MODEL_FALLBACK :: requested: ${model} | using: ${backup.model} | reason: ${reason}`);
         // El segundo intento empieza limpio: Pi continuaría la sesión del primero si la encontrase.
         for (const name of ATTEMPT_FILES) if (existsSync(join(runDir, name))) renameSync(join(runDir, name), join(runDir, name.replace(".", ".primary.")));
-        store.fallBack(run.id, FALLBACK, reason);
-        agent = await ask(FALLBACK);
-        if (agent.unavailable) agent = { ...agent, error: `no hay modelo para revisar: ${model} (${reason}) · ${FALLBACK.model} (${agent.unavailable})` };
+        store.fallBack(run.id, backup, reason);
+        agent = await ask(backup);
+        if (agent.unavailable) agent = { ...agent, error: `no hay modelo para revisar: ${model} (${reason}) · ${backup.model} (${agent.unavailable})` };
       }
     }
     if (signal.aborted) result = { status: "cancelled", error: "cancelada", usage: agent.usage };

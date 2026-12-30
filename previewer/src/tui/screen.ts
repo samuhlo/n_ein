@@ -62,7 +62,7 @@ export function headerLines(m: Review, total: number): string[] {
   ];
   if (run?.fallback) {
     // Entera aunque ocupe dos líneas: el motivo es lo que dice cómo recuperar el modelo elegido.
-    const note = w.modelFallback(modelName(run.model), run.fallback.requested, run.fallback.reason);
+    const note = w.modelFallback(modelName(run.model), run.fallback.requested, run.fallback.reason, run.selfReviewed);
     for (const line of wrap(note, Math.max(10, Math.min(total - 2, TEXT_WIDTH)))) lines.push(`  ${p.fg(C.yellow, line)}`);
   }
   if (view.historical) {

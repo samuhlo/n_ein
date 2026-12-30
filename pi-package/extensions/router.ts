@@ -46,6 +46,8 @@ type TaskChoice = {
 type PendingRoute = {
   escalate?: string;
   force?: JobClass;
+  /** El modelo pedido por su nombre en /nein:modo. */
+  forceRoute?: Route;
   newJob?: boolean;
   choice?: TaskChoice;
   /** La tabla de la sesión cambió: el encargo sigue en su clase con el modelo de la tabla nueva. */
@@ -83,6 +85,7 @@ export function nextState(
       clase: pending.force,
       motivo: "elegido con /nein:modo",
       fuente: "usuario",
+      ...(pending.forceRoute ? { route: pending.forceRoute } : {}),
     };
   const override =
     request.reason === "user" ? parseOverride(fresh ?? text) : undefined;
@@ -91,6 +94,7 @@ export function nextState(
       clase: override.clase,
       motivo: "pedido en el mensaje",
       fuente: "usuario",
+      ...(override.route ? { route: override.route } : {}),
     };
   if (
     current?.fuente === "usuario" &&
@@ -204,6 +208,7 @@ export default function (pi: ExtensionAPI, fixedTable?: RoutingTable) {
   pi.on("session_start", () => {
     delete pending.escalate;
     delete pending.force;
+    delete pending.forceRoute;
     delete pending.newJob;
     delete pending.choice;
     delete pending.retable;
@@ -231,7 +236,7 @@ export default function (pi: ExtensionAPI, fixedTable?: RoutingTable) {
             ? pending.choice.clase
             : undefined);
         const route = explicit
-          ? routing(true)[explicit]
+          ? ((pending.force ? pending.forceRoute : undefined) ?? routing(true)[explicit])
           : selected?.fuente === "usuario"
             ? (selected.route ?? routing()[selected.clase])
             : routing().mecanico;
@@ -250,13 +255,15 @@ export default function (pi: ExtensionAPI, fixedTable?: RoutingTable) {
         );
       const state = nextState(request, pending);
       // El modelo físico se conserva al continuar o reanudar. La siguiente elección lee los ajustes nuevos.
-      const route =
+      // Un estado recién elegido que ya trae modelo es uno pedido por su nombre: manda sobre la tabla.
+      const named = state === request.state ? undefined : state.route;
+      const route = named ?? (
         !fresh &&
         !pending.retable &&
         request.state?.clase === state.clase &&
         request.state.route
           ? request.state.route
-          : routing(Boolean(fresh))[state.clase];
+          : routing(Boolean(fresh))[state.clase]);
       const model = physical(ctx, route);
       // GUARD -> El puente espera los resultados de las herramientas que pidió Opus; cambiar de
       // proveedor a mitad de la ejecución deja huérfana su consulta y Pi no termina. Lo pendiente
@@ -274,6 +281,7 @@ export default function (pi: ExtensionAPI, fixedTable?: RoutingTable) {
       lastState = { ...state, route };
       delete pending.escalate;
       delete pending.force;
+      delete pending.forceRoute;
       delete pending.choice;
       delete pending.retable;
       handoverQueued = false;
@@ -478,7 +486,7 @@ export default function (pi: ExtensionAPI, fixedTable?: RoutingTable) {
         );
         return;
       }
-      const { clase } = parseOverride(`[${String(args ?? "").trim()}]`);
+      const { clase, route: named } = parseOverride(`[${String(args ?? "").trim()}]`);
       if (!clase) {
         ctx.ui.notify(
           `Clases: ${CLASSES.join(", ")} · atajos: luna, sol, sol high`,
@@ -487,7 +495,8 @@ export default function (pi: ExtensionAPI, fixedTable?: RoutingTable) {
         return;
       }
       pending.force = clase;
-      const route = routing(true)[clase];
+      pending.forceRoute = named;
+      const route = named ?? routing(true)[clase];
       ctx.ui.notify(
         `El encargo pasa a ${clase} → ${route.model} (${route.thinking})`,
         "info",
@@ -502,6 +511,7 @@ export default function (pi: ExtensionAPI, fixedTable?: RoutingTable) {
       await ctx.waitForIdle();
       delete pending.escalate;
       delete pending.force;
+      delete pending.forceRoute;
       delete pending.choice;
       pending.newJob = true;
       const text = String(args ?? "").trim();

@@ -9,6 +9,7 @@
       "./extensions/actions.ts",
       "./extensions/jobs.ts",
       "./extensions/reviewer-status.ts",
+      "./extensions/author.ts",
       "./extensions/workspace.ts",
       "./extensions/tools-view.ts",
       "./extensions/router.ts",

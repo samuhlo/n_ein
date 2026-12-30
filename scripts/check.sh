@@ -113,6 +113,7 @@ bun run tests/previewer-usage.ts
 bun run tests/previewer-store.ts
 bun run tests/previewer-background.ts
 bun run tests/previewer-suite.ts
+bun run tests/previewer-author.ts
 bun run tests/reviewer-status.ts
 bun run tests/previewer-context.ts
 bun run tests/previewer-probes.ts

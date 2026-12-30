@@ -76,12 +76,12 @@ Abre `nein`, entra en Pi y cuenta qué necesitas. El agente elige las skills y n
 
 | CLASE | CUÁNDO | MODELO |
 | :--- | :--- | :--- |
-| **mecánico** | Textos, estilos, interfaz sin lógica | `gpt-6-luna` · high |
-| **ordinario** | Comportamiento acotado | `gpt-6.2-sol` · medium |
-| **riesgo** | Datos, permisos, contratos, concurrencia, despliegue | `gpt-6.2-sol` · high |
-| **abierto** | Diseño sin cerrar | `gpt-6.2-sol` · high |
+| **mecánico** | Textos, estilos, interfaz sin lógica | `claude-opus-5-6` · medium |
+| **ordinario** | Comportamiento acotado | `claude-opus-5-6` · medium |
+| **riesgo** | Datos, permisos, contratos, concurrencia, despliegue | `claude-opus-5-6` · medium |
+| **abierto** | Diseño sin cerrar | `claude-opus-5-6` · medium |
 
-Un prefijo (`[luna]`, `[sol high]`) o `/nein:modo` lo fija a mano; `/nein:models` abre el panel de la tabla, que se puede guardar como perfil con nombre para cambiar entre varias; si la cuota corta un turno, n_ein ofrece pasar a otro perfil además de esperar. El reparto sale del [banco del 5 de octubre](evals/results/2026-10-05-modelos-de-trabajo.md), medido con Sol 6; Sol 6.2 entró el 11 de diciembre sin banco propio. Opcional: **abierto** puede ir a Opus 5.5 high con tu suscripción de Claude (`claude-bridge/claude-opus-5-5` en el panel); Opus diseña y decide, y tras «hazlo» la obra sigue en Sol o Luna. La línea de estado de Pi enseña la cuota de Codex y de Claude. [Guía](docs/guia.md#modelos-por-encargo).
+Por defecto todas van a Opus 5.6 medium con tu suscripción de Claude (`nein claude` una vez para entrar); `/nein:models` abre el panel de la tabla para dar a cada clase el suyo y guardarla como perfil con nombre. Un prefijo (`[luna]`, `[sol]`, `[sol high]`) o `/nein:modo` pide otro modelo o clase para ese encargo; si la cuota corta un turno, n_ein ofrece pasar a otro perfil además de esperar. Las revisiones las hace otra familia: lo que escribe Claude lo revisa Astra 6.3 high, y lo que escribe ChatGPT, Opus 5.6 high. La línea de estado de Pi enseña la cuota de Codex y de Claude. [Decisión](docs/decisiones/2026-12-30-otro-modelo-revisa.md). [Guía](docs/guia.md#modelos-por-encargo).
 
 ---
 

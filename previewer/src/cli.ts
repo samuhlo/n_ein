@@ -14,6 +14,7 @@ import { parseArgs } from "node:util";
 import { announce, launch, riskLine } from "./background.ts";
 import { review } from "./engine.ts";
 import { probeLabel } from "./probe-result.ts";
+import { selfReviewed } from "./reviewer.ts";
 import { headline } from "./suite.ts";
 import { current as currentOf, resolveRange, type Range } from "./git.ts";
 import { handoffBrief } from "./handoff.ts";
@@ -260,7 +261,8 @@ try {
     console.log(`// 000  REVISIÓN ${run.status.toUpperCase()}`);
     if (run.error) console.log(`▏ ${run.error}`);
     console.log(`▏ modelo: ${run.model} · ${run.thinking}`);
-    if (run.fallback) console.log(`▏ revisó el de respaldo: ${run.fallback.requested} no estaba disponible (${run.fallback.reason})`);
+    if (run.author) console.log(`▏ escrito con: ${run.author}`);
+    if (run.fallback) console.log(`▏ ${wordsFor("es").modelFallback(run.model, run.fallback.requested, run.fallback.reason, selfReviewed(run.author, run.model))}`);
     if (run.spec) console.log(run.spec.source === "none" ? `▏ sin especificación: ${run.spec.note}`
       : `▏ especificación: ${run.spec.path} ${run.spec.source === "head" ? "del head" : `del árbol de trabajo, fuera de git · modificado ${run.spec.modified}`}`);
     if (run.risk) console.log(`▏ riesgo declarado: ${run.risk}`);
