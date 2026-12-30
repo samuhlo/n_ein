@@ -38,8 +38,9 @@ async function until(what: string, ready: () => boolean): Promise<void> {
   for (let tries = 0; tries < 300; tries++) { if (ready()) return; await Bun.sleep(50); }
   assert.fail(`no llegó: ${what} · ${JSON.stringify(last())}`);
 }
-/** La copia ya existe: el revisor de mentira está esperando. */
-const working = (): Promise<void> => until("la revisión en marcha", () => last()?.status === "running" && existsSync(copiesRoot(repo)) && readdirSync(copiesRoot(repo)).length > 0);
+/** La copia ya existe y dice de quién es: muerta antes de eso, nadie podría recogerla. */
+const working = (): Promise<void> => until("la revisión en marcha", () => last()?.status === "running" && existsSync(copiesRoot(repo))
+  && readdirSync(copiesRoot(repo)).some((name) => existsSync(join(copiesRoot(repo), name, ".git/previewer-owner"))));
 
 try {
   // [FLOW] Parar la que está en marcha la deja cancelada y borra su copia
