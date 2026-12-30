@@ -7,7 +7,7 @@
 import { strict as assert } from "node:assert";
 import { mkdirSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { argv, bench } from "./screen.ts";
+import { argv, bench, FakeTerminal, until } from "./screen.ts";
 import { FakeEngine } from "./player.ts";
 import { STILL, SURVEY } from "./scripts.ts";
 
@@ -19,6 +19,27 @@ const { Session } = await import("../../session/src/session.ts");
 const { animated } = await import("../../session/src/motion.ts");
 type Options = ConstructorParameters<typeof Session>[1];
 type Engine = ConstructorParameters<typeof Session>[0];
+
+// [UI] Con la App y su reloj de verdad: una respuesta que llega letra a letra avanza seguida, no cada 80 ms
+{
+  const { App } = await import("../../session/src/app.ts"), { Stored } = await import("../../session/src/stored.ts");
+  const engine = new FakeEngine({ ...STILL, name: "" }, () => SURVEY), terminal = new FakeTerminal();
+  const app = new App(engine, { project, packageRoot: "", channel: "dev", lang: "es", resumed: false, stored: new Stored("", "dev"), terminal, sessions: async () => [] });
+  app.start();
+  await until("abre", () => terminal.running && app.session.loaded, () => terminal.written);
+  app.session.startTurn("hola");
+  const steps: number[] = [];
+  let shown = 0;
+  for (const start = performance.now(); performance.now() - start < 1_500;) {
+    engine.tell({ type: "text", block: 0, text: "a" });
+    await Bun.sleep(20);
+    const seen = app.session.entries.at(-1)?.seen ?? 0;
+    if (seen > shown) { shown = seen; steps.push(performance.now()); }
+  }
+  await app.stop();
+  const gaps = steps.slice(1).map((at, index) => at - steps[index]!).sort((a, b) => a - b);
+  assert.ok(gaps[gaps.length >> 1]! < 60, `mediana entre avances: ${gaps[gaps.length >> 1]} ms`);
+}
 
 const LOADING = "recuperando la sesión…";
 let now = 1_000_000;

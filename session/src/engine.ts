@@ -42,7 +42,7 @@ export type EngineEvent =
   | { type: "queue"; steering: string[]; followUp: string[] }
   | { type: "text"; block: number; text: string }
   | { type: "thinking"; block: number; text: string }
-  | { type: "message"; blocks: Block[]; stop: string; error?: string }
+  | { type: "message"; blocks: Block[]; stop: string; error?: string; /** Quién respondió, tal como lo llama Pi. */ provider?: string }
   | { type: "toolStart"; id: string; name: string; args: Args }
   | { type: "toolEnd"; id: string; name: string; output: string; details?: Args; failed?: boolean; ran: boolean }
   | { type: "question"; question: Question }

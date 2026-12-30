@@ -77,6 +77,11 @@ for (const one of wrong) console.log(`× ${one}`);
   };
   assert.deepEqual(reveal(80), [300, 500, 633]);
   assert.ok(Math.abs(reveal(30).at(-1)! - 633) < 12, `${reveal(30)}`);
+  // El reloj del sistema puede atrasarse a media respuesta: lo leído no se va.
+  const back = { motion: "full", working: true, turnAt: 0, message: 0, now: 1_000, revealed: 1_600, entries: [{ kind: "text", message: 0, text: "a".repeat(900), seen: 300, rev: 0 }] } as unknown as Session;
+  assert.ok(pace(back) >= 0 && pace(back) <= 33, `${pace(back)}`);
+  advance(back);
+  assert.equal(back.entries[0]!.seen, 300);
   assert.deepEqual([frameDelay(1_000), frameDelay(16), frameDelay(4)], [0, 0, 12]);
 }
 console.log(`sesión: ${seen.size} guiones y ${frames} pantallas ${update ? "guardadas" : "comparadas"}, movimiento medido, ${wrong.length} fallos`);

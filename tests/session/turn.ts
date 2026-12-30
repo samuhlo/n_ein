@@ -7,7 +7,7 @@
 // =============================================================================
 import { strict as assert } from "node:assert";
 import { execFileSync, spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { chmodSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { connect } from "node:net";
 import { join } from "node:path";
 import { argv, bench, FakeTerminal, KEY, root, until } from "./screen.ts";
@@ -158,6 +158,11 @@ terminal.press(KEY.esc, KEY.tab, "y");
 assert.equal(readFileSync(join(area, "n-ein-copiado.txt"), "utf8"), "TUI_DONE tras la herramienta.\n", "sin portapapeles, lo copiado va a un fichero");
 await seen("copiado en");
 assert.equal(statSync(join(area, "n-ein-copiado.txt")).mode & 0o777, 0o600);
+// Uno que ya estaba a la vista de otros se sustituye por uno privado.
+chmodSync(join(area, "n-ein-copiado.txt"), 0o644);
+terminal.press("y");
+await until("la segunda copia, privada", () => (statSync(join(area, "n-ein-copiado.txt")).mode & 0o777) === 0o600, screen);
+assert.deepEqual(readdirSync(area).filter((name) => name.startsWith("n-ein-copiado")), ["n-ein-copiado.txt"]);
 terminal.press(KEY.esc);
 send(`bash: cd "${project}" && ls`);
 await until("el principal, que no se nombra", () => !screen().includes("worktree  "), screen);
@@ -194,10 +199,17 @@ await idle("tras reintentar");
 // [FLOW] Sin login de Claude se dice la causa una vez y dónde entrar: el comando de Claude abriría otro hogar
 send("login caducado");
 await idle("tras el login caducado");
-await seen("nein --runtime claude");
+await seen("n-ein-claude-dev");
 assert.match(screen(), /\/login/);
+assert.doesNotMatch(screen(), /nein --runtime claude/, "el nein del PATH abriría el Claude de otra instalación");
 assert.equal(times("Failed to authenticate"), 1, screen());
 assert.doesNotMatch(screen(), /claude auth login|setup-token/);
+const before = s.entries.length;
+send("login caducado google");
+await idle("tras el login caducado de Google");
+const told = s.entries.slice(before).map((entry) => entry.text).join("\n");
+assert.match(told, /Run \/login to sign in again[^]*nein-setup/);
+assert.doesNotMatch(told, /Claude de n_ein/, "entrar en Claude no arregla el de Google");
 
 // [FLOW] Si Pi cae se dice la causa, lo pendiente no se ejecuta y r reabre la sesión guardada
 mkdirSync(join(project, "victima"));

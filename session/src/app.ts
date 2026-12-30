@@ -4,7 +4,7 @@
 // mientras algo se mueva y presta la pantalla a $EDITOR. Se cumple `closed`
 // cuando Pi ha terminado y la terminal queda libre.
 // =============================================================================
-import { writeFileSync } from "node:fs";
+import { renameSync, rmSync, writeFileSync } from "node:fs";
 import type { Terminal } from "@earendil-works/pi-tui";
 import { Display } from "./display.ts";
 import type { Engine } from "./engine.ts";
@@ -30,12 +30,22 @@ export type AppOptions = {
   terminal?: Terminal;
 };
 
+/** [AUTH] Escribe un fichero que solo lee su dueño. Se sustituye entero: escribir sobre uno que ya estaba conservaría sus permisos. */
+function keepPrivate(path: string, text: string): void {
+  const temporary = `${path}.${process.pid}.tmp`;
+  rmSync(temporary, { force: true });
+  writeFileSync(temporary, text, { mode: 0o600, flag: "wx" });
+  renameSync(temporary, path);
+}
+
 export class App {
   readonly closed: Promise<void>;
   readonly session: Session;
   private readonly display: Display;
   private frame: ReturnType<typeof setTimeout> | undefined;
   private clock: ReturnType<typeof setTimeout> | undefined;
+  /** Cuándo late el reloj ya puesto. */
+  private due = 0;
   private paintedAt = 0;
   private lent = false;
 
@@ -54,7 +64,7 @@ export class App {
       remember: (id) => stored.remember(id),
       saveHideThinking: (hideThinking) => stored.prefer({ hideThinking }),
       saveMotion: (motion) => stored.prefer({ motion }),
-      copy: (text) => { if (copyTo) this.session.run(async () => writeFileSync(copyTo, text.endsWith("\n") ? text : `${text}\n`, { mode: 0o600 })); else this.display.copy(text); },
+      copy: (text) => { if (copyTo) this.session.run(async () => keepPrivate(copyTo, text.endsWith("\n") ? text : `${text}\n`)); else this.display.copy(text); },
       notify: (text) => this.display.notify(text),
       edit: (path, line) => this.edit(path, line),
       leave: () => { void this.stop().finally(finish); },
@@ -88,8 +98,13 @@ export class App {
 
   // Un solo reloj, y solo mientras algo de la pantalla cambie con el tiempo.
   private wind(): void {
-    if (this.clock || !animated(this.session)) return;
-    this.clock = setTimeout(() => { this.clock = undefined; this.session.tick(); }, pace(this.session));
+    if (!animated(this.session)) return;
+    const wait = pace(this.session), due = performance.now() + wait;
+    // Con el reloj puesto a 80 ms puede llegar texto, que pide el suyo antes.
+    if (this.clock && this.due <= due) return;
+    clearTimeout(this.clock);
+    this.due = due;
+    this.clock = setTimeout(() => { this.clock = undefined; this.session.tick(); }, wait);
   }
 
   private async edit(path: string, line: number): Promise<void> {

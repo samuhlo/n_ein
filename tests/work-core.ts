@@ -92,6 +92,14 @@ assert.equal(english.tasks[0]?.state, "waiting");
 
 // [CORE] La rama, de .git/HEAD; con HEAD suelto no hay rama.
 assert.equal(branchFromHead("ref: refs/heads/feat/doc\n"), "feat/doc");
+// [AUTH] Lo escribe quien haga el proyecto y se pinta en la terminal: sin secuencias ni marcas que reordenen, y cada tarea en su línea.
+{
+  const dirty = "# Tí\x1b]0;otro\x07tulo\n\nObjetivo: ro\x1b[31mjo\u202e y\x9b1m\x07 más\x1b]52;c;\n\n## Tareas\n\n- [ ] T1 · u\x1b[2Jno\n- [ ] T2 · d\x1bPq\nos\n", read = parseWork(dirty);
+  assert.doesNotMatch(JSON.stringify(read), /\\u001b|\\u0007|[\x7f-\x9f\u202a-\u202e]/);
+  assert.deepEqual([read.title, read.tasks[0]?.text, read.tasks.map((task) => task.line)], ["Título", "T1 · uno", [6, 7]], "la línea sigue siendo la del fichero");
+  assert.match(read.objective, /^rojo y/);
+}
+
 assert.equal(branchFromHead("4f3c2a1b0e9d8c7b6a5f4e3d2c1b0a9f8e7d6c5b\n"), null);
 
 // [CORE] El activo: la rama de su cabecera; si no, el WORK.md de la raíz; si no, el único abierto que no espera.

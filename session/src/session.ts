@@ -19,6 +19,7 @@ import type { DiffRow } from "./difftext.ts";
 import { Editor } from "./editor.ts";
 import type { Args, Command, Engine, EngineEvent, Stats } from "./engine.ts";
 import { modelsLayer, type ModelsView } from "./models.ts";
+import { claudeCommand } from "./external.ts";
 import { advance, animate, easeRail, SETTLE_MS, TURN_MS, type Motion, type Toast } from "./motion.ts";
 import { helpLayer, openPalette, pickerLayer, type Picker } from "./navigate.ts";
 import type { Painter } from "./paint.ts";
@@ -132,7 +133,8 @@ const LEAVE_WINDOW_MS = 2_000;
 const EDITS = new Set(["edit", "write"]);
 // Apuntar algo en los documentos de trabajo no es empezar otro encargo.
 const WORK_DOC = /(^|\/)docs\/work\//;
-const NO_CREDENTIALS = /no credentials|api key|not logged in|log ?in required/i;
+const NO_CREDENTIALS = /no credentials|api key|not logged in|log ?in required|run \/login\b/i;
+const CLAUDE = "claude-bridge";
 // El arreglo con que Claude Code cierra sus fallos de login. Fuera de n_ein ese comando entra en ~/.claude, que no es el hogar del puente.
 const CLAUDE_LOGIN = /[.\s·]*\b(?:please )?run (?:`?claude auth login\b|\/login\b)[^]*$/i;
 
@@ -491,7 +493,7 @@ export class Session {
   }
 
   private finishMessage(event: Extract<EngineEvent, { type: "message" }>): void {
-    const failed = event.stop === "error", error = event.error ?? "", noClaude = failed && CLAUDE_LOGIN.test(error);
+    const failed = event.stop === "error", error = event.error ?? "", noClaude = failed && event.provider === CLAUDE && CLAUDE_LOGIN.test(error);
     // El contenido definitivo manda sobre lo acumulado; un bloque vacío no deja hueco.
     for (const block of event.blocks) {
       // RUIDO -> El puente manda ese fallo también como respuesta: se dice una vez, en el aviso.
@@ -503,7 +505,7 @@ export class Session {
     if (failed) {
       const reason = (noClaude ? error.replace(CLAUDE_LOGIN, "") : error) || this.w.failed;
       this.note("error", reason);
-      if (noClaude) this.note("warning", this.w.claudeLogIn);
+      if (noClaude) this.note("warning", this.w.claudeLogIn(claudeCommand(this.options.packageRoot)));
       else if (NO_CREDENTIALS.test(reason)) this.note("warning", this.w.logIn);
     }
     if (this.working) this.phase = "thinking";

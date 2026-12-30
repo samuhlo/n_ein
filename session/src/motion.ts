@@ -86,7 +86,8 @@ export const frameDelay = (sincePainted: number): number => Math.max(0, FRAME_MS
 /** Enseña un tercio de lo que falta cada 80 ms, y su parte si pasó menos: alcanza al proveedor sin saltos. */
 export function advance(s: Session): void {
   if (s.motion !== "full" || !s.working) return;
-  const part = Math.min(1, (s.now - s.revealed) / TICK_MS), share = 1 - (2 / 3) ** part, least = Math.ceil(REVEAL_LEAST * part);
+  // BLINDAJE -> El reloj del sistema puede atrasarse a media respuesta: lo ya enseñado no retrocede.
+  const part = Math.max(0, Math.min(1, (s.now - s.revealed) / TICK_MS)), share = 1 - (2 / 3) ** part, least = Math.ceil(REVEAL_LEAST * part);
   s.revealed = s.now;
   for (let index = s.entries.length - 1; index >= s.turnAt; index--) {
     const entry = s.entries[index]!;
@@ -166,8 +167,8 @@ export function animated(s: Session): boolean {
 /** Si queda texto llegado por enseñar. */
 const revealing = (s: Session): boolean => s.motion === "full" && s.working && s.entries.slice(s.turnAt).some((entry) => pacing(s, entry) && entry.seen < entry.text.length);
 
-/** Cada cuánto late el reloj: doce veces por segundo, treinta con texto llegando, dos en calma y una, para los segundos, con él apagado. */
-export const pace = (s: Session): number => (revealing(s) ? REVEAL_MS : TICK_MS * { full: 1, calm: 6, off: 12 }[s.motion]);
+/** Cada cuánto late el reloj: doce veces por segundo, treinta con texto llegando, contadas desde el último trozo, dos en calma y una, para los segundos, con él apagado. */
+export const pace = (s: Session): number => (revealing(s) ? Math.max(0, Math.min(REVEAL_MS, REVEAL_MS - (s.now - s.revealed))) : TICK_MS * { full: 1, calm: 6, off: 12 }[s.motion]);
 
 const NEXT: Record<Motion, Motion> = { full: "calm", calm: "off", off: "full" };
 

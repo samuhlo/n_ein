@@ -6,7 +6,7 @@
 // uso: bun tests/launcher/state.ts [--update]
 // =============================================================================
 import { strict as assert } from "node:assert";
-import { existsSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { compareVersions, parseVersion } from "../../launcher/src/release.ts";
 import { cycleLang, forgetTuiSession, langRows, loadState, type AppState } from "../../launcher/src/state.ts";
@@ -33,6 +33,16 @@ for (const site of sites) { enter(site); seen.set(`datos ${site.name}`, written(
 const update = process.argv.includes("--update"), wrong = compareRecorded(join(import.meta.dir, "data"), seen, update);
 for (const one of wrong) console.log(`× ${one}`);
 assert.equal(wrong.length, 0);
+
+// [AUTH] El nombre de la carpeta lo pone quien haga el proyecto: no lleva órdenes a la terminal, y se abre la de verdad
+{
+  const site = sites[0]!, strange = join(site.project, "ro\x1b[31mjo\n\x1b]0;x\x07fin");
+  enter(site);
+  mkdirSync(strange);
+  const { home: { name }, views } = await loadState(site.root, strange);
+  assert.equal(name, "rojo fin");
+  assert.doesNotMatch(JSON.stringify(views), /\\u00[01][0-9a-f]|\\n/);
+}
 
 // [FLOW] El idioma se cambia desde la vista y se guarda; un fichero que no se entiende no se pisa
 const busy = sites.find((site) => site.name === "un encargo en marcha")!, broken = sites.find((site) => site.name === "ajustes rotos y HEAD suelto")!;
