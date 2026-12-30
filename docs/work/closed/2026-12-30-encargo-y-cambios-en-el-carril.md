@@ -1,15 +1,15 @@
 # El encargo y los cambios, siempre a la vista
 
-Estado: activo · Rama: feat/encargo-que-permanece · Tests: `./scripts/check.sh`
-Autorización: investigar y proponer una solución («investiga esto, y busca una solucion que sea vistosa y buena», 30 dic). Después, por el selector: «Por pasos», «Solo cuando empieza otro» y «Sí, en la conversación nueva», que autoriza construirlo. Subir la rama, PR, fusionar y publicar esperan a que lo pida.
+Estado: cerrado · Rama: feat/encargo-que-permanece · Tests: `./scripts/check.sh`
+Autorización: investigar y proponer una solución («investiga esto, y busca una solucion que sea vistosa y buena», 30 dic). Después, por el selector: «Por pasos», «Solo cuando empieza otro» y «Sí, en la conversación nueva», que autoriza construirlo. Después, «Subirla y abrir la PR ya», sin revisión. Fusionar y publicar esperan a que lo pida.
 Objetivo: que el encargo no desaparezca del panel y que los cambios se lean de un vistazo
-Siguiente: que Samu decida si se sube la rama y se abre la PR; P3 sigue en su [plan](2026-12-30-mejoras-tras-gentle-shell.md). Contarle a Samu cada paso en palabras normales.
+Siguiente: fusionar la PR cuando Samu lo pida. De los cambios pendientes eligió T5, en su propia rama.
 
 ## Pedidos
 
 - P1. «Porque se borro de aqui el encargo y cambios ?? Es algo, que siempre se esta borrando, y me acaba por molestar» → `chooseWorkDoc` en `work-core.ts`, que usan el carril, el TODO, el banner, el launcher y la barra de Claude; y `changesOf` en `session/src/project.ts` → sonda: cambiar de rama, cerrar el encargo y fusionarlo sin que el panel se quede vacío.
 - P2. «que aparezcan en cambios mil cambios pequeños ( igual seria mejor tener cambios globales y cambios mas pequeños dentro de esos, para que sea mas facil su lectura )» → carril y vista de cambios → sonda: una rama de 50 ficheros se lee en menos de diez líneas y cada grupo se abre.
-- P3. «me gustaria repasar los cambios pendientes, y mirar si me pongo con ellos» → [plan](2026-12-30-mejoras-tras-gentle-shell.md), T5 a T8.
+- P3. «me gustaria repasar los cambios pendientes, y mirar si me pongo con ellos» → [plan](../2026-12-30-mejoras-tras-gentle-shell.md), T5 a T8.
 
 ## Lo averiguado
 
@@ -38,3 +38,4 @@ Siguiente: que Samu decida si se sube la rama y se abre la PR; P3 sigue en su [p
 ## Registro
 
 - 30 dic. Petición: «Voy reiniciar esta conversacion, y asi ponerme con el 0.15 y me gustaria repasar los cambios pendientes, y mirar si me pongo con ellos. Porque se borro de aqui el encargo y cambios ?? Es algo, que siempre se esta borrando, y me acaba por molestar. Tambien que aparezcan en cambios mil cambios pequeños ( igual seria mejor tener cambios globales y cambios mas pequeños dentro de esos, para que sea mas facil su lectura ) investiga esto, y busca una solucion que sea vistosa y buena».
+- Resultado: T2 en `29a421f` y T3 en `e2e0fa5`, con `./scripts/check.sh` en verde.
