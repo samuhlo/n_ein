@@ -1,0 +1,45 @@
+# Mejoras tras comparar con gentle-shell
+
+Estado: activo · Rama: feat/revisor-por-riesgo · Tests: `./scripts/check.sh`
+Autorización: dejar escrito el plan y el orden (30 dic). Construir cada tarea, subir la rama, abrir la PR, fusionar, publicar y actualizar la instalación esperan a que Samu lo pida.
+Objetivo: llevar a n_ein lo que marca diferencia de gentle-shell 5.6.1 sin perder su esencia: un agente, un modelo por encargo y Samu decidiendo.
+Siguiente: T1, cerrar la rama del revisor por riesgo.
+
+## Pedidos
+
+«Quiero que le hagas un analisis completo a su forma de trabajar, hagas comparacion con nein y me propongas los cambios que si marcarian diferencia sin perder la propia esencia de nein. Quiero que los clasifiques en cambios que realmente mejoren el codigo y resultados, y cambios de calidad de vida.»
+
+La primera parte, el revisor por riesgo (A1, A2, B2 y B5), está hecha en esta rama: [encargo cerrado](closed/2026-12-30-revisor-por-riesgo.md) y decisiones del 30 de diciembre sobre el [riesgo](../decisiones/2026-12-30-revisor-por-riesgo.md) y [quién revisa](../decisiones/2026-12-30-otro-modelo-revisa.md). Lo que queda, con su sonda:
+
+- P1. Entregar la rama → PR a `main`, 23 commits y 95 archivos, sin subir → sonda: CI en verde en Linux, con `tests/previewer-private.ts` ejecutado con `bwrap` y no saltado (`[PEND]`); y un encargo de riesgo cerrado desde `nein claude` que lanza la revisión con Astra.
+- P2 (B3). Cambios de toda la rama en el carril, alternando con «sin commit» → `session/src/project.ts` (`changesOf` y `diffOf` comparan con `HEAD`), carril y vista de cambios → sonda: tras un commit, lo hecho sigue a la vista. Samu lo echó en falta el 30 de diciembre: «no veo cambios ni encargos en nein».
+- P3 (A3). Segunda revisión incremental → motor de `previewer`; las cadenas ya tienen parte de la mecánica → sonda: revisar tras un arreglo mira solo lo nuevo y los hallazgos abiertos, y tarda menos que las dos completas de esta rama (9,7 y 15,2 min).
+- P4 (A4). Avisos al hacer commit → extensión de Pi → sonda: tras un commit dice las líneas acumuladas de la rama, y un commit con marcas de conflicto se rechaza nombrando `ruta:línea`. Motivo: 12 de las 24 fusiones entre el 3 y el 30 de diciembre pasan de 400 líneas, sin docs ni lockfiles.
+- P5 (A5). Línea `Añadidos:` al cerrar, con lo que nadie pidió y su motivo → `flow.md`, paso 8 → sonda: encargos reales con Pi, uno con añadidos y otro sin ellos. gentle-shell tampoco lo ha medido.
+- P6 (B1). Panel `/ajustes`: movimiento, razonamiento, carril, ratón, avisos, Moshi, umbral de contexto y tecla de la paleta → `nein tui` y Pi → sonda: cambiar cada ajuste sin variables de entorno y que se conserve. La variable, si está, manda y se ve.
+- P7 (B4). Panel `/uso`: consumo por modelo y proyecto, y hallazgos válidos del revisor → sesiones guardadas y `previewer.db` → sonda: cuadra con una sesión contada a mano; un coste desconocido no sale como cero.
+- P8 (A6). Dos revisores de familias distintas, solo como experimento → `evals/previewer/` → sonda: banco frente a uno solo, con fallos encontrados, falsas alarmas, tiempo y coste. En Prelo, dos pasadas sumaron 22 grupos de fallos y compartieron 8; en el banco del 21 de octubre, otra familia apenas aportó.
+
+## Decisiones
+
+- **Orden elegido por Samu:** primero cerrar la rama. El resto va en el orden propuesto y se confirma al empezar cada uno.
+- **Cada tarea, desde T2, en su propia rama desde `main`.**
+- **Fuera:** el motor RDD y sus lentes, un refutador de hallazgos, escritores y exploradores delegados, delegación total, Engram, cambio automático de modelo, voz, torre, app de escritorio, intercom y música. Los motivos están en la [decisión](../decisiones/2026-12-30-revisor-por-riesgo.md).
+
+## Tareas
+
+- [ ] T1 · Cerrar la rama del revisor — P1: PR, CI en Linux y disparo desde Claude Code. Blocked by: none.
+- [ ] T2 · Cambios de toda la rama en el carril — P2. Blocked by: T1.
+- [ ] T3 · Segunda revisión incremental — P3. Blocked by: T1.
+- [ ] T4 · Avisos al hacer commit — P4. Blocked by: T1.
+- [ ] T5 · Línea `Añadidos:` al cerrar — P5. Blocked by: T1.
+- [ ] T6 · Panel `/ajustes` — P6. Blocked by: T1.
+- [ ] T7 · Panel `/uso` — P7. Blocked by: T1.
+- [ ] T8 · Dos revisores, como experimento — P8. Blocked by: T3.
+
+## Registro
+
+- 30 dic. Samu, antes de `/clear`: «No habiamso hecho un plan de cosas por hacer???». Por el selector: dejarlo como encargo abierto y empezar por cerrar la rama.
+- La rama no ha tenido otra revisión después de corregir los diez hallazgos de Astra; se ofreció y no se ha decidido.
+- Hasta que la instalación se actualice, sus revisiones usan el modelo de la clase `riesgo`, que con el perfil `opus 5.6 medium` es Opus medium y no Astra.
+- El almacén de desarrollo (`~/.n_ein/dev/previewer`) ya está en el esquema 10: `main` no lo abre hasta fusionar. Hay copias en `backups/`.
