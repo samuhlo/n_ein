@@ -48,11 +48,13 @@ function scriptIn(manifest: string | null, name: string): string {
 }
 
 /** Opciones de los gestores que no llevan valor detrás: con otras no se adivina cuál es el nombre. */
-const PLAIN_FLAGS = new Set(["--silent", "-s", "--if-present", "--bun", "-b", "--smol"]);
+const PLAIN_FLAGS = new Set(["--silent", "-s", "--bun", "-b", "--smol"]);
 
 /** El script de package.json que un comando nombra y no está: `npm test`, `pnpm run check`. Vacío si se puede ejecutar o no se sabe. */
 function absentScript(command: string, manifest: string | null, copy: string): string {
-  const [manager = "", ...rest] = command.split(/\s+/), [verb = "", named = ""] = rest.filter((word) => !PLAIN_FLAGS.has(word));
+  // Con `--if-present` no es obligatorio, y tras un fallo solo `&&` se detiene.
+  if (/--if-present/.test(command) || /[;|&]/.test(command.replaceAll("&&", ""))) return "";
+  const [manager = "", ...rest] = [...command.matchAll(/"([^"]*)"|'([^']*)'|\S+/g)].map(([word, double, single]) => double ?? single ?? word), [verb = "", named = ""] = rest.filter((word) => !PLAIN_FLAGS.has(word));
   // `bun test` es el ejecutor de bun.
   const name = verb === "run" ? named : manager !== "bun" && /^(t|test)$/.test(verb) ? "test" : "";
   if (!["npm", "pnpm", "yarn", "bun"].includes(manager) || !name || /^-|["'`$;|&<>()*?\\]/.test(name) || scriptIn(manifest, name)) return "";

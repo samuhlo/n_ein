@@ -138,6 +138,13 @@ try {
   assert.deepEqual([quiet.suite?.outcome, /en la base, .*no declara el script/.test(quiet.suite?.reason ?? "")], ["failed", true], JSON.stringify(quiet.suite));
   assert.equal((await run(project({ a: "1" }, { "pruébame.ts": 'console.log("corre")', ...doc("`bun run ./pruébame.ts`") }))).suite?.outcome, "passed");
 
+  // Con espacios hacen falta comillas; y lo que se pide «si está», o antes de un `;`, no es obligatorio.
+  const spaced = await run(project({ a: "1" }, { "mis pruebas.ts": "process.exit(3)", ...doc('`bun run --silent "./mis pruebas.ts"`') }));
+  assert.deepEqual([spaced.suite?.outcome, /en la base, .*no declara el script/.test(spaced.suite?.reason ?? "")], ["failed", true], JSON.stringify(spaced.suite));
+  const packed = { "package.json": JSON.stringify({ scripts: { test: "echo corre" } }) };
+  for (const command of ["npm run --if-present build && npm test", "npm run build --if-present && npm test", "npm run build; npm test"])
+    assert.equal((await run(project({ a: "1" }, { ...packed, ...doc(`\`${command}\``) }))).suite?.outcome, "passed", command);
+
   // [FLOW] Lo que la rama escribe en su comando no mueve la terminal de quien mira los avisos
   const write = process.stderr.write;
   let warned = "";
