@@ -8,7 +8,7 @@ Al comparar n_ein con gentle-shell 5.6.1, Samu preguntó por su RDD, su ODD y su
 - **No abre pestañas al acabar:** robaría el foco minutos después. Avisa por Herdr y en el carril.
 - **Lo decide el agente con el encargo delante,** no un gancho sobre rutas de archivos, que marcaría de más. Puede olvidarse; se comprobó con encargos reales, no se impone.
 - **Ninguno se queda sin revisar:** con otra revisión en marcha en la rama, la nueva espera su turno. Solo espera una: la más reciente ya contiene a las anteriores.
-- **Las credenciales habituales quedan cerradas a la lectura** (elegido por Samu, frente a una carpeta personal vacía, que rompería suites). La revisión corre sola código de la rama y de sus dependencias: recibe un entorno limpio y no lee `.ssh`, `.config`, las sesiones de los agentes ni el llavero. Una clave en otro sitio sigue siendo legible y la red queda abierta.
+- **Las credenciales habituales quedan cerradas a la lectura** (elegido por Samu, frente a una carpeta personal vacía, que rompería suites). La revisión corre sola código de la rama y de sus dependencias: recibe un entorno limpio y no lee `.ssh`, `.config`, las sesiones de los agentes, el llavero ni el entorno de otros programas abiertos. Una clave en otro sitio sigue siendo legible y la red queda abierta.
 
 Descartado de gentle-shell:
 

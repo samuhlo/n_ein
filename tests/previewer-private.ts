@@ -5,7 +5,7 @@
 // ellas, y lo que hace falta para trabajar sigue abierto.
 // =============================================================================
 import { strict as assert } from "node:assert";
-import { spawnSync } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
@@ -46,6 +46,24 @@ const { runGrouped } = await import("../previewer/src/grouped.ts");
       const { file, args } = box.wrap("security find-generic-password -s nein-no-existe");
       assert.match((await runGrouped(file, args, copy, 10_000)).output, /SearchCreateFromAttributes/, "el llavero está cerrado");
     }
+
+    // [FLOW] Las claves de otro programa abierto por la misma persona tampoco se ven
+    const other = spawn(process.execPath, ["-e", "console.log(1); await Bun.sleep(30_000)"], { env: { CLAVE_AJENA: "marca-ajena" }, stdio: ["ignore", "pipe", "ignore"] });
+    await new Promise((ready) => other.stdout.once("data", ready));
+    writeFileSync(join(copy, "mira.ts"), `import { dlopen, FFIType as t, ptr } from "bun:ffi";
+      import { readFileSync } from "node:fs";
+      let seen = "";
+      if (process.platform === "linux") try { seen = readFileSync("/proc/${other.pid}/environ", "latin1"); } catch {}
+      else {
+        const { symbols } = dlopen("libSystem.dylib", { sysctl: { args: [t.ptr, t.u32, t.ptr, t.ptr, t.ptr, t.u64], returns: t.i32 } });
+        const name = new Int32Array([1, 49, ${other.pid}]), size = new BigUint64Array([1048576n]), into = new Uint8Array(1048576);
+        if (symbols.sysctl(ptr(name), 3, ptr(into), ptr(size), null, 0n) === 0) seen = Buffer.from(into).toString("latin1");
+      }
+      console.log(seen.includes("marca-ajena") ? "visto" : "nada");`);
+    const look = async (shell: { file: string; args: string[] }): Promise<string> => (await runGrouped(shell.file, shell.args, copy, 10_000)).output;
+    assert.equal(await look({ file: process.execPath, args: ["mira.ts"] }), "visto", "sin aislamiento se ve: la prueba mide algo");
+    assert.equal(await look(box.wrap(`'${process.execPath}' mira.ts`)), "nada", "el entorno de otro proceso está a la vista");
+    other.kill();
   }
 
   // [FLOW] El modelo tampoco las abre con sus herramientas de leer

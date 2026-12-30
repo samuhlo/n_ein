@@ -44,6 +44,12 @@ export function writablePaths(copy: string): string[] {
   return [...new Set(candidates.filter((path) => existsSync(path)).map((path) => realpathSync(path)))];
 }
 
+/**
+ * Los argumentos y el entorno de otro proceso, claves incluidas: macOS los da por sysctl a cualquiera del mismo usuario.
+ * Van juntas: con una sola de las dos primeras reglas se siguen leyendo.
+ */
+const OTHER_PROCESSES = '(deny process-info*)(deny sysctl-read (sysctl-name-prefix "kern.procargs"))(allow process-info* (target self))';
+
 const usable = (file: string, args: string[]): boolean => spawnSync(file, [...args, "/usr/bin/true"], { stdio: "ignore" }).status === 0;
 
 export function sandboxFor(copy: string, origin: string): Sandbox {
@@ -57,13 +63,14 @@ export function sandboxFor(copy: string, origin: string): Sandbox {
     const quote = (path: string): string => `"${path.replace(/["\\]/g, "\\$&")}"`;
     // En SBPL gana la última regla que coincide: primero se niega toda escritura, después se abre lo permitido.
     const subpaths = (paths: string[]): string => paths.map((path) => `(subpath ${quote(path)})`).join(" ");
-    const profile = `(version 1)(allow default)(deny file-write*)(allow file-write* ${subpaths(writable)})(deny file-write* ${subpaths(closed)})${hidden.closed.length > 0 ? `(deny file-read-data ${subpaths(hidden.closed)})` : ""}${hidden.open.length > 0 ? `(allow file-read-data ${subpaths(hidden.open)})` : ""}(deny mach-lookup ${KEYCHAIN})`;
+    const profile = `(version 1)(allow default)(deny file-write*)(allow file-write* ${subpaths(writable)})(deny file-write* ${subpaths(closed)})${hidden.closed.length > 0 ? `(deny file-read-data ${subpaths(hidden.closed)})` : ""}${hidden.open.length > 0 ? `(allow file-read-data ${subpaths(hidden.open)})` : ""}(deny mach-lookup ${KEYCHAIN})${OTHER_PROCESSES}`;
     const args = ["-p", profile];
     if (usable(SANDBOX_EXEC, args)) return { kind: "sandbox-exec", wrap: (command) => ({ file: SANDBOX_EXEC, args: [...args, "/bin/bash", "-c", command] }) };
   }
   const bwrap = process.platform === "linux" ? findBwrap() : null;
   if (bwrap) {
-    const args = ["--ro-bind", "/", "/", "--dev", "/dev", "--proc", "/proc", ...writable.filter((path) => path !== "/dev").flatMap((path) => ["--bind", path, path]), ...closed.flatMap((path) => ["--ro-bind", path, path]),
+    // Sin espacio de procesos propio, /proc enseña el entorno de los demás programas del usuario.
+    const args = ["--unshare-pid", "--ro-bind", "/", "/", "--dev", "/dev", "--proc", "/proc", ...writable.filter((path) => path !== "/dev").flatMap((path) => ["--bind", path, path]), ...closed.flatMap((path) => ["--ro-bind", path, path]),
       // Una carpeta se tapa con una vacía y un archivo con nada; encima se vuelve a poner lo que hace falta.
       ...hidden.closed.flatMap((path) => (statSync(path).isDirectory() ? ["--tmpfs", path] : ["--ro-bind", "/dev/null", path])),
       ...hidden.open.flatMap((path) => [writable.includes(path) ? "--bind" : "--ro-bind", path, path])];
