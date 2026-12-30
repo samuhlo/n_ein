@@ -67,7 +67,7 @@ export type Run = {
   /** Capturas guardadas en la carpeta de la ejecución (`runDirOf`). */
   screenshots: Screenshot[];
   /** El proceso que la lleva; null en las anteriores al esquema 8. */
-  owner: Owner | null;
+  owner: (Owner & { /** Cuándo se pidió, si pudo esperar turno. */ asked?: number }) | null;
   /** El riesgo alto que declaró el encargo, si lo hubo. */
   risk: string | null;
   /** La suite del proyecto antes del modelo; null si no llegó a intentarse. */
@@ -122,9 +122,21 @@ export type RunResult = {
 // La v10 guarda qué revisión espera turno en cada rama.
 const SCHEMA = 10;
 /** Una revisión que espera a que acabe la que está en marcha en su rama, y el proceso que la espera. */
-export type Queued = { baseSha: string; headSha: string; risk: string; owner: Owner };
+export type Queued = { baseSha: string; headSha: string; risk: string; owner: Owner; /** Cuándo se pidió. */ asked: number };
 /** La rama ya tiene una revisión en marcha: quien pueda esperar, que espere. */
 export class BusyError extends Error {}
+/** Lo que se pide ya lo lleva otra revisión: de los mismos commits o de unos más nuevos. */
+export class CoveredError extends Error {}
+
+/** Si `one` se pidió después de `asked`. BLINDAJE -> Una hora futura es de antes de atrasar el reloj: no manda. */
+const later = (one: number | undefined, asked: number): boolean => one !== undefined && one > asked && one <= Date.now();
+
+const RISK_LIMIT = 300;
+/** El riesgo declarado, en una línea: se guarda, se enseña y viaja en el prompt del revisor. */
+export const riskLine = (...parts: (string | undefined)[]): string => parts.filter(Boolean).join(" · ").replace(/[\s\p{Cc}]+/gu, " ").trim().slice(0, RISK_LIMIT);
+
+type Commits = { baseSha: string; headSha: string };
+export const sameCommits = (one: Commits | null, other: Commits): boolean => one?.headSha === other.headSha && one.baseSha === other.baseSha;
 /** Sin dueño guardado solo queda la edad: ninguna revisión dura tanto. */
 const LOST_MS = 3 * 3_600_000;
 const INTERRUPTED = "interrumpida: el proceso que revisaba terminó sin cerrarla";
@@ -341,43 +353,57 @@ export class ReviewStore {
     return waiting && alive(waiting.owner) ? waiting : null;
   }
 
-  /** Se pone a la cola. Solo cabe una: sustituye a la que esperase, cuyo trabajo ya está en la rama, y se queda también con su riesgo. */
-  enqueue(sessionId: string, range: { baseSha: string; headSha: string }, risk: string): Queued {
+  /**
+   * Se pone a la cola, donde solo cabe una: la que se pidió más tarde, que contiene a las demás, con el riesgo de todas.
+   * Null si ya espera otra más nueva. Manda cuándo se pidió y no cuándo llega: un proceso puede tardar en arrancar.
+   */
+  enqueue(sessionId: string, range: Commits, risk: string, asked: number): Queued | null {
     return this.db.transaction(() => {
-      const before = this.queued(sessionId)?.risk ?? "";
-      const mine: Queued = { baseSha: range.baseSha, headSha: range.headSha, risk: [before, risk].filter(Boolean).join(" · "), owner: self() };
-      this.db.query("UPDATE sessions SET queued = ? WHERE id = ?").run(JSON.stringify(mine), sessionId);
-      return mine;
+      const before = this.queued(sessionId), late = later(before?.asked, asked);
+      const kept: Queued = { ...(late && before ? before : { baseSha: range.baseSha, headSha: range.headSha, owner: self(), asked }), risk: riskLine(before?.risk, risk) };
+      this.db.query("UPDATE sessions SET queued = ? WHERE id = ?").run(JSON.stringify(kept), sessionId);
+      return late ? null : kept;
     }).immediate();
   }
 
-  /** Si `waiting` conserva su sitio en la cola. */
+  /** Si `waiting` conserva su sitio en la cola; su riesgo puede haber crecido con el de otra. */
   holds(sessionId: string, waiting: Queued): boolean {
-    return this.db.query<{ queued: string | null }, [string]>("SELECT queued FROM sessions WHERE id = ?").get(sessionId)?.queued === JSON.stringify(waiting);
+    const now = this.queued(sessionId);
+    return now !== null && now.owner.pid === waiting.owner.pid && now.asked === waiting.asked && sameCommits(now, waiting);
   }
 
   /** Saca de la cola a `waiting`, o a la que haya. Dice si estaba: otra más nueva pudo ocupar su sitio. */
   dequeue(sessionId: string, waiting?: Queued): boolean {
-    const own = waiting ? JSON.stringify(waiting) : null;
-    return this.db.query("UPDATE sessions SET queued = NULL WHERE id = $id AND queued IS NOT NULL AND ($own IS NULL OR queued = $own)").run({ id: sessionId, own }).changes > 0;
+    return this.db.transaction(() => (!waiting || this.holds(sessionId, waiting))
+      && this.db.query("UPDATE sessions SET queued = NULL WHERE id = ? AND queued IS NOT NULL").run(sessionId).changes > 0).immediate();
   }
 
   recordSuite(runId: string, suite: Suite): void {
     this.db.query("UPDATE runs SET suite = ? WHERE id = ?").run(JSON.stringify(suite), runId);
   }
 
-  /** `alone`: no empieza si la sesión ya tiene otra en marcha o esperando; `turn` es el sitio en la cola de quien empieza, y lo deja. */
-  startRun(input: { sessionId: string; baseSha: string; headSha: string; model: string; thinking: string; alone?: boolean; turn?: Queued; risk?: string; author?: string | null;
+  /**
+   * `alone`: no empieza si la sesión ya tiene otra en marcha o esperando. `asked`: cuándo se pidió, para quien puede
+   * esperar turno. Se decide todo aquí, en una operación: mirado antes, otro proceso puede cambiarlo entre medias.
+   */
+  startRun(input: { sessionId: string; baseSha: string; headSha: string; model: string; thinking: string; alone?: boolean; asked?: number; risk?: string; author?: string | null;
     chain?: { revisionId: string; position: number; token: string } }): Run {
-    const id = randomUUID(), owner = JSON.stringify(self());
+    const id = randomUUID(), { asked } = input, owner = JSON.stringify({ ...self(), ...(asked === undefined ? {} : { asked }) });
+    let { risk = "" } = input;
     if (input.alone) this.reap();
     this.db.transaction(() => {
+      const waiting = input.alone ? this.queued(input.sessionId) : null;
+      if (asked !== undefined) {
+        const covers = this.runs(input.sessionId).some((run) => (run.status === "running" || run.status === "done") && (sameCommits(run, input) || later(run.owner?.asked, asked)));
+        if (covers || later(waiting?.asked, asked)) throw new CoveredError("otra revisión de la rama ya lleva estos commits");
+      }
       const busy = input.alone ? this.running(input.sessionId) : null;
       if (busy) throw new BusyError(`ya hay una revisión en marcha de esta rama, sobre ${busy.headSha.slice(0, 12)}; espera a que acabe o párala con «nein previewer stop»`);
       // GUARD -> Quien llega cuando la rama queda libre no adelanta a quien esperaba: acabaría vigente la más antigua.
-      if (input.turn ? !this.holds(input.sessionId, input.turn) : input.alone && this.queued(input.sessionId))
+      if (waiting && asked === undefined)
         throw new BusyError("hay otra revisión de esta rama esperando su turno; espera a que acabe o quítala con «nein previewer stop»");
-      if (input.turn) this.dequeue(input.sessionId, input.turn);
+      // La que esperaba, sea esta u otra anterior, va dentro: cede el sitio y su riesgo.
+      if (waiting) { this.dequeue(input.sessionId); if (waiting.owner.pid !== process.pid || waiting.asked !== asked) risk = riskLine(waiting.risk, risk); else ({ risk } = waiting); }
       if (input.chain) {
         const revision = this.db.query<{ session_id: string; plan: string; lease_token: string | null }, [string]>(
           "SELECT r.session_id,r.plan,c.lease_token FROM chain_revisions r JOIN chains c ON c.session_id=r.session_id WHERE r.id=?").get(input.chain.revisionId);
@@ -393,7 +419,7 @@ export class ReviewStore {
       }
       this.db.query(`INSERT INTO runs (id, session_id, base_sha, head_sha, model, thinking, status, started, owner, risk, author)
         VALUES ($id, $session, $base, $head, $model, $thinking, 'running', $started, $owner, $risk, $author)`).run({
-        id, owner, risk: input.risk || null, author: input.author ?? null, session: input.sessionId, base: input.baseSha, head: input.headSha, model: input.model, thinking: input.thinking, started: now(),
+        id, owner, risk: risk || null, author: input.author ?? null, session: input.sessionId, base: input.baseSha, head: input.headSha, model: input.model, thinking: input.thinking, started: now(),
       });
       if (input.chain) this.db.query("INSERT INTO chain_runs VALUES (?,?,?)").run(input.chain.revisionId, input.chain.position, id);
     }).immediate();

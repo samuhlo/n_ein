@@ -11,16 +11,16 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from "node:f
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
-import { announce, launch, reviewInTurn, riskLine } from "./background.ts";
+import { announce, launch, reviewInTurn, type Detached } from "./background.ts";
 import { review } from "./engine.ts";
 import { probeLabel } from "./probe-result.ts";
 import { selfReviewed } from "./reviewer.ts";
 import { headline } from "./suite.ts";
-import { current as currentOf, branchTip, resolveRange, type Range } from "./git.ts";
+import { current as currentOf, branchTip, resolveRange } from "./git.ts";
 import { handoffBrief } from "./handoff.ts";
 import { confirmed } from "./process.ts";
 import { sandboxFor } from "./sandbox.ts";
-import { ReviewStore, runDirOf, storePath } from "./store.ts";
+import { ReviewStore, riskLine, runDirOf, storePath } from "./store.ts";
 import { ChainStore, planChain, reviewChain } from "./chains.ts";
 import { ReviewData } from "./data.ts";
 import { openReviewer, printOnce, type Opened } from "./tui/open.ts";
@@ -258,7 +258,7 @@ for (const signal of ["SIGINT", "SIGTERM"] as const) process.once(signal, () => 
 try {
   const asked = { packageRoot, cwd: values.project ?? process.cwd(), prUrl: values.pr, risk, signal: controller.signal };
   const outcome = values.detached === undefined ? await review({ ...asked, base: values.base, head: values.head })
-    : await reviewInTurn({ ...asked, range: JSON.parse(values.detached) as Range });
+    : await reviewInTurn({ ...asked, ...(JSON.parse(values.detached) as Detached) });
   // Otra más nueva de la misma rama la sustituyó en la cola, y lleva dentro lo que esta iba a revisar.
   if (!outcome) process.exit(0);
   if (values.detached) await announce(outcome);
