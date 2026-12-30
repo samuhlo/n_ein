@@ -133,6 +133,8 @@ const EDITS = new Set(["edit", "write"]);
 // Apuntar algo en los documentos de trabajo no es empezar otro encargo.
 const WORK_DOC = /(^|\/)docs\/work\//;
 const NO_CREDENTIALS = /no credentials|api key|not logged in|log ?in required/i;
+// El arreglo con que Claude Code cierra sus fallos de login. Fuera de n_ein ese comando entra en ~/.claude, que no es el hogar del puente.
+const CLAUDE_LOGIN = /[.\s·]*\b(?:please )?run (?:`?claude auth login\b|\/login\b)[^]*$/i;
 
 export class Session {
   readonly w: Words;
@@ -489,16 +491,20 @@ export class Session {
   }
 
   private finishMessage(event: Extract<EngineEvent, { type: "message" }>): void {
+    const failed = event.stop === "error", error = event.error ?? "", noClaude = failed && CLAUDE_LOGIN.test(error);
     // El contenido definitivo manda sobre lo acumulado; un bloque vacío no deja hueco.
     for (const block of event.blocks) {
-      if (block.text.trim()) this.piece(block.thinking ? "thinking" : "text", block.index).text = block.text;
+      // RUIDO -> El puente manda ese fallo también como respuesta: se dice una vez, en el aviso.
+      if (noClaude && block.text.trim() === error.trim()) this.piece("text", block.index).text = "";
+      else if (block.text.trim()) this.piece(block.thinking ? "thinking" : "text", block.index).text = block.text;
     }
     this.message++;
-    this.turnFailed = event.stop === "error";
-    if (this.turnFailed) {
-      const reason = event.error || this.w.failed;
+    this.turnFailed = failed;
+    if (failed) {
+      const reason = (noClaude ? error.replace(CLAUDE_LOGIN, "") : error) || this.w.failed;
       this.note("error", reason);
-      if (NO_CREDENTIALS.test(reason)) this.note("warning", this.w.logIn);
+      if (noClaude) this.note("warning", this.w.claudeLogIn);
+      else if (NO_CREDENTIALS.test(reason)) this.note("warning", this.w.logIn);
     }
     if (this.working) this.phase = "thinking";
   }

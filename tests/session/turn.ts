@@ -191,6 +191,14 @@ await seen("reintento 1 de");
 await seen("TUI_DONE sin herramienta.");
 await idle("tras reintentar");
 
+// [FLOW] Sin login de Claude se dice la causa una vez y dónde entrar: el comando de Claude abriría otro hogar
+send("login caducado");
+await idle("tras el login caducado");
+await seen("nein --runtime claude");
+assert.match(screen(), /\/login/);
+assert.equal(times("Failed to authenticate"), 1, screen());
+assert.doesNotMatch(screen(), /claude auth login|setup-token/);
+
 // [FLOW] Si Pi cae se dice la causa, lo pendiente no se ejecuta y r reabre la sesión guardada
 mkdirSync(join(project, "victima"));
 send("bash: rm -rf victima");
