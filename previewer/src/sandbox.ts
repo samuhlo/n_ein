@@ -3,13 +3,15 @@
 // La guardia de texto no ve un `cd ../..`: el sistema operativo sí. Cada comando
 // del revisor y cada sonda solo pueden escribir en la copia, los temporales y
 // las cachés de herramientas (instalar dependencias, compilar): el resto del
-// disco, incluido el repositorio del usuario, queda en solo lectura. `sandbox-exec`
+// disco, incluido el repositorio del usuario, queda en solo lectura, y lo que
+// guarda credenciales (private.ts) ni siquiera se lee. `sandbox-exec`
 // en macOS, `bwrap` en Linux si está instalado. Sin ninguno, o dentro de otro
 // aislamiento que no deja anidar, queda la guardia de texto y la revisión lo dice.
 // =============================================================================
 
+import { cleanEnv, privatePaths } from "./private.ts";
 import { spawn, spawnSync } from "node:child_process";
-import { existsSync, realpathSync } from "node:fs";
+import { existsSync, realpathSync, statSync } from "node:fs";
 import { homedir, tmpdir } from "node:os";
 import { join } from "node:path";
 import type { BashOperations } from "@earendil-works/pi-coding-agent";
@@ -17,6 +19,8 @@ import type { BashOperations } from "@earendil-works/pi-coding-agent";
 export type Sandbox = { kind: "sandbox-exec" | "bwrap" | "injected" | "none"; wrap: (command: string) => { file: string; args: string[] } };
 
 const SANDBOX_EXEC = "/usr/bin/sandbox-exec";
+/** El llavero responde por aquí, sin pasar por sus archivos. */
+const KEYCHAIN = '(global-name "com.apple.SecurityServer") (global-name "com.apple.securityd.xpc")';
 const KILL_GRACE_MS = 5_000;
 
 function findBwrap(): string | null {
@@ -45,17 +49,21 @@ export function sandboxFor(copy: string, origin: string): Sandbox {
   const writable = writablePaths(copy);
   // BLINDAJE -> El original se cierra al final aunque viva bajo una ruta permitida (un temporal, una caché).
   const closed = [...new Set([origin, realpathSync(origin)])];
+  const hidden = privatePaths(copy, origin);
   if (process.platform === "darwin" && existsSync(SANDBOX_EXEC)) {
     const quote = (path: string): string => `"${path.replace(/["\\]/g, "\\$&")}"`;
     // En SBPL gana la última regla que coincide: primero se niega toda escritura, después se abre lo permitido.
     const subpaths = (paths: string[]): string => paths.map((path) => `(subpath ${quote(path)})`).join(" ");
-    const profile = `(version 1)(allow default)(deny file-write*)(allow file-write* ${subpaths(writable)})(deny file-write* ${subpaths(closed)})`;
+    const profile = `(version 1)(allow default)(deny file-write*)(allow file-write* ${subpaths(writable)})(deny file-write* ${subpaths(closed)})${hidden.closed.length > 0 ? `(deny file-read-data ${subpaths(hidden.closed)})` : ""}${hidden.open.length > 0 ? `(allow file-read-data ${subpaths(hidden.open)})` : ""}(deny mach-lookup ${KEYCHAIN})`;
     const args = ["-p", profile];
     if (usable(SANDBOX_EXEC, args)) return { kind: "sandbox-exec", wrap: (command) => ({ file: SANDBOX_EXEC, args: [...args, "/bin/bash", "-c", command] }) };
   }
   const bwrap = process.platform === "linux" ? findBwrap() : null;
   if (bwrap) {
-    const args = ["--ro-bind", "/", "/", "--dev", "/dev", "--proc", "/proc", ...writable.filter((path) => path !== "/dev").flatMap((path) => ["--bind", path, path]), ...closed.flatMap((path) => ["--ro-bind", path, path])];
+    const args = ["--ro-bind", "/", "/", "--dev", "/dev", "--proc", "/proc", ...writable.filter((path) => path !== "/dev").flatMap((path) => ["--bind", path, path]), ...closed.flatMap((path) => ["--ro-bind", path, path]),
+      // Una carpeta se tapa con una vacía y un archivo con nada; encima se vuelve a poner lo que hace falta.
+      ...hidden.closed.flatMap((path) => (statSync(path).isDirectory() ? ["--tmpfs", path] : ["--ro-bind", "/dev/null", path])),
+      ...hidden.open.flatMap((path) => [writable.includes(path) ? "--bind" : "--ro-bind", path, path])];
     if (usable(bwrap, args)) return { kind: "bwrap", wrap: (command) => ({ file: bwrap, args: [...args, "/bin/bash", "-c", command] }) };
   }
   return { kind: "none", wrap: plain };
@@ -71,7 +79,7 @@ export function sandboxedOperations(sandbox: Sandbox): BashOperations {
           return;
         }
         const { file, args } = sandbox.wrap(command);
-        const child = spawn(file, args, { cwd, detached: true, env: { ...process.env, ...options.env }, stdio: ["ignore", "pipe", "pipe"] });
+        const child = spawn(file, args, { cwd, detached: true, env: cleanEnv({ ...process.env, ...options.env }), stdio: ["ignore", "pipe", "pipe"] });
         let stopped = false;
         const stop = (): void => {
           if (stopped || child.pid === undefined) return;

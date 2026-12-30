@@ -1,9 +1,9 @@
 # Revisor por riesgo
 
-Estado: cerrado · Rama: feat/revisor-por-riesgo · Tests: `./scripts/check.sh`
+Estado: activo · Rama: feat/revisor-por-riesgo · Tests: `./scripts/check.sh`
 Autorización: «Sí, constrúyelo» (30 dic), con el alcance de abajo. Sin fusionar, publicar ni tocar la instalación personal.
 Objetivo: que un encargo de riesgo alto reciba siempre una revisión independiente de p_reviewer, sin que Samu tenga que pedirla ni esperarla, y que decidir los hallazgos siga siendo suyo.
-Siguiente: ninguno.
+Siguiente: T15.
 
 ## Pedidos
 
@@ -39,6 +39,17 @@ Costuras de prueba: `ReviewStore`, `review()` con agente falso, la CLI como proc
 - [x] T9 · Suite que no existe en la base — `previewer-suite`: comando o script ausentes en la base dan «sin poder compararla». `cf1db46`.
 - [x] T10 · El contador aguanta un fallo suelto — `reviewer-status`: sigue preguntando, avisa al acabar y se rinde a la cuarta seguida. `fd4de74`.
 - [x] T11 · La suite de n_ein dentro del aislamiento — `check.sh` completo en `sandbox-exec` con el entorno limpio: pasa, 60 s. `5a8dd12`.
+- [x] T12 · Revisa otra familia de modelo — `previewer-author`, `previewer-engine` y dos revisiones reales con Astra. `76a7f7b` `ed66a03`.
+- [x] T13 · Sondas con entorno limpio — `previewer-private`: ni las sondas ni el bash del revisor reciben claves.
+- [x] T14 · Carpetas de credenciales cerradas a la lectura — `previewer-private` con `sandbox-exec` real: trece sitios cerrados, siete necesarios abiertos, y el llavero.
+- [ ] T15 · Ningún encargo de riesgo sin revisar — si la rama avanzó, se revisa al acabar la que está en marcha. Blocked by: none.
+- [ ] T16 · Salida de `review` sin controles de terminal. Blocked by: none.
+- [ ] T17 · Una clase pedida vuelve a la tabla — también tras un modelo por su nombre. Blocked by: none.
+- [ ] T18 · Reanudar una cadena tras `--again` no la repite. Blocked by: none.
+- [ ] T19 · Parar una revisión para también las pruebas de n_ein. Blocked by: none.
+- [ ] T20 · El aviso es de la revisión que se seguía — aunque cambie la rama. Blocked by: none.
+- [ ] T21 · Las pruebas no dependen de quién las ejecuta. Blocked by: none.
+- [ ] T22 · Script ausente en la base con `Tests: npm test` — «sin poder compararla». Blocked by: none.
 
 ## Registro
 
@@ -47,3 +58,4 @@ Costuras de prueba: `ReviewStore`, `review()` con agente falso, la CLI como proc
 - Su propia revisión (Sol 6.2 alto, 9,7 min sobre `791e088`) encontró cinco fallos reproducidos, corregidos de T6 a T10. No se ha repetido después.
 - Comprobación final: `./scripts/check.sh` en verde en `5a8dd12`, fuera y dentro del aislamiento.
 - Pendiente: probar el disparo desde Claude Code, que recibe el mismo `flow.md`. Los comandos que el modelo revisor ejecuta en su copia siguen heredando el entorno de la sesión, como antes de este encargo. Quedan fuera la revisión incremental, los avisos al hacer commit, `Añadidos:`, `/ajustes` y los cambios de toda la rama.
+- 30 dic. Samu pide que revise siempre otra familia y Opus 5.6 medium por defecto (T12, [decisión](../decisiones/2026-12-30-otro-modelo-revisa.md)). La revisión de Astra sobre `ed66a03` da por corregidos los cinco anteriores y encuentra diez más. Samu: «Los diez» y «Bloquear las carpetas de credenciales».

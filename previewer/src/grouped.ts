@@ -8,6 +8,7 @@
 import { spawn } from "node:child_process";
 import { createInterface } from "node:readline";
 import { StringDecoder } from "node:string_decoder";
+import { cleanEnv } from "./private.ts";
 import { PROBE_PREFIX } from "./probe-result.ts";
 
 const OUTPUT_LIMIT = 4_000;
@@ -18,9 +19,9 @@ export const tail = (text: string, limit: number): string => (text.length > limi
 export type Execution = { exitCode: number | null; output: string; records: string[]; timedOut: boolean };
 
 /** Ejecuta en su propio grupo de procesos y lo mata entero al acabar: nada de la sonda sobrevive a la revisión. */
-export function runGrouped(file: string, args: string[], cwd: string, timeoutMs: number, signal?: AbortSignal, env: NodeJS.ProcessEnv = process.env): Promise<Execution> {
+export function runGrouped(file: string, args: string[], cwd: string, timeoutMs: number, signal?: AbortSignal): Promise<Execution> {
   return new Promise((done) => {
-    const child = spawn(file, args, { cwd, env, detached: true, stdio: ["ignore", "pipe", "pipe"] });
+    const child = spawn(file, args, { cwd, env: cleanEnv(), detached: true, stdio: ["ignore", "pipe", "pipe"] });
     let output = "";
     let timedOut = false;
     const records: string[] = [];

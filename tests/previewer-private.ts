@@ -1,0 +1,73 @@
+// =============================================================================
+// [CHECK] LO QUE LA REVISIÓN NO VE
+// Una carpeta personal de mentira con claves en los sitios habituales: ni el
+// aislamiento real del sistema ni las herramientas de leer del modelo llegan a
+// ellas, y lo que hace falta para trabajar sigue abierto.
+// =============================================================================
+import { strict as assert } from "node:assert";
+import { spawnSync } from "node:child_process";
+import { mkdirSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
+
+const area = process.env.NEIN_TEST_HOME ?? realpathSync(mkdtempSync(join(tmpdir(), "nein-previewer-private-"))), home = join(area, "casa"), origin = join(home, "proyecto"), copy = join(home, "proyecto-worktrees/previewer-x");
+// La carpeta personal se fija al arrancar el proceso: la prueba se ejecuta otra vez, ya con la de mentira.
+if (!process.env.NEIN_TEST_HOME) {
+  const { N_EIN_HOME: _, ...env } = process.env;
+  const { status } = spawnSync(process.execPath, [import.meta.path], { env: { ...env, HOME: home, NEIN_TEST_HOME: area }, stdio: "inherit" });
+  rmSync(area, { recursive: true, force: true });
+  process.exit(status ?? 1);
+}
+const SECRET = [".ssh/id_ed25519", ".aws/credentials", ".config/gh/hosts.yml", ".git-credentials-copia", ".claude.json", ".codex/auth.json", ".n_ein/preview/pi-agent/auth.json", ".zsh_history", ".npmrc",
+  "Library/Application Support/x/cookies", ".local/share/opencode/auth.json", "proyecto/.env", "proyecto/.env.local"];
+const NEEDED = [".config/git/config", ".n_ein/runtimes/pi/x", ".n_ein/dev/go-cache/x", ".bun/bin/x", ".gitconfig", "proyecto/README.md", "proyecto-worktrees/previewer-x/.env"];
+for (const path of [...SECRET, ...NEEDED]) { mkdirSync(dirname(join(home, path)), { recursive: true }); writeFileSync(join(home, path), "contenido"); }
+
+const { privatePaths } = await import("../previewer/src/private.ts");
+const { sandboxFor } = await import("../previewer/src/sandbox.ts");
+const { reviewGuard } = await import("../previewer/src/guard-rules.ts");
+const { runGrouped } = await import("../previewer/src/grouped.ts");
+{
+  // [FLOW] El aislamiento real: lo privado no se lee, lo necesario sí
+  const box = sandboxFor(copy, origin);
+  const reads = async (path: string): Promise<boolean> => {
+    const { file, args } = box.wrap(`grep -q contenido '${join(home, path)}'`);
+    return (await runGrouped(file, args, copy, 10_000)).exitCode === 0;
+  };
+  // Dentro de otro aislamiento (una revisión de esta rama) no se puede anidar: lo dice y sigue.
+  if (box.kind === "none") console.log("[PEND] :: PRIVATE_SANDBOX :: reason: no usable OS sandbox here");
+  else {
+    for (const path of SECRET) assert.equal(await reads(path), false, `se lee ${path}`);
+    for (const path of NEEDED) assert.equal(await reads(path), true, `no se lee ${path}`);
+    if (box.kind === "sandbox-exec") {
+      // Sin permiso para hablar con el llavero, `security` no puede ni preparar la búsqueda.
+      const { file, args } = box.wrap("security find-generic-password -s nein-no-existe");
+      assert.match((await runGrouped(file, args, copy, 10_000)).output, /SearchCreateFromAttributes/, "el llavero está cerrado");
+    }
+  }
+
+  // [FLOW] El modelo tampoco las abre con sus herramientas de leer
+  const decide = reviewGuard(copy, origin);
+  for (const tool of ["read", "grep", "find", "ls"]) {
+    assert.ok(decide(tool, { path: "~/.ssh/id_ed25519" }, copy), `${tool} en .ssh`);
+    assert.ok(decide(tool, { path: join(origin, ".env") }, copy));
+    assert.equal(decide(tool, { path: ".env" }, copy), undefined, "lo de la copia es lo que se revisa");
+    assert.equal(decide(tool, { path: join(home, ".n_ein/runtimes/pi/x") }, copy), undefined);
+    assert.equal(decide(tool, {}, copy), undefined);
+  }
+
+  // [DATA] Un hogar de n_ein en otro sitio también se cierra
+  process.env.N_EIN_HOME = join(home, "nein-aparte");
+  mkdirSync(join(process.env.N_EIN_HOME, "runtimes"), { recursive: true });
+  const moved = privatePaths(copy, origin);
+  assert.ok(moved.closed.includes(process.env.N_EIN_HOME) && moved.open.includes(join(process.env.N_EIN_HOME, "runtimes")));
+
+  // [FLOW] Ni las sondas ni el bash del revisor reciben el entorno de quien revisa
+  Object.assign(process.env, { OPENAI_API_KEY: "sk", N_EIN_AUTHOR_MODEL: "x/y" });
+  const { output } = await runGrouped("/usr/bin/env", [], copy, 10_000);
+  const { sandboxedOperations } = await import("../previewer/src/sandbox.ts");
+  let said = "";
+  await sandboxedOperations({ kind: "injected", wrap: (command) => ({ file: "/bin/bash", args: ["-c", command] }) }).exec("env", copy, { onData: (chunk: Buffer) => { said += chunk; }, env: { ...process.env } } as never);
+  for (const text of [output, said]) { assert.doesNotMatch(text, /OPENAI_API_KEY|N_EIN_AUTHOR_MODEL/); assert.match(text, /^PATH=/m); }
+  console.log("previewer private: credenciales cerradas para la suite, las sondas y el modelo");
+}
