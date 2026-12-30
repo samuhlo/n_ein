@@ -118,7 +118,7 @@ try {
   await working();
   assert.equal(last()?.risk, risk);
   const twice = run("review", "--background");
-  assert.deepEqual([twice.status, twice.stdout], [0, "// 003 REVISOR · ya hay una revisión en marcha · feat/riesgo\n"], twice.stderr);
+  assert.deepEqual([twice.status, twice.stdout], [0, `// 003 REVISOR · ${last()!.headSha.slice(0, 12)} ya se está revisando · feat/riesgo\n`], twice.stderr);
   writeFileSync(gate, "");
   await until("la revisión terminada", () => last()?.status === "done");
   await until("el aviso", () => existsSync(calls) && readFileSync(calls, "utf8").includes("notification"));
@@ -139,6 +139,41 @@ try {
   await until("la revisión de lo pedido", () => last()?.status === "done");
   assert.equal(last()?.headSha, asked);
   assert.equal(store.findSession(repo, "feat/riesgo")?.id, last()?.sessionId, "sigue siendo la sesión de la rama");
+
+  // [FLOW] Otro encargo de riesgo con una revisión en marcha espera su turno: ninguno se queda sin revisar
+  rmSync(gate);
+  const one = commit("primer encargo");
+  assert.equal(run("review", "--background", "--risk", "datos").status, 0);
+  await working();
+  const state = () => JSON.parse(run("status").stdout);
+  commit("segundo encargo");
+  const second = run("review", "--background", "--risk", "seguridad — segundo");
+  assert.match(second.stdout, new RegExp(`^// 003 REVISOR · en cola · feat/riesgo\\n▏ ahora se revisa ${one.slice(0, 12)}`), second.stderr);
+  assert.equal(state().queued.head, git("rev-parse", "HEAD"));
+  assert.match(run("review", "--background").stdout, /ya está en cola/);
+  // Un tercero sustituye al que esperaba, que ya va dentro, y no pierde su riesgo.
+  const three = commit("tercer encargo");
+  assert.match(run("review", "--background", "--risk", "entrega — tercero").stdout, /en cola/);
+  answer(three);
+  writeFileSync(gate, "");
+  await until("la que esperaba", () => last()?.headSha === three && last()?.status === "done");
+  assert.equal(last()?.risk, "seguridad — segundo · entrega — tercero");
+  assert.equal(store.runs(last()!.sessionId).filter((item) => item.risk?.startsWith("seguridad")).length, 1, "la sustituida no se revisa aparte");
+  assert.equal(state().queued, null);
+
+  // [FLOW] Parar es no revisar: también se va lo que esperaba
+  if (identified) {
+    rmSync(gate);
+    commit("cuarto encargo");
+    assert.equal(run("review", "--background").status, 0);
+    await working();
+    const fifth = commit("quinto encargo");
+    assert.match(run("review", "--background").stdout, /en cola/);
+    assert.match(run("stop").stdout, /revisión parada, y la que esperaba/);
+    await Bun.sleep(1_500);
+    assert.deepEqual([state().queued, store.runs(last()!.sessionId).some((item) => item.headSha === fifth)], [null, false]);
+    writeFileSync(gate, "");
+  }
 
   // [FLOW] Lo que impide empezar se dice en la orden, no en un registro que nadie mira
   git("switch", "-q", "main");

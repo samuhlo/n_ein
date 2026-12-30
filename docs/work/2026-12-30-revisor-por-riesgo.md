@@ -42,12 +42,12 @@ Costuras de prueba: `ReviewStore`, `review()` con agente falso, la CLI como proc
 - [x] T12 · Revisa otra familia de modelo — `previewer-author`, `previewer-engine` y dos revisiones reales con Astra. `76a7f7b` `ed66a03`.
 - [x] T13 · Sondas con entorno limpio — `previewer-private`: ni las sondas ni el bash del revisor reciben claves.
 - [x] T14 · Carpetas de credenciales cerradas a la lectura — `previewer-private` con `sandbox-exec` real: trece sitios cerrados, siete necesarios abiertos, y el llavero.
-- [ ] T15 · Ningún encargo de riesgo sin revisar — si la rama avanzó, se revisa al acabar la que está en marcha. Blocked by: none.
+- [x] T15 · Ningún encargo de riesgo sin revisar — `previewer-background`: el segundo espera turno, el tercero lo sustituye con los dos riesgos y `stop` vacía la cola.
 - [ ] T16 · Salida de `review` sin controles de terminal. Blocked by: none.
 - [ ] T17 · Una clase pedida vuelve a la tabla — también tras un modelo por su nombre. Blocked by: none.
 - [ ] T18 · Reanudar una cadena tras `--again` no la repite. Blocked by: none.
 - [ ] T19 · Parar una revisión para también las pruebas de n_ein. Blocked by: none.
-- [ ] T20 · El aviso es de la revisión que se seguía — aunque cambie la rama. Blocked by: none.
+- [x] T20 · El aviso es de la revisión que se seguía — `reviewer-status` y la sonda de Astra con dos ramas.
 - [ ] T21 · Las pruebas no dependen de quién las ejecuta. Blocked by: none.
 - [ ] T22 · Script ausente en la base con `Tests: npm test` — «sin poder compararla». Blocked by: none.
 

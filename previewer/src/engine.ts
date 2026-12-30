@@ -49,6 +49,8 @@ export type ReviewOptions = {
   runner?: AgentRunner;
   store?: ReviewStore;
   signal?: AbortSignal;
+  /** En cuanto la revisión consta como empezada. */
+  onStart?: () => void;
   timeoutMs?: number;
   probeTimeoutMs?: number;
   /** Tiempo para la suite del proyecto, sumadas la del head y la de la base. */
@@ -240,6 +242,7 @@ export async function review(options: ReviewOptions): Promise<ReviewOutcome> {
   const model = chosen.model;
   const thinking = options.thinking ?? chosen.thinking;
   const run = store.startRun({ sessionId: session.id, baseSha: range.baseSha, headSha: range.headSha, model, thinking, chain: options.chain, alone: !options.chain, risk: options.risk, author });
+  options.onStart?.();
   const runDir = runDirOf(options.packageRoot, run.id);
   mkdirSync(runDir, { recursive: true, mode: 0o700 });
   log(`[REVIEW] >> RUN_START :: run: ${run.id.slice(0, 8)} | head: ${short(range.headSha)} | base: ${short(range.baseSha)} | model: ${model} | author: ${author ?? "unknown"} | spec: ${spec.source}`);

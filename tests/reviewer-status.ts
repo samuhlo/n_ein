@@ -14,15 +14,17 @@ import reviewerStatus, { reviewerText, type ReviewerState } from "../pi-package/
 const area = realpathSync(mkdtempSync(join(tmpdir(), "nein-reviewer-status-")));
 const repo = join(area, "repo"), other = join(area, "otro"), answer = join(area, "answer"), calls = join(area, "calls"), bin = join(area, "previewer");
 const NOW = Date.parse("2026-12-30T12:00:00Z");
-const idle: ReviewerState = { running: null, last: null, unrated: 0 };
+const idle: ReviewerState = { branch: "feat/otra", running: null, queued: null, last: null, unrated: 0 };
 const running: ReviewerState = { ...idle, running: { started: "2026-12-30T11:53:30Z" } };
-const done = (unrated: number): ReviewerState => ({ running: null, last: { status: "done" }, unrated });
+const done = (unrated: number): ReviewerState => ({ ...idle, last: { status: "done" }, unrated });
 
 try {
   // [DATA] Qué se dice en cada momento
   assert.equal(reviewerText(idle, NOW, false), undefined);
   assert.equal(reviewerText(running, NOW, false), "revisor · 6 min");
   assert.equal(reviewerText({ ...idle, running: { started: "2026-12-30T11:59:40Z" } }, NOW, false), "revisor · empezando");
+  assert.equal(reviewerText({ ...running, queued: { head: "b" } }, NOW, false), "revisor · 6 min · otra en cola");
+  assert.equal(reviewerText({ ...idle, queued: { head: "b" } }, NOW, false), "revisor · en cola");
   assert.equal(reviewerText(done(1), NOW, false), "revisor · 1 por valorar");
   assert.equal(reviewerText(done(3), NOW, false), "revisor · 3 por valorar");
   assert.equal(reviewerText(done(0), NOW, false), undefined, "lo ya valorado, o de otro día, no ocupa sitio");
@@ -67,7 +69,7 @@ try {
   say({ ...idle, running: { started: new Date().toISOString() } });
   await emit("tool_execution_end", bash("[main abc] x\n// 003 REVISOR · revisando en segundo plano · feat/otra\n▏ tarda unos minutos\n"));
   assert.equal(shown, "revisor · empezando");
-  assert.equal(asked().at(-1), `status --project ${other}`);
+  assert.equal(asked().at(-1), `status --project ${other} --branch feat/otra`, "se pregunta por la rama revisada, no por la que esté sacada");
   const before = asked().length;
   await until("más preguntas sin que nadie haga nada", () => asked().length > before + 1);
   assert.deepEqual(notices, []);
@@ -84,6 +86,18 @@ try {
   await Bun.sleep(150);
   assert.equal(asked().length, settled, "terminada, deja de preguntar");
   assert.equal(notices.length, 1);
+
+  // [FLOW] Con otra en cola, avisa de la que acaba y sigue con la siguiente aunque nadie haga nada
+  notices.length = 0;
+  say({ ...idle, running: { started: new Date().toISOString() }, queued: { head: "b" } });
+  await emit("agent_end");
+  assert.equal(shown, "revisor · empezando · otra en cola");
+  say({ ...done(1), queued: { head: "b" } });
+  await until("el final de la primera", () => notices.length === 1);
+  say({ ...done(1), running: { started: new Date().toISOString() } });
+  await until("la segunda", () => shown === "revisor · empezando");
+  say(done(0));
+  await until("el final de la segunda", () => notices.length === 2);
 
   // [FLOW] Si no vuelve a contestar, el contador no se queda para siempre
   say({ ...idle, running: { started: new Date().toISOString() } });

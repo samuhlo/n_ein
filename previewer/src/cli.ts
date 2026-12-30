@@ -11,12 +11,12 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from "node:f
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
-import { announce, launch, riskLine } from "./background.ts";
+import { announce, launch, reviewInTurn, riskLine } from "./background.ts";
 import { review } from "./engine.ts";
 import { probeLabel } from "./probe-result.ts";
 import { selfReviewed } from "./reviewer.ts";
 import { headline } from "./suite.ts";
-import { current as currentOf, resolveRange, type Range } from "./git.ts";
+import { current as currentOf, branchTip, resolveRange, type Range } from "./git.ts";
 import { handoffBrief } from "./handoff.ts";
 import { confirmed } from "./process.ts";
 import { sandboxFor } from "./sandbox.ts";
@@ -27,7 +27,7 @@ import { openReviewer, printOnce, type Opened } from "./tui/open.ts";
 import { wordsFor } from "./tui/words.ts";
 
 const packageRoot = resolve(import.meta.dir, "../..");
-const USAGE = "uso: n-ein-previewer review [--base REF] [--head REF] [--pr URL] [--risk TEXTO] [--background | --no-open] [--json]\n       n-ein-previewer chain --file MANIFIESTO [--plan] [--again] [--no-open] [--json]\n       n-ein-previewer chains\n       n-ein-previewer open [--chain NOMBRE] [--once]\n       n-ein-previewer handoff [--chain NOMBRE] [--json]\n       n-ein-previewer status [--chain NOMBRE]\n       n-ein-previewer stop [--chain NOMBRE]\n       n-ein-previewer check\n";
+const USAGE = "uso: n-ein-previewer review [--base REF] [--head REF] [--pr URL] [--risk TEXTO] [--background | --no-open] [--json]\n       n-ein-previewer chain --file MANIFIESTO [--plan] [--again] [--no-open] [--json]\n       n-ein-previewer chains\n       n-ein-previewer open [--chain NOMBRE] [--once]\n       n-ein-previewer handoff [--chain NOMBRE] [--json]\n       n-ein-previewer status [--chain NOMBRE | --branch RAMA]\n       n-ein-previewer stop [--chain NOMBRE]\n       n-ein-previewer check\n";
 /** Lo que se espera a que la revisión parada borre su copia. */
 const STOP_MS = 60_000;
 const refuse = (reason = ""): never => {
@@ -43,6 +43,8 @@ const options = () => parseArgs({
     project: { type: "string" },
     file: { type: "string" },
     chain: { type: "string" },
+    // La rama por la que se pregunta, aunque la carpeta tenga otra.
+    branch: { type: "string" },
     plan: { type: "boolean", default: false },
     again: { type: "boolean", default: false },
     json: { type: "boolean", default: false },
@@ -66,6 +68,7 @@ if ((values.chain && !["open", "handoff", "status", "stop"].includes(positionals
   || (positionals[0] === "chain" && (values.base || values.head || values.pr))
   || ((values.risk !== undefined || values.background || values.detached !== undefined) && positionals[0] !== "review")
   || (values.background && (values.json || values["no-open"]))
+  || (values.branch && (positionals[0] !== "status" || values.chain))
   || (values.once && positionals[0] !== "open")) refuse();
 
 const current = (): ReturnType<typeof currentOf> => currentOf(values.project ?? process.cwd());
@@ -123,11 +126,11 @@ if (positionals[0] === "open") {
 // El Panel lo lee en cada apertura: sin almacén no lo crea, y una rama sin cambios propios no se ofrece.
 if (positionals[0] === "status") {
   try {
-    const { repo, head, branch } = current();
+    const here = current(), { repo } = here, branch = values.branch ?? here.branch;
+    const head = branch === here.branch ? here.head : branchTip(repo, branch) ?? "";
     let reason = "";
     try {
-      if (!values.chain)
-      resolveRange(repo);
+      if (!values.chain) resolveRange(repo, values.branch ? { head: values.branch } : {});
     } catch (error) {
       reason = error instanceof Error ? error.message : String(error);
     }
@@ -138,6 +141,7 @@ if (positionals[0] === "status") {
     if (values.chain && !chain) reason = "cadena no registrada";
     const findings = session && store ? store.findings(session.id) : [];
     const running = session && store ? store.running(session.id) : null;
+    const queued = session && store ? store.queued(session.id) : null;
     const last = session && store ? store.runs(session.id).findLast((run) => run.status !== "running") : null;
     const reviewed = values.chain && !chain?.complete ? null : session && store ? (store.runs(session.id).filter((run) => run.status === "done").at(-1)?.headSha ?? null) : null;
     store?.close();
@@ -145,6 +149,7 @@ if (positionals[0] === "status") {
     process.stdout.write(`${JSON.stringify({
       branch, head, reviewable: reason === "", reason, session: session?.id ?? null, reviewed,
       running: running && { started: running.started, head: running.headSha },
+      queued: queued && { head: queued.headSha },
       last: last ? { status: last.status, head: last.headSha } : null,
       current: open.filter((item) => item.current).length,
       unchecked: open.filter((item) => item.status === "unchecked").length,
@@ -166,14 +171,16 @@ if (positionals[0] === "stop") {
     const store = ReviewStore.forPackage(packageRoot), name = values.chain ? `cadena ${values.chain}` : branch;
     const session = values.chain ? new ChainStore(store).find(repo, values.chain) : store.findSession(repo, branch);
     const run = session && store.running(session.id);
-    if (!run) { console.log(`// 003 REVISOR · no hay ninguna revisión en marcha · ${name}`); process.exit(0); }
+    // Parar es no revisar: lo que esperaba turno también se va, y antes, para que no empiece al quedar libre la rama.
+    const dropped = !!session && store.queued(session.id) !== null && store.dequeue(session.id);
+    if (!run) { console.log(dropped ? `// 003 REVISOR · ya no espera ninguna revisión · ${name}` : `// 003 REVISOR · no hay ninguna revisión en marcha · ${name}`); process.exit(0); }
     // FAIL CLOSED -> Sin confirmar la identidad, el pid podría ser ya de otro. Que no conste muerto no basta.
     if (!run.owner || !confirmed(run.owner)) throw new Error("no se puede confirmar qué proceso la lleva; no se para nada");
     process.kill(run.owner.pid, "SIGTERM");
     const limit = Date.now() + STOP_MS;
     while (store.run(run.id)?.status === "running" && Date.now() < limit) await Bun.sleep(100);
     if (store.run(run.id)?.status === "running") throw new Error(`sigue cerrando tras ${STOP_MS / 1000} s`);
-    console.log(`// 003 REVISOR · revisión parada · ${name}`);
+    console.log(`// 003 REVISOR · revisión parada${dropped ? ", y la que esperaba" : ""} · ${name}`);
     process.exit(0);
   } catch (error) {
     process.stderr.write(`[ERR] :: STOP_FAIL :: reason: ${error instanceof Error ? error.message : String(error)}\n`);
@@ -247,11 +254,11 @@ const controller = new AbortController();
 for (const signal of ["SIGINT", "SIGTERM"] as const) process.once(signal, () => controller.abort());
 
 try {
-  const outcome = await review({
-    packageRoot, cwd: values.project ?? process.cwd(), base: values.base, head: values.head, prUrl: values.pr, risk,
-    range: values.detached === undefined ? undefined : JSON.parse(values.detached) as Range,
-    signal: controller.signal,
-  });
+  const asked = { packageRoot, cwd: values.project ?? process.cwd(), prUrl: values.pr, risk, signal: controller.signal };
+  const outcome = values.detached === undefined ? await review({ ...asked, base: values.base, head: values.head })
+    : await reviewInTurn({ ...asked, range: JSON.parse(values.detached) as Range });
+  // Otra más nueva de la misma rama la sustituyó en la cola, y lleva dentro lo que esta iba a revisar.
+  if (!outcome) process.exit(0);
   if (values.detached) await announce(outcome);
   // La revisión ya está guardada: si la TUI no se abre, la línea dice cómo abrirla.
   const open = async (): Promise<string | null> => outcome.run.status === "done" && !values["no-open"] ? (await show()).message : null;

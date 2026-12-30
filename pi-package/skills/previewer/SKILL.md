@@ -17,9 +17,9 @@ To show an existing review again without running a new one, run `"$N_EIN_ROOT/bi
 
 ## Review in the background
 
-At the close of a high-risk job, the workflow has you start the review yourself: `"$N_EIN_ROOT/bin/n-ein-previewer" review --background --risk "<item — what it touches>"`, from the project and after the last commit. It returns once the review is running and says so; the review goes on in its own process, warns through Herdr when it ends and opens nothing. Relay its line, including any files without a commit that it will not see, and close. The same head is not reviewed twice, and a branch has one review at a time: `"$N_EIN_ROOT/bin/n-ein-previewer" stop` ends the running one.
+At the close of a high-risk job, the workflow has you start the review yourself: `"$N_EIN_ROOT/bin/n-ein-previewer" review --background --risk "<item — what it touches>"`, from the project and after the last commit. It returns once the review is running and says so; the review goes on in its own process, warns through Herdr when it ends and opens nothing. Relay its line, including any files without a commit that it will not see, and close. The same head is not reviewed twice, and a branch has one review at a time: with one running on earlier commits, this one waits its turn and starts by itself; relay that it is queued. `"$N_EIN_ROOT/bin/n-ein-previewer" stop` ends the running one and drops the queued one.
 
-When the user asks later how it went, run `"$N_EIN_ROOT/bin/n-ein-previewer" status`: `running` is null once it has ended, and `current` counts the findings to rate.
+When the user asks later how it went, run `"$N_EIN_ROOT/bin/n-ein-previewer" status`: `running` is null once it has ended, `queued` names the head still waiting, and `current` counts the findings to rate.
 
 ## Apply the review
 
