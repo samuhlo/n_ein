@@ -1,0 +1,40 @@
+# Revisor por riesgo
+
+Estado: activo · Rama: feat/revisor-por-riesgo · Tests: `./scripts/check.sh`
+Autorización: «Sí, constrúyelo» (30 dic), con el alcance de abajo. Sin fusionar, publicar ni tocar la instalación personal.
+Objetivo: que un encargo de riesgo alto reciba siempre una revisión independiente de p_reviewer, sin que Samu tenga que pedirla ni esperarla, y que decidir los hallazgos siga siendo suyo.
+Siguiente: T2.
+
+## Pedidos
+
+Vienen de comparar n_ein con gentle-shell 5.6.1. Samu eligió por el selector «Se lanza solo y tú decides los hallazgos» y «Revisor por riesgo (A1 + A2 + B2 + B5)».
+
+- P1. «Riesgo declarado y disparo: línea `Riesgo:` al cerrar, y p_reviewer en segundo plano si toca la lista. Vale para Pi, `nein tui` y Claude, y la revisión sigue aunque cierres la sesión.» → `flow.md`, skills `previewer` y `review`, `cli.ts` → sonda: con un encargo de riesgo, Pi de verdad cierra con la línea y lanza la revisión; el proceso sobrevive a quien lo lanzó; otra petición de la misma rama no duplica.
+- P2. «Tests antes del modelo: suite en base y head dentro del mismo aislamiento. Si el proyecto no declara su comando, la revisión sigue como hoy y lo dice.» → motor, almacén, instrucciones del revisor, TUI y CLI → sonda: suite verde, rota solo en el head, rota en las dos, sin comando y sin aislamiento.
+- P3. «Estado en el carril: procesos y revisión en marcha, con el número de hallazgos al terminar.» → extensión de Pi, carril y resumen plegado de `nein tui`, launcher → sonda: pantallas guardadas y extensión con un `status` de mentira.
+- P4. «Revisiones huérfanas: las que no tienen proceso vivo pasan a "interrumpida" y se pueden repetir.» → almacén, TUI, launcher, cadenas → sonda: matar una revisión real y releer; la huérfana del 23 de diciembre, sobre una copia del almacén.
+
+Costuras de prueba: `ReviewStore`, `review()` con agente falso, la CLI como proceso, la extensión con un Pi falso y las pantallas guardadas.
+
+## Decisiones
+
+- **Disparo por instrucción, no por gancho.** El flujo ya decide el riesgo con el encargo delante; una regla sobre rutas de archivos marcaría de más. Se comprueba con una ejecución real.
+- **En riesgo alto p_reviewer sustituye a la skill `review`,** que queda para cuando no se puede lanzar (sin commits propios) o cuando Samu la pide.
+- **La revisión automática no abre pestañas:** robaría el foco minutos después. Avisa en el carril y por Herdr, y se abre con `nein previewer`.
+- **Una revisión por rama a la vez,** también si se pide a mano. `stop` la para.
+- **Quién revisa se guarda con pid e identidad del proceso,** como el lease de las cadenas: un pid reutilizado no cuenta como vivo ni se mata.
+- **La suite corre en copias aparte** (ensuciaría la que el motor exige intacta para las sondas) y la base solo si el head falla.
+- **Fuera:** corregir sin selección, revisión incremental, avisos al hacer commit, `Añadidos:`, `/ajustes` y el estado en la barra de Claude Code.
+
+## Tareas
+
+- [x] T1 · Revisiones huérfanas y parada — `previewer-store`, `previewer-background` (matar y parar de verdad) y la huérfana del 23 dic sobre una copia del almacén.
+- [ ] T2 · Riesgo declarado y disparo — `review --background --risk`, flujo y skills. Blocked by: T1.
+- [ ] T3 · Tests antes del modelo — suite en head y base, guardada y visible. Blocked by: T1.
+- [ ] T4 · Estado en el carril — extensión de Pi, carril y launcher. Blocked by: T2.
+- [ ] T5 · Aceptación — revisión real de principio a fin, decisión y guía. Blocked by: T1, T2, T3, T4.
+
+## Registro
+
+- 30 dic. Petición inicial: «Ha hecho bastantes avences. Quiero que le hagas un analisis completo a su forma de trabajar, hagas comparacion con nein y me propongas los cambios que si marcarian diferencia sin perder la propia esencia de nein.» Después, por el selector: lanzarse solo con decisión de Samu, empezar por el revisor por riesgo, y construirlo.
+- El modelo de la sesión estaba elegido a mano y se conserva.

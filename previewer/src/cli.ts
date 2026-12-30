@@ -1,7 +1,7 @@
 // =============================================================================
 // [FLOW] ENTRADA DEL REVISOR
 // uso: n-ein-previewer review [--base REF] [--head REF] [--pr URL] [--no-open] [--json]
-//      n-ein-previewer open [--once] | handoff [--json] | status | check
+//      n-ein-previewer open [--once] | handoff [--json] | status | stop | check
 // El usuario entra por `nein previewer` o el Panel; el agente, por bin/n-ein-previewer.
 // `status` y `check` son para el Panel y `doctor`: leen, no revisan ni crean nada.
 // `open` enseña la TUI (src/tui); el resto escribe una vez y termina.
@@ -22,7 +22,9 @@ import { ReviewData } from "./data.ts";
 import { openReviewer, printOnce, type Opened } from "./tui/open.ts";
 
 const packageRoot = resolve(import.meta.dir, "../..");
-const USAGE = "uso: n-ein-previewer review [--base REF] [--head REF] [--pr URL] [--no-open] [--json]\n       n-ein-previewer chain --file MANIFIESTO [--plan] [--again] [--no-open] [--json]\n       n-ein-previewer chains\n       n-ein-previewer open [--chain NOMBRE] [--once]\n       n-ein-previewer handoff [--chain NOMBRE] [--json]\n       n-ein-previewer status [--chain NOMBRE]\n       n-ein-previewer check\n";
+const USAGE = "uso: n-ein-previewer review [--base REF] [--head REF] [--pr URL] [--no-open] [--json]\n       n-ein-previewer chain --file MANIFIESTO [--plan] [--again] [--no-open] [--json]\n       n-ein-previewer chains\n       n-ein-previewer open [--chain NOMBRE] [--once]\n       n-ein-previewer handoff [--chain NOMBRE] [--json]\n       n-ein-previewer status [--chain NOMBRE]\n       n-ein-previewer stop [--chain NOMBRE]\n       n-ein-previewer check\n";
+/** Lo que se espera a que la revisión parada borre su copia. */
+const STOP_MS = 60_000;
 const refuse = (reason = ""): never => {
   process.stderr.write(`${reason && `[ERR] :: ARGS_BAD :: reason: ${reason}\n`}${USAGE}`);
   process.exit(64);
@@ -48,9 +50,9 @@ function given(): Given {
   try { return options(); } catch (error) { return refuse(error instanceof Error ? error.message : String(error)); }
 }
 const { values, positionals } = given();
-const VERBS = ["review", "chain", "chains", "open", "handoff", "status", "check"];
+const VERBS = ["review", "chain", "chains", "open", "handoff", "status", "stop", "check"];
 if (!VERBS.includes(positionals[0] ?? "")) refuse();
-if ((values.chain && !["open", "handoff", "status"].includes(positionals[0]!))
+if ((values.chain && !["open", "handoff", "status", "stop"].includes(positionals[0]!))
   || ((values.file || values.plan || values.again) && positionals[0] !== "chain")
   || (positionals[0] === "chain" && (values.base || values.head || values.pr))
   || (values.once && positionals[0] !== "open")) refuse();
@@ -124,11 +126,13 @@ if (positionals[0] === "status") {
     const chain = session && store && values.chain ? new ChainStore(store).view(session.id) : null;
     if (values.chain && !chain) reason = "cadena no registrada";
     const findings = session && store ? store.findings(session.id) : [];
+    const running = session && store ? store.running(session.id) : null;
     const reviewed = values.chain && !chain?.complete ? null : session && store ? (store.runs(session.id).filter((run) => run.status === "done").at(-1)?.headSha ?? null) : null;
     store?.close();
     const open = findings.filter((item) => item.rating?.verdict !== "descartar");
     process.stdout.write(`${JSON.stringify({
       branch, head, reviewable: reason === "", reason, session: session?.id ?? null, reviewed,
+      running: running && { started: running.started, head: running.headSha },
       current: open.filter((item) => item.current).length,
       unchecked: open.filter((item) => item.status === "unchecked").length,
       selected: findings.filter((item) => item.selected && item.status !== "resolved").length,
@@ -137,6 +141,28 @@ if (positionals[0] === "status") {
     process.exit(0);
   } catch (error) {
     process.stderr.write(`[ERR] :: STATUS_FAIL :: reason: ${error instanceof Error ? error.message : String(error)}\n`);
+    process.exit(1);
+  }
+}
+
+// Parar es pedírselo a quien la lleva, como ctrl+c: cierra la revisión como cancelada y borra su copia.
+if (positionals[0] === "stop") {
+  try {
+    const { repo, branch } = current();
+    const store = ReviewStore.forPackage(packageRoot), name = values.chain ? `cadena ${values.chain}` : branch;
+    const session = values.chain ? new ChainStore(store).find(repo, values.chain) : store.findSession(repo, branch);
+    const run = session && store.running(session.id);
+    if (!run) { console.log(`// 003 REVISOR · no hay ninguna revisión en marcha · ${name}`); process.exit(0); }
+    // FAIL CLOSED -> Sin poder identificar al proceso, el pid podría ser ya de otro.
+    if (!run.owner?.identity) throw new Error("no se sabe qué proceso la lleva");
+    process.kill(run.owner.pid, "SIGTERM");
+    const limit = Date.now() + STOP_MS;
+    while (store.run(run.id)?.status === "running" && Date.now() < limit) await Bun.sleep(100);
+    if (store.run(run.id)?.status === "running") throw new Error(`sigue cerrando tras ${STOP_MS / 1000} s`);
+    console.log(`// 003 REVISOR · revisión parada · ${name}`);
+    process.exit(0);
+  } catch (error) {
+    process.stderr.write(`[ERR] :: STOP_FAIL :: reason: ${error instanceof Error ? error.message : String(error)}\n`);
     process.exit(1);
   }
 }

@@ -79,6 +79,8 @@ export class ReviewData {
   }
 
   progress(id: string): Progress {
+    // Con la TUI abierta nadie más relee el almacén: si quien revisaba murió, se sabe aquí.
+    this.store.reap();
     const run = this.store.run(id);
     if (!run) throw new Error("revisión desconocida");
     return { status: run.status, started: run.started, activity: lastActivity(join(runDirOf(this.packageRoot, run.id), "events.jsonl")) };

@@ -36,7 +36,7 @@ const status = (cwd = repo): Record<string, unknown> => {
   assert.equal(result.status, 0, result.stderr);
   return JSON.parse(result.stdout);
 };
-assert.deepEqual(status(), { branch: "feat/x", head, reviewable: true, reason: "", session: null, reviewed: null, current: 0, unchecked: 0, selected: 0 });
+assert.deepEqual(status(), { branch: "feat/x", head, reviewable: true, reason: "", session: null, reviewed: null, running: null, current: 0, unchecked: 0, selected: 0 });
 assert.equal(existsSync(db), false, "leer el estado no crea el almacén");
 
 const sample = (title: string, probe: Finding["probe"] = null): Finding => ({
@@ -70,7 +70,7 @@ store.finishRun(second.id, {
 });
 store.close();
 
-assert.deepEqual(status(), { branch: "feat/x", head, reviewable: true, reason: "", session: session.id, reviewed: head, current: 1, unchecked: 2, selected: 2 });
+assert.deepEqual(status(), { branch: "feat/x", head, reviewable: true, reason: "", session: session.id, reviewed: head, running: null, current: 1, unchecked: 2, selected: 2 });
 
 const brief = handoff();
 assert.match(brief, /The user selected 2 findings/);

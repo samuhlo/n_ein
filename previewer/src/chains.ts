@@ -4,11 +4,11 @@
 // los tramos se revisan en orden y la integración mira el conjunto al final.
 // =============================================================================
 import { createHash, randomUUID } from "node:crypto";
-import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { git } from "./git.ts";
 import { review, reviewerChoice, type ReviewOptions } from "./engine.ts";
+import { alive, self } from "./process.ts";
 import { ReviewStore, type RunStatus, type Session, type StoredFinding } from "./store.ts";
 
 export type ChainStage = { name: string; kind: "change" | "integration"; base: string; head: string; baseSha: string; headSha: string; prUrl: string | null };
@@ -64,22 +64,13 @@ export function planChain(cwd: string, input: unknown): ChainPlan {
   return { name: label(input.name, "nombre de cadena"), repo, stages };
 }
 
-function processIdentity(pid: number): string | null {
-  try {
-    return execFileSync("ps", ["-p", String(pid), "-o", "lstart="], { encoding: "utf8", timeout: 1000,
-      stdio: ["ignore", "pipe", "ignore"], env: { ...process.env, LC_ALL: "C", TZ: "UTC" } }).trim() || null;
-  } catch { return null; }
-}
-function alive(pid: number | null, token: string | null): boolean {
+const holds = (pid: number | null, token: string | null): boolean => {
   if (!pid) return false;
-  try { process.kill(pid, 0); } catch (e) { return (e as NodeJS.ErrnoException).code === "EPERM"; }
-  // Un PID puede pertenecer a otro proceso después de un cierre o reinicio.
-  // Si no se puede verificar su identidad, no se roba el lease a un proceso vivo.
-  let expected: unknown;
-  try { expected = token ? JSON.parse(token).identity : null; } catch { expected = null; }
-  const actual = typeof expected === "string" ? processIdentity(pid) : null;
-  return !actual || !expected || actual === expected;
-}
+  let identity: unknown = null;
+  // Un token ilegible no identifica a nadie: decide solo el pid, y no se roba el lease a un proceso vivo.
+  try { identity = token ? JSON.parse(token).identity : null; } catch { /* sin identidad */ }
+  return alive({ pid, identity: typeof identity === "string" ? identity : null });
+};
 type RevisionRow = { id: string; session_id: string; ordinal: number; fingerprint: string; plan: string };
 const revision = (r: RevisionRow): ChainRevision => ({ id: r.id, sessionId: r.session_id, ordinal: r.ordinal, fingerprint: r.fingerprint, plan: JSON.parse(r.plan) });
 
@@ -116,7 +107,7 @@ export class ChainStore {
       const session = this.store.openSession({ repo: plan.repo, branch: `chain:${plan.name}` });
       this.store.db.query("INSERT INTO chains(session_id,name) VALUES (?,?) ON CONFLICT(session_id) DO NOTHING").run(session.id, plan.name);
       const owner = this.store.db.query<{ lease_pid: number | null; lease_token: string | null }, [string]>("SELECT lease_pid,lease_token FROM chains WHERE session_id=?").get(session.id)!;
-      if (alive(owner.lease_pid, owner.lease_token)) throw new Error(`la cadena «${plan.name}» ya tiene una revisión activa`);
+      if (holds(owner.lease_pid, owner.lease_token)) throw new Error(`la cadena «${plan.name}» ya tiene una revisión activa`);
       this.store.db.query("UPDATE runs SET status='failed',error='ejecución de cadena interrumpida',ended=? WHERE session_id=? AND status='running'")
         .run(new Date().toISOString(), session.id);
       let current = this.latest(session.id);
@@ -125,7 +116,7 @@ export class ChainStore {
         this.store.db.query("INSERT INTO chain_revisions VALUES (?,?,?,?,?,?)")
           .run(current.id, session.id, current.ordinal, fingerprint, JSON.stringify(plan), new Date().toISOString());
       }
-      const token = JSON.stringify({ nonce: randomUUID(), identity: processIdentity(process.pid) });
+      const token = JSON.stringify({ nonce: randomUUID(), identity: self().identity });
       this.store.db.query("UPDATE chains SET lease_pid=?,lease_token=? WHERE session_id=?").run(process.pid, token, session.id);
       return { session, revision: current, token };
     }).immediate();
@@ -176,7 +167,7 @@ export class ChainStore {
       }
     }
     return { name: snapshot.plan.name, revision: snapshot.ordinal, revisionId: snapshot.id,
-      complete: stages.every(s => s.status === "done"), busy: alive(owner.lease_pid, owner.lease_token), stages, history,
+      complete: stages.every(s => s.status === "done"), busy: holds(owner.lease_pid, owner.lease_token), stages, history,
       lastReviewed: last && lastPlace ? { stage: lastPlace.stage.name, revision: lastPlace.revision, headSha: last.headSha } : null,
       drift: [...new Set(drift)] };
   }
@@ -194,7 +185,7 @@ export async function reviewChain(options: ChainOptions): Promise<{ session: Ses
     const hash = createHash("sha256").update(JSON.stringify([plan, chosen.model, options.thinking ?? chosen.thinking]));
     for (const path of ["runtime.json", "previewer/src/engine.ts", "previewer/src/chains.ts", "previewer/src/store.ts",
       "previewer/src/probe-result.ts", "previewer/src/report.ts", "previewer/agent/reviewer.md", "previewer/src/runner.ts",
-      "previewer/agent/guard.ts", "previewer/src/guard-rules.ts", "previewer/src/sandbox.ts",
+      "previewer/agent/guard.ts", "previewer/src/guard-rules.ts", "previewer/src/sandbox.ts", "previewer/src/process.ts",
       "pi-package/persona.md", "pi-package/extensions/codegraph.ts", "launcher/src/open/codegraph.ts"])
       hash.update(readFileSync(join(options.packageRoot, path)));
     return hash.digest("hex");

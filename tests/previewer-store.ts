@@ -166,7 +166,7 @@ store.close();
   } }] });
   old.rate(item!.id, "vale", "decisión anterior"); old.select(item!.id, true);
   old.db.run("DROP TABLE chain_runs"); old.db.run("DROP TABLE chain_revisions"); old.db.run("DROP TABLE chains");
-  for (const column of ["spec", "skipped", "screenshots", "fallback"]) old.db.run(`ALTER TABLE runs DROP COLUMN ${column}`);
+  for (const column of ["spec", "skipped", "screenshots", "fallback", "owner", "risk", "suite"]) old.db.run(`ALTER TABLE runs DROP COLUMN ${column}`);
   for (const column of ["security", "preexisting"]) old.db.run(`ALTER TABLE findings DROP COLUMN ${column}`);
   old.db.run("PRAGMA user_version = 3");
   // Mantener la conexión abierta deja los commits recientes en WAL al hacer la copia.
@@ -185,7 +185,7 @@ store.close();
   assert.equal(kept.probe?.reproduced, false, "también la API y el traspaso JSON reciben la semántica nueva");
   assert.equal(JSON.parse((upgraded.db.query("SELECT probe FROM findings WHERE id=?").get(item!.id) as { probe: string }).probe).reproduced, true,
     "la evidencia histórica original permanece guardada");
-  assert.equal((upgraded.db.query("PRAGMA user_version").get() as { user_version: number }).user_version, 7,
+  assert.equal((upgraded.db.query("PRAGMA user_version").get() as { user_version: number }).user_version, 8,
     "un lector v3 rechaza los nuevos datos en vez de llamar arreglo a not_applicable + exit 0");
   upgraded.close();
   old.close();
@@ -198,7 +198,7 @@ store.close();
   const session = old.openSession({ repo: "/old", branch: "spec" });
   const before = old.startRun({ sessionId: session.id, baseSha: "b", headSha: "h", model: "m/x", thinking: "high" });
   old.finishRun(before.id, { status: "done", summary: "anterior", gaps: ["algo"] });
-  for (const column of ["spec", "skipped", "screenshots", "fallback"]) old.db.run(`ALTER TABLE runs DROP COLUMN ${column}`);
+  for (const column of ["spec", "skipped", "screenshots", "fallback", "owner", "risk", "suite"]) old.db.run(`ALTER TABLE runs DROP COLUMN ${column}`);
   for (const column of ["security", "preexisting"]) old.db.run(`ALTER TABLE findings DROP COLUMN ${column}`);
   old.db.run("PRAGMA user_version = 5");
   const upgraded = new ReviewStore(path);
@@ -221,13 +221,13 @@ store.close();
   const before = old.startRun({ sessionId: session.id, baseSha: "b", headSha: "h", model: "openai-codex/gpt-6.1-sol", thinking: "high" });
   old.finishRun(before.id, { status: "done", summary: "anterior" });
   old.finishRun(old.startRun({ sessionId: session.id, baseSha: "b", headSha: "h", model: "m/x", thinking: "high" }).id, { status: "done", findings: [sample("De antes")] });
-  old.db.run("ALTER TABLE runs DROP COLUMN fallback");
+  for (const column of ["fallback", "owner", "risk", "suite"]) old.db.run(`ALTER TABLE runs DROP COLUMN ${column}`);
   old.db.run("ALTER TABLE findings DROP COLUMN security");
   old.db.run("ALTER TABLE findings DROP COLUMN preexisting");
   old.db.run("PRAGMA user_version = 6");
   const upgraded = new ReviewStore(path);
   assert.equal(readdirSync(join(path, "..", "backups")).length, 1, "copia antes de migrar");
-  assert.equal((upgraded.db.query("PRAGMA user_version").get() as { user_version: number }).user_version, 7);
+  assert.equal((upgraded.db.query("PRAGMA user_version").get() as { user_version: number }).user_version, 8);
   assert.deepEqual([upgraded.run(before.id)?.model, upgraded.run(before.id)?.summary, upgraded.run(before.id)?.fallback], ["openai-codex/gpt-6.1-sol", "anterior", null]);
   const after = upgraded.startRun({ sessionId: session.id, baseSha: "b", headSha: "h2", model: "claude-bridge/claude-fable-5-2", thinking: "high" });
   upgraded.fallBack(after.id, { model: "openai-codex/gpt-6.2-sol", thinking: "high" }, "el puente de Claude no está instalado");
@@ -240,6 +240,37 @@ store.close();
   assert.throws(() => upgraded.fallBack(after.id, { model: "x/y", thinking: "high" }, "tarde"), /ya terminó/, "una revisión terminada no cambia de modelo");
   upgraded.close();
   old.close();
+}
+
+// --- Revisiones huérfanas -------------------------------------------------------------------
+{
+  const path = join(mkdtempSync(join(tmpdir(), "nein-previewer-orphan-")), "previewer.db");
+  const first = new ReviewStore(path);
+  const session = first.openSession({ repo: "/repo", branch: "feat/x" });
+  const start = (headSha: string) => first.startRun({ sessionId: session.id, baseSha: "b", headSha, model: "m/x", thinking: "high" });
+  const own = start("h1"), dead = start("h2"), reused = start("h3"), unknown = start("h4"), old = start("h5");
+  const owner = (id: string, value: string | null): void => { first.db.query("UPDATE runs SET owner=? WHERE id=?").run(value, id); };
+  owner(dead.id, JSON.stringify({ pid: 999999999, identity: null }));
+  owner(reused.id, JSON.stringify({ pid: process.pid, identity: "Thu Jan  1 00:00:00 1970" }));
+  // De antes del esquema 8: no se sabe de quién es, así que solo la edad la da por perdida.
+  owner(unknown.id, null);
+  owner(old.id, null);
+  first.db.query("UPDATE runs SET started=? WHERE id=?").run(new Date(Date.now() - 4 * 3_600_000).toISOString(), old.id);
+  const next = new ReviewStore(path);
+  const status = (id: string) => next.run(id)?.status;
+  assert.deepEqual([own, dead, reused, unknown, old].map(({ id }) => status(id)), ["running", "failed", "failed", "running", "failed"]);
+  assert.match(next.run(dead.id)?.error ?? "", /^interrumpida/, "dice qué pasó, no un fallo del modelo");
+  assert.ok(next.run(dead.id)?.ended);
+  assert.equal(next.running(session.id)?.id, unknown.id, "la última que sigue en marcha");
+  assert.equal(next.session(session.id)?.headSha, null, "una interrumpida no mueve el head revisado");
+
+  // Una sola por rama; la interrumpida no estorba para repetirla.
+  assert.throws(() => first.startRun({ sessionId: session.id, baseSha: "b", headSha: "h6", model: "m/x", thinking: "high", alone: true }), /ya hay una revisión en marcha/);
+  for (const { id } of [own, unknown]) next.finishRun(id, { status: "cancelled" });
+  owner(start("h7").id, JSON.stringify({ pid: 999999999, identity: null }));
+  assert.equal(first.startRun({ sessionId: session.id, baseSha: "b", headSha: "h7", model: "m/x", thinking: "high", alone: true }).status, "running");
+  first.close();
+  next.close();
 }
 
 console.log("previewer store: OK");

@@ -289,7 +289,7 @@ export async function review(options: ReviewOptions): Promise<ReviewOutcome> {
   const session = options.chain ? store.session(options.chain.sessionId)
     : store.openSession({ repo: range.repo, branch: range.branch || `detached@${short(range.headSha)}`, prUrl: options.prUrl });
   if (!session || session.repo !== range.repo) throw new Error("la sesión de revisión no pertenece a este repositorio");
-  const run = store.startRun({ sessionId: session.id, baseSha: range.baseSha, headSha: range.headSha, model, thinking, chain: options.chain });
+  const run = store.startRun({ sessionId: session.id, baseSha: range.baseSha, headSha: range.headSha, model, thinking, chain: options.chain, alone: !options.chain });
   const runDir = runDirOf(options.packageRoot, run.id);
   mkdirSync(runDir, { recursive: true, mode: 0o700 });
   log(`[REVIEW] >> RUN_START :: run: ${run.id.slice(0, 8)} | head: ${short(range.headSha)} | base: ${short(range.baseSha)} | model: ${model} | spec: ${spec.source}`);
