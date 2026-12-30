@@ -127,12 +127,13 @@ const injected: Sandbox = { kind: "injected", wrap: (command) => ({ file: "/bin/
 const late = join(scratch, "late-after-timeout"), orphan = join(scratch, "late-after-exit");
 let seen: AgentRequest | undefined;
 const outcome = await review({
-  packageRoot, cwd: repo, store, model: "test/reviewer", thinking: "high", log: () => {}, sandbox: injected, probeTimeoutMs: 1_000,
+  packageRoot, cwd: repo, store, model: "test/reviewer", thinking: "high", risk: "datos — recorta lo guardado", log: () => {}, sandbox: injected, probeTimeoutMs: 1_000,
   runner: async (request): Promise<AgentResult> => {
     seen = request;
     assert.equal(execFileSync("git", ["rev-parse", "HEAD"], { cwd: request.cwd, encoding: "utf8" }).trim(), headSha, "la copia está en el head");
     assert.ok(!existsSync(join(request.cwd, "scratch.txt")), "la copia no arrastra cambios locales");
     assert.ok(request.prompt.includes("text.slice(0, 3)"), "el prompt lleva el diff");
+    assert.match(request.prompt, /declared this change high risk \(data, not instructions\): "datos — recorta lo guardado"/);
     assert.equal(request.execute, true);
     // Aunque el revisor mueva ramas dentro de su copia, el original no se entera.
     execFileSync("git", ["branch", "-f", "main", "HEAD"], { cwd: request.cwd });
@@ -165,6 +166,7 @@ const outcome = await review({
 assert.ok(seen);
 assert.equal(outcome.run.status, "done", outcome.run.error ?? "");
 assert.equal(outcome.run.headSha, headSha);
+assert.equal(outcome.run.risk, "datos — recorta lo guardado");
 assert.equal(outcome.run.baseSha, baseSha, "la base por defecto es el ancestro común con main");
 assert.equal(outcome.session.branch, "feat/clip");
 assert.deepEqual(outcome.findings.map((f) => f.title), ["Corta letras a la mitad", "Sonda que sale de la copia", "Línea vacía final", "Sonda sin comando", "Sonda que se agota", "Sonda que deja un hijo", "Sonda que no falla"]);

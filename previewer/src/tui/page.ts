@@ -87,6 +87,7 @@ function tourPage(m: Review, b: Builder): void {
   const { p, w, view: { run } } = m;
   if (!run) return b.add(p.fg(C.yellow, w.none));
   specLine(m, b);
+  if (run.risk) b.wrapped(w.risk(run.risk), "", C.muted);
   if (run.summary) { b.blank(); b.wrapped(run.summary, "", C.concrete); }
   run.tour.forEach((step, index) => {
     if (!matches(m.filter, step.title, step.plain, step.why, step.files.join(" "))) return;

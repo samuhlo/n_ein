@@ -51,7 +51,7 @@ export type RowView = { kind: Row["kind"]; text: string; before: number | null; 
 export type FileView = { path: string; added: number; removed: number; marks: number; open: boolean; rows: RowView[] };
 export type ShotView = { name: string; caption: string; command: string; source: string; path: string; exists: boolean };
 export type RunView = {
-  id: string; baseSha: string; headSha: string; summary: string; spec: Spec | null; tour: TourStep[];
+  id: string; baseSha: string; headSha: string; summary: string; spec: Spec | null; risk: string | null; tour: TourStep[];
   /** El modelo que revisó; `fallback`, el que se pidió y por qué no pudo. */
   model: string; thinking: string; fallback: { requested: string; reason: string } | null;
   gaps: string[]; skipped: string[]; rejected: string[]; screenshots: ShotView[];
@@ -204,7 +204,7 @@ export function buildView(store: ReviewStore, sessionId: string, options: ViewOp
       schema: VIEW_SCHEMA, lang: options.lang, version: versionOf(store, sessionId) ?? "",
       session: { id: session.id, repo: session.repo, name: basename(session.repo), branch: session.branch, prUrl: session.prUrl },
       run: run ? {
-        id: run.id, baseSha: run.baseSha, headSha: run.headSha, summary: run.summary, spec: run.spec, tour: run.tour,
+        id: run.id, baseSha: run.baseSha, headSha: run.headSha, summary: run.summary, spec: run.spec, risk: run.risk, tour: run.tour,
         model: run.model, thinking: run.thinking, fallback: run.fallback,
         gaps: run.gaps, skipped: run.skipped, rejected: run.rejected,
         screenshots: run.screenshots.map((shot) => {

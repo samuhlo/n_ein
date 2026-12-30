@@ -55,11 +55,12 @@ La fuerza debe estar en elegir el trabajo adecuado, dar contexto suficiente, eje
 
 | Fecha | Decisión | Qué queda en vigor |
 |---|---|---|
-| 20 oct | [p_reviewer](decisiones/2026-10-20-p-reviewer.md) | Samu valora cada hallazgo y solo lo seleccionado vuelve al agente; nunca se lanza solo |
+| 20 oct | [p_reviewer](decisiones/2026-10-20-p-reviewer.md) | Samu valora cada hallazgo y solo lo seleccionado vuelve al agente; cuándo se lanza lo cambia la del 30 de diciembre |
 | 2 nov | [Especificación, pendiente y comprobaciones](decisiones/2026-11-02-revisor-especificacion.md) | Juzga contra el documento del encargo y dice lo que no pudo comprobar |
 | 3 dic | [El revisor en la terminal](decisiones/2026-12-03-revisor-en-la-terminal.md) | TUI en lugar de web, en una pestaña de Herdr |
 | 16 dic | [Mejor modelo y pasada de seguridad](decisiones/2026-12-16-revisor-modelo-y-seguridad.md) | Revisa la clase `riesgo`; si no arranca, Sol 6.2 y lo dice |
 | 21 dic | [Entrega de la selección a `nein tui`](decisiones/2026-12-21-entrega-del-revisor.md) | Por un socket privado, sin depender de Herdr |
+| 30 dic | [El riesgo alto se revisa sin pedirlo](decisiones/2026-12-30-revisor-por-riesgo.md) | Cada cambio declara su riesgo; el alto lanza p_reviewer en segundo plano y Samu decide los hallazgos |
 
 ## Runtimes, lenguaje y publicación
 

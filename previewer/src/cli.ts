@@ -1,6 +1,6 @@
 // =============================================================================
 // [FLOW] ENTRADA DEL REVISOR
-// uso: n-ein-previewer review [--base REF] [--head REF] [--pr URL] [--no-open] [--json]
+// uso: n-ein-previewer review [--base REF] [--head REF] [--pr URL] [--risk TEXTO] [--background | --no-open] [--json]
 //      n-ein-previewer open [--once] | handoff [--json] | status | stop | check
 // El usuario entra por `nein previewer` o el Panel; el agente, por bin/n-ein-previewer.
 // `status` y `check` son para el Panel y `doctor`: leen, no revisan ni crean nada.
@@ -11,6 +11,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from "node:f
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
+import { announce, launch, riskLine } from "./background.ts";
 import { review } from "./engine.ts";
 import { probeLabel } from "./probe-result.ts";
 import { current as currentOf, resolveRange } from "./git.ts";
@@ -22,7 +23,7 @@ import { ReviewData } from "./data.ts";
 import { openReviewer, printOnce, type Opened } from "./tui/open.ts";
 
 const packageRoot = resolve(import.meta.dir, "../..");
-const USAGE = "uso: n-ein-previewer review [--base REF] [--head REF] [--pr URL] [--no-open] [--json]\n       n-ein-previewer chain --file MANIFIESTO [--plan] [--again] [--no-open] [--json]\n       n-ein-previewer chains\n       n-ein-previewer open [--chain NOMBRE] [--once]\n       n-ein-previewer handoff [--chain NOMBRE] [--json]\n       n-ein-previewer status [--chain NOMBRE]\n       n-ein-previewer stop [--chain NOMBRE]\n       n-ein-previewer check\n";
+const USAGE = "uso: n-ein-previewer review [--base REF] [--head REF] [--pr URL] [--risk TEXTO] [--background | --no-open] [--json]\n       n-ein-previewer chain --file MANIFIESTO [--plan] [--again] [--no-open] [--json]\n       n-ein-previewer chains\n       n-ein-previewer open [--chain NOMBRE] [--once]\n       n-ein-previewer handoff [--chain NOMBRE] [--json]\n       n-ein-previewer status [--chain NOMBRE]\n       n-ein-previewer stop [--chain NOMBRE]\n       n-ein-previewer check\n";
 /** Lo que se espera a que la revisión parada borre su copia. */
 const STOP_MS = 60_000;
 const refuse = (reason = ""): never => {
@@ -42,6 +43,10 @@ const options = () => parseArgs({
     again: { type: "boolean", default: false },
     json: { type: "boolean", default: false },
     "no-open": { type: "boolean", default: false },
+    risk: { type: "string" },
+    background: { type: "boolean", default: false },
+    // La pone `--background` en el proceso que sigue solo: al acabar, avisa.
+    detached: { type: "boolean", default: false },
     once: { type: "boolean", default: false },
   },
 });
@@ -55,6 +60,8 @@ if (!VERBS.includes(positionals[0] ?? "")) refuse();
 if ((values.chain && !["open", "handoff", "status", "stop"].includes(positionals[0]!))
   || ((values.file || values.plan || values.again) && positionals[0] !== "chain")
   || (positionals[0] === "chain" && (values.base || values.head || values.pr))
+  || ((values.risk !== undefined || values.background || values.detached) && positionals[0] !== "review")
+  || (values.background && (values.json || values["no-open"]))
   || (values.once && positionals[0] !== "open")) refuse();
 
 const current = (): ReturnType<typeof currentOf> => currentOf(values.project ?? process.cwd());
@@ -218,14 +225,26 @@ if (positionals[0] === "handoff") {
   }
 }
 
+const risk = riskLine(values.risk ?? "");
+if (values.background) {
+  try {
+    console.log(await launch({ packageRoot, project: values.project ?? process.cwd(), base: values.base, head: values.head, pr: values.pr, risk }));
+    process.exit(0);
+  } catch (error) {
+    process.stderr.write(`[ERR] :: LAUNCH_FAIL :: reason: ${error instanceof Error ? error.message : String(error)}\n`);
+    process.exit(1);
+  }
+}
+
 const controller = new AbortController();
 for (const signal of ["SIGINT", "SIGTERM"] as const) process.once(signal, () => controller.abort());
 
 try {
   const outcome = await review({
-    packageRoot, cwd: values.project ?? process.cwd(), base: values.base, head: values.head, prUrl: values.pr,
+    packageRoot, cwd: values.project ?? process.cwd(), base: values.base, head: values.head, prUrl: values.pr, risk,
     signal: controller.signal,
   });
+  if (values.detached) await announce(outcome);
   // La revisión ya está guardada: si la TUI no se abre, la línea dice cómo abrirla.
   const open = async (): Promise<string | null> => outcome.run.status === "done" && !values["no-open"] ? (await show()).message : null;
   if (values.json) process.stdout.write(`${JSON.stringify({ ...outcome, opened: await open() }, null, 2)}\n`);
@@ -237,6 +256,7 @@ try {
     if (run.fallback) console.log(`▏ revisó el de respaldo: ${run.fallback.requested} no estaba disponible (${run.fallback.reason})`);
     if (run.spec) console.log(run.spec.source === "none" ? `▏ sin especificación: ${run.spec.note}`
       : `▏ especificación: ${run.spec.path} ${run.spec.source === "head" ? "del head" : `del árbol de trabajo, fuera de git · modificado ${run.spec.modified}`}`);
+    if (run.risk) console.log(`▏ riesgo declarado: ${run.risk}`);
     if (run.summary) console.log(`\n${run.summary}`);
     if (run.tour.length) console.log("\n// 001  RECORRIDO");
     run.tour.forEach((step, index) => {

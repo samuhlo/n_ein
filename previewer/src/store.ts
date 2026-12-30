@@ -65,6 +65,8 @@ export type Run = {
   screenshots: Screenshot[];
   /** El proceso que la lleva; null en las anteriores al esquema 8. */
   owner: Owner | null;
+  /** El riesgo alto que declaró el encargo, si lo hubo. */
+  risk: string | null;
   started: string;
   ended: string | null;
 };
@@ -130,7 +132,7 @@ type SessionRow = { id: string; repo: string; branch: string; pr_url: string | n
 type RunRow = {
   id: string; session_id: string; base_sha: string; head_sha: string; model: string; thinking: string; status: RunStatus;
   error: string | null; summary: string; tour: string; gaps: string; rejected: string; usage: string | null; started: string; ended: string | null;
-  spec: string | null; skipped: string; screenshots: string; fallback: string | null; owner: string | null;
+  spec: string | null; skipped: string; screenshots: string; fallback: string | null; owner: string | null; risk: string | null;
 };
 type FindingRow = {
   id: string; session_id: string; run_id: string; head_sha: string; kind: Kind; severity: Severity; title: string; plain: string;
@@ -151,7 +153,7 @@ function run(row: RunRow): Run {
     id: row.id, sessionId: row.session_id, baseSha: row.base_sha, headSha: row.head_sha, model: row.model, thinking: row.thinking,
     fallback: row.fallback ? JSON.parse(row.fallback) : null, status: row.status, error: row.error, summary: row.summary, tour: JSON.parse(row.tour), gaps: JSON.parse(row.gaps), skipped: JSON.parse(row.skipped), rejected: JSON.parse(row.rejected),
     usage: row.usage ? JSON.parse(row.usage) : null, spec: row.spec ? JSON.parse(row.spec) : null, screenshots: JSON.parse(row.screenshots),
-    owner: row.owner ? JSON.parse(row.owner) : null, started: row.started, ended: row.ended,
+    owner: row.owner ? JSON.parse(row.owner) : null, risk: row.risk, started: row.started, ended: row.ended,
   };
 }
 
@@ -315,7 +317,7 @@ export class ReviewStore {
   }
 
   /** `alone`: no empieza si la sesión ya tiene otra en marcha. */
-  startRun(input: { sessionId: string; baseSha: string; headSha: string; model: string; thinking: string; alone?: boolean;
+  startRun(input: { sessionId: string; baseSha: string; headSha: string; model: string; thinking: string; alone?: boolean; risk?: string;
     chain?: { revisionId: string; position: number; token: string } }): Run {
     const id = randomUUID(), owner = JSON.stringify(self());
     if (input.alone) this.reap();
@@ -335,9 +337,9 @@ export class ReviewStore {
         for (let before = 0; before < input.chain.position; before++)
           if (attempts.find(a => a.position === before)?.status !== "done") throw new Error("los tramos anteriores deben terminar antes de continuar");
       }
-      this.db.query(`INSERT INTO runs (id, session_id, base_sha, head_sha, model, thinking, status, started, owner)
-        VALUES ($id, $session, $base, $head, $model, $thinking, 'running', $started, $owner)`).run({
-        id, owner, session: input.sessionId, base: input.baseSha, head: input.headSha, model: input.model, thinking: input.thinking, started: now(),
+      this.db.query(`INSERT INTO runs (id, session_id, base_sha, head_sha, model, thinking, status, started, owner, risk)
+        VALUES ($id, $session, $base, $head, $model, $thinking, 'running', $started, $owner, $risk)`).run({
+        id, owner, risk: input.risk || null, session: input.sessionId, base: input.baseSha, head: input.headSha, model: input.model, thinking: input.thinking, started: now(),
       });
       if (input.chain) this.db.query("INSERT INTO chain_runs VALUES (?,?,?)").run(input.chain.revisionId, input.chain.position, id);
     }).immediate();

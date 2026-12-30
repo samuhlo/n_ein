@@ -1,0 +1,83 @@
+// =============================================================================
+// [FLOW] REVISAR SIN ESPERAR
+// La lanza el agente al cerrar un encargo de riesgo alto. La orden vuelve en
+// cuanto la revisión está en marcha; ella sigue en un proceso propio, aunque se
+// cierre la sesión que la pidió, y al acabar avisa por Herdr. No abre nada ni
+// envía hallazgos: eso lo decide el usuario en el revisor.
+// =============================================================================
+
+import { spawn } from "node:child_process";
+import { closeSync, existsSync, mkdirSync, openSync, readFileSync, statSync } from "node:fs";
+import { basename, dirname, join } from "node:path";
+import { channelDir } from "../../pi-package/models.ts";
+import type { ReviewOutcome } from "./engine.ts";
+import { resolveRange, tryGit } from "./git.ts";
+import { ReviewStore } from "./store.ts";
+import { Herdr } from "./tui/herdr.ts";
+import { originsPath, rememberOrigin } from "./tui/origin.ts";
+
+export type Launch = { packageRoot: string; project: string; base?: string; head?: string; pr?: string; risk?: string };
+
+const START_MS = 20_000;
+const LOG_BYTES = 1 << 20;
+const RISK_LIMIT = 300;
+
+/** El riesgo declarado, en una línea: se guarda, se enseña y viaja en el prompt del revisor. */
+export const riskLine = (text: string): string => text.replace(/[\s\p{Cc}]+/gu, " ").trim().slice(0, RISK_LIMIT);
+
+const logPath = (packageRoot: string): string => join(channelDir(packageRoot), "previewer", "background.log");
+
+/** Lanza la revisión y dice en qué quedó; falla si no llegó a empezar. */
+export async function launch({ packageRoot, project, base, head, pr, risk }: Launch): Promise<string> {
+  const range = resolveRange(project, { base, head }), name = range.branch || `detached@${range.headSha.slice(0, 12)}`;
+  const said = (what: string, ...more: string[]): string => [`// 003 REVISOR · ${what} · ${name}`, ...more.map((line) => `▏ ${line}`)].join("\n");
+  const store = ReviewStore.forPackage(packageRoot);
+  try {
+    const session = store.findSession(range.repo, name);
+    if (session && store.running(session.id)) return said("ya hay una revisión en marcha");
+    // RUIDO -> Cerrar otra vez el mismo encargo no paga otra revisión de lo mismo; `review` a secas sí la repite.
+    if (session && store.runs(session.id).some((run) => run.status === "done" && run.headSha === range.headSha && run.baseSha === range.baseSha))
+      return said(`${range.headSha.slice(0, 12)} ya está revisado`, "nein previewer la abre");
+
+    const path = logPath(packageRoot);
+    mkdirSync(dirname(path), { recursive: true, mode: 0o700 });
+    const log = openSync(path, existsSync(path) && statSync(path).size > LOG_BYTES ? "w" : "a", 0o600), from = statSync(path).size;
+    const { N_EIN_SYSTEM_TMPDIR: system } = process.env;
+    const child = spawn(process.execPath, [join(packageRoot, "previewer/src/cli.ts"), "review", "--no-open", "--detached", "--project", range.repo,
+      ...Object.entries({ base, head, pr, risk }).flatMap(([key, value]) => (value ? [`--${key}=${value}`] : []))], {
+      // BLINDAJE -> Grupo propio: quien mate los comandos del agente no la alcanza. Y el temporal del sistema, porque
+      // el de la sesión se borra cuando ella termina.
+      cwd: range.repo, detached: true, stdio: ["ignore", log, log], env: { ...process.env, ...(system ? { TMPDIR: system } : {}) },
+    });
+    closeSync(log);
+    let ended = false;
+    child.once("error", () => { ended = true; });
+    child.once("exit", () => { ended = true; });
+    const mine = () => {
+      const opened = store.findSession(range.repo, name);
+      return opened ? store.runs(opened.id).find((run) => run.owner?.pid === child.pid && run.status !== "failed") : undefined;
+    };
+    for (const limit = Date.now() + START_MS; !ended && !mine() && Date.now() < limit;) await Bun.sleep(100);
+    if (ended && !mine()) {
+      const lines = readFileSync(path).subarray(from).toString("utf8").trim().split("\n");
+      throw new Error(lines.findLast((line) => line.startsWith("[ERR]"))?.replace(/^.*? reason: /, "") || `la revisión terminó sin empezar (${path})`);
+    }
+    child.unref();
+    const herdr = Herdr.detect();
+    // Sin poder apuntar a quién la pidió, la revisión sigue: `a` dirá que no lo sabe.
+    if (herdr?.pane) try { rememberOrigin(herdr, { session: null, name, repo: range.repo }, originsPath(packageRoot)); } catch { /* queda la frase */ }
+    const loose = (tryGit(range.repo, "status", "--porcelain") ?? "").split("\n").filter(Boolean).length;
+    return said("revisando en segundo plano", "tarda unos minutos y sigue aunque cierres la sesión; nein previewer la abre y nein previewer stop la para",
+      ...(loose > 0 && !head ? [`${loose} ${loose === 1 ? "archivo" : "archivos"} sin commit que esta revisión no ve`] : []));
+  } finally {
+    store.close();
+  }
+}
+
+/** Avisa de que terminó. Una parada a propósito no se anuncia, y sin Herdr lo dice el carril. */
+export async function announce({ session, run, findings }: ReviewOutcome): Promise<void> {
+  if (run.status === "cancelled") return;
+  const count = findings.filter((item) => item.current).length;
+  const body = run.status !== "done" ? `no terminó: ${run.error ?? "sin motivo"}` : count === 0 ? "sin hallazgos" : `${count} ${count === 1 ? "hallazgo" : "hallazgos"} · nein previewer`;
+  await Herdr.detect()?.notify(`revisor · ${basename(session.repo)}/${session.branch}`, body).catch(() => {});
+}

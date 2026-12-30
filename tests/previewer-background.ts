@@ -1,15 +1,16 @@
 // =============================================================================
 // [CHECK] REVISIONES QUE VIVEN POR SU CUENTA
 // La orden real con un Pi de mentira que espera a que le abran la puerta: parar
-// una revisión, notar que murió sin cerrarse y repetirla.
+// una revisión, notar que murió sin cerrarse, repetirla y lanzarla sin esperar.
 // =============================================================================
 import { strict as assert } from "node:assert";
 import { execFileSync, spawn, spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, realpathSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { copiesRoot } from "../previewer/src/copy.ts";
 import { ReviewStore } from "../previewer/src/store.ts";
+import { readOrigin } from "../previewer/src/tui/origin.ts";
 
 const bin = join(resolve("."), "bin/n-ein-previewer");
 const area = realpathSync(mkdtempSync(join(tmpdir(), "nein-previewer-background-")));
@@ -22,10 +23,10 @@ commit("base");
 git("switch", "-qc", "feat/riesgo");
 const headSha = commit("cambio");
 
-const report = `\`\`\`json\n${JSON.stringify({ summary: "Cambia un texto.", tour: [], findings: [{ kind: "bug", severity: "high", title: "Pierde la base", plain: "x", condition: "siempre",
-  consequence: "falta", citations: [`a.txt@${headSha}:L1`], verification: "" }], gaps: [] })}\n\`\`\``;
-const event = JSON.stringify({ type: "message_end", message: { role: "assistant", content: [{ type: "text", text: report }], usage: {} } });
-writeFileSync(join(area, "event"), `${event}\n`);
+const report = (sha: string): string => `\`\`\`json\n${JSON.stringify({ summary: "Cambia un texto.", tour: [], findings: [{ kind: "bug", severity: "high", title: "Pierde la base", plain: "x", condition: "siempre",
+  consequence: "falta", citations: [`a.txt@${sha}:L1`], verification: "" }], gaps: [] })}\n\`\`\``;
+const answer = (sha: string): void => writeFileSync(join(area, "event"), `${JSON.stringify({ type: "message_end", message: { role: "assistant", content: [{ type: "text", text: report(sha) }], usage: {} } })}\n`);
+answer(headSha);
 writeFileSync(pi, `#!/bin/sh\nwhile [ ! -f "${gate}" ]; do sleep 0.05; done\ncat "${join(area, "event")}"\n`, { mode: 0o755 });
 
 const env: NodeJS.ProcessEnv = { ...process.env, N_EIN_HOME: join(area, "home"), N_EIN_PI_BIN: pi, N_EIN_CODEGRAPH_BIN: join(area, "sin-codegraph"), N_EIN_PREVIEWER_DB: join(area, "previewer.db"), N_EIN_PREVIEWER_SANDBOX: "none" };
@@ -69,7 +70,49 @@ try {
   assert.equal(again.status, 0, again.stderr);
   assert.match(again.stderr, /COPY_SWEPT/, "la copia de la interrumpida se recoge");
   assert.equal(last()?.status, "done");
-  console.log("previewer background: parar, interrumpida y repetir OK");
+
+  // [FLOW] Lo ya revisado no se repite sin pedirlo: cerrar dos veces un encargo no paga dos revisiones
+  const same = run("review", "--background", "--risk", "datos");
+  assert.deepEqual([same.status, same.stdout.split("\n")[0]], [0, `// 003 REVISOR · ${headSha.slice(0, 12)} ya está revisado · feat/riesgo`], same.stderr);
+
+  // [FLOW] En segundo plano la orden vuelve enseguida, la revisión sigue sola y guarda el riesgo declarado
+  rmSync(gate);
+  answer(commit("otro cambio"));
+  writeFileSync(join(repo, "suelto.txt"), "sin commit");
+  const risk = "contratos: cambia la salida de status, que lee el Panel";
+  // La carpeta temporal de la sesión se borra cuando acaba su dueño: la revisión no puede apoyarse en ella.
+  const session = join(area, "sesion"), system = join(area, "sistema"), herdr = join(area, "herdr"), calls = join(area, "avisos");
+  for (const dir of [session, system]) mkdirSync(dir);
+  writeFileSync(herdr, `#!/bin/sh\nfor a in "$@"; do printf '[%s]' "$a"; done >> "${calls}"; echo >> "${calls}"; echo '{"result":{}}'\n`, { mode: 0o755 });
+  const inside = { ...env, TMPDIR: session, N_EIN_SYSTEM_TMPDIR: system, PATH: `${area}:${env.PATH}`, HERDR_ENV: "1", HERDR_WORKSPACE_ID: "w1", HERDR_PANE_ID: "w1:p1", HERDR_TAB_ID: "w1:t1" };
+  const began = Date.now();
+  // Un grupo propio que se mata entero al acabar, como hace un agente con sus comandos.
+  const launch = spawn(bin, ["review", "--background", "--risk", ` ${risk}\n`, "--project", repo], { env: inside, detached: true, stdio: ["ignore", "pipe", "pipe"] });
+  let said = "";
+  for (const stream of [launch.stdout, launch.stderr]) stream.setEncoding("utf8").on("data", (part: string) => { said += part; });
+  assert.equal(await new Promise((done) => launch.once("close", done)), 0, said);
+  assert.ok(Date.now() - began < 15_000, "no espera a la revisión");
+  assert.match(said, /^\/\/ 003 REVISOR · revisando en segundo plano · feat\/riesgo\n/);
+  assert.match(said, /1 archivo sin commit que esta revisión no ve/);
+  try { process.kill(-launch.pid!, "SIGKILL"); } catch { /* el grupo ya no existe */ }
+  rmSync(session, { recursive: true });
+  await working();
+  assert.equal(last()?.risk, risk);
+  const twice = run("review", "--background");
+  assert.deepEqual([twice.status, twice.stdout], [0, "// 003 REVISOR · ya hay una revisión en marcha · feat/riesgo\n"], twice.stderr);
+  writeFileSync(gate, "");
+  await until("la revisión terminada", () => last()?.status === "done");
+  await until("el aviso", () => existsSync(calls) && readFileSync(calls, "utf8").includes("notification"));
+  assert.match(readFileSync(calls, "utf8"), /^\[notification\]\[show\]\[revisor · project\/feat\/riesgo\]\[--body\]\[1 hallazgo · nein previewer\]/);
+  assert.ok(!existsSync(copiesRoot(repo)));
+  assert.equal(readOrigin(join(area, "home/dev/previewer/herdr-origins.json"), `${repo}#feat/riesgo`)?.pane, "w1:p1", "`a` sabe a qué agente devolver la selección");
+
+  // [FLOW] Lo que impide empezar se dice en la orden, no en un registro que nadie mira
+  git("switch", "-q", "main");
+  const nothing = run("review", "--background");
+  assert.deepEqual([nothing.status, /no tiene commits propios/.test(nothing.stderr)], [1, true], nothing.stderr);
+  assert.equal(run("open", "--background").status, 64);
+  console.log("previewer background: parar, interrumpida, repetir y segundo plano OK");
 } finally {
   store.close();
   rmSync(area, { recursive: true, force: true });

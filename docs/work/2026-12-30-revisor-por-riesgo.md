@@ -3,7 +3,7 @@
 Estado: activo · Rama: feat/revisor-por-riesgo · Tests: `./scripts/check.sh`
 Autorización: «Sí, constrúyelo» (30 dic), con el alcance de abajo. Sin fusionar, publicar ni tocar la instalación personal.
 Objetivo: que un encargo de riesgo alto reciba siempre una revisión independiente de p_reviewer, sin que Samu tenga que pedirla ni esperarla, y que decidir los hallazgos siga siendo suyo.
-Siguiente: T2.
+Siguiente: T3.
 
 ## Pedidos
 
@@ -29,7 +29,7 @@ Costuras de prueba: `ReviewStore`, `review()` con agente falso, la CLI como proc
 ## Tareas
 
 - [x] T1 · Revisiones huérfanas y parada — `previewer-store`, `previewer-background` (matar y parar de verdad) y la huérfana del 23 dic sobre una copia del almacén.
-- [ ] T2 · Riesgo declarado y disparo — `review --background --risk`, flujo y skills. Blocked by: T1.
+- [x] T2 · Riesgo declarado y disparo — `previewer-background` (sobrevive a su grupo de procesos) y `skills`; el disparo por un agente real, en T5.
 - [ ] T3 · Tests antes del modelo — suite en head y base, guardada y visible. Blocked by: T1.
 - [ ] T4 · Estado en el carril — extensión de Pi, carril y launcher. Blocked by: T2.
 - [ ] T5 · Aceptación — revisión real de principio a fin, decisión y guía. Blocked by: T1, T2, T3, T4.
