@@ -384,14 +384,15 @@ export class ReviewStore {
 
   /**
    * `alone`: no empieza si la sesión ya tiene otra en marcha o esperando. `asked`: cuándo se pidió, para quien puede
-   * esperar turno. Se decide todo aquí, en una operación: mirado antes, otro proceso puede cambiarlo entre medias.
+   * esperar turno, y `turn`, el sitio que tenía: sin él, la quitaron. Se decide todo aquí, en una operación: mirado antes, otro proceso puede cambiarlo entre medias.
    */
-  startRun(input: { sessionId: string; baseSha: string; headSha: string; model: string; thinking: string; alone?: boolean; asked?: number; risk?: string; author?: string | null;
+  startRun(input: { sessionId: string; baseSha: string; headSha: string; model: string; thinking: string; alone?: boolean; asked?: number; turn?: Queued; risk?: string; author?: string | null;
     chain?: { revisionId: string; position: number; token: string } }): Run {
     const id = randomUUID(), { asked } = input, owner = JSON.stringify({ ...self(), ...(asked === undefined ? {} : { asked }) });
     let { risk = "" } = input;
     if (input.alone) this.reap();
     this.db.transaction(() => {
+      if (input.turn && !this.holds(input.sessionId, input.turn)) throw new CoveredError("esta revisión ya no espera su turno");
       const waiting = input.alone ? this.queued(input.sessionId) : null;
       if (asked !== undefined) {
         const covers = this.runs(input.sessionId).some((run) => (run.status === "running" || run.status === "done") && (sameCommits(run, input) || later(run.owner?.asked, asked)));

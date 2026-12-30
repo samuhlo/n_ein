@@ -12,7 +12,7 @@ import { copiesRoot } from "../previewer/src/copy.ts";
 import { identityOf } from "../previewer/src/process.ts";
 import { reviewInTurn } from "../previewer/src/background.ts";
 import { resolveRange } from "../previewer/src/git.ts";
-import { BusyError, ReviewStore } from "../previewer/src/store.ts";
+import { BusyError, CoveredError, ReviewStore } from "../previewer/src/store.ts";
 import { readOrigin } from "../previewer/src/tui/origin.ts";
 
 // Quien ejecuta la prueba puede ser un agente: su modelo no es el autor de estos repositorios.
@@ -212,10 +212,39 @@ try {
     assert.deepEqual([(await waiting)?.run.risk, ...seen(slow, fresh)], ["entrega — nueva · seguridad — tarda", 0, 1]);
     assert.equal(store.session(sessionId)?.headSha, fresh.headSha);
 
+    // `stop` vacía la cola justo cuando le iba a tocar: no arranca.
+    const dropped = pick("quitada"), turn = store.enqueue(sessionId, dropped, "datos", Date.now())!;
+    store.dequeue(sessionId);
+    assert.throws(() => store.startRun({ sessionId, baseSha: dropped.baseSha, headSha: dropped.headSha, model: "m/x", thinking: "high", alone: true, asked: turn.asked, turn }), CoveredError);
+
     // Una petición con hora futura quedó de un reloj que se atrasó: no deja sin revisar lo que se pide ahora.
     const ahead = pick("reloj adelantado"), now = pick("hora buena");
     store.enqueue(sessionId, ahead, "datos", Date.now() + 3_600_000);
     assert.equal((await ask(now, "contratos", Date.now()))?.run.status, "done");
+  }
+
+  // [FLOW] La hora de una petición es la de sus commits: quedarse parada después no la hace más nueva
+  {
+    rmSync(gate);
+    const ahead = commit("en marcha mientras tanto");
+    assert.equal(run("review", "--background").status, 0);
+    await working();
+    commit("la que se queda parada");
+    const slowDir = join(area, "git-lento"), stuck = join(area, "parada"), resume = join(area, "sigue");
+    mkdirSync(slowDir);
+    writeFileSync(join(slowDir, "git"), `#!/bin/bash\nif [ "$1" = merge-base ] && [ ! -e "${resume}" ]; then touch "${stuck}"; for i in {1..500}; do [ -e "${resume}" ] && break; sleep 0.02; done; fi\nexec "${Bun.which("git")}" "$@"\n`, { mode: 0o755 });
+    const slow = spawn(bin, ["review", "--background", "--project", repo], { env: { ...env, PATH: `${slowDir}:${env.PATH}` }, stdio: "ignore" });
+    const over = new Promise((done) => slow.once("close", done));
+    await until("la petición parada", () => existsSync(stuck));
+    const newest = commit("la más nueva");
+    assert.match(run("review", "--background").stdout, /en cola/);
+    writeFileSync(resume, "");
+    await over;
+    assert.equal(state().queued?.head, newest, "la antigua no le quita el sitio");
+    answer(newest);
+    writeFileSync(gate, "");
+    await until("la más nueva", () => last()?.headSha === newest && last()?.status === "done");
+    assert.ok(ahead);
   }
 
   // [FLOW] Dos sesiones que piden lo mismo a la vez pagan una revisión, y las dos lo saben

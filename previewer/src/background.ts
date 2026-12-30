@@ -28,11 +28,19 @@ const LOG_BYTES = 1 << 20;
 
 const logPath = (packageRoot: string): string => join(channelDir(packageRoot), "previewer", "background.log");
 
+/** Los commits que se piden y un momento en el que eran la punta: se mira el reloj entre dos lecturas que coinciden. */
+function pinned(project: string, options: { base?: string; head?: string }): Detached {
+  while (true) {
+    const tip = tryGit(project, "rev-parse", "--verify", `${options.head ?? "HEAD"}^{commit}`), asked = Date.now(), range = resolveRange(project, options);
+    if (range.headSha === tip) return { range, asked };
+  }
+}
+
 /** Lanza la revisión y dice en qué quedó; falla si no llegó a empezar. */
 export async function launch({ packageRoot, project, base, head, pr, risk }: Launch): Promise<string> {
-  const range = resolveRange(project, { base, head }), name = range.branch || `detached@${range.headSha.slice(0, 12)}`;
+  const { range, asked } = pinned(project, { base, head }), name = range.branch || `detached@${range.headSha.slice(0, 12)}`;
   const said = (what: string, ...more: string[]): string => [`// 003 REVISOR · ${what} · ${name}`, ...more.map((line) => `▏ ${line}`)].join("\n");
-  const store = ReviewStore.forPackage(packageRoot), asked = Date.now();
+  const store = ReviewStore.forPackage(packageRoot);
   try {
     // RUIDO -> Cerrar otra vez el mismo encargo no paga otra revisión de lo mismo; `review` a secas sí la repite.
     const already = (): string | null => {
@@ -97,7 +105,7 @@ export async function reviewInTurn(options: ReviewOptions & { range: Range; sign
     while (true) {
       // Casi siempre no hay a quién esperar: se intenta y solo se hace cola si la rama está ocupada.
       try {
-        return await review({ ...options, store });
+        return await review({ ...options, store, turn: waiting ?? undefined });
       } catch (error) {
         if (error instanceof CoveredError) {
           // El riesgo de quien se retira lo hereda la más nueva, si aún espera.
