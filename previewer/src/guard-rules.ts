@@ -69,7 +69,9 @@ export function reviewGuard(copy: string, origin: string): (tool: string, input:
   // La copia vive en `<repo>-worktrees/`: nombrar la copia no es nombrar el original.
   const escape = (text: string): string => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const originPath = new RegExp(`(${[...new Set([origin, realpathSync(origin)])].map(escape).join("|")})(?![\\w.-])`);
-  const hidden = privatePaths(copy, origin);
+  // GUARD -> Las herramientas de leer corren fuera del aislamiento: en Linux verían ahí el entorno de los demás programas.
+  const rules = [...privatePaths(copy, origin), ...(existsSync("/proc/self") ? [{ path: "/proc", open: false }] : [])];
+  const hidden = (target: string): boolean => rules.findLast(({ path }) => inside(path, target))?.open === false;
   return (tool, input, cwd) => {
     const fields: Record<string, unknown> = typeof input === "object" && input !== null ? { ...input } : {};
     const files = ["read", "grep", "find", "ls"].includes(tool), writes = tool === "write" || tool === "edit";
@@ -81,10 +83,10 @@ export function reviewGuard(copy: string, origin: string): (tool: string, input:
       return undefined;
     }
     if (files) {
-      if (targets.some((target) => hidden.closed.some((path) => inside(path, target)) && !hidden.open.some((path) => inside(path, target))))
+      if (targets.some(hidden))
         return { block: true, reason: "That path holds the author's credentials; a review never needs it." };
       // GUARD -> Buscar en una carpeta lee lo que hay dentro: Pi lo hace fuera del aislamiento, archivos ocultos incluidos.
-      if ((tool === "grep" || tool === "find") && targets.some((target) => hidden.closed.some((path) => inside(target, path))))
+      if ((tool === "grep" || tool === "find") && targets.some((target) => rules.some(({ path, open }) => !open && inside(target, path))))
         return { block: true, reason: "That folder holds the author's credentials; search inside the review copy." };
       return undefined;
     }

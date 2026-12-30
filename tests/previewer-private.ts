@@ -22,8 +22,8 @@ if (!process.env.NEIN_TEST_HOME) {
 }
 const SECRET = [".ssh/id_ed25519", ".aws/credentials", ".config/gh/hosts.yml", ".git-credentials-copia", ".claude.json", ".codex/auth.json", ".n_ein/preview/pi-agent/auth.json", ".zsh_history", ".npmrc",
   "Library/Application Support/x/cookies", ".local/share/opencode/auth.json", ".config/git/credentials", "proyecto/.env", "proyecto/.env.local"];
-/** Carpetas de Pi y de Claude fuera de los sitios habituales, como las que admite el lanzador. */
-const MOVED = { N_EIN_AGENT_DIR: "agentes/pi", N_EIN_CLAUDE_DIR: "agentes/claude", CLAUDE_CONFIG_DIR: "agentes/otro-claude" };
+/** Carpetas de Pi y de Claude fuera de los sitios habituales, como las que admite el lanzador; una, dentro de lo que se abre. */
+const MOVED = { N_EIN_AGENT_DIR: "agentes/pi", N_EIN_CLAUDE_DIR: "agentes/claude", CLAUDE_CONFIG_DIR: ".n_ein/cache/claude-propio" };
 for (const [name, path] of Object.entries(MOVED)) { SECRET.push(`${path}/auth.json`); process.env[name] = join(home, path); }
 const NEEDED = [".config/git/config", ".config/git/trabajo.inc", ".n_ein/runtimes/pi/x", ".n_ein/dev/go-cache/x", ".bun/bin/x", ".gitconfig", "proyecto/README.md", "proyecto-worktrees/previewer-x/.env"];
 for (const path of [...SECRET, ...NEEDED]) { mkdirSync(dirname(join(home, path)), { recursive: true }); writeFileSync(join(home, path), "contenido"); }
@@ -81,6 +81,11 @@ const { runGrouped } = await import("../previewer/src/grouped.ts");
     assert.equal(decide(tool, {}, copy), undefined);
   }
 
+  for (const path of SECRET) assert.ok(decide("read", { path: join(home, path) }, copy), `el modelo lee ${path}`);
+  for (const path of NEEDED) assert.equal(decide("read", { path: join(home, path) }, copy), undefined, `el modelo no lee ${path}`);
+  // Las herramientas de leer corren fuera del aislamiento: en Linux verían ahí el entorno de cualquier programa del usuario.
+  if (existsSync("/proc/self")) for (const path of ["/proc/self/environ", `/proc/${process.pid}/environ`, "/proc", "../../../../../../../../proc/self/environ"]) assert.ok(decide("read", { path }, copy), path);
+
   // [FLOW] Da igual cómo se escriba la ruta: lo que Pi acabaría abriendo es lo que se comprueba. Con sus herramientas de verdad
   const place = join(home, "Library/Application Support/x/cookies"), env = join(origin, ".env"), insensitive = existsSync(env.toUpperCase());
   const spellings = (path: string): string[] => [path, relative(copy, path), `~/${relative(home, path)}`, pathToFileURL(path).href, pathToFileURL(path).href.replace(".env", "%2Eenv"), path.replaceAll(" ", "\u00a0"),
@@ -113,16 +118,19 @@ const { runGrouped } = await import("../previewer/src/grouped.ts");
     for (const path of [copy, ".", "src", join(home, ".n_ein/runtimes")]) assert.equal(decide(tool, { path }, copy), undefined, `${tool} en ${path}`);
   }
 
-  // [DATA] Se escribe en las cachés de las herramientas, no donde viven los programas que instalan
-  for (const path of [".bun/install/cache", ".bun/install/global", "go/bin", "go/pkg/mod"]) mkdirSync(join(home, path), { recursive: true });
-  const writes = (path: string): boolean => writablePaths(copy).filter((root) => !area.startsWith(root)).some((root) => join(home, path, "x").startsWith(`${root}/`));
-  assert.deepEqual([".bun/bin", ".bun/install/global", "go/bin", ".bun/install/cache", "go/pkg/mod"].filter(writes), [".bun/install/cache", "go/pkg/mod"]);
+  // [DATA] Se escribe en las cachés del revisor. En las del usuario no: de ahí salen, a veces compartiendo archivo, los programas que ejecuta después
+  const theirs = [".bun/bin", ".bun/install/global", ".bun/install/cache", "go/bin", "go/pkg/mod", ".npm", ".cache", "Library/Caches", ".n_ein/cache/bun", ".n_ein/runtimes"], own = join(home, ".n_ein/cache/previewer");
+  for (const path of theirs) mkdirSync(join(home, path), { recursive: true });
+  const writes = (path: string): boolean => writablePaths(copy).filter((root) => !area.startsWith(root)).some((root) => `${path}/x`.startsWith(`${root}/`));
+  assert.deepEqual([theirs.filter((path) => writes(join(home, path))), writes(own)], [[], true]);
+  const { output: settings } = await runGrouped("/usr/bin/env", [], copy, 10_000);
+  for (const name of ["BUN_INSTALL_CACHE_DIR", "npm_config_cache", "GOCACHE", "GOMODCACHE", "GOPATH", "XDG_CACHE_HOME", "PIP_CACHE_DIR", "YARN_CACHE_FOLDER"]) assert.match(settings, new RegExp(`^${name}=${own}/`, "m"));
 
   // [DATA] Un hogar de n_ein en otro sitio también se cierra
   process.env.N_EIN_HOME = join(home, "nein-aparte");
   mkdirSync(join(process.env.N_EIN_HOME, "runtimes"), { recursive: true });
   const moved = privatePaths(copy, origin);
-  assert.ok(moved.closed.includes(process.env.N_EIN_HOME) && moved.open.includes(join(process.env.N_EIN_HOME, "runtimes")));
+  assert.deepEqual(["", "runtimes"].map((path) => moved.find((rule) => rule.path === join(process.env.N_EIN_HOME!, path))?.open), [false, true]);
 
   // [FLOW] Ni las sondas ni el bash del revisor reciben el entorno de quien revisa
   Object.assign(process.env, { OPENAI_API_KEY: "sk", N_EIN_AUTHOR_MODEL: "x/y" });
