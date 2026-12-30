@@ -24,7 +24,7 @@ const NEEDED = [".config/git/config", ".n_ein/runtimes/pi/x", ".n_ein/dev/go-cac
 for (const path of [...SECRET, ...NEEDED]) { mkdirSync(dirname(join(home, path)), { recursive: true }); writeFileSync(join(home, path), "contenido"); }
 
 const { privatePaths } = await import("../previewer/src/private.ts");
-const { sandboxFor } = await import("../previewer/src/sandbox.ts");
+const { sandboxFor, writablePaths } = await import("../previewer/src/sandbox.ts");
 const { reviewGuard } = await import("../previewer/src/guard-rules.ts");
 const { runGrouped } = await import("../previewer/src/grouped.ts");
 {
@@ -63,6 +63,11 @@ const { runGrouped } = await import("../previewer/src/grouped.ts");
     for (const path of [origin, "../../proyecto", "~", home, "/"]) assert.ok(decide(tool, { path }, copy), `${tool} en ${path}`);
     for (const path of [copy, ".", "src", join(home, ".n_ein/runtimes")]) assert.equal(decide(tool, { path }, copy), undefined, `${tool} en ${path}`);
   }
+
+  // [DATA] Se escribe en las cachés de las herramientas, no donde viven los programas que instalan
+  for (const path of [".bun/install/cache", ".bun/install/global", "go/bin", "go/pkg/mod"]) mkdirSync(join(home, path), { recursive: true });
+  const writes = (path: string): boolean => writablePaths(copy).filter((root) => !area.startsWith(root)).some((root) => join(home, path, "x").startsWith(`${root}/`));
+  assert.deepEqual([".bun/bin", ".bun/install/global", "go/bin", ".bun/install/cache", "go/pkg/mod"].filter(writes), [".bun/install/cache", "go/pkg/mod"]);
 
   // [DATA] Un hogar de n_ein en otro sitio también se cierra
   process.env.N_EIN_HOME = join(home, "nein-aparte");

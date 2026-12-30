@@ -31,7 +31,7 @@ La primera parte, el revisor por riesgo (A1, A2, B2 y B5), está hecha en esta r
 - [ ] T1 · Cerrar la rama del revisor — P1: PR, CI en Linux y disparo desde Claude Code. Blocked by: none.
   Hallazgos de Astra sobre `919e7f2`, elegidos por Samu («Los diez»):
 - [x] H1 · Buscar no enseña lo que no se puede abrir — `previewer-private` y la sonda de Astra.
-- [ ] H2 · La suite no escribe en `~/.bun/bin` ni `~/go/bin` — solo en sus cachés. Blocked by: none.
+- [x] H2 · La suite no escribe en `~/.bun/bin` ni `~/go/bin` — `previewer-private` y una escritura real en `~/.bun/bin`, rechazada.
 - [ ] H3 · En Linux no se ven los procesos del usuario — espacio de procesos propio en `bwrap`. Blocked by: none.
 - [ ] H4 · Una revisión antigua no tapa a la más reciente — orden de la cola. Blocked by: none.
 - [ ] H5 · Las carpetas propias de Pi y Claude también se cierran — `N_EIN_AGENT_DIR` y `N_EIN_CLAUDE_DIR`. Blocked by: none.

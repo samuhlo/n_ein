@@ -28,13 +28,16 @@ function findBwrap(): string | null {
   return found.status === 0 && found.stdout.trim() ? found.stdout.trim() : null;
 }
 
-/** Dónde puede escribir el revisor además de su copia. Solo las rutas que existen, ya resueltas. */
-function writablePaths(copy: string): string[] {
+/**
+ * Dónde puede escribir el revisor además de su copia. Solo las rutas que existen, ya resueltas.
+ * De Bun y Go, las cachés: al lado instalan programas que el usuario ejecuta después, sin aislamiento.
+ */
+export function writablePaths(copy: string): string[] {
   const home = homedir();
   const candidates = [
     copy, tmpdir(), "/tmp", "/private/tmp", "/private/var/folders", "/dev",
-    join(home, ".bun"), join(home, ".cache"), join(home, ".npm"), join(home, "Library/Caches"),
-    join(home, "go"), join(process.env.N_EIN_HOME || join(home, ".n_ein"), "cache"),
+    join(home, ".bun/install/cache"), join(home, ".cache"), join(home, ".npm"), join(home, "Library/Caches"),
+    join(home, "go/pkg"), join(process.env.N_EIN_HOME || join(home, ".n_ein"), "cache"),
     // Cachés de Go que fija scripts/check.sh de n_ein.
     join(process.env.N_EIN_HOME || join(home, ".n_ein"), "dev/go-cache"),
   ];
