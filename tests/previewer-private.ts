@@ -35,6 +35,8 @@ const { runGrouped } = await import("../previewer/src/grouped.ts");
     return (await runGrouped(file, args, copy, 10_000)).exitCode === 0;
   };
   // Dentro de otro aislamiento (una revisión de esta rama) no se puede anidar: lo dice y sigue.
+  // En la CI (N_EIN_REQUIRE_SANDBOX=1) saltárselo sería dar por probado lo que no se ha ejecutado.
+  if (box.kind === "none" && process.env.N_EIN_REQUIRE_SANDBOX === "1") assert.fail("aislamiento obligatorio y no utilizable");
   if (box.kind === "none") console.log("[PEND] :: PRIVATE_SANDBOX :: reason: no usable OS sandbox here");
   else {
     for (const path of SECRET) assert.equal(await reads(path), false, `se lee ${path}`);

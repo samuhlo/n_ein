@@ -55,6 +55,7 @@ const logBefore = git("log", "--all", "--format=%H %D");
   // Un `cd` relativo esquiva la guardia de texto; el aislamiento del sistema, no.
   const sandbox = sandboxFor(copy.path, repo);
   // Dentro de otro sandbox-exec (una revisión de esta rama) no se puede anidar: lo dice y sigue.
+  if (sandbox.kind === "none" && process.env.N_EIN_REQUIRE_SANDBOX === "1") assert.fail("aislamiento obligatorio y no utilizable");
   if (sandbox.kind === "none") console.log("[PEND] :: SANDBOX_TEST :: reason: no usable OS sandbox here");
   else {
     const escape = "cd ../../project && echo hacked > hacked.txt";

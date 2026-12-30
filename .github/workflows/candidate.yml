@@ -34,6 +34,7 @@ jobs:
     env:
       N_EIN_HOME: ${{ github.workspace }}/dist/ci-home
       N_EIN_REQUIRE_CLAUDE: '1'
+      N_EIN_REQUIRE_SANDBOX: '1'
       CLAUDE_CONFIG_DIR: ${{ github.workspace }}/dist/claude-test-home
     steps:
       - uses: actions/checkout@v7
@@ -51,7 +52,9 @@ jobs:
         run: |
           if [[ "$RUNNER_OS" == Linux ]]; then
             sudo apt-get update
-            sudo apt-get install -y ripgrep python3
+            sudo apt-get install -y ripgrep python3 bubblewrap
+            # Ubuntu 24.04 no deja a un usuario normal crear el espacio de nombres que bwrap necesita.
+            sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
           else
             command -v rg >/dev/null || brew install ripgrep
           fi
