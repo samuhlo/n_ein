@@ -77,7 +77,7 @@ Lectura: sustituir el launcher por TS compilado daría binarios unas 3,5 veces m
 
 ## Prueba 2: prototipo de `nein tui` en TypeScript
 
-22 de diciembre, con el Pi 1.10.0 instalado en `~/.n_ein/runtimes/pi/`. Código en la rama `prototype/tui-ts` (commit `920f33c`, salida de `fix/herdr-nein-tui`), que no se fusiona. Trabaja en un proyecto y un hogar temporales con el proveedor determinista de los tests (`tests/fixtures/tui-provider.ts`): no gasta inferencia.
+22 de diciembre, con el Pi 1.10.0 instalado en `~/.n_ein/runtimes/pi/`. Código en la rama `prototype/tui-ts` (commit `920f33c`, salida de `fix/herdr-nein-tui`), que no se fusionó y se borró el 30 de diciembre, con la versión definitiva ya en uso. Trabaja en un proyecto y un hogar temporales con el proveedor determinista de los tests (`tests/fixtures/tui-provider.ts`): no gasta inferencia.
 
 ### Por qué esta pieza es distinta
 
@@ -176,6 +176,8 @@ Para herramientas nuevas y servidores, Bun + TS es una opción razonable ya: un 
 5. Cuándo revisar launcher e instalador: cuando `bun compile` deje de ser experimental.
 
 ## Cómo repetirlo
+
+La rama ya no existe, así que esto queda como registro: solo funciona en un clon que conserve el commit `920f33c`.
 
 ```sh
 git switch prototype/tui-ts

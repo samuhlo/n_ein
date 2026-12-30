@@ -64,9 +64,10 @@ function open(args: string[], more: Record<string, string> = {}): Screen {
   const seen = async (what: string): Promise<void> => { for (let tries = 0; !text().includes(what); tries++) { assert.ok(tries < 1_000, `no llegó: ${what}\n${text()}`); await Bun.sleep(10); } };
   return { text, raw: () => written, seen, exited: child.exited, press: async (...keys) => { for (const key of keys) { child.terminal?.write(key); await Bun.sleep(30); } } };
 }
-const first = open([]);
+const openedAt = performance.now(), first = open([]);
 await first.seen("▀");
-assert.ok(!first.text().includes("Encargo y evidencia"), "la apertura empieza sin menú");
+await first.seen("Encargo y evidencia");
+assert.ok(performance.now() - openedAt < 1_500, "el menú no espera a que la marca se asiente (2,2 s)");
 await first.press("j");
 await first.seen("▸ Claude Code");
 await first.press("\t", "\t", "j", "\x1b[B", "f", "canal", "\r");

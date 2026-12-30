@@ -2,10 +2,12 @@
 // proveedor real, para que el cliente reciba deltas. Un encargo «bash: <comando>» piensa, anuncia y
 // pide ese comando; con su resultado, o ante cualquier otro encargo, responde un texto y cierra.
 // «falla una vez» devuelve primero un error de los que Pi reintenta, y «relevo: <frase>» pide el
-// relevo a Claude citando esa frase.
+// relevo a Claude citando esa frase. «login caducado» falla como el puente de Claude: el mismo texto
+// como respuesta y como error.
 import { createAssistantMessageEventStream } from "@earendil-works/pi-ai";
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 
+const EXPIRED = "Failed to authenticate: this login reached its time limit and cannot be renewed. Run `claude auth login` to sign in again, or use `claude setup-token` and set CLAUDE_CODE_OAUTH_TOKEN for unattended jobs";
 const usage = {
   input: 0,
   output: 0,
@@ -78,6 +80,12 @@ export default function (pi: ExtensionAPI) {
         }
         stream.push({ type: "start", partial });
         await pause();
+        if (asked === "login caducado") {
+          await text(EXPIRED);
+          stream.push({ type: "error", reason: "error", error: { ...partial, stopReason: "error", errorMessage: EXPIRED } });
+          stream.end();
+          return;
+        }
         if (handoff) {
           const toolCall = { type: "toolCall", id: `tui-${++calls}`, name: "nein_handoff", arguments: { destination: "claude", request: handoff } };
           partial.content.push(toolCall);

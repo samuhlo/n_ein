@@ -4,7 +4,7 @@
 // las demás vistas llevan cabecera y `// NNN  TÍTULO`. Sin recuadros: el aire
 // separa y el foco es una banda cálida con `▸`.
 // =============================================================================
-import { C, heading, INTRO_SECONDS, LARGE_WIDTH, panelLarge, wordmark, type Painter } from "../../session/src/paint.ts";
+import { C, heading, LARGE_WIDTH, panelLarge, wordmark, type Painter } from "../../session/src/paint.ts";
 import { pad, space, truncate, width as cells } from "../../session/src/text.ts";
 import { sharedSession, type Launcher } from "./launcher.ts";
 import type { MenuItem, Row } from "./state.ts";
@@ -56,19 +56,16 @@ function menuLine(item: MenuItem, focus: boolean, p: Painter): string {
 
 function homeLines(l: Launcher, p: Painter): string[] {
   const total = totalOf(l), { menu, home } = l.state, side = Math.trunc((total - LARGE_WIDTH) / 2);
-  // Lema, contexto y menú entran cuando el Panel ya se asentó.
-  const settled = l.elapsed >= INTRO_SECONDS;
+  // CORTE -> El menú se ve y responde desde el primer instante: solo la marca se anima.
   return [
     "",
     ...(l.height === 0 || l.height >= BRAND_HEIGHT ? panelLarge(p, l.elapsed).map((line) => line && space(side) + line) : [center(wordmark(p), total)]), "",
-    ...(settled ? [
-      center(p.fg(C.faint, "no hace falta tanto"), total),
-      center(p.fg(C.muted, truncate([home.name, home.branch, home.changes].join(" · "), total - 4)), total), "",
-      ...notice(l, p, total),
-    ] : ["", "", ""]),
-    ...menu.map((item, index) => (settled ? space(Math.max(2, side)) + menuLine(item, index === l.row, p) : "")), "",
+    center(p.fg(C.faint, "no hace falta tanto"), total),
+    center(p.fg(C.muted, truncate([home.name, home.branch, home.changes].join(" · "), total - 4)), total), "",
+    ...notice(l, p, total),
+    ...menu.map((item, index) => space(Math.max(2, side)) + menuLine(item, index === l.row, p)), "",
     center(p.fg(C.faint, "tab vistas · j/k mover · enter abrir · q salir"), total),
-    ...(settled && home.version ? [center(p.fg(C.faint, truncate(`n_ein ${home.version} · ${home.channel}`, total - 4)), total)] : []),
+    ...(home.version ? [center(p.fg(C.faint, truncate(`n_ein ${home.version} · ${home.channel}`, total - 4)), total)] : []),
   ];
 }
 

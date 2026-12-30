@@ -32,6 +32,10 @@ const FADE_MS = 400;
 const FADE_CELLS = 40;
 const TOAST_CELLS = 60;
 const REVEAL_LEAST = 6;
+/** Entre dos trozos del texto que llega: treinta por segundo, para que avance seguido. */
+const REVEAL_MS = 33;
+/** Los cambios que llegan más juntos que esto se pintan una vez. */
+const FRAME_MS = 16;
 
 /** Pide el reloj durante lo que dura una transición. */
 export function animate(s: Session, lasts: number): void {
@@ -76,13 +80,18 @@ export function pacing(s: Session, entry: Entry): boolean {
   return s.motion === "full" && s.working && (entry.kind === "text" || entry.kind === "thinking") && entry.message === s.message;
 }
 
-/** Enseña un tercio de lo que falta del texto que llegó a ráfagas: alcanza al proveedor sin saltos. */
+/** Lo que espera un cambio a pintarse: nada si hacía rato que no se pintaba, para que una tecla se vea al momento. */
+export const frameDelay = (sincePainted: number): number => Math.max(0, FRAME_MS - sincePainted);
+
+/** Enseña un tercio de lo que falta cada 80 ms, y su parte si pasó menos: alcanza al proveedor sin saltos. */
 export function advance(s: Session): void {
   if (s.motion !== "full" || !s.working) return;
+  const part = Math.min(1, (s.now - s.revealed) / TICK_MS), share = 1 - (2 / 3) ** part, least = Math.ceil(REVEAL_LEAST * part);
+  s.revealed = s.now;
   for (let index = s.entries.length - 1; index >= s.turnAt; index--) {
     const entry = s.entries[index]!;
     if (!pacing(s, entry) || entry.seen >= entry.text.length) continue;
-    entry.seen = Math.min(entry.text.length, entry.seen + Math.max(REVEAL_LEAST, Math.floor((entry.text.length - entry.seen) / 3)));
+    entry.seen = Math.min(entry.text.length, entry.seen + Math.max(least, Math.floor((entry.text.length - entry.seen) * share + 1e-6)));
     // El corte no parte una letra.
     if (/[\udc00-\udfff]/.test(entry.text[entry.seen] ?? "")) entry.seen++;
     entry.rev++;
@@ -154,8 +163,11 @@ export function animated(s: Session): boolean {
     || toasting(s) || s.asks.some((ask) => ask.deadline > 0);
 }
 
-/** Cada cuánto late el reloj: doce veces por segundo, dos en calma y una, para los segundos, con él apagado. */
-export const pace = (s: Session): number => TICK_MS * { full: 1, calm: 6, off: 12 }[s.motion];
+/** Si queda texto llegado por enseñar. */
+const revealing = (s: Session): boolean => s.motion === "full" && s.working && s.entries.slice(s.turnAt).some((entry) => pacing(s, entry) && entry.seen < entry.text.length);
+
+/** Cada cuánto late el reloj: doce veces por segundo, treinta con texto llegando, dos en calma y una, para los segundos, con él apagado. */
+export const pace = (s: Session): number => (revealing(s) ? REVEAL_MS : TICK_MS * { full: 1, calm: 6, off: 12 }[s.motion]);
 
 const NEXT: Record<Motion, Motion> = { full: "calm", calm: "off", off: "full" };
 
