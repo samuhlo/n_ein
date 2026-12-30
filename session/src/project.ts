@@ -79,23 +79,52 @@ async function branchOf(root: string): Promise<string> {
   return gitdir ? branchFromHead(await readFile(join(gitdir, "HEAD"), "utf8").catch(() => "")) ?? "" : "";
 }
 
-/** Lo que el árbol lleva sin confirmar: lo modificado frente a HEAD y lo nuevo. */
-async function changesOf(root: string): Promise<Change[]> {
-  const [tracked, untracked] = await Promise.all([
-    git(root, "diff", "--numstat", "HEAD"), git(root, "ls-files", "-o", "--exclude-standard"),
-  ]);
-  const modified = lines(tracked).flatMap((line) => {
-    const [added, removed, ...path] = line.split("\t");
+/** Lo que cambia en el árbol frente a un commit. Con `-z`, los nombres llegan enteros y un movimiento trae los dos. */
+async function changedSince(root: string, commit: string): Promise<Change[]> {
+  const fields = (await git(root, "diff", "--numstat", "-z", "-M", commit)).split("\0");
+  const found: Change[] = [];
+  for (let at = 0; at < fields.length; at++) {
+    const [added, removed, ...rest] = fields[at]!.split("\t");
+    if (rest.length === 0) continue;
     // Un binario cuenta como cambiado, sin líneas.
-    return path.length > 0 ? [{ path: path.join("\t"), added: Number(added) || 0, removed: Number(removed) || 0 }] : [];
-  });
-  const fresh = await Promise.all(lines(untracked).map(async (path) => {
+    const counted = { added: Number(added) || 0, removed: Number(removed) || 0 }, path = rest.join("\t");
+    if (path) found.push({ path: clean(path), ...counted });
+    else found.push({ from: clean(fields[++at] ?? ""), path: clean(fields[++at] ?? ""), ...counted });
+  }
+  return found;
+}
+
+/** Los ficheros que Git todavía no sigue. */
+async function untracked(root: string): Promise<Change[]> {
+  return Promise.all(lines(await git(root, "ls-files", "-o", "--exclude-standard")).map(async (path) => {
     const file = join(root, path);
     const small = await stat(file).then((info) => info.size <= UNTRACKED_BYTES, () => false);
     const content = small ? await readFile(file, "utf8").catch(() => "") : "";
-    return { path, added: lineCount(content), removed: 0 };
+    return { path: clean(path), added: lineCount(content), removed: 0 };
   }));
-  return [...modified, ...fresh].map((change) => ({ ...change, path: clean(change.path) }));
+}
+
+/** De dónde sale la rama, o vacío si no tiene commits propios. */
+async function baseOf(root: string): Promise<string> {
+  const [head, refs] = await Promise.all([
+    git(root, "rev-parse", "--verify", "--quiet", "HEAD"),
+    git(root, "for-each-ref", "--format=%(refname)", ...["heads", "remotes/origin"].flatMap((at) => [`refs/${at}/main`, `refs/${at}/master`])),
+  ]);
+  const shared = [...new Set(await Promise.all(lines(refs).map((ref) => git(root, "merge-base", "HEAD", ref))))].filter(Boolean);
+  // BLINDAJE -> La copia local de main puede ir por detrás: vale la más cercana, o la rama cargaría con lo que solo se trajo.
+  const base = shared.length > 1 ? await git(root, "rev-list", "--topo-order", "--max-count=1", ...shared) : shared[0] ?? "";
+  return base === head ? "" : base;
+}
+
+/** Lo que el árbol lleva sin commit y, si la rama tiene commits propios, todo lo que cambia en ella. */
+async function changesOf(root: string): Promise<Pick<Survey, "changes" | "own">> {
+  const [modified, fresh, base] = await Promise.all([changedSince(root, "HEAD"), untracked(root), baseOf(root)]);
+  const changes = [...modified, ...fresh];
+  if (!base) return { changes };
+  const loose = new Set(changes.map((change) => change.path));
+  // Lo que se está tocando va delante: en el carril solo caben unos pocos.
+  const all = [...await changedSince(root, base), ...fresh];
+  return { changes, own: { base, changes: [...all.filter(({ path }) => loose.has(path)), ...all.filter(({ path }) => !loose.has(path))] } };
 }
 
 async function jobOf(root: string): Promise<Pick<Survey, "doc" | "objective" | "tasks">> {
@@ -110,13 +139,15 @@ async function jobOf(root: string): Promise<Pick<Survey, "doc" | "objective" | "
 export async function survey(current: string, visited: string[]): Promise<Omit<Survey, "stats">> {
   const { root, worktree } = await workplace(current, visited);
   const [job, changes, branch] = await Promise.all([jobOf(root), changesOf(root), branchOf(root)]);
-  return { ...job, changes, branch: clean(branch), root, worktree };
+  return { ...job, ...changes, branch: clean(branch), root, worktree };
 }
 
-/** Las filas del diff de un fichero o, si es nuevo, su contenido. */
-export async function diffOf(root: string, path: string): Promise<DiffRow[]> {
-  let rows = parsePatch(await git(root, "diff", "HEAD", "--no-color", "--unified=3", "--", path));
-  if (rows.length === 0) {
+/** Las filas del diff de un fichero desde un commit o, si Git no lo sigue, su contenido. */
+export async function diffOf(root: string, { path, from }: Pick<Change, "path" | "from">, commit = "HEAD"): Promise<DiffRow[]> {
+  const patch = await git(root, "diff", commit, "-M", "--no-color", "--unified=3", "--", ...(from ? [from] : []), path);
+  let rows = parsePatch(patch);
+  // Un binario, o un movimiento sin más, tiene parche pero no líneas.
+  if (!patch) {
     const content = await readFile(join(root, path), "utf8").catch(() => undefined);
     rows = content === undefined ? [] : addedRows(content).slice(0, NEW_FILE_LINES);
   }

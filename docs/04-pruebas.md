@@ -109,7 +109,7 @@ Los tres tarballs contienen la evidencia previa preservada. Sus hashes se verifi
 
 ## Interfaz de sesión
 
-`tests/session/screens.ts` ejecuta guiones de teclas, eventos y tamaños y compara cada pantalla con las guardadas en `tests/session/screens/`: letra, color, fondo y negrita de cada celda, cursor, título y lo que se pide a Pi. Las primeras salieron el 23 de diciembre iguales a las de la interfaz en Go (3.017 guiones y 271.095 pantallas sin una diferencia, con los aleatorios). Un cambio visual querido se guarda con `--update` y se revisa en el diff. También mide el movimiento: 40 celdas por fotograma como mucho. `turn.ts` hace turnos enteros con Pi real dentro del proceso y un proveedor de prueba, `launcher.ts` la abre desde `bin/n-ein-dev` en una pseudo-terminal, `keys.ts` cubre lo que llega de la terminal y `demo.ts`, la demo.
+`tests/session/screens.ts` ejecuta guiones de teclas, eventos y tamaños y compara cada pantalla con las guardadas en `tests/session/screens/`: letra, color, fondo y negrita de cada celda, cursor, título y lo que se pide a Pi. Las primeras salieron el 23 de diciembre iguales a las de la interfaz en Go (3.017 guiones y 271.095 pantallas sin una diferencia, con los aleatorios). Un cambio visual querido se guarda con `--update` y se revisa en el diff. También mide el movimiento: 40 celdas por fotograma como mucho. `turn.ts` hace turnos enteros con Pi real dentro del proceso y un proveedor de prueba, `launcher.ts` la abre desde `bin/n-ein-dev` en una pseudo-terminal, `project.ts` mide repositorios reales (lo que está sin commit, toda la rama y el diff de cada fichero), `keys.ts` cubre lo que llega de la terminal y `demo.ts`, la demo.
 
 ## Revisor
 
