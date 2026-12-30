@@ -1,9 +1,9 @@
 # Mejoras tras comparar con gentle-shell
 
 Estado: activo · Rama: feat/revisor-por-riesgo · Tests: `./scripts/check.sh`
-Autorización: dejar escrito el plan y el orden (30 dic). Construir cada tarea, subir la rama, abrir la PR, fusionar, publicar y actualizar la instalación esperan a que Samu lo pida.
+Autorización: el plan y su orden (30 dic). En T1, por el selector del 30 de diciembre: subir la rama y abrir la PR sin fusionar, probar el disparo desde Claude Code y lanzar otra revisión completa. Construir las demás tareas, fusionar, publicar y actualizar la instalación esperan a que Samu lo pida.
 Objetivo: llevar a n_ein lo que marca diferencia de gentle-shell 5.6.1 sin perder su esencia: un agente, un modelo por encargo y Samu decidiendo.
-Siguiente: T1, subir la rama y abrir la PR cuando Samu lo pida; después, el disparo desde Claude Code.
+Siguiente: T1, CI de la PR en verde, disparo desde Claude Code y hallazgos de la revisión, que decide Samu.
 
 ## Pedidos
 
@@ -40,7 +40,7 @@ La primera parte, el revisor por riesgo (A1, A2, B2 y B5), está hecha en esta r
 ## Registro
 
 - 30 dic. Samu, antes de `/clear`: «No habiamso hecho un plan de cosas por hacer???». Por el selector: dejarlo como encargo abierto y empezar por cerrar la rama.
-- La rama no ha tenido otra revisión después de corregir los diez hallazgos de Astra; se ofreció y no se ha decidido.
+- Tras corregir los diez hallazgos de Astra, Samu pide otra revisión completa antes de fusionar (30 dic).
 - Hasta que la instalación se actualice, sus revisiones usan el modelo de la clase `riesgo`, que con el perfil `opus 5.6 medium` es Opus medium y no Astra.
 - El almacén de desarrollo (`~/.n_ein/dev/previewer`) ya está en el esquema 10: `main` no lo abre hasta fusionar. Hay copias en `backups/`.
 - T1, 30 dic. La CI no instalaba `bwrap`, Ubuntu 24.04 lo bloquea a usuarios normales y `suite.ts` esconde el `[PEND]`: habría salido en verde sin probarlo. Ahora lo instala, lo permite y falla si falta (`N_EIN_REQUIRE_SANDBOX=1`). En un contenedor Ubuntu 24.04 (arm64, `bwrap` con setuid) `previewer-private`, `previewer-suite` y `previewer-engine` pasan. Falta verlo en la CI real.
