@@ -12,7 +12,7 @@ import { copiesRoot } from "../previewer/src/copy.ts";
 import { identityOf } from "../previewer/src/process.ts";
 import { reviewInTurn } from "../previewer/src/background.ts";
 import { resolveRange } from "../previewer/src/git.ts";
-import { BusyError, ReviewStore } from "../previewer/src/store.ts";
+import { BusyError, CoveredError, ReviewStore } from "../previewer/src/store.ts";
 import { readOrigin } from "../previewer/src/tui/origin.ts";
 
 // Quien ejecuta la prueba puede ser un agente: su modelo no es el autor de estos repositorios.
@@ -79,7 +79,7 @@ try {
   assert.deepEqual([unsure.status, victim.signalCode, victim.exitCode], [1, null, null], "el proceso ajeno sigue vivo");
   assert.match(unsure.stderr, /no se puede confirmar qué proceso la lleva/);
   // Si no para nada, tampoco vacía la cola.
-  const kept = store.enqueue(lent.sessionId, { baseSha: headSha, headSha: "siguiente" }, "datos");
+  const kept = store.enqueue(lent.sessionId, { baseSha: headSha, headSha: "siguiente" }, "datos", Date.now())!;
   assert.equal(spawnSync(bin, ["stop", "--project", repo], { env: { ...env, PATH: `${blind}:${env.PATH}` }, encoding: "utf8" }).status, 1);
   assert.ok(store.holds(lent.sessionId, kept), "la que espera conserva su turno");
   store.dequeue(lent.sessionId, kept);
@@ -182,22 +182,69 @@ try {
   assert.equal(store.runs(last()!.sessionId).filter((item) => item.risk?.startsWith("seguridad")).length, 1, "la sustituida no se revisa aparte");
   assert.equal(state().queued, null);
 
-  // [FLOW] La más reciente no adelanta a la que esperaba: ocupa su sitio, y una antigua no acaba como vigente
+  // [FLOW] Manda cuándo se pidió cada una, no cuándo llega: la más nueva se queda el sitio y los riesgos de las demás
   {
-    const { sessionId } = last()!, before = resolveRange(repo), waiting = store.enqueue(sessionId, before, "datos — anterior");
-    commit("el más reciente");
-    const range = resolveRange(repo);
+    const { sessionId } = last()!, t = Date.now(), text = "```json\n{\"summary\":\"x\",\"tour\":[],\"findings\":[],\"gaps\":[]}\n```", usage = { input: 0, output: 0, cacheRead: 0, usd: 0 };
     // Aquí la revisión corre en este proceso: su almacén y su carpeta son los de la prueba, no los de quien la ejecuta.
     Object.assign(process.env, { N_EIN_PREVIEWER_DB: env.N_EIN_PREVIEWER_DB, N_EIN_HOME: env.N_EIN_HOME });
-    assert.throws(() => store.startRun({ sessionId, baseSha: range.baseSha, headSha: range.headSha, model: "m/x", thinking: "high", alone: true }), BusyError, "una a mano no se cuela");
-    const text = report(range.headSha, "x"), usage = { input: 0, output: 0, cacheRead: 0, usd: 0 };
-    const direct = () => reviewInTurn({ packageRoot: resolve("."), cwd: repo, model: "m/x", log: () => {}, range, risk: "entrega — reciente", signal: new AbortController().signal,
+    const pick = (name: string) => { commit(name); return resolveRange(repo); };
+    const ask = (range: ReturnType<typeof resolveRange>, risk: string, asked: number) => reviewInTurn({ packageRoot: resolve("."), cwd: repo, model: "m/x", log: () => {}, range, risk, asked, signal: new AbortController().signal,
       sandbox: { kind: "none", wrap: () => { throw new Error("no ejecuta"); } }, runner: async () => ({ text, usage, error: null }) });
-    const outcome = await direct();
-    assert.deepEqual([outcome?.run.status, outcome?.run.risk, store.holds(sessionId, waiting), store.queued(sessionId)], ["done", "datos — anterior · entrega — reciente", false, null]);
-    const count = store.runs(sessionId).length;
-    assert.equal(await direct(), null, "los mismos commits no se revisan otra vez");
-    assert.equal(store.runs(sessionId).length, count);
+    const begin = (range: ReturnType<typeof resolveRange>) => store.startRun({ sessionId, baseSha: range.baseSha, headSha: range.headSha, model: "m/x", thinking: "high", alone: true });
+    const seen = (...ranges: ReturnType<typeof resolveRange>[]) => ranges.map((range) => store.runs(sessionId).filter((item) => item.headSha === range.headSha && item.status === "done").length);
+
+    await Bun.sleep(50);
+    // Llega la nueva con la rama libre y una antigua esperando.
+    const older = pick("esperaba"), newer = pick("el más reciente");
+    store.enqueue(sessionId, older, "datos — anterior", t + 1);
+    assert.throws(() => begin(newer), BusyError, "una a mano no se cuela");
+    const outcome = await ask(newer, "entrega — reciente", t + 2);
+    assert.deepEqual([outcome?.run.risk, store.queued(sessionId), ...seen(older, newer)], ["datos — anterior · entrega — reciente", null, 0, 1]);
+    // La antigua aparece tarde, cuando la nueva ya acabó; y repetir los mismos commits tampoco paga otra.
+    assert.deepEqual([await ask(older, "datos", t + 1), await ask(newer, "datos", t + 3), ...seen(older, newer)], [null, null, 0, 1]);
+
+    // La antigua tarda en arrancar y encuentra a la nueva esperando: le deja su riesgo y se retira.
+    const [first, slow, fresh] = [pick("en marcha"), pick("tarda"), pick("nueva")], active = begin(first);
+    const waiting = ask(fresh, "entrega — nueva", t + 20);
+    await until("la nueva en cola", () => store.queued(sessionId)?.headSha === fresh.headSha);
+    assert.equal(await ask(slow, "seguridad — tarda", t + 10), null);
+    store.finishRun(active.id, { status: "done" });
+    assert.deepEqual([(await waiting)?.run.risk, ...seen(slow, fresh)], ["entrega — nueva · seguridad — tarda", 0, 1]);
+    assert.equal(store.session(sessionId)?.headSha, fresh.headSha);
+
+    // `stop` vacía la cola justo cuando le iba a tocar: no arranca.
+    const dropped = pick("quitada"), turn = store.enqueue(sessionId, dropped, "datos", Date.now())!;
+    store.dequeue(sessionId);
+    assert.throws(() => store.startRun({ sessionId, baseSha: dropped.baseSha, headSha: dropped.headSha, model: "m/x", thinking: "high", alone: true, asked: turn.asked, turn }), CoveredError);
+
+    // Una petición con hora futura quedó de un reloj que se atrasó: no deja sin revisar lo que se pide ahora.
+    const ahead = pick("reloj adelantado"), now = pick("hora buena");
+    store.enqueue(sessionId, ahead, "datos", Date.now() + 3_600_000);
+    assert.equal((await ask(now, "contratos", Date.now()))?.run.status, "done");
+  }
+
+  // [FLOW] La hora de una petición es la de sus commits: quedarse parada después no la hace más nueva
+  {
+    rmSync(gate);
+    const ahead = commit("en marcha mientras tanto");
+    assert.equal(run("review", "--background").status, 0);
+    await working();
+    commit("la que se queda parada");
+    const slowDir = join(area, "git-lento"), stuck = join(area, "parada"), resume = join(area, "sigue");
+    mkdirSync(slowDir);
+    writeFileSync(join(slowDir, "git"), `#!/bin/bash\nif [ "$1" = merge-base ] && [ ! -e "${resume}" ]; then touch "${stuck}"; for i in {1..500}; do [ -e "${resume}" ] && break; sleep 0.02; done; fi\nexec "${Bun.which("git")}" "$@"\n`, { mode: 0o755 });
+    const slow = spawn(bin, ["review", "--background", "--project", repo], { env: { ...env, PATH: `${slowDir}:${env.PATH}` }, stdio: "ignore" });
+    const over = new Promise((done) => slow.once("close", done));
+    await until("la petición parada", () => existsSync(stuck));
+    const newest = commit("la más nueva");
+    assert.match(run("review", "--background").stdout, /en cola/);
+    writeFileSync(resume, "");
+    await over;
+    assert.equal(state().queued?.head, newest, "la antigua no le quita el sitio");
+    answer(newest);
+    writeFileSync(gate, "");
+    await until("la más nueva", () => last()?.headSha === newest && last()?.status === "done");
+    assert.ok(ahead);
   }
 
   // [FLOW] Dos sesiones que piden lo mismo a la vez pagan una revisión, y las dos lo saben

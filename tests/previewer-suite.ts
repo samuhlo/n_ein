@@ -111,6 +111,11 @@ try {
   const unscripted = await run(project({ "package.json": "{}" }, { "package.json": JSON.stringify({ scripts: { test: "exit 3" } }) }));
   assert.deepEqual([unscripted.suite?.outcome, /en la base, .*no declara/.test(unscripted.suite?.reason ?? "")], ["failed", true], JSON.stringify(unscripted.suite));
 
+  // El script de ejemplo de `npm init` tampoco eran pruebas.
+  const example = JSON.stringify({ scripts: { test: 'echo "Error: no test specified" && exit 1' } });
+  const started = await run(project({ "package.json": example }, { "package.json": JSON.stringify({ scripts: { test: "exit 3" } }) }));
+  assert.deepEqual([started.suite?.outcome, /en la base, .*no declara/.test(started.suite?.reason ?? "")], ["failed", true], JSON.stringify(started.suite));
+
   // Igual si el script se nombra en `Tests:`: el gestor sale con 1, como un fallo de verdad.
   for (const command of ["npm test", "npm run comprueba"]) {
     const name = command.split(" ").at(-1)!;
@@ -128,6 +133,17 @@ try {
   // Y si la base no tiene el archivo, no estaba rota.
   const newFile = await run(project({ a: "1" }, { "comprueba.ts": "process.exit(3)", ...doc("`bun run ./comprueba.ts`") }));
   assert.deepEqual([newFile.suite?.outcome, /en la base, .*no declara el script/.test(newFile.suite?.reason ?? "")], ["failed", true], JSON.stringify(newFile.suite));
+
+  const quiet = await run(project({ a: "1" }, { "comprueba.ts": "process.exit(3)", ...doc("`bun run --silent ./comprueba.ts`") }));
+  assert.deepEqual([quiet.suite?.outcome, /en la base, .*no declara el script/.test(quiet.suite?.reason ?? "")], ["failed", true], JSON.stringify(quiet.suite));
+  assert.equal((await run(project({ a: "1" }, { "pruébame.ts": 'console.log("corre")', ...doc("`bun run ./pruébame.ts`") }))).suite?.outcome, "passed");
+
+  // Con espacios hacen falta comillas; y lo que se pide «si está», o antes de un `;`, no es obligatorio.
+  const spaced = await run(project({ a: "1" }, { "mis pruebas.ts": "process.exit(3)", ...doc('`bun run --silent "./mis pruebas.ts"`') }));
+  assert.deepEqual([spaced.suite?.outcome, /en la base, .*no declara el script/.test(spaced.suite?.reason ?? "")], ["failed", true], JSON.stringify(spaced.suite));
+  const packed = { "package.json": JSON.stringify({ scripts: { test: "echo corre" } }) };
+  for (const command of ["npm run --if-present build && npm test", "npm run build --if-present && npm test", "npm run build; npm test"])
+    assert.equal((await run(project({ a: "1" }, { ...packed, ...doc(`\`${command}\``) }))).suite?.outcome, "passed", command);
 
   // [FLOW] Lo que la rama escribe en su comando no mueve la terminal de quien mira los avisos
   const write = process.stderr.write;
@@ -182,15 +198,19 @@ try {
     await ending;
     await silent();
   }
-  // Pi puede salir con una orden del revisor en marcha: se va con él.
-  const leaving = spawn(process.execPath, ["-e", `const { sandboxedOperations } = await import(${JSON.stringify(join(packageRoot, "previewer/src/sandbox.ts"))});
-    process.once("SIGTERM", () => process.exit(0));
-    await sandboxedOperations({ kind: "injected", wrap: (command) => ({ file: "/bin/bash", args: ["-c", command] }) }).exec(${JSON.stringify(stubborn)}, ${JSON.stringify(area)}, { onData() {} });`], { cwd: packageRoot, stdio: "ignore" });
-  const left = new Promise((done) => leaving.once("close", done));
-  await beating();
-  leaving.kill("SIGTERM");
-  await left;
-  await silent();
+  // Pi puede salir con una orden del revisor en marcha, o con lo que otra ya terminada dejó en segundo plano: se va con él.
+  for (const line of [stubborn, stubborn.replace(/wait$/, "sleep 0.1")]) {
+    const leaving = spawn(process.execPath, ["-e", `const { sandboxedOperations } = await import(${JSON.stringify(join(packageRoot, "previewer/src/sandbox.ts"))});
+      process.once("SIGTERM", () => process.exit(0));
+      await sandboxedOperations({ kind: "injected", wrap: (command) => ({ file: "/bin/bash", args: ["-c", command] }) }).exec(${JSON.stringify(line)}, ${JSON.stringify(area)}, { onData() {} });
+      await Bun.sleep(30_000);`], { cwd: packageRoot, stdio: "ignore" });
+    const left = new Promise((done) => leaving.once("close", done));
+    await beating();
+    await Bun.sleep(300);
+    leaving.kill("SIGTERM");
+    await left;
+    await silent();
+  }
   await Bun.sleep(2_000);
   assert.ok(!existsSync(late), "ninguna prueba sigue viva");
   const controller = new AbortController(), began = Date.now();

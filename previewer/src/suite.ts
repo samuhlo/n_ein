@@ -40,16 +40,24 @@ const UNRUNNABLE = new Set([126, 127]);
 
 type Files = Partial<Record<string, string>>;
 
-/** Lo que ejecuta un script de package.json; vacío si no está o el manifiesto no se entiende. */
+/** Lo que ejecuta un script de package.json; vacío si no está, si es el de ejemplo de `npm init` o si el manifiesto no se entiende. */
 function scriptIn(manifest: string | null, name: string): string {
-  try { return str(record(record(JSON.parse(manifest ?? "{}")).scripts)[name]); } catch { return ""; }
+  let script = "";
+  try { script = str(record(record(JSON.parse(manifest ?? "{}")).scripts)[name]); } catch { /* ilegible: no declara nada */ }
+  return /no test specified/.test(script) ? "" : script;
 }
+
+/** Opciones de los gestores que no llevan valor detrás: con otras no se adivina cuál es el nombre. */
+const PLAIN_FLAGS = new Set(["--silent", "-s", "--bun", "-b", "--smol"]);
 
 /** El script de package.json que un comando nombra y no está: `npm test`, `pnpm run check`. Vacío si se puede ejecutar o no se sabe. */
 function absentScript(command: string, manifest: string | null, copy: string): string {
-  // `bun test` es el ejecutor de bun, y con opciones delante no se adivina cuál es el nombre.
-  const [, manager, name = "test"] = /^(npm|pnpm|yarn|bun) run (?!-)([\w:./@-]+)/.exec(command) ?? /^(npm|pnpm|yarn) (?:t|test)\b/.exec(command) ?? [];
-  if (!manager || scriptIn(manifest, name)) return "";
+  // Con `--if-present` no es obligatorio, y tras un fallo solo `&&` se detiene.
+  if (/--if-present/.test(command) || /[;|&]/.test(command.replaceAll("&&", ""))) return "";
+  const [manager = "", ...rest] = [...command.matchAll(/"([^"]*)"|'([^']*)'|\S+/g)].map(([word, double, single]) => double ?? single ?? word), [verb = "", named = ""] = rest.filter((word) => !PLAIN_FLAGS.has(word));
+  // `bun test` es el ejecutor de bun.
+  const name = verb === "run" ? named : manager !== "bun" && /^(t|test)$/.test(verb) ? "test" : "";
+  if (!["npm", "pnpm", "yarn", "bun"].includes(manager) || !name || /^-|["'`$;|&<>()*?\\]/.test(name) || scriptIn(manifest, name)) return "";
   // Bun y yarn buscan después entre los programas de las dependencias, y Bun también un archivo, con o sin extensión.
   if ((manager === "bun" || manager === "yarn") && existsSync(join(copy, "node_modules/.bin", name))) return "";
   if (manager === "bun") try { Bun.resolveSync(name.startsWith("/") ? name : `./${name}`, copy); return ""; } catch { /* tampoco es un archivo */ }
@@ -63,7 +71,7 @@ export function declaredSuite(workDoc: string | null, files: Files): { command: 
   const command = (/`([^`]+)`/.exec(said)?.[1] ?? said.replace(/\s+\(.*$/, "")).trim();
   if (command) return { command, from: "Tests:" };
   const script = scriptIn(files[MANIFEST] ?? null, "test");
-  if (!script || /no test specified/.test(script)) return null;
+  if (!script) return null;
   return { command: MANAGERS.find(({ lock }) => files[lock] !== undefined)?.test ?? "npm test", from: MANIFEST };
 }
 
