@@ -3,7 +3,7 @@
 Estado: activo · Rama: feat/cambios-de-la-rama · Tests: `./scripts/check.sh`
 Autorización: el plan y su orden (30 dic). En T1, por el selector del 30 de diciembre: subir la rama y abrir la PR sin fusionar, probar el disparo desde Claude Code y lanzar otra revisión completa. Tras esa revisión, corregir sus diez hallazgos y cerrar con sondas y CI, sin otra revisión. Después, fusionar la PR #72 y construir T2. Construir las demás tareas, fusionar, publicar y actualizar la instalación esperan a que Samu lo pida.
 Objetivo: llevar a n_ein lo que marca diferencia de gentle-shell 5.6.1 sin perder su esencia: un agente, un modelo por encargo y Samu decidiendo.
-Siguiente: CI de `main` con macOS para cerrar T1; T2 espera a que Samu pida subirla.
+Siguiente: subir T2 y abrir su PR cuando Samu lo pida; después, T3.
 
 ## Pedidos
 
@@ -28,7 +28,7 @@ La primera parte, el revisor por riesgo (A1, A2, B2 y B5), está hecha en esta r
 
 ## Tareas
 
-- [ ] T1 · Cerrar la rama del revisor — P1: PR, CI en Linux y disparo desde Claude Code. Blocked by: none.
+- [x] T1 · Cerrar la rama del revisor — PR #72 fusionada en `7a488da`; CI de `main` en verde en Linux, con `bwrap`, y en macOS; disparo desde Claude Code con un encargo real.
   Hallazgos de Astra sobre `919e7f2`, elegidos por Samu («Los diez»):
 - [x] H1 · Buscar no enseña lo que no se puede abrir — `previewer-private` y la sonda de Astra.
 - [x] H2 · La suite no escribe en `~/.bun/bin` ni `~/go/bin` — `previewer-private` y una escritura real en `~/.bun/bin`, rechazada.
