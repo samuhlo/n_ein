@@ -187,7 +187,8 @@ try {
     const { sessionId } = last()!, before = resolveRange(repo), waiting = store.enqueue(sessionId, before, "datos — anterior");
     commit("el más reciente");
     const range = resolveRange(repo);
-    process.env.N_EIN_PREVIEWER_DB = env.N_EIN_PREVIEWER_DB;
+    // Aquí la revisión corre en este proceso: su almacén y su carpeta son los de la prueba, no los de quien la ejecuta.
+    Object.assign(process.env, { N_EIN_PREVIEWER_DB: env.N_EIN_PREVIEWER_DB, N_EIN_HOME: env.N_EIN_HOME });
     assert.throws(() => store.startRun({ sessionId, baseSha: range.baseSha, headSha: range.headSha, model: "m/x", thinking: "high", alone: true }), BusyError, "una a mano no se cuela");
     const text = report(range.headSha, "x"), usage = { input: 0, output: 0, cacheRead: 0, usd: 0 };
     const direct = () => reviewInTurn({ packageRoot: resolve("."), cwd: repo, model: "m/x", log: () => {}, range, risk: "entrega — reciente", signal: new AbortController().signal,
