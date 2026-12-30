@@ -173,11 +173,11 @@ if (positionals[0] === "stop") {
     const store = ReviewStore.forPackage(packageRoot), name = values.chain ? `cadena ${values.chain}` : branch;
     const session = values.chain ? new ChainStore(store).find(repo, values.chain) : store.findSession(repo, branch);
     const run = session && store.running(session.id);
+    // FAIL CLOSED -> Sin confirmar la identidad, el pid podría ser ya de otro. Que no conste muerto no basta.
+    if (run && (!run.owner || !confirmed(run.owner))) throw new Error("no se puede confirmar qué proceso la lleva; no se para nada");
     // Parar es no revisar: lo que esperaba turno también se va, y antes, para que no empiece al quedar libre la rama.
     const dropped = !!session && store.queued(session.id) !== null && store.dequeue(session.id);
-    if (!run) { console.log(dropped ? `// 003 REVISOR · ya no espera ninguna revisión · ${name}` : `// 003 REVISOR · no hay ninguna revisión en marcha · ${name}`); process.exit(0); }
-    // FAIL CLOSED -> Sin confirmar la identidad, el pid podría ser ya de otro. Que no conste muerto no basta.
-    if (!run.owner || !confirmed(run.owner)) throw new Error("no se puede confirmar qué proceso la lleva; no se para nada");
+    if (!run?.owner) { console.log(dropped ? `// 003 REVISOR · ya no espera ninguna revisión · ${name}` : `// 003 REVISOR · no hay ninguna revisión en marcha · ${name}`); process.exit(0); }
     process.kill(run.owner.pid, "SIGTERM");
     const limit = Date.now() + STOP_MS;
     while (store.run(run.id)?.status === "running" && Date.now() < limit) await Bun.sleep(100);

@@ -78,6 +78,11 @@ try {
   await Bun.sleep(100);
   assert.deepEqual([unsure.status, victim.signalCode, victim.exitCode], [1, null, null], "el proceso ajeno sigue vivo");
   assert.match(unsure.stderr, /no se puede confirmar qué proceso la lleva/);
+  // Si no para nada, tampoco vacía la cola.
+  const kept = store.enqueue(lent.sessionId, { baseSha: headSha, headSha: "siguiente" }, "datos");
+  assert.equal(spawnSync(bin, ["stop", "--project", repo], { env: { ...env, PATH: `${blind}:${env.PATH}` }, encoding: "utf8" }).status, 1);
+  assert.ok(store.holds(lent.sessionId, kept), "la que espera conserva su turno");
+  store.dequeue(lent.sessionId, kept);
   victim.kill();
   store.finishRun(lent.id, { status: "cancelled" });
 
