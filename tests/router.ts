@@ -716,6 +716,13 @@ try {
   assert.equal(seen(route({ reason: "user", state: named.state, messages: user("Ahora el índice") })), sol, "sigue en el mismo encargo");
   assert.equal(seen(route({ reason: "direct", state: named.state, messages: [] })), sol);
   assert.equal(seen(route({ reason: "user", state: named.state, messages: user("Otra cosa: corrige el parser") })), opus, "otro encargo vuelve a la tabla");
+  // Pedir una clase es volver a la tabla, también la misma clase a la que iba el modelo por su nombre.
+  for (const [name, clase] of [["sol high", "riesgo"], ["sol", "ordinario"], ["luna", "mecanico"]]) {
+    const before = route({ reason: "user", state: undefined, messages: user(`[${name}] Corrige el parser`) });
+    const after = route({ reason: "user", state: before.state, messages: user(`[${clase}] Sigue`) });
+    assert.deepEqual([seen(after), after.state.route.model], [opus, "claude-bridge/claude-opus-5-6"], `[${name}] y después [${clase}]`);
+    assert.equal(seen(route({ reason: "continuation", state: after.state, messages: user("x") })), opus);
+  }
   const notes: string[] = [];
   await mode.handler("luna", { ui: { notify: (text: string) => notes.push(text) } });
   assert.match(notes[0]!, /gpt-6-luna \(high\)/);

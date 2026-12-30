@@ -44,7 +44,7 @@ Costuras de prueba: `ReviewStore`, `review()` con agente falso, la CLI como proc
 - [x] T14 · Carpetas de credenciales cerradas a la lectura — `previewer-private` con `sandbox-exec` real: trece sitios cerrados, siete necesarios abiertos, y el llavero.
 - [x] T15 · Ningún encargo de riesgo sin revisar — `previewer-background`: el segundo espera turno, el tercero lo sustituye con los dos riesgos y `stop` vacía la cola.
 - [ ] T16 · Salida de `review` sin controles de terminal. Blocked by: none.
-- [ ] T17 · Una clase pedida vuelve a la tabla — también tras un modelo por su nombre. Blocked by: none.
+- [x] T17 · Una clase pedida vuelve a la tabla — `router`: tras `[sol high]`, `[riesgo]` vuelve al modelo de la tabla.
 - [ ] T18 · Reanudar una cadena tras `--again` no la repite. Blocked by: none.
 - [ ] T19 · Parar una revisión para también las pruebas de n_ein. Blocked by: none.
 - [x] T20 · El aviso es de la revisión que se seguía — `reviewer-status` y la sonda de Astra con dos ramas.

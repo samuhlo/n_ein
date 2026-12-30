@@ -257,13 +257,16 @@ export default function (pi: ExtensionAPI, fixedTable?: RoutingTable) {
       // El modelo físico se conserva al continuar o reanudar. La siguiente elección lee los ajustes nuevos.
       // Un estado recién elegido que ya trae modelo es uno pedido por su nombre: manda sobre la tabla.
       const named = state === request.state ? undefined : state.route;
+      // Y una clase recién pedida por el usuario vuelve a la tabla, aunque sea la que ya tenía.
+      const asked = state !== request.state && state.fuente === "usuario";
       const route = named ?? (
         !fresh &&
+        !asked &&
         !pending.retable &&
         request.state?.clase === state.clase &&
         request.state.route
           ? request.state.route
-          : routing(Boolean(fresh))[state.clase]);
+          : routing(Boolean(fresh) || asked)[state.clase]);
       const model = physical(ctx, route);
       // GUARD -> El puente espera los resultados de las herramientas que pidió Opus; cambiar de
       // proveedor a mitad de la ejecución deja huérfana su consulta y Pi no termina. Lo pendiente
