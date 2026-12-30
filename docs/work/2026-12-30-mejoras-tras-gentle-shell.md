@@ -1,9 +1,9 @@
 # Mejoras tras comparar con gentle-shell
 
-Estado: activo · Rama: feat/revisor-por-riesgo · Tests: `./scripts/check.sh`
-Autorización: el plan y su orden (30 dic). En T1, por el selector del 30 de diciembre: subir la rama y abrir la PR sin fusionar, probar el disparo desde Claude Code y lanzar otra revisión completa. Tras esa revisión, corregir sus diez hallazgos y cerrar con sondas y CI, sin otra revisión. Construir las demás tareas, fusionar, publicar y actualizar la instalación esperan a que Samu lo pida.
+Estado: activo · Rama: feat/segunda-revision · Tests: `./scripts/check.sh`
+Autorización: el plan y su orden (30 dic). En T1, por el selector del 30 de diciembre: subir la rama y abrir la PR sin fusionar, probar el disparo desde Claude Code y lanzar otra revisión completa. Tras esa revisión, corregir sus diez hallazgos y cerrar con sondas y CI, sin otra revisión. Después, por el mismo medio: fusionar la PR #72 (hecho), subir T2 (PR #73) y construir T3. Construir las demás tareas, fusionar, publicar y actualizar la instalación esperan a que Samu lo pida.
 Objetivo: llevar a n_ein lo que marca diferencia de gentle-shell 5.6.1 sin perder su esencia: un agente, un modelo por encargo y Samu decidiendo.
-Siguiente: CI de la PR #72 con H1 a H10 corregidos. Fusionarla lo pide Samu; después se cierra T1.
+Siguiente: T3, medir la segunda revisión con Astra sobre la rama del revisor.
 
 ## Pedidos
 
@@ -24,6 +24,7 @@ La primera parte, el revisor por riesgo (A1, A2, B2 y B5), está hecha en esta r
 
 - **Orden elegido por Samu:** primero cerrar la rama. El resto va en el orden propuesto y se confirma al empezar cada uno.
 - **Cada tarea, desde T2, en su propia rama desde `main`.**
+- **T3: una rama ya revisada se revisa desde la última revisión terminada, y entera solo si se pide** (elegido por Samu). De 38 hallazgos nuevos en 11 segundas revisiones, 32 citan código cambiado desde la anterior; los otros 6 son lo que se deja de ver. «Qué cambia» enseña lo nuevo primero y el resto detrás.
 - **Fuera:** el motor RDD y sus lentes, un refutador de hallazgos, escritores y exploradores delegados, delegación total, Engram, cambio automático de modelo, voz, torre, app de escritorio, intercom y música. Los motivos están en la [decisión](../decisiones/2026-12-30-revisor-por-riesgo.md).
 
 ## Tareas

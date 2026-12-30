@@ -101,9 +101,15 @@ function tourPage(m: Review, b: Builder): void {
   if (run.risk) b.wrapped(w.risk(run.risk), "", C.muted);
   suiteLines(m, b);
   if (run.summary) { b.blank(); b.wrapped(run.summary, "", C.concrete); }
+  let divided = false;
   run.tour.forEach((step, index) => {
     if (!matches(m.filter, step.title, step.plain, step.why, step.files.join(" "))) return;
     b.blank();
+    if (step.earlier && !divided) {
+      divided = true;
+      b.wrapped(w.earlier(short(run.since ?? "")), "", C.muted);
+      b.blank();
+    }
     b.item({ key: `step:${index}`, step: index }, () => {
       b.add(`${p.fg(C.structure, `${index + 1}.`)} ${p.bold(p.fg(C.concrete, step.title))}`);
       b.wrapped(`${step.plain} ${step.why}`.trim(), "   ", C.muted);

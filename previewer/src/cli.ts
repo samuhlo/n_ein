@@ -1,6 +1,6 @@
 // =============================================================================
 // [FLOW] ENTRADA DEL REVISOR
-// uso: n-ein-previewer review [--base REF] [--head REF] [--pr URL] [--risk TEXTO] [--background | --no-open] [--json]
+// uso: n-ein-previewer review [--base REF] [--head REF] [--pr URL] [--risk TEXTO] [--full] [--background | --no-open] [--json]
 //      n-ein-previewer open [--once] | handoff [--json] | status | stop | check
 // El usuario entra por `nein previewer` o el Panel; el agente, por bin/n-ein-previewer.
 // `status` y `check` son para el Panel y `doctor`: leen, no revisan ni crean nada.
@@ -28,7 +28,7 @@ import { wordsFor } from "./tui/words.ts";
 import { clean, cleanValue } from "../../session/src/text.ts";
 
 const packageRoot = resolve(import.meta.dir, "../..");
-const USAGE = "uso: n-ein-previewer review [--base REF] [--head REF] [--pr URL] [--risk TEXTO] [--background | --no-open] [--json]\n       n-ein-previewer chain --file MANIFIESTO [--plan] [--again] [--no-open] [--json]\n       n-ein-previewer chains\n       n-ein-previewer open [--chain NOMBRE] [--once]\n       n-ein-previewer handoff [--chain NOMBRE] [--json]\n       n-ein-previewer status [--chain NOMBRE | --branch RAMA]\n       n-ein-previewer stop [--chain NOMBRE]\n       n-ein-previewer check\n";
+const USAGE = "uso: n-ein-previewer review [--base REF] [--head REF] [--pr URL] [--risk TEXTO] [--full] [--background | --no-open] [--json]\n       n-ein-previewer chain --file MANIFIESTO [--plan] [--again] [--no-open] [--json]\n       n-ein-previewer chains\n       n-ein-previewer open [--chain NOMBRE] [--once]\n       n-ein-previewer handoff [--chain NOMBRE] [--json]\n       n-ein-previewer status [--chain NOMBRE | --branch RAMA]\n       n-ein-previewer stop [--chain NOMBRE]\n       n-ein-previewer check\n";
 /** Lo que se espera a que la revisión parada borre su copia. */
 const STOP_MS = 60_000;
 const refuse = (reason = ""): never => {
@@ -51,6 +51,8 @@ const options = () => parseArgs({
     json: { type: "boolean", default: false },
     "no-open": { type: "boolean", default: false },
     risk: { type: "string" },
+    // La rama entera, aunque ya se haya revisado.
+    full: { type: "boolean", default: false },
     background: { type: "boolean", default: false },
     // La pone `--background` en el proceso que sigue solo, con los commits que fijó: al acabar, avisa.
     detached: { type: "string" },
@@ -67,7 +69,7 @@ if (!VERBS.includes(positionals[0] ?? "")) refuse();
 if ((values.chain && !["open", "handoff", "status", "stop"].includes(positionals[0]!))
   || ((values.file || values.plan || values.again) && positionals[0] !== "chain")
   || (positionals[0] === "chain" && (values.base || values.head || values.pr))
-  || ((values.risk !== undefined || values.background || values.detached !== undefined) && positionals[0] !== "review")
+  || ((values.risk !== undefined || values.full || values.background || values.detached !== undefined) && positionals[0] !== "review")
   || (values.background && (values.json || values["no-open"]))
   || (values.branch && (positionals[0] !== "status" || values.chain))
   || (values.once && positionals[0] !== "open")) refuse();
@@ -244,7 +246,7 @@ if (positionals[0] === "handoff") {
 const risk = riskLine(values.risk ?? "");
 if (values.background) {
   try {
-    console.log(await launch({ packageRoot, project: values.project ?? process.cwd(), base: values.base, head: values.head, pr: values.pr, risk }));
+    console.log(await launch({ packageRoot, project: values.project ?? process.cwd(), base: values.base, head: values.head, pr: values.pr, risk, full: values.full }));
     process.exit(0);
   } catch (error) {
     process.stderr.write(`[ERR] :: LAUNCH_FAIL :: reason: ${error instanceof Error ? error.message : String(error)}\n`);
@@ -256,7 +258,7 @@ const controller = new AbortController();
 for (const signal of ["SIGINT", "SIGTERM"] as const) process.once(signal, () => controller.abort());
 
 try {
-  const asked = { packageRoot, cwd: values.project ?? process.cwd(), prUrl: values.pr, risk, signal: controller.signal };
+  const asked = { packageRoot, cwd: values.project ?? process.cwd(), prUrl: values.pr, risk, full: values.full, signal: controller.signal };
   const outcome = values.detached === undefined ? await review({ ...asked, base: values.base, head: values.head })
     : await reviewInTurn({ ...asked, range: JSON.parse(values.detached) as Range });
   // Otra más nueva de la misma rama la sustituyó en la cola, y lleva dentro lo que esta iba a revisar.
@@ -271,6 +273,7 @@ try {
     console.log(`// 000  REVISIÓN ${run.status.toUpperCase()}`);
     if (run.error) console.log(`▏ ${run.error}`);
     console.log(`▏ modelo: ${run.model} · ${run.thinking}`);
+    console.log(`▏ ${run.since ? `mira lo nuevo desde ${run.since.slice(0, 12)}, ya revisado; con --full, la rama entera` : "mira la rama entera"}`);
     if (run.author) console.log(`▏ escrito con: ${run.author}`);
     if (run.fallback) console.log(`▏ ${wordsFor("es").modelFallback(run.model, run.fallback.requested, run.fallback.reason, selfReviewed(run.author, run.model))}`);
     if (run.spec) console.log(run.spec.source === "none" ? `▏ sin especificación: ${run.spec.note}`
@@ -284,6 +287,7 @@ try {
     if (run.summary) console.log(`\n${run.summary}`);
     if (run.tour.length) console.log("\n// 001  RECORRIDO");
     run.tour.forEach((step, index) => {
+      if (step.earlier && !run.tour[index - 1]?.earlier) console.log(`\n${wordsFor("es").earlier((run.since ?? "").slice(0, 12))}`);
       console.log(`\n${index + 1}. ${step.title}`);
       console.log(`▏ ${step.plain}${step.why ? ` ${step.why}` : ""}`);
       console.log(`▏ ${step.files.join(" · ")}`);

@@ -38,6 +38,8 @@ const es = {
   gap: "pendiente", skipped: "omitido por la suite (esperado)",
   rejected: (n: number): string => `apartados: ${n} (sin citas válidas o mal formados)`,
   risk: (risk: string): string => `riesgo declarado: ${risk}`,
+  since: (sha: string): string => `solo lo nuevo desde ${sha}`,
+  earlier: (sha: string): string => `el resto de la rama, sin cambios desde la revisión de ${sha}:`,
   suite: {
     passed: "suite: pasa", regressed: "suite: falla aquí y pasa en la base", broken: "suite: falla, y en la base también",
     failed: "suite: falla, sin poder compararla con la base", not_run: "suite sin ejecutar",
@@ -145,6 +147,8 @@ const en: Words = {
   gap: "pending", skipped: "skipped by the suite (expected)",
   rejected: (n) => `set aside: ${n} (no valid citations or malformed)`,
   risk: (risk) => `declared risk: ${risk}`,
+  since: (sha) => `only what is new since ${sha}`,
+  earlier: (sha) => `the rest of the branch, unchanged since the review of ${sha}:`,
   suite: {
     passed: "suite: passes", regressed: "suite: fails here and passes on the base", broken: "suite: fails, and on the base too",
     failed: "suite: fails, with no base to compare", not_run: "suite not run",

@@ -45,7 +45,7 @@ const VIEW: ViewModel = {
   // La de Go lanza aquí su revisión: tiene que ser una carpeta que exista, sin repositorio.
   session: { id: "s1", repo: "/usr", name: "demo", branch: "feat/clip", prUrl: "https://example.test/pr/1" },
   run: {
-    id: "r2", baseSha: BASE, headSha: HEAD, summary: "Recorta el texto que no cabe en la columna de nombres y lo dice con tres puntos, para que la tabla no se descoloque en pantallas estrechas ni en las anchas.",
+    id: "r2", baseSha: BASE, headSha: HEAD, since: null, summary: "Recorta el texto que no cabe en la columna de nombres y lo dice con tres puntos, para que la tabla no se descoloque en pantallas estrechas ni en las anchas.",
     model: "openai-codex/gpt-6.2-sol", thinking: "high", fallback: null, selfReviewed: false, risk: null, suite: null, spec: { source: "head", path: "docs/work/x.md", modified: null, note: "", text: "" } as unknown as NonNullable<ViewModel["run"]>["spec"],
     tour: [
       { title: "El recorte", plain: "Ahora corta a tres.", why: "Los nombres se ven cortados.", files: ["text.ts"] },
@@ -136,6 +136,7 @@ const CURATED: Script[] = [
   { ...base, name: "no abre", fail: "previewer.db usa el esquema 9", steps: [{ resize: [80, 24] }, ...keys("j"), { tick: true }, { wheel: 1 }, { click: [3, 5] }, { paste: "x" }, ...keys("q")] },
   { ...base, name: "modelo de respaldo", view: { ...VIEW, truncated: true, run: { ...VIEW.run!, fallback: { requested: "claude-bridge/claude-opus-5-5", reason: "Claude no tiene sesión iniciada: entra con `nein claude`" }, selfReviewed: true } }, steps: [...SIZES, ...keys("tab"), ...SIZES] },
   { ...base, name: "sin especificación", view: spec({ source: "none", path: "", modified: null, note: "la rama no tiene documento de trabajo" }), steps: [{ resize: [90, 24] }, ...keys("shift+tab")] },
+  { ...base, name: "solo lo nuevo", view: { ...VIEW, run: { ...VIEW.run!, since: "dddddddddddddddddddddddddddddddddddddddd", tour: VIEW.run!.tour.map((step, index) => (index === 0 ? step : { ...step, earlier: true })) } }, steps: [{ resize: [90, 40] }, ...keys("shift+tab", "/"), { text: "larga" }, ...keys("enter"), { resize: [60, 24] }] },
   { ...base, name: "riesgo declarado", view: { ...VIEW, run: { ...VIEW.run!, risk: "contratos — cambia la salida de `status`, que leen el launcher y la extensión de Pi" } }, steps: [{ resize: [60, 24] }, ...keys("shift+tab")] },
   ...([["pasa", { outcome: "passed", reason: "", head: { exitCode: 0, output: "12 pass" } }], ["regresión", { outcome: "regressed", reason: "", head: { exitCode: 1, output: Array.from({ length: 20 }, (_, index) => `línea ${index + 1} de una salida que puede ser bastante más ancha que la terminal`).join("\n") } }],
     ["sin ejecutar", { outcome: "not_run", reason: "no se pudieron instalar las dependencias con `npm ci`:\nENOENT", head: null }]] as const).map(([name, suite]): Script => (

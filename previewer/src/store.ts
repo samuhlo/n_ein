@@ -46,6 +46,8 @@ export type Run = {
   sessionId: string;
   baseSha: string;
   headSha: string;
+  /** El último commit ya revisado del que parte; null si miró la rama entera. */
+  since: string | null;
   /** El modelo que revisó. Si no es el que se pidió, `fallback` dice cuál era y por qué no pudo. */
   model: string;
   thinking: string;
@@ -120,9 +122,10 @@ export type RunResult = {
 // y el resultado de la suite del proyecto.
 // La v9 guarda qué modelo escribió el código: decide cuál lo revisa.
 // La v10 guarda qué revisión espera turno en cada rama.
-const SCHEMA = 10;
+// La v11 guarda desde qué commit miró cada revisión, si no miró la rama entera.
+const SCHEMA = 11;
 /** Una revisión que espera a que acabe la que está en marcha en su rama, y el proceso que la espera. */
-export type Queued = { baseSha: string; headSha: string; risk: string; owner: Owner };
+export type Queued = { baseSha: string; headSha: string; risk: string; /** Se pidió la rama entera. */ full?: boolean; owner: Owner };
 /** La rama ya tiene una revisión en marcha: quien pueda esperar, que espere. */
 export class BusyError extends Error {}
 /** Sin dueño guardado solo queda la edad: ninguna revisión dura tanto. */
@@ -143,7 +146,7 @@ type SessionRow = { id: string; repo: string; branch: string; pr_url: string | n
 type RunRow = {
   id: string; session_id: string; base_sha: string; head_sha: string; model: string; thinking: string; status: RunStatus;
   error: string | null; summary: string; tour: string; gaps: string; rejected: string; usage: string | null; started: string; ended: string | null;
-  spec: string | null; skipped: string; screenshots: string; fallback: string | null; owner: string | null; risk: string | null; suite: string | null; author: string | null;
+  spec: string | null; skipped: string; screenshots: string; fallback: string | null; owner: string | null; risk: string | null; suite: string | null; author: string | null; since: string | null;
 };
 type FindingRow = {
   id: string; session_id: string; run_id: string; head_sha: string; kind: Kind; severity: Severity; title: string; plain: string;
@@ -161,7 +164,7 @@ function session(row: SessionRow): Session {
 
 function run(row: RunRow): Run {
   return {
-    id: row.id, sessionId: row.session_id, baseSha: row.base_sha, headSha: row.head_sha, model: row.model, thinking: row.thinking,
+    id: row.id, sessionId: row.session_id, baseSha: row.base_sha, headSha: row.head_sha, since: row.since, model: row.model, thinking: row.thinking,
     fallback: row.fallback ? JSON.parse(row.fallback) : null, status: row.status, error: row.error, summary: row.summary, tour: JSON.parse(row.tour), gaps: JSON.parse(row.gaps), skipped: JSON.parse(row.skipped), rejected: JSON.parse(row.rejected),
     usage: row.usage ? JSON.parse(row.usage) : null, spec: row.spec ? JSON.parse(row.spec) : null, screenshots: JSON.parse(row.screenshots),
     owner: row.owner ? JSON.parse(row.owner) : null, risk: row.risk, author: row.author, suite: row.suite ? JSON.parse(row.suite) : null, started: row.started, ended: row.ended,
@@ -260,6 +263,7 @@ export class ReviewStore {
       if (version < 8) for (const column of ["owner", "risk", "suite"]) this.db.run(`ALTER TABLE runs ADD COLUMN ${column} TEXT`);
       if (version < 9) this.db.run("ALTER TABLE runs ADD COLUMN author TEXT");
       if (version < 10) this.db.run("ALTER TABLE sessions ADD COLUMN queued TEXT");
+      if (version < 11) this.db.run("ALTER TABLE runs ADD COLUMN since TEXT");
       this.db.run(`PRAGMA user_version = ${SCHEMA}`);
     }).immediate();
   }
@@ -341,11 +345,11 @@ export class ReviewStore {
     return waiting && alive(waiting.owner) ? waiting : null;
   }
 
-  /** Se pone a la cola. Solo cabe una: sustituye a la que esperase, cuyo trabajo ya está en la rama, y se queda también con su riesgo. */
-  enqueue(sessionId: string, range: { baseSha: string; headSha: string }, risk: string): Queued {
+  /** Se pone a la cola. Solo cabe una: sustituye a la que esperase, cuyo trabajo ya está en la rama, y se queda también con su riesgo y con lo que se le pidió mirar. */
+  enqueue(sessionId: string, range: { baseSha: string; headSha: string }, risk: string, full = false): Queued {
     return this.db.transaction(() => {
-      const before = this.queued(sessionId)?.risk ?? "";
-      const mine: Queued = { baseSha: range.baseSha, headSha: range.headSha, risk: [before, risk].filter(Boolean).join(" · "), owner: self() };
+      const before = this.queued(sessionId);
+      const mine: Queued = { baseSha: range.baseSha, headSha: range.headSha, risk: [before?.risk, risk].filter(Boolean).join(" · "), ...(full || before?.full ? { full: true } : {}), owner: self() };
       this.db.query("UPDATE sessions SET queued = ? WHERE id = ?").run(JSON.stringify(mine), sessionId);
       return mine;
     }).immediate();
@@ -367,7 +371,7 @@ export class ReviewStore {
   }
 
   /** `alone`: no empieza si la sesión ya tiene otra en marcha o esperando; `turn` es el sitio en la cola de quien empieza, y lo deja. */
-  startRun(input: { sessionId: string; baseSha: string; headSha: string; model: string; thinking: string; alone?: boolean; turn?: Queued; risk?: string; author?: string | null;
+  startRun(input: { sessionId: string; baseSha: string; headSha: string; model: string; thinking: string; alone?: boolean; turn?: Queued; risk?: string; author?: string | null; since?: string | null;
     chain?: { revisionId: string; position: number; token: string } }): Run {
     const id = randomUUID(), owner = JSON.stringify(self());
     if (input.alone) this.reap();
@@ -391,9 +395,9 @@ export class ReviewStore {
         for (let before = 0; before < input.chain.position; before++)
           if (attempts.find(a => a.position === before)?.status !== "done") throw new Error("los tramos anteriores deben terminar antes de continuar");
       }
-      this.db.query(`INSERT INTO runs (id, session_id, base_sha, head_sha, model, thinking, status, started, owner, risk, author)
-        VALUES ($id, $session, $base, $head, $model, $thinking, 'running', $started, $owner, $risk, $author)`).run({
-        id, owner, risk: input.risk || null, author: input.author ?? null, session: input.sessionId, base: input.baseSha, head: input.headSha, model: input.model, thinking: input.thinking, started: now(),
+      this.db.query(`INSERT INTO runs (id, session_id, base_sha, head_sha, model, thinking, status, started, owner, risk, author, since)
+        VALUES ($id, $session, $base, $head, $model, $thinking, 'running', $started, $owner, $risk, $author, $since)`).run({
+        id, owner, risk: input.risk || null, author: input.author ?? null, since: input.since ?? null, session: input.sessionId, base: input.baseSha, head: input.headSha, model: input.model, thinking: input.thinking, started: now(),
       });
       if (input.chain) this.db.query("INSERT INTO chain_runs VALUES (?,?,?)").run(input.chain.revisionId, input.chain.position, id);
     }).immediate();
