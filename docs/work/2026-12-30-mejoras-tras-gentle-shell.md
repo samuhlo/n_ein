@@ -45,7 +45,7 @@ La primera parte, el revisor por riesgo (A1, A2, B2 y B5), está hecha en esta r
 - [x] T2 · Cambios de toda la rama en el carril — `tests/session/project.ts` (tras un commit, lo hecho sigue a la vista), pantallas nuevas y la rama del revisor en un clon: sus 99 ficheros cuadran con Git. `alt+c` alterna.
 - [x] T3 · Segunda revisión incremental — `tests/previewer-followup.ts` y dos medidas con Astra: 13,6 y 9,5 min frente a 14,2 de la entera.
 - [x] T4 · Avisos al hacer commit — `tests/commits.ts`, con repositorios y Pi reales; un solo aviso al pasar de 777 líneas, y `/limite` lo cambia o lo apaga.
-- [ ] T5 · Línea `Añadidos:` al cerrar — P5. Blocked by: T1.
+- [x] T5 · Línea `Añadidos:` al cerrar — `tests/skills.ts` y dos encargos reales con Pi y Opus 5.6 medium: uno cerrado dijo `ninguno`; otro con margen nombró sus tres arreglos y el motivo.
 - [ ] T6 · Panel `/ajustes` — P6. Blocked by: T1.
 - [ ] T7 · Panel `/uso` — P7. Blocked by: T1.
 - [ ] T8 · Dos revisores, como experimento — P8. Blocked by: T3.
@@ -62,6 +62,7 @@ La primera parte, el revisor por riesgo (A1, A2, B2 y B5), está hecha en esta r
 - T3, 30 dic. Medida con Astra: la última revisión de la rama del revisor (`919e7f2`), repetida solo con lo nuevo desde `ed66a03`. 13,6 min frente a 14,2 entera; 3,33 $ frente a 4,92 $ (estimados). Vuelve a encontrar ocho de los diez hallazgos y añade tres. El tiempo se va en pensar (9,8 de 11,9 min, frente a 9,4 de 12,3), no en leer: lo nuevo eran 33 ficheros con diez fallos reales. Un solo caso.
 - Los tres que añade siguen vivos en `main` y su sonda los reproduce en `01b125d`: `read` y `write` de Pi con una dirección `file://` se saltan la guarda del revisor (leer y escribir fuera de la copia; ya pasaba antes); `~/.config/git/credentials` se puede leer; y el script de ejemplo de npm cuenta como una base rota.
 - Los tres vivos en `main` se corrigen en la PR #74, por elección de Samu.
+- T5, 30 dic. Samu la elige por el selector. La línea sale siempre, también con `ninguno`: si faltara, no se sabría si no hay añadidos o si se olvidó. Una ejecución por caso; no mide si con ella se añade menos.
 - T3, segunda medida: los diez arreglos (`919e7f2` a `834e5a0`, 18 ficheros, 265 líneas), que nadie había revisado. 9,5 min y 2,35 $, frente a 14,2 min y 4,92 $ de la entera anterior. Diez hallazgos: dos ya están en la PR #74 y ocho siguen vivos, siete reproducidos.
 - La PR #74 creció con los ocho hallazgos de la segunda medida y los siete de su propia revisión (10,6 min, 2,47 $): [encargo cerrado](closed/2026-12-30-guarda-del-revisor.md). Samu: fusionarla con la CI en verde y poner #75 al día, sin otra revisión completa.
 - Al poner T3 al día, pedir la rama entera se decide en la misma operación que el turno: si alguien la pidió, la que empiece lo es.
