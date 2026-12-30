@@ -37,7 +37,23 @@ export function sweepCopies(repo: string): string[] {
   return removed;
 }
 
+/** Pausas antes de repetir una copia que falló. */
+const RETRY_MS = [500, 2_000];
+
 export function createCopy(repo: string, range: { baseSha: string; headSha: string }, id: string): ReviewCopy {
+  for (const pause of RETRY_MS) {
+    try {
+      return copyOnce(repo, range, id);
+    } catch {
+      // BLINDAJE -> Tras un commit Git puede reempaquetar en segundo plano y mover los objetos que se están copiando;
+      // la revisión automática se lanza justo entonces.
+      Bun.sleepSync(pause);
+    }
+  }
+  return copyOnce(repo, range, id);
+}
+
+function copyOnce(repo: string, range: { baseSha: string; headSha: string }, id: string): ReviewCopy {
   const root = copiesRoot(repo);
   mkdirSync(root, { recursive: true });
   const path = join(root, `previewer-${id}`);

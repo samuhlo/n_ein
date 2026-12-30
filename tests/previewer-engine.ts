@@ -78,6 +78,30 @@ const logBefore = git("log", "--all", "--format=%H %D");
   assert.ok(!existsSync(copy.path));
 }
 
+// --- Git reempaqueta mientras se copia --------------------------------------------
+{
+  // Tras un commit, Git puede mover los objetos justo cuando se copian: el clon falla y a la siguiente ya están.
+  const bin = join(scratch, "git-que-reempaqueta"), count = join(scratch, "clones"), path = process.env.PATH, real = Bun.which("git")!;
+  mkdirSync(bin);
+  const failing = (times: number): void => {
+    rmSync(count, { force: true });
+    writeFileSync(join(bin, "git"), `#!/bin/sh\nif [ "$1" = clone ]; then echo x >> "${count}"; if [ $(wc -l < "${count}") -le ${times} ]; then echo "fatal: nonexistent object" >&2; exit 128; fi; fi\nexec "${real}" "$@"\n`, { mode: 0o755 });
+  };
+  process.env.PATH = `${bin}:${path}`;
+  try {
+    failing(1);
+    const copy = createCopy(repo, { baseSha, headSha }, "repack");
+    assert.equal(execFileSync(real, ["rev-parse", "HEAD"], { cwd: copy.path, encoding: "utf8" }).trim(), headSha);
+    copy.remove();
+    // Un fallo que no se pasa se cuenta tal cual y no deja nada detrás.
+    failing(99);
+    assert.throws(() => createCopy(repo, { baseSha, headSha }, "broken"), /nonexistent object/);
+    assert.ok(!existsSync(copiesRoot(repo)));
+  } finally {
+    process.env.PATH = path;
+  }
+}
+
 // --- Copias huérfanas -----------------------------------------------------------
 {
   const orphan = createCopy(repo, { baseSha, headSha }, "orphan");
