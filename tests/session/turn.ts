@@ -199,9 +199,10 @@ await idle("tras reintentar");
 // [FLOW] Sin login de Claude se dice la causa una vez y dónde entrar: el comando de Claude abriría otro hogar
 send("login caducado");
 await idle("tras el login caducado");
-await seen("n-ein-claude-dev");
-assert.match(screen(), /\/login/);
-assert.doesNotMatch(screen(), /nein --runtime claude/, "el nein del PATH abriría el Claude de otra instalación");
+// Se mira lo que dice el aviso: en pantalla, una ruta larga se parte donde toque.
+const advice = s.entries.at(-1)?.text ?? "";
+assert.match(advice, /bin\/n-ein-claude-dev .*\/login/);
+assert.doesNotMatch(advice, /nein --runtime claude/, "el nein del PATH abriría el Claude de otra instalación");
 assert.equal(times("Failed to authenticate"), 1, screen());
 assert.doesNotMatch(screen(), /claude auth login|setup-token/);
 const before = s.entries.length;
