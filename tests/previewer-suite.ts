@@ -12,8 +12,12 @@ import { dirname, join, resolve } from "node:path";
 import { copiesRoot } from "../previewer/src/copy.ts";
 import { review, type ReviewOptions } from "../previewer/src/engine.ts";
 import type { Sandbox } from "../previewer/src/sandbox.ts";
+import { runGrouped } from "../previewer/src/grouped.ts";
 import { ReviewStore } from "../previewer/src/store.ts";
 import { declaredSuite } from "../previewer/src/suite.ts";
+
+// Quien ejecuta la prueba puede ser un agente: su modelo no es el autor de estos repositorios.
+for (const name of ["N_EIN_AUTHOR_MODEL", "CLAUDECODE"]) delete process.env[name];
 
 const packageRoot = resolve("."), area = mkdtempSync(join(tmpdir(), "nein-previewer-suite-"));
 process.env.N_EIN_HOME = join(area, "home");
@@ -107,6 +111,15 @@ try {
   const unscripted = await run(project({ "package.json": "{}" }, { "package.json": JSON.stringify({ scripts: { test: "exit 3" } }) }));
   assert.deepEqual([unscripted.suite?.outcome, /en la base, .*no declara/.test(unscripted.suite?.reason ?? "")], ["failed", true], JSON.stringify(unscripted.suite));
 
+  // Igual si el script se nombra en `Tests:`: el gestor sale con 1, como un fallo de verdad.
+  for (const command of ["npm test", "npm run comprueba"]) {
+    const name = command.split(" ").at(-1)!;
+    const named = await run(project({ "package.json": "{}" }, { "package.json": JSON.stringify({ scripts: { [name]: "exit 3" } }), ...doc(`\`${command}\``) }));
+    assert.deepEqual([named.suite?.outcome, /en la base, .*no declara el script/.test(named.suite?.reason ?? "")], ["failed", true], JSON.stringify(named.suite));
+  }
+  // `bun test` no es un script: es el ejecutor de bun, y no necesita que nadie lo declare.
+  assert.equal((await run(project({ "a.test.ts": 'import { test } from "bun:test"; test("x", () => {});' }, { b: "1", ...doc("`bun test`") }))).suite?.outcome, "passed");
+
   // [FLOW] Las dependencias se instalan en la copia; si no se puede, se dice en vez de culpar al código
   const uninstallable = await run(project({ a: "1" }, { a: "2", "package.json": JSON.stringify({ scripts: { test: "true" }, dependencies: { x: "file:./no-esta" } }), "bun.lock": "roto" }));
   assert.deepEqual([uninstallable.suite?.outcome, /dependencias/.test(uninstallable.suite?.reason ?? "")], ["not_run", true], JSON.stringify(uninstallable.suite));
@@ -126,6 +139,19 @@ try {
   const controller = new AbortController(), began = Date.now();
   setTimeout(() => controller.abort(), 500);
   let asked = false;
+  // Se pide antes de cortar: quien reparte trabajo en otros grupos, como scripts/suite.ts, puede llevarse lo suyo.
+  const ready = join(area, "listo"), late = join(area, "tarde"), stop = new AbortController();
+  const shared = runGrouped("/bin/bash", ["-c", `printf '%s' 'touch "${ready}"; sleep 1.5; touch "${late}"' | '${process.execPath}' '${join(packageRoot, "scripts/suite.ts")}'`], area, 20_000, stop.signal);
+  for (let tries = 0; tries < 200 && !existsSync(ready); tries++) await Bun.sleep(20);
+  stop.abort();
+  assert.equal((await shared).timedOut, true);
+  // Y quien no hace caso se corta igual.
+  const deaf = new AbortController(), from = Date.now();
+  setTimeout(() => deaf.abort(), 200);
+  await runGrouped("/bin/bash", ["-c", "trap '' TERM; while :; do sleep 0.1; done"], area, 60_000, deaf.signal);
+  assert.ok(Date.now() - from < 10_000, "ignorar la petición no alarga la parada");
+  await Bun.sleep(2_000);
+  assert.ok(!existsSync(late), "ninguna prueba sigue viva");
   const stopped = await run(project({ a: "1" }, { a: "2", ...doc("`sleep 30`") }), { signal: controller.signal, runner: async () => { asked = true; return { text, usage, error: null }; } });
   assert.deepEqual([stopped.run.status, asked, Date.now() - began < 15_000], ["cancelled", false, true], "parada durante la suite, no se llega al modelo");
   console.log("previewer suite: verde, regresión, heredada, sin ejecutar y parada OK");

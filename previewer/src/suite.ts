@@ -40,14 +40,21 @@ const UNRUNNABLE = new Set([126, 127]);
 
 type Files = Partial<Record<string, string>>;
 
+/** Lo que ejecuta un script de package.json; vacío si no está o el manifiesto no se entiende. */
+function scriptIn(manifest: string | null, name: string): string {
+  try { return str(record(record(JSON.parse(manifest ?? "{}")).scripts)[name]); } catch { return ""; }
+}
+
+/** El script de package.json que lanza un comando, si es uno: `npm test`, `pnpm run check`. `bun test` es el ejecutor de bun. */
+const scriptOf = (command: string): string => /^(?:npm|pnpm|yarn|bun) run ([\w:.-]+)/.exec(command)?.[1] ?? (/^(?:npm|pnpm|yarn) (?:t|test)\b/.test(command) ? "test" : "");
+
 /** El comando que declara el proyecto: la línea `Tests:` del encargo o el script `test` de package.json. No se adivina otro. */
 export function declaredSuite(workDoc: string | null, files: Files): { command: string; from: string } | null {
   const said = workDoc ? parseHeader(workDoc).tests : "";
   // `Tests:` es texto para personas: manda lo primero entre comillas invertidas y, sin ellas, lo que va antes de un paréntesis.
   const command = (/`([^`]+)`/.exec(said)?.[1] ?? said.replace(/\s+\(.*$/, "")).trim();
   if (command) return { command, from: "Tests:" };
-  let script = "";
-  try { script = str(record(record(JSON.parse(files[MANIFEST] ?? "{}")).scripts).test); } catch { /* ilegible: no declara nada */ }
+  const script = scriptIn(files[MANIFEST] ?? null, "test");
   if (!script || /no test specified/.test(script)) return null;
   return { command: MANAGERS.find(({ lock }) => files[lock] !== undefined)?.test ?? "npm test", from: MANIFEST };
 }
@@ -90,7 +97,9 @@ export async function runSuite({ range, spec, id, runDir, sandbox, signal, timeo
     };
     const blocked = guard("bash", { command }, copy.path);
     if (blocked) return { missing: `la copia de revisión no admite ese comando: ${blocked.reason}` };
-    if (from === MANIFEST && !declaredSuite(null, { [MANIFEST]: at(sha)(MANIFEST) ?? undefined })) return { missing: "el proyecto no declara el script `test`" };
+    // Un script que no está sale con 1, como un fallo de verdad: se mira antes de ejecutar.
+    const script = scriptOf(command);
+    if (script && !scriptIn(at(sha)(MANIFEST), script)) return { missing: `el proyecto no declara el script \`${script}\`` };
     const manager = at(sha)(MANIFEST) === null ? undefined : MANAGERS.find(({ lock }) => at(sha)(lock) !== null);
     if (manager) {
       const ready = await execute(manager.install);

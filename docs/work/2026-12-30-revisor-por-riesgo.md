@@ -46,10 +46,10 @@ Costuras de prueba: `ReviewStore`, `review()` con agente falso, la CLI como proc
 - [x] T16 · Salida de `review` sin controles de terminal — `previewer-background`: controles de terminal en `Tests:` y en un hallazgo no salen.
 - [x] T17 · Una clase pedida vuelve a la tabla — `router`: tras `[sol high]`, `[riesgo]` vuelve al modelo de la tabla.
 - [x] T18 · Reanudar una cadena tras `--again` no la repite — `previewer-chains`: sin autor conocido se conserva el de antes, y reanudar no llama al modelo.
-- [ ] T19 · Parar una revisión para también las pruebas de n_ein. Blocked by: none.
+- [x] T19 · Parar una revisión para también las pruebas de n_ein — `previewer-suite`: `scripts/suite.ts` cierra lo suyo, y quien ignora la petición se corta al segundo.
 - [x] T20 · El aviso es de la revisión que se seguía — `reviewer-status` y la sonda de Astra con dos ramas.
 - [ ] T21 · Las pruebas no dependen de quién las ejecuta. Blocked by: none.
-- [ ] T22 · Script ausente en la base con `Tests: npm test` — «sin poder compararla». Blocked by: none.
+- [x] T22 · Script ausente en la base con `Tests: npm test` — `previewer-suite`: `npm test` y `npm run X` sin su script en la base dan «sin poder compararla».
 
 ## Registro
 

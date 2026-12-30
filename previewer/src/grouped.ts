@@ -12,6 +12,8 @@ import { cleanEnv } from "./private.ts";
 import { PROBE_PREFIX } from "./probe-result.ts";
 
 const OUTPUT_LIMIT = 4_000;
+/** Lo que se espera a que un grupo cierre lo suyo antes de cortarlo. */
+const STOP_GRACE_MS = 1_000;
 
 export const tail = (text: string, limit: number): string => (text.length > limit ? `…${text.slice(-limit)}` : text);
 
@@ -30,18 +32,21 @@ export function runGrouped(file: string, args: string[], cwd: string, timeoutMs:
     // El resultado va por stdout, separado de las trazas; conservar dos basta para rechazar duplicados.
     lines.on("line", (line) => { if (line.startsWith(PROBE_PREFIX) && records.length < 2) records.push(line.length <= 4096 ? line : `${PROBE_PREFIX}<too long>`); });
     const collect = (text: string): void => { output = tail(output + text, OUTPUT_LIMIT * 2); };
-    const killGroup = (): void => {
+    const signalGroup = (name: NodeJS.Signals): void => {
       try {
-        if (child.pid !== undefined) process.kill(-child.pid, "SIGKILL");
+        if (child.pid !== undefined) process.kill(-child.pid, name);
       } catch {
         // El grupo ya no existe.
       }
     };
-    const timer = setTimeout(() => {
+    // Se pide y después se corta: quien repartió trabajo en grupos propios solo puede pararlo él.
+    const abort = (): void => {
+      if (timedOut) return;
       timedOut = true;
-      killGroup();
-    }, timeoutMs);
-    const abort = (): void => { timedOut = true; killGroup(); };
+      signalGroup("SIGTERM");
+      setTimeout(() => signalGroup("SIGKILL"), STOP_GRACE_MS);
+    };
+    const timer = setTimeout(abort, timeoutMs);
     signal?.addEventListener("abort", abort, { once: true });
     if (signal?.aborted) abort();
     child.stdout.on("data", (chunk: Buffer) => collect(stdout.write(chunk)));
@@ -56,7 +61,7 @@ export function runGrouped(file: string, args: string[], cwd: string, timeoutMs:
       exit = { code, signal };
       clearTimeout(timer);
       // BLINDAJE -> Lo que la sonda dejó en segundo plano muere con ella; si no, retendría la salida abierta.
-      killGroup();
+      if (!timedOut) signalGroup("SIGKILL");
     });
     child.once("close", () => {
       clearTimeout(timer);
