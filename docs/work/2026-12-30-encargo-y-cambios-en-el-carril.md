@@ -1,9 +1,9 @@
 # El encargo y los cambios, siempre a la vista
 
-Estado: activo · Rama: docs/publicacion-0.15.0-alpha.1 · Tests: `./scripts/check.sh`
+Estado: activo · Rama: feat/encargo-que-permanece · Tests: `./scripts/check.sh`
 Autorización: investigar y proponer una solución («investiga esto, y busca una solucion que sea vistosa y buena», 30 dic). Después, por el selector: «Por pasos», «Solo cuando empieza otro» y «Sí, en la conversación nueva», que autoriza construirlo. Subir la rama, PR, fusionar y publicar esperan a que lo pida.
 Objetivo: que el encargo no desaparezca del panel y que los cambios se lean de un vistazo
-Siguiente: T2, en una rama nueva que salga de esta (lleva este documento y los bocetos; `main` no los tiene). Contarle a Samu cada paso en palabras normales.
+Siguiente: T3, los cambios por pasos. Contarle a Samu cada paso en palabras normales.
 
 ## Pedidos
 
@@ -23,12 +23,14 @@ Siguiente: T2, en una rama nueva que salga de esta (lleva este documento y los b
 - **El encargo solo desaparece cuando empieza otro.** Al terminar se queda con su ✓, y aguanta los cambios de rama y la fusión. Si lo pedido es pequeño y no tiene documento, se ve la petición del usuario.
 - **Los cambios van por pasos** (`01-por-pasos.html`): lo que está sin guardar, arriba y abierto; debajo, cada commit con su título en palabras, sin `feat(…):`, el más reciente primero. Se abre y enseña sus ficheros, con pruebas y documentación en una sola línea. Tras fusionar siguen ahí, con «ya en main».
 - Descartados: por zonas (dice dónde, no qué se hizo) y todo junto (depende de que cada commit nombre su tarea).
+- **Enseñar no es continuar.** Las vistas usan `chooseShownDoc`; escribir, relevar y `nein_work` siguen con `chooseWorkDoc`, para no tocar un encargo cerrado.
+- **Cuándo empieza otro:** cuando la rama tiene otro abierto, o cuando, ya terminado, Samu pide algo y ein edita un fichero fuera de `docs/work/`. Una pregunta o una publicación no lo quitan.
 - **Sin comandos ni ajustes nuevos.**
 
 ## Tareas
 
 - [x] T1 · Elegir cómo se agrupan los cambios — «Por pasos», por el selector.
-- [ ] T2 · El encargo no desaparece. Blocked by: T1.
+- [x] T2 · El encargo no desaparece — repositorio real que cambia de rama, cierra y fusiona sin vaciarse (`tests/session/project.ts`), guion «encargo terminado» y `./scripts/check.sh`
 - [ ] T3 · Los cambios, agrupados. Blocked by: T1.
 
 ## Registro

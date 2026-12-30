@@ -48,6 +48,7 @@
 título n_ein · proyecto
 cursor [4,41]
 ── 2 {"survey":{"doc":true,"objective":"el aviso de versión nueva cabe en 80 columnas sin mover el menú","tasks":[{"state":"done","text":"T1 · reproducir en 80 columnas — test rojo"},{"state":"done","text":"T2 · test del recorte — verde"},{"state":"open","text":"T3 · partir el aviso por sus separadores sin cortar ninguna palabra — lo que entrega. Blocked by: T2."},{"state":"waiting","text":"T4 · notas de versión — espera: Samu"},{"state":"dropped","text":"T5 · otra cosa — descartada: no hace falta"},{"state":"open","text":"T6 · revisar en **Herdr** y por `ssh`"}],"changes":[{"path":"go/cmd/n-ein/ui.go","added":9,"removed":3},{"path":"go/cmd/n-ein/ui_test.go","added":14,"removed":0},{"path":"docs/una/carpeta/bastante/larga/para/que/no/quepa/notas-de-version.md","added":120,"removed":1040},{"path":"imagen.png","added":0,"removed":0}],"branch":"feat/aviso-80col","stats":{"session":"s-1","model":"nein/auto","thinking":"medium","contextPercent":38.2,"output":0}}}
+ 2│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «»                                          «structure»│  «yellow»// «structure»001  «concrete»JOB  «faint»2 of 5
  4│  «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «» «/tileHigh»       «» «/tileHigh» «concrete/tileHigh»▄▀▀▀▄«/tileHigh» «» «/tileHigh»  «concrete/tileHigh»▀█«/tileHigh»   «» «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «»                                          «structure»│  «muted»el aviso de versión nueva cabe
  5│  «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «» «/tileLow»       «» «/tileLow» «concrete/tileLow»█▀▀▀▀«/tileLow» «» «/tileLow»   «concrete/tileLow»█«/tileLow»   «» «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «»                                          «structure»│  «muted»en 80 columnas sin mover el menú
  6│  «/tileLow» «concrete/tileLow»▀«/tileLow»   «concrete/tileLow»▀«/tileLow» «» «/tileLow» «yellow/tileLow»▀▀▀▀▀«/tileLow» «» «/tileLow»  «concrete/tileLow»▀▀▀«/tileLow»  «» «/tileLow»  «concrete/tileLow»▀▀▀«/tileLow»  «» «/tileLow» «concrete/tileLow»▀«/tileLow»   «concrete/tileLow»▀«/tileLow» «»                                          «structure»│
@@ -91,7 +92,7 @@ cursor [5,41]
 28│                                                                                   «structure»│  «faint»context    «muted»38% ━━━━«structure»━━━━━━
 ── 6 {"event":{"type":"settled","aborted":false}}
 ── 7 {"event":{"type":"text","block":0,"text":"texto suelto que sigue y sigue hasta que no cabe "}}
- 2│  «concrete»texto suelto que sigue y sigue hasta que no cabe                                 «structure»│  «yellow»// «structure»001  «concrete»JOB
+ 2│  «concrete»texto suelto que sigue y sigue hasta que no cabe                                 «structure»│  «yellow»// «structure»001  «concrete»JOB  «faint»2 of 5
  3│                                                                                   «structure»│
  4│                                                                                   «structure»│  «muted»el aviso de versión nueva cabe
  5│                                                                                   «structure»│  «muted»en 80 columnas sin mover el menú
@@ -120,7 +121,7 @@ cursor [4,41]
 título ? n_ein · proyecto
 cursor null
 ── 14 {"event":{"type":"thinking","block":0,"text":"\n\n"}}
- 2│  «faint»texto suelto que sigue y sigue hasta que no cabe                                 «structure»│  «yellow»// «structure»001  «concrete»JOB
+ 2│  «faint»texto suelto que sigue y sigue hasta que no cabe                                 «structure»│  «yellow»// «structure»001  «concrete»JOB  «faint»2 of 5
 ── 15 {"event":{"type":"thinking","block":0,"text":"| a | b |\n|---|---|\n| 1 | dos y más |\n"}}
  4│  «faint+»a «structure»│ «faint+»b                                                                            «structure»│  «muted»el aviso de versión nueva cabe
  5│  «structure»──┼──────────                                                                    │  «muted»en 80 columnas sin mover el menú
@@ -164,7 +165,7 @@ cursor null
 ── 30 {"key":"ctrl+u"}
 ── 31 {"survey":{"doc":true,"objective":"el aviso de versión nueva cabe en 80 columnas sin mover el menú","tasks":[{"state":"done","text":"T1 · reproducir en 80 columnas — test rojo"},{"state":"done","text":"T2 · test del recorte — verde"},{"state":"open","text":"T3 · partir el aviso por sus separadores sin cortar ninguna palabra — lo que entrega. Blocked by: T2."},{"state":"waiting","text":"T4 · notas de versión — espera: Samu"},{"state":"dropped","text":"T5 · otra cosa — descartada: no hace falta"},{"state":"open","text":"T6 · revisar en **Herdr** y por `ssh`"}],"changes":[{"path":"go/cmd/n-ein/ui.go","added":9,"removed":3},{"path":"go/cmd/n-ein/ui_test.go","added":14,"removed":0},{"path":"docs/una/carpeta/bastante/larga/para/que/no/quepa/notas-de-version.md","added":120,"removed":1040},{"path":"imagen.png","added":0,"removed":0}],"branch":"feat/aviso-80col","stats":{"session":"s-1","model":"nein/auto","thinking":"medium","contextPercent":38.2,"output":0}}}
 ── 32 {"event":{"type":"text","block":0,"text":"```ts\nconst a = 1; // x\n"}}
- 2│  «concrete»texto suelto que sigue y sigue hasta que no cabe                                 «structure»│  «yellow»// «structure»001  «concrete»JOB
+ 2│  «concrete»texto suelto que sigue y sigue hasta que no cabe                                 «structure»│  «yellow»// «structure»001  «concrete»JOB  «faint»2 of 5
  4│  «concrete+»a «structure»│ «concrete+»b                                                                            «structure»│  «muted»el aviso de versión nueva cabe
  6│  «concrete»1 «structure»│ «concrete»dos y más                                                                    «structure»│
  7│  «yellow+»// 003 Título                                                                    «structure»│  ✓ T1 reproducir en 80 columnas
@@ -197,7 +198,7 @@ cursor [4,41]
 → "responde p1 nada"
 ── 38 {"key":"?"}
  0│  «concrete»n«yellow»_«concrete»ein   «muted»keys                                                                                      «faint»proyecto · preview
- 2│  «yellow»// «structure»001  «concrete»KEYS                                                                     «structure»│  «yellow»// «structure»001  «concrete»JOB
+ 2│  «yellow»// «structure»001  «concrete»KEYS                                                                     «structure»│  «yellow»// «structure»001  «concrete»JOB  «faint»2 of 5
  4│  «faint»input                                                                            «structure»│  «muted»el aviso de versión nueva cabe
  5│  «concrete»enter                         «muted»sends; queues while ein works                      «structure»│  «muted»en 80 columnas sin mover el menú
  6│  «concrete»alt+enter · shift+enter · c…  «muted»new line                                           «structure»│
@@ -234,6 +235,7 @@ cursor null
 ── 40 {"event":{"type":"toolEnd","id":"t1","name":"bash","output":"","failed":true,"ran":true}}
 ── 41 {"event":{"type":"text","block":0,"text":"> cita\n"}}
 ── 42 {"survey":{"doc":true,"objective":"el aviso de versión nueva cabe en 80 columnas sin mover el menú","tasks":[{"state":"done","text":"T1 · tarea número 1 con un título que pide más de una línea en el carril — detalle"},{"state":"done","text":"T2 · tarea número 2 con un título que pide más de una línea en el carril — detalle"},{"state":"done","text":"T3 · tarea número 3 con un título que pide más de una línea en el carril — detalle"},{"state":"done","text":"T4 · tarea número 4 con un título que pide más de una línea en el carril — detalle"},{"state":"done","text":"T5 · tarea número 5 con un título que pide más de una línea en el carril — detalle"},{"state":"done","text":"T6 · tarea número 6 con un título que pide más de una línea en el carril — detalle"},{"state":"done","text":"T7 · tarea número 7 con un título que pide más de una línea en el carril — detalle"},{"state":"done","text":"T8 · tarea número 8 con un título que pide más de una línea en el carril — detalle"},{"state":"done","text":"T9 · tarea número 9 con un título que pide más de una línea en el carril — detalle"},{"state":"open","text":"T10 · tarea número 10 con un título que pide más de una línea en el carril — detalle"},{"state":"open","text":"T11 · tarea número 11 con un título que pide más de una línea en el carril — detalle"},{"state":"open","text":"T12 · tarea número 12 con un título que pide más de una línea en el carril — detalle"},{"state":"open","text":"T13 · tarea número 13 con un título que pide más de una línea en el carril — detalle"},{"state":"open","text":"T14 · tarea número 14 con un título que pide más de una línea en el carril — detalle"},{"state":"open","text":"T15 · tarea número 15 con un título que pide más de una línea en el carril — detalle"},{"state":"open","text":"T16 · tarea número 16 con un título que pide más de una línea en el carril — detalle"},{"state":"open","text":"T17 · tarea número 17 con un título que pide más de una línea en el carril — detalle"},{"state":"open","text":"T18 · tarea número 18 con un título que pide más de una línea en el carril — detalle"},{"state":"open","text":"T19 · tarea número 19 con un título que pide más de una línea en el carril — detalle"},{"state":"open","text":"T20 · tarea número 20 con un título que pide más de una línea en el carril — detalle"},{"state":"open","text":"T21 · tarea número 21 con un título que pide más de una línea en el carril — detalle"},{"state":"open","text":"T22 · tarea número 22 con un título que pide más de una línea en el carril — detalle"},{"state":"open","text":"T23 · tarea número 23 con un título que pide más de una línea en el carril — detalle"},{"state":"open","text":"T24 · tarea número 24 con un título que pide más de una línea en el carril — detalle"}],"changes":[{"path":"src/modulo-0/fichero.ts","added":0,"removed":0},{"path":"src/modulo-1/fichero.ts","added":3,"removed":1},{"path":"src/modulo-2/fichero.ts","added":6,"removed":2},{"path":"src/modulo-3/fichero.ts","added":9,"removed":3},{"path":"src/modulo-4/fichero.ts","added":12,"removed":4},{"path":"src/modulo-5/fichero.ts","added":15,"removed":5},{"path":"src/modulo-6/fichero.ts","added":18,"removed":6},{"path":"src/modulo-7/fichero.ts","added":21,"removed":7},{"path":"src/modulo-8/fichero.ts","added":24,"removed":8},{"path":"src/modulo-9/fichero.ts","added":27,"removed":9},{"path":"src/modulo-10/fichero.ts","added":30,"removed":10},{"path":"src/modulo-11/fichero.ts","added":33,"removed":11},{"path":"src/modulo-12/fichero.ts","added":36,"removed":12},{"path":"src/modulo-13/fichero.ts","added":39,"removed":13},{"path":"src/modulo-14/fichero.ts","added":42,"removed":14}],"branch":"feat/aviso-80col","stats":{"session":"s-1","model":"nein/auto","thinking":"medium","contextPercent":38.2,"output":0}}}
+ 2│  «yellow»// «structure»001  «concrete»KEYS                                                                     «structure»│  «yellow»// «structure»001  «concrete»JOB  «faint»9 of 24
  7│  «concrete»ctrl+p · ctrl+n               «muted»what you already sent                              «structure»│  ✓ T1 tarea número 1 con un
  8│  «concrete»↑ ↓                           «muted»move the cursor; at the edge, the conversation     «structure»│    título que pide más de una
  9│  «concrete»/ · @                         «muted»commands, skills and templates · a file of the …   «structure»│    línea en el carril
@@ -284,7 +286,7 @@ cursor null
 ── 54 {"key":"ctrl+f"}
 ── 55 {"key":"ctrl+t"}
 ── 56 {"event":{"type":"question","question":{"id":"p2","method":"input","title":"PERFIL","options":["una — con nota","dos"],"message":"un mensaje"}}}
- 2│  «concrete»texto suelto que sigue y sigue hasta que no cabe                                 «structure»│  «yellow»// «structure»001  «concrete»JOB
+ 2│  «concrete»texto suelto que sigue y sigue hasta que no cabe                                 «structure»│  «yellow»// «structure»001  «concrete»JOB  «faint»9 of 24
  4│  «concrete+»a «structure»│ «concrete+»b                                                                            «structure»│  «muted»el aviso de versión nueva cabe
  5│  «structure»──┼──────────                                                                    │  «muted»en 80 columnas sin mover el menú
  6│  «concrete»1 «structure»│ «concrete»dos y más                                                                    «structure»│
@@ -371,7 +373,7 @@ título ? n_ein · proyecto
 ── 82 {"key":"h"}
 41│  «yellow»▸ «concrete»holacn]ch«/concrete» «»                                                                     «structure»│    «muted»título que pide más de una
 ── 83 {"event":{"type":"text","block":0,"text":"- elemento\n"}}
- 2│                                                                                   «structure»│  «yellow»// «structure»001  «concrete»JOB
+ 2│                                                                                   «structure»│  «yellow»// «structure»001  «concrete»JOB  «faint»9 of 24
  3│  «concrete+»a «structure»│ «concrete+»b                                                                            «muted»┃
  4│  «structure»──┼──────────                                                                    «muted»┃  el aviso de versión nueva cabe
  5│  «concrete»1 «structure»│ «concrete»dos y más                                                                    «muted»┃  en 80 columnas sin mover el menú
@@ -405,7 +407,7 @@ título ? n_ein · proyecto
 33│  «yellow»· «concrete»elemento                                                                       «muted»┃    «structure»línea en el carril
 35│  «structure»────────────────────────────────────────────────────────────── «faint»↑ wheel or pgup   «structure»│    «concrete»título que pide más de una
 ── 84 {"key":"tab"}
- 2│  «concrete»texto suelto que sigue y sigue hasta que no cabe                                 «structure»│  «yellow»// «structure»001  «concrete»JOB
+ 2│  «concrete»texto suelto que sigue y sigue hasta que no cabe                                 «structure»│  «yellow»// «structure»001  «concrete»JOB  «faint»9 of 24
  3│                                                                                   «structure»│
  4│  «concrete+»a «structure»│ «concrete+»b                                                                            «structure»│  «muted»el aviso de versión nueva cabe
  5│  «structure»──┼──────────                                                                    │  «muted»en 80 columnas sin mover el menú

@@ -15,11 +15,10 @@ import { space, truncate, truncateLeft, width as cells, wrap } from "./text.ts";
 
 /** `from`: el nombre que tenía, si se movió. */
 export type Change = { path: string; from?: string; added: number; removed: number };
+/** El encargo que se enseña: el de un documento, abierto o terminado. */
+export type Job = { doc: boolean; path: string; closed: boolean; objective: string; tasks: WorkTask[] };
 /** Lo que el carril enseña y no llega por eventos. `worktree` solo se nombra si no es el principal. */
-export type Survey = {
-  doc: boolean;
-  objective: string;
-  tasks: WorkTask[];
+export type Survey = Job & {
   /** Lo que el árbol lleva sin commit. */
   changes: Change[];
   /** Todo lo que cambia en la rama desde su base, con commit o sin él; no está si no tiene commits propios. */
@@ -38,6 +37,8 @@ export const RAIL_GAP = 6;
 export const RAIL_FROM = 110;
 const METER_CELLS = 10;
 const CHANGES = 8;
+/** Las líneas de una petición larga que caben en el sitio del encargo. */
+const REQUEST_LINES = 4;
 const LABEL = 10;
 
 export const railWidth = (s: Session): number => Math.max(NARROWEST, Math.min(Math.floor(s.width / 4), WIDEST));
@@ -47,6 +48,14 @@ export const railShown = (s: Session): boolean => !s.railHidden && s.width >= RA
 export function changesShown({ rail, looseOnly }: Session): { list: Change[]; since: string } {
   return rail.own && !looseOnly ? { list: rail.own.changes, since: rail.own.base } : { list: rail.changes, since: "HEAD" };
 }
+
+/** Lo último que se pidió, si ocupa el sitio del encargo: no hay documento, o es de uno terminado y ya se trabaja en otra cosa. */
+export function requestShown({ rail, asked, yielded }: Session): string {
+  return !rail.doc || (rail.closed && yielded === rail.path) ? asked : "";
+}
+
+/** Las tareas que se enseñan: ninguna si lo que se ve es una petición. */
+const tasksShown = (s: Session): WorkTask[] => (s.rail.doc && !requestShown(s) ? s.rail.tasks : []);
 
 /** El modelo que responde, sin su proveedor, y su esfuerzo: el del enrutador o, si no hay, el de la sesión. */
 function answering(s: Session): { model: string; thinking: string } {
@@ -123,11 +132,11 @@ function statusLine(s: Session, width: number): string {
   add(truncate(s.status.get("nein-reviewer") ?? "", width), C.concrete);
   add(truncate(s.status.get("nein-jobs") ?? "", width), C.muted);
   add(truncate(rail.worktree, width), C.muted);
-  const { current, done, total: count } = focusOf(rail.tasks);
-  if (rail.doc && count > 0) {
-    const tally = `${done}/${count}`;
+  const { current, done, total: count } = focusOf(tasksShown(s));
+  if (count > 0) {
+    const tally = `${rail.closed ? "✓ " : ""}${done}/${count}`;
     const segment = { plain: tally, painted: p.fg(C.muted, tally) };
-    if (current) {
+    if (current && !rail.closed) {
       const { key, title } = taskParts(current.text);
       const label = truncate(`${key} ${title}`.trim(), Math.max(8, width - tally.length - 3));
       segment.plain += ` ▸ ${label}`;
@@ -196,7 +205,7 @@ function sessionLines(s: Session, width: number): string[] {
 function taskLines(s: Session, width: number): { lines: string[]; current: number } {
   const p = s.p;
   const lines: string[] = [];
-  const focus = focusOf(s.rail.tasks).current;
+  const focus = s.rail.closed ? undefined : focusOf(s.rail.tasks).current;
   let current = -1;
   for (const task of s.rail.tasks) {
     if (task.state === "dropped") continue;
@@ -241,11 +250,17 @@ export function railOf(s: Session, rows: number): Rail {
   const { p, w, rail } = s;
   const width = railWidth(s);
   const session = sessionLines(s, width);
-  const objective = rail.doc
-    ? wrap(rail.objective, width).map((line) => p.fg(C.muted, line))
-    : [p.fg(C.faint, truncate(w.railNoJob, width))];
-  const job = [heading(p, 1, w.railJob), "", ...objective];
-  let { lines: tasks, current } = rail.doc ? taskLines(s, width) : { lines: [], current: -1 };
+  const request = requestShown(s), shownTasks = tasksShown(s);
+  const faint = (text: string): string[] => wrap(text, width).map((line) => p.fg(C.faint, line));
+  let objective: string[];
+  if (request) {
+    const said = wrap(`«${request}»`, width);
+    objective = [...said.slice(0, REQUEST_LINES).map((line, index) => p.fg(C.muted, index === REQUEST_LINES - 1 && said.length > REQUEST_LINES ? truncate(`${line}…`, width) : line)), ...faint(w.railAsked)];
+  } else objective = rail.doc ? wrap(rail.objective, width).map((line) => p.fg(C.muted, line)) : faint(w.railNoJob);
+  const { done, total: count } = focusOf(shownTasks);
+  const tally = [rail.doc && rail.closed && !request ? w.railFinished : "", count > 0 ? w.railTally(done, count) : ""].filter(Boolean).join(" · ");
+  const job = [heading(p, 1, w.railJob) + (tally ? p.fg(C.faint, `  ${tally}`) : ""), "", ...objective];
+  let { lines: tasks, current } = shownTasks.length > 0 ? taskLines(s, width) : { lines: [], current: -1 };
   const { list } = changesShown(s);
   let files: RailLine[] = list.map((change, file) => ({ text: changeLine(s, change, width), file }));
   if (files.length === 0) files = [{ text: p.fg(C.faint, rail.own && s.looseOnly ? w.allCommitted : w.railNoChanges) }];
@@ -318,7 +333,7 @@ export function railWheel(s: Session, x: number, step: number): boolean {
 
 /** Despliega o pliega las tareas; con la tecla (`follow`), deja a la vista la que está en curso. */
 export function toggleTasks(s: Session, follow: boolean): void {
-  if (!s.rail.doc || s.rail.tasks.length === 0) return s.say("warning", s.w.noTasks);
+  if (tasksShown(s).length === 0) return s.say("warning", s.w.noTasks);
   if (s.width < RAIL_FROM) return s.say("warning", s.w.tasksNeedRail(RAIL_FROM));
   if (s.railHidden) {
     // Con el carril oculto, la tecla lo trae con las tareas ya desplegadas.

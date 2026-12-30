@@ -74,6 +74,31 @@ try {
   // [FLOW] Fusionada la rama, no queda nada propio que enseñar
   git("update-ref", "refs/remotes/origin/main", git("rev-parse", "HEAD"));
   assert.equal((await look()).own, undefined);
+
+  // [FLOW] El encargo aguanta el cambio de rama, el cierre y la fusión, y solo cede ante otro abierto
+  git("switch", "-qc", "feat/y");
+  const doc = (title: string, branch: string, status: string): string => `# ${title}\n\nEstado: ${status} · Rama: ${branch}\nObjetivo: ${title}.\n\n## Tareas\n\n- [x] T1 · hecha\n`;
+  write("docs/work/y.md", doc("yo", "feat/y", "activo"));
+  commit("encargo");
+  let job = await look();
+  assert.deepEqual([job.objective, job.closed], ["yo.", false]);
+  git("switch", "-q", "main");
+  assert.equal((await look()).doc, false, "main todavía no tiene el documento");
+  job = await survey(repo, [], job);
+  assert.deepEqual([job.doc, job.objective, job.tasks.length], [true, "yo.", 1], "se queda lo último que se supo");
+  git("switch", "-q", "feat/y");
+  mkdirSync(join(repo, "docs/work/closed"));
+  git("mv", "docs/work/y.md", "docs/work/closed/y.md");
+  write("docs/work/closed/y.md", doc("yo", "feat/y", "cerrado"));
+  commit("cierra");
+  job = await survey(repo, [], job);
+  assert.deepEqual([job.objective, job.closed], ["yo.", true]);
+  git("switch", "-q", "main"); git("merge", "-q", "feat/y");
+  job = await survey(repo, [], job);
+  assert.deepEqual([job.objective, job.closed, (await look()).objective], ["yo.", true, "yo."], "también en una sesión nueva");
+  git("switch", "-qc", "feat/z");
+  write("docs/work/z.md", doc("otro", "feat/z", "activo"));
+  assert.deepEqual([(await survey(repo, [], job)).objective, (await survey(repo, [], job)).closed], ["otro.", false]);
   console.log("sesión: cambios sin commit y de toda la rama, con su diff");
 } finally {
   rmSync(area, { recursive: true, force: true });

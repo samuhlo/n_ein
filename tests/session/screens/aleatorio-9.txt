@@ -2,7 +2,7 @@
 34 filas
  0│  «concrete»n«yellow»_«concrete»ein   «muted»session                                                                                   «faint»proyecto · preview
  1│
- 2│                                                                                   «structure»│  «yellow»// «structure»001  «concrete»JOB
+ 2│                                                                                   «structure»│  «yellow»// «structure»001  «concrete»JOB  «faint»9 of 24
  3│                                                                                   «structure»│
  4│                                                                                   «structure»│  «muted»el aviso de versión nueva cabe
  5│                                                                                   «structure»│  «muted»en 80 columnas sin mover el menú
@@ -37,7 +37,7 @@
 título n_ein · proyecto
 cursor [4,30]
 ── 2 {"event":{"type":"toolStart","id":"t1","name":"grep","args":{"path":"src/ñandú/índice.ts","command":"bun test","pattern":"x"}}}
- 2│  «yellow»▸ «muted»searches  «concrete»x · src/ñandú/índice.ts                                              «structure»│  «yellow»// «structure»001  «concrete»JOB
+ 2│  «yellow»▸ «muted»searches  «concrete»x · src/ñandú/índice.ts                                              «structure»│  «yellow»// «structure»001  «concrete»JOB  «faint»9 of 24
  9│                                                                                   «structure»│  ✓ T7 tarea número 7 con un títu…
 10│                                                                                   «structure»│  ✓ T8 tarea número 8 con un títu…
 11│                                                                                   «structure»│  ✓ T9 tarea número 9 con un títu…
@@ -58,7 +58,7 @@ cursor null
 ── 6 {"event":{"type":"message","stop":"stop","error":"","blocks":[]}}
 ── 7 {"text":"línea ñ"}
 ── 8 {"event":{"type":"toolEnd","id":"t1","name":"bash","output":"","failed":true,"ran":true}}
- 2│  «yellow»▸ «muted»searches  «concrete»x · src/ñandú/índice.ts  «faint»· failed                                    «structure»│  «yellow»// «structure»001  «concrete»JOB
+ 2│  «yellow»▸ «muted»searches  «concrete»x · src/ñandú/índice.ts  «faint»· failed                                    «structure»│  «yellow»// «structure»001  «concrete»JOB  «faint»9 of 24
 24│                                                                                   «structure»│  «faint»… 13 more
 26│                                                                                   «structure»│  «yellow»// «structure»003  «concrete»SESSION
 28│                                                                                   «structure»│  «faint»model     «muted»auto · medium
@@ -76,7 +76,7 @@ cursor [4,30]
  3│  «yellow»▸ «muted»lists     «concrete»README.md  «faint»· 2 results                                               «structure»│
 ── 12 {"key":"ctrl+n"}
 ── 13 {"wait":700}
- 2│  «removed»× «muted»searches  x · src/ñandú/índice.ts  «faint»· failed                                    «structure»│  «yellow»// «structure»001  «concrete»JOB
+ 2│  «removed»× «muted»searches  x · src/ñandú/índice.ts  «faint»· failed                                    «structure»│  «yellow»// «structure»001  «concrete»JOB  «faint»9 of 24
  3│  «added»✓ «muted»lists     README.md  «faint»· 2 results                                               «structure»│
 ── 14 {"key":"["}
 30│  «yellow»▸ «concrete»[                                                                              «structure»│

@@ -132,7 +132,7 @@ cursor [4,18]
 ── 28 {"resize":[200,50]}
 50 filas
  0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                                                                                                                    «faint»proyecto · preview
- 2│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «»                                                                                                        «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «»                                                                                                        «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»   «concrete/tileHigh»▀«/tileHigh»   «» «/tileHigh»       «»                                                                                                        «structure»│
  4│  «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «» «/tileHigh»       «» «/tileHigh» «concrete/tileHigh»▄▀▀▀▄«/tileHigh» «» «/tileHigh»  «concrete/tileHigh»▀█«/tileHigh»   «» «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «»                                                                                                        «structure»│  «muted»el aviso de versión nueva cabe en 80 columnas sin
  5│  «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «» «/tileLow»       «» «/tileLow» «concrete/tileLow»█▀▀▀▀«/tileLow» «» «/tileLow»   «concrete/tileLow»█«/tileLow»   «» «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «»                                                                                                        «structure»│  «muted»mover el menú
@@ -184,7 +184,7 @@ cursor [4,45]
 ── 29 {"resize":[120,34]}
 34 filas
  0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                                    «faint»proyecto · preview
- 2│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «»                                          «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «»                                          «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»   «concrete/tileHigh»▀«/tileHigh»   «» «/tileHigh»       «»                                          «structure»│
  4│  «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «» «/tileHigh»       «» «/tileHigh» «concrete/tileHigh»▄▀▀▀▄«/tileHigh» «» «/tileHigh»  «concrete/tileHigh»▀█«/tileHigh»   «» «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «»                                          «structure»│  «muted»el aviso de versión nueva cabe
  5│  «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «» «/tileLow»       «» «/tileLow» «concrete/tileLow»█▀▀▀▀«/tileLow» «» «/tileLow»   «concrete/tileLow»█«/tileLow»   «» «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «»                                          «structure»│  «muted»en 80 columnas sin mover el menú
@@ -220,7 +220,7 @@ cursor [4,29]
 ── 30 {"resize":[110,30]}
 30 filas
  0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                          «faint»proyecto · preview
- 2│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «»                                «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «»                                «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»   «concrete/tileHigh»▀«/tileHigh»   «» «/tileHigh»       «»                                «structure»│
  4│  «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «» «/tileHigh»       «» «/tileHigh» «concrete/tileHigh»▄▀▀▀▄«/tileHigh» «» «/tileHigh»  «concrete/tileHigh»▀█«/tileHigh»   «» «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «»                                «structure»│  «muted»el aviso de versión nueva cabe
  5│  «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «» «/tileLow»       «» «/tileLow» «concrete/tileLow»█▀▀▀▀«/tileLow» «» «/tileLow»   «concrete/tileLow»█«/tileLow»   «» «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «»                                «structure»│  «muted»en 80 columnas sin mover el menú
@@ -342,7 +342,7 @@ cursor null
 34 filas
  0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                                    «faint»proyecto · preview
  1│
- 2│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «»                                          «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «»                                          «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»   «concrete/tileHigh»▀«/tileHigh»   «» «/tileHigh»       «»                                          «structure»│
  4│  «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «» «/tileHigh»       «» «/tileHigh» «concrete/tileHigh»▄▀▀▀▄«/tileHigh» «» «/tileHigh»  «concrete/tileHigh»▀█«/tileHigh»   «» «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «»                                          «structure»│  «muted»el aviso de versión nueva cabe
  5│  «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «» «/tileLow»       «» «/tileLow» «concrete/tileLow»█▀▀▀▀«/tileLow» «» «/tileLow»   «concrete/tileLow»█«/tileLow»   «» «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «»                                          «structure»│  «muted»en 80 columnas sin mover el menú
@@ -442,7 +442,7 @@ cursor [7,28]
 ── 45 {"resize":[200,50]}
 50 filas
  0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                                                                                                                    «faint»proyecto · preview
- 2│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «»                                                                                                        «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «»                                                                                                        «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»   «concrete/tileHigh»▀«/tileHigh»   «» «/tileHigh»       «»                                                                                                        «structure»│
  4│  «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «» «/tileHigh»       «» «/tileHigh» «concrete/tileHigh»▄▀▀▀▄«/tileHigh» «» «/tileHigh»  «concrete/tileHigh»▀█«/tileHigh»   «» «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «»                                                                                                        «structure»│  «muted»el aviso de versión nueva cabe en 80 columnas sin
  5│  «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «» «/tileLow»       «» «/tileLow» «concrete/tileLow»█▀▀▀▀«/tileLow» «» «/tileLow»   «concrete/tileLow»█«/tileLow»   «» «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «»                                                                                                        «structure»│  «muted»mover el menú
@@ -494,7 +494,7 @@ cursor [7,44]
 ── 46 {"resize":[120,34]}
 34 filas
  0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                                    «faint»proyecto · preview
- 2│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «»                                          «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «»                                          «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»   «concrete/tileHigh»▀«/tileHigh»   «» «/tileHigh»       «»                                          «structure»│
  4│  «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «» «/tileHigh»       «» «/tileHigh» «concrete/tileHigh»▄▀▀▀▄«/tileHigh» «» «/tileHigh»  «concrete/tileHigh»▀█«/tileHigh»   «» «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «»                                          «structure»│  «muted»el aviso de versión nueva cabe
  5│  «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «» «/tileLow»       «» «/tileLow» «concrete/tileLow»█▀▀▀▀«/tileLow» «» «/tileLow»   «concrete/tileLow»█«/tileLow»   «» «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «»                                          «structure»│  «muted»en 80 columnas sin mover el menú
@@ -530,7 +530,7 @@ cursor [7,28]
 ── 47 {"resize":[110,30]}
 30 filas
  0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                          «faint»proyecto · preview
- 2│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «»                                «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «»                                «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»   «concrete/tileHigh»▀«/tileHigh»   «» «/tileHigh»       «»                                «structure»│
  4│  «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «» «/tileHigh»       «» «/tileHigh» «concrete/tileHigh»▄▀▀▀▄«/tileHigh» «» «/tileHigh»  «concrete/tileHigh»▀█«/tileHigh»   «» «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «»                                «structure»│  «muted»el aviso de versión nueva cabe
  5│  «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «» «/tileLow»       «» «/tileLow» «concrete/tileLow»█▀▀▀▀«/tileLow» «» «/tileLow»   «concrete/tileLow»█«/tileLow»   «» «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «»                                «structure»│  «muted»en 80 columnas sin mover el menú
@@ -647,7 +647,7 @@ cursor null
 34 filas
  0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                                    «faint»proyecto · preview
  1│
- 2│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «»                                          «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «»                                          «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»   «concrete/tileHigh»▀«/tileHigh»   «» «/tileHigh»       «»                                          «structure»│
  4│  «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «» «/tileHigh»       «» «/tileHigh» «concrete/tileHigh»▄▀▀▀▄«/tileHigh» «» «/tileHigh»  «concrete/tileHigh»▀█«/tileHigh»   «» «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «»                                          «structure»│  «muted»el aviso de versión nueva cabe
  5│  «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «» «/tileLow»       «» «/tileLow» «concrete/tileLow»█▀▀▀▀«/tileLow» «» «/tileLow»   «concrete/tileLow»█«/tileLow»   «» «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «»                                          «structure»│  «muted»en 80 columnas sin mover el menú
@@ -734,7 +734,7 @@ cursor [13,28]
 ── 61 {"resize":[200,50]}
 50 filas
  0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                                                                                                                    «faint»proyecto · preview
- 2│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «»                                                                                                        «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «»                                                                                                        «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»   «concrete/tileHigh»▀«/tileHigh»   «» «/tileHigh»       «»                                                                                                        «structure»│
  4│  «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «» «/tileHigh»       «» «/tileHigh» «concrete/tileHigh»▄▀▀▀▄«/tileHigh» «» «/tileHigh»  «concrete/tileHigh»▀█«/tileHigh»   «» «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «»                                                                                                        «structure»│  «muted»el aviso de versión nueva cabe en 80 columnas sin
  5│  «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «» «/tileLow»       «» «/tileLow» «concrete/tileLow»█▀▀▀▀«/tileLow» «» «/tileLow»   «concrete/tileLow»█«/tileLow»   «» «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «»                                                                                                        «structure»│  «muted»mover el menú
@@ -786,7 +786,7 @@ cursor [13,44]
 ── 62 {"resize":[120,34]}
 34 filas
  0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                                    «faint»proyecto · preview
- 2│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «»                                          «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «»                                          «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»   «concrete/tileHigh»▀«/tileHigh»   «» «/tileHigh»       «»                                          «structure»│
  4│  «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «» «/tileHigh»       «» «/tileHigh» «concrete/tileHigh»▄▀▀▀▄«/tileHigh» «» «/tileHigh»  «concrete/tileHigh»▀█«/tileHigh»   «» «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «»                                          «structure»│  «muted»el aviso de versión nueva cabe
  5│  «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «» «/tileLow»       «» «/tileLow» «concrete/tileLow»█▀▀▀▀«/tileLow» «» «/tileLow»   «concrete/tileLow»█«/tileLow»   «» «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «»                                          «structure»│  «muted»en 80 columnas sin mover el menú
@@ -822,7 +822,7 @@ cursor [13,28]
 ── 63 {"resize":[110,30]}
 30 filas
  0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                          «faint»proyecto · preview
- 2│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «»                                «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «»                                «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»   «concrete/tileHigh»▀«/tileHigh»   «» «/tileHigh»       «»                                «structure»│
  4│  «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «» «/tileHigh»       «» «/tileHigh» «concrete/tileHigh»▄▀▀▀▄«/tileHigh» «» «/tileHigh»  «concrete/tileHigh»▀█«/tileHigh»   «» «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «»                                «structure»│  «muted»el aviso de versión nueva cabe
  5│  «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «» «/tileLow»       «» «/tileLow» «concrete/tileLow»█▀▀▀▀«/tileLow» «» «/tileLow»   «concrete/tileLow»█«/tileLow»   «» «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «»                                «structure»│  «muted»en 80 columnas sin mover el menú
@@ -939,7 +939,7 @@ cursor null
 34 filas
  0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                                    «faint»proyecto · preview
  1│
- 2│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «»                                          «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «»                                          «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»   «concrete/tileHigh»▀«/tileHigh»   «» «/tileHigh»       «»                                          «structure»│
  4│  «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «» «/tileHigh»       «» «/tileHigh» «concrete/tileHigh»▄▀▀▀▄«/tileHigh» «» «/tileHigh»  «concrete/tileHigh»▀█«/tileHigh»   «» «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «»                                          «structure»│  «muted»el aviso de versión nueva cabe
  5│  «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «» «/tileLow»       «» «/tileLow» «concrete/tileLow»█▀▀▀▀«/tileLow» «» «/tileLow»   «concrete/tileLow»█«/tileLow»   «» «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «»                                          «structure»│  «muted»en 80 columnas sin mover el menú
@@ -1000,7 +1000,7 @@ cursor [40,29]
 32│  «faint»enter envía · ? ayuda · ctrl+c salir
 cursor [57,30]
 ── 74 {"key":"enter"}
- 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»mira«/tileCard» «concrete/tileCard»@go/cmd/n-ein/ui_test.go«/tileCard» «concrete/tileCard»y«/tileCard» «concrete/tileCard»@src/ñandú/índice.ts«/tileCard»                        «»   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»mira«/tileCard» «concrete/tileCard»@go/cmd/n-ein/ui_test.go«/tileCard» «concrete/tileCard»y«/tileCard» «concrete/tileCard»@src/ñandú/índice.ts«/tileCard»                        «»   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│                                                                                   «structure»│
  4│                                                                                   «structure»│  «muted»el aviso de versión nueva cabe
  5│                                                                                   «structure»│  «muted»en 80 columnas sin mover el menú
@@ -1031,7 +1031,7 @@ cursor [4,30]
 ── 78 {"resize":[200,50]}
 50 filas
  0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                                                                                                                    «faint»proyecto · preview
- 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»mira«/tileCard» «concrete/tileCard»@go/cmd/n-ein/ui_test.go«/tileCard» «concrete/tileCard»y«/tileCard» «concrete/tileCard»@src/ñandú/índice.ts«/tileCard»                                                                                      «»   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»mira«/tileCard» «concrete/tileCard»@go/cmd/n-ein/ui_test.go«/tileCard» «concrete/tileCard»y«/tileCard» «concrete/tileCard»@src/ñandú/índice.ts«/tileCard»                                                                                      «»   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│                                                                                                                                                 «structure»│
  4│                                                                                                                                                 «structure»│  «muted»el aviso de versión nueva cabe en 80 columnas sin
  5│                                                                                                                                                 «structure»│  «muted»mover el menú
@@ -1083,7 +1083,7 @@ cursor [4,46]
 ── 79 {"resize":[120,34]}
 34 filas
  0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                                    «faint»proyecto · preview
- 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»mira«/tileCard» «concrete/tileCard»@go/cmd/n-ein/ui_test.go«/tileCard» «concrete/tileCard»y«/tileCard» «concrete/tileCard»@src/ñandú/índice.ts«/tileCard»                        «»   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»mira«/tileCard» «concrete/tileCard»@go/cmd/n-ein/ui_test.go«/tileCard» «concrete/tileCard»y«/tileCard» «concrete/tileCard»@src/ñandú/índice.ts«/tileCard»                        «»   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│                                                                                   «structure»│
  4│                                                                                   «structure»│  «muted»el aviso de versión nueva cabe
  5│                                                                                   «structure»│  «muted»en 80 columnas sin mover el menú
@@ -1119,7 +1119,7 @@ cursor [4,30]
 ── 80 {"resize":[110,30]}
 30 filas
  0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                          «faint»proyecto · preview
- 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»mira«/tileCard» «concrete/tileCard»@go/cmd/n-ein/ui_test.go«/tileCard» «concrete/tileCard»y«/tileCard» «concrete/tileCard»@src/ñandú/índice.ts«/tileCard»              «»   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»mira«/tileCard» «concrete/tileCard»@go/cmd/n-ein/ui_test.go«/tileCard» «concrete/tileCard»y«/tileCard» «concrete/tileCard»@src/ñandú/índice.ts«/tileCard»              «»   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│                                                                         «structure»│
  4│                                                                         «structure»│  «muted»el aviso de versión nueva cabe
  5│                                                                         «structure»│  «muted»en 80 columnas sin mover el menú
@@ -1232,7 +1232,7 @@ cursor null
 34 filas
  0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                                    «faint»proyecto · preview
  1│
- 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»mira«/tileCard» «concrete/tileCard»@go/cmd/n-ein/ui_test.go«/tileCard» «concrete/tileCard»y«/tileCard» «concrete/tileCard»@src/ñandú/índice.ts«/tileCard»                        «»   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»mira«/tileCard» «concrete/tileCard»@go/cmd/n-ein/ui_test.go«/tileCard» «concrete/tileCard»y«/tileCard» «concrete/tileCard»@src/ñandú/índice.ts«/tileCard»                        «»   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│                                                                                   «structure»│
  4│                                                                                   «structure»│  «muted»el aviso de versión nueva cabe
  5│                                                                                   «structure»│  «muted»en 80 columnas sin mover el menú

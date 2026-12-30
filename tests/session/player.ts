@@ -65,7 +65,7 @@ export async function play(script: Script): Promise<Frame[]> {
   const options: Options = {
     project: "/home/samu/proyecto", packageRoot, channel: "preview", lang: script.lang, motion: script.motion, hideThinking: false, resumed: script.resumed,
     mouse: true, notifications: true, copyTo: "", now: () => now,
-    survey: async () => ({ ...data, root: "", worktree: "", tasks: data.tasks.map((task, index) => ({ ...task, index: index + 1, line: index, done: task.state === "done" })) }),
+    survey: async () => ({ path: "", closed: false, ...data, root: "", worktree: "", tasks: data.tasks.map((task, index) => ({ ...task, index: index + 1, line: index, done: task.state === "done" })) }),
     diff: async () => parsePatch(script.patch), files: async () => script.files,
     sessions: async () => script.sessions.map((saved) => ({ ...saved, when: new Date(saved.when) })),
     remember() {}, saveHideThinking() {}, saveMotion() {}, copy: (text) => { engine.log.push(`copia ${text}`); }, notify: (text) => { engine.log.push(`avisa ${text}`); },

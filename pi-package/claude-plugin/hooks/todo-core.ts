@@ -11,7 +11,7 @@
 import { clip } from "./receipt-core.ts";
 import { focusOf, taskParts, WORK_BUDGET_BYTES, type Focus, type WorkTask } from "./work-core.ts";
 
-export type TodoView = { title: string; tasks: readonly WorkTask[]; bytes?: number };
+export type TodoView = { title: string; tasks: readonly WorkTask[]; bytes?: number; /** El encargo está cerrado: queda su resultado, no por dónde va. */ finished?: boolean };
 /** La escala de STYLE: acento, primario, secundario, apagado y estructura. */
 export type TodoTone = "accent" | "text" | "muted" | "faint" | "structure";
 export type TodoSegment = { tone: TodoTone; text: string };
@@ -59,9 +59,15 @@ export function fitSegments(parts: readonly TodoSegment[], room: number): TodoSe
   return out;
 }
 
+/** Por dónde va; uno terminado ya no tiene tarea actual, ni en espera, ni atrasada. */
+function focusIn(view: TodoView): Focus {
+  const focus = focusOf(view.tasks);
+  return view.finished ? { behind: [], waiting: [], done: focus.done, total: focus.total } : focus;
+}
+
 /** Una línea para la barra de estado: la actual por su id (o su título recortado) y el avance. */
 export function todoCompact(view: TodoView, room = 24): TodoSegment[] {
-  const { current, waiting, done, total } = focusOf(view.tasks);
+  const { current, waiting, done, total } = focusIn(view);
   if (!current && waiting.length > 0) return [span("muted", "en espera "), span("text", namesOf(waiting)), span("muted", " · "), span("structure", `${done}/${total}`)];
   if (!current) return [span("structure", "✓ "), span("muted", `${done}/${total} tareas`)];
   const label = keyOf(current) || clip(taskParts(current.text).title, room);
@@ -128,10 +134,10 @@ export function todoRows(view: TodoView, options: TodoOptions): TodoSegment[][] 
   if (view.tasks.length === 0) return [];
   const { width, phase } = options;
   if (width < MIN_WIDTH) return [todoCompact(view)];
-  const focus = focusOf(view.tasks);
+  const focus = focusIn(view);
   const top = header(view, focus, width, phase);
   const { current } = focus;
-  const aside = asideText(focus, view.bytes);
+  const aside = asideText(focus, view.finished ? 0 : view.bytes);
   if (!current) return aside && (options.maxLines ?? DEFAULT_LINES) > 1 ? [top, noteRow(aside, width)] : [top];
 
   const available = Math.max(1, (options.maxLines ?? DEFAULT_LINES) - 1);

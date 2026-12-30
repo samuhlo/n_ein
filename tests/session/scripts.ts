@@ -5,7 +5,7 @@ import type { Change } from "../../session/src/rail.ts";
 import type { TaskState } from "../../pi-package/claude-plugin/hooks/work-core.ts";
 
 export type SurveyData = {
-  doc: boolean; objective: string; branch: string; stats: Stats;
+  doc: boolean; path?: string; closed?: boolean; objective: string; branch: string; stats: Stats;
   tasks: { state: TaskState; text: string }[];
   changes: Change[]; own?: { base: string; changes: Change[] };
 };
@@ -44,6 +44,7 @@ export const SURVEY: SurveyData = {
   branch: "feat/aviso-80col",
   stats: stats(38.2),
 };
+const FINISHED: SurveyData = { ...SURVEY, path: "docs/work/closed/aviso.md", closed: true, tasks: SURVEY.tasks.filter((task) => task.state !== "waiting").map((task) => (task.state === "open" ? { ...task, state: "done" } : task)) };
 const BARE: SurveyData = { doc: false, objective: "", tasks: [], changes: [], branch: "", stats: { ...stats(-1), session: "" } };
 const LONG: SurveyData = {
   ...SURVEY,
@@ -217,6 +218,15 @@ const CURATED: Script[] = [
     steps: [{ resize: [120, 34] }, ...turn("explica", ...TOOLS.slice(0, 9), ...say(ANSWER)), ...turn("otra", ...say("Corta y con `código`.")), { mouse: "press", at: [4, 8] }, { mouse: "drag", at: [30, 8] }, { mouse: "drag", at: [12, 14] }, { mouse: "release", at: [12, 14] },
       { mouse: "press", at: [4, 6] }, { mouse: "drag", at: [6, 0] }, { mouse: "drag", at: [6, 0] }, { mouse: "drag", at: [60, 40] }, { mouse: "release", at: [60, 40] }, ...keys("home"), ...Array.from({ length: 12 }, (_, row): Step[] => [{ mouse: "press", at: [6, 2 + row] }, { mouse: "release", at: [6, 2 + row] }]).flat(),
       { mouse: "press", at: [100, 14] }, { mouse: "release", at: [100, 14] }, ...keys("esc"), ...keys("ctrl+f"), { text: "línea" }, ...keys("enter", "down", "up", "backspace"), { text: "zzz" }, ...SIZES, ...keys("esc", "ctrl+f"), { paste: "aviso" }, ...keys("esc")],
+  },
+  {
+    ...base, name: "encargo terminado", color: false,
+    // Terminado, sigue ahí al preguntar; al editar tras otra petición cede el sitio, y el siguiente abierto manda.
+    steps: [{ resize: [120, 34] }, ...turn("cierra el encargo"), { survey: FINISHED }, ...SIZES, { text: "¿qué cambió?" }, ...keys("enter"), { event: { type: "user", text: "¿qué cambió?" } },
+      { event: { type: "toolStart", id: "l", name: "bash", args: { command: "git log" } } }, { event: { type: "toolEnd", id: "l", name: "bash", output: "ok", ran: true } },
+      { event: { type: "toolStart", id: "d", name: "edit", args: { path: "docs/work/closed/aviso.md" } } }, { event: { type: "toolEnd", id: "d", name: "edit", output: "", ran: true } }, { event: { type: "settled", aborted: false } },
+      { text: "/movimiento nada" }, ...keys("enter"), { text: `cambia el color del botón de guardar ${"y el de cancelar ".repeat(12)}` }, ...keys("enter"), { event: { type: "user", text: "" } },
+      { event: { type: "toolStart", id: "e", name: "edit", args: { path: "Boton.vue" } } }, { event: { type: "toolEnd", id: "e", name: "edit", output: "", ran: true } }, { event: { type: "settled", aborted: false } }, ...SIZES, ...keys("alt+t"), { survey: SURVEY }, { survey: FINISHED }],
   },
   {
     ...base, name: "cambios",

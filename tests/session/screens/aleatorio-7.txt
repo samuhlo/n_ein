@@ -2,7 +2,7 @@
 14 filas
  0│  n_ein   session                                                                                                                                     proyecto · preview
  1│
- 2│  /        commands, skills and templates                                                                                  │  // 001  JOB
+ 2│  /        commands, skills and templates                                                                                  │  // 001  JOB  2 of 5
  3│  @        a file of the project                                                                                           │
  4│  ctrl+t   show or hide the thinking                                                                                       │  el aviso de versión nueva cabe en 80
  5│  ctrl+o   unfold the output of the tools                                                                                  │  columnas sin mover el menú
@@ -17,7 +17,7 @@
 título n_ein · proyecto
 cursor [4,10]
 ── 2 {"event":{"type":"text","block":0,"text":"texto suelto que sigue y sigue hasta que no cabe "}}
- 2│  texto suelto que sigue y sigue hasta que no cabe                                                                         │  // 001  JOB
+ 2│  texto suelto que sigue y sigue hasta que no cabe                                                                         │  // 001  JOB  2 of 5
  3│                                                                                                                           │
  4│                                                                                                                           │  el aviso de versión nueva cabe en 80
  5│                                                                                                                           │  columnas sin mover el menú
@@ -35,7 +35,7 @@ cursor [8,10]
 10│  ▸ hola@ui                                                                                                                │  // 002  CHANGES
 cursor [11,10]
 ── 9 {"event":{"type":"text","block":0,"text":"```ts\nconst a = 1; // x\n"}}
- 2│  texto suelto que sigue y sigue hasta que no cabe ```ts const a = 1; // x                                                 │  // 001  JOB
+ 2│  texto suelto que sigue y sigue hasta que no cabe ```ts const a = 1; // x                                                 │  // 001  JOB  2 of 5
 ── 10 {"text":"n"}
 10│  ▸ hola@uin                                                                                                               │  // 002  CHANGES
 cursor [12,10]
@@ -125,7 +125,7 @@ cursor null
 45 filas
  0│  n_ein   session                                                                                                                                     proyecto · preview
  1│
- 2│  texto suelto que sigue y sigue hasta que no cabe ```ts const a = 1; // x                                                 │  // 001  JOB
+ 2│  texto suelto que sigue y sigue hasta que no cabe ```ts const a = 1; // x                                                 │  // 001  JOB  2 of 5
  3│  // 003 Título                                                                                                            │
  4│  · elemento                                                                                                               │  el aviso de versión nueva cabe en 80
  5│  ▏ cita                                                                                                                   │  columnas sin mover el menú
@@ -170,7 +170,7 @@ cursor null
 44│
 ── 44 {"key":"tab"}
  0│  n_ein   changes                                                                                                                                     proyecto · preview
- 2│  go/cmd/n-ein/ui.go   +9 −3   1 of 4                                                                                      │  // 001  JOB
+ 2│  go/cmd/n-ein/ui.go   +9 −3   1 of 4                                                                                      │  // 001  JOB  2 of 5
  3│                                                                                                                           │
  4│  @@ func notice(parts []string) string {                                                                                  │  el aviso de versión nueva cabe en 80
  5│▸   38     if len(parts) == 0 {                                                                                            │  columnas sin mover el menú
@@ -326,7 +326,7 @@ título ? n_ein · proyecto
 45 filas
  0│  n_ein   changes                                                                           proyecto · preview
  1│
- 2│  texto suelto que sigue y sigue hasta que no cabe ```ts const a = 1; //   │  // 001  JOB
+ 2│  texto suelto que sigue y sigue hasta que no cabe ```ts const a = 1; //   │  // 001  JOB  2 of 5
  3│  x                                                                        │
  4│  // 003 Título                                                            │  el aviso de versión nueva cabe
  5│  · elemento                                                               │  en 80 columnas sin mover el menú

@@ -6,6 +6,7 @@
 // cada pregunta pinta y atiende lo suyo en su módulo. Nada de esto toca la
 // terminal: entra un evento o una tecla y sale una pantalla.
 // =============================================================================
+import { str } from "../../pi-package/claude-plugin/hooks/receipt-core.ts";
 import { activityOf } from "../../pi-package/claude-plugin/hooks/activity-core.ts";
 import { stepOf } from "../../pi-package/extensions/ask-core.ts";
 import { MODE_STATUS } from "../../pi-package/extensions/permission-words.ts";
@@ -22,7 +23,7 @@ import { advance, animate, easeRail, SETTLE_MS, TURN_MS, type Motion, type Toast
 import { helpLayer, openPalette, pickerLayer, type Picker } from "./navigate.ts";
 import type { Painter } from "./paint.ts";
 import { placesOf } from "./project.ts";
-import { changesShown, RAIL_FROM, railWheel, toggleTasks, type Change, type Survey } from "./rail.ts";
+import { changesShown, RAIL_FROM, railWheel, toggleTasks, type Change, type Job, type Survey } from "./rail.ts";
 import { searchLayer, type Search } from "./search.ts";
 import { codeOf, copyable, dragTo, press, release, type Marking } from "./select.ts";
 import { clean, oneLine } from "./text.ts";
@@ -105,7 +106,7 @@ export type Options = {
   copyTo: string;
   now(): number;
   /** Mide el proyecto donde se trabaja, siguiendo las rutas visitadas a otro worktree. */
-  survey(current: string, visited: string[]): Promise<Omit<Survey, "stats">>;
+  survey(current: string, visited: string[], last?: Job): Promise<Omit<Survey, "stats">>;
   diff(root: string, change: Change, since: string): Promise<DiffRow[]>;
   files(): Promise<string[]>;
   sessions(): Promise<SavedSession[]>;
@@ -123,10 +124,13 @@ export type Options = {
 };
 
 export const NO_STATS: Stats = { session: "", model: "", thinking: "", contextPercent: -1, output: 0 };
-export const EMPTY_SURVEY: Survey = { doc: false, objective: "", tasks: [], changes: [], branch: "", root: "", worktree: "", stats: NO_STATS };
+export const EMPTY_SURVEY: Survey = { doc: false, path: "", closed: false, objective: "", tasks: [], changes: [], branch: "", root: "", worktree: "", stats: NO_STATS };
 
 // La segunda pulsación de ctrl+c solo sale si llega antes.
 const LEAVE_WINDOW_MS = 2_000;
+const EDITS = new Set(["edit", "write"]);
+// Apuntar algo en los documentos de trabajo no es empezar otro encargo.
+const WORK_DOC = /(^|\/)docs\/work\//;
 const NO_CREDENTIALS = /no credentials|api key|not logged in|log ?in required/i;
 
 export class Session {
@@ -147,6 +151,11 @@ export class Session {
   early: string[] = [];
   echo = 0;
   rail: Survey = EMPTY_SURVEY;
+  /** Lo último que se pidió, y el documento terminado que ya le cedió el sitio en el carril. */
+  asked = "";
+  yielded = "";
+  /** Se pidió con el encargo ya terminado: si trae ediciones, es otro. */
+  private anew = false;
   route: { model: string; thinking: string; job: string } | undefined;
   railHidden = false;
   /** Líneas que se ha desplazado el carril, y si sus tareas están desplegadas. */
@@ -295,7 +304,7 @@ export class Session {
       try {
         const visited = this.visited.splice(0);
         const measured = engine.stats().catch(() => NO_STATS);
-        const found = await this.options.survey(this.workplace, visited);
+        const found = await this.options.survey(this.workplace, visited, this.rail);
         // Al abrir, el proyecto se enseña sin esperar a que Pi arranque.
         if (!this.known && engine === this.engine) { this.rail = { ...found, stats: this.rail.stats }; this.changed(); }
         this.known = true;
@@ -314,6 +323,8 @@ export class Session {
   surveyed(found: Survey): void {
     const old = this.rail;
     this.rail = found;
+    // Con un encargo abierto, lo pedido es parte de él.
+    if (!found.closed) { this.yielded = ""; this.anew = false; }
     if (found.stats.session) this.options.remember(found.stats.session);
     easeRail(this, old);
     if (!this.stale) this.closeWith(found.stats.contextPercent);
@@ -360,6 +371,13 @@ export class Session {
     return entry;
   }
 
+  /** Apunta la última petición; un comando de la sesión no lo es, una skill sí. */
+  private heed(text: string): void {
+    if (/^\/(?!skill:)/.test(text)) return;
+    this.asked = oneLine(clean(text));
+    this.anew = !this.replaying && (!this.known || this.rail.closed);
+  }
+
   note(level: Level, text: string): void {
     this.add("note", { level, text });
   }
@@ -383,7 +401,7 @@ export class Session {
       case "user":
         // El encargo propio ya está en pantalla; lo de la cola entra ahora, tal como se escribió.
         if (this.echo > 0) { this.echo--; break; }
-        this.add("user", { text: this.sent.shift() ?? event.text });
+        this.heed(this.add("user", { text: this.sent.shift() ?? event.text }).text);
         break;
       case "route":
         this.route = { model: event.model, thinking: event.thinking, job: event.job };
@@ -430,6 +448,7 @@ export class Session {
         this.tools.set(event.id, this.entries.length);
         this.add("tool", { id: event.id, tool: event.name, args: event.args, began: this.now });
         this.visited.push(...placesOf(event.name, event.args, this.options.project));
+        if (this.anew && this.rail.closed && EDITS.has(event.name) && !WORK_DOC.test(str(event.args.path) || str(event.args.file_path))) this.yielded = this.rail.path;
         if (this.working) { this.phase = "running"; this.activity = activityOf(event.name, event.args); }
         break;
       case "toolEnd":
@@ -551,7 +570,7 @@ export class Session {
     this.turnAt = this.entries.length;
     this.turnFailed = false;
     this.turnOutput = this.rail.stats.output;
-    this.add("user", { text: prompt });
+    this.heed(this.add("user", { text: prompt }).text);
     this.echo++;
     this.phase = "thinking";
     this.since = this.now;
@@ -578,6 +597,8 @@ export class Session {
     this.painted.streams.clear();
     this.queue = [];
     this.sent = [];
+    this.asked = this.yielded = "";
+    this.anew = false;
     this.asks = [];
     this.route = undefined;
     this.workplace = this.options.project;

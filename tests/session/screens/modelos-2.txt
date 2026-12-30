@@ -2,7 +2,7 @@
 34 filas
  0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                                    «faint»proyecto · preview
  1│
- 2│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «»                                          «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «»                                          «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»   «concrete/tileHigh»▀«/tileHigh»   «» «/tileHigh»       «»                                          «structure»│
  4│  «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «» «/tileHigh»       «» «/tileHigh» «concrete/tileHigh»▄▀▀▀▄«/tileHigh» «» «/tileHigh»  «concrete/tileHigh»▀█«/tileHigh»   «» «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «»                                          «structure»│  «muted»el aviso de versión nueva cabe
  5│  «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «» «/tileLow»       «» «/tileLow» «concrete/tileLow»█▀▀▀▀«/tileLow» «» «/tileLow»   «concrete/tileLow»█«/tileLow»   «» «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «»                                          «structure»│  «muted»en 80 columnas sin mover el menú
@@ -46,7 +46,7 @@ cursor [4,30]
 cursor [12,29]
 ── 4 {"key":"enter"}
  0│  «concrete»n«yellow»_«concrete»ein   «muted»modelos                                                                                   «faint»proyecto · preview
- 2│  «yellow»// «structure»001  «concrete»MODELOS                                                                  «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «yellow»// «structure»001  «concrete»MODELOS                                                                  «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│                                                                                   «structure»│
  4│  «faint»uso          modelo                             esfuerzo             origen      «structure»│  «muted»el aviso de versión nueva cabe
  5│«yellow/focusBand»▸«/focusBand» «concrete/focusBand+»sesión«/focusBand»       «concrete/focusBand»nein/auto«/focusBand» «concrete/focusBand»→«/focusBand» «concrete/focusBand»gpt-6-luna«/focusBand»             «concrete/focusBand»▰▰▰▰«structure/focusBand»▱▱▱«/focusBand» «concrete/focusBand»medium«/focusBand»       «faint/focusBand»ahora«/focusBand»    «»   «structure»│  «muted»en 80 columnas sin mover el menú
@@ -64,7 +64,7 @@ cursor null
 ── 5 {"resize":[200,50]}
 50 filas
  0│  «concrete»n«yellow»_«concrete»ein   «muted»modelos                                                                                                                                                                   «faint»proyecto · preview
- 2│  «yellow»// «structure»001  «concrete»MODELOS                                                                                                                                «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «yellow»// «structure»001  «concrete»MODELOS                                                                                                                                «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│                                                                                                                                                 «structure»│
  4│  «faint»uso          modelo                                                                                           esfuerzo             origen      «structure»│  «muted»el aviso de versión nueva cabe en 80 columnas sin
  5│«yellow/focusBand»▸«/focusBand» «concrete/focusBand+»sesión«/focusBand»       «concrete/focusBand»nein/auto«/focusBand» «concrete/focusBand»→«/focusBand» «concrete/focusBand»gpt-6-luna«/focusBand»                                                                           «concrete/focusBand»▰▰▰▰«structure/focusBand»▱▱▱«/focusBand» «concrete/focusBand»medium«/focusBand»       «faint/focusBand»ahora«/focusBand»    «»   «structure»│  «muted»mover el menú
@@ -115,7 +115,7 @@ cursor null
 ── 6 {"resize":[120,34]}
 34 filas
  0│  «concrete»n«yellow»_«concrete»ein   «muted»modelos                                                                                   «faint»proyecto · preview
- 2│  «yellow»// «structure»001  «concrete»MODELOS                                                                  «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «yellow»// «structure»001  «concrete»MODELOS                                                                  «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│                                                                                   «structure»│
  4│  «faint»uso          modelo                             esfuerzo             origen      «structure»│  «muted»el aviso de versión nueva cabe
  5│«yellow/focusBand»▸«/focusBand» «concrete/focusBand+»sesión«/focusBand»       «concrete/focusBand»nein/auto«/focusBand» «concrete/focusBand»→«/focusBand» «concrete/focusBand»gpt-6-luna«/focusBand»             «concrete/focusBand»▰▰▰▰«structure/focusBand»▱▱▱«/focusBand» «concrete/focusBand»medium«/focusBand»       «faint/focusBand»ahora«/focusBand»    «»   «structure»│  «muted»en 80 columnas sin mover el menú
@@ -150,7 +150,7 @@ cursor null
 ── 7 {"resize":[110,30]}
 30 filas
  0│  «concrete»n«yellow»_«concrete»ein   «muted»modelos                                                                         «faint»proyecto · preview
- 2│  «yellow»// «structure»001  «concrete»MODELOS                                                        «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «yellow»// «structure»001  «concrete»MODELOS                                                        «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│                                                                         «structure»│
  4│  «faint»uso          modelo                   esfuerzo             origen      «structure»│  «muted»el aviso de versión nueva cabe
  5│«yellow/focusBand»▸«/focusBand» «concrete/focusBand+»sesión«/focusBand»       «concrete/focusBand»nein/auto«/focusBand» «concrete/focusBand»→«/focusBand» «concrete/focusBand»gpt-6-luna«/focusBand»   «concrete/focusBand»▰▰▰▰«structure/focusBand»▱▱▱«/focusBand» «concrete/focusBand»medium«/focusBand»       «faint/focusBand»ahora«/focusBand»    «»   «structure»│  «muted»en 80 columnas sin mover el menú
@@ -248,7 +248,7 @@ cursor null
 34 filas
  0│  «concrete»n«yellow»_«concrete»ein   «muted»modelos                                                                                   «faint»proyecto · preview
  1│
- 2│  «yellow»// «structure»001  «concrete»MODELOS                                                                  «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «yellow»// «structure»001  «concrete»MODELOS                                                                  «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│                                                                                   «structure»│
  4│  «faint»uso          modelo                             esfuerzo             origen      «structure»│  «muted»el aviso de versión nueva cabe
  5│«yellow/focusBand»▸«/focusBand» «concrete/focusBand+»sesión«/focusBand»       «concrete/focusBand»nein/auto«/focusBand» «concrete/focusBand»→«/focusBand» «concrete/focusBand»gpt-6-luna«/focusBand»             «concrete/focusBand»▰▰▰▰«structure/focusBand»▱▱▱«/focusBand» «concrete/focusBand»medium«/focusBand»       «faint/focusBand»ahora«/focusBand»    «»   «structure»│  «muted»en 80 columnas sin mover el menú
@@ -315,7 +315,7 @@ cursor null
 ── 16 {"resize":[120,34]}
 34 filas
  0│  «concrete»n«yellow»_«concrete»ein   «muted»modelos                                                                                   «faint»proyecto · preview
- 2│  «yellow»// «structure»001  «concrete»MODELOS                                                                  «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «yellow»// «structure»001  «concrete»MODELOS                                                                  «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│                                                                                   «structure»│
  4│  «faint»uso          modelo                             esfuerzo             origen      «structure»│  «muted»el aviso de versión nueva cabe
  5│«yellow/focusBand»▸«/focusBand» «concrete/focusBand+»sesión«/focusBand»       «concrete/focusBand»nein/auto«/focusBand» «concrete/focusBand»→«/focusBand» «concrete/focusBand»gpt-6-luna«/focusBand»             «concrete/focusBand»▰▰▰▰«structure/focusBand»▱▱▱«/focusBand» «concrete/focusBand»medium«/focusBand»       «faint/focusBand»ahora«/focusBand»    «»   «structure»│  «muted»en 80 columnas sin mover el menú
@@ -349,7 +349,7 @@ cursor null
 33│
 ── 17 {"key":"e"}
 ── 18 {"key":"enter"}
- 2│  «yellow»// «structure»002  «concrete»MODELO  «faint»para sesión · 1 de 5                                             «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «yellow»// «structure»002  «concrete»MODELO  «faint»para sesión · 1 de 5                                             «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  4│«yellow/focusBand»▸«/focusBand» «faint/focusBand»nein/«concrete/focusBand+»auto«/focusBand»                      «muted/focusBand»n_ein«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»un«/focusBand» «muted/focusBand»modelo«/focusBand» «muted/focusBand»por«/focusBand» «muted/focusBand»encargo«/focusBand»   «faint/focusBand»272K«/focusBand»  «faint/focusBand»actual«/focusBand»   «»   «structure»│  «muted»el aviso de versión nueva cabe
  5│  «faint»openai-codex/«concrete»gpt-6-luna        «muted»GPT-6 Luna                      «faint»272K              «structure»│  «muted»en 80 columnas sin mover el menú
  6│  «faint»openai-codex/«concrete»gpt-6.2-sol       «muted»GPT-6.2 Sol                     «faint»500K              «structure»│
@@ -360,7 +360,7 @@ cursor null
 ── 19 {"resize":[200,50]}
 50 filas
  0│  «concrete»n«yellow»_«concrete»ein   «muted»modelos                                                                                                                                                                   «faint»proyecto · preview
- 2│  «yellow»// «structure»002  «concrete»MODELO  «faint»para sesión · 1 de 5                                                                                                           «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «yellow»// «structure»002  «concrete»MODELO  «faint»para sesión · 1 de 5                                                                                                           «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│                                                                                                                                                 «structure»│
  4│«yellow/focusBand»▸«/focusBand» «faint/focusBand»nein/«concrete/focusBand+»auto«/focusBand»                      «muted/focusBand»n_ein«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»un«/focusBand» «muted/focusBand»modelo«/focusBand» «muted/focusBand»por«/focusBand» «muted/focusBand»encargo«/focusBand»   «faint/focusBand»272K«/focusBand»  «faint/focusBand»actual«/focusBand»                                                                 «»   «structure»│  «muted»el aviso de versión nueva cabe en 80 columnas sin
  5│  «faint»openai-codex/«concrete»gpt-6-luna        «muted»GPT-6 Luna                      «faint»272K                                                                            «structure»│  «muted»mover el menú
@@ -411,7 +411,7 @@ cursor null
 ── 20 {"resize":[120,34]}
 34 filas
  0│  «concrete»n«yellow»_«concrete»ein   «muted»modelos                                                                                   «faint»proyecto · preview
- 2│  «yellow»// «structure»002  «concrete»MODELO  «faint»para sesión · 1 de 5                                             «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «yellow»// «structure»002  «concrete»MODELO  «faint»para sesión · 1 de 5                                             «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│                                                                                   «structure»│
  4│«yellow/focusBand»▸«/focusBand» «faint/focusBand»nein/«concrete/focusBand+»auto«/focusBand»                      «muted/focusBand»n_ein«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»un«/focusBand» «muted/focusBand»modelo«/focusBand» «muted/focusBand»por«/focusBand» «muted/focusBand»encargo«/focusBand»   «faint/focusBand»272K«/focusBand»  «faint/focusBand»actual«/focusBand»   «»   «structure»│  «muted»el aviso de versión nueva cabe
  5│  «faint»openai-codex/«concrete»gpt-6-luna        «muted»GPT-6 Luna                      «faint»272K              «structure»│  «muted»en 80 columnas sin mover el menú
@@ -446,7 +446,7 @@ cursor null
 ── 21 {"resize":[110,30]}
 30 filas
  0│  «concrete»n«yellow»_«concrete»ein   «muted»modelos                                                                         «faint»proyecto · preview
- 2│  «yellow»// «structure»002  «concrete»MODELO  «faint»para sesión · 1 de 5                                   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «yellow»// «structure»002  «concrete»MODELO  «faint»para sesión · 1 de 5                                   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│                                                                         «structure»│
  4│«yellow/focusBand»▸«/focusBand» «faint/focusBand»nein/«concrete/focusBand+»auto«/focusBand»                      «muted/focusBand»n_ein«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»un«/focusBand» «muted/focusBand»modelo«/focusBand» «muted/focusBand»por…«/focusBand»   «faint/focusBand»272K«/focusBand»  «faint/focusBand»actual«»   «structure»│  «muted»el aviso de versión nueva cabe
  5│  «faint»openai-codex/«concrete»gpt-6-luna        «muted»GPT-6 Luna               «faint»272K           «structure»│  «muted»en 80 columnas sin mover el menú
@@ -545,7 +545,7 @@ cursor null
 34 filas
  0│  «concrete»n«yellow»_«concrete»ein   «muted»modelos                                                                                   «faint»proyecto · preview
  1│
- 2│  «yellow»// «structure»002  «concrete»MODELO  «faint»para sesión · 1 de 5                                             «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «yellow»// «structure»002  «concrete»MODELO  «faint»para sesión · 1 de 5                                             «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│                                                                                   «structure»│
  4│«yellow/focusBand»▸«/focusBand» «faint/focusBand»nein/«concrete/focusBand+»auto«/focusBand»                      «muted/focusBand»n_ein«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»un«/focusBand» «muted/focusBand»modelo«/focusBand» «muted/focusBand»por«/focusBand» «muted/focusBand»encargo«/focusBand»   «faint/focusBand»272K«/focusBand»  «faint/focusBand»actual«/focusBand»   «»   «structure»│  «muted»el aviso de versión nueva cabe
  5│  «faint»openai-codex/«concrete»gpt-6-luna        «muted»GPT-6 Luna                      «faint»272K              «structure»│  «muted»en 80 columnas sin mover el menú
@@ -578,7 +578,7 @@ cursor null
 32│  «faint»↑↓ mover · enter elige · esc vuelve
 33│
 ── 28 {"text":"opus"}
- 2│  «yellow»// «structure»002  «concrete»MODELO  «faint»para sesión · 1 de 1                                             «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «yellow»// «structure»002  «concrete»MODELO  «faint»para sesión · 1 de 1                                             «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  4│«yellow/focusBand»▸«/focusBand» «faint/focusBand»claude-bridge/«concrete/focusBand+»claude-opus-5-5«/focusBand»  «muted/focusBand»Claude«/focusBand» «muted/focusBand»Opus«/focusBand» «muted/focusBand»5.5«/focusBand» «muted/focusBand»1M«/focusBand»     «faint/focusBand»1M«/focusBand»                      «»   «structure»│  «muted»el aviso de versión nueva cabe
  5│                                                                                   «structure»│  «muted»en 80 columnas sin mover el menú
  6│                                                                                   «structure»│
@@ -586,7 +586,7 @@ cursor null
  8│                                                                                   «structure»│  ✓ T2 test del recorte
 30│  «yellow»▸ «concrete»opus«/concrete» «»                                                                          «structure»│
 ── 29 {"key":"enter"}
- 2│  «yellow»// «structure»001  «concrete»MODELOS                                                                  «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «yellow»// «structure»001  «concrete»MODELOS                                                                  «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  4│  «faint»uso          modelo                             esfuerzo             origen      «structure»│  «muted»el aviso de versión nueva cabe
  5│«yellow/focusBand»▸«/focusBand» «concrete/focusBand+»sesión«/focusBand»       «concrete/focusBand»claude-bridge/claude-opus-5-5«/focusBand»      «concrete/focusBand»▰▰▰▰«structure/focusBand»▱▱▱«/focusBand» «concrete/focusBand»medium«/focusBand»       «faint/focusBand»ahora«/focusBand»   «yellow/focusBand»•«»   «structure»│  «muted»en 80 columnas sin mover el menú
  7│  «muted»los ajustes guardados no se pueden editar aquí: models.json inválido             «structure»│  ✓ T1 reproducir en 80 columnas
@@ -606,7 +606,7 @@ cursor null
  5│«yellow/focusBand»▸«/focusBand» «concrete/focusBand+»sesión«/focusBand»       «concrete/focusBand»claude-bridge/claude-opus-5-5«/focusBand»      «concrete/focusBand»▰▰▰▰▰▰«structure/focusBand»▱«/focusBand» «concrete/focusBand»xhigh«/focusBand»        «faint/focusBand»ahora«/focusBand»   «yellow/focusBand»•«»   «structure»│  «muted»en 80 columnas sin mover el menú
 ── 36 {"key":"down"}
 ── 37 {"key":"enter"}
- 2│  «yellow»// «structure»002  «concrete»MODELO  «faint»para sesión · 4 de 5                                             «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «yellow»// «structure»002  «concrete»MODELO  «faint»para sesión · 4 de 5                                             «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  4│  «faint»nein/«concrete»auto                      «muted»n_ein · un modelo por encargo   «faint»272K              «structure»│  «muted»el aviso de versión nueva cabe
  5│  «faint»openai-codex/«concrete»gpt-6-luna        «muted»GPT-6 Luna                      «faint»272K              «structure»│  «muted»en 80 columnas sin mover el menú
  6│  «faint»openai-codex/«concrete»gpt-6.2-sol       «muted»GPT-6.2 Sol                     «faint»500K              «structure»│
@@ -615,7 +615,7 @@ cursor null
 30│  «yellow»▸ «faint»escribe para filtrar                                                           «structure»│
 32│  «faint»↑↓ mover · enter elige · esc vuelve
 ── 38 {"text":"otro/modelo:x"}
- 2│  «yellow»// «structure»002  «concrete»MODELO  «faint»para sesión · 1 de 1                                             «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «yellow»// «structure»002  «concrete»MODELO  «faint»para sesión · 1 de 1                                             «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  4│«yellow/focusBand»▸«/focusBand» «concrete/focusBand»usar«/focusBand» «concrete/focusBand»otro/modelo:x«/focusBand» «concrete/focusBand»tal«/focusBand» «concrete/focusBand»cual«/focusBand»                                                   «»   «structure»│  «muted»el aviso de versión nueva cabe
  5│                                                                                   «structure»│  «muted»en 80 columnas sin mover el menú
  6│                                                                                   «structure»│
@@ -625,7 +625,7 @@ cursor null
 ── 39 {"resize":[200,50]}
 50 filas
  0│  «concrete»n«yellow»_«concrete»ein   «muted»modelos                                                                                                                                                                   «faint»proyecto · preview
- 2│  «yellow»// «structure»002  «concrete»MODELO  «faint»para sesión · 1 de 1                                                                                                           «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «yellow»// «structure»002  «concrete»MODELO  «faint»para sesión · 1 de 1                                                                                                           «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│                                                                                                                                                 «structure»│
  4│«yellow/focusBand»▸«/focusBand» «concrete/focusBand»usar«/focusBand» «concrete/focusBand»otro/modelo:x«/focusBand» «concrete/focusBand»tal«/focusBand» «concrete/focusBand»cual«/focusBand»                                                                                                                 «»   «structure»│  «muted»el aviso de versión nueva cabe en 80 columnas sin
  5│                                                                                                                                                 «structure»│  «muted»mover el menú
@@ -676,7 +676,7 @@ cursor null
 ── 40 {"resize":[120,34]}
 34 filas
  0│  «concrete»n«yellow»_«concrete»ein   «muted»modelos                                                                                   «faint»proyecto · preview
- 2│  «yellow»// «structure»002  «concrete»MODELO  «faint»para sesión · 1 de 1                                             «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «yellow»// «structure»002  «concrete»MODELO  «faint»para sesión · 1 de 1                                             «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│                                                                                   «structure»│
  4│«yellow/focusBand»▸«/focusBand» «concrete/focusBand»usar«/focusBand» «concrete/focusBand»otro/modelo:x«/focusBand» «concrete/focusBand»tal«/focusBand» «concrete/focusBand»cual«/focusBand»                                                   «»   «structure»│  «muted»el aviso de versión nueva cabe
  5│                                                                                   «structure»│  «muted»en 80 columnas sin mover el menú
@@ -711,7 +711,7 @@ cursor null
 ── 41 {"resize":[110,30]}
 30 filas
  0│  «concrete»n«yellow»_«concrete»ein   «muted»modelos                                                                         «faint»proyecto · preview
- 2│  «yellow»// «structure»002  «concrete»MODELO  «faint»para sesión · 1 de 1                                   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «yellow»// «structure»002  «concrete»MODELO  «faint»para sesión · 1 de 1                                   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│                                                                         «structure»│
  4│«yellow/focusBand»▸«/focusBand» «concrete/focusBand»usar«/focusBand» «concrete/focusBand»otro/modelo:x«/focusBand» «concrete/focusBand»tal«/focusBand» «concrete/focusBand»cual«/focusBand»                                         «»   «structure»│  «muted»el aviso de versión nueva cabe
  5│                                                                         «structure»│  «muted»en 80 columnas sin mover el menú
@@ -805,7 +805,7 @@ cursor null
 34 filas
  0│  «concrete»n«yellow»_«concrete»ein   «muted»modelos                                                                                   «faint»proyecto · preview
  1│
- 2│  «yellow»// «structure»002  «concrete»MODELO  «faint»para sesión · 1 de 1                                             «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «yellow»// «structure»002  «concrete»MODELO  «faint»para sesión · 1 de 1                                             «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│                                                                                   «structure»│
  4│«yellow/focusBand»▸«/focusBand» «concrete/focusBand»usar«/focusBand» «concrete/focusBand»otro/modelo:x«/focusBand» «concrete/focusBand»tal«/focusBand» «concrete/focusBand»cual«/focusBand»                                                   «»   «structure»│  «muted»el aviso de versión nueva cabe
  5│                                                                                   «structure»│  «muted»en 80 columnas sin mover el menú
@@ -838,7 +838,7 @@ cursor null
 32│  «faint»↑↓ mover · enter elige · esc vuelve
 33│
 ── 48 {"key":"enter"}
- 2│  «yellow»// «structure»001  «concrete»MODELOS                                                                  «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «yellow»// «structure»001  «concrete»MODELOS                                                                  «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  4│  «faint»uso          modelo                             esfuerzo             origen      «structure»│  «muted»el aviso de versión nueva cabe
  5│«yellow/focusBand»▸«/focusBand» «concrete/focusBand+»sesión«/focusBand»       «concrete/focusBand»otro/modelo:x«/focusBand»                      «concrete/focusBand»▰▰▰▰▰▰«structure/focusBand»▱«/focusBand» «concrete/focusBand»xhigh«/focusBand»        «faint/focusBand»ahora«/focusBand»   «yellow/focusBand»•«»   «structure»│  «muted»en 80 columnas sin mover el menú
  7│  «muted»los ajustes guardados no se pueden editar aquí: models.json inválido             «structure»│  ✓ T1 reproducir en 80 columnas
@@ -855,7 +855,7 @@ cursor null
 ── 55 {"key":"g"}
 ── 56 {"text":"paquete"}
 ── 57 {"key":"enter"}
- 2│  «yellow»// «structure»002  «concrete»MODELO  «faint»para sesión · 1 de 5                                             «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «yellow»// «structure»002  «concrete»MODELO  «faint»para sesión · 1 de 5                                             «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  4│«yellow/focusBand»▸«/focusBand» «faint/focusBand»nein/«concrete/focusBand+»auto«/focusBand»                      «muted/focusBand»n_ein«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»un«/focusBand» «muted/focusBand»modelo«/focusBand» «muted/focusBand»por«/focusBand» «muted/focusBand»encargo«/focusBand»   «faint/focusBand»272K«/focusBand»  «faint/focusBand»actual«/focusBand»   «»   «structure»│  «muted»el aviso de versión nueva cabe
  5│  «faint»openai-codex/«concrete»gpt-6-luna        «muted»GPT-6 Luna                      «faint»272K              «structure»│  «muted»en 80 columnas sin mover el menú
  6│  «faint»openai-codex/«concrete»gpt-6.2-sol       «muted»GPT-6.2 Sol                     «faint»500K              «structure»│
@@ -865,7 +865,7 @@ cursor null
 32│  «faint»↑↓ mover · enter elige · esc vuelve
 ── 58 {"key":"ctrl+u"}
 ── 59 {"text":"día uno"}
- 2│  «yellow»// «structure»002  «concrete»MODELO  «faint»para sesión                                                      «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «yellow»// «structure»002  «concrete»MODELO  «faint»para sesión                                                      «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  4│  «faint»sin coincidencias                                                                «structure»│  «muted»el aviso de versión nueva cabe
  5│                                                                                   «structure»│  «muted»en 80 columnas sin mover el menú
  6│                                                                                   «structure»│
@@ -875,7 +875,7 @@ cursor null
 ── 60 {"resize":[200,50]}
 50 filas
  0│  «concrete»n«yellow»_«concrete»ein   «muted»modelos                                                                                                                                                                   «faint»proyecto · preview
- 2│  «yellow»// «structure»002  «concrete»MODELO  «faint»para sesión                                                                                                                    «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «yellow»// «structure»002  «concrete»MODELO  «faint»para sesión                                                                                                                    «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│                                                                                                                                                 «structure»│
  4│  «faint»sin coincidencias                                                                                                                              «structure»│  «muted»el aviso de versión nueva cabe en 80 columnas sin
  5│                                                                                                                                                 «structure»│  «muted»mover el menú
@@ -926,7 +926,7 @@ cursor null
 ── 61 {"resize":[120,34]}
 34 filas
  0│  «concrete»n«yellow»_«concrete»ein   «muted»modelos                                                                                   «faint»proyecto · preview
- 2│  «yellow»// «structure»002  «concrete»MODELO  «faint»para sesión                                                      «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «yellow»// «structure»002  «concrete»MODELO  «faint»para sesión                                                      «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│                                                                                   «structure»│
  4│  «faint»sin coincidencias                                                                «structure»│  «muted»el aviso de versión nueva cabe
  5│                                                                                   «structure»│  «muted»en 80 columnas sin mover el menú
@@ -961,7 +961,7 @@ cursor null
 ── 62 {"resize":[110,30]}
 30 filas
  0│  «concrete»n«yellow»_«concrete»ein   «muted»modelos                                                                         «faint»proyecto · preview
- 2│  «yellow»// «structure»002  «concrete»MODELO  «faint»para sesión                                            «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «yellow»// «structure»002  «concrete»MODELO  «faint»para sesión                                            «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│                                                                         «structure»│
  4│  «faint»sin coincidencias                                                      «structure»│  «muted»el aviso de versión nueva cabe
  5│                                                                         «structure»│  «muted»en 80 columnas sin mover el menú
@@ -1053,7 +1053,7 @@ cursor null
 34 filas
  0│  «concrete»n«yellow»_«concrete»ein   «muted»modelos                                                                                   «faint»proyecto · preview
  1│
- 2│  «yellow»// «structure»002  «concrete»MODELO  «faint»para sesión                                                      «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «yellow»// «structure»002  «concrete»MODELO  «faint»para sesión                                                      «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│                                                                                   «structure»│
  4│  «faint»sin coincidencias                                                                «structure»│  «muted»el aviso de versión nueva cabe
  5│                                                                                   «structure»│  «muted»en 80 columnas sin mover el menú
@@ -1102,7 +1102,7 @@ cursor null
 ── 79 {"key":"p"}
 30│  «yellow»▸ «concrete»día unoeen bisp«/concrete» «»                                                               «structure»│
 ── 80 {"key":"esc"}
- 2│  «yellow»// «structure»001  «concrete»MODELOS                                                                  «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «yellow»// «structure»001  «concrete»MODELOS                                                                  «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  4│  «faint»uso          modelo                             esfuerzo             origen      «structure»│  «muted»el aviso de versión nueva cabe
  5│«yellow/focusBand»▸«/focusBand» «concrete/focusBand+»sesión«/focusBand»       «concrete/focusBand»nein/auto«/focusBand» «concrete/focusBand»→«/focusBand» «concrete/focusBand»gpt-6-luna«/focusBand»             «concrete/focusBand»▰▰▰▰«structure/focusBand»▱▱▱«/focusBand» «concrete/focusBand»medium«/focusBand»       «faint/focusBand»ahora«/focusBand»    «»   «structure»│  «muted»en 80 columnas sin mover el menú
  7│  «muted»los ajustes guardados no se pueden editar aquí: models.json inválido             «structure»│  ✓ T1 reproducir en 80 columnas
@@ -1111,7 +1111,7 @@ cursor null
 ── 81 {"key":"x"}
 ── 82 {"key":"s"}
  0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                                    «faint»proyecto · preview
- 2│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «»                                          «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «»                                          «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»   «concrete/tileHigh»▀«/tileHigh»   «» «/tileHigh»       «»                                          «structure»│
  4│  «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «» «/tileHigh»       «» «/tileHigh» «concrete/tileHigh»▄▀▀▀▄«/tileHigh» «» «/tileHigh»  «concrete/tileHigh»▀█«/tileHigh»   «» «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «»                                          «structure»│  «muted»el aviso de versión nueva cabe
  5│  «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «» «/tileLow»       «» «/tileLow» «concrete/tileLow»█▀▀▀▀«/tileLow» «» «/tileLow»   «concrete/tileLow»█«/tileLow»   «» «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «»                                          «structure»│  «muted»en 80 columnas sin mover el menú
@@ -1132,7 +1132,7 @@ cursor [4,30]
 cursor [12,29]
 ── 84 {"key":"enter"}
  0│  «concrete»n«yellow»_«concrete»ein   «muted»modelos                                                                                   «faint»proyecto · preview
- 2│  «yellow»// «structure»001  «concrete»MODELOS                                                                  «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «yellow»// «structure»001  «concrete»MODELOS                                                                  «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│                                                                                   «structure»│
  4│  «faint»uso          modelo                             esfuerzo             origen      «structure»│  «muted»el aviso de versión nueva cabe
  5│«yellow/focusBand»▸«/focusBand» «concrete/focusBand+»sesión«/focusBand»       «concrete/focusBand»nein/auto«/focusBand» «concrete/focusBand»→«/focusBand» «concrete/focusBand»gpt-6-luna«/focusBand»             «concrete/focusBand»▰▰▰▰«structure/focusBand»▱▱▱«/focusBand» «concrete/focusBand»medium«/focusBand»       «faint/focusBand»ahora«/focusBand»    «»   «structure»│  «muted»en 80 columnas sin mover el menú
@@ -1150,7 +1150,7 @@ cursor null
 ── 85 {"key":"p"}
 ── 86 {"key":"s"}
  0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                                    «faint»proyecto · preview
- 2│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «»                                          «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «»                                          «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»   «concrete/tileHigh»▀«/tileHigh»   «» «/tileHigh»       «»                                          «structure»│
  4│  «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «» «/tileHigh»       «» «/tileHigh» «concrete/tileHigh»▄▀▀▀▄«/tileHigh» «» «/tileHigh»  «concrete/tileHigh»▀█«/tileHigh»   «» «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «»                                          «structure»│  «muted»el aviso de versión nueva cabe
  5│  «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «» «/tileLow»       «» «/tileLow» «concrete/tileLow»█▀▀▀▀«/tileLow» «» «/tileLow»   «concrete/tileLow»█«/tileLow»   «» «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «»                                          «structure»│  «muted»en 80 columnas sin mover el menú
@@ -1171,7 +1171,7 @@ cursor [4,30]
 cursor [12,29]
 ── 88 {"key":"enter"}
  0│  «concrete»n«yellow»_«concrete»ein   «muted»modelos                                                                                   «faint»proyecto · preview
- 2│  «yellow»// «structure»001  «concrete»MODELOS                                                                  «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «yellow»// «structure»001  «concrete»MODELOS                                                                  «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│                                                                                   «structure»│
  4│  «faint»uso          modelo                             esfuerzo             origen      «structure»│  «muted»el aviso de versión nueva cabe
  5│«yellow/focusBand»▸«/focusBand» «concrete/focusBand+»sesión«/focusBand»       «concrete/focusBand»nein/auto«/focusBand» «concrete/focusBand»→«/focusBand» «concrete/focusBand»gpt-6-luna«/focusBand»             «concrete/focusBand»▰▰▰▰«structure/focusBand»▱▱▱«/focusBand» «concrete/focusBand»medium«/focusBand»       «faint/focusBand»ahora«/focusBand»    «»   «structure»│  «muted»en 80 columnas sin mover el menú
@@ -1188,7 +1188,7 @@ cursor [12,29]
 cursor null
 ── 89 {"key":"esc"}
  0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                                    «faint»proyecto · preview
- 2│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «»                                          «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «»                                          «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»   «concrete/tileHigh»▀«/tileHigh»   «» «/tileHigh»       «»                                          «structure»│
  4│  «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «» «/tileHigh»       «» «/tileHigh» «concrete/tileHigh»▄▀▀▀▄«/tileHigh» «» «/tileHigh»  «concrete/tileHigh»▀█«/tileHigh»   «» «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «»                                          «structure»│  «muted»el aviso de versión nueva cabe
  5│  «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «» «/tileLow»       «» «/tileLow» «concrete/tileLow»█▀▀▀▀«/tileLow» «» «/tileLow»   «concrete/tileLow»█«/tileLow»   «» «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «»                                          «structure»│  «muted»en 80 columnas sin mover el menú

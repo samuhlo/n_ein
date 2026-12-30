@@ -2,7 +2,7 @@
 34 filas
  0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                                    «faint»proyecto · preview
  1│
- 2│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «»                                          «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «»                                          «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»   «concrete/tileHigh»▀«/tileHigh»   «» «/tileHigh»       «»                                          «structure»│
  4│  «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «» «/tileHigh»       «» «/tileHigh» «concrete/tileHigh»▄▀▀▀▄«/tileHigh» «» «/tileHigh»  «concrete/tileHigh»▀█«/tileHigh»   «» «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «»                                          «structure»│  «muted»el aviso de versión nueva cabe
  5│  «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «» «/tileLow»       «» «/tileLow» «concrete/tileLow»█▀▀▀▀«/tileLow» «» «/tileLow»   «concrete/tileLow»█«/tileLow»   «» «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «»                                          «structure»│  «muted»en 80 columnas sin mover el menú
@@ -40,7 +40,7 @@ cursor [4,30]
 30│  «yellow»▸ «concrete»limpia                                                                         «structure»│
 cursor [10,30]
 ── 3 {"key":"enter"}
- 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»limpia«/tileCard»                                                                      «»   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»limpia«/tileCard»                                                                      «»   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│                                                                                   «structure»│
  4│                                                                                   «structure»│  «muted»el aviso de versión nueva cabe
  5│                                                                                   «structure»│  «muted»en 80 columnas sin mover el menú
@@ -80,7 +80,7 @@ cursor null
 ── 10 {"resize":[200,50]}
 50 filas
  0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                                                                                                                    «faint»proyecto · preview
- 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»limpia«/tileCard»                                                                                                                                    «»   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»limpia«/tileCard»                                                                                                                                    «»   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│                                                                                                                                                 «structure»│
  4│  «yellow»? «muted»ejecuta   «concrete»rm -rf victima                                                                                                                     «structure»│  «muted»el aviso de versión nueva cabe en 80 columnas sin
  5│                                                                                                                                                 «structure»│  «muted»mover el menú
@@ -131,7 +131,7 @@ cursor null
 ── 11 {"resize":[120,34]}
 34 filas
  0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                                    «faint»proyecto · preview
- 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»limpia«/tileCard»                                                                      «»   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»limpia«/tileCard»                                                                      «»   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│                                                                                   «structure»│
  4│  «yellow»? «muted»ejecuta   «concrete»rm -rf victima                                                       «structure»│  «muted»el aviso de versión nueva cabe
  5│                                                                                   «structure»│  «muted»en 80 columnas sin mover el menú
@@ -166,7 +166,7 @@ cursor null
 ── 12 {"resize":[110,30]}
 30 filas
  0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                          «faint»proyecto · preview
- 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»limpia«/tileCard»                                                            «»   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»limpia«/tileCard»                                                            «»   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│                                                                         «structure»│
  4│  «yellow»? «muted»ejecuta   «concrete»rm -rf victima                                             «structure»│  «muted»el aviso de versión nueva cabe
  5│                                                                         «structure»│  «muted»en 80 columnas sin mover el menú
@@ -274,7 +274,7 @@ cursor null
 34 filas
  0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                                    «faint»proyecto · preview
  1│
- 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»limpia«/tileCard»                                                                      «»   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»limpia«/tileCard»                                                                      «»   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│                                                                                   «structure»│
  4│  «yellow»? «muted»ejecuta   «concrete»rm -rf victima                                                       «structure»│  «muted»el aviso de versión nueva cabe
  5│                                                                                   «structure»│  «muted»en 80 columnas sin mover el menú
@@ -362,7 +362,7 @@ cursor null
 ── 28 {"resize":[200,50]}
 50 filas
  0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                                                                                                                    «faint»proyecto · preview
- 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»limpia«/tileCard»                                                                                                                                    «»   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»limpia«/tileCard»                                                                                                                                    «»   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│                                                                                                                                                 «structure»│
  4│  «yellow»▸ «muted»ejecuta   «concrete»rm -rf victima                                                                                                                     «structure»│  «muted»el aviso de versión nueva cabe en 80 columnas sin
  5│                                                                                                                                                 «structure»│  «muted»mover el menú
@@ -413,7 +413,7 @@ cursor null
 ── 29 {"resize":[120,34]}
 34 filas
  0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                                    «faint»proyecto · preview
- 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»limpia«/tileCard»                                                                      «»   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»limpia«/tileCard»                                                                      «»   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│                                                                                   «structure»│
  4│  «yellow»▸ «muted»ejecuta   «concrete»rm -rf victima                                                       «structure»│  «muted»el aviso de versión nueva cabe
  5│                                                                                   «structure»│  «muted»en 80 columnas sin mover el menú
@@ -448,7 +448,7 @@ cursor null
 ── 30 {"resize":[110,30]}
 30 filas
  0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                          «faint»proyecto · preview
- 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»limpia«/tileCard»                                                            «»   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»limpia«/tileCard»                                                            «»   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│                                                                         «structure»│
  4│  «yellow»▸ «muted»ejecuta   «concrete»rm -rf victima                                             «structure»│  «muted»el aviso de versión nueva cabe
  5│                                                                         «structure»│  «muted»en 80 columnas sin mover el menú
@@ -560,7 +560,7 @@ cursor null
 34 filas
  0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                                    «faint»proyecto · preview
  1│
- 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»limpia«/tileCard»                                                                      «»   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»limpia«/tileCard»                                                                      «»   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│                                                                                   «structure»│
  4│  «yellow»▸ «muted»ejecuta   «concrete»rm -rf victima                                                       «structure»│  «muted»el aviso de versión nueva cabe
  5│                                                                                   «structure»│  «muted»en 80 columnas sin mover el menú
@@ -596,7 +596,7 @@ cursor null
 25│    «muted»sí, con el caso de 80 columnas                                                 «structure»│  «faint»contexto   «muted»38% ━━━━«structure»━━━━━━
 28│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»no,«/focusBand» «concrete/focusBand+»solo«/focusBand» «concrete/focusBand+»el«/focusBand» «concrete/focusBand+»arreglo«/focusBand»                                                         «»   «structure»│
 ── 38 {"key":"enter"}
- 2│  «structure»───────────────────────────────────────────────────────────── «faint»↑ rueda o re pág   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «structure»───────────────────────────────────────────────────────────── «faint»↑ rueda o re pág   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  4│  «yellow»// «structure»001  «concrete»PROCESOS                                                                 «structure»│  «muted»el aviso de versión nueva cabe
  6│  «yellow/focusBand»▸«/focusBand» «concrete/focusBand+»proceso«/focusBand» «concrete/focusBand+»1«/focusBand»         «faint/focusBand»detalle«/focusBand» «faint/focusBand»1«/focusBand»                                                 «»   «structure»│
  7│    «muted»proceso 2         «faint»detalle 2                                                    «structure»│  ✓ T1 reproducir en 80 columnas
@@ -643,7 +643,7 @@ cursor null
 ── 45 {"resize":[200,50]}
 50 filas
  0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                                                                                                                    «faint»proyecto · preview
- 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»limpia«/tileCard»                                                                                                                                    «»   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»limpia«/tileCard»                                                                                                                                    «»   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│                                                                                                                                                 «structure»│
  4│  «yellow»▸ «muted»ejecuta   «concrete»rm -rf victima                                                                                                                     «structure»│  «muted»el aviso de versión nueva cabe en 80 columnas sin
  5│                                                                                                                                                 «structure»│  «muted»mover el menú
@@ -694,7 +694,7 @@ cursor null
 ── 46 {"resize":[120,34]}
 34 filas
  0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                                    «faint»proyecto · preview
- 2│  «structure»───────────────────────────────────────────────────────────── «faint»↑ rueda o re pág   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «structure»───────────────────────────────────────────────────────────── «faint»↑ rueda o re pág   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│                                                                                   «structure»│
  4│  «yellow»// «structure»001  «concrete»PROCESOS                                                                 «structure»│  «muted»el aviso de versión nueva cabe
  5│                                                                                   «structure»│  «muted»en 80 columnas sin mover el menú
@@ -729,7 +729,7 @@ cursor null
 ── 47 {"resize":[110,30]}
 30 filas
  0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                          «faint»proyecto · preview
- 2│  «structure»─────────────────────────────────────────────────── «faint»↑ rueda o re pág   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «structure»─────────────────────────────────────────────────── «faint»↑ rueda o re pág   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│                                                                         «structure»│
  4│  «yellow»// «structure»001  «concrete»PROCESOS                                                       «structure»│  «muted»el aviso de versión nueva cabe
  5│                                                                         «structure»│  «muted»en 80 columnas sin mover el menú
@@ -836,7 +836,7 @@ cursor null
 34 filas
  0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                                    «faint»proyecto · preview
  1│
- 2│  «structure»───────────────────────────────────────────────────────────── «faint»↑ rueda o re pág   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «structure»───────────────────────────────────────────────────────────── «faint»↑ rueda o re pág   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│                                                                                   «structure»│
  4│  «yellow»// «structure»001  «concrete»PROCESOS                                                                 «structure»│  «muted»el aviso de versión nueva cabe
  5│                                                                                   «structure»│  «muted»en 80 columnas sin mover el menú
@@ -869,7 +869,7 @@ cursor null
 32│  «faint»j/k mover · enter elegir · esc cancelar · tab plegar
 33│
 ── 54 {"key":"enter"}
- 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»limpia«/tileCard»                                                                      «»   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»limpia«/tileCard»                                                                      «»   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  4│  «yellow»▸ «muted»ejecuta   «concrete»rm -rf victima                                                       «structure»│  «muted»el aviso de versión nueva cabe
  6│                                                                                   «structure»│
  7│                                                                                   «structure»│  ✓ T1 reproducir en 80 columnas
@@ -919,7 +919,7 @@ cursor null
 ── 60 {"resize":[200,50]}
 50 filas
  0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                                                                                                                    «faint»proyecto · preview
- 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»limpia«/tileCard»                                                                                                                                    «»   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»limpia«/tileCard»                                                                                                                                    «»   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│                                                                                                                                                 «structure»│
  4│  «yellow»▸ «muted»ejecuta   «concrete»rm -rf victima                                                                                                                     «structure»│  «muted»el aviso de versión nueva cabe en 80 columnas sin
  5│                                                                                                                                                 «structure»│  «muted»mover el menú
@@ -970,7 +970,7 @@ cursor null
 ── 61 {"resize":[120,34]}
 34 filas
  0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                                    «faint»proyecto · preview
- 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»limpia«/tileCard»                                                                      «»   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»limpia«/tileCard»                                                                      «»   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│                                                                                   «structure»│
  4│  «yellow»▸ «muted»ejecuta   «concrete»rm -rf victima                                                       «structure»│  «muted»el aviso de versión nueva cabe
  5│                                                                                   «structure»│  «muted»en 80 columnas sin mover el menú
@@ -1005,7 +1005,7 @@ cursor null
 ── 62 {"resize":[110,30]}
 30 filas
  0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                          «faint»proyecto · preview
- 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»limpia«/tileCard»                                                            «»   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»limpia«/tileCard»                                                            «»   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│                                                                         «structure»│
  4│  «yellow»▸ «muted»ejecuta   «concrete»rm -rf victima                                             «structure»│  «muted»el aviso de versión nueva cabe
  5│                                                                         «structure»│  «muted»en 80 columnas sin mover el menú
@@ -1103,7 +1103,7 @@ cursor null
 34 filas
  0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                                    «faint»proyecto · preview
  1│
- 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»limpia«/tileCard»                                                                      «»   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»limpia«/tileCard»                                                                      «»   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│                                                                                   «structure»│
  4│  «yellow»▸ «muted»ejecuta   «concrete»rm -rf victima                                                       «structure»│  «muted»el aviso de versión nueva cabe
  5│                                                                                   «structure»│  «muted»en 80 columnas sin mover el menú
@@ -1169,7 +1169,7 @@ cursor null
 ── 75 {"resize":[200,50]}
 50 filas
  0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                                                                                                                    «faint»proyecto · preview
- 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»limpia«/tileCard»                                                                                                                                    «»   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»limpia«/tileCard»                                                                                                                                    «»   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│                                                                                                                                                 «structure»│
  4│  «yellow»▸ «muted»ejecuta   «concrete»rm -rf victima                                                                                                                     «structure»│  «muted»el aviso de versión nueva cabe en 80 columnas sin
  5│                                                                                                                                                 «structure»│  «muted»mover el menú
@@ -1220,7 +1220,7 @@ cursor null
 ── 76 {"resize":[120,34]}
 34 filas
  0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                                    «faint»proyecto · preview
- 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»limpia«/tileCard»                                                                      «»   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»limpia«/tileCard»                                                                      «»   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│                                                                                   «structure»│
  4│  «yellow»▸ «muted»ejecuta   «concrete»rm -rf victima                                                       «structure»│  «muted»el aviso de versión nueva cabe
  5│                                                                                   «structure»│  «muted»en 80 columnas sin mover el menú
@@ -1255,7 +1255,7 @@ cursor null
 ── 77 {"resize":[110,30]}
 30 filas
  0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                          «faint»proyecto · preview
- 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»limpia«/tileCard»                                                            «»   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»limpia«/tileCard»                                                            «»   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│                                                                         «structure»│
  4│  «yellow»▸ «muted»ejecuta   «concrete»rm -rf victima                                             «structure»│  «muted»el aviso de versión nueva cabe
  5│                                                                         «structure»│  «muted»en 80 columnas sin mover el menú
@@ -1358,7 +1358,7 @@ cursor null
 34 filas
  0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                                    «faint»proyecto · preview
  1│
- 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»limpia«/tileCard»                                                                      «»   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»limpia«/tileCard»                                                                      «»   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│                                                                                   «structure»│
  4│  «yellow»▸ «muted»ejecuta   «concrete»rm -rf victima                                                       «structure»│  «muted»el aviso de versión nueva cabe
  5│                                                                                   «structure»│  «muted»en 80 columnas sin mover el menú

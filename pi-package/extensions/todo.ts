@@ -5,12 +5,13 @@
 // claude-plugin/hooks/todo-core.ts, compartido con Claude.
 // =============================================================================
 
+import { existsSync } from "node:fs";
 import type { ExtensionAPI, ExtensionContext } from "@earendil-works/pi-coding-agent";
 import { truncateToWidth } from "@earendil-works/pi-tui";
 import { ACTIVITY_EVENT } from "../claude-plugin/hooks/activity-core.ts";
 import { todoRows, type TodoTone, type TodoView } from "../claude-plugin/hooks/todo-core.ts";
 import { COLORS, painter } from "./brand.ts";
-import { addWorkTask, markWorkTask, readTodoView, readWorkDoc, resolveWorkDoc } from "./work-doc";
+import { addWorkTask, markWorkTask, readTodoView, readWorkDoc, resolveShownDoc, resolveWorkDoc } from "./work-doc";
 
 const WIDGET = "n-ein-todo";
 const TONE: Record<TodoTone, string> = {
@@ -29,6 +30,8 @@ export default function (pi: ExtensionAPI) {
   // Lo último enviado: el widget se refresca tras cada herramienta y repintar lo idéntico es parpadeo gratis.
   let painted = "";
   let failure = "";
+  // El documento que se enseña: sigue ahí al cerrarse o al cambiar a una rama que no lo tiene.
+  let last: string | undefined;
 
   const paint = (ctx: ExtensionContext): void => {
     const sent = JSON.stringify([view, phase, "NO_COLOR" in process.env]);
@@ -48,7 +51,9 @@ export default function (pi: ExtensionAPI) {
   const refresh = (ctx: ExtensionContext): void => {
     if (!ctx.hasUI) return;
     context = ctx;
-    const path = resolveWorkDoc(ctx.cwd);
+    const path = resolveShownDoc(ctx.cwd, last);
+    if (path && path === last && !existsSync(path)) { paint(ctx); return; }
+    last = path ?? undefined;
     try {
       const next = path ? readTodoView(path) : undefined;
       view = next?.tasks.length ? next : undefined;
@@ -64,7 +69,7 @@ export default function (pi: ExtensionAPI) {
   };
 
   // CORTE -> al abrir, la interfaz es nueva aunque el contenido sea el mismo: no se da por pintado.
-  pi.on("session_start", (_event, ctx) => { painted = ""; refresh(ctx); });
+  pi.on("session_start", (_event, ctx) => { painted = ""; last = undefined; refresh(ctx); });
   // Donde una casilla puede cambiar: tras cada herramienta y al cerrar cada turno, no solo al final de la respuesta.
   pi.on("tool_execution_end", (_event, ctx) => refresh(ctx));
   pi.on("turn_end", (_event, ctx) => refresh(ctx));

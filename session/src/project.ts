@@ -8,12 +8,12 @@
 import { readFile, realpath, stat } from "node:fs/promises";
 import { homedir } from "node:os";
 import { dirname, isAbsolute, join, resolve, sep } from "node:path";
-import { branchFromHead, parseTasks, parseWork } from "../../pi-package/claude-plugin/hooks/work-core.ts";
+import { branchFromHead, isFinished, parseWork } from "../../pi-package/claude-plugin/hooks/work-core.ts";
 import { lineCount, str } from "../../pi-package/claude-plugin/hooks/receipt-core.ts";
-import { resolveWorkDoc } from "../../pi-package/extensions/work-doc.ts";
+import { resolveShownDoc } from "../../pi-package/extensions/work-doc.ts";
 import { addedRows, parsePatch, type DiffRow } from "./difftext.ts";
 import type { Args } from "./engine.ts";
-import type { Change, Survey } from "./rail.ts";
+import type { Change, Job, Survey } from "./rail.ts";
 import { clean } from "./text.ts";
 
 // Lo que se lee de un fichero nuevo para contar sus líneas, y las que se enseñan de él.
@@ -127,19 +127,22 @@ async function changesOf(root: string): Promise<Pick<Survey, "changes" | "own">>
   return { changes, own: { base, changes: [...all.filter(({ path }) => loose.has(path)), ...all.filter(({ path }) => !loose.has(path))] } };
 }
 
-async function jobOf(root: string): Promise<Pick<Survey, "doc" | "objective" | "tasks">> {
-  const none = { doc: false, objective: "", tasks: [] };
-  const path = resolveWorkDoc(root);
+/** El encargo que se enseña; si su documento no está en esta rama, lo último que se supo de él. */
+async function jobOf(root: string, last?: Job): Promise<Job> {
+  const none: Job = { doc: false, path: "", closed: false, objective: "", tasks: [] };
+  const known = last?.doc ? last : undefined, path = resolveShownDoc(root, known?.path);
   if (!path) return none;
   const content = await readFile(path, "utf8").then(clean, () => undefined);
-  if (content === undefined) return none;
-  return { doc: true, objective: (parseWork(content).objective.split("\n")[0] ?? "").trim(), tasks: parseTasks(content) };
+  if (content === undefined) return known && path === known.path ? known : none;
+  const { objective, status, tasks } = parseWork(content);
+  return { doc: true, path, closed: isFinished(path, status), objective: (objective.split("\n")[0] ?? "").trim(), tasks };
 }
 
-export async function survey(current: string, visited: string[]): Promise<Omit<Survey, "stats">> {
+export async function survey(current: string, visited: string[], last?: Job): Promise<Omit<Survey, "stats">> {
   const { root, worktree } = await workplace(current, visited);
-  const [job, changes, branch] = await Promise.all([jobOf(root), changesOf(root), branchOf(root)]);
-  return { ...job, ...changes, branch: clean(branch), root, worktree };
+  const [job, changes, branch] = await Promise.all([jobOf(root, last), changesOf(root), branchOf(root)]);
+  const { doc, path, closed, objective, tasks } = job;
+  return { doc, path, closed, objective, tasks, ...changes, branch: clean(branch), root, worktree };
 }
 
 /** Las filas del diff de un fichero desde un commit o, si Git no lo sigue, su contenido. */

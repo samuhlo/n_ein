@@ -136,7 +136,7 @@ await seen("// AUTOMÁTICO (mayús+tab)");
 execFileSync("rm", [join(project, "permiso.txt")]);
 
 // [DATA] El carril sigue al worktree donde el agente trabaja: su nombre, su rama, su encargo y sus cambios
-assert.match(screen(), /sin documento de trabajo/);
+assert.match(screen(), /«bash: touch permiso\.txt»/, "sin documento, el carril enseña lo último que se pidió");
 const other = join(area, "otro arbol");
 git(project, "worktree", "add", "-q", "-b", "feat/otra", other);
 mkdirSync(join(other, "docs/work"), { recursive: true });
@@ -160,8 +160,8 @@ await seen("copiado en");
 assert.equal(statSync(join(area, "n-ein-copiado.txt")).mode & 0o777, 0o600);
 terminal.press(KEY.esc);
 send(`bash: cd "${project}" && ls`);
-await seen("sin documento de trabajo");
-assert.ok(!screen().includes("worktree  "), "en el principal no se nombra ninguno");
+await until("el principal, que no se nombra", () => !screen().includes("worktree  "), screen);
+assert.ok(screen().includes("seguir al agente"), "el encargo no desaparece al cambiar de sitio");
 await idle("de vuelta");
 
 // [FLOW] Otra conversación, y volver a la primera desde la lista

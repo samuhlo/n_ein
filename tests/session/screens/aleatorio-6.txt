@@ -226,7 +226,7 @@ cursor null
 ── 82 {"resize":[120,45]}
 45 filas
  0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                                    «faint»proyecto · preview
- 2│  «yellow+»// 003 Titulo                                                                    «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «yellow+»// 003 Titulo                                                                    «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»9 de 24
  3│  «concrete+»a «structure»│ «concrete+»b                                                                            «structure»│
  4│  «structure»──┼──────────                                                                    │  «muted»el aviso de versión nueva cabe
  5│  «concrete»1 «structure»│ «concrete»dos y mas                                                                    «structure»│  «muted»en 80 columnas sin mover el menú

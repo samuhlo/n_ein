@@ -2,7 +2,7 @@
 34 filas
  0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                                    «faint»proyecto · preview
  1│
- 2│  «yellow»2) «concrete»segundo                                                                       «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «yellow»2) «concrete»segundo                                                                       «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│                                                                                   «structure»│
  4│  «yellow»▏ «muted»una cita que también es lo bastante larga como para ocupar más de una línea    «structure»│  «muted»el aviso de versión nueva cabe
  5│  «yellow»▏ «muted»en ochenta columnas de ancho                                                   «structure»│  «muted»en 80 columnas sin mover el menú
@@ -38,7 +38,7 @@ título n_ein · proyecto
 cursor [4,30]
 ── 2 {"wait":80}
 ── 3 {"key":"home"}
- 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»antes«/tileCard»                                                                       «»   «muted»┃  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»antes«/tileCard»                                                                       «»   «muted»┃  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│                                                                                   «muted»┃
  4│  «added»✓ «muted»5 herramientas   «faint»1 lee · 1 skill · 1 busca · 1 edita · 1 ejecuta               «muted»┃  el aviso de versión nueva cabe
  5│  «removed»× «muted»ejecuta   false  «faint»· salió con código 1                                          «muted»┃  en 80 columnas sin mover el menú
@@ -65,7 +65,7 @@ cursor [4,30]
 26│  «yellow»▏ «muted»en ochenta columnas de ancho                                                   «structure»│
 29│  «structure»───────────────────────────────────────────────────────────────────────── «faint»↓ 21   «structure»│
 ── 4 {"key":"tab"}
- 2│«yellow/focusBand»▸«/focusBand» «yellow/focusBand+»//«/focusBand» «yellow/focusBand+»001«/focusBand» «yellow/focusBand+»Qué«/focusBand» «yellow/focusBand+»cambia«/focusBand»                                                             «»   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│«yellow/focusBand»▸«/focusBand» «yellow/focusBand+»//«/focusBand» «yellow/focusBand+»001«/focusBand» «yellow/focusBand+»Qué«/focusBand» «yellow/focusBand+»cambia«/focusBand»                                                             «»   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│                                                                                   «structure»│
  4│  «concrete»El aviso ya no se corta en 80 columnas: «yellow»wrapParts «concrete»lo parte por sus separadores   «structure»│  «muted»el aviso de versión nueva cabe
  5│  «concrete»y la «concrete+»segunda línea «concrete»va con la misma sangría. Mira «yellowDim»la guía «faint»(docs/guia.md) «concrete»o        «structure»│  «muted»en 80 columnas sin mover el menú
@@ -95,7 +95,7 @@ cursor [4,30]
 32│  «faint»j/k mueve · y copia · c código · tab vuelve · enter despliega · ← pliega · ctrl+c salir
 cursor null
 ── 5 {"key":"g"}
- 2│«yellow/focusBand»▸«/focusBand» «added/focusBand»✓«/focusBand» «muted/focusBand»5«/focusBand» «muted/focusBand»herramientas«/focusBand»   «faint/focusBand»1«/focusBand» «faint/focusBand»lee«/focusBand» «faint/focusBand»·«/focusBand» «faint/focusBand»1«/focusBand» «faint/focusBand»skill«/focusBand» «faint/focusBand»·«/focusBand» «faint/focusBand»1«/focusBand» «faint/focusBand»busca«/focusBand» «faint/focusBand»·«/focusBand» «faint/focusBand»1«/focusBand» «faint/focusBand»edita«/focusBand» «faint/focusBand»·«/focusBand» «faint/focusBand»1«/focusBand» «faint/focusBand»ejecuta«/focusBand»            «»   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│«yellow/focusBand»▸«/focusBand» «added/focusBand»✓«/focusBand» «muted/focusBand»5«/focusBand» «muted/focusBand»herramientas«/focusBand»   «faint/focusBand»1«/focusBand» «faint/focusBand»lee«/focusBand» «faint/focusBand»·«/focusBand» «faint/focusBand»1«/focusBand» «faint/focusBand»skill«/focusBand» «faint/focusBand»·«/focusBand» «faint/focusBand»1«/focusBand» «faint/focusBand»busca«/focusBand» «faint/focusBand»·«/focusBand» «faint/focusBand»1«/focusBand» «faint/focusBand»edita«/focusBand» «faint/focusBand»·«/focusBand» «faint/focusBand»1«/focusBand» «faint/focusBand»ejecuta«/focusBand»            «»   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│  «removed»× «muted»ejecuta   false  «faint»· salió con código 1                                          «muted»┃
  4│  «added»✓ «muted»6 herramientas   «faint»1 escribe · 1 pregunta · 1 explora · 1 context7 · get docs…   «muted»┃  el aviso de versión nueva cabe
  5│  «removed»× «muted»ejecuta   rm -rf /  «faint»· no ejecutado                                             «muted»┃  en 80 columnas sin mover el menú
@@ -121,7 +121,7 @@ cursor null
 26│  «structure»┌─ «faint»go                                                                            «structure»│
 29│  «structure»───────────────────────────────────────────────────────────────────────── «faint»↓ 19   «structure»│
 ── 6 {"key":"enter"}
- 2│«yellow/focusBand»▸«/focusBand» «added/focusBand»✓«/focusBand» «muted/focusBand»lee«/focusBand»       «muted/focusBand»go/cmd/n-ein/ui.go:30-89«/focusBand»  «faint/focusBand»·«/focusBand» «faint/focusBand»4«/focusBand» «faint/focusBand»líneas«/focusBand»                              «»   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│«yellow/focusBand»▸«/focusBand» «added/focusBand»✓«/focusBand» «muted/focusBand»lee«/focusBand»       «muted/focusBand»go/cmd/n-ein/ui.go:30-89«/focusBand»  «faint/focusBand»·«/focusBand» «faint/focusBand»4«/focusBand» «faint/focusBand»líneas«/focusBand»                              «»   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│  «added»✓ «muted»skill     tdd  «faint»· cargada                                                       «muted»┃
  4│  «added»✓ «muted»busca     wrapParts · go  «faint»· 2 resultados                                       «muted»┃  el aviso de versión nueva cabe
  5│  «added»✓ «muted»edita     go/ui.go  «faint»· +1 −1                                                    «muted»┃  en 80 columnas sin mover el menú
@@ -176,7 +176,7 @@ cursor null
 ── 8 {"key":"h"}
 ── 9 {"key":"ctrl+t"}
 ── 10 {"key":"end"}
- 2│  «yellow»2) «concrete»segundo                                                                       «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «yellow»2) «concrete»segundo                                                                       «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│                                                                                   «structure»│
  4│  «yellow»▏ «muted»una cita que también es lo bastante larga como para ocupar más de una línea    «structure»│  «muted»el aviso de versión nueva cabe
  5│  «yellow»▏ «muted»en ochenta columnas de ancho                                                   «structure»│  «muted»en 80 columnas sin mover el menú

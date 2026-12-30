@@ -2,7 +2,7 @@
 34 filas
  0│  n_ein   sesión                                                                                    proyecto · preview
  1│
- 2│                                                                                   │  // 001  ENCARGO
+ 2│                                                                                   │  // 001  ENCARGO  9 de 24
  3│                             ▀                                                     │
  4│   █▀▀▀▄           ▄▀▀▀▄    ▀█     █▀▀▀▄                                           │  el aviso de versión nueva cabe
  5│   █   █           █▀▀▀▀     █     █   █                                           │  en 80 columnas sin mover el menú
@@ -95,7 +95,7 @@ cursor [4,56]
 ── 3 {"resize":[160,24]}
 24 filas
  0│  n_ein   sesión                                                                                                                            proyecto · preview
- 2│                                                                                                                   │  // 001  ENCARGO
+ 2│                                                                                                                   │  // 001  ENCARGO  9 de 24
  3│                             ▀                                                                                     │
  4│   █▀▀▀▄           ▄▀▀▀▄    ▀█     █▀▀▀▄                                                                           │  el aviso de versión nueva cabe en 80
  5│   █   █           █▀▀▀▀     █     █   █                                                                           │  columnas sin mover el menú
@@ -424,7 +424,7 @@ cursor null
 38│  enter envía · ? ayuda · ctrl+c salir
 cursor [4,36]
 ── 27 {"key":"alt+t"}
- 2│                                                                                                                                                                                   │  // 001  ENCARGO
+ 2│                                                                                                                                                                                   │  // 001  ENCARGO  9 de 24
  3│                             ▀                                                                                                                                                     │
  4│   █▀▀▀▄           ▄▀▀▀▄    ▀█     █▀▀▀▄                                                                                                                                           │  el aviso de versión nueva cabe en 80 columnas sin mover
  5│   █   █           █▀▀▀▀     █     █   █                                                                                                                                           │  el menú

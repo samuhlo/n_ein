@@ -8,9 +8,9 @@ import { existsSync, readdirSync, readFileSync, renameSync, writeFileSync } from
 import { basename, join, relative, sep } from "node:path";
 import { ARTIFACTS, CHAT, langPath, loadLang, saveLang, type Lang } from "../../pi-package/lang.ts";
 import { readSettings, settingsProblem, type ModelChoice } from "../../pi-package/models.ts";
-import { focusOf, parseTasks, parseWork, section, taskLabel, taskParts } from "../../pi-package/claude-plugin/hooks/work-core.ts";
+import { focusOf, isFinished, parseTasks, parseWork, section, taskLabel, taskParts } from "../../pi-package/claude-plugin/hooks/work-core.ts";
 import { record, str } from "../../pi-package/claude-plugin/hooks/receipt-core.ts";
-import { resolveWorkDoc } from "../../pi-package/extensions/work-doc.ts";
+import { resolveShownDoc } from "../../pi-package/extensions/work-doc.ts";
 import { sessionsIn, type SavedIn } from "../../session/src/saved.ts";
 import { oneLine } from "../../session/src/text.ts";
 import { claudeBinary, home, managed, readJSON } from "./home.ts";
@@ -47,16 +47,16 @@ async function output(cwd: string, bin: string, ...args: string[]): Promise<stri
 type WorkState = { objective: string; tasks: string; current: string; evidence: string; source: string };
 
 export function workState(project: string): WorkState {
-  const path = resolveWorkDoc(project);
+  const path = resolveShownDoc(project);
   let content: string | undefined;
   try { content = path ? readFileSync(path, "utf8") : undefined; } catch { /* sin documento que leer */ }
   if (!path || content === undefined) return { objective: "sin documento", tasks: "sin documento", current: "sin documento", evidence: "desconocida", source: "documento de trabajo" };
-  const focus = focusOf(parseTasks(content));
+  const focus = focusOf(parseTasks(content)), work = parseWork(content), finished = isFinished(path, work.status);
   const waiting = focus.waiting.map((task) => { const { key, title } = taskParts(task.text); return key || title; });
   return {
-    objective: known(parseWork(content).objective.split("\n")[0] ?? ""),
+    objective: known(work.objective.split("\n")[0] ?? ""),
     tasks: focus.total === 0 ? "sin tareas" : `${focus.done}/${focus.total} hechas`,
-    current: focus.total === 0 ? "sin tareas" : focus.current ? taskLabel(focus.current.text) : waiting.length > 0 ? `en espera: ${waiting.join(", ")}` : "todo completado",
+    current: finished ? "encargo terminado" : focus.total === 0 ? "sin tareas" : focus.current ? taskLabel(focus.current.text) : waiting.length > 0 ? `en espera: ${waiting.join(", ")}` : "todo completado",
     evidence: section(content, "Registro", "Log", "Evidencia", "Evidence") ? "consignada · vigencia desconocida" : "sin comprobaciones",
     // La fuente de las filas del encargo es el documento que se leyó, no un nombre fijo.
     source: relative(project, path).split(sep).join("/"),

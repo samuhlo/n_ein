@@ -57,7 +57,7 @@ cursor [4,19]
 ── 16 {"resize":[170,45]}
 45 filas
  0│  n_ein   session                                                                                                                                     proyecto · preview
- 2│  a │ b                                                                                                                    │  // 001  JOB
+ 2│  a │ b                                                                                                                    │  // 001  JOB  9 of 24
  3│  ──┼──────────                                                                                                            │
  4│  1 │ dos y mas                                                                                                            │  el aviso de versión nueva cabe en 80
  5│                                                                                                                           │  columnas sin mover el menú
@@ -121,7 +121,7 @@ cursor null
 45 filas
  0│  n_ein   session                                                                                   proyecto · preview
  1│
- 2│  a │ b                                                                            │  // 001  JOB
+ 2│  a │ b                                                                            │  // 001  JOB  2 of 5
  3│  ──┼──────────                                                                    │
  4│  1 │ dos y mas                                                                    │  el aviso de versión nueva cabe
  5│  │                                                                                │  en 80 columnas sin mover el menú
@@ -191,7 +191,7 @@ cursor [6,41]
 ── 33 {"event":{"type":"message","stop":"stop","error":"","blocks":[]}}
 ── 34 {"resize":[170,45]}
  0│  n_ein   session                                                                                                                                     proyecto · preview
- 2│  a │ b                                                                                                                    │  // 001  JOB
+ 2│  a │ b                                                                                                                    │  // 001  JOB  2 of 5
  3│  ──┼──────────                                                                                                            │
  4│  1 │ dos y mas                                                                                                            │  el aviso de versión nueva cabe en 80
  5│  │ > cita                                                                                                                 │  columnas sin mover el menú

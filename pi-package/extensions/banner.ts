@@ -16,7 +16,7 @@ import { truncateToWidth } from "@earendil-works/pi-tui";
 import { painter } from "./brand.ts";
 import { bannerSeconds, renderBanner, type BannerData } from "./banner-view.ts";
 import { focusOf, taskLabel } from "../claude-plugin/hooks/work-core.ts";
-import { readWorkDoc, resolveWorkDoc } from "./work-doc.ts";
+import { readTodoView, resolveShownDoc } from "./work-doc.ts";
 import { loadModels } from "../models.ts";
 
 const packageRoot = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
@@ -56,12 +56,12 @@ function initialData(cwd: string): BannerData {
     models.principal = error instanceof Error ? error.message : String(error);
   }
   let todo: BannerData["todo"];
-  const workDoc = resolveWorkDoc(cwd);
+  const workDoc = resolveShownDoc(cwd);
   if (workDoc) {
     try {
-      const { tasks } = readWorkDoc(workDoc);
+      const { tasks, finished } = readTodoView(workDoc);
       const { current, done, total } = focusOf(tasks);
-      if (total) todo = { current: current && taskLabel(current.text), done, total };
+      if (total) todo = { current: current && !finished ? taskLabel(current.text) : undefined, done, total };
     } catch { /* el widget de TODO ya avisa de un documento ilegible */ }
   }
   const home = homedir();

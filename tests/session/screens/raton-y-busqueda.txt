@@ -2,7 +2,7 @@
 34 filas
  0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                                    «faint»proyecto · preview
  1│
- 2│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «»                                          «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «»                                          «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│  «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»       «» «/tileHigh»   «concrete/tileHigh»▀«/tileHigh»   «» «/tileHigh»       «»                                          «structure»│
  4│  «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «» «/tileHigh»       «» «/tileHigh» «concrete/tileHigh»▄▀▀▀▄«/tileHigh» «» «/tileHigh»  «concrete/tileHigh»▀█«/tileHigh»   «» «/tileHigh» «concrete/tileHigh»█▀▀▀▄«/tileHigh» «»                                          «structure»│  «muted»el aviso de versión nueva cabe
  5│  «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «» «/tileLow»       «» «/tileLow» «concrete/tileLow»█▀▀▀▀«/tileLow» «» «/tileLow»   «concrete/tileLow»█«/tileLow»   «» «/tileLow» «concrete/tileLow»█«/tileLow»   «concrete/tileLow»█«/tileLow» «»                                          «structure»│  «muted»en 80 columnas sin mover el menú
@@ -40,7 +40,7 @@ cursor [4,30]
 30│  «yellow»▸ «concrete»explica                                                                        «structure»│
 cursor [11,30]
 ── 3 {"key":"enter"}
- 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»explica«/tileCard»                                                                     «»   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»explica«/tileCard»                                                                     «»   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│                                                                                   «structure»│
  4│                                                                                   «structure»│  «muted»el aviso de versión nueva cabe
  5│                                                                                   «structure»│  «muted»en 80 columnas sin mover el menú
@@ -98,7 +98,7 @@ título ▸ n_ein · proyecto · thinking
 27│  «/tileCard» «yellow/tileCard»c«/tileCard» «»  «concrete»writing…  «faint»2 s · esc interrumpe                                              «structure»│
 título ▸ n_ein · proyecto · writing
 ── 17 {"event":{"type":"text","block":1,"text":"corta en 80 columnas: `wrapParts` lo parte por sus separadores y la **segunda línea** va con la misma sangría. Mira [la guía](docs/guia.md) o https://ejemplo.org/una/direccion/muy/larga/que/no/cabe/en/ningun/sitio/estrecho.\n\n// 002 Sin marca de título\n\n- el corte cae siempre en ` · `, nunca a media palabra, y si la línea del elemento es larga sigue con sangría\n  - un nivel más, con *énfasis* y _otro_ y un_nombre_con_guiones\n1. primero\n2) segundo\n\n> una cita que también es lo bastante larga como para ocupar más de una línea en ochenta columnas de ancho\n\n```go title=ui.go\nfunc notice(parts []string, width int) []string {\n\t// Parte por los separadores, sin cortar una palabra. /* no */\n\treturn wrapParts(parts, \" · \", 0x1F-4) // fin\n}\n```\n\n```diff\n@@ -1 +1 @@\n-antes\n+después\n```\n\n| ancho | líneas | qué hace el menú en cada caso, contado con detalle |\n|---|---|---|\n| 120 | 1 | se queda en la **fila 9** porque el alto se reserva antes de pintar |\n| 80 | 2 | fila 9 \\| igual |\n\n---\n日本語のテキストも幅を守る。 Fin."}}
- 2│  «yellow»2) «concrete»segundo                                                                       «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «yellow»2) «concrete»segundo                                                                       «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  4│  «yellow»▏ «muted»una cita que también es lo bastante larga como para ocupar más de una línea    «structure»│  «muted»el aviso de versión nueva cabe
  5│  «yellow»▏ «muted»en ochenta columnas de ancho                                                   «structure»│  «muted»en 80 columnas sin mover el menú
  6│                                                                                   «structure»│
@@ -127,7 +127,7 @@ título ▸ n_ein · proyecto · writing
 27│  «/tileCard» «yellow/tileCard»c«/tileCard» «»  «concrete»thinking…  «faint»2 s · esc interrumpe                                             «structure»│
 título ▸ n_ein · proyecto · thinking
 ── 19 {"event":{"type":"settled","aborted":false}}
- 2│  «yellow»▏ «muted»una cita que también es lo bastante larga como para ocupar más de una línea    «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «yellow»▏ «muted»una cita que también es lo bastante larga como para ocupar más de una línea    «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│  «yellow»▏ «muted»en ochenta columnas de ancho                                                   «structure»│
  4│                                                                                   «structure»│  «muted»el aviso de versión nueva cabe
  5│  «structure»┌─ «faint»go                                                                            «structure»│  «muted»en 80 columnas sin mover el menú
@@ -162,7 +162,7 @@ título n_ein · proyecto
 30│  «yellow»▸ «concrete»otra                                                                           «structure»│
 cursor [8,30]
 ── 22 {"key":"enter"}
- 2│                                                                                   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│                                                                                   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│  «structure»┌─ «faint»go                                                                            «structure»│
  4│  «structure»│ «yellow»func «concrete»notice«syntaxPunct»(«concrete»parts «syntaxPunct»[]«syntaxType»string«syntaxPunct», «concrete»width «syntaxType»int«syntaxPunct») []«syntaxType»string «syntaxPunct»{                              «structure»│  «muted»el aviso de versión nueva cabe
  5│  «structure»│     «syntaxComment»// Parte por los separadores, sin cortar una palabra. /* no */             «structure»│  «muted»en 80 columnas sin mover el menú
@@ -196,7 +196,7 @@ cursor [4,30]
 ── 24 {"wait":300}
 27│  «/tileCard» «yellow/tileCard»d«/tileCard» «»  «concrete»thinking…  «faint»0 s · esc interrumpe                                             «structure»│
 ── 25 {"event":{"type":"thinking","block":0,"text":"Miro cómo se compone"}}
- 2│  «structure»│ «yellow»func «concrete»notice«syntaxPunct»(«concrete»parts «syntaxPunct»[]«syntaxType»string«syntaxPunct», «concrete»width «syntaxType»int«syntaxPunct») []«syntaxType»string «syntaxPunct»{                              «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «structure»│ «yellow»func «concrete»notice«syntaxPunct»(«concrete»parts «syntaxPunct»[]«syntaxType»string«syntaxPunct», «concrete»width «syntaxType»int«syntaxPunct») []«syntaxType»string «syntaxPunct»{                              «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│  «structure»│     «syntaxComment»// Parte por los separadores, sin cortar una palabra. /* no */             «structure»│
  4│  «structure»│     «yellow»return «concrete»wrapParts«syntaxPunct»(«concrete»parts«syntaxPunct», «added»" · "«syntaxPunct», «yellowDim»0x1F«syntaxPunct»-«yellowDim»4«syntaxPunct») «syntaxComment»// fin                              «structure»│  «muted»el aviso de versión nueva cabe
  5│  «structure»│ «syntaxPunct»}                                                                              «structure»│  «muted»en 80 columnas sin mover el menú
@@ -220,7 +220,7 @@ cursor [4,30]
 24│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»otra«/tileCard»                                                                        «»   «muted»┃
 26│  «faint»Miro cómo se compone                                                             «muted»┃
 ── 26 {"event":{"type":"text","block":1,"text":"Corta y con `código`."}}
- 2│  «structure»│     «yellow»return «concrete»wrapParts«syntaxPunct»(«concrete»parts«syntaxPunct», «added»" · "«syntaxPunct», «yellowDim»0x1F«syntaxPunct»-«yellowDim»4«syntaxPunct») «syntaxComment»// fin                              «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «structure»│     «yellow»return «concrete»wrapParts«syntaxPunct»(«concrete»parts«syntaxPunct», «added»" · "«syntaxPunct», «yellowDim»0x1F«syntaxPunct»-«yellowDim»4«syntaxPunct») «syntaxComment»// fin                              «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│  «structure»│ «syntaxPunct»}                                                                              «structure»│
  4│                                                                                   «structure»│  «muted»el aviso de versión nueva cabe
  5│  «structure»┌─ «faint»diff                                                                          «structure»│  «muted»en 80 columnas sin mover el menú
@@ -246,7 +246,7 @@ cursor [4,30]
 título ▸ n_ein · proyecto · writing
 ── 27 {"event":{"type":"text","block":1,"text":""}}
 ── 28 {"event":{"type":"message","stop":"stop","blocks":[{"index":0,"thinking":true,"text":"Miro cómo se **compone** el aviso.\n\n- y dónde"},{"index":1,"thinking":false,"text":"Corta y con `código`."}]}}
- 2│                                                                                   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│                                                                                   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│  «structure»┌─ «faint»diff                                                                          «structure»│
  4│  «structure»│ «faint»@@ -1 +1 @@                                                                    «structure»│  «muted»el aviso de versión nueva cabe
  5│  «structure»│ «removed»-antes                                                                         «structure»│  «muted»en 80 columnas sin mover el menú
@@ -269,7 +269,7 @@ título ▸ n_ein · proyecto · writing
 27│  «/tileCard» «yellow/tileCard»d«/tileCard» «»  «concrete»thinking…  «faint»0 s · esc interrumpe                                             «structure»│
 título ▸ n_ein · proyecto · thinking
 ── 29 {"event":{"type":"settled","aborted":false}}
- 2│  «structure»│ «faint»@@ -1 +1 @@                                                                    «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «structure»│ «faint»@@ -1 +1 @@                                                                    «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│  «structure»│ «removed»-antes                                                                         «structure»│
  4│  «structure»│ «added»+después                                                                       «structure»│  «muted»el aviso de versión nueva cabe
  5│                                                                                   «structure»│  «muted»en 80 columnas sin mover el menú
@@ -315,7 +315,7 @@ título n_ein · proyecto
 → "copia 0   │ 1      │ se queda en la fila 9 porque el alto se reserva antes de\n       │ pintar\n──────┼────────┼──────────────────────────────────────────────────────────────\n80    │ 2      │ fila 9 | igual\n\n──────────────────────────────────────────────────────────────────────────────\n日本語のテ"
 ── 35 {"mouse":"press","at":[4,6]}
 ── 36 {"mouse":"drag","at":[6,0]}
- 2│  «structure»┌─ «faint»d«concrete/structure»iff«»                                                                          «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «structure»┌─ «faint»d«concrete/structure»iff«»                                                                          «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│  «concrete/structure»│«/structure» «concrete/structure»@@«/structure» «concrete/structure»-1«/structure» «concrete/structure»+1«/structure» «concrete/structure»@@«»                                                                    «structure»│
  4│  «concrete/structure»│«/structure» «concrete/structure»-antes«»                                                                         «structure»│  «muted»el aviso de versión nueva cabe
  5│  «concrete/structure»│«/structure» «concrete/structure»+después«»                                                                       «structure»│  «muted»en 80 columnas sin mover el menú
@@ -342,7 +342,7 @@ título n_ein · proyecto
 26│                                                                                   «structure»│
 29│  «structure»────────────────────────────────────────────────────────────────────────── «faint»↓ 1   «structure»│
 ── 37 {"mouse":"drag","at":[6,0]}
- 2│                                                                                   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│                                                                                   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│  «concrete/structure»┌─«/structure» «concrete/structure»diff«»                                                                          «structure»│
  4│  «concrete/structure»│«/structure» «concrete/structure»@@«/structure» «concrete/structure»-1«/structure» «concrete/structure»+1«/structure» «concrete/structure»@@«»                                                                    «structure»│  «muted»el aviso de versión nueva cabe
  5│  «concrete/structure»│«/structure» «concrete/structure»-antes«»                                                                         «structure»│  «muted»en 80 columnas sin mover el menú
@@ -369,7 +369,7 @@ título n_ein · proyecto
 26│  «concrete»Corta y con «yellow»código«concrete».                                                              «structure»│
 29│  «structure»────────────────────────────────────────────────────────────────────────── «faint»↓ 2   «structure»│
 ── 38 {"mouse":"drag","at":[60,40]}
- 2│  «structure»┌─ «faint»diff                                                                          «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «structure»┌─ «faint»diff                                                                          «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│  «structure»│ «faint»@@ -1 +1 @@                                                                    «structure»│
  4│  «structure»│ «removed»-antes                                                                         «structure»│  «muted»el aviso de versión nueva cabe
  5│  «structure»│ «added»+después                                                                       «structure»│  «muted»en 80 columnas sin mover el menú
@@ -412,7 +412,7 @@ título n_ein · proyecto
 27│  «muted»· copiado · 19 líneas                                                            «structure»│
 → "copia cho │ líneas │ qué hace el menú en cada caso, contado con detalle\n──────┼────────┼──────────────────────────────────────────────────────────────\n120   │ 1      │ se queda en la fila 9 porque el alto se reserva antes de\n       │ pintar\n──────┼────────┼──────────────────────────────────────────────────────────────\n80    │ 2      │ fila 9 | igual\n\n──────────────────────────────────────────────────────────────────────────────\n日本語のテキストも幅を守る。 Fin.\n\n✓ 2 s · 3 herramientas · ctx 38%\n\n▏ otra\n\nMiro cómo se compone el aviso.\n\n· y dónde\n\nCorta y con código."
 ── 40 {"key":"home"}
- 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»explica«/tileCard»                                                                     «»   «muted»┃  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «faint/tileCard»▏«/tileCard» «concrete/tileCard»explica«/tileCard»                                                                     «»   «muted»┃  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│                                                                                   «muted»┃
  4│  «faint»Miro cómo se «faint+»compone «faint»el aviso.                                                   «muted»┃  el aviso de versión nueva cabe
  5│                                                                                   «muted»┃  en 80 columnas sin mover el menú
@@ -452,7 +452,7 @@ título n_ein · proyecto
 ── 52 {"mouse":"release","at":[6,7]}
 ── 53 {"mouse":"press","at":[6,8]}
 ── 54 {"mouse":"release","at":[6,8]}
- 2│  «faint»Miro cómo se «faint+»compone «faint»el aviso.                                                   «muted»┃  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «faint»Miro cómo se «faint+»compone «faint»el aviso.                                                   «muted»┃  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  4│  «faint»· y dónde                                                                        «muted»┃  el aviso de versión nueva cabe
  6│  «added»✓ «muted»lee       go/cmd/n-ein/ui.go:30-89  «faint»· 4 líneas                                 «muted»┃
  7│  «added»✓ «muted»skill     tdd  «faint»· cargada                                                       «muted»┃  «structure»✓ T1 reproducir en 80 columnas
@@ -475,7 +475,7 @@ título n_ein · proyecto
 32│  «faint»enter anterior · ↑↓ recorre · esc cierra
 cursor null
 ── 69 {"text":"línea"}
- 2│  «structure»│     «yellow»return «concrete»wrapParts«syntaxPunct»(«concrete»parts«syntaxPunct», «added»" · "«syntaxPunct», «yellowDim»0x1F«syntaxPunct»-«yellowDim»4«syntaxPunct») «syntaxComment»// fin                              «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «structure»│     «yellow»return «concrete»wrapParts«syntaxPunct»(«concrete»parts«syntaxPunct», «added»" · "«syntaxPunct», «yellowDim»0x1F«syntaxPunct»-«yellowDim»4«syntaxPunct») «syntaxComment»// fin                              «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│  «structure»│ «syntaxPunct»}                                                                              «structure»│
  4│                                                                                   «structure»│  «muted»el aviso de versión nueva cabe
  5│  «structure»┌─ «faint»diff                                                                          «structure»│  «muted»en 80 columnas sin mover el menú
@@ -504,7 +504,7 @@ cursor null
 30│  «yellow»▸ «concrete»línea«/concrete» «»                                                                         «structure»│
 32│  «faint»1 de 5 · enter anterior · ↑↓ recorre · esc cierra
 ── 70 {"key":"enter"}
- 2│  «yellow+»// 002 Sin marca de título                                                       «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «yellow+»// 002 Sin marca de título                                                       «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│                                                                                   «structure»│
  4│  «yellow»· «concrete»el corte cae siempre en «yellow»· «concrete», nunca a media palabra, y si la línea del           «structure»│  «muted»el aviso de versión nueva cabe
  5│    «concrete»elemento es larga sigue con sangría                                            «structure»│  «muted»en 80 columnas sin mover el menú
@@ -532,7 +532,7 @@ cursor null
 29│  «structure»───────────────────────────────────────────────────────────────────────── «faint»↓ 18   «structure»│
 32│  «faint»2 de 5 · enter anterior · ↑↓ recorre · esc cierra
 ── 71 {"key":"down"}
- 2│                                                                                   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│                                                                                   «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│  «concrete»El aviso ya no se corta en 80 columnas: «yellow»wrapParts «concrete»lo parte por sus separadores   «structure»│
  4│  «concrete»y la «concrete+»segunda línea «concrete»va con la misma sangría. Mira «yellowDim»la guía «faint»(docs/guia.md) «concrete»o        «structure»│  «muted»el aviso de versión nueva cabe
  5│  «concrete»https://ejemplo.org/una/direccion/muy/larga/que/no/cabe/en/ningun/sitio/estrec   «structure»│  «muted»en 80 columnas sin mover el menú
@@ -559,7 +559,7 @@ cursor null
 29│  «structure»───────────────────────────────────────────────────────────────────────── «faint»↓ 24   «structure»│
 32│  «faint»3 de 5 · enter anterior · ↑↓ recorre · esc cierra
 ── 72 {"key":"up"}
- 2│  «yellow+»// 002 Sin marca de título                                                       «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «yellow+»// 002 Sin marca de título                                                       «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│                                                                                   «structure»│
  4│  «yellow»· «concrete»el corte cae siempre en «yellow»· «concrete», nunca a media palabra, y si la línea del           «structure»│  «muted»el aviso de versión nueva cabe
  5│    «concrete»elemento es larga sigue con sangría                                            «structure»│  «muted»en 80 columnas sin mover el menú
@@ -586,7 +586,7 @@ cursor null
 29│  «structure»───────────────────────────────────────────────────────────────────────── «faint»↓ 18   «structure»│
 32│  «faint»2 de 5 · enter anterior · ↑↓ recorre · esc cierra
 ── 73 {"key":"backspace"}
- 2│  «structure»│     «yellow»return «concrete»wrapParts«syntaxPunct»(«concrete»parts«syntaxPunct», «added»" · "«syntaxPunct», «yellowDim»0x1F«syntaxPunct»-«yellowDim»4«syntaxPunct») «syntaxComment»// fin                              «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «structure»│     «yellow»return «concrete»wrapParts«syntaxPunct»(«concrete»parts«syntaxPunct», «added»" · "«syntaxPunct», «yellowDim»0x1F«syntaxPunct»-«yellowDim»4«syntaxPunct») «syntaxComment»// fin                              «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│  «structure»│ «syntaxPunct»}                                                                              «structure»│
  4│                                                                                   «structure»│  «muted»el aviso de versión nueva cabe
  5│  «structure»┌─ «faint»diff                                                                          «structure»│  «muted»en 80 columnas sin mover el menú
@@ -621,7 +621,7 @@ cursor null
 ── 75 {"resize":[200,50]}
 50 filas
  0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                                                                                                                    «faint»proyecto · preview
- 2│                                                                                                                                                 «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│                                                                                                                                                 «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│  «yellow+»// 001 Qué cambia                                                                                                                              «structure»│
  4│                                                                                                                                                 «structure»│  «muted»el aviso de versión nueva cabe en 80 columnas sin
  5│  «concrete»El aviso ya no se corta en 80 columnas: «yellow»wrapParts «concrete»lo parte por sus separadores y la «concrete+»segunda línea «concrete»va con la misma sangría. Mira «yellowDim»la guía        «structure»│  «muted»mover el menú
@@ -672,7 +672,7 @@ cursor null
 ── 76 {"resize":[120,34]}
 34 filas
  0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                                    «faint»proyecto · preview
- 2│  «structure»│     «yellow»return «concrete»wrapParts«syntaxPunct»(«concrete»parts«syntaxPunct», «added»" · "«syntaxPunct», «yellowDim»0x1F«syntaxPunct»-«yellowDim»4«syntaxPunct») «syntaxComment»// fin                              «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «structure»│     «yellow»return «concrete»wrapParts«syntaxPunct»(«concrete»parts«syntaxPunct», «added»" · "«syntaxPunct», «yellowDim»0x1F«syntaxPunct»-«yellowDim»4«syntaxPunct») «syntaxComment»// fin                              «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│  «structure»│ «syntaxPunct»}                                                                              «structure»│
  4│                                                                                   «structure»│  «muted»el aviso de versión nueva cabe
  5│  «structure»┌─ «faint»diff                                                                          «structure»│  «muted»en 80 columnas sin mover el menú
@@ -707,7 +707,7 @@ cursor null
 ── 77 {"resize":[110,30]}
 30 filas
  0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                          «faint»proyecto · preview
- 2│  «structure»│ «faint»@@ -1 +1 @@                                                          «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «structure»│ «faint»@@ -1 +1 @@                                                          «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│  «structure»│ «removed»-antes                                                               «structure»│
  4│  «structure»│ «added»+después                                                             «structure»│  «muted»el aviso de versión nueva cabe
  5│                                                                         «structure»│  «muted»en 80 columnas sin mover el menú
@@ -829,7 +829,7 @@ cursor null
 34 filas
  0│  «concrete»n«yellow»_«concrete»ein   «muted»sesión                                                                                    «faint»proyecto · preview
  1│
- 2│  «structure»│     «yellow»return «concrete»wrapParts«syntaxPunct»(«concrete»parts«syntaxPunct», «added»" · "«syntaxPunct», «yellowDim»0x1F«syntaxPunct»-«yellowDim»4«syntaxPunct») «syntaxComment»// fin                              «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «structure»│     «yellow»return «concrete»wrapParts«syntaxPunct»(«concrete»parts«syntaxPunct», «added»" · "«syntaxPunct», «yellowDim»0x1F«syntaxPunct»-«yellowDim»4«syntaxPunct») «syntaxComment»// fin                              «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│  «structure»│ «syntaxPunct»}                                                                              «structure»│
  4│                                                                                   «structure»│  «muted»el aviso de versión nueva cabe
  5│  «structure»┌─ «faint»diff                                                                          «structure»│  «muted»en 80 columnas sin mover el menú
@@ -870,7 +870,7 @@ cursor [4,30]
 32│  «faint»enter anterior · ↑↓ recorre · esc cierra
 cursor null
 ── 86 {"paste":"aviso"}
- 2│  «structure»│ «faint»@@ -1 +1 @@                                                                    «structure»│  «yellow»// «structure»001  «concrete»ENCARGO
+ 2│  «structure»│ «faint»@@ -1 +1 @@                                                                    «structure»│  «yellow»// «structure»001  «concrete»ENCARGO  «faint»2 de 5
  3│  «structure»│ «removed»-antes                                                                         «structure»│
  4│  «structure»│ «added»+después                                                                       «structure»│  «muted»el aviso de versión nueva cabe
  5│                                                                                   «structure»│  «muted»en 80 columnas sin mover el menú

@@ -254,6 +254,22 @@ test("una edición de WORK.md mueve la franja", async ($, on) => {
   expect(drawn).toContain("Tres");
 });
 
+test("la franja conserva el encargo al cerrarlo y al cambiar de rama", async ($, on) => {
+  world(on);
+  const open = "/repo/docs/work/a.md", closed = "/repo/docs/work/closed/a.md";
+  const files: Record<string, string> = { "/repo/.git/HEAD": "ref: refs/heads/feat/a\n", [open]: WORK.replace("\n\n", "\n\nEstado: activo · Rama: feat/a\n\n") };
+  workspace(on, files);
+  await start($);
+  await submit($);
+  files[closed] = (files[open] ?? "").replace("activo", "cerrado");
+  delete files[open];
+  const look = async () => { await $.tool.call({ tool: "Edit", file_path: "/repo/x", old_string: "", new_string: "" }); return JSON.stringify(await (await band($)).drawn()); };
+  expect(await look()).toContain("Encargo de prueba");
+  delete files[closed];
+  files["/repo/.git/HEAD"] = "ref: refs/heads/main\n";
+  expect(await look()).toContain("Encargo de prueba");
+});
+
 // --- Modo de actividad ---------------------------------------------------------------------------
 const spinner = ($: Engine, mode: "requesting" | "responding" | "thinking" | "tool-input" | "tool-use") =>
   $.ui.mount({ plugin: "n-ein", surface: "terminal", component: "Spinner", props: { word: "Sauteing", message: null, suffix: "…", mode } });
