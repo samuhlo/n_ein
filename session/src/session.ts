@@ -10,7 +10,7 @@ import { activityOf } from "../../pi-package/claude-plugin/hooks/activity-core.t
 import { stepOf } from "../../pi-package/extensions/ask-core.ts";
 import { MODE_STATUS } from "../../pi-package/extensions/permission-words.ts";
 import { askLayer, dropAsk, expireAsks, openAsk, type Ask } from "./ask.ts";
-import { changesLayer, loadDiff, openChanges } from "./changes.ts";
+import { changesLayer, loadDiff, openChanges, turnScope } from "./changes.ts";
 import {
   anchored, body, foldRun, jumpTurn, maxScroll, reveal, room, scrollBy, spreadRun, stops, total, WHEEL_LINES, type Painted,
 } from "./conversation.ts";
@@ -22,7 +22,7 @@ import { advance, animate, easeRail, SETTLE_MS, TURN_MS, type Motion, type Toast
 import { helpLayer, openPalette, pickerLayer, type Picker } from "./navigate.ts";
 import type { Painter } from "./paint.ts";
 import { placesOf } from "./project.ts";
-import { RAIL_FROM, railWheel, toggleTasks, type Survey } from "./rail.ts";
+import { changesShown, RAIL_FROM, railWheel, toggleTasks, type Change, type Survey } from "./rail.ts";
 import { searchLayer, type Search } from "./search.ts";
 import { codeOf, copyable, dragTo, press, release, type Marking } from "./select.ts";
 import { clean, oneLine } from "./text.ts";
@@ -106,7 +106,7 @@ export type Options = {
   now(): number;
   /** Mide el proyecto donde se trabaja, siguiendo las rutas visitadas a otro worktree. */
   survey(current: string, visited: string[]): Promise<Omit<Survey, "stats">>;
-  diff(root: string, path: string): Promise<DiffRow[]>;
+  diff(root: string, change: Change, since: string): Promise<DiffRow[]>;
   files(): Promise<string[]>;
   sessions(): Promise<SavedSession[]>;
   remember(session: string): void;
@@ -166,6 +166,8 @@ export class Session {
   help = false;
   helpTop = 0;
   changes = false;
+  /** Enseñar solo lo que está sin commit, en vez de toda la rama. */
+  looseOnly = false;
   picked = 0;
   diffPath = "";
   diffRows: DiffRow[] = [];
@@ -317,9 +319,9 @@ export class Session {
     if (!this.stale) this.closeWith(found.stats.contextPercent);
     if (!this.changes) return;
     // La lista pudo cambiar: se sigue en el mismo fichero si sigue ahí, y su diff se recarga.
-    const same = found.changes.findIndex((change) => change.path === this.diffPath);
-    this.picked = same >= 0 ? same : Math.min(this.picked, Math.max(0, found.changes.length - 1));
-    if (found.changes.length === 0) this.changes = false;
+    const { list } = changesShown(this), same = list.findIndex((change) => change.path === this.diffPath);
+    this.picked = same >= 0 ? same : Math.min(this.picked, Math.max(0, list.length - 1));
+    if (list.length === 0) this.changes = false;
     else loadDiff(this);
   }
 
@@ -647,6 +649,7 @@ export class Session {
     switch (name) {
       case "alt+k": openPalette(this); return true;
       case "alt+t": toggleTasks(this, true); return true;
+      case "alt+c": turnScope(this); return true;
       case "ctrl+f":
         // Se busca en la conversación: con una vista delante no hay conversación que marcar.
         if (!this.view) { this.search = { query: "", hits: [], at: 0 }; this.focus = false; }
@@ -697,7 +700,7 @@ export class Session {
       this.focus = true;
       this.selected = last;
       reveal(this);
-    } else if (this.rail.changes.length > 0) openChanges(this);
+    } else if (changesShown(this).list.length > 0) openChanges(this);
     else this.focus = false;
   }
 
