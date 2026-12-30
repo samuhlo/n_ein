@@ -56,6 +56,7 @@ $claude_tests
 bun run tests/session/launcher.ts
 tests/launcher.sh
 bun run tests/previewer-chains.ts
+bun run tests/previewer-followup.ts
 bun run tests/reviewer/reach.ts
 bun run tests/launcher/open.ts
 bun run tests/reviewer/open.ts

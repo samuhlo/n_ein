@@ -13,13 +13,13 @@ import { basename, dirname, join } from "node:path";
 import { channelDir } from "../../pi-package/models.ts";
 import { review, type ReviewOptions, type ReviewOutcome } from "./engine.ts";
 import { resolveRange, tryGit, type Range } from "./git.ts";
-import { BusyError, CoveredError, ReviewStore, sameCommits, type Queued } from "./store.ts";
+import { BusyError, CoveredError, ReviewStore, sameCommits, type Queued, type Run } from "./store.ts";
 import { Herdr } from "./tui/herdr.ts";
 import { originsPath, rememberOrigin } from "./tui/origin.ts";
 
 /** Lo que se fijó al pedirla: los commits y el momento. */
 export type Detached = { range: Range; asked: number };
-export type Launch = { packageRoot: string; project: string; base?: string; head?: string; pr?: string; risk?: string };
+export type Launch = { packageRoot: string; project: string; base?: string; head?: string; pr?: string; risk?: string; full?: boolean };
 
 const START_MS = 20_000;
 /** Cada cuánto mira si le toca. */
@@ -27,6 +27,9 @@ const TURN_MS = 1_000;
 const LOG_BYTES = 1 << 20;
 
 const logPath = (packageRoot: string): string => join(channelDir(packageRoot), "previewer", "background.log");
+
+/** Si `run` ya mira lo que se pide. Una de solo lo nuevo no vale por la rama entera. */
+const covers = (run: Run | null, range: Range, full = false): boolean => sameCommits(run, range) && (!full || run!.since === null);
 
 /** Los commits que se piden y un momento en el que eran la punta: se mira el reloj entre dos lecturas que coinciden. */
 function pinned(project: string, options: { base?: string; head?: string }): Detached {
@@ -37,7 +40,7 @@ function pinned(project: string, options: { base?: string; head?: string }): Det
 }
 
 /** Lanza la revisión y dice en qué quedó; falla si no llegó a empezar. */
-export async function launch({ packageRoot, project, base, head, pr, risk }: Launch): Promise<string> {
+export async function launch({ packageRoot, project, base, head, pr, risk, full }: Launch): Promise<string> {
   const { range, asked } = pinned(project, { base, head }), name = range.branch || `detached@${range.headSha.slice(0, 12)}`;
   const said = (what: string, ...more: string[]): string => [`// 003 REVISOR · ${what} · ${name}`, ...more.map((line) => `▏ ${line}`)].join("\n");
   const store = ReviewStore.forPackage(packageRoot);
@@ -46,9 +49,10 @@ export async function launch({ packageRoot, project, base, head, pr, risk }: Lau
     const already = (): string | null => {
       const session = store.findSession(range.repo, name), sha = range.headSha.slice(0, 12);
       if (!session) return null;
-      if (sameCommits(store.running(session.id), range)) return said(`${sha} ya se está revisando`);
-      if (sameCommits(store.queued(session.id), range)) return said(`${sha} ya está en cola`);
-      return store.runs(session.id).some((run) => run.status === "done" && sameCommits(run, range)) ? said(`${sha} ya está revisado`, "nein previewer la abre") : null;
+      if (covers(store.running(session.id), range, full)) return said(`${sha} ya se está revisando`);
+      const queued = store.queued(session.id);
+      if (sameCommits(queued, range) && (!full || queued!.full)) return said(`${sha} ya está en cola`);
+      return store.runs(session.id).some((run) => run.status === "done" && covers(run, range, full)) ? said(`${sha} ya está revisado`, "nein previewer la abre") : null;
     };
     const before = already();
     if (before) return before;
@@ -59,7 +63,7 @@ export async function launch({ packageRoot, project, base, head, pr, risk }: Lau
     const { N_EIN_SYSTEM_TMPDIR: system } = process.env;
     const child = spawn(process.execPath, [join(packageRoot, "previewer/src/cli.ts"), "review", "--no-open", "--project", range.repo,
       `--detached=${JSON.stringify({ range, asked } satisfies Detached)}`,
-      ...Object.entries({ pr, risk }).flatMap(([key, value]) => (value ? [`--${key}=${value}`] : []))], {
+      ...Object.entries({ pr, risk }).flatMap(([key, value]) => (value ? [`--${key}=${value}`] : [])), ...(full ? ["--full"] : [])], {
       // BLINDAJE -> Grupo propio: quien mate los comandos del agente no la alcanza. Y el temporal del sistema, porque
       // el de la sesión se borra cuando ella termina.
       cwd: range.repo, detached: true, stdio: ["ignore", log, log], env: { ...process.env, ...(system ? { TMPDIR: system } : {}) },
@@ -89,7 +93,8 @@ export async function launch({ packageRoot, project, base, head, pr, risk }: Lau
     const unseen = loose > 0 && !head ? [`${loose} ${loose === 1 ? "archivo" : "archivos"} sin commit que esta revisión no ve`] : [];
     const opened = store.findSession(range.repo, name), running = opened && store.running(opened.id);
     if (running && waiting()) return said("en cola", `ahora se revisa ${running.headSha.slice(0, 12)}; al acabar empieza sola con ${range.headSha.slice(0, 12)}`, ...unseen);
-    return said("revisando en segundo plano", "tarda unos minutos y sigue aunque cierres la sesión; nein previewer la abre y nein previewer stop la para", ...unseen);
+    const since = mine()?.since;
+    return said("revisando en segundo plano", since ? `mira lo nuevo desde ${since.slice(0, 12)}, ya revisado, y lo que quedó abierto; con --full, la rama entera` : "mira la rama entera", "tarda unos minutos y sigue aunque cierres la sesión; nein previewer la abre y nein previewer stop la para", ...unseen);
   } finally {
     store.close();
   }
@@ -97,7 +102,7 @@ export async function launch({ packageRoot, project, base, head, pr, risk }: Lau
 
 /** Revisa los commits fijados cuando le toque; null si otra ya los lleva, una más nueva ocupó su sitio en la cola o la vaciaron. */
 export async function reviewInTurn(options: ReviewOptions & { range: Range; signal: AbortSignal; risk: string; asked: number }): Promise<ReviewOutcome | null> {
-  const { range, signal, risk, asked } = options, name = range.branch || `detached@${range.headSha.slice(0, 12)}`;
+  const { range, signal, risk, asked, full } = options, name = range.branch || `detached@${range.headSha.slice(0, 12)}`;
   const store = ReviewStore.forPackage(options.packageRoot);
   try {
     const { id } = store.openSession({ repo: range.repo, branch: name, prUrl: options.prUrl });
@@ -110,12 +115,12 @@ export async function reviewInTurn(options: ReviewOptions & { range: Range; sign
         if (error instanceof CoveredError) {
           // El riesgo de quien se retira lo hereda la más nueva, si aún espera.
           if (waiting) store.dequeue(id, waiting);
-          else if (store.queued(id)) store.enqueue(id, range, risk, asked);
+          else if (store.queued(id)) store.enqueue(id, range, risk, asked, full);
           return null;
         }
         if (!(error instanceof BusyError)) throw error;
       }
-      waiting ??= store.enqueue(id, range, risk, asked);
+      waiting ??= store.enqueue(id, range, risk, asked, full);
       if (!waiting) return null;
       do {
         await Bun.sleep(TURN_MS);

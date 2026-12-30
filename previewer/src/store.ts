@@ -46,6 +46,8 @@ export type Run = {
   sessionId: string;
   baseSha: string;
   headSha: string;
+  /** El último commit ya revisado del que parte; null si miró la rama entera. */
+  since: string | null;
   /** El modelo que revisó. Si no es el que se pidió, `fallback` dice cuál era y por qué no pudo. */
   model: string;
   thinking: string;
@@ -120,9 +122,10 @@ export type RunResult = {
 // y el resultado de la suite del proyecto.
 // La v9 guarda qué modelo escribió el código: decide cuál lo revisa.
 // La v10 guarda qué revisión espera turno en cada rama.
-const SCHEMA = 10;
+// La v11 guarda desde qué commit miró cada revisión, si no miró la rama entera.
+const SCHEMA = 11;
 /** Una revisión que espera a que acabe la que está en marcha en su rama, y el proceso que la espera. */
-export type Queued = { baseSha: string; headSha: string; risk: string; owner: Owner; /** Cuándo se pidió. */ asked: number };
+export type Queued = { baseSha: string; headSha: string; risk: string; /** Se pidió la rama entera. */ full?: boolean; owner: Owner; /** Cuándo se pidió. */ asked: number };
 /** La rama ya tiene una revisión en marcha: quien pueda esperar, que espere. */
 export class BusyError extends Error {}
 /** Lo que se pide ya lo lleva otra revisión: de los mismos commits o de unos más nuevos. */
@@ -155,7 +158,7 @@ type SessionRow = { id: string; repo: string; branch: string; pr_url: string | n
 type RunRow = {
   id: string; session_id: string; base_sha: string; head_sha: string; model: string; thinking: string; status: RunStatus;
   error: string | null; summary: string; tour: string; gaps: string; rejected: string; usage: string | null; started: string; ended: string | null;
-  spec: string | null; skipped: string; screenshots: string; fallback: string | null; owner: string | null; risk: string | null; suite: string | null; author: string | null;
+  spec: string | null; skipped: string; screenshots: string; fallback: string | null; owner: string | null; risk: string | null; suite: string | null; author: string | null; since: string | null;
 };
 type FindingRow = {
   id: string; session_id: string; run_id: string; head_sha: string; kind: Kind; severity: Severity; title: string; plain: string;
@@ -173,7 +176,7 @@ function session(row: SessionRow): Session {
 
 function run(row: RunRow): Run {
   return {
-    id: row.id, sessionId: row.session_id, baseSha: row.base_sha, headSha: row.head_sha, model: row.model, thinking: row.thinking,
+    id: row.id, sessionId: row.session_id, baseSha: row.base_sha, headSha: row.head_sha, since: row.since, model: row.model, thinking: row.thinking,
     fallback: row.fallback ? JSON.parse(row.fallback) : null, status: row.status, error: row.error, summary: row.summary, tour: JSON.parse(row.tour), gaps: JSON.parse(row.gaps), skipped: JSON.parse(row.skipped), rejected: JSON.parse(row.rejected),
     usage: row.usage ? JSON.parse(row.usage) : null, spec: row.spec ? JSON.parse(row.spec) : null, screenshots: JSON.parse(row.screenshots),
     owner: row.owner ? JSON.parse(row.owner) : null, risk: row.risk, author: row.author, suite: row.suite ? JSON.parse(row.suite) : null, started: row.started, ended: row.ended,
@@ -272,6 +275,7 @@ export class ReviewStore {
       if (version < 8) for (const column of ["owner", "risk", "suite"]) this.db.run(`ALTER TABLE runs ADD COLUMN ${column} TEXT`);
       if (version < 9) this.db.run("ALTER TABLE runs ADD COLUMN author TEXT");
       if (version < 10) this.db.run("ALTER TABLE sessions ADD COLUMN queued TEXT");
+      if (version < 11) this.db.run("ALTER TABLE runs ADD COLUMN since TEXT");
       this.db.run(`PRAGMA user_version = ${SCHEMA}`);
     }).immediate();
   }
@@ -354,13 +358,14 @@ export class ReviewStore {
   }
 
   /**
-   * Se pone a la cola, donde solo cabe una: la que se pidió más tarde, que contiene a las demás, con el riesgo de todas.
+   * Se pone a la cola, donde solo cabe una: la que se pidió más tarde, que contiene a las demás, con el riesgo de todas y
+   * entera si alguna lo era.
    * Null si ya espera otra más nueva. Manda cuándo se pidió y no cuándo llega: un proceso puede tardar en arrancar.
    */
-  enqueue(sessionId: string, range: Commits, risk: string, asked: number): Queued | null {
+  enqueue(sessionId: string, range: Commits, risk: string, asked: number, full = false): Queued | null {
     return this.db.transaction(() => {
       const before = this.queued(sessionId), late = later(before?.asked, asked);
-      const kept: Queued = { ...(late && before ? before : { baseSha: range.baseSha, headSha: range.headSha, owner: self(), asked }), risk: riskLine(before?.risk, risk) };
+      const kept: Queued = { ...(late && before ? before : { baseSha: range.baseSha, headSha: range.headSha, owner: self(), asked }), risk: riskLine(before?.risk, risk), ...(full || before?.full ? { full: true } : {}) };
       this.db.query("UPDATE sessions SET queued = ? WHERE id = ?").run(JSON.stringify(kept), sessionId);
       return late ? null : kept;
     }).immediate();
@@ -387,15 +392,17 @@ export class ReviewStore {
    * esperar turno, y `turn`, el sitio que tenía: sin él, la quitaron. Se decide todo aquí, en una operación: mirado antes, otro proceso puede cambiarlo entre medias.
    */
   startRun(input: { sessionId: string; baseSha: string; headSha: string; model: string; thinking: string; alone?: boolean; asked?: number; turn?: Queued; risk?: string; author?: string | null;
+    /** Mirar la rama entera; si no, lo posterior a `since`, el último commit ya revisado. */ full?: boolean; since?: string | null;
     chain?: { revisionId: string; position: number; token: string } }): Run {
     const id = randomUUID(), { asked } = input, owner = JSON.stringify({ ...self(), ...(asked === undefined ? {} : { asked }) });
-    let { risk = "" } = input;
+    let { risk = "", full = false } = input;
     if (input.alone) this.reap();
     this.db.transaction(() => {
       if (input.turn && !this.holds(input.sessionId, input.turn)) throw new CoveredError("esta revisión ya no espera su turno");
       const waiting = input.alone ? this.queued(input.sessionId) : null;
+      full ||= waiting?.full === true;
       if (asked !== undefined) {
-        const covers = this.runs(input.sessionId).some((run) => (run.status === "running" || run.status === "done") && (sameCommits(run, input) || later(run.owner?.asked, asked)));
+        const covers = this.runs(input.sessionId).some((run) => (run.status === "running" || run.status === "done") && ((sameCommits(run, input) && (!full || run.since === null)) || later(run.owner?.asked, asked)));
         if (covers || later(waiting?.asked, asked)) throw new CoveredError("otra revisión de la rama ya lleva estos commits");
       }
       const busy = input.alone ? this.running(input.sessionId) : null;
@@ -418,9 +425,9 @@ export class ReviewStore {
         for (let before = 0; before < input.chain.position; before++)
           if (attempts.find(a => a.position === before)?.status !== "done") throw new Error("los tramos anteriores deben terminar antes de continuar");
       }
-      this.db.query(`INSERT INTO runs (id, session_id, base_sha, head_sha, model, thinking, status, started, owner, risk, author)
-        VALUES ($id, $session, $base, $head, $model, $thinking, 'running', $started, $owner, $risk, $author)`).run({
-        id, owner, risk: risk || null, author: input.author ?? null, session: input.sessionId, base: input.baseSha, head: input.headSha, model: input.model, thinking: input.thinking, started: now(),
+      this.db.query(`INSERT INTO runs (id, session_id, base_sha, head_sha, model, thinking, status, started, owner, risk, author, since)
+        VALUES ($id, $session, $base, $head, $model, $thinking, 'running', $started, $owner, $risk, $author, $since)`).run({
+        id, owner, risk: risk || null, author: input.author ?? null, since: full ? null : input.since ?? null, session: input.sessionId, base: input.baseSha, head: input.headSha, model: input.model, thinking: input.thinking, started: now(),
       });
       if (input.chain) this.db.query("INSERT INTO chain_runs VALUES (?,?,?)").run(input.chain.revisionId, input.chain.position, id);
     }).immediate();
