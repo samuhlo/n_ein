@@ -10,7 +10,9 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { copiesRoot } from "../previewer/src/copy.ts";
 import { identityOf } from "../previewer/src/process.ts";
-import { ReviewStore } from "../previewer/src/store.ts";
+import { reviewInTurn } from "../previewer/src/background.ts";
+import { resolveRange } from "../previewer/src/git.ts";
+import { BusyError, ReviewStore } from "../previewer/src/store.ts";
 import { readOrigin } from "../previewer/src/tui/origin.ts";
 
 // Quien ejecuta la prueba puede ser un agente: su modelo no es el autor de estos repositorios.
@@ -174,6 +176,20 @@ try {
   assert.equal(last()?.risk, "seguridad — segundo · entrega — tercero");
   assert.equal(store.runs(last()!.sessionId).filter((item) => item.risk?.startsWith("seguridad")).length, 1, "la sustituida no se revisa aparte");
   assert.equal(state().queued, null);
+
+  // [FLOW] La más reciente no adelanta a la que esperaba: ocupa su sitio, y una antigua no acaba como vigente
+  {
+    const { sessionId } = last()!, before = resolveRange(repo), waiting = store.enqueue(sessionId, before, "datos — anterior");
+    commit("el más reciente");
+    const range = resolveRange(repo);
+    process.env.N_EIN_PREVIEWER_DB = env.N_EIN_PREVIEWER_DB;
+    assert.throws(() => store.startRun({ sessionId, baseSha: range.baseSha, headSha: range.headSha, model: "m/x", thinking: "high", alone: true }), BusyError, "una a mano no se cuela");
+    const text = report(range.headSha, "x"), usage = { input: 0, output: 0, cacheRead: 0, usd: 0 };
+    const direct = () => reviewInTurn({ packageRoot: resolve("."), cwd: repo, model: "m/x", log: () => {}, range, risk: "entrega — reciente", signal: new AbortController().signal,
+      sandbox: { kind: "none", wrap: () => { throw new Error("no ejecuta"); } }, runner: async () => ({ text, usage, error: null }) });
+    const outcome = await direct();
+    assert.deepEqual([outcome?.run.status, outcome?.run.risk, store.holds(sessionId, waiting), store.queued(sessionId)], ["done", "datos — anterior · entrega — reciente", false, null]);
+  }
 
   // [FLOW] Parar es no revisar: también se va lo que esperaba
   if (identified) {

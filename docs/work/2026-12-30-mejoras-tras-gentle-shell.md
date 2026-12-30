@@ -33,7 +33,7 @@ La primera parte, el revisor por riesgo (A1, A2, B2 y B5), está hecha en esta r
 - [x] H1 · Buscar no enseña lo que no se puede abrir — `previewer-private` y la sonda de Astra.
 - [x] H2 · La suite no escribe en `~/.bun/bin` ni `~/go/bin` — `previewer-private` y una escritura real en `~/.bun/bin`, rechazada.
 - [x] H3 · En Linux no se ven los procesos del usuario — `previewer-private` en macOS (también pasaba ahí) y en Ubuntu 24.04.
-- [ ] H4 · Una revisión antigua no tapa a la más reciente — orden de la cola. Blocked by: none.
+- [x] H4 · Una revisión antigua no tapa a la más reciente — `previewer-background` y la sonda de Astra.
 - [x] H5 · Las carpetas propias de Pi y Claude también se cierran — `previewer-private` y la sonda de Astra.
 - [ ] H6 · Dos peticiones simultáneas del mismo commit pagan una revisión. Blocked by: H4.
 - [ ] H7 · Un `stop` rechazado conserva la cola. Blocked by: none.

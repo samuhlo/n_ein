@@ -13,7 +13,7 @@ import { basename, dirname, join } from "node:path";
 import { channelDir } from "../../pi-package/models.ts";
 import { review, type ReviewOptions, type ReviewOutcome } from "./engine.ts";
 import { resolveRange, tryGit, type Range } from "./git.ts";
-import { BusyError, ReviewStore } from "./store.ts";
+import { BusyError, ReviewStore, type Queued } from "./store.ts";
 import { Herdr } from "./tui/herdr.ts";
 import { originsPath, rememberOrigin } from "./tui/origin.ts";
 
@@ -90,10 +90,10 @@ export async function reviewInTurn(options: ReviewOptions & { range: Range; sign
   try {
     const { id } = store.openSession({ repo: range.repo, branch: name, prUrl: options.prUrl });
     // Casi siempre no hay a quién esperar: se intenta y solo se hace cola si la rama está ocupada.
-    let waiting: ReturnType<ReviewStore["enqueue"]> | null = null;
+    let waiting: Queued | null = null;
     while (true) {
       try {
-        return await review({ ...options, risk: riskLine(waiting?.risk ?? risk), store, onStart: () => { if (waiting) store.dequeue(id, waiting); } });
+        return await review({ ...options, risk: riskLine(waiting?.risk ?? risk), store, turn: waiting ?? undefined });
       } catch (error) {
         if (!(error instanceof BusyError)) throw error;
       }

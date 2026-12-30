@@ -25,7 +25,7 @@ import { runSuite, suiteSection } from "./suite.ts";
 import { piRunner, type AgentRunner } from "./runner.ts";
 import type { ModelChoice } from "../../pi-package/models.ts";
 import { authorHere, reviewersFor } from "./reviewer.ts";
-import { ReviewStore, runDirOf, type Run, type RunResult, type Session, type StoredFinding } from "./store.ts";
+import { ReviewStore, runDirOf, type Queued, type Run, type RunResult, type Session, type StoredFinding } from "./store.ts";
 import type { ChainStage } from "./chains.ts";
 
 type Check = NonNullable<RunResult["checks"]>[number];
@@ -49,8 +49,8 @@ export type ReviewOptions = {
   runner?: AgentRunner;
   store?: ReviewStore;
   signal?: AbortSignal;
-  /** En cuanto la revisión consta como empezada. */
-  onStart?: () => void;
+  /** El sitio en la cola de quien esperó: lo deja al empezar, y sin él no empieza. */
+  turn?: Queued;
   timeoutMs?: number;
   probeTimeoutMs?: number;
   /** Tiempo para la suite del proyecto, sumadas la del head y la de la base. */
@@ -241,8 +241,7 @@ export async function review(options: ReviewOptions): Promise<ReviewOutcome> {
   const [chosen, backup] = options.model ? [{ model: options.model, thinking: "high" }, null] : reviewersFor(options.packageRoot, author);
   const model = chosen.model;
   const thinking = options.thinking ?? chosen.thinking;
-  const run = store.startRun({ sessionId: session.id, baseSha: range.baseSha, headSha: range.headSha, model, thinking, chain: options.chain, alone: !options.chain, risk: options.risk, author });
-  options.onStart?.();
+  const run = store.startRun({ sessionId: session.id, baseSha: range.baseSha, headSha: range.headSha, model, thinking, chain: options.chain, alone: !options.chain, turn: options.turn, risk: options.risk, author });
   const runDir = runDirOf(options.packageRoot, run.id);
   mkdirSync(runDir, { recursive: true, mode: 0o700 });
   log(`[REVIEW] >> RUN_START :: run: ${run.id.slice(0, 8)} | head: ${short(range.headSha)} | base: ${short(range.baseSha)} | model: ${model} | author: ${author ?? "unknown"} | spec: ${spec.source}`);

@@ -366,14 +366,18 @@ export class ReviewStore {
     this.db.query("UPDATE runs SET suite = ? WHERE id = ?").run(JSON.stringify(suite), runId);
   }
 
-  /** `alone`: no empieza si la sesión ya tiene otra en marcha. */
-  startRun(input: { sessionId: string; baseSha: string; headSha: string; model: string; thinking: string; alone?: boolean; risk?: string; author?: string | null;
+  /** `alone`: no empieza si la sesión ya tiene otra en marcha o esperando; `turn` es el sitio en la cola de quien empieza, y lo deja. */
+  startRun(input: { sessionId: string; baseSha: string; headSha: string; model: string; thinking: string; alone?: boolean; turn?: Queued; risk?: string; author?: string | null;
     chain?: { revisionId: string; position: number; token: string } }): Run {
     const id = randomUUID(), owner = JSON.stringify(self());
     if (input.alone) this.reap();
     this.db.transaction(() => {
       const busy = input.alone ? this.running(input.sessionId) : null;
       if (busy) throw new BusyError(`ya hay una revisión en marcha de esta rama, sobre ${busy.headSha.slice(0, 12)}; espera a que acabe o párala con «nein previewer stop»`);
+      // GUARD -> Quien llega cuando la rama queda libre no adelanta a quien esperaba: acabaría vigente la más antigua.
+      if (input.turn ? !this.holds(input.sessionId, input.turn) : input.alone && this.queued(input.sessionId))
+        throw new BusyError("hay otra revisión de esta rama esperando su turno; espera a que acabe o quítala con «nein previewer stop»");
+      if (input.turn) this.dequeue(input.sessionId, input.turn);
       if (input.chain) {
         const revision = this.db.query<{ session_id: string; plan: string; lease_token: string | null }, [string]>(
           "SELECT r.session_id,r.plan,c.lease_token FROM chain_revisions r JOIN chains c ON c.session_id=r.session_id WHERE r.id=?").get(input.chain.revisionId);
