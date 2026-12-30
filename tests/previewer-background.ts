@@ -189,6 +189,28 @@ try {
       sandbox: { kind: "none", wrap: () => { throw new Error("no ejecuta"); } }, runner: async () => ({ text, usage, error: null }) });
     const outcome = await direct();
     assert.deepEqual([outcome?.run.status, outcome?.run.risk, store.holds(sessionId, waiting), store.queued(sessionId)], ["done", "datos — anterior · entrega — reciente", false, null]);
+    const count = store.runs(sessionId).length;
+    assert.equal(await direct(), null, "los mismos commits no se revisan otra vez");
+    assert.equal(store.runs(sessionId).length, count);
+  }
+
+  // [FLOW] Dos sesiones que piden lo mismo a la vez pagan una revisión, y las dos lo saben
+  {
+    rmSync(gate);
+    const both = commit("pedido dos veces");
+    answer(both);
+    const asked = await Promise.all([1, 2].map(() => new Promise<{ code: number | null; said: string }>((done) => {
+      const child = spawn(bin, ["review", "--background", "--project", repo], { env, stdio: ["ignore", "pipe", "pipe"] });
+      let said = "";
+      for (const stream of [child.stdout, child.stderr]) stream.setEncoding("utf8").on("data", (part: string) => { said += part; });
+      child.once("close", (code) => done({ code, said }));
+    })));
+    assert.deepEqual(asked.map(({ code }) => code), [0, 0], JSON.stringify(asked));
+    for (const { said } of asked) assert.match(said, /revisando en segundo plano|ya se está revisando/);
+    writeFileSync(gate, "");
+    await until("la revisión compartida", () => last()?.headSha === both && last()?.status === "done");
+    await Bun.sleep(1_500);
+    assert.deepEqual([store.runs(last()!.sessionId).filter((item) => item.headSha === both).length, state().queued], [1, null]);
   }
 
   // [FLOW] Parar es no revisar: también se va lo que esperaba

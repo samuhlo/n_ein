@@ -35,7 +35,7 @@ La primera parte, el revisor por riesgo (A1, A2, B2 y B5), está hecha en esta r
 - [x] H3 · En Linux no se ven los procesos del usuario — `previewer-private` en macOS (también pasaba ahí) y en Ubuntu 24.04.
 - [x] H4 · Una revisión antigua no tapa a la más reciente — `previewer-background` y la sonda de Astra.
 - [x] H5 · Las carpetas propias de Pi y Claude también se cierran — `previewer-private` y la sonda de Astra.
-- [ ] H6 · Dos peticiones simultáneas del mismo commit pagan una revisión. Blocked by: H4.
+- [x] H6 · Dos peticiones simultáneas del mismo commit pagan una revisión — `previewer-background` y la sonda de Astra.
 - [ ] H7 · Un `stop` rechazado conserva la cola. Blocked by: none.
 - [ ] H8 · Parar espera a que muera todo el grupo. Blocked by: none.
 - [ ] H9 · `bun run ./archivo.ts` vale como suite. Blocked by: none.

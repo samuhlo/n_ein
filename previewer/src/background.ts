@@ -30,20 +30,25 @@ export const riskLine = (text: string): string => text.replace(/[\s\p{Cc}]+/gu, 
 
 const logPath = (packageRoot: string): string => join(channelDir(packageRoot), "previewer", "background.log");
 
+type Commits = { baseSha: string; headSha: string };
+const sameCommits = (one: Commits | null, other: Commits): boolean => one?.headSha === other.headSha && one.baseSha === other.baseSha;
+
 /** Lanza la revisión y dice en qué quedó; falla si no llegó a empezar. */
 export async function launch({ packageRoot, project, base, head, pr, risk }: Launch): Promise<string> {
   const range = resolveRange(project, { base, head }), name = range.branch || `detached@${range.headSha.slice(0, 12)}`;
   const said = (what: string, ...more: string[]): string => [`// 003 REVISOR · ${what} · ${name}`, ...more.map((line) => `▏ ${line}`)].join("\n");
   const store = ReviewStore.forPackage(packageRoot);
   try {
-    const session = store.findSession(range.repo, name);
-    const same = (one: { baseSha: string; headSha: string } | null): boolean => one?.headSha === range.headSha && one.baseSha === range.baseSha;
-    const running = session && store.running(session.id);
-    if (session && same(running)) return said(`${range.headSha.slice(0, 12)} ya se está revisando`);
-    if (session && same(store.queued(session.id))) return said(`${range.headSha.slice(0, 12)} ya está en cola`);
     // RUIDO -> Cerrar otra vez el mismo encargo no paga otra revisión de lo mismo; `review` a secas sí la repite.
-    if (session && store.runs(session.id).some((run) => run.status === "done" && same(run)))
-      return said(`${range.headSha.slice(0, 12)} ya está revisado`, "nein previewer la abre");
+    const already = (): string | null => {
+      const session = store.findSession(range.repo, name), sha = range.headSha.slice(0, 12);
+      if (!session) return null;
+      if (sameCommits(store.running(session.id), range)) return said(`${sha} ya se está revisando`);
+      if (sameCommits(store.queued(session.id), range)) return said(`${sha} ya está en cola`);
+      return store.runs(session.id).some((run) => run.status === "done" && sameCommits(run, range)) ? said(`${sha} ya está revisado`, "nein previewer la abre") : null;
+    };
+    const before = already();
+    if (before) return before;
 
     const path = logPath(packageRoot);
     mkdirSync(dirname(path), { recursive: true, mode: 0o700 });
@@ -57,9 +62,9 @@ export async function launch({ packageRoot, project, base, head, pr, risk }: Lau
       cwd: range.repo, detached: true, stdio: ["ignore", log, log], env: { ...process.env, ...(system ? { TMPDIR: system } : {}) },
     });
     closeSync(log);
-    let ended = false;
+    let ended = false, code: number | null = null;
     child.once("error", () => { ended = true; });
-    child.once("exit", () => { ended = true; });
+    child.once("exit", (status) => { ended = true; code = status; });
     const mine = () => {
       const opened = store.findSession(range.repo, name);
       return opened ? store.runs(opened.id).find((run) => run.owner?.pid === child.pid && run.status !== "failed") : undefined;
@@ -67,6 +72,9 @@ export async function launch({ packageRoot, project, base, head, pr, risk }: Lau
     const waiting = (): boolean => { const opened = store.findSession(range.repo, name); return !!opened && store.queued(opened.id)?.owner.pid === child.pid; };
     for (const limit = Date.now() + START_MS; !ended && !mine() && !waiting() && Date.now() < limit;) await Bun.sleep(100);
     if (ended && !mine()) {
+      // Otra sesión pidió lo mismo, o algo más nuevo, entre la consulta y el arranque: la suya vale por las dos.
+      const now = already() ?? (code === 0 ? said("la lleva otra revisión más nueva de la rama") : null);
+      if (now) return now;
       const lines = readFileSync(path).subarray(from).toString("utf8").trim().split("\n");
       throw new Error(lines.findLast((line) => line.startsWith("[ERR]"))?.replace(/^.*? reason: /, "") || `la revisión terminó sin empezar (${path})`);
     }
@@ -76,6 +84,7 @@ export async function launch({ packageRoot, project, base, head, pr, risk }: Lau
     if (herdr?.pane) try { rememberOrigin(herdr, { session: null, name, repo: range.repo }, originsPath(packageRoot)); } catch { /* queda la frase */ }
     const loose = (tryGit(range.repo, "status", "--porcelain") ?? "").split("\n").filter(Boolean).length;
     const unseen = loose > 0 && !head ? [`${loose} ${loose === 1 ? "archivo" : "archivos"} sin commit que esta revisión no ve`] : [];
+    const opened = store.findSession(range.repo, name), running = opened && store.running(opened.id);
     if (running && waiting()) return said("en cola", `ahora se revisa ${running.headSha.slice(0, 12)}; al acabar empieza sola con ${range.headSha.slice(0, 12)}`, ...unseen);
     return said("revisando en segundo plano", "tarda unos minutos y sigue aunque cierres la sesión; nein previewer la abre y nein previewer stop la para", ...unseen);
   } finally {
@@ -83,7 +92,7 @@ export async function launch({ packageRoot, project, base, head, pr, risk }: Lau
   }
 }
 
-/** Revisa los commits fijados cuando le toque; null si otra más nueva ocupó su sitio en la cola o la vaciaron. */
+/** Revisa los commits fijados cuando le toque; null si otra ya los lleva, una más nueva ocupó su sitio en la cola o la vaciaron. */
 export async function reviewInTurn(options: ReviewOptions & { range: Range; signal: AbortSignal; risk: string }): Promise<ReviewOutcome | null> {
   const { range, signal, risk } = options, name = range.branch || `detached@${range.headSha.slice(0, 12)}`;
   const store = ReviewStore.forPackage(options.packageRoot);
@@ -92,10 +101,17 @@ export async function reviewInTurn(options: ReviewOptions & { range: Range; sign
     // Casi siempre no hay a quién esperar: se intenta y solo se hace cola si la rama está ocupada.
     let waiting: Queued | null = null;
     while (true) {
+      store.reap();
+      // RUIDO -> Dos sesiones pueden pedir lo mismo a la vez: la segunda lo descubre aquí, ya con la primera apuntada.
+      if (store.runs(id).some((run) => (run.status === "running" || run.status === "done") && sameCommits(run, range))) {
+        if (waiting) store.dequeue(id, waiting);
+        return null;
+      }
       try {
         return await review({ ...options, risk: riskLine(waiting?.risk ?? risk), store, turn: waiting ?? undefined });
       } catch (error) {
         if (!(error instanceof BusyError)) throw error;
+        if (sameCommits(store.running(id), range)) continue;
       }
       waiting ??= store.enqueue(id, range, risk);
       while (store.running(id)) {
