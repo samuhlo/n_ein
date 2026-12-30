@@ -18,6 +18,8 @@ const STATUS = "nein-reviewer";
 const BIN = resolve(dirname(fileURLToPath(import.meta.url)), "../../bin/n-ein-previewer");
 const EVERY_MS = 15_000;
 const TIMEOUT_MS = 10_000;
+/** Consultas fallidas seguidas antes de dejar de seguir una revisión. */
+const GIVE_UP = 4;
 /** La línea con la que la orden dice de qué rama es la revisión que lanzó. */
 const LAUNCHED = /^\/\/ 003 REVISOR · .+ · (\S+)$/m;
 const run = promisify(execFile);
@@ -35,7 +37,7 @@ export function reviewerText({ running, last, unrated }: ReviewerState, now: num
 }
 
 export default function (pi: ExtensionAPI, { bin = BIN, everyMs = EVERY_MS }: { bin?: string; everyMs?: number } = {}) {
-  let project = "", witnessed = false, turn = 0;
+  let project = "", witnessed = false, turn = 0, failures = 0;
   let timer: ReturnType<typeof setTimeout> | undefined;
   const rest = (): void => { clearTimeout(timer); turn++; };
 
@@ -47,14 +49,17 @@ export default function (pi: ExtensionAPI, { bin = BIN, everyMs = EVERY_MS }: { 
       .then(({ stdout }) => JSON.parse(stdout) as ReviewerState).catch(() => undefined);
     // RUIDO -> Entre tanto se preguntó otra vez, o la sesión se cerró: vale la respuesta más nueva.
     if (mine !== turn) return;
+    failures = state ? 0 : failures + 1;
+    const again = (): void => { timer = setTimeout(() => void refresh(ctx), everyMs); timer.unref(); };
+    // BLINDAJE -> Un fallo suelto no termina la revisión: se deja lo que se veía y se vuelve a preguntar.
+    if (!state && witnessed && failures < GIVE_UP) return again();
     // Un worktree que ya no está deja paso a la carpeta de la sesión.
-    if (!state) project = "";
+    if (!state) { project = ""; witnessed = false; }
     const text = state && reviewerText(state, Date.now(), witnessed || state.running !== null);
     ctx.ui.setStatus(STATUS, text);
     if (state?.running) {
       witnessed = true;
-      timer = setTimeout(() => void refresh(ctx), everyMs);
-      timer.unref();
+      again();
     } else if (state && witnessed) {
       witnessed = false;
       if (text) ctx.ui.notify(`${text} · nein previewer`, state.last?.status === "failed" ? "warning" : "info");

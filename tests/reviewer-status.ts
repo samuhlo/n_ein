@@ -71,6 +71,11 @@ try {
   const before = asked().length;
   await until("más preguntas sin que nadie haga nada", () => asked().length > before + 1);
   assert.deepEqual(notices, []);
+  // Una consulta que falla suelta no borra lo que se veía ni pierde el final.
+  writeFileSync(answer, "roto");
+  const missed = asked().length;
+  await until("una consulta fallida", () => asked().length > missed + 1);
+  assert.equal(shown, "revisor · empezando");
   say(done(3));
   await until("el resultado", () => shown === "revisor · 3 por valorar");
   assert.deepEqual(notices, ["revisor · 3 por valorar · nein previewer"]);
@@ -80,7 +85,18 @@ try {
   assert.equal(asked().length, settled, "terminada, deja de preguntar");
   assert.equal(notices.length, 1);
 
-  // [FLOW] Una respuesta ilegible no borra ni rompe nada; cerrar o ir sin interfaz no deja nada preguntando
+  // [FLOW] Si no vuelve a contestar, el contador no se queda para siempre
+  say({ ...idle, running: { started: new Date().toISOString() } });
+  await emit("agent_end");
+  assert.equal(shown, "revisor · empezando");
+  rmSync(answer);
+  await until("el contador retirado", () => shown === undefined);
+  await Bun.sleep(100);
+  const given = asked().length;
+  await Bun.sleep(150);
+  assert.equal(asked().length, given, "y deja de preguntar");
+
+  // [FLOW] Una respuesta ilegible no rompe nada; cerrar o ir sin interfaz no deja nada preguntando
   writeFileSync(answer, "roto");
   await emit("agent_end");
   assert.equal(shown, undefined);

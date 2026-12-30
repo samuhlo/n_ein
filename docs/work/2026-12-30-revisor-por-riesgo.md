@@ -33,7 +33,7 @@ Costuras de prueba: `ReviewStore`, `review()` con agente falso, la CLI como proc
 - [x] T3 · Tests antes del modelo — `previewer-suite` con repositorios reales y pantallas nuevas del revisor.
 - [x] T4 · Estado en el carril — `reviewer-status`, pantallas nuevas de la sesión y dos lugares nuevos del launcher.
 - [x] T5 · Aceptación — tres encargos con Pi real (riesgo: lanzó; ninguno: ofreció; «no gastes»: no lanzó), dos revisiones reales en segundo plano y `check.sh` en verde en `791e088`.
-- [ ] T6 · Entorno limpio para la suite — sin credenciales de quien revisa. Blocked by: none.
+- [x] T6 · Entorno limpio para la suite — `previewer-suite`: siete variables ajenas no llegan; `PATH`, `HOME` y `CI`, sí.
 - [ ] T7 · `stop` solo para a su revisor — sin confirmar la identidad, se niega. Blocked by: none.
 - [ ] T8 · La revisión en segundo plano fija sus commits — los que había al pedirla. Blocked by: none.
 - [x] T9 · Suite que no existe en la base — `previewer-suite`: comando o script ausentes en la base dan «sin poder compararla».
