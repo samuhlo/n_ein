@@ -5,13 +5,13 @@
 // resultado y la revisión lo guarda aunque el modelo falle.
 // =============================================================================
 import { strict as assert } from "node:assert";
-import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { execFileSync, spawn } from "node:child_process";
+import { existsSync, mkdirSync, mkdtempSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { copiesRoot } from "../previewer/src/copy.ts";
 import { review, type ReviewOptions } from "../previewer/src/engine.ts";
-import type { Sandbox } from "../previewer/src/sandbox.ts";
+import { sandboxedOperations, type Sandbox } from "../previewer/src/sandbox.ts";
 import { runGrouped } from "../previewer/src/grouped.ts";
 import { ReviewStore } from "../previewer/src/store.ts";
 import { declaredSuite } from "../previewer/src/suite.ts";
@@ -136,9 +136,6 @@ try {
   // [FLOW] Si el modelo falla, el resultado de la suite no se pierde; parar la revisión para también la suite
   const failed = await run(project({ value: "good", "t.sh": SUITE }, { value: "bad", ...doc("`bash t.sh`") }), { runner: async () => { throw new Error("caído"); } });
   assert.deepEqual([failed.run.status, failed.suite?.outcome], ["failed", "regressed"]);
-  const controller = new AbortController(), began = Date.now();
-  setTimeout(() => controller.abort(), 500);
-  let asked = false;
   // Se pide antes de cortar: quien reparte trabajo en otros grupos, como scripts/suite.ts, puede llevarse lo suyo.
   const ready = join(area, "listo"), late = join(area, "tarde"), stop = new AbortController();
   const shared = runGrouped("/bin/bash", ["-c", `printf '%s' 'touch "${ready}"; sleep 1.5; touch "${late}"' | '${process.execPath}' '${join(packageRoot, "scripts/suite.ts")}'`], area, 20_000, stop.signal);
@@ -150,8 +147,35 @@ try {
   setTimeout(() => deaf.abort(), 200);
   await runGrouped("/bin/bash", ["-c", "trap '' TERM; while :; do sleep 0.1; done"], area, 60_000, deaf.signal);
   assert.ok(Date.now() - from < 10_000, "ignorar la petición no alarga la parada");
+  // Cuando la parada vuelve no queda nadie, tampoco quien trabaja callado y sin hacer caso: la orden puede salir ya.
+  const beat = join(area, "latido"), stubborn = `(trap '' TERM; while :; do echo x >> "${beat}"; sleep 0.05; done) >/dev/null 2>&1 & wait`;
+  const beats = (): number => (existsSync(beat) ? statSync(beat).size : 0);
+  const beating = async (): Promise<void> => { rmSync(beat, { force: true }); for (let tries = 0; tries < 200 && beats() < 4; tries++) await Bun.sleep(20); assert.ok(beats() >= 4, "la prueba necesita a alguien vivo"); };
+  const silent = async (): Promise<void> => { const heard = beats(); await Bun.sleep(400); assert.equal(beats(), heard, "sigue vivo después de parar"); };
+  for (const start of [
+    (signal: AbortSignal) => runGrouped("/bin/bash", ["-c", stubborn], area, 60_000, signal),
+    (signal: AbortSignal) => sandboxedOperations(injected).exec(stubborn, area, { onData: () => {}, signal }),
+  ]) {
+    const halt = new AbortController(), ending = start(halt.signal);
+    await beating();
+    halt.abort();
+    await ending;
+    await silent();
+  }
+  // Pi puede salir con una orden del revisor en marcha: se va con él.
+  const leaving = spawn(process.execPath, ["-e", `const { sandboxedOperations } = await import(${JSON.stringify(join(packageRoot, "previewer/src/sandbox.ts"))});
+    process.once("SIGTERM", () => process.exit(0));
+    await sandboxedOperations({ kind: "injected", wrap: (command) => ({ file: "/bin/bash", args: ["-c", command] }) }).exec(${JSON.stringify(stubborn)}, ${JSON.stringify(area)}, { onData() {} });`], { cwd: packageRoot, stdio: "ignore" });
+  const left = new Promise((done) => leaving.once("close", done));
+  await beating();
+  leaving.kill("SIGTERM");
+  await left;
+  await silent();
   await Bun.sleep(2_000);
   assert.ok(!existsSync(late), "ninguna prueba sigue viva");
+  const controller = new AbortController(), began = Date.now();
+  setTimeout(() => controller.abort(), 500);
+  let asked = false;
   const stopped = await run(project({ a: "1" }, { a: "2", ...doc("`sleep 30`") }), { signal: controller.signal, runner: async () => { asked = true; return { text, usage, error: null }; } });
   assert.deepEqual([stopped.run.status, asked, Date.now() - began < 15_000], ["cancelled", false, true], "parada durante la suite, no se llega al modelo");
   console.log("previewer suite: verde, regresión, heredada, sin ejecutar y parada OK");

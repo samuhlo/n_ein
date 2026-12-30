@@ -37,7 +37,7 @@ La primera parte, el revisor por riesgo (A1, A2, B2 y B5), está hecha en esta r
 - [x] H5 · Las carpetas propias de Pi y Claude también se cierran — `previewer-private` y la sonda de Astra.
 - [x] H6 · Dos peticiones simultáneas del mismo commit pagan una revisión — `previewer-background` y la sonda de Astra.
 - [x] H7 · Un `stop` rechazado conserva la cola — `previewer-background` y la sonda de Astra.
-- [ ] H8 · Parar espera a que muera todo el grupo. Blocked by: none.
+- [x] H8 · Parar espera a que muera todo el grupo — `previewer-suite` y la sonda de Astra; cubre también la salida de Pi.
 - [ ] H9 · `bun run ./archivo.ts` vale como suite. Blocked by: none.
 - [ ] H10 · Los avisos de la suite salen sin controles de terminal. Blocked by: none.
 - [ ] T2 · Cambios de toda la rama en el carril — P2. Blocked by: T1.

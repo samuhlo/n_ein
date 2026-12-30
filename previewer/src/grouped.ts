@@ -9,6 +9,7 @@ import { spawn } from "node:child_process";
 import { createInterface } from "node:readline";
 import { StringDecoder } from "node:string_decoder";
 import { cleanEnv } from "./private.ts";
+import { endGroup } from "./process.ts";
 import { PROBE_PREFIX } from "./probe-result.ts";
 
 const OUTPUT_LIMIT = 4_000;
@@ -32,19 +33,11 @@ export function runGrouped(file: string, args: string[], cwd: string, timeoutMs:
     // El resultado va por stdout, separado de las trazas; conservar dos basta para rechazar duplicados.
     lines.on("line", (line) => { if (line.startsWith(PROBE_PREFIX) && records.length < 2) records.push(line.length <= 4096 ? line : `${PROBE_PREFIX}<too long>`); });
     const collect = (text: string): void => { output = tail(output + text, OUTPUT_LIMIT * 2); };
-    const signalGroup = (name: NodeJS.Signals): void => {
-      try {
-        if (child.pid !== undefined) process.kill(-child.pid, name);
-      } catch {
-        // El grupo ya no existe.
-      }
-    };
-    // Se pide y después se corta: quien repartió trabajo en grupos propios solo puede pararlo él.
+    let ending: Promise<void> | undefined;
     const abort = (): void => {
       if (timedOut) return;
       timedOut = true;
-      signalGroup("SIGTERM");
-      setTimeout(() => signalGroup("SIGKILL"), STOP_GRACE_MS);
+      if (child.pid !== undefined) ending = endGroup(child.pid, STOP_GRACE_MS);
     };
     const timer = setTimeout(abort, timeoutMs);
     signal?.addEventListener("abort", abort, { once: true });
@@ -61,11 +54,13 @@ export function runGrouped(file: string, args: string[], cwd: string, timeoutMs:
       exit = { code, signal };
       clearTimeout(timer);
       // BLINDAJE -> Lo que la sonda dejó en segundo plano muere con ella; si no, retendría la salida abierta.
-      if (!timedOut) signalGroup("SIGKILL");
+      if (!timedOut && child.pid !== undefined) ending = endGroup(child.pid, 0);
     });
-    child.once("close", () => {
+    child.once("close", async () => {
       clearTimeout(timer);
       signal?.removeEventListener("abort", abort);
+      // BLINDAJE -> Cerrar la salida no es haber acabado: alguien callado puede seguir vivo, y quien espera sale del proceso.
+      await ending;
       collect(stdout.end() + stderr.end());
       done({ exitCode: timedOut || exit.signal ? null : exit.code, output: tail(output.trim(), OUTPUT_LIMIT), records, timedOut });
     });

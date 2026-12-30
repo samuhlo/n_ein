@@ -15,6 +15,7 @@ import { existsSync, realpathSync, statSync } from "node:fs";
 import { homedir, tmpdir } from "node:os";
 import { join } from "node:path";
 import type { BashOperations } from "@earendil-works/pi-coding-agent";
+import { endGroup } from "./process.ts";
 
 export type Sandbox = { kind: "sandbox-exec" | "bwrap" | "injected" | "none"; wrap: (command: string) => { file: string; args: string[] } };
 
@@ -90,33 +91,22 @@ export function sandboxedOperations(sandbox: Sandbox): BashOperations {
         }
         const { file, args } = sandbox.wrap(command);
         const child = spawn(file, args, { cwd, detached: true, env: cleanEnv({ ...process.env, ...options.env }), stdio: ["ignore", "pipe", "pipe"] });
-        let stopped = false;
-        const stop = (): void => {
-          if (stopped || child.pid === undefined) return;
-          stopped = true;
-          const group = -child.pid;
-          try {
-            process.kill(group, "SIGTERM");
-          } catch {
-            return;
-          }
-          setTimeout(() => {
-            try {
-              process.kill(group, "SIGKILL");
-            } catch {
-              // Ya terminó.
-            }
-          }, KILL_GRACE_MS).unref();
-        };
+        let ending: Promise<void> | undefined;
+        const stop = (): void => { if (child.pid !== undefined) ending ??= endGroup(child.pid, KILL_GRACE_MS); };
+        // BLINDAJE -> Pi puede salir sin esperar a sus órdenes: están en otro grupo y le sobrevivirían.
+        const leave = (): void => { try { if (child.pid !== undefined) process.kill(-child.pid, "SIGKILL"); } catch { /* ya terminó */ } };
+        process.once("exit", leave);
         const timer = options.timeout ? setTimeout(stop, options.timeout * 1000) : undefined;
         options.signal?.addEventListener("abort", stop, { once: true });
         child.stdout.on("data", options.onData);
         child.stderr.on("data", options.onData);
         child.once("error", reject);
-        child.once("close", (code) => {
+        child.once("close", async (code) => {
           if (timer) clearTimeout(timer);
           options.signal?.removeEventListener("abort", stop);
-          resolve({ exitCode: stopped ? 130 : code });
+          await ending;
+          process.off("exit", leave);
+          resolve({ exitCode: ending ? 130 : code });
         });
       });
     },

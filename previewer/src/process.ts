@@ -38,3 +38,16 @@ export function alive({ pid, identity }: Owner): boolean {
   const actual = identity ? identityOf(pid) : null;
   return !actual || actual === identity;
 }
+
+/**
+ * Para un grupo entero: se pide y, si alguien no hace caso, se corta. Se pide antes porque quien repartió trabajo
+ * en grupos propios solo puede pararlo él. Al volver no queda nadie: quien espera puede salir o borrar la copia.
+ */
+export async function endGroup(pid: number, graceMs: number): Promise<void> {
+  const send = (signal: NodeJS.Signals | 0): boolean => { try { return process.kill(-pid, signal); } catch { return false; } };
+  const gone = async (ms: number): Promise<void> => { for (const limit = Date.now() + ms; send(0) && Date.now() < limit;) await new Promise((next) => setTimeout(next, 25)); };
+  send("SIGTERM");
+  await gone(graceMs);
+  send("SIGKILL");
+  await gone(1_000);
+}
