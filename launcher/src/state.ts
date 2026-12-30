@@ -174,8 +174,11 @@ async function sessionRows(packageRoot: string, project: string, channel: string
 export function previewerItem(status: Record<string, unknown> | undefined): MenuItem {
   const item = (note: string, action = ""): MenuItem => ({ label: "Revisor", note, key: "r", action });
   if (!status?.head) return item("no disponible");
+  if (status.running) return item("revisando", "previewer:open");
   if (status.reviewed === status.head) return item(status.current === 0 ? "sin hallazgos" : status.current === 1 ? "1 vigente" : `${status.current} vigentes`, "previewer:open");
   if (status.reviewable !== true) return item("sin cambios propios");
+  const last = record(status.last);
+  if (last.status === "failed" && last.head === status.head) return item("la última no terminó · revisar otra vez", "previewer:review");
   return item(status.reviewed ? "volver a revisar" : "revisar la rama", "previewer:review");
 }
 

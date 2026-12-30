@@ -20,9 +20,9 @@ export default function (pi: ExtensionAPI) {
     const running = jobs?.list().filter((j) => j.status === "running") ?? [];
     context.ui.setStatus(
       "nein-jobs",
-      running.length
+      running.length > 1
         ? `${running.length} procesos · /nein:procesos`
-        : undefined,
+        : running[0] && `proceso ${running[0].label} · /nein:procesos`,
     );
   };
   const notify = ({ job, kind, lines }: Notice) => {

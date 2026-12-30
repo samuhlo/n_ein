@@ -8,6 +8,7 @@
       "./extensions/headings.ts",
       "./extensions/actions.ts",
       "./extensions/jobs.ts",
+      "./extensions/reviewer-status.ts",
       "./extensions/workspace.ts",
       "./extensions/tools-view.ts",
       "./extensions/router.ts",

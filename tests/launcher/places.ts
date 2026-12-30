@@ -91,5 +91,7 @@ export const places = (): Place[] => [
     project: { "WORK.md": "# Acuerdo\n\n## Acuerdo confirmado\nCopiar apuntes por fecha.\n" }, git: repository("main"), home: { "ajustes.json": "[]" },
   }, { N_EIN_PI_BIN: "$PAQUETE/bin/pi", N_EIN_MODELS_FILE: "$HOGAR/ajustes.json", N_EIN_LANG_FILE: "$HOGAR/no-hay.json" }),
   place("revisado y limpio", { root: { "runtime.json": PINS, "bin/n-ein-previewer": prints(JSON.stringify({ head: "b", reviewable: true, reviewed: "b", current: 0 })), "bin/n-ein-work": "#!/bin/sh\necho roto\n" }, project: { "docs/work/a.md": "Estado: activo · Rama: a\n", "docs/work/b.md": "Estado: activo · Rama: b\n" }, git: repository("main") }),
+  place("revisión en marcha", { root: { "runtime.json": PINS, "bin/n-ein-previewer": prints(JSON.stringify({ head: "b", reviewable: true, reviewed: null, running: { started: "2026-12-30T10:00:00Z", head: "b" }, last: null })) }, git: repository("main") }),
+  place("revisión sin terminar", { root: { "runtime.json": PINS, "bin/n-ein-previewer": prints(JSON.stringify({ head: "b", reviewable: true, reviewed: "a", running: null, last: { status: "failed", head: "b" } })) }, git: repository("main") }),
   place("un vigente", { root: { "runtime.json": PINS, "bin/n-ein-previewer": prints(JSON.stringify({ head: "b", reviewable: true, reviewed: "b", current: 1 })) }, project: { "encargo.md": WORK }, git: repository("main") }, { N_EIN_WORK_DOC: "encargo.md" }),
 ];

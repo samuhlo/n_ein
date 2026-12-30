@@ -136,14 +136,17 @@ if (positionals[0] === "status") {
     if (values.chain && !chain) reason = "cadena no registrada";
     const findings = session && store ? store.findings(session.id) : [];
     const running = session && store ? store.running(session.id) : null;
+    const last = session && store ? store.runs(session.id).findLast((run) => run.status !== "running") : null;
     const reviewed = values.chain && !chain?.complete ? null : session && store ? (store.runs(session.id).filter((run) => run.status === "done").at(-1)?.headSha ?? null) : null;
     store?.close();
     const open = findings.filter((item) => item.rating?.verdict !== "descartar");
     process.stdout.write(`${JSON.stringify({
       branch, head, reviewable: reason === "", reason, session: session?.id ?? null, reviewed,
       running: running && { started: running.started, head: running.headSha },
+      last: last ? { status: last.status, head: last.headSha } : null,
       current: open.filter((item) => item.current).length,
       unchecked: open.filter((item) => item.status === "unchecked").length,
+      unrated: open.filter((item) => item.current && !item.rating).length,
       selected: findings.filter((item) => item.selected && item.status !== "resolved").length,
       ...(values.chain ? { chain } : {}),
     })}\n`);
