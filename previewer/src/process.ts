@@ -29,6 +29,9 @@ function running(pid: number): boolean {
   }
 }
 
+/** Si se ha podido confirmar que es él: lo que hace falta para enviarle una señal. */
+export const confirmed = ({ pid, identity }: Owner): boolean => identity !== null && identityOf(pid) === identity;
+
 /** Si el proceso sigue siendo el que era. Lo que no se puede comprobar cuenta como vivo: no se le quita nada a nadie. */
 export function alive({ pid, identity }: Owner): boolean {
   if (!running(pid)) return false;

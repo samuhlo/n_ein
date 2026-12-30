@@ -58,6 +58,20 @@ try {
   assert.equal(last()?.status, "cancelled");
   assert.ok(!existsSync(copiesRoot(repo)), "la copia se borra");
 
+  // [FLOW] Sin poder confirmar que el pid sigue siendo del revisor, no se para nada
+  const victim = spawn("sleep", ["60"], { stdio: "ignore" });
+  const lent = store.startRun({ sessionId: store.findSession(repo, "feat/riesgo")!.id, baseSha: headSha, headSha, model: "m/x", thinking: "high" });
+  store.db.query("UPDATE runs SET owner=? WHERE id=?").run(JSON.stringify({ pid: victim.pid, identity: "Thu Jan  1 00:00:00 1970" }), lent.id);
+  const blind = join(area, "sin-ps");
+  mkdirSync(blind);
+  writeFileSync(join(blind, "ps"), "#!/bin/sh\nexit 1\n", { mode: 0o755 });
+  const unsure = spawnSync(bin, ["stop", "--project", repo], { env: { ...env, PATH: `${blind}:${env.PATH}` }, encoding: "utf8" });
+  await Bun.sleep(100);
+  assert.deepEqual([unsure.status, victim.signalCode, victim.exitCode], [1, null, null], "el proceso ajeno sigue vivo");
+  assert.match(unsure.stderr, /no se puede confirmar qué proceso la lleva/);
+  victim.kill();
+  store.finishRun(lent.id, { status: "cancelled" });
+
   // [FLOW] Una que muere sin cerrarse queda interrumpida para quien la mire, y se puede repetir
   const killed = spawn(bin, ["review", "--no-open", "--project", repo], { env, stdio: "ignore" });
   const dead = new Promise((done) => killed.once("close", done));

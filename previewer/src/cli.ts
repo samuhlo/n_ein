@@ -17,6 +17,7 @@ import { probeLabel } from "./probe-result.ts";
 import { headline } from "./suite.ts";
 import { current as currentOf, resolveRange } from "./git.ts";
 import { handoffBrief } from "./handoff.ts";
+import { confirmed } from "./process.ts";
 import { sandboxFor } from "./sandbox.ts";
 import { ReviewStore, runDirOf, storePath } from "./store.ts";
 import { ChainStore, planChain, reviewChain } from "./chains.ts";
@@ -165,8 +166,8 @@ if (positionals[0] === "stop") {
     const session = values.chain ? new ChainStore(store).find(repo, values.chain) : store.findSession(repo, branch);
     const run = session && store.running(session.id);
     if (!run) { console.log(`// 003 REVISOR · no hay ninguna revisión en marcha · ${name}`); process.exit(0); }
-    // FAIL CLOSED -> Sin poder identificar al proceso, el pid podría ser ya de otro.
-    if (!run.owner?.identity) throw new Error("no se sabe qué proceso la lleva");
+    // FAIL CLOSED -> Sin confirmar la identidad, el pid podría ser ya de otro. Que no conste muerto no basta.
+    if (!run.owner || !confirmed(run.owner)) throw new Error("no se puede confirmar qué proceso la lleva; no se para nada");
     process.kill(run.owner.pid, "SIGTERM");
     const limit = Date.now() + STOP_MS;
     while (store.run(run.id)?.status === "running" && Date.now() < limit) await Bun.sleep(100);
