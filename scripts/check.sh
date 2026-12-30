@@ -78,6 +78,7 @@ bun run tests/jobs-pi.ts
 bun run tests/permissions.ts
 bun run tests/guard.ts
 bun run tests/guard-pi.ts
+bun run tests/commits.ts
 bun run tests/usage.ts
 bun run tests/usage-pi.ts
 bun run tests/usage-resume.ts

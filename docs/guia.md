@@ -64,6 +64,12 @@ Un encargo que no se puede retomar con la petición y `git diff` (varias sesione
 
 La memoria duradera del proyecto vive en su glosario, decisiones y referencias de `AGENTS.md`; al iniciar una sesión se recupera solo lo pertinente. Antes de sustituir un `WORK.md` terminado, el agente conserva las decisiones reutilizables con su razón y referencia al commit. Las preferencias que pides recordar viven en `~/.n_ein/preferences.md`, común a Pi y Claude y fuera de los canales reemplazables; `N_EIN_PREFERENCES_FILE` permite otro archivo explícito. No se importa la configuración global de otros agentes, tampoco tu `~/.claude/CLAUDE.md` en las sesiones de Claude, no se crea el archivo al leerlo y las preferencias no autorizan operaciones. El idioma elegido y las convenciones explícitas del proyecto prevalecen.
 
+### Al hacer commit
+
+En Pi y en `nein tui`, un commit que añade marcas de conflicto (`<<<<<<<`, `=======`, `>>>>>>>`) no se hace, y ein recibe el fichero y la línea. Si la misma orden ejecuta antes algo que podría quitarlas, el commit se hace y, si siguen ahí, ein lo sabe después para corregirlo. Un fichero que las lleva a propósito, como un caso de prueba, se declara en `.gitattributes` con `conflict-marker-size`.
+
+Cuando una rama se hace grande se revisa peor. Al pasar de 777 líneas cambiadas, sin contar documentación ni lockfiles, sale un aviso, una sola vez, y ein te propone cerrar ahí o llevar lo que falta a otra rama. Tú decides: no bloquea nada. `/limite 500` cambia el número, `/limite no` lo apaga y `/limite` dice cómo está. En la rama principal no se cuenta. En Claude Code no hay avisos al hacer commit.
+
 ### Contexto recortado
 
 Para reducir la relectura del contexto, Pi sustituye búsquedas recuperables por una nota tras la primera edición y lecturas de código tras un commit con tareas pendientes. Conserva documentación Markdown y referencias de skills, también leídas por shell, errores y resultados de comprobaciones. Los comandos mixtos o dinámicos y los scripts sin llamadas conocidas se conservan; consultar el historial de Git no activa el recorte. Este mecanismo reduce contexto, pero su ahorro y calidad se miden por encargos completos, no por el tamaño retirado.
