@@ -28,6 +28,8 @@ const PRIVATE_INSIDE = [
   "Library/Keychains", "Library/Application Support", "Library/Cookies", "Library/Containers", "Library/Group Containers", "Library/Mobile Documents", "Library/Mail", "Library/Messages",
   ".local/share/opencode", ".local/share/keyrings", ".local/share/atuin", ".local/share/fish", ".cache/huggingface/token", ".cargo/credentials.toml", ".gradle/gradle.properties", ".m2/settings.xml",
 ];
+/** Pi y Claude pueden guardar sesiones y credenciales donde digan estas variables. */
+const AGENT_HOMES = ["N_EIN_AGENT_DIR", "N_EIN_CLAUDE_DIR", "PI_CODING_AGENT_DIR", "PI_CODING_AGENT_SESSION_DIR", "CLAUDE_CONFIG_DIR"];
 /** Dentro de lo cerrado, lo que las herramientas necesitan: la configuración de Git y lo que n_ein instala. */
 const OPEN_NEIN = ["runtimes", "installations", "cache", "dev/go-cache", "dev/toolchain"];
 /** Las claves en la raíz del propio proyecto: la copia no las lleva, el original sí. */
@@ -46,6 +48,7 @@ export function privatePaths(copy: string, origin: string, home = homedir()): Pr
       ...names(home).filter((name) => PRIVATE_HOME.test(name)).map((name) => join(home, name)),
       ...PRIVATE_INSIDE.map((path) => join(home, path)),
       nein,
+      ...AGENT_HOMES.flatMap((name) => process.env[name] || []),
       ...names(origin).filter((name) => PROJECT_ENV.test(name)).map((name) => join(origin, name)),
     ]),
     open: real([copy, join(home, ".config/git"), ...OPEN_NEIN.map((path) => join(nein, path))]),

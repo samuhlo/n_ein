@@ -20,6 +20,9 @@ if (!process.env.NEIN_TEST_HOME) {
 }
 const SECRET = [".ssh/id_ed25519", ".aws/credentials", ".config/gh/hosts.yml", ".git-credentials-copia", ".claude.json", ".codex/auth.json", ".n_ein/preview/pi-agent/auth.json", ".zsh_history", ".npmrc",
   "Library/Application Support/x/cookies", ".local/share/opencode/auth.json", "proyecto/.env", "proyecto/.env.local"];
+/** Carpetas de Pi y de Claude fuera de los sitios habituales, como las que admite el lanzador. */
+const MOVED = { N_EIN_AGENT_DIR: "agentes/pi", N_EIN_CLAUDE_DIR: "agentes/claude", CLAUDE_CONFIG_DIR: "agentes/otro-claude" };
+for (const [name, path] of Object.entries(MOVED)) { SECRET.push(`${path}/auth.json`); process.env[name] = join(home, path); }
 const NEEDED = [".config/git/config", ".n_ein/runtimes/pi/x", ".n_ein/dev/go-cache/x", ".bun/bin/x", ".gitconfig", "proyecto/README.md", "proyecto-worktrees/previewer-x/.env"];
 for (const path of [...SECRET, ...NEEDED]) { mkdirSync(dirname(join(home, path)), { recursive: true }); writeFileSync(join(home, path), "contenido"); }
 
