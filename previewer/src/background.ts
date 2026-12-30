@@ -43,8 +43,9 @@ export async function launch({ packageRoot, project, base, head, pr, risk }: Lau
     mkdirSync(dirname(path), { recursive: true, mode: 0o700 });
     const log = openSync(path, existsSync(path) && statSync(path).size > LOG_BYTES ? "w" : "a", 0o600), from = statSync(path).size;
     const { N_EIN_SYSTEM_TMPDIR: system } = process.env;
-    const child = spawn(process.execPath, [join(packageRoot, "previewer/src/cli.ts"), "review", "--no-open", "--detached", "--project", range.repo,
-      ...Object.entries({ base, head, pr, risk }).flatMap(([key, value]) => (value ? [`--${key}=${value}`] : []))], {
+    const child = spawn(process.execPath, [join(packageRoot, "previewer/src/cli.ts"), "review", "--no-open", "--project", range.repo,
+      `--detached=${JSON.stringify(range)}`,
+      ...Object.entries({ pr, risk }).flatMap(([key, value]) => (value ? [`--${key}=${value}`] : []))], {
       // BLINDAJE -> Grupo propio: quien mate los comandos del agente no la alcanza. Y el temporal del sistema, porque
       // el de la sesión se borra cuando ella termina.
       cwd: range.repo, detached: true, stdio: ["ignore", log, log], env: { ...process.env, ...(system ? { TMPDIR: system } : {}) },

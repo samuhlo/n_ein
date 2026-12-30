@@ -122,6 +122,20 @@ try {
   assert.ok(!existsSync(copiesRoot(repo)));
   assert.equal(readOrigin(join(area, "home/dev/previewer/herdr-origins.json"), `${repo}#feat/riesgo`)?.pane, "w1:p1", "`a` sabe a qué agente devolver la selección");
 
+  // [FLOW] Revisa los commits que había al pedirla, aunque la rama avance antes de que arranque
+  const asked = commit("lo pedido");
+  answer(asked);
+  const real = Bun.which("git")!, moving = join(area, "git-que-avanza"), moved = join(area, "avanzada");
+  mkdirSync(moving);
+  // Justo después de que la orden lea la base, lo último que lee, entra otro commit.
+  writeFileSync(join(moving, "git"), `#!/bin/sh\n"${real}" "$@"; code=$?\nif [ "$1" = merge-base ] && [ ! -f "${moved}" ]; then touch "${moved}"; "${real}" -C "${repo}" -c user.name=t -c user.email=t@t -c commit.gpgsign=false commit -q --allow-empty -m tarde >&2; fi\nexit $code\n`, { mode: 0o755 });
+  const pinned = spawnSync(bin, ["review", "--background", "--project", repo], { env: { ...env, PATH: `${moving}:${env.PATH}` }, encoding: "utf8", timeout: 30_000 });
+  assert.equal(pinned.status, 0, pinned.stderr);
+  assert.notEqual(git("rev-parse", "HEAD"), asked, "la rama avanzó");
+  await until("la revisión de lo pedido", () => last()?.status === "done");
+  assert.equal(last()?.headSha, asked);
+  assert.equal(store.findSession(repo, "feat/riesgo")?.id, last()?.sessionId, "sigue siendo la sesión de la rama");
+
   // [FLOW] Lo que impide empezar se dice en la orden, no en un registro que nadie mira
   git("switch", "-q", "main");
   const nothing = run("review", "--background");

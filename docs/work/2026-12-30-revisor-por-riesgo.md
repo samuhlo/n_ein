@@ -35,7 +35,7 @@ Costuras de prueba: `ReviewStore`, `review()` con agente falso, la CLI como proc
 - [x] T5 · Aceptación — tres encargos con Pi real (riesgo: lanzó; ninguno: ofreció; «no gastes»: no lanzó), dos revisiones reales en segundo plano y `check.sh` en verde en `791e088`.
 - [x] T6 · Entorno limpio para la suite — `previewer-suite`: siete variables ajenas no llegan; `PATH`, `HOME` y `CI`, sí.
 - [x] T7 · `stop` solo para a su revisor — `previewer-background`: con el pid de otro proceso y sin `ps`, se niega y el otro sigue vivo.
-- [ ] T8 · La revisión en segundo plano fija sus commits — los que había al pedirla. Blocked by: none.
+- [x] T8 · La revisión en segundo plano fija sus commits — `previewer-background`: la rama avanza justo tras la orden y se revisa lo pedido.
 - [x] T9 · Suite que no existe en la base — `previewer-suite`: comando o script ausentes en la base dan «sin poder compararla».
 - [x] T10 · El contador aguanta un fallo suelto — `reviewer-status`: sigue preguntando, avisa al acabar y se rinde a la cuarta seguida.
 - [ ] T11 · La suite de n_ein dentro del aislamiento — sin `ps`, sus comprobaciones se saltan y lo dicen. Blocked by: none.

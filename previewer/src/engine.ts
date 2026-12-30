@@ -35,6 +35,8 @@ export type ReviewOptions = {
   cwd: string;
   base?: string;
   head?: string;
+  /** Commits ya fijados por quien la lanzó: no se vuelven a resolver, aunque la rama haya avanzado. */
+  range?: Range;
   prUrl?: string;
   /** El riesgo alto que declaró el encargo: por ahí empieza el revisor. */
   risk?: string;
@@ -233,7 +235,7 @@ async function rerunProbe(context: ProbeContext, proposed: NonNullable<ProposedF
 
 export async function review(options: ReviewOptions): Promise<ReviewOutcome> {
   const log = options.log ?? ((line: string) => process.stderr.write(`${line}\n`));
-  const range = resolveRange(options.cwd, { base: options.base, head: options.head });
+  const range = options.range ?? resolveRange(options.cwd, { base: options.base, head: options.head });
   const store = options.store ?? ReviewStore.forPackage(options.packageRoot);
   const chosen = options.model ? { model: options.model, thinking: "high" } : reviewerChoice(options.packageRoot);
   const model = chosen.model;

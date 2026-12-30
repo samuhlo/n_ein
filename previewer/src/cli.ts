@@ -15,7 +15,7 @@ import { announce, launch, riskLine } from "./background.ts";
 import { review } from "./engine.ts";
 import { probeLabel } from "./probe-result.ts";
 import { headline } from "./suite.ts";
-import { current as currentOf, resolveRange } from "./git.ts";
+import { current as currentOf, resolveRange, type Range } from "./git.ts";
 import { handoffBrief } from "./handoff.ts";
 import { confirmed } from "./process.ts";
 import { sandboxFor } from "./sandbox.ts";
@@ -48,8 +48,8 @@ const options = () => parseArgs({
     "no-open": { type: "boolean", default: false },
     risk: { type: "string" },
     background: { type: "boolean", default: false },
-    // La pone `--background` en el proceso que sigue solo: al acabar, avisa.
-    detached: { type: "boolean", default: false },
+    // La pone `--background` en el proceso que sigue solo, con los commits que fijó: al acabar, avisa.
+    detached: { type: "string" },
     once: { type: "boolean", default: false },
   },
 });
@@ -63,7 +63,7 @@ if (!VERBS.includes(positionals[0] ?? "")) refuse();
 if ((values.chain && !["open", "handoff", "status", "stop"].includes(positionals[0]!))
   || ((values.file || values.plan || values.again) && positionals[0] !== "chain")
   || (positionals[0] === "chain" && (values.base || values.head || values.pr))
-  || ((values.risk !== undefined || values.background || values.detached) && positionals[0] !== "review")
+  || ((values.risk !== undefined || values.background || values.detached !== undefined) && positionals[0] !== "review")
   || (values.background && (values.json || values["no-open"]))
   || (values.once && positionals[0] !== "open")) refuse();
 
@@ -248,6 +248,7 @@ for (const signal of ["SIGINT", "SIGTERM"] as const) process.once(signal, () => 
 try {
   const outcome = await review({
     packageRoot, cwd: values.project ?? process.cwd(), base: values.base, head: values.head, prUrl: values.pr, risk,
+    range: values.detached === undefined ? undefined : JSON.parse(values.detached) as Range,
     signal: controller.signal,
   });
   if (values.detached) await announce(outcome);
