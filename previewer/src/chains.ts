@@ -180,9 +180,10 @@ export async function reviewChain(options: ChainOptions): Promise<{ session: Ses
   const store = options.store ?? ReviewStore.forPackage(options.packageRoot);
   const ownStore = !options.store;
   const chains = new ChainStore(store);
-  // Reanudar una cadena desde otro agente no cambia quién escribió sus tramos.
+  // Reanudar una cadena desde otro agente no cambia quién escribió sus tramos; repetirla sí puede, y sin saberlo vale el de antes.
   const known = chains.find(plan.repo, plan.name);
-  const author = options.author ?? (known && !options.again ? store.author(known.id) : null) ?? authorHere();
+  const before = known ? store.author(known.id) : null;
+  const author = options.author ?? (options.again ? authorHere() ?? before : before ?? authorHere());
   const fingerprint = () => {
     // El modelo pedido forma parte de la evaluación: cambiar de revisor abre otra.
     const chosen = options.model ? { model: options.model, thinking: "high" } : reviewersFor(options.packageRoot, author)[0];
