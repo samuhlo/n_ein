@@ -80,9 +80,11 @@ export default function (pi: ExtensionAPI) {
         }
         stream.push({ type: "start", partial });
         await pause();
-        if (asked === "login caducado") {
-          await text(EXPIRED);
-          stream.push({ type: "error", reason: "error", error: { ...partial, stopReason: "error", errorMessage: EXPIRED } });
+        if (asked.startsWith("login caducado")) {
+          // El puente repite el fallo como respuesta; los demás solo dan el error.
+          const google = asked.endsWith("google"), errorMessage = google ? "401 Invalid authentication credentials. Run /login to sign in again." : EXPIRED;
+          if (!google) await text(EXPIRED);
+          stream.push({ type: "error", reason: "error", error: { ...partial, provider: google ? "google-ai-ultra" : "claude-bridge", stopReason: "error", errorMessage } });
           stream.end();
           return;
         }

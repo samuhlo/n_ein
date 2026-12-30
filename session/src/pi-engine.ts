@@ -30,7 +30,7 @@ function told(message: Message, replay: boolean): EngineEvent[] {
     });
     const calls = message.content.flatMap((block): EngineEvent[] =>
       replay && block.type === "toolCall" ? [{ type: "toolStart", id: block.id, name: clean(block.name), args: cleanArgs(block.arguments) }] : []);
-    return [{ type: "message", blocks, stop: message.stopReason, error: clean(message.errorMessage ?? "") }, ...calls];
+    return [{ type: "message", blocks, stop: message.stopReason, error: clean(message.errorMessage ?? ""), provider: message.provider }, ...calls];
   }
   if (message.role !== "toolResult" || !replay) return [];
   return [{

@@ -114,7 +114,7 @@ const spanish = {
     return "modelo: " + model + " · " + level;
   },
   logIn: "sin credenciales: inicia sesión con nein-setup o desde la TUI de Pi",
-  claudeLogIn: "inicia sesión en el Claude de n_ein: abre nein --runtime claude en otra terminal, escribe /login y reenvía aquí tu mensaje",
+  claudeLogIn: (command: string) => `inicia sesión en el Claude de n_ein: abre ${command} en otra terminal, escribe /login y reenvía aquí tu mensaje`,
   keysReopen: "r reabre la sesión · otra tecla sale",
   tooSmall: "terminal demasiado pequeña",
   retrying: "reintentando", compacting: "compactando el contexto", recovering: "recuperando la sesión",
@@ -323,7 +323,7 @@ const english: Words = {
     return "model: " + model + " · " + level;
   },
   logIn: "no credentials: log in with nein-setup or from Pi's own TUI",
-  claudeLogIn: "log in to n_ein's Claude: open nein --runtime claude in another terminal, type /login and resend your message here",
+  claudeLogIn: (command: string) => `log in to n_ein's Claude: open ${command} in another terminal, type /login and resend your message here`,
   keysReopen: "r reopens the session · any other key quits",
   tooSmall: "terminal too small",
   retrying: "retrying", compacting: "compacting the context", recovering: "recovering the session",

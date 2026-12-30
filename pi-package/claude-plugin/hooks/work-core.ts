@@ -53,10 +53,17 @@ const WAITING = /\s[—–-]\s*(?:en espera|espera|waiting)\s*:\s*(.*)$/i;
 const DROPPED = /\s[—–-]\s*(?:descartada|dropped)\s*:/i;
 const STATE_MARK = /\s[—–-]\s*(?:en espera|espera|waiting|descartada|dropped)\s*:.*$/i;
 
+// Las secuencias de terminal, cerradas o a medias, y lo suelto que cambia lo que se ve. Ninguna pasa de línea: los números de línea son los del fichero.
+const SEQUENCES = /\x1b\[[0-?]*[ -/]*[@-~]|\x1b[\]P^_X][^\x07\x1b\r\n]*(?:\x07|\x1b\\)?|\x1b[ -/]*[0-~]?/g;
+const CONTROLS = /[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x9f\u202a-\u202e\u2066-\u2069]/g;
+
+/** [AUTH] El documento lo escribe quien haga el proyecto y acaba pintado en la terminal: se lee sin órdenes para ella. */
+const plain = (content: string): string => content.replace(SEQUENCES, "").replace(CONTROLS, "");
+
 export function parseTasks(content: string): WorkTask[] {
   const tasks: WorkTask[] = [];
   let inChecklist = false;
-  for (const [line, text] of content.split(/\r?\n/).entries()) {
+  for (const [line, text] of plain(content).split(/\r?\n/).entries()) {
     if (TASKS_HEADING.test(text)) { inChecklist = true; continue; }
     if (/^#{1,2}\s+/.test(text)) inChecklist = false;
     if (!inChecklist) continue;
@@ -72,7 +79,7 @@ export function parseTasks(content: string): WorkTask[] {
 
 /** El cuerpo de una sección `## Título`, hasta la siguiente de nivel 1 o 2. */
 export function section(content: string, ...titles: string[]): string {
-  const lines = content.split(/\r?\n/);
+  const lines = plain(content).split(/\r?\n/);
   const wanted = titles.map((title) => `## ${title}`.toLowerCase());
   const start = lines.findIndex((line) => wanted.includes(line.trim().toLowerCase()));
   if (start < 0) return "";
@@ -91,7 +98,7 @@ function normalStatus(value: string): WorkStatus {
 /** Las líneas entre el título y la primera sección: `Estado: activo · Rama: feat/x`, `Objetivo: …`. */
 export function parseHeader(content: string): WorkHeader {
   const header: WorkHeader = { status: "", branch: "", authorization: "", objective: "", next: "", tests: "" };
-  for (const line of content.split(/\r?\n/)) {
+  for (const line of plain(content).split(/\r?\n/)) {
     if (/^##\s/.test(line)) break;
     const text = line.trim();
     // Solo las claves cortas comparten línea con « · »; un objetivo o una autorización es texto libre.
@@ -119,13 +126,13 @@ export function parseHeader(content: string): WorkHeader {
 
 /** El título del documento, sin marcas: lo que dice de qué va el encargo. */
 export function docTitle(content: string): string {
-  const heading = /^#\s+(.+)$/m.exec(content)?.[1];
+  const heading = /^#\s+(.+)$/m.exec(plain(content))?.[1];
   return heading ? heading.replace(/\*\*|__|`/g, "").trim() : "WORK.md";
 }
 
 /** Lo vivo: hasta el registro; en el formato anterior, todo menos la evidencia. */
-function liveText(content: string): string {
-  const lines = content.split(/\r?\n/);
+function liveText(text: string): string {
+  const content = plain(text), lines = content.split(/\r?\n/);
   const heading = (titles: string[]) => (line: string) => titles.some((title) => line.trim().toLowerCase() === `## ${title.toLowerCase()}`);
   const log = lines.findIndex(heading(LOG_TITLES));
   if (log >= 0) return lines.slice(0, log).join("\n").trim();

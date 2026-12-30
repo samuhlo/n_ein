@@ -12,7 +12,7 @@ import { focusOf, isFinished, parseTasks, parseWork, section, taskLabel, taskPar
 import { record, str } from "../../pi-package/claude-plugin/hooks/receipt-core.ts";
 import { resolveShownDoc } from "../../pi-package/extensions/work-doc.ts";
 import { sessionsIn, type SavedIn } from "../../session/src/saved.ts";
-import { oneLine } from "../../session/src/text.ts";
+import { clean, oneLine } from "../../session/src/text.ts";
 import { claudeBinary, home, managed, readJSON } from "./home.ts";
 import { parseVersion } from "./release.ts";
 import { pinsFrom, type Pins } from "./update.ts";
@@ -27,8 +27,10 @@ export type AppState = { views: View[]; menu: MenuItem[]; home: Home };
 
 const COMMAND_MS = 3_000;
 const UNKNOWN = "desconocido";
+/** [AUTH] Una carpeta, un fichero o la salida de un programa pueden traer órdenes para la terminal: se enseñan sin ellas y en una línea. */
+const shown = (text: string): string => clean(text).replaceAll("\n", " ");
 const known = (value: string): string => value.trim() || UNKNOWN;
-const row = (label: string, value: string, source: string, action = ""): Row => ({ label, value, source, action });
+const row = (label: string, value: string, source: string, action = ""): Row => ({ label: shown(label), value: shown(value), source: shown(source), action });
 
 /** Lo que escribe un programa, o nada si no está, falla o tarda. */
 async function output(cwd: string, bin: string, ...args: string[]): Promise<string> {
@@ -239,7 +241,7 @@ export async function loadState(packageRoot: string, project: string): Promise<A
   const asks = parseVersion(version) !== undefined && (channel === "preview" || channel === "stable");
   return {
     menu,
-    home: { name: basename(project), branch, changes: branch === UNKNOWN ? "sin Git" : paths ? `${paths} sin confirmar` : "limpio", channel, version, runtimes },
+    home: { name: shown(basename(project)), branch: shown(branch), changes: branch === UNKNOWN ? "sin Git" : paths ? `${paths} sin confirmar` : "limpio", channel, version, runtimes },
     views: [
       { title: "INICIO", rows: [] },
       { title: "ESTADO", rows: [
