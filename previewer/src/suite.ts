@@ -40,9 +40,11 @@ const UNRUNNABLE = new Set([126, 127]);
 
 type Files = Partial<Record<string, string>>;
 
-/** Lo que ejecuta un script de package.json; vacío si no está o el manifiesto no se entiende. */
+/** Lo que ejecuta un script de package.json; vacío si no está, si es el de ejemplo de `npm init` o si el manifiesto no se entiende. */
 function scriptIn(manifest: string | null, name: string): string {
-  try { return str(record(record(JSON.parse(manifest ?? "{}")).scripts)[name]); } catch { return ""; }
+  let script = "";
+  try { script = str(record(record(JSON.parse(manifest ?? "{}")).scripts)[name]); } catch { /* ilegible: no declara nada */ }
+  return /no test specified/.test(script) ? "" : script;
 }
 
 /** El script de package.json que un comando nombra y no está: `npm test`, `pnpm run check`. Vacío si se puede ejecutar o no se sabe. */
@@ -63,7 +65,7 @@ export function declaredSuite(workDoc: string | null, files: Files): { command: 
   const command = (/`([^`]+)`/.exec(said)?.[1] ?? said.replace(/\s+\(.*$/, "")).trim();
   if (command) return { command, from: "Tests:" };
   const script = scriptIn(files[MANIFEST] ?? null, "test");
-  if (!script || /no test specified/.test(script)) return null;
+  if (!script) return null;
   return { command: MANAGERS.find(({ lock }) => files[lock] !== undefined)?.test ?? "npm test", from: MANIFEST };
 }
 

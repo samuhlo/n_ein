@@ -111,6 +111,11 @@ try {
   const unscripted = await run(project({ "package.json": "{}" }, { "package.json": JSON.stringify({ scripts: { test: "exit 3" } }) }));
   assert.deepEqual([unscripted.suite?.outcome, /en la base, .*no declara/.test(unscripted.suite?.reason ?? "")], ["failed", true], JSON.stringify(unscripted.suite));
 
+  // El script de ejemplo de `npm init` tampoco eran pruebas.
+  const example = JSON.stringify({ scripts: { test: 'echo "Error: no test specified" && exit 1' } });
+  const started = await run(project({ "package.json": example }, { "package.json": JSON.stringify({ scripts: { test: "exit 3" } }) }));
+  assert.deepEqual([started.suite?.outcome, /en la base, .*no declara/.test(started.suite?.reason ?? "")], ["failed", true], JSON.stringify(started.suite));
+
   // Igual si el script se nombra en `Tests:`: el gestor sale con 1, como un fallo de verdad.
   for (const command of ["npm test", "npm run comprueba"]) {
     const name = command.split(" ").at(-1)!;
