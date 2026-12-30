@@ -185,7 +185,7 @@ export async function reviewChain(options: ChainOptions): Promise<{ session: Ses
     const hash = createHash("sha256").update(JSON.stringify([plan, chosen.model, options.thinking ?? chosen.thinking]));
     for (const path of ["runtime.json", "previewer/src/engine.ts", "previewer/src/chains.ts", "previewer/src/store.ts",
       "previewer/src/probe-result.ts", "previewer/src/report.ts", "previewer/agent/reviewer.md", "previewer/src/runner.ts",
-      "previewer/agent/guard.ts", "previewer/src/guard-rules.ts", "previewer/src/sandbox.ts", "previewer/src/process.ts",
+      "previewer/agent/guard.ts", "previewer/src/guard-rules.ts", "previewer/src/sandbox.ts", "previewer/src/process.ts", "previewer/src/suite.ts", "previewer/src/grouped.ts",
       "pi-package/persona.md", "pi-package/extensions/codegraph.ts", "launcher/src/open/codegraph.ts"])
       hash.update(readFileSync(join(options.packageRoot, path)));
     return hash.digest("hex");

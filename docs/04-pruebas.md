@@ -113,7 +113,7 @@ Los tres tarballs contienen la evidencia previa preservada. Sus hashes se verifi
 
 ## Revisor
 
-`tests/reviewer/screens.ts` compara las pantallas de la TUI y su salida de una vez con las guardadas en `tests/reviewer/screens/`, con los mismos medios que la interfaz de sesión; las primeras salieron iguales a las de Go. `reach.ts` cubre lo que toca fuera: Herdr, el registro de quién pidió la revisión, la entrega por el socket de `nein tui` y sus negativas, el editor y la revisión en segundo plano. `open.ts` la abre en una pseudo-terminal contra un almacén real, también desde el paquete instalado. `tests/previewer-background.ts` ejecuta la orden real con un Pi de mentira: parar una revisión, notar que murió sin cerrarse, repetirla y lanzarla en segundo plano, matando el grupo de procesos de quien la lanzó.
+`tests/reviewer/screens.ts` compara las pantallas de la TUI y su salida de una vez con las guardadas en `tests/reviewer/screens/`, con los mismos medios que la interfaz de sesión; las primeras salieron iguales a las de Go. `reach.ts` cubre lo que toca fuera: Herdr, el registro de quién pidió la revisión, la entrega por el socket de `nein tui` y sus negativas, el editor y la revisión en segundo plano. `open.ts` la abre en una pseudo-terminal contra un almacén real, también desde el paquete instalado. `tests/previewer-background.ts` ejecuta la orden real con un Pi de mentira: parar una revisión, notar que murió sin cerrarse, repetirla y lanzarla en segundo plano, matando el grupo de procesos de quien la lanzó. `tests/previewer-suite.ts` pasa repositorios con la suite verde, rota solo en la rama, rota también en la base y sin poder ejecutarse.
 
 ## Launcher
 

@@ -19,6 +19,7 @@ import type { Citation, Finding, Kind, Probe, Severity, TourStep } from "./findi
 import { storedProbe } from "./probe-result.ts";
 import type { Screenshot } from "./screenshots.ts";
 import type { Spec } from "./spec.ts";
+import type { Suite } from "./suite.ts";
 
 export const VERDICTS = ["vale", "descartar", "investigar"] as const;
 export type Verdict = (typeof VERDICTS)[number];
@@ -67,6 +68,8 @@ export type Run = {
   owner: Owner | null;
   /** El riesgo alto que declaró el encargo, si lo hubo. */
   risk: string | null;
+  /** La suite del proyecto antes del modelo; null si no llegó a intentarse. */
+  suite: Suite | null;
   started: string;
   ended: string | null;
 };
@@ -132,7 +135,7 @@ type SessionRow = { id: string; repo: string; branch: string; pr_url: string | n
 type RunRow = {
   id: string; session_id: string; base_sha: string; head_sha: string; model: string; thinking: string; status: RunStatus;
   error: string | null; summary: string; tour: string; gaps: string; rejected: string; usage: string | null; started: string; ended: string | null;
-  spec: string | null; skipped: string; screenshots: string; fallback: string | null; owner: string | null; risk: string | null;
+  spec: string | null; skipped: string; screenshots: string; fallback: string | null; owner: string | null; risk: string | null; suite: string | null;
 };
 type FindingRow = {
   id: string; session_id: string; run_id: string; head_sha: string; kind: Kind; severity: Severity; title: string; plain: string;
@@ -153,7 +156,7 @@ function run(row: RunRow): Run {
     id: row.id, sessionId: row.session_id, baseSha: row.base_sha, headSha: row.head_sha, model: row.model, thinking: row.thinking,
     fallback: row.fallback ? JSON.parse(row.fallback) : null, status: row.status, error: row.error, summary: row.summary, tour: JSON.parse(row.tour), gaps: JSON.parse(row.gaps), skipped: JSON.parse(row.skipped), rejected: JSON.parse(row.rejected),
     usage: row.usage ? JSON.parse(row.usage) : null, spec: row.spec ? JSON.parse(row.spec) : null, screenshots: JSON.parse(row.screenshots),
-    owner: row.owner ? JSON.parse(row.owner) : null, risk: row.risk, started: row.started, ended: row.ended,
+    owner: row.owner ? JSON.parse(row.owner) : null, risk: row.risk, suite: row.suite ? JSON.parse(row.suite) : null, started: row.started, ended: row.ended,
   };
 }
 
@@ -314,6 +317,10 @@ export class ReviewStore {
   /** La revisión en marcha de una sesión, si la hay. */
   running(sessionId: string): Run | null {
     return this.runs(sessionId).filter((item) => item.status === "running").at(-1) ?? null;
+  }
+
+  recordSuite(runId: string, suite: Suite): void {
+    this.db.query("UPDATE runs SET suite = ? WHERE id = ?").run(JSON.stringify(suite), runId);
   }
 
   /** `alone`: no empieza si la sesión ya tiene otra en marcha. */

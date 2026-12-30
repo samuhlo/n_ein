@@ -46,7 +46,7 @@ const VIEW: ViewModel = {
   session: { id: "s1", repo: "/usr", name: "demo", branch: "feat/clip", prUrl: "https://example.test/pr/1" },
   run: {
     id: "r2", baseSha: BASE, headSha: HEAD, summary: "Recorta el texto que no cabe en la columna de nombres y lo dice con tres puntos, para que la tabla no se descoloque en pantallas estrechas ni en las anchas.",
-    model: "openai-codex/gpt-6.2-sol", thinking: "high", fallback: null, risk: null, spec: { source: "head", path: "docs/work/x.md", modified: null, note: "", text: "" } as unknown as NonNullable<ViewModel["run"]>["spec"],
+    model: "openai-codex/gpt-6.2-sol", thinking: "high", fallback: null, risk: null, suite: null, spec: { source: "head", path: "docs/work/x.md", modified: null, note: "", text: "" } as unknown as NonNullable<ViewModel["run"]>["spec"],
     tour: [
       { title: "El recorte", plain: "Ahora corta a tres.", why: "Los nombres se ven cortados.", files: ["text.ts"] },
       { title: "La tabla larga", plain: "Ochenta filas nuevas.", why: "", files: ["no-está.ts", "long.ts"] },
@@ -137,6 +137,9 @@ const CURATED: Script[] = [
   { ...base, name: "modelo de respaldo", view: { ...VIEW, truncated: true, run: { ...VIEW.run!, fallback: { requested: "claude-bridge/claude-opus-5-5", reason: "Claude no tiene sesión iniciada: entra con `nein claude`" } } }, steps: [...SIZES, ...keys("tab"), ...SIZES] },
   { ...base, name: "sin especificación", view: spec({ source: "none", path: "", modified: null, note: "la rama no tiene documento de trabajo" }), steps: [{ resize: [90, 24] }, ...keys("shift+tab")] },
   { ...base, name: "riesgo declarado", view: { ...VIEW, run: { ...VIEW.run!, risk: "contratos — cambia la salida de `status`, que leen el launcher y la extensión de Pi" } }, steps: [{ resize: [60, 24] }, ...keys("shift+tab")] },
+  ...([["pasa", { outcome: "passed", reason: "", head: { exitCode: 0, output: "12 pass" } }], ["regresión", { outcome: "regressed", reason: "", head: { exitCode: 1, output: Array.from({ length: 20 }, (_, index) => `línea ${index + 1} de una salida que puede ser bastante más ancha que la terminal`).join("\n") } }],
+    ["sin ejecutar", { outcome: "not_run", reason: "no se pudieron instalar las dependencias con `npm ci`:\nENOENT", head: null }]] as const).map(([name, suite]): Script => (
+    { ...base, name: `suite ${name}`, view: { ...VIEW, run: { ...VIEW.run!, suite: { command: "bun test", from: "Tests:", seconds: 42, base: null, ...suite } } }, steps: [{ resize: [90, 40] }, ...keys("shift+tab")] })),
   { ...base, name: "especificación del árbol", view: spec({ source: "worktree", path: "WORK.md", modified: "2026-12-11 08:00", note: "" }), steps: [{ resize: [90, 24] }, ...keys("shift+tab")] },
 ];
 

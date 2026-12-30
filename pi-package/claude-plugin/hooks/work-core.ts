@@ -13,7 +13,7 @@ export type TaskState = "open" | "done" | "waiting" | "dropped";
 export type WorkTask = { index: number; line: number; done: boolean; state: TaskState; text: string };
 export type TaskParts = { key: string; title: string };
 export type WorkStatus = "active" | "waiting" | "closed" | "";
-export type WorkHeader = { status: WorkStatus; branch: string; authorization: string; objective: string; next: string };
+export type WorkHeader = { status: WorkStatus; branch: string; authorization: string; objective: string; next: string; /** Cómo se comprueba el encargo, tal como está escrito. */ tests: string };
 export type Work = WorkHeader & {
   title: string;
   asks: string;
@@ -85,7 +85,7 @@ function normalStatus(value: string): WorkStatus {
 
 /** Las líneas entre el título y la primera sección: `Estado: activo · Rama: feat/x`, `Objetivo: …`. */
 export function parseHeader(content: string): WorkHeader {
-  const header: WorkHeader = { status: "", branch: "", authorization: "", objective: "", next: "" };
+  const header: WorkHeader = { status: "", branch: "", authorization: "", objective: "", next: "", tests: "" };
   for (const line of content.split(/\r?\n/)) {
     if (/^##\s/.test(line)) break;
     const text = line.trim();
@@ -98,6 +98,8 @@ export function parseHeader(content: string): WorkHeader {
         else header.branch = list[2].replace(/`/g, "").trim();
         continue;
       }
+      const tests = /^Tests?\s*:\s*(.*)$/i.exec(field.trim());
+      if (tests) { header.tests = tests[1]?.trim() ?? ""; continue; }
       const free = LINE_KEYS.exec(field.trim());
       if (!free?.[1] || free[2] === undefined) continue;
       const key = free[1].toLowerCase();

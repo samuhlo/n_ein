@@ -8,9 +8,6 @@
 // resultado pesa más que la palabra del agente.
 // =============================================================================
 
-import { spawn } from "node:child_process";
-import { createInterface } from "node:readline";
-import { StringDecoder } from "node:string_decoder";
 import { existsSync, lstatSync, mkdirSync, readFileSync, realpathSync, renameSync, writeFileSync } from "node:fs";
 import { basename, dirname, isAbsolute, join, relative, resolve } from "node:path";
 import { makeCitationChecker } from "./citations.ts";
@@ -18,11 +15,13 @@ import { createCopy, sweepCopies, type ReviewCopy } from "./copy.ts";
 import type { Citation, Finding, Probe, TourStep } from "./finding.ts";
 import { branchTip, changedFiles, commitsOf, diffOf, git, resolveRange, type Range } from "./git.ts";
 import { reviewGuard } from "./guard-rules.ts";
+import { runGrouped, tail } from "./grouped.ts";
 import { parseReport, type ProposedFinding } from "./report.ts";
-import { assessProbe, probeLabel, probeState, PROBE_PREFIX } from "./probe-result.ts";
+import { assessProbe, probeLabel, probeState } from "./probe-result.ts";
 import { sandboxFor, type Sandbox } from "./sandbox.ts";
 import { keepScreenshots } from "./screenshots.ts";
 import { readSpec, specSection, type TaskSpec } from "./spec.ts";
+import { runSuite, suiteSection } from "./suite.ts";
 import { piRunner, type AgentRunner } from "./runner.ts";
 import { loadModels, type ModelChoice } from "../../pi-package/models.ts";
 import { ReviewStore, runDirOf, type Run, type RunResult, type Session, type StoredFinding } from "./store.ts";
@@ -47,6 +46,8 @@ export type ReviewOptions = {
   signal?: AbortSignal;
   timeoutMs?: number;
   probeTimeoutMs?: number;
+  /** Tiempo para la suite del proyecto, sumadas la del head y la de la base. */
+  suiteTimeoutMs?: number;
   /** Solo para tests: sustituye el aislamiento detectado. Sin aislamiento la revisión es de solo lectura. */
   sandbox?: Sandbox;
   log?: (line: string) => void;
@@ -77,6 +78,7 @@ const PROBE_OUTPUT_LIMIT = 4_000;
 const PROBE_SOURCE_LIMIT = 20_000;
 const DEFAULT_TIMEOUT_MS = 20 * 60_000;
 const DEFAULT_PROBE_TIMEOUT_MS = 2 * 60_000;
+const DEFAULT_SUITE_TIMEOUT_MS = 10 * 60_000;
 /** Hojas de estilo: su efecto solo se ve en pantalla, no en un test unitario. */
 const STYLESHEET = /\.(css|scss|sass|less|styl)$/i;
 
@@ -90,7 +92,6 @@ const lexists = (path: string): boolean => {
     return false;
   }
 };
-const tail = (text: string, limit: number): string => (text.length > limit ? `…${text.slice(-limit)}` : text);
 
 function previousSection(previous: Previous, execute: boolean): string {
   if (!previous.pending.length && !previous.dismissed.length) return "";
@@ -160,56 +161,6 @@ export function reviewPrompt(range: Range, execute = true, previous: Previous = 
 }
 
 type ProbeContext = { copy: string; sha: string; guard: Guard; sandbox: Sandbox; timeoutMs: number; signal?: AbortSignal };
-type Execution = { exitCode: number | null; output: string; records: string[] };
-
-/** Ejecuta en su propio grupo de procesos y lo mata entero al acabar: nada de la sonda sobrevive a la revisión. */
-function runGrouped(file: string, args: string[], cwd: string, timeoutMs: number, signal?: AbortSignal): Promise<Execution> {
-  return new Promise((done) => {
-    const child = spawn(file, args, { cwd, detached: true, stdio: ["ignore", "pipe", "pipe"] });
-    let output = "";
-    let timedOut = false;
-    const records: string[] = [];
-    const stdout = new StringDecoder("utf8"), stderr = new StringDecoder("utf8");
-    const lines = createInterface({ input: child.stdout, crlfDelay: Infinity });
-    // El resultado va por stdout, separado de las trazas; conservar dos basta para rechazar duplicados.
-    lines.on("line", (line) => { if (line.startsWith(PROBE_PREFIX) && records.length < 2) records.push(line.length <= 4096 ? line : `${PROBE_PREFIX}<too long>`); });
-    const collect = (text: string): void => { output = tail(output + text, PROBE_OUTPUT_LIMIT * 2); };
-    const killGroup = (): void => {
-      try {
-        if (child.pid !== undefined) process.kill(-child.pid, "SIGKILL");
-      } catch {
-        // El grupo ya no existe.
-      }
-    };
-    const timer = setTimeout(() => {
-      timedOut = true;
-      killGroup();
-    }, timeoutMs);
-    const abort = (): void => { timedOut = true; killGroup(); };
-    signal?.addEventListener("abort", abort, { once: true });
-    if (signal?.aborted) abort();
-    child.stdout.on("data", (chunk: Buffer) => collect(stdout.write(chunk)));
-    child.stderr.on("data", (chunk: Buffer) => collect(stderr.write(chunk)));
-    child.once("error", (error) => {
-      clearTimeout(timer);
-      signal?.removeEventListener("abort", abort);
-      done({ exitCode: null, output: error.message, records: [] });
-    });
-    let exit: { code: number | null; signal: NodeJS.Signals | null } = { code: null, signal: null };
-    child.once("exit", (code, signal) => {
-      exit = { code, signal };
-      clearTimeout(timer);
-      // BLINDAJE -> Lo que la sonda dejó en segundo plano muere con ella; si no, retendría la salida abierta.
-      killGroup();
-    });
-    child.once("close", () => {
-      clearTimeout(timer);
-      signal?.removeEventListener("abort", abort);
-      collect(stdout.end() + stderr.end());
-      done({ exitCode: timedOut || exit.signal ? null : exit.code, output: tail(output.trim(), PROBE_OUTPUT_LIMIT), records });
-    });
-  });
-}
 
 /**
  * El recorrido solo nombra archivos que el diff cambia, cada uno una vez; lo que
@@ -323,7 +274,13 @@ export async function review(options: ReviewOptions): Promise<ReviewOutcome> {
     const restorable = new Set(previous.pending.filter(({ item }) => item.probe?.file && !lexists(resolve(reviewCopy, item.probe.file))).map(({ item }) => item.thread));
     for (const { item } of previous.pending) if (item.probe && restorable.has(item.thread) && !restoreProbe(reviewCopy, guard, item.probe)) restorable.delete(item.thread);
     const runner = options.runner ?? piRunner(options.packageRoot);
-    const prompt = [reviewPrompt(range, execute, previous, spec, options.risk), options.chain ? chainPrompt(options.chain) : ""].filter(Boolean).join("\n\n");
+    // En una cadena la suite pasa una vez, sobre el conjunto: el head de la integración ya lleva todos los tramos.
+    const suite = options.chain && options.chain.stages[options.chain.position]?.kind !== "integration" ? null
+      : await runSuite({ range, spec, id: run.id.slice(0, 8), runDir, sandbox: options.sandbox, signal, log, timeoutMs: options.suiteTimeoutMs ?? DEFAULT_SUITE_TIMEOUT_MS });
+    // Se guarda ya: si el modelo falla, lo que dijo la suite sigue valiendo.
+    if (suite) store.recordSuite(run.id, suite);
+    signal.throwIfAborted();
+    const prompt = [reviewPrompt(range, execute, previous, spec, options.risk), suite ? suiteSection(suite) : "", options.chain ? chainPrompt(options.chain) : ""].filter(Boolean).join("\n\n");
     const ask = (choice: ModelChoice): ReturnType<AgentRunner> => runner({
       cwd: reviewCopy, origin: range.repo, prompt, runDir, model: choice.model, thinking: choice.thinking, signal, execute,
       timeoutMs: options.timeoutMs ?? DEFAULT_TIMEOUT_MS,
@@ -463,7 +420,7 @@ export async function review(options: ReviewOptions): Promise<ReviewOutcome> {
       result = signal.aborted ? { status: "cancelled", error: "cancelada", usage: agent.usage } : { status: "done", summary: report.summary, tour, gaps, skipped: report.skipped, screenshots: shots.kept, rejected, usage: agent.usage, findings, checks };
     }
   } catch (error) {
-    result = { status: signal.aborted ? "cancelled" : "failed", error: error instanceof Error ? error.message : String(error) };
+    result = signal.aborted ? { status: "cancelled", error: "cancelada" } : { status: "failed", error: error instanceof Error ? error.message : String(error) };
   } finally {
     // BLINDAJE -> La copia se borra también si el agente falla o se cancela.
     for (const extra of extraCopies) extra.remove();

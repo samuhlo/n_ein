@@ -7,6 +7,7 @@
 // =============================================================================
 import { C, type Painter } from "../../../session/src/paint.ts";
 import { space, truncate, width as cells, wrap } from "../../../session/src/text.ts";
+import { headline } from "../suite.ts";
 import type { FindingView, HistoryView, RowView } from "../view-model.ts";
 import type { Review } from "./review.ts";
 
@@ -18,6 +19,7 @@ export type Page = { lines: string[]; items: Item[] };
 
 // Un bloque de código o una salida larga se cortan: el resto vive en la carpeta de la revisión.
 const CODE_LINES = 400;
+const SUITE_LINES = 12;
 
 export const short = (sha: string): string => sha.slice(0, 7);
 /** El modelo sin su proveedor. */
@@ -83,11 +85,21 @@ function specLine(m: Review, b: Builder): void {
   else b.wrapped(m.w.specWorktree(spec.path, spec.modified ?? "?"), "", C.muted);
 }
 
+/** Cómo fue la suite y, si falló por la rama, el final de su salida: es lo que hay que arreglar. */
+function suiteLines({ w, view: { run } }: Review, b: Builder): void {
+  const suite = run?.suite;
+  if (!suite) return;
+  const { outcome, command, reason, seconds, head } = suite;
+  b.wrapped([w.suite[outcome], command, outcome === "passed" ? `${seconds} s` : headline(reason)].filter(Boolean).join(" · "), "", outcome === "passed" ? C.muted : C.yellow);
+  if (outcome === "regressed" || outcome === "failed") for (const line of (head?.output ?? "").split("\n").slice(-SUITE_LINES)) b.wrapped(line, "   ", C.faint);
+}
+
 function tourPage(m: Review, b: Builder): void {
   const { p, w, view: { run } } = m;
   if (!run) return b.add(p.fg(C.yellow, w.none));
   specLine(m, b);
   if (run.risk) b.wrapped(w.risk(run.risk), "", C.muted);
+  suiteLines(m, b);
   if (run.summary) { b.blank(); b.wrapped(run.summary, "", C.concrete); }
   run.tour.forEach((step, index) => {
     if (!matches(m.filter, step.title, step.plain, step.why, step.files.join(" "))) return;

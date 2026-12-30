@@ -1,0 +1,75 @@
+── 1 {"resize":[90,40]}
+40 filas
+ 0│  «concrete»n«yellow»_«concrete»ein   «muted»revisor                                                      «faint»demo · feat/clip
+ 1│
+ 2│  «yellow»// «structure»000  «concrete»REVISIÓN · feat/clip
+ 3│  «muted»head bbbbbbb · base aaaaaaa · gpt-6.2-sol high · 2 revisiones · 0,40 $ · estimado parc…
+ 4│
+ 5│  «faint»qué cambia   «concrete+»hallazgos 4   «faint»cambios 3
+ 6│
+ 7│  «yellow»// «structure»002  «concrete»HALLAZGOS
+ 8│
+ 9│  «muted»vigentes · 2 · seguridad 1
+10│
+11│«yellow/focusBand»▸«/focusBand» «concrete/focusBand+»01«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»alto«/focusBand» «muted/focusBand»·«/focusBand» «yellow/focusBand+»seguridad«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»fallo«/focusBand» «muted/focusBand»·«/focusBand» «concrete/focusBand»ya«/focusBand» «concrete/focusBand»estaba«/focusBand» «concrete/focusBand»antes«/focusBand» «concrete/focusBand»de«/focusBand» «concrete/focusBand»la«/focusBand» «concrete/focusBand»rama«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»nuevo«/focusBand» «muted/focusBand»·«/focusBand» «muted/focusBand»sonda:«/focusBand» «muted/focusBand»fallo«/focusBand» «muted/focusBand»repr…
+12│     «concrete+»Corta nombres largos sin avisar de que falta texto, y quien lee no sabe que el
+13│     «concrete+»nombre seguía
+14│     «concrete»Un nombre largo se ve cortado.
+15│     «muted»detectado en: PR 1 · última comprobación: Integración (sigue)
+16│     «faint»text.ts@bbbbbbb:L2 · long.ts@bbbbbbb:L40-L42 · fuera.ts@ccccccc:L9
+17│     «muted»¿es válido?  «concrete+»1 vale  «faint»2 descartar  3 investigar
+18│     «concrete+»[✓] enviar a n_ein
+19│     «muted»motivo: lo veo
+20│
+21│  «concrete+»03 «muted»· medio · pregunta · nuevo
+22│     «concrete+»¿Y con emoji? 👩‍💻 日本語
+23│     «concrete»Un nombre largo se ve cortado.
+24│     «faint»text.ts@ccccccc:L1
+25│     «muted»¿es válido?  «faint»1 vale  2 descartar  3 investigar
+26│     «faint»[ ] enviar a n_ein
+27│
+28│  «muted»sin comprobar en la última revisión · 1
+29│
+30│  «concrete+»02 «muted»· bajo · olor · sin comprobar · sonda: resultado inconcluso
+31│     «concrete+»Sin elegir
+32│     «concrete»Algo menor.
+33│     «muted»Sonda histórica sin resultado explícito de la condición comprobada.
+34│     «muted»¿es válido?  «faint»1 vale  «concrete+»2 descartar  «faint»3 investigar
+35│     «faint»— no se envía
+36│
+37│  «faint»↓ 8 líneas más · rueda o ctrl+d/ctrl+u
+38│  «concrete»1 para corregir · a se lo pasa a n_ein, o di «aplica la revisión»
+39│  «faint»j/k mover · 1/2/3 valorar · espacio enviar · m motivo · c cita · a aplicar · ? ayuda
+→ "vista "
+── 2 {"key":"shift+tab"}
+ 5│  «concrete+»qué cambia   «faint»hallazgos 4   cambios 3
+ 7│  «yellow»// «structure»001  «concrete»QUÉ CAMBIA
+ 9│  «muted»especificación: docs/work/x.md del head
+10│  «yellow»suite sin ejecutar · bun test · no se pudieron instalar las dependencias con `npm ci`
+11│
+12│  «concrete»Recorta el texto que no cabe en la columna de nombres y lo dice con tres puntos, para
+13│  «concrete»que la tabla no se descoloque en pantallas estrechas ni en las anchas.
+14│
+15│«yellow/focusBand»▸«/focusBand» «structure/focusBand»1.«/focusBand» «concrete/focusBand+»El«/focusBand» «concrete/focusBand+»recorte«/focusBand»                                                                          
+16│     «muted»Ahora corta a tres. Los nombres se ven cortados.
+17│     «faint»text.ts
+18│
+19│  «structure»2. «concrete+»La tabla larga
+20│     «muted»Ochenta filas nuevas.
+21│     «faint»no-está.ts · long.ts
+22│
+23│  «structure»3. «concrete+»Sin ficheros
+24│     «muted»Solo se explica.
+25│
+26│  «muted»capturas · 2
+27│     «concrete»Menú a 240 px · .test-artifacts/menu.png
+28│     «faint»bun e2e
+29│     «faint»/runs/r2/screenshots/a.png
+30│     «concrete»Borrada · x.png
+31│     «yellow»la imagen ya no está en la carpeta de la revisión
+32│
+33│
+34│
+35│
+37│
+39│  «faint»tab vistas · j/k mover · enter abrir · / filtrar · ? ayuda · q salir

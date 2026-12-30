@@ -14,6 +14,7 @@ import { parseArgs } from "node:util";
 import { announce, launch, riskLine } from "./background.ts";
 import { review } from "./engine.ts";
 import { probeLabel } from "./probe-result.ts";
+import { headline } from "./suite.ts";
 import { current as currentOf, resolveRange } from "./git.ts";
 import { handoffBrief } from "./handoff.ts";
 import { sandboxFor } from "./sandbox.ts";
@@ -21,6 +22,7 @@ import { ReviewStore, runDirOf, storePath } from "./store.ts";
 import { ChainStore, planChain, reviewChain } from "./chains.ts";
 import { ReviewData } from "./data.ts";
 import { openReviewer, printOnce, type Opened } from "./tui/open.ts";
+import { wordsFor } from "./tui/words.ts";
 
 const packageRoot = resolve(import.meta.dir, "../..");
 const USAGE = "uso: n-ein-previewer review [--base REF] [--head REF] [--pr URL] [--risk TEXTO] [--background | --no-open] [--json]\n       n-ein-previewer chain --file MANIFIESTO [--plan] [--again] [--no-open] [--json]\n       n-ein-previewer chains\n       n-ein-previewer open [--chain NOMBRE] [--once]\n       n-ein-previewer handoff [--chain NOMBRE] [--json]\n       n-ein-previewer status [--chain NOMBRE]\n       n-ein-previewer stop [--chain NOMBRE]\n       n-ein-previewer check\n";
@@ -257,6 +259,11 @@ try {
     if (run.spec) console.log(run.spec.source === "none" ? `▏ sin especificación: ${run.spec.note}`
       : `▏ especificación: ${run.spec.path} ${run.spec.source === "head" ? "del head" : `del árbol de trabajo, fuera de git · modificado ${run.spec.modified}`}`);
     if (run.risk) console.log(`▏ riesgo declarado: ${run.risk}`);
+    if (run.suite) {
+      const { outcome, command, reason, head } = run.suite;
+      console.log(`▏ ${[wordsFor("es").suite[outcome], command, headline(reason)].filter(Boolean).join(" · ")}`);
+      if (outcome === "regressed" || outcome === "failed") console.log((head?.output ?? "").split("\n").slice(-12).map((line) => `▏    ${line}`).join("\n"));
+    }
     if (run.summary) console.log(`\n${run.summary}`);
     if (run.tour.length) console.log("\n// 001  RECORRIDO");
     run.tour.forEach((step, index) => {

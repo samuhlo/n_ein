@@ -78,6 +78,6 @@ export async function launch({ packageRoot, project, base, head, pr, risk }: Lau
 export async function announce({ session, run, findings }: ReviewOutcome): Promise<void> {
   if (run.status === "cancelled") return;
   const count = findings.filter((item) => item.current).length;
-  const body = run.status !== "done" ? `no terminó: ${run.error ?? "sin motivo"}` : count === 0 ? "sin hallazgos" : `${count} ${count === 1 ? "hallazgo" : "hallazgos"} · nein previewer`;
+  const body = run.status !== "done" ? `no terminó: ${run.error ?? "sin motivo"}` : [run.suite?.outcome === "regressed" ? "la suite falla por la rama" : "", count === 0 ? "sin hallazgos" : `${count} ${count === 1 ? "hallazgo" : "hallazgos"}`, "nein previewer"].filter(Boolean).join(" · ");
   await Herdr.detect()?.notify(`revisor · ${basename(session.repo)}/${session.branch}`, body).catch(() => {});
 }

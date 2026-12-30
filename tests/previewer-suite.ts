@@ -1,0 +1,126 @@
+// =============================================================================
+// [CHECK] LA SUITE ANTES DEL MODELO
+// Repositorios reales con suites de mentira: verde, rota solo en el head, rota
+// en las dos, sin comando, sin aislamiento y sin tiempo. El revisor recibe el
+// resultado y la revisión lo guarda aunque el modelo falle.
+// =============================================================================
+import { strict as assert } from "node:assert";
+import { execFileSync } from "node:child_process";
+import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join, resolve } from "node:path";
+import { copiesRoot } from "../previewer/src/copy.ts";
+import { review, type ReviewOptions } from "../previewer/src/engine.ts";
+import type { Sandbox } from "../previewer/src/sandbox.ts";
+import { ReviewStore } from "../previewer/src/store.ts";
+import { declaredSuite } from "../previewer/src/suite.ts";
+
+const packageRoot = resolve("."), area = mkdtempSync(join(tmpdir(), "nein-previewer-suite-"));
+process.env.N_EIN_HOME = join(area, "home");
+const injected: Sandbox = { kind: "injected", wrap: (command) => ({ file: "/bin/bash", args: ["-c", command] }) };
+const store = new ReviewStore(join(area, "previewer.db"));
+const usage = { input: 0, output: 0, cacheRead: 0, usd: 0 };
+const text = `\`\`\`json\n${JSON.stringify({ summary: "x", tour: [], findings: [], gaps: [] })}\n\`\`\``;
+let made = 0;
+
+type Files = Record<string, string>;
+function project(base: Files, head: Files): string {
+  const repo = join(area, `p${++made}`);
+  mkdirSync(repo);
+  const git = (...args: string[]): string => execFileSync("git", ["-C", repo, "-c", "user.name=t", "-c", "user.email=t@t", "-c", "commit.gpgsign=false", ...args], { encoding: "utf8" });
+  const commit = (files: Files): void => {
+    for (const [path, content] of Object.entries(files)) { mkdirSync(dirname(join(repo, path)), { recursive: true }); writeFileSync(join(repo, path), content); }
+    git("add", "."); git("commit", "-qm", "x");
+  };
+  git("init", "-q", "-b", "main");
+  commit(base);
+  git("switch", "-qc", "feat/x");
+  commit(head);
+  return repo;
+}
+const doc = (tests: string): Files => ({ "docs/work/2026-12-30-x.md": `# X\n\nEstado: activo · Rama: feat/x\nTests: ${tests}\n\n## Tareas\n` });
+/** Cambia de resultado con el contenido de `value`, y deja rastro para probar que corre en una copia aparte. */
+const SUITE = 'touch ran; echo "value $(cat value)"; [ "$(cat value)" = good ]\n';
+
+async function run(repo: string, options: Partial<ReviewOptions> = {}) {
+  let prompt = "", dirty = false;
+  const outcome = await review({
+    packageRoot, cwd: repo, store, model: "test/reviewer", log: () => {}, sandbox: injected,
+    runner: async (request) => { prompt = request.prompt; dirty = existsSync(join(request.cwd, "ran")); return { text, usage, error: null }; }, ...options,
+  });
+  assert.equal(dirty, false, "la suite no ensucia la copia del revisor");
+  assert.ok(!existsSync(copiesRoot(repo)), "ninguna copia queda atrás");
+  return { ...outcome, prompt, suite: outcome.run.suite };
+}
+
+try {
+  // [DATA] Qué comando declara cada proyecto
+  const header = (tests: string): string | undefined => declaredSuite(`# X\n\nTests: ${tests}\n`, {})?.command;
+  assert.equal(header("`./scripts/check.sh` y la matriz de `check.yml`"), "./scripts/check.sh");
+  assert.equal(header("./scripts/check.sh (bun + go test)"), "./scripts/check.sh");
+  assert.equal(header("bun test"), "bun test");
+  assert.equal(declaredSuite("# X\n\nEstado: activo · Rama: r · Tests: `go test ./...`\n", {})?.command, "go test ./...");
+  assert.equal(declaredSuite("# X\n\n## Registro\n\nTests: rm -rf x\n", {}), null, "solo cuenta la cabecera");
+  const pack = (script: string, lock?: string): string | undefined => declaredSuite(null, { "package.json": JSON.stringify({ scripts: { test: script } }), ...(lock ? { [lock]: "" } : {}) })?.command;
+  assert.deepEqual([pack("vitest", "bun.lock"), pack("vitest", "pnpm-lock.yaml"), pack("vitest", "yarn.lock"), pack("vitest", "package-lock.json"), pack("vitest")],
+    ["bun run test", "pnpm test", "yarn test", "npm test", "npm test"]);
+  assert.equal(pack('echo "Error: no test specified" && exit 1'), undefined);
+  assert.equal(declaredSuite(null, { "package.json": "{roto" }), null);
+
+  // [FLOW] Verde: una sola ejecución, y el revisor sabe que no tiene que repetirla
+  const green = await run(project({ value: "good", "t.sh": SUITE }, { extra: "1", ...doc("`bash t.sh`") }));
+  assert.deepEqual([green.suite?.outcome, green.suite?.command, green.suite?.head?.exitCode, green.suite?.base], ["passed", "bash t.sh", 0, null]);
+  assert.match(green.prompt, /The engine already ran the project's suite[\s\S]*passed at the head/);
+
+  // [FLOW] Rota solo en el head: regresión demostrada, con la salida de las dos
+  const regressed = await run(project({ value: "good", "t.sh": SUITE }, { value: "bad", ...doc("`bash t.sh`") }));
+  assert.deepEqual([regressed.suite?.outcome, regressed.suite?.head?.exitCode, regressed.suite?.base?.exitCode], ["regressed", 1, 0]);
+  assert.match(regressed.suite?.head?.output ?? "", /value bad/);
+  assert.match(regressed.prompt, /fails at the head and passes at the base[\s\S]*value bad/);
+  assert.equal(new ReviewStore(join(area, "previewer.db")).run(regressed.run.id)?.suite?.outcome, "regressed", "queda guardada");
+
+  // [FLOW] Rota también en la base: no se culpa a la rama
+  const broken = await run(project({ value: "bad", "t.sh": SUITE }, { extra: "1", ...doc("`bash t.sh`") }));
+  assert.equal(broken.suite?.outcome, "broken");
+  assert.match(broken.prompt, /also fails at the base/);
+
+  // [FLOW] Lo que no se puede ejecutar no es un fallo, y la revisión sigue diciendo por qué
+  const none = await run(project({ a: "1" }, { a: "2" }));
+  assert.deepEqual([none.run.status, none.suite?.outcome, none.suite?.command], ["done", "not_run", ""]);
+  assert.match(none.suite?.reason ?? "", /no declara/);
+  const missing = await run(project({ a: "1" }, { a: "2", ...doc("`no-existe-esta-orden --x`") }));
+  assert.deepEqual([missing.suite?.outcome, /no se pudo ejecutar/.test(missing.suite?.reason ?? "")], ["not_run", true]);
+  const readOnly = await run(project({ value: "good", "t.sh": SUITE }, { extra: "1", ...doc("`bash t.sh`") }), { sandbox: { kind: "none", wrap: injected.wrap } });
+  assert.deepEqual([readOnly.suite?.outcome, /aislamiento/.test(readOnly.suite?.reason ?? "")], ["not_run", true]);
+  const outward = await run(project({ a: "1" }, { a: "2", ...doc("`git push origin main`") }));
+  assert.equal(outward.suite?.outcome, "not_run", "la guardia de la copia también vale para la suite");
+  const slow = await run(project({ a: "1" }, { a: "2", ...doc("`sleep 30`") }), { suiteTimeoutMs: 400 });
+  assert.deepEqual([slow.suite?.outcome, /no terminó en/.test(slow.suite?.reason ?? "")], ["not_run", true]);
+  // El head falla a tiempo y la base no acaba: hay fallo, pero no se sabe de quién.
+  const half = await run(project({ "t.sh": "sleep 30\n" }, { "t.sh": "echo roto; exit 3\n", ...doc("`bash t.sh`") }), { suiteTimeoutMs: 1_500 });
+  assert.deepEqual([half.suite?.outcome, half.suite?.head?.exitCode, half.suite?.base], ["failed", 3, null]);
+  assert.match(half.prompt, /could not be compared with the base/);
+
+  // [FLOW] Las dependencias se instalan en la copia; si no se puede, se dice en vez de culpar al código
+  const uninstallable = await run(project({ a: "1" }, { a: "2", "package.json": JSON.stringify({ scripts: { test: "true" }, dependencies: { x: "file:./no-esta" } }), "bun.lock": "roto" }));
+  assert.deepEqual([uninstallable.suite?.outcome, /dependencias/.test(uninstallable.suite?.reason ?? "")], ["not_run", true], JSON.stringify(uninstallable.suite));
+
+  // [FLOW] El entorno de la sesión no llega a la suite: ni su panel ni su almacén
+  Object.assign(process.env, { HERDR_ENV: "1", N_EIN_MOSHI: "1", N_EIN_PREVIEWER_DB: "/x" });
+  const env = await run(project({ a: "1" }, { a: "2", ...doc("`echo \"[$HERDR_ENV$N_EIN_MOSHI$N_EIN_PREVIEWER_DB]\"; exit 1`") }));
+  for (const name of ["HERDR_ENV", "N_EIN_MOSHI", "N_EIN_PREVIEWER_DB"]) delete process.env[name];
+  assert.match(env.suite?.head?.output ?? "", /\[\]/);
+
+  // [FLOW] Si el modelo falla, el resultado de la suite no se pierde; parar la revisión para también la suite
+  const failed = await run(project({ value: "good", "t.sh": SUITE }, { value: "bad", ...doc("`bash t.sh`") }), { runner: async () => { throw new Error("caído"); } });
+  assert.deepEqual([failed.run.status, failed.suite?.outcome], ["failed", "regressed"]);
+  const controller = new AbortController(), began = Date.now();
+  setTimeout(() => controller.abort(), 500);
+  let asked = false;
+  const stopped = await run(project({ a: "1" }, { a: "2", ...doc("`sleep 30`") }), { signal: controller.signal, runner: async () => { asked = true; return { text, usage, error: null }; } });
+  assert.deepEqual([stopped.run.status, asked, Date.now() - began < 15_000], ["cancelled", false, true], "parada durante la suite, no se llega al modelo");
+  console.log("previewer suite: verde, regresión, heredada, sin ejecutar y parada OK");
+} finally {
+  store.close();
+  rmSync(area, { recursive: true, force: true });
+}

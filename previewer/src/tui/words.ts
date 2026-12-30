@@ -5,6 +5,7 @@
 // =============================================================================
 import type { ChainEvent } from "../chains.ts";
 import type { Kind, Severity } from "../finding.ts";
+import type { SuiteOutcome } from "../suite.ts";
 import type { RunStatus, Status, Verdict } from "../store.ts";
 import type { Tab } from "./page.ts";
 
@@ -37,6 +38,10 @@ const es = {
   gap: "pendiente", skipped: "omitido por la suite (esperado)",
   rejected: (n: number): string => `apartados: ${n} (sin citas válidas o mal formados)`,
   risk: (risk: string): string => `riesgo declarado: ${risk}`,
+  suite: {
+    passed: "suite: pasa", regressed: "suite: falla aquí y pasa en la base", broken: "suite: falla, y en la base también",
+    failed: "suite: falla, sin poder compararla con la base", not_run: "suite sin ejecutar",
+  } satisfies Record<SuiteOutcome, string>,
   specHead: (path: string): string => `especificación: ${path} del head`,
   specNone: (note: string): string => `sin especificación: ${note}`,
   specWorktree: (path: string, modified: string): string => `especificación: ${path} del árbol de trabajo, fuera de git · modificado ${modified}`,
@@ -139,6 +144,10 @@ const en: Words = {
   gap: "pending", skipped: "skipped by the suite (expected)",
   rejected: (n) => `set aside: ${n} (no valid citations or malformed)`,
   risk: (risk) => `declared risk: ${risk}`,
+  suite: {
+    passed: "suite: passes", regressed: "suite: fails here and passes on the base", broken: "suite: fails, and on the base too",
+    failed: "suite: fails, with no base to compare", not_run: "suite not run",
+  },
   specHead: (path) => `specification: ${path} at the head`,
   specNone: (note) => `no specification: ${note}`,
   specWorktree: (path, modified) => `specification: ${path} from the working tree, outside git · modified ${modified}`,
