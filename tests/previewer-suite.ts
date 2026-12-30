@@ -101,6 +101,12 @@ try {
   assert.deepEqual([half.suite?.outcome, half.suite?.head?.exitCode, half.suite?.base], ["failed", 3, null]);
   assert.match(half.prompt, /could not be compared with the base/);
 
+  // [FLOW] Una base donde el comando no existe no estaba rota: no hay con qué comparar
+  const absent = await run(project({ a: "1" }, { "t.sh": "echo roto; exit 3\n", ...doc("`bash ./t.sh`") }));
+  assert.deepEqual([absent.suite?.outcome, absent.suite?.head?.exitCode, absent.suite?.base, /en la base, .*no se pudo ejecutar/.test(absent.suite?.reason ?? "")], ["failed", 3, null, true], JSON.stringify(absent.suite));
+  const unscripted = await run(project({ "package.json": "{}" }, { "package.json": JSON.stringify({ scripts: { test: "exit 3" } }) }));
+  assert.deepEqual([unscripted.suite?.outcome, /en la base, .*no declara/.test(unscripted.suite?.reason ?? "")], ["failed", true], JSON.stringify(unscripted.suite));
+
   // [FLOW] Las dependencias se instalan en la copia; si no se puede, se dice en vez de culpar al código
   const uninstallable = await run(project({ a: "1" }, { a: "2", "package.json": JSON.stringify({ scripts: { test: "true" }, dependencies: { x: "file:./no-esta" } }), "bun.lock": "roto" }));
   assert.deepEqual([uninstallable.suite?.outcome, /dependencias/.test(uninstallable.suite?.reason ?? "")], ["not_run", true], JSON.stringify(uninstallable.suite));

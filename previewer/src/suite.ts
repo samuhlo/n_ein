@@ -95,6 +95,7 @@ export async function runSuite({ range, spec, id, runDir, sandbox, signal, timeo
     };
     const blocked = guard("bash", { command }, copy.path);
     if (blocked) return { missing: `la copia de revisión no admite ese comando: ${blocked.reason}` };
+    if (from === MANIFEST && !declaredSuite(null, { [MANIFEST]: at(sha)(MANIFEST) ?? undefined })) return { missing: "el proyecto no declara el script `test`" };
     const manager = at(sha)(MANIFEST) === null ? undefined : MANAGERS.find(({ lock }) => at(sha)(lock) !== null);
     if (manager) {
       const ready = await execute(manager.install);
@@ -108,8 +109,10 @@ export async function runSuite({ range, spec, id, runDir, sandbox, signal, timeo
     if ("missing" in head) return close("not_run", head.missing);
     if (head.ran.exitCode === 0) return close("passed", "", head.ran);
     if (signal.aborted) return close("not_run", "revisión parada");
-    const base = await side("suite-base", range.baseSha), passes = "ran" in base && base.ran.exitCode === 0;
-    if (passes) return close("regressed", "", head.ran, base.ran);
+    const compared = await side("suite-base", range.baseSha), passes = "ran" in compared && compared.ran.exitCode === 0;
+    const base: Side = "ran" in compared && UNRUNNABLE.has(compared.ran.exitCode ?? 0) ? { missing: `no se pudo ejecutar \`${command}\`:\n${compared.ran.output}` } : compared;
+    if (passes) return close("regressed", "", head.ran, compared.ran);
+    // Quien no pudo ejecutar nada no estaba roto: sin comparar, no se dice de quién es el fallo.
     if (UNRUNNABLE.has(head.ran.exitCode ?? 0)) return close("not_run", `no se pudo ejecutar \`${command}\` en la copia:\n${head.ran.output}`);
     return "missing" in base ? close("failed", `en la base, ${base.missing}`, head.ran) : close("broken", "", head.ran, base.ran);
   } catch (error) {

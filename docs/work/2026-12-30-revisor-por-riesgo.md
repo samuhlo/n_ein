@@ -3,7 +3,7 @@
 Estado: activo · Rama: feat/revisor-por-riesgo · Tests: `./scripts/check.sh`
 Autorización: «Sí, constrúyelo» (30 dic), con el alcance de abajo. Sin fusionar, publicar ni tocar la instalación personal.
 Objetivo: que un encargo de riesgo alto reciba siempre una revisión independiente de p_reviewer, sin que Samu tenga que pedirla ni esperarla, y que decidir los hallazgos siga siendo suyo.
-Siguiente: Samu elige qué hallazgos de la revisión de esta rama se corrigen.
+Siguiente: T6.
 
 ## Pedidos
 
@@ -33,6 +33,12 @@ Costuras de prueba: `ReviewStore`, `review()` con agente falso, la CLI como proc
 - [x] T3 · Tests antes del modelo — `previewer-suite` con repositorios reales y pantallas nuevas del revisor.
 - [x] T4 · Estado en el carril — `reviewer-status`, pantallas nuevas de la sesión y dos lugares nuevos del launcher.
 - [x] T5 · Aceptación — tres encargos con Pi real (riesgo: lanzó; ninguno: ofreció; «no gastes»: no lanzó), dos revisiones reales en segundo plano y `check.sh` en verde en `791e088`.
+- [ ] T6 · Entorno limpio para la suite — sin credenciales de quien revisa. Blocked by: none.
+- [ ] T7 · `stop` solo para a su revisor — sin confirmar la identidad, se niega. Blocked by: none.
+- [ ] T8 · La revisión en segundo plano fija sus commits — los que había al pedirla. Blocked by: none.
+- [x] T9 · Suite que no existe en la base — `previewer-suite`: comando o script ausentes en la base dan «sin poder compararla».
+- [x] T10 · El contador aguanta un fallo suelto — `reviewer-status`: sigue preguntando, avisa al acabar y se rinde a la cuarta seguida.
+- [ ] T11 · La suite de n_ein dentro del aislamiento — sin `ps`, sus comprobaciones se saltan y lo dicen. Blocked by: none.
 
 ## Registro
 
@@ -40,3 +46,4 @@ Costuras de prueba: `ReviewStore`, `review()` con agente falso, la CLI como proc
 - El modelo de la sesión estaba elegido a mano y se conserva.
 - 30 dic. Revisión independiente de `791e088` (Sol 6.2 alto, 9,7 min): cinco hallazgos con sonda reproducida, sin valorar. La suite sale «falla, y en la base también»: `check.sh` no pasa entero dentro del aislamiento de macOS, que no deja ejecutar `ps`; fuera pasa.
 - El disparo desde Claude Code no se ha ejecutado: recibe el mismo `flow.md`, pero la aceptación se hizo con Pi.
+- 30 dic. Samu, por el selector: corregir «Los cinco» hallazgos y que la suite pase dentro del aislamiento, «Sí, en esta rama» (T6 a T11).
