@@ -247,6 +247,34 @@ try {
     assert.ok(ahead);
   }
 
+  // [FLOW] Lo normal es mirar lo nuevo; una así no vale por la rama entera, y pedirla entera sobrevive a la cola
+  {
+    answer(commit("un arreglo"));
+    const since = last()!.headSha, fresh = run("review", "--background");
+    assert.match(fresh.stdout, new RegExp(`revisando en segundo plano[^]*mira lo nuevo desde ${since.slice(0, 12)}`), fresh.stderr);
+    await until("la de lo nuevo", () => last()?.headSha === git("rev-parse", "HEAD") && last()?.status === "done");
+    assert.equal(last()?.since, since);
+    assert.match(run("review", "--background").stdout, /ya está revisado/);
+    const whole = run("review", "--background", "--full");
+    assert.match(whole.stdout, /mira la rama entera/, whole.stderr);
+    await until("la entera", () => last()?.since === null && last()?.status === "done");
+    assert.match(run("review", "--background", "--full").stdout, /ya está revisado/);
+
+    rmSync(gate);
+    commit("en marcha");
+    assert.equal(run("review", "--background").status, 0);
+    await working();
+    commit("se pide entera");
+    assert.match(run("review", "--background", "--full").stdout, /en cola/);
+    const end = commit("y una más nueva ocupa su sitio");
+    assert.match(run("review", "--background").stdout, /en cola/);
+    answer(end);
+    writeFileSync(gate, "");
+    await until("la que esperaba", () => last()?.headSha === end && last()?.status === "done");
+    assert.equal(last()?.since, null, "alguien había pedido la rama entera");
+    assert.equal(run("status", "--full").status, 64);
+  }
+
   // [FLOW] Dos sesiones que piden lo mismo a la vez pagan una revisión, y las dos lo saben
   {
     rmSync(gate);

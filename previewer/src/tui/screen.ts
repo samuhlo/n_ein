@@ -50,7 +50,7 @@ export function headerLines(m: Review, total: number): string[] {
   const left = `  ${wordmark(p)}   ${p.fg(C.muted, "revisor")}`;
   const right = truncate(`${session.name} · ${name}`, Math.max(0, total - cells(left) - 4));
   const meta = [
-    ...(run ? [`head ${short(run.headSha)}`, `base ${short(run.baseSha)}`] : []),
+    ...(run ? [`head ${short(run.headSha)}`, `base ${short(run.baseSha)}`, ...(run.since ? [w.since(short(run.since))] : [])] : []),
     ...(run?.model ? [`${modelName(run.model)} ${run.thinking}`.trim()] : []),
     w.reviews(view.runs.count), view.runs.usage,
     ...(session.prUrl !== null ? [link(p, session.prUrl, "PR")] : []),

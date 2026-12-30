@@ -107,6 +107,7 @@ nein work open                       # encargo, evidencia, sesiones y diseños
 nein work sessions --query texto     # recuperar trabajo publicado sin modelo
 nein previewer [review]               # abre (o hace) la revisión de la rama actual
 nein previewer review --background     # la revisa en segundo plano y avisa al acabar
+nein previewer review --full           # la rama entera, aunque ya se haya revisado
 nein previewer stop                   # para la revisión en marcha de la rama
 nein previewer chain --file serie.json # revisa los tramos y después su integración
 nein previewer open --chain nombre    # vuelve al balance de una cadena

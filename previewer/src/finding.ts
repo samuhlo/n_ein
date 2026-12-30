@@ -53,6 +53,8 @@ export type TourStep = {
   why: string;
   /** Archivos cambiados que forman esta parte, tal como los nombra el diff. */
   files: string[];
+  /** Lo contó una revisión anterior y no ha cambiado desde entonces. */
+  earlier?: boolean;
 };
 
 export type Finding = {
