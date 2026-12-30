@@ -3,7 +3,7 @@
 Estado: activo · Rama: feat/segunda-revision · Tests: `./scripts/check.sh`
 Autorización: el plan y su orden (30 dic). En T1, por el selector del 30 de diciembre: subir la rama y abrir la PR sin fusionar, probar el disparo desde Claude Code y lanzar otra revisión completa. Tras esa revisión, corregir sus diez hallazgos y cerrar con sondas y CI, sin otra revisión. Después, por el mismo medio: fusionar la PR #72 (hecho), subir T2 (PR #73) y construir T3. Construir las demás tareas, fusionar, publicar y actualizar la instalación esperan a que Samu lo pida.
 Objetivo: llevar a n_ein lo que marca diferencia de gentle-shell 5.6.1 sin perder su esencia: un agente, un modelo por encargo y Samu decidiendo.
-Siguiente: subir T3 si Samu la da por buena; decidir los ocho hallazgos de la segunda medida.
+Siguiente: corregir en la PR #74 los ocho hallazgos de la segunda medida («Los ocho»), que la revise Astra y poner T3 al día con ella. Fusionar #73, #74 y T3 lo pide Samu.
 
 ## Pedidos
 
@@ -42,7 +42,7 @@ La primera parte, el revisor por riesgo (A1, A2, B2 y B5), está hecha en esta r
 - [x] H9 · `bun run ./archivo.ts` vale como suite — `previewer-suite` y la sonda de Astra; también programas de `node_modules/.bin`.
 - [x] H10 · Los avisos de la suite salen sin controles de terminal — `previewer-suite` y la sonda de Astra.
 - [ ] T2 · Cambios de toda la rama en el carril — P2. Blocked by: T1.
-- [ ] T3 · Segunda revisión incremental — P3. Blocked by: T1.
+- [x] T3 · Segunda revisión incremental — `tests/previewer-followup.ts` y dos medidas con Astra: 13,6 y 9,5 min frente a 14,2 de la entera.
 - [ ] T4 · Avisos al hacer commit — P4. Blocked by: T1.
 - [ ] T5 · Línea `Añadidos:` al cerrar — P5. Blocked by: T1.
 - [ ] T6 · Panel `/ajustes` — P6. Blocked by: T1.

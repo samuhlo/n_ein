@@ -8,4 +8,6 @@ Revisar otra vez una rama tras corregirla repetía la rama entera: en la del rev
 - **En la cola manda lo más amplio:** si alguien pidió la rama entera, la que ocupe su sitio también lo será.
 - **Las cadenas no cambian:** ya fijan sus tramos y su integración.
 
+Medido con Astra en la rama del revisor por riesgo, dos casos: entera, 14,2 min y 4,92 $ (estimados); lo nuevo tras un cambio grande (33 ficheros), 13,6 min y 3,33 $; lo nuevo tras diez arreglos (18 ficheros), 9,5 min y 2,35 $. En el primero volvió a encontrar ocho de los diez hallazgos de la entera y añadió tres.
+
 Lo que se deja de ver: en las 11 segundas revisiones guardadas sobre la misma base, de 38 hallazgos nuevos, 32 citaban código cambiado desde la anterior y 6 solo código que ya estaba y se había pasado por alto. Descartado pasar sola a entera cuando lo nuevo es mucho: tarda lo que no se espera.
