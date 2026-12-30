@@ -12,6 +12,7 @@ import { branchSize, commitsIn, leftovers } from "../pi-package/extensions/commi
 import { piBinary } from "./pi-runtime.ts";
 
 const area = realpathSync(mkdtempSync(join(tmpdir(), "nein-commits-")));
+process.env.N_EIN_HOME = join(area, "home");
 let made = 0;
 function repository() {
   const dir = join(area, `p${++made}`);
@@ -88,17 +89,35 @@ try {
     assert.ok(refused.error); assert.match(refused.output, /Not committed[^]*a\.ts:2/);
     assert.equal(git("rev-list", "--count", "main..HEAD"), "0");
     // Lo que va antes en la misma orden puede haberlas quitado: se mira el commit ya hecho.
-    const fixed = run(dir, "printf 'uno\\ntres\\n' > a.ts; git commit -qam x");
-    assert.match(fixed.output, /\[n_ein\] The branch changes 2 lines in 1 file since main/); assert.doesNotMatch(fixed.output, /conflict|400/);
+    assert.doesNotMatch(run(dir, "printf 'uno\\ntres\\n' > a.ts; git commit -qam x").output, /\[n_ein\]/, "un commit normal no dice nada");
     write("b.ts", CONFLICT);
-    const late = run(dir, "true; git add -A; git commit -qm x");
-    assert.match(late.output, /conflict markers[^]*b\.ts:2/i, "y si seguían ahí, se dice");
-    write("b.ts", lines(450));
-    assert.match(run(dir, "git add -A && git commit -qm x").output, /changes 452 lines in 2 files since main[^]*passed 400/);
-    write("b.ts", lines(460));
-    assert.doesNotMatch(run(dir, "git commit -qam x").output, /passed 400/, "el aviso sale una vez, al pasar");
-    assert.doesNotMatch(run(dir, "git status").output, /\[n_ein\]/);
-    assert.doesNotMatch(run(dir, "git commit -qm nada").output, /\[n_ein\]/, "sin commit nuevo no se dice nada");
+    assert.match(run(dir, "true; git add -A; git commit -qm x").output, /conflict markers[^]*b\.ts:2/i, "y si seguían ahí, se dice");
+    write("b.ts", lines(700));
+    assert.doesNotMatch(run(dir, "git add -A && git commit -qm x").output, /\[n_ein\]/);
+    write("b.ts", lines(800));
+    assert.match(run(dir, "git commit -qam x").output, /just passed 777 changed lines \(802 in 2 files since main/);
+    write("b.ts", lines(900));
+    assert.doesNotMatch(run(dir, "git commit -qam x").output, /\[n_ein\]/, "se avisa una vez, al pasar");
+  }
+
+  // [FLOW] El límite se cambia y se apaga hablando con Pi, y se conserva
+  {
+    const { dir, git, write } = repository();
+    git("switch", "-qc", "feat/x");
+    const told = (text: string): string => {
+      const result = spawnSync(piBinary, ["--mode", "rpc", "--no-session", "--no-extensions", "--no-skills", "--no-themes", "--no-prompt-templates", "--no-context-files", "-e", resolve("pi-package/extensions/commits.ts"), "-e", resolve("tests/fixtures/guard-provider.ts"), "--model", "guard-test/model", "--thinking", "off"],
+        { cwd: dir, encoding: "utf8", timeout: 20_000, input: `${JSON.stringify({ type: "prompt", message: text })}\n`, env: { ...process.env, PI_CODING_AGENT_DIR: join(area, "agent"), PI_OFFLINE: "1", PI_SKIP_VERSION_CHECK: "1" } });
+      return result.stdout.split("\n").filter((line) => line.includes('"method":"notify"')).map((line) => String(JSON.parse(line).message)).join("\n");
+    };
+    assert.match(told("/limite"), /pasa de 777 líneas/);
+    assert.match(told("/limite mucho"), /escribe un número/);
+    assert.match(told("/limite 20"), /pasa de 20 líneas/);
+    write("b.ts", lines(30));
+    assert.match(run(dir, "git add -A && git commit -qm x").output, /just passed 20 changed lines/);
+    assert.match(told("/limite no"), /apagado/);
+    assert.match(told("/limite"), /apagado/);
+    git("switch", "-qc", "feat/y", "main"); write("c.ts", lines(2_000));
+    assert.doesNotMatch(run(dir, "git add -A && git commit -qm x").output, /\[n_ein\]/);
   }
   console.log("commits: marcas de conflicto y tamaño de la rama OK");
 } finally {

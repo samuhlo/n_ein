@@ -68,7 +68,7 @@ La memoria duradera del proyecto vive en su glosario, decisiones y referencias d
 
 En Pi y en `nein tui`, un commit que añade marcas de conflicto (`<<<<<<<`, `=======`, `>>>>>>>`) no se hace, y ein recibe el fichero y la línea. Si la misma orden ejecuta antes algo que podría quitarlas, el commit se hace y, si siguen ahí, ein lo sabe después para corregirlo. Un fichero que las lleva a propósito, como un caso de prueba, se declara en `.gitattributes` con `conflict-marker-size`.
 
-Después de cada commit, ein ve cuánto cambia la rama desde que salió de la principal, sin contar documentación ni lockfiles. Al pasar de 400 líneas sale un aviso, una sola vez, y ein te propone cerrar ahí o llevar lo que falta a otra rama. Es un aviso: no parte ni bloquea nada. En la rama principal no se cuenta. En Claude Code no hay avisos al hacer commit.
+Cuando una rama se hace grande se revisa peor. Al pasar de 777 líneas cambiadas, sin contar documentación ni lockfiles, sale un aviso, una sola vez, y ein te propone cerrar ahí o llevar lo que falta a otra rama. Tú decides: no bloquea nada. `/limite 500` cambia el número, `/limite no` lo apaga y `/limite` dice cómo está. En la rama principal no se cuenta. En Claude Code no hay avisos al hacer commit.
 
 ### Contexto recortado
 
