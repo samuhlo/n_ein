@@ -11,6 +11,9 @@ import { parseReport } from "../previewer/src/report.ts";
 import { claudeBridge, isCopyIndex, piRunner, summarizeEvents, type AgentRequest, type AgentResult } from "../previewer/src/runner.ts";
 import { ReviewStore } from "../previewer/src/store.ts";
 
+// Quien ejecuta la prueba puede ser un agente: su modelo no es el autor de estos repositorios.
+for (const name of ["N_EIN_AUTHOR_MODEL", "CLAUDECODE"]) delete process.env[name];
+
 const packageRoot = resolve(import.meta.dir, "..");
 const scratch = realpathSync(mkdtempSync(join(tmpdir(), "nein-previewer-engine-")));
 process.env.N_EIN_HOME = join(scratch, "home");
@@ -496,16 +499,13 @@ assert.equal(git("rev-parse", "main"), baseSha);
   assert.match(manual.run.error ?? "", /no existe/);
 
   // Sin saber quién escribió, vale lo que supo la revisión anterior de la rama; y lo escrito por Claude lo revisa ChatGPT.
-  const before = { author: process.env.N_EIN_AUTHOR_MODEL, claude: process.env.CLAUDECODE };
-  delete process.env.N_EIN_AUTHOR_MODEL;
-  delete process.env.CLAUDECODE;
   const quiet = { packageRoot, cwd: repo, store: models, log: () => {}, sandbox: injected, runner: async () => ({ text: report([]), usage: zero, error: null }) };
   const remembered = await review(quiet);
   assert.deepEqual([remembered.run.author, remembered.run.model], [author, OPUS]);
   process.env.N_EIN_AUTHOR_MODEL = OPUS;
   const crossed = await review(quiet);
   assert.deepEqual([crossed.run.author, crossed.run.model, crossed.run.thinking], [OPUS, ASTRA, "high"]);
-  for (const [name, value] of [["N_EIN_AUTHOR_MODEL", before.author], ["CLAUDECODE", before.claude]] as const) if (value === undefined) delete process.env[name]; else process.env[name] = value;
+  delete process.env.N_EIN_AUTHOR_MODEL;
   models.close();
 }
 
