@@ -111,6 +111,8 @@ function statusLine(s: Session, width: number): string {
   // La continuación programada tras el límite de uso y el perfil elegido solo para esta sesión.
   add(truncate(s.status.get("nein-resume") ?? "", width), C.yellow);
   add(truncate(s.status.get("nein-profile") ?? "", width), C.muted);
+  add(truncate(s.status.get("nein-reviewer") ?? "", width), C.concrete);
+  add(truncate(s.status.get("nein-jobs") ?? "", width), C.muted);
   add(truncate(rail.worktree, width), C.muted);
   const { current, done, total: count } = focusOf(rail.tasks);
   if (rail.doc && count > 0) {
@@ -172,6 +174,12 @@ function sessionLines(s: Session, width: number): string[] {
   const resume = s.status.get("nein-resume"), profile = s.status.get("nein-profile");
   if (resume) lines.push(p.fg(C.yellow, truncate(resume, width)));
   if (profile) lines.push(p.fg(C.muted, truncate(profile, width)));
+  // Lo que sigue por su cuenta: la revisión de la rama y los procesos de la sesión.
+  const alone = [["nein-reviewer", C.concrete], ["nein-jobs", C.muted]].flatMap(([key = "", tone = ""]) => {
+    const text = s.status.get(key);
+    return text ? [p.fg(tone, truncate(text, width))] : [];
+  });
+  if (alone.length > 0) lines.push("", ...alone);
   return lines;
 }
 

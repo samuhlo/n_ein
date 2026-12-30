@@ -5,9 +5,13 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, writeFi
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { planChain, reviewChain, ChainStore } from "../previewer/src/chains.ts";
+import { identityOf } from "../previewer/src/process.ts";
 import { ReviewStore } from "../previewer/src/store.ts";
 import { handoffBrief } from "../previewer/src/handoff.ts";
 import { buildView } from "../previewer/src/view-model.ts";
+
+// Quien ejecuta la prueba puede ser un agente: su modelo no es el autor de estos repositorios.
+for (const name of ["N_EIN_AUTHOR_MODEL", "CLAUDECODE"]) delete process.env[name];
 
 const root = resolve(import.meta.dir, "..");
 const area = realpathSync(mkdtempSync(join(tmpdir(), "nein-chain-")));
@@ -140,10 +144,27 @@ assert.equal(resumed.chain.revision, 3);
 assert.equal(resumed.chain.complete, true);
 assert.equal(store.run(stopped.id)?.status, "failed");
 assert.match(store.run(stopped.id)?.error ?? "", /interrumpida/);
-store.db.query("UPDATE chains SET lease_pid=?,lease_token=? WHERE session_id=?")
+// Dentro del aislamiento del sistema no se puede ejecutar `ps`, y sin él un pid reutilizado no se distingue: lo dice y sigue.
+const identified = identityOf(process.pid) !== null;
+if (!identified) console.log("[PEND] :: REUSED_PID_TEST :: reason: ps no se puede ejecutar aquí");
+if (identified) store.db.query("UPDATE chains SET lease_pid=?,lease_token=? WHERE session_id=?")
   .run(process.pid, JSON.stringify({ nonce: "abandoned", identity: "different old process" }), completed.session.id);
 const reusedPid = await reviewChain({ ...options, runner });
 assert.equal(reusedPid.chain.complete, true, "un PID reutilizado no deja bloqueada una cadena abandonada");
+
+// Reanudar tras repetirla desde una terminal suelta: el autor es el de antes, y no se paga otra vez.
+{
+  const { model: _, ...open } = options, asked: string[] = [];
+  const counting: typeof runner = async (request) => { asked.push(request.model); return { text: JSON.stringify({ summary: "x", findings: [], gaps: [] }), error: null, usage: { input: 0, output: 0, cacheRead: 0, usd: 0 } }; };
+  const go = (again: boolean) => reviewChain({ ...open, definition: { ...definition, name: "autor" }, runner: counting, again });
+  process.env.N_EIN_AUTHOR_MODEL = "openai-codex/gpt-6.2-sol";
+  assert.equal((await go(false)).chain.complete, true);
+  delete process.env.N_EIN_AUTHOR_MODEL;
+  const repeated = await go(true);
+  asked.length = 0;
+  const same = await go(false);
+  assert.deepEqual([same.chain.revision, asked], [repeated.chain.revision, []]);
+}
 
 git("switch", "-qc", "four"); commit(0, "append another stage");
 const extended = await reviewChain({ ...options, definition: { ...definition, steps: [...definition.steps, { name: "PR 4", head: "four" }] }, runner });

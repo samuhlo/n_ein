@@ -10,6 +10,7 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmdirSync, rmSync, writeFileSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
 import { git } from "./git.ts";
+import { alive } from "./process.ts";
 
 export type ReviewCopy = { path: string; remove: () => void };
 
@@ -17,15 +18,6 @@ const OWNER = "previewer-owner";
 
 export function copiesRoot(repo: string): string {
   return join(dirname(repo), `${basename(repo)}-worktrees`);
-}
-
-function alive(pid: number): boolean {
-  try {
-    process.kill(pid, 0);
-    return true;
-  } catch (error) {
-    return error instanceof Error && "code" in error && error.code === "EPERM";
-  }
 }
 
 /** Borra copias de revisiones que murieron sin limpiar (proceso inexistente). */
@@ -38,14 +30,30 @@ export function sweepCopies(repo: string): string[] {
     const marker = join(root, name, ".git", OWNER);
     const pid = existsSync(marker) ? Number(readFileSync(marker, "utf8").trim()) : NaN;
     // FAIL CLOSED -> Sin marcador no hay forma de saber de quién es: se deja.
-    if (!Number.isInteger(pid) || alive(pid)) continue;
+    if (!Number.isInteger(pid) || alive({ pid, identity: null })) continue;
     rmSync(join(root, name), { recursive: true, force: true });
     removed.push(name);
   }
   return removed;
 }
 
+/** Pausas antes de repetir una copia que falló. */
+const RETRY_MS = [500, 2_000];
+
 export function createCopy(repo: string, range: { baseSha: string; headSha: string }, id: string): ReviewCopy {
+  for (const pause of RETRY_MS) {
+    try {
+      return copyOnce(repo, range, id);
+    } catch {
+      // BLINDAJE -> Tras un commit Git puede reempaquetar en segundo plano y mover los objetos que se están copiando;
+      // la revisión automática se lanza justo entonces.
+      Bun.sleepSync(pause);
+    }
+  }
+  return copyOnce(repo, range, id);
+}
+
+function copyOnce(repo: string, range: { baseSha: string; headSha: string }, id: string): ReviewCopy {
   const root = copiesRoot(repo);
   mkdirSync(root, { recursive: true });
   const path = join(root, `previewer-${id}`);

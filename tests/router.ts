@@ -17,8 +17,9 @@ import registerRouter, {
 } from "../pi-package/extensions/router.ts";
 
 const root = resolve(import.meta.dir, "..");
-// La tabla del test es la del paquete: sin los ajustes del canal de quien lo ejecuta.
-process.env.N_EIN_MODELS_FILE = join(root, "no-existe", "models.json");
+// El paquete usa un solo modelo: para ver que cada clase va al suyo, la tabla del test tiene varios.
+process.env.N_EIN_MODELS_FILE = join(root, "tests/fixtures/models-by-class.json");
+const BY_CLASS = JSON.parse(readFileSync(process.env.N_EIN_MODELS_FILE, "utf8")).agents;
 type Labeled = { id: string | number; peticion: string; clase: JobClass };
 const load = (name: string): Labeled[] =>
   JSON.parse(readFileSync(join(root, "evals/reserved/router", name), "utf8"))
@@ -107,9 +108,13 @@ for (const [name, minimum] of [
 // Anulación al principio del mensaje.
 assert.deepEqual(parseOverride("[luna] cambia el título"), {
   clase: "mecanico",
+  route: { model: "openai-codex/gpt-6-luna", thinking: "high" },
   rest: "cambia el título",
 });
-assert.deepEqual(parseOverride("[sol high] migra la tabla").clase, "riesgo");
+assert.deepEqual(parseOverride("[sol high] migra la tabla"), {
+  clase: "riesgo", route: { model: "openai-codex/gpt-6.2-sol", thinking: "high" }, rest: "migra la tabla",
+});
+assert.deepEqual(parseOverride("[riesgo] migra la tabla"), { clase: "riesgo", rest: "migra la tabla" }, "una clase deja el modelo a la tabla");
 assert.deepEqual(parseOverride("sin prefijo"), { rest: "sin prefijo" });
 
 assert.deepEqual(JSON.parse(readFileSync(join(root, "runtime.json"), "utf8")).routing, DEFAULT_ROUTING, "la tabla de partida y la de runtime.json dicen lo mismo");
@@ -648,7 +653,7 @@ try {
     },
     ctx,
   );
-  assert.equal(continuing.model.id, "gpt-6-luna");
+  assert.equal(continuing.model.id, "claude-opus-5-6");
   const another = await live.route(
     {
       reason: "user",
@@ -692,6 +697,39 @@ try {
 } finally {
   process.env.N_EIN_MODELS_FILE = join(root, "no-existe", "models.json");
   rmSync(dir, { recursive: true, force: true });
+}
+
+// Con un solo modelo para todo, como el paquete, pedir otro por su nombre lleva a ese y se mantiene en el encargo.
+{
+  let route: any, mode: any;
+  registerRouter({
+    events: { on() { return () => {}; }, emit() {} }, on() {}, sendUserMessage() {}, registerTool() {},
+    registerVirtualModel(v: any) { route = (request: any) => v.route(request, ctx); },
+    registerCommand(name: string, c: any) { if (name === "nein:modo") mode = c; },
+  } as never, DEFAULT_ROUTING);
+  const seen = ({ model, thinkingLevel }: any): string => `${model.provider}/${model.id} ${thinkingLevel}`;
+  const opus = "claude-bridge/claude-opus-5-6 medium", sol = "openai-codex/gpt-6.2-sol high";
+  assert.equal(seen(route({ reason: "user", state: undefined, messages: user("Corrige el parser") })), opus);
+  const named = route({ reason: "user", state: undefined, messages: user("[sol high] Migra la tabla") });
+  assert.deepEqual([seen(named), named.state.clase], [sol, "riesgo"]);
+  assert.equal(seen(route({ reason: "continuation", state: named.state, messages: user("x") })), sol);
+  assert.equal(seen(route({ reason: "user", state: named.state, messages: user("Ahora el índice") })), sol, "sigue en el mismo encargo");
+  assert.equal(seen(route({ reason: "direct", state: named.state, messages: [] })), sol);
+  assert.equal(seen(route({ reason: "user", state: named.state, messages: user("Otra cosa: corrige el parser") })), opus, "otro encargo vuelve a la tabla");
+  // Pedir una clase es volver a la tabla, también la misma clase a la que iba el modelo por su nombre.
+  for (const [name, clase] of [["sol high", "riesgo"], ["sol", "ordinario"], ["luna", "mecanico"]]) {
+    const before = route({ reason: "user", state: undefined, messages: user(`[${name}] Corrige el parser`) });
+    const after = route({ reason: "user", state: before.state, messages: user(`[${clase}] Sigue`) });
+    assert.deepEqual([seen(after), after.state.route.model], [opus, "claude-bridge/claude-opus-5-6"], `[${name}] y después [${clase}]`);
+    assert.equal(seen(route({ reason: "continuation", state: after.state, messages: user("x") })), opus);
+  }
+  const notes: string[] = [];
+  await mode.handler("luna", { ui: { notify: (text: string) => notes.push(text) } });
+  assert.match(notes[0]!, /gpt-6-luna \(high\)/);
+  const forced = route({ reason: "user", state: undefined, messages: user("Corrige el parser") });
+  assert.equal(seen(forced), "openai-codex/gpt-6-luna high");
+  await mode.handler("riesgo", { ui: { notify() {} } });
+  assert.equal(seen(route({ reason: "user", state: forced.state, messages: user("x") })), opus, "una clase vuelve al modelo de la tabla");
 }
 
 console.log(
@@ -747,7 +785,7 @@ assert.notEqual(
         },
         registerCommand() {},
       } as never,
-      { ...DEFAULT_ROUTING, abierto: { model: "claude-bridge/claude-opus-5-5", thinking: "high" } },
+      { ...BY_CLASS, abierto: { model: "claude-bridge/claude-opus-5-5", thinking: "high" } },
     );
     return instance;
   };
@@ -815,7 +853,7 @@ assert.notEqual(
       registerTool() {},
       registerCommand() {},
     } as never,
-    DEFAULT_ROUTING,
+    BY_CLASS,
   );
   const asked: { clase?: string } = {};
   listeners.get(ROUTE_QUERY)!(asked);

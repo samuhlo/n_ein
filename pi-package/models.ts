@@ -18,11 +18,15 @@ export type Slot = "principal" | JobClass;
 export type ModelChoice = { model: string; thinking: string };
 // Claude usa el modelo de Claude Code; n_ein solo guarda su esfuerzo, y sin ajuste decide Claude Code.
 export type Profiles = Record<string, Record<string, ModelChoice>>;
-export type Settings = { schema: 1; agents: Record<string, ModelChoice>; claude?: { effort: string }; profile?: string; profiles?: Profiles };
+/** Las dos familias que se revisan entre sí. */
+export type Family = "claude" | "gpt";
+export type Settings = { schema: 1; agents: Record<string, ModelChoice>; reviewers?: Partial<Record<Family, ModelChoice>>; claude?: { effort: string }; profile?: string; profiles?: Profiles };
 export type EffectiveModels = {
   version: string;
   principal: ModelChoice;
   routing: Record<JobClass, ModelChoice>;
+  /** El revisor de cada familia: revisa lo que escribió la otra. */
+  reviewers: Record<Family, ModelChoice>;
   claudeEffort: string | null;
   /** El perfil activo, o null si la tabla no tiene nombre (o es la del paquete). */
   profile: string | null;
@@ -31,6 +35,12 @@ export type EffectiveModels = {
   overridden: Slot[];
 };
 
+// Como la tabla de clases: runtime.json puede sobrescribirla y su ausencia no impide leer los modelos.
+export const DEFAULT_REVIEWERS: Record<Family, ModelChoice> = {
+  claude: { model: "claude-bridge/claude-opus-5-6", thinking: "high" }, gpt: { model: "openai-codex/gpt-6.3-astra", thinking: "high" },
+};
+/** El modelo que escribe en esta sesión, para lo que se lance desde ella. */
+export const AUTHOR_ENV = "N_EIN_AUTHOR_MODEL";
 const THINKING = new Set(["off", "minimal", "low", "medium", "high", "xhigh", "max"]);
 export const CLAUDE_EFFORT = ["low", "medium", "high", "xhigh", "max"];
 const MODEL_ID = /^[A-Za-z0-9._-]+\/[A-Za-z0-9._:/+-]+$/;
@@ -91,6 +101,9 @@ export function readSettings(path: string): Settings {
   for (const [role, choice] of Object.entries(settings.agents)) {
     if (!validChoice(choice)) throw new Error(`models.json inválido: ${path} (${role})`);
   }
+  if (settings.reviewers !== undefined && (!isObject(settings.reviewers) || !Object.values(settings.reviewers).every(validChoice))) {
+    throw new Error(`models.json inválido: ${path} (reviewers)`);
+  }
   if (settings.claude !== undefined && !CLAUDE_EFFORT.includes(settings.claude?.effort)) {
     throw new Error(`models.json inválido: ${path} (claude)`);
   }
@@ -120,6 +133,8 @@ export function loadModels(packageRoot: string, requestedChannel?: string, optio
     principal: settings.agents.principal ?? { model: defaults.pi.model, thinking: defaults.pi.thinking },
     routing: Object.fromEntries(CLASSES.map((clase) => [clase,
       settings.agents[clase] ?? (validChoice(defaults.routing?.[clase]) ? defaults.routing[clase] : DEFAULT_ROUTING[clase])])) as Record<JobClass, ModelChoice>,
+    reviewers: Object.fromEntries((["claude", "gpt"] as const).map((family) => [family,
+      settings.reviewers?.[family] ?? (validChoice(defaults.reviewers?.[family]) ? defaults.reviewers[family] : DEFAULT_REVIEWERS[family])])) as Record<Family, ModelChoice>,
     claudeEffort: settings.claude?.effort ?? null,
     profile: settings.profile ?? null,
     profiles: settings.profiles ?? {},

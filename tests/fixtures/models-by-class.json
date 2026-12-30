@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "agents": {
+    "mecanico": { "model": "openai-codex/gpt-6-luna", "thinking": "high" },
+    "ordinario": { "model": "openai-codex/gpt-6.2-sol", "thinking": "medium" },
+    "riesgo": { "model": "openai-codex/gpt-6.2-sol", "thinking": "high" },
+    "abierto": { "model": "openai-codex/gpt-6.2-sol", "thinking": "high" }
+  }
+}

@@ -4,7 +4,9 @@
 // la extensión del agente y el motor al repetir sondas.
 // =============================================================================
 
+import { privatePaths } from "./private.ts";
 import { existsSync, lstatSync, readlinkSync, realpathSync } from "node:fs";
+import { homedir } from "node:os";
 import { basename, dirname, isAbsolute, relative, resolve } from "node:path";
 
 /** Git que publica, trae o cambia la configuración o el árbol de worktrees. */
@@ -54,11 +56,21 @@ export function reviewGuard(copy: string, origin: string): (tool: string, input:
   // La copia vive en `<repo>-worktrees/`: nombrar la copia no es nombrar el original.
   const escape = (text: string): string => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const originPath = new RegExp(`(${[...new Set([origin, realpathSync(origin)])].map(escape).join("|")})(?![\\w.-])`);
+  const hidden = privatePaths(copy, origin);
   return (tool, input, cwd) => {
     const fields: Record<string, unknown> = typeof input === "object" && input !== null ? { ...input } : {};
     if (tool === "write" || tool === "edit") {
       const target = canonical(resolve(cwd, String(fields.path ?? "")));
       if (!inside(root, target)) return { block: true, reason: "Review probes are written only inside the review copy." };
+      return undefined;
+    }
+    if (["read", "grep", "find", "ls"].includes(tool)) {
+      const target = canonical(resolve(cwd, String(fields.path ?? "").replace(/^~(?=\/|$)/, homedir())));
+      if (hidden.closed.some((path) => inside(path, target)) && !hidden.open.some((path) => inside(path, target)))
+        return { block: true, reason: "That path holds the author's credentials; a review never needs it." };
+      // GUARD -> Buscar en una carpeta lee lo que hay dentro: Pi lo hace fuera del aislamiento, archivos ocultos incluidos.
+      if ((tool === "grep" || tool === "find") && hidden.closed.some((path) => inside(target, path)))
+        return { block: true, reason: "That folder holds the author's credentials; search inside the review copy." };
       return undefined;
     }
     if (tool !== "bash") return undefined;

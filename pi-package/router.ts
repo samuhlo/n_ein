@@ -12,12 +12,17 @@ export type Route = { model: string; thinking: string };
 export type RoutingTable = Record<JobClass, Route>;
 export type Classification = { clase: JobClass; motivo: string; fuente: "usuario" | "regla" | "defecto" };
 
-// Tabla de partida; runtime.json puede sobrescribirla por clase. Sol high donde equivocarse cuesta caro.
+// Tabla de partida; runtime.json puede sobrescribirla por clase. Desde el 30 de diciembre, un modelo para todo.
+const OPUS: Route = { model: "claude-bridge/claude-opus-5-6", thinking: "medium" };
 export const DEFAULT_ROUTING: RoutingTable = {
-  mecanico: { model: "openai-codex/gpt-6-luna", thinking: "high" },
-  ordinario: { model: "openai-codex/gpt-6.2-sol", thinking: "medium" },
-  riesgo: { model: "openai-codex/gpt-6.2-sol", thinking: "high" },
-  abierto: { model: "openai-codex/gpt-6.2-sol", thinking: "high" },
+  mecanico: OPUS, ordinario: OPUS, riesgo: OPUS, abierto: OPUS,
+};
+
+/** Los modelos que se piden por su nombre: llevan a ese modelo diga lo que diga la tabla, también sin cuota de Claude. */
+const NAMED: Record<string, { clase: JobClass; route: Route }> = {
+  luna: { clase: "mecanico", route: { model: "openai-codex/gpt-6-luna", thinking: "high" } },
+  sol: { clase: "ordinario", route: { model: "openai-codex/gpt-6.2-sol", thinking: "medium" } },
+  "sol high": { clase: "riesgo", route: { model: "openai-codex/gpt-6.2-sol", thinking: "high" } },
 };
 
 /** El modelo virtual que elige uno por encargo. */
@@ -73,14 +78,13 @@ export function newJobText(text: string): string | undefined {
   return match?.[1];
 }
 
-// [luna] [sol] [sol high] o el nombre de la clase entre corchetes al principio de la petición.
+// Un modelo por su nombre ([luna], [sol], [sol high]) o una clase entre corchetes al principio de la petición.
 const OVERRIDE = /^\s*\[(luna|sol high|sol|mecanico|mecánico|ordinario|riesgo|abierto)\]\s*/i;
 
 /** Anulación explícita del usuario al principio del mensaje; devuelve también el texto sin el prefijo. */
-export function parseOverride(text: string): { clase?: JobClass; rest: string } {
+export function parseOverride(text: string): { clase?: JobClass; route?: Route; rest: string } {
   const match = OVERRIDE.exec(text);
   if (!match) return { rest: text };
   const key = fold(match[1]!);
-  const clase: JobClass = key === "luna" ? "mecanico" : key === "sol" ? "ordinario" : key === "sol high" ? "riesgo" : key as JobClass;
-  return { clase, rest: text.slice(match[0].length) };
+  return { ...(NAMED[key] ?? { clase: key as JobClass }), rest: text.slice(match[0].length) };
 }

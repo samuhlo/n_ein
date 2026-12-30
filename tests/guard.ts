@@ -197,7 +197,8 @@ passes("rg 'DROP TABLE' docs");
 // Los permisos de la sesión: quién decide en cada modo y qué vuelve al agente.
 // =============================================================================
 const project = realpathSync(mkdtempSync(join(tmpdir(), "permisos-")));
-process.env.N_EIN_MODELS_FILE = join(project, "sin-ajustes.json");
+// Quien revisa sale de la tabla: varios modelos, para ver a cuál se pregunta.
+process.env.N_EIN_MODELS_FILE = join(import.meta.dir, "fixtures/models-by-class.json");
 process.env.N_EIN_LANG_FILE = join(project, "sin-idioma.json");
 const { default: registerGuard } = await import("../pi-package/extensions/guard.ts");
 const { opinionIn, transcript } = await import("../pi-package/extensions/risk-review.ts");

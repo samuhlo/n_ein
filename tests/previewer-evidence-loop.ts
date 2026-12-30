@@ -12,6 +12,9 @@ import { PROBE_PROTOCOL } from "../previewer/src/probe-result.ts";
 import { handoffBrief } from "../previewer/src/handoff.ts";
 import type { AgentRequest } from "../previewer/src/runner.ts";
 
+// Quien ejecuta la prueba puede ser un agente: su modelo no es el autor de estos repositorios.
+for (const name of ["N_EIN_AUTHOR_MODEL", "CLAUDECODE"]) delete process.env[name];
+
 const root = resolve(import.meta.dir, "..");
 const area = realpathSync(mkdtempSync(join(tmpdir(), "nein-evidence-loop-")));
 const repo = join(area, "repo");

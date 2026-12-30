@@ -9,6 +9,9 @@ import type { AgentRequest, AgentResult } from "../previewer/src/runner.ts";
 import { ReviewStore } from "../previewer/src/store.ts";
 import { buildView } from "../previewer/src/view-model.ts";
 
+// Quien ejecuta la prueba puede ser un agente: su modelo no es el autor de estos repositorios.
+for (const name of ["N_EIN_AUTHOR_MODEL", "CLAUDECODE"]) delete process.env[name];
+
 const packageRoot = resolve(import.meta.dir, "..");
 const scratch = realpathSync(mkdtempSync(join(tmpdir(), "nein-previewer-context-")));
 process.env.N_EIN_HOME = join(scratch, "home");

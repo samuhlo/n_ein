@@ -62,7 +62,7 @@ async function open(root: string, given: string[]): Promise<number> {
   const voice = [read(join(root, "pi-package/persona.md")), read(join(root, "pi-package/flow.md")), languageOf(place), memoryDirective()];
   // Claude usa el modelo de Claude Code; de n_ein solo toma el esfuerzo, si el usuario lo fijó en /nein:models.
   const { claudeEffort } = modelsOf(place);
-  for (const name of ["PI_CODING_AGENT_DIR", "PI_CODING_AGENT_SESSION_DIR"]) delete process.env[name];
+  for (const name of ["PI_CODING_AGENT_DIR", "PI_CODING_AGENT_SESSION_DIR", "N_EIN_AUTHOR_MODEL"]) delete process.env[name];
   Object.assign(process.env, { CLAUDE_CONFIG_DIR: claudeDir, N_EIN_ROOT: root, DO_NOT_TRACK: "1", ...(claudeEffort ? { N_EIN_CLAUDE_EFFORT: claudeEffort } : {}) });
   // El hook session.end del plugin deja aquí el id de la sesión vigente.
   const notes = takeNotes(process.pid);

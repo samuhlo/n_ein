@@ -55,6 +55,9 @@ function originHere({ pane, tab }: Herdr): Origin {
   return session ? { ...origin, socket, session } : origin;
 }
 
+/** Apunta a quién devolver la selección de esta rama. */
+export const rememberOrigin = (herdr: Herdr, found: Found, path: string): void => recordOrigin(path, originKey(found), originHere(herdr));
+
 /** Entrecomilla para fish y para sh; una ruta con comilla o barra invertida no se arriesga. */
 const quote = (text: string): string | undefined => (text === "" || /['\\\n]/.test(text) ? undefined : `'${text}'`);
 
@@ -88,6 +91,6 @@ export async function openElsewhere(herdr: Herdr | undefined, found: Found, pack
     return `${manual(found, chain)}\n▏ Herdr no la abrió: ${error instanceof Error ? error.message : String(error)}`;
   }
   // Sin poder apuntarlo, la TUI abre igual: `a` dirá que no sabe quién la pidió.
-  if (herdr.pane) try { recordOrigin(origins, originKey(found), originHere(herdr)); } catch { /* queda la frase para decirla a mano */ }
+  if (herdr.pane) try { rememberOrigin(herdr, found, origins); } catch { /* queda la frase para decirla a mano */ }
   return done;
 }

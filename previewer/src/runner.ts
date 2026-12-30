@@ -14,6 +14,7 @@ import { join } from "node:path";
 import { StringDecoder } from "node:string_decoder";
 import { langDirective, loadLang } from "../../pi-package/lang.ts";
 import { channelDir, loadModels } from "../../pi-package/models.ts";
+import { endGroup } from "./process.ts";
 import type { Usage } from "./store.ts";
 
 export type AgentRequest = {
@@ -200,24 +201,12 @@ export function piRunner(packageRoot: string): AgentRunner {
       complaint = (complaint + complained.write(chunk)).slice(-STDERR_TAIL);
     });
 
-    let stopped: string | null = null;
+    let stopped: string | null = null, ending: Promise<void> | undefined;
     // BLINDAJE -> Pi lanza procesos (tests, sondas): se para el grupo entero, no solo Pi.
     const stop = (reason: string): void => {
       if (stopped || child.pid === undefined) return;
       stopped = reason;
-      const group = -child.pid;
-      try {
-        process.kill(group, "SIGTERM");
-      } catch {
-        return;
-      }
-      setTimeout(() => {
-        try {
-          process.kill(group, "SIGKILL");
-        } catch {
-          // Ya terminó.
-        }
-      }, KILL_GRACE_MS).unref();
+      ending = endGroup(child.pid, KILL_GRACE_MS);
     };
     const timer = setTimeout(() => stop(`tiempo agotado (${Math.round(request.timeoutMs / 60_000)} min)`), request.timeoutMs);
     const onAbort = (): void => stop("cancelada");
@@ -230,6 +219,7 @@ export function piRunner(packageRoot: string): AgentRunner {
       clearTimeout(timer);
       request.signal.removeEventListener("abort", onAbort);
     });
+    await ending;
     if (pending) lines.push(pending);
     await Promise.all([new Promise((done) => events.end(done)), new Promise((done) => stderr.end(done))]);
 

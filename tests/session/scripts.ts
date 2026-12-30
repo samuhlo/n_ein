@@ -164,6 +164,11 @@ const CURATED: Script[] = [
       ...keys("ctrl+up", "ctrl+up", "ctrl+down", "ctrl+down", "shift+up", "alt+down"),
     ],
   },
+  {
+    ...base, name: "lo que sigue por su cuenta",
+    steps: [{ resize: [120, 40] }, ...["revisor · empezando", "revisor · 6 min", "revisor · 3 por valorar"].map((text): Step => ({ event: { type: "status", key: "nein-reviewer", text } })),
+      { event: { type: "status", key: "nein-jobs", text: "proceso build de la documentación entera · /nein:procesos" } }, ...SIZES, { event: { type: "status", key: "nein-reviewer", text: "" } }, { event: { type: "status", key: "nein-jobs", text: "" } }],
+  },
   ...(["full", "off"] as const).map((motion): Script => ({
     ...base, name: `movimiento ${motion}`, motion,
     steps: [{ resize: [120, 34] }, { wait: 3000 }, { text: "hola" }, { key: "enter" }, { wait: 80 }, { event: { type: "user", text: "hola" } }, { wait: 90 },

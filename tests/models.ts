@@ -2,7 +2,7 @@ import { strict as assert } from "node:assert";
 import { mkdtempSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { loadModels, saveClaudeEffort, saveModelChoice } from "../pi-package/models.ts";
+import { DEFAULT_REVIEWERS, loadModels, saveClaudeEffort, saveModelChoice } from "../pi-package/models.ts";
 import registerModels, { openModels } from "../pi-package/extensions/models.ts";
 import { visible } from "../pi-package/extensions/brand.ts";
 
@@ -19,12 +19,10 @@ process.env.N_EIN_CHANNEL = "dev";
 try {
   const defaults = loadModels(root);
   assert.equal(defaults.principal.model, "nein/auto", "por defecto, un modelo por encargo");
-  assert.deepEqual(defaults.routing.mecanico, { model: "openai-codex/gpt-6-luna", thinking: "high" }, "lo mecánico va a Luna high");
-  assert.deepEqual(
-    [defaults.routing.ordinario, defaults.routing.riesgo, defaults.routing.abierto],
-    [{ model: "openai-codex/gpt-6.2-sol", thinking: "medium" }, { model: "openai-codex/gpt-6.2-sol", thinking: "high" }, { model: "openai-codex/gpt-6.2-sol", thinking: "high" }],
-    "el resto va a Sol 6.2: medium en lo ordinario, high donde equivocarse cuesta caro",
-  );
+  const opus = { model: "claude-bridge/claude-opus-5-6", thinking: "medium" };
+  assert.deepEqual(defaults.routing, { mecanico: opus, ordinario: opus, riesgo: opus, abierto: opus }, "todas las clases van a Opus 5.6 medium");
+  assert.deepEqual(defaults.reviewers, { claude: { ...opus, thinking: "high" }, gpt: { model: "openai-codex/gpt-6.3-astra", thinking: "high" } });
+  assert.deepEqual(DEFAULT_REVIEWERS, defaults.reviewers, "la pareja de partida y la de runtime.json dicen lo mismo");
   assert.equal(defaults.overridden.length, 0);
   assert.equal(defaults.claudeEffort, null, "Sin ajuste, el esfuerzo de Claude lo decide Claude Code");
 
@@ -68,6 +66,8 @@ try {
   } as any;
   const type = (text: string) => [...text];
 
+  // Con modelos distintos por clase se ve que cambiar una fila no toca las demás.
+  writeFileSync(modelsFile, JSON.stringify({ schema: 1, agents: { mecanico: { model: "openai-codex/gpt-6-luna", thinking: "high" } }, reviewers: { gpt: { model: "openai-codex/gpt-6-sol", thinking: "high" } } }));
   // Principal: buscar luna y subir esfuerzo; mecánico: un paso más; ordinario: sol; claude: dos pasos (por defecto → low → medium).
   sessions = [[KEYS.enter, ...type("luna"), KEYS.enter, "e", KEYS.down, "e", KEYS.down, KEYS.enter, ...type("sol"), KEYS.enter, KEYS.down, KEYS.down, KEYS.down, "e", "e", KEYS["ctrl+s"]]];
   await openModels(ctx, kit);
@@ -75,7 +75,8 @@ try {
   assert.deepEqual(effective.principal, { model: "openai-codex/gpt-6-luna", thinking: "high" });
   assert.deepEqual(effective.routing.mecanico, { model: "openai-codex/gpt-6-luna", thinking: "xhigh" });
   assert.deepEqual(effective.routing.ordinario, { model: "openai-codex/gpt-6-sol", thinking: "medium" });
-  assert.deepEqual(effective.routing.riesgo, { model: "openai-codex/gpt-6.2-sol", thinking: "high" }, "la clase intacta conserva el valor del paquete");
+  assert.deepEqual(effective.routing.riesgo, opus, "la clase intacta conserva el valor del paquete");
+  assert.equal(effective.reviewers.gpt.model, "openai-codex/gpt-6-sol", "guardar desde el panel conserva los revisores elegidos");
   assert.equal(effective.claudeEffort, "medium");
   assert.equal(statSync(modelsFile).mode & 0o777, 0o600);
   assert.ok(notices.some((item) => item.includes("reinicia Pi")) && notices.some((item) => item.includes("próximo encargo")) && notices.some((item) => item.includes("al abrir Claude")) && notices.some((item) => item.includes("mecánico")));

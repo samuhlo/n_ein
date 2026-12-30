@@ -35,7 +35,7 @@ Requisitos externos comprobados: Bash, curl, certificados CA, Git y ripgrep; SHA
 
 ## Comprobaciones
 
-- `scripts/check.sh`: suite de Go/TS/shell, Pi determinista, tipos y smoke. `N_EIN_REQUIRE_CLAUDE=1` convierte un host Claude ausente en fallo explícito; localmente, la omisión se registra como pendiente.
+- `scripts/check.sh`: suite de Go/TS/shell, Pi determinista, tipos y smoke. `N_EIN_REQUIRE_CLAUDE=1` convierte un host Claude ausente en fallo explícito, y `N_EIN_REQUIRE_SANDBOX=1` hace lo mismo si el aislamiento del revisor (`sandbox-exec` o `bwrap`) no se puede usar; localmente, la omisión se registra como pendiente. En Ubuntu 24.04 no basta con instalar `bubblewrap`: AppArmor lo bloquea a usuarios normales, y la CI lo permite con `kernel.apparmor_restrict_unprivileged_userns=0`.
 - `scripts/build-release.sh <versión> [salida]`: binarios nativos, manifiesto, instalación desde tarball, bootstrap y ejecutable de instalación con hashes. `build-preview.sh` continúa como entrada compatible.
 - `scripts/installer-e2e.sh <assets> <versión>`: servidor local con el contrato de releases; el curl real descarga esos bytes. El PATH inicial no contiene Node ni Bun. Instala, arranca Pi con proveedor determinista, crea/consulta índice CodeGraph, repite, rechaza una descarga corrupta, actualiza desde preview.3, restaura y desinstala. Comprueba auth/sesiones/modelos/preferencias con fixtures propios, sin credenciales reales.
 - `scripts/verify-release-assets.py <assets> <versión> <commit>`: compara manifiestos de ambas plataformas, todo el contenido declarado, modos y hashes, y que los instaladores del bootstrap sean los mismos del paquete. Entre plataformas solo cambian el instalador y el launcher compilado.

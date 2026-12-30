@@ -48,6 +48,17 @@ for (const [rule, why] of [
   [/move the file to `docs\/work\/closed\/`/, "el cierre lo resume y lo archiva"],
   [/read the active work document up to its log/, "al retomar se lee hasta el registro"],
 ] as const) assert.match(flow, rule, `flow.md: ${why}`);
+// El riesgo se declara siempre, y solo el alto lanza la revisión independiente: sin esperar, sin corregir por su cuenta y sin encadenar otra.
+const previewer = readFileSync(join(skillsDir, "previewer/SKILL.md"), "utf8");
+for (const [text, rule, why] of [
+  [flow, /`Riesgo: <item> — <what it touches>`, or `Riesgo: ninguno`/, "la línea de riesgo cierra cada cambio de código"],
+  [flow, /start p_reviewer after the last commit, without asking: `"\$N_EIN_ROOT\/bin\/n-ein-previewer" review --background --risk/, "el riesgo alto lanza el revisor"],
+  [flow, /do not wait for it or poll it, and fix nothing it finds until the user says/, "ni espera ni corrige por su cuenta"],
+  [flow, /those fixes do not launch another one/, "aplicar una revisión no encadena otra"],
+  [flow, /asked not to review or not to spend, skip it/, "un límite del usuario manda"],
+  [previewer, /review --background --risk/, "previewer: la orden en segundo plano"],
+] as const) assert.match(text, rule, why);
+assert.doesNotMatch(flow, /Never open it unasked/);
 assert.doesNotMatch(flow, /read `WORK\.md` in full/, "flow.md ya no pide leer el documento entero");
 // Una skill reparte su detalle en ficheros propios: un enlace que no llega a ninguno deja al agente sin él.
 for (const name of readdirSync(skillsDir)) {

@@ -102,7 +102,7 @@ assert.ok(
   !automatic.tools.includes("nein_team"),
   "ordinary Pi has no delegation tool",
 );
-const selected = run("[sol] Corrige una errata del README");
+const selected = run("[ordinario] Corrige una errata del README");
 assert.deepEqual(
   selected.models,
   ["capable", "capable"],

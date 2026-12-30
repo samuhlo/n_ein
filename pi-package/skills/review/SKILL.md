@@ -1,6 +1,6 @@
 ---
 name: review
-description: "Review the changes since a fixed point against what was asked (Spec) and the repo's standards (Standards), probing the behaviour instead of trusting the diff. Use to review a branch, a PR, work in progress or a task's commit, when the user asks to review since X, and before closing a high-risk change."
+description: "Review the changes since a fixed point against what was asked (Spec) and the repo's standards (Standards), probing the behaviour instead of trusting the diff. Use to review a branch, a PR, work in progress or a task's commit, when the user asks to review since X, and before closing a high-risk change that p_reviewer could not review."
 ---
 
 Review the diff between `HEAD` and a fixed point yourself, in two passes kept apart: **Spec** first (does it do what was asked?), then **Standards** (is it written the way this repo writes code?). A clean diff that builds the wrong thing fails Spec; the right thing written against the conventions fails Standards. Report them separately.

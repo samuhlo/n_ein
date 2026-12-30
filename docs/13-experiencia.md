@@ -24,7 +24,7 @@ Fuentes: [paleta](https://github.com/Gentleman-Programming/gentle-shell/blob/f24
 
 ## Integración
 
-La paleta usa acciones existentes y las nuevas. Los procesos publican hechos y las sesiones resúmenes acotados. El encargo combina documento y registros sin inferir autorización ni convertir un fallo auxiliar en veto. p_reviewer mantiene invocación explícita con coste. Diseño usa archivos del proyecto y un servidor loopback con acceso acotado.
+La paleta usa acciones existentes y las nuevas. Los procesos publican hechos y las sesiones resúmenes acotados. El encargo combina documento y registros sin inferir autorización ni convertir un fallo auxiliar en veto. p_reviewer mantiene invocación explícita con coste (desde el [30 de diciembre](decisiones/2026-12-30-revisor-por-riesgo.md), el riesgo alto lo lanza solo). Diseño usa archivos del proyecto y un servidor loopback con acceso acotado.
 
 Se comprueban las APIs de cada host antes de anunciar paridad. Cuando un host aporta procesos/avisos, se conservan sus capacidades nativas. Pi permanece fijado salvo que una necesidad demostrada requiera actualizarlo y se valide el paquete.
 

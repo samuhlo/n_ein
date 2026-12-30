@@ -14,10 +14,12 @@ import { randomUUID } from "node:crypto";
 import { chmodSync, closeSync, fsyncSync, mkdirSync, openSync, renameSync, rmSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
 import { channelDir } from "../../pi-package/models.ts";
+import { alive, self, type Owner } from "./process.ts";
 import type { Citation, Finding, Kind, Probe, Severity, TourStep } from "./finding.ts";
 import { storedProbe } from "./probe-result.ts";
 import type { Screenshot } from "./screenshots.ts";
 import type { Spec } from "./spec.ts";
+import type { Suite } from "./suite.ts";
 
 export const VERDICTS = ["vale", "descartar", "investigar"] as const;
 export type Verdict = (typeof VERDICTS)[number];
@@ -48,6 +50,8 @@ export type Run = {
   model: string;
   thinking: string;
   fallback: { requested: string; reason: string } | null;
+  /** El modelo que escribió el código, si se supo. */
+  author: string | null;
   status: RunStatus;
   error: string | null;
   summary: string;
@@ -62,6 +66,12 @@ export type Run = {
   spec: Spec | null;
   /** Capturas guardadas en la carpeta de la ejecución (`runDirOf`). */
   screenshots: Screenshot[];
+  /** El proceso que la lleva; null en las anteriores al esquema 8. */
+  owner: Owner | null;
+  /** El riesgo alto que declaró el encargo, si lo hubo. */
+  risk: string | null;
+  /** La suite del proyecto antes del modelo; null si no llegó a intentarse. */
+  suite: Suite | null;
   started: string;
   ended: string | null;
 };
@@ -106,7 +116,18 @@ export type RunResult = {
 // omisiones esperadas de la suite, separadas de lo pendiente, y sus capturas.
 // La v7 guarda qué modelo se pidió cuando la revisión la hizo el de respaldo y, en cada
 // hallazgo, si es de seguridad y si ya estaba antes de la rama.
-const SCHEMA = 7;
+// La v8 guarda qué proceso lleva cada revisión, el riesgo declarado que la lanzó
+// y el resultado de la suite del proyecto.
+// La v9 guarda qué modelo escribió el código: decide cuál lo revisa.
+// La v10 guarda qué revisión espera turno en cada rama.
+const SCHEMA = 10;
+/** Una revisión que espera a que acabe la que está en marcha en su rama, y el proceso que la espera. */
+export type Queued = { baseSha: string; headSha: string; risk: string; owner: Owner };
+/** La rama ya tiene una revisión en marcha: quien pueda esperar, que espere. */
+export class BusyError extends Error {}
+/** Sin dueño guardado solo queda la edad: ninguna revisión dura tanto. */
+const LOST_MS = 3 * 3_600_000;
+const INTERRUPTED = "interrumpida: el proceso que revisaba terminó sin cerrarla";
 
 /** Registros de una ejecución (eventos, sesión, capturas): `~/.n_ein/<canal>/previewer/runs/<id>`. */
 export function runDirOf(packageRoot: string, runId: string): string {
@@ -122,7 +143,7 @@ type SessionRow = { id: string; repo: string; branch: string; pr_url: string | n
 type RunRow = {
   id: string; session_id: string; base_sha: string; head_sha: string; model: string; thinking: string; status: RunStatus;
   error: string | null; summary: string; tour: string; gaps: string; rejected: string; usage: string | null; started: string; ended: string | null;
-  spec: string | null; skipped: string; screenshots: string; fallback: string | null;
+  spec: string | null; skipped: string; screenshots: string; fallback: string | null; owner: string | null; risk: string | null; suite: string | null; author: string | null;
 };
 type FindingRow = {
   id: string; session_id: string; run_id: string; head_sha: string; kind: Kind; severity: Severity; title: string; plain: string;
@@ -142,7 +163,8 @@ function run(row: RunRow): Run {
   return {
     id: row.id, sessionId: row.session_id, baseSha: row.base_sha, headSha: row.head_sha, model: row.model, thinking: row.thinking,
     fallback: row.fallback ? JSON.parse(row.fallback) : null, status: row.status, error: row.error, summary: row.summary, tour: JSON.parse(row.tour), gaps: JSON.parse(row.gaps), skipped: JSON.parse(row.skipped), rejected: JSON.parse(row.rejected),
-    usage: row.usage ? JSON.parse(row.usage) : null, spec: row.spec ? JSON.parse(row.spec) : null, screenshots: JSON.parse(row.screenshots), started: row.started, ended: row.ended,
+    usage: row.usage ? JSON.parse(row.usage) : null, spec: row.spec ? JSON.parse(row.spec) : null, screenshots: JSON.parse(row.screenshots),
+    owner: row.owner ? JSON.parse(row.owner) : null, risk: row.risk, author: row.author, suite: row.suite ? JSON.parse(row.suite) : null, started: row.started, ended: row.ended,
   };
 }
 
@@ -168,6 +190,7 @@ export class ReviewStore {
     this.db.run("PRAGMA foreign_keys = ON");
     this.db.run("PRAGMA busy_timeout = 5000");
     this.migrate(path);
+    this.reap();
   }
 
   static forPackage(packageRoot: string): ReviewStore {
@@ -234,6 +257,9 @@ export class ReviewStore {
         this.db.run("ALTER TABLE findings ADD COLUMN security INTEGER NOT NULL DEFAULT 0");
         this.db.run("ALTER TABLE findings ADD COLUMN preexisting INTEGER NOT NULL DEFAULT 0");
       }
+      if (version < 8) for (const column of ["owner", "risk", "suite"]) this.db.run(`ALTER TABLE runs ADD COLUMN ${column} TEXT`);
+      if (version < 9) this.db.run("ALTER TABLE runs ADD COLUMN author TEXT");
+      if (version < 10) this.db.run("ALTER TABLE sessions ADD COLUMN queued TEXT");
       this.db.run(`PRAGMA user_version = ${SCHEMA}`);
     }).immediate();
   }
@@ -290,10 +316,68 @@ export class ReviewStore {
     return this.db.query<SessionRow, []>("SELECT * FROM sessions ORDER BY rowid DESC").all().map(session);
   }
 
-  startRun(input: { sessionId: string; baseSha: string; headSha: string; model: string; thinking: string;
+  /** Cierra como fallidas las revisiones cuyo proceso ya no existe: nadie más va a terminarlas. */
+  reap(): void {
+    const lost = this.db.query<{ id: string; owner: string | null; started: string }, []>("SELECT id, owner, started FROM runs WHERE status = 'running'").all()
+      .filter(({ owner, started }) => (owner ? !alive(JSON.parse(owner)) : Date.now() - Date.parse(started) > LOST_MS));
+    for (const { id } of lost)
+      this.db.query("UPDATE runs SET status = 'failed', error = $error, ended = $ended WHERE id = $id AND status = 'running'").run({ id, error: INTERRUPTED, ended: now() });
+  }
+
+  /** Quién escribió el código, según la última revisión de la sesión que lo supo. */
+  author(sessionId: string): string | null {
+    return this.runs(sessionId).findLast((item) => item.author)?.author ?? null;
+  }
+
+  /** La revisión en marcha de una sesión, si la hay. */
+  running(sessionId: string): Run | null {
+    return this.runs(sessionId).filter((item) => item.status === "running").at(-1) ?? null;
+  }
+
+  /** La que espera turno, si quien la espera sigue vivo. */
+  queued(sessionId: string): Queued | null {
+    const row = this.db.query<{ queued: string | null }, [string]>("SELECT queued FROM sessions WHERE id = ?").get(sessionId);
+    const waiting: Queued | null = row?.queued ? JSON.parse(row.queued) : null;
+    return waiting && alive(waiting.owner) ? waiting : null;
+  }
+
+  /** Se pone a la cola. Solo cabe una: sustituye a la que esperase, cuyo trabajo ya está en la rama, y se queda también con su riesgo. */
+  enqueue(sessionId: string, range: { baseSha: string; headSha: string }, risk: string): Queued {
+    return this.db.transaction(() => {
+      const before = this.queued(sessionId)?.risk ?? "";
+      const mine: Queued = { baseSha: range.baseSha, headSha: range.headSha, risk: [before, risk].filter(Boolean).join(" · "), owner: self() };
+      this.db.query("UPDATE sessions SET queued = ? WHERE id = ?").run(JSON.stringify(mine), sessionId);
+      return mine;
+    }).immediate();
+  }
+
+  /** Si `waiting` conserva su sitio en la cola. */
+  holds(sessionId: string, waiting: Queued): boolean {
+    return this.db.query<{ queued: string | null }, [string]>("SELECT queued FROM sessions WHERE id = ?").get(sessionId)?.queued === JSON.stringify(waiting);
+  }
+
+  /** Saca de la cola a `waiting`, o a la que haya. Dice si estaba: otra más nueva pudo ocupar su sitio. */
+  dequeue(sessionId: string, waiting?: Queued): boolean {
+    const own = waiting ? JSON.stringify(waiting) : null;
+    return this.db.query("UPDATE sessions SET queued = NULL WHERE id = $id AND queued IS NOT NULL AND ($own IS NULL OR queued = $own)").run({ id: sessionId, own }).changes > 0;
+  }
+
+  recordSuite(runId: string, suite: Suite): void {
+    this.db.query("UPDATE runs SET suite = ? WHERE id = ?").run(JSON.stringify(suite), runId);
+  }
+
+  /** `alone`: no empieza si la sesión ya tiene otra en marcha o esperando; `turn` es el sitio en la cola de quien empieza, y lo deja. */
+  startRun(input: { sessionId: string; baseSha: string; headSha: string; model: string; thinking: string; alone?: boolean; turn?: Queued; risk?: string; author?: string | null;
     chain?: { revisionId: string; position: number; token: string } }): Run {
-    const id = randomUUID();
+    const id = randomUUID(), owner = JSON.stringify(self());
+    if (input.alone) this.reap();
     this.db.transaction(() => {
+      const busy = input.alone ? this.running(input.sessionId) : null;
+      if (busy) throw new BusyError(`ya hay una revisión en marcha de esta rama, sobre ${busy.headSha.slice(0, 12)}; espera a que acabe o párala con «nein previewer stop»`);
+      // GUARD -> Quien llega cuando la rama queda libre no adelanta a quien esperaba: acabaría vigente la más antigua.
+      if (input.turn ? !this.holds(input.sessionId, input.turn) : input.alone && this.queued(input.sessionId))
+        throw new BusyError("hay otra revisión de esta rama esperando su turno; espera a que acabe o quítala con «nein previewer stop»");
+      if (input.turn) this.dequeue(input.sessionId, input.turn);
       if (input.chain) {
         const revision = this.db.query<{ session_id: string; plan: string; lease_token: string | null }, [string]>(
           "SELECT r.session_id,r.plan,c.lease_token FROM chain_revisions r JOIN chains c ON c.session_id=r.session_id WHERE r.id=?").get(input.chain.revisionId);
@@ -307,9 +391,9 @@ export class ReviewStore {
         for (let before = 0; before < input.chain.position; before++)
           if (attempts.find(a => a.position === before)?.status !== "done") throw new Error("los tramos anteriores deben terminar antes de continuar");
       }
-      this.db.query(`INSERT INTO runs (id, session_id, base_sha, head_sha, model, thinking, status, started)
-        VALUES ($id, $session, $base, $head, $model, $thinking, 'running', $started)`).run({
-        id, session: input.sessionId, base: input.baseSha, head: input.headSha, model: input.model, thinking: input.thinking, started: now(),
+      this.db.query(`INSERT INTO runs (id, session_id, base_sha, head_sha, model, thinking, status, started, owner, risk, author)
+        VALUES ($id, $session, $base, $head, $model, $thinking, 'running', $started, $owner, $risk, $author)`).run({
+        id, owner, risk: input.risk || null, author: input.author ?? null, session: input.sessionId, base: input.baseSha, head: input.headSha, model: input.model, thinking: input.thinking, started: now(),
       });
       if (input.chain) this.db.query("INSERT INTO chain_runs VALUES (?,?,?)").run(input.chain.revisionId, input.chain.position, id);
     }).immediate();

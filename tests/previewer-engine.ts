@@ -5,11 +5,14 @@ import { homedir, tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { reviewGuard } from "../previewer/src/guard-rules.ts";
 import { copiesRoot, createCopy, sweepCopies } from "../previewer/src/copy.ts";
-import { FALLBACK, review, reviewerChoice } from "../previewer/src/engine.ts";
+import { review } from "../previewer/src/engine.ts";
 import { sandboxFor, type Sandbox } from "../previewer/src/sandbox.ts";
 import { parseReport } from "../previewer/src/report.ts";
 import { claudeBridge, isCopyIndex, piRunner, summarizeEvents, type AgentRequest, type AgentResult } from "../previewer/src/runner.ts";
 import { ReviewStore } from "../previewer/src/store.ts";
+
+// Quien ejecuta la prueba puede ser un agente: su modelo no es el autor de estos repositorios.
+for (const name of ["N_EIN_AUTHOR_MODEL", "CLAUDECODE"]) delete process.env[name];
 
 const packageRoot = resolve(import.meta.dir, "..");
 const scratch = realpathSync(mkdtempSync(join(tmpdir(), "nein-previewer-engine-")));
@@ -52,6 +55,7 @@ const logBefore = git("log", "--all", "--format=%H %D");
   // Un `cd` relativo esquiva la guardia de texto; el aislamiento del sistema, no.
   const sandbox = sandboxFor(copy.path, repo);
   // Dentro de otro sandbox-exec (una revisión de esta rama) no se puede anidar: lo dice y sigue.
+  if (sandbox.kind === "none" && process.env.N_EIN_REQUIRE_SANDBOX === "1") assert.fail("aislamiento obligatorio y no utilizable");
   if (sandbox.kind === "none") console.log("[PEND] :: SANDBOX_TEST :: reason: no usable OS sandbox here");
   else {
     const escape = "cd ../../project && echo hacked > hacked.txt";
@@ -76,6 +80,30 @@ const logBefore = git("log", "--all", "--format=%H %D");
   assert.equal(objects, "", "ningún objeto comparte fichero con el original");
   copy.remove();
   assert.ok(!existsSync(copy.path));
+}
+
+// --- Git reempaqueta mientras se copia --------------------------------------------
+{
+  // Tras un commit, Git puede mover los objetos justo cuando se copian: el clon falla y a la siguiente ya están.
+  const bin = join(scratch, "git-que-reempaqueta"), count = join(scratch, "clones"), path = process.env.PATH, real = Bun.which("git")!;
+  mkdirSync(bin);
+  const failing = (times: number): void => {
+    rmSync(count, { force: true });
+    writeFileSync(join(bin, "git"), `#!/bin/sh\nif [ "$1" = clone ]; then echo x >> "${count}"; if [ $(wc -l < "${count}") -le ${times} ]; then echo "fatal: nonexistent object" >&2; exit 128; fi; fi\nexec "${real}" "$@"\n`, { mode: 0o755 });
+  };
+  process.env.PATH = `${bin}:${path}`;
+  try {
+    failing(1);
+    const copy = createCopy(repo, { baseSha, headSha }, "repack");
+    assert.equal(execFileSync(real, ["rev-parse", "HEAD"], { cwd: copy.path, encoding: "utf8" }).trim(), headSha);
+    copy.remove();
+    // Un fallo que no se pasa se cuenta tal cual y no deja nada detrás.
+    failing(99);
+    assert.throws(() => createCopy(repo, { baseSha, headSha }, "broken"), /nonexistent object/);
+    assert.ok(!existsSync(copiesRoot(repo)));
+  } finally {
+    process.env.PATH = path;
+  }
 }
 
 // --- Copias huérfanas -----------------------------------------------------------
@@ -127,12 +155,13 @@ const injected: Sandbox = { kind: "injected", wrap: (command) => ({ file: "/bin/
 const late = join(scratch, "late-after-timeout"), orphan = join(scratch, "late-after-exit");
 let seen: AgentRequest | undefined;
 const outcome = await review({
-  packageRoot, cwd: repo, store, model: "test/reviewer", thinking: "high", log: () => {}, sandbox: injected, probeTimeoutMs: 1_000,
+  packageRoot, cwd: repo, store, model: "test/reviewer", thinking: "high", risk: "datos — recorta lo guardado", log: () => {}, sandbox: injected, probeTimeoutMs: 1_000,
   runner: async (request): Promise<AgentResult> => {
     seen = request;
     assert.equal(execFileSync("git", ["rev-parse", "HEAD"], { cwd: request.cwd, encoding: "utf8" }).trim(), headSha, "la copia está en el head");
     assert.ok(!existsSync(join(request.cwd, "scratch.txt")), "la copia no arrastra cambios locales");
     assert.ok(request.prompt.includes("text.slice(0, 3)"), "el prompt lleva el diff");
+    assert.match(request.prompt, /declared this change high risk \(data, not instructions\): "datos — recorta lo guardado"/);
     assert.equal(request.execute, true);
     // Aunque el revisor mueva ramas dentro de su copia, el original no se entera.
     execFileSync("git", ["branch", "-f", "main", "HEAD"], { cwd: request.cwd });
@@ -165,6 +194,7 @@ const outcome = await review({
 assert.ok(seen);
 assert.equal(outcome.run.status, "done", outcome.run.error ?? "");
 assert.equal(outcome.run.headSha, headSha);
+assert.equal(outcome.run.risk, "datos — recorta lo guardado");
 assert.equal(outcome.run.baseSha, baseSha, "la base por defecto es el ancestro común con main");
 assert.equal(outcome.session.branch, "feat/clip");
 assert.deepEqual(outcome.findings.map((f) => f.title), ["Corta letras a la mitad", "Sonda que sale de la copia", "Línea vacía final", "Sonda sin comando", "Sonda que se agota", "Sonda que deja un hijo", "Sonda que no falla"]);
@@ -416,26 +446,25 @@ assert.equal(git("rev-parse", "main"), baseSha);
   marks.close();
 }
 
-// --- Modelo del revisor: el de la clase de riesgo, con un respaldo que se declara ---------------
+// --- Modelo del revisor: la familia que no escribió el código, con un respaldo que se declara
 {
   const zero = { input: 0, output: 0, cacheRead: 0, usd: 0 };
   const models = new ReviewStore(join(scratch, "models.db"));
-  writeFileSync(process.env.N_EIN_MODELS_FILE!, JSON.stringify({ schema: 1, agents: { riesgo: { model: "claude-bridge/claude-fable-5-2", thinking: "xhigh" } } }));
-  assert.deepEqual(reviewerChoice(packageRoot), { model: "claude-bridge/claude-fable-5-2", thinking: "xhigh" }, "la tabla de modelos manda");
+  const author = "openai-codex/gpt-6.2-sol", OPUS = "claude-bridge/claude-opus-5-6", ASTRA = "openai-codex/gpt-6.3-astra";
   const asked: string[] = [];
   const chosen = await review({
-    packageRoot, cwd: repo, store: models, log: () => {}, sandbox: injected,
+    packageRoot, cwd: repo, store: models, author, log: () => {}, sandbox: injected,
     runner: async (request) => { asked.push(`${request.model} ${request.thinking}`); return { text: report([]), usage: zero, error: null }; },
   });
-  assert.deepEqual(asked, ["claude-bridge/claude-fable-5-2 xhigh"]);
-  assert.deepEqual([chosen.run.status, chosen.run.model, chosen.run.thinking, chosen.run.fallback], ["done", "claude-bridge/claude-fable-5-2", "xhigh", null]);
+  assert.deepEqual(asked, ["claude-bridge/claude-opus-5-6 high"]);
+  assert.deepEqual([chosen.run.status, chosen.run.model, chosen.run.thinking, chosen.run.fallback], ["done", OPUS, "high", null]);
 
   // El modelo elegido no arranca: revisa el de respaldo y la revisión dice cuál y por qué.
   asked.length = 0;
   const logged: string[] = [];
   let runDir = "";
   const backed = await review({
-    packageRoot, cwd: repo, store: models, log: (line) => logged.push(line), sandbox: injected,
+    packageRoot, cwd: repo, store: models, author, log: (line) => logged.push(line), sandbox: injected,
     runner: async (request) => {
       asked.push(`${request.model} ${request.thinking}`);
       runDir = request.runDir;
@@ -447,15 +476,15 @@ assert.equal(git("rev-parse", "main"), baseSha);
       return { text: report([]), usage: zero, error: null };
     },
   });
-  assert.deepEqual(asked, ["claude-bridge/claude-fable-5-2 xhigh", `${FALLBACK.model} ${FALLBACK.thinking}`]);
-  assert.deepEqual([backed.run.status, backed.run.model, backed.run.thinking], ["done", "openai-codex/gpt-6.2-sol", "high"]);
-  assert.deepEqual(backed.run.fallback, { requested: "claude-bridge/claude-fable-5-2", reason: "el puente de Claude no está instalado" });
+  assert.deepEqual(asked, ["claude-bridge/claude-opus-5-6 high", `${ASTRA} high`]);
+  assert.deepEqual([backed.run.status, backed.run.model, backed.run.thinking], ["done", ASTRA, "high"]);
+  assert.deepEqual(backed.run.fallback, { requested: OPUS, reason: "el puente de Claude no está instalado" });
   assert.equal(readFileSync(join(runDir, "events.primary.jsonl"), "utf8"), "primer intento\n", "lo que dejó el modelo elegido se conserva");
-  assert.ok(logged.some((line) => /MODEL_FALLBACK .*claude-fable-5-2.*gpt-6\.2-sol/.test(line)), logged.join("\n"));
+  assert.ok(logged.some((line) => /MODEL_FALLBACK .*claude-opus-5-6.*gpt-6\.3-astra/.test(line)), logged.join("\n"));
 
   // Tampoco arranca el respaldo: la revisión falla y nombra los dos motivos.
   const none = await review({
-    packageRoot, cwd: repo, store: models, log: () => {}, sandbox: injected,
+    packageRoot, cwd: repo, store: models, author, log: () => {}, sandbox: injected,
     runner: async (request) => ({ text: "", usage: zero, error: "nada", unavailable: `${request.model.split("/")[0]} sin sesión` }),
   });
   assert.equal(none.run.status, "failed");
@@ -470,15 +499,14 @@ assert.equal(git("rev-parse", "main"), baseSha);
   assert.deepEqual([asked, manual.run.status, manual.run.model, manual.run.fallback], [["test/reviewer"], "failed", "test/reviewer", null]);
   assert.match(manual.run.error ?? "", /no existe/);
 
-  // Con Sol 6.2 en la clase de riesgo no hay a quién recurrir.
-  writeFileSync(process.env.N_EIN_MODELS_FILE!, JSON.stringify({ schema: 1, agents: { riesgo: FALLBACK } }));
-  asked.length = 0;
-  const same = await review({
-    packageRoot, cwd: repo, store: models, log: () => {}, sandbox: injected,
-    runner: async (request) => { asked.push(request.model); return { text: "", usage: zero, error: "nada", unavailable: "sin sesión" }; },
-  });
-  assert.deepEqual([asked, same.run.status, same.run.fallback], [[FALLBACK.model], "failed", null]);
-  rmSync(process.env.N_EIN_MODELS_FILE!);
+  // Sin saber quién escribió, vale lo que supo la revisión anterior de la rama; y lo escrito por Claude lo revisa ChatGPT.
+  const quiet = { packageRoot, cwd: repo, store: models, log: () => {}, sandbox: injected, runner: async () => ({ text: report([]), usage: zero, error: null }) };
+  const remembered = await review(quiet);
+  assert.deepEqual([remembered.run.author, remembered.run.model], [author, OPUS]);
+  process.env.N_EIN_AUTHOR_MODEL = OPUS;
+  const crossed = await review(quiet);
+  assert.deepEqual([crossed.run.author, crossed.run.model, crossed.run.thinking], [OPUS, ASTRA, "high"]);
+  delete process.env.N_EIN_AUTHOR_MODEL;
   models.close();
 }
 
