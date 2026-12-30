@@ -27,6 +27,7 @@ import type { ModelChoice } from "../../pi-package/models.ts";
 import { authorHere, reviewersFor } from "./reviewer.ts";
 import { ReviewStore, runDirOf, type Queued, type Run, type RunResult, type Session, type StoredFinding } from "./store.ts";
 import type { ChainStage } from "./chains.ts";
+import { clean } from "../../session/src/text.ts";
 
 type Check = NonNullable<RunResult["checks"]>[number];
 
@@ -229,7 +230,7 @@ async function rerunProbe(context: ProbeContext, proposed: NonNullable<ProposedF
 }
 
 export async function review(options: ReviewOptions): Promise<ReviewOutcome> {
-  const log = options.log ?? ((line: string) => process.stderr.write(`${line}\n`));
+  const log = options.log ?? ((line: string) => process.stderr.write(`${clean(line)}\n`));
   const range = options.range ?? resolveRange(options.cwd, { base: options.base, head: options.head });
   const store = options.store ?? ReviewStore.forPackage(options.packageRoot);
   const signal = options.signal ?? new AbortController().signal;

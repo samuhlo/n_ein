@@ -10,6 +10,7 @@ import { git } from "./git.ts";
 import { review, type ReviewOptions } from "./engine.ts";
 import { authorHere, reviewersFor } from "./reviewer.ts";
 import { alive, self } from "./process.ts";
+import { clean } from "../../session/src/text.ts";
 import { ReviewStore, type RunStatus, type Session, type StoredFinding } from "./store.ts";
 
 export type ChainStage = { name: string; kind: "change" | "integration"; base: string; head: string; baseSha: string; headSha: string; prUrl: string | null };
@@ -198,7 +199,7 @@ export async function reviewChain(options: ChainOptions): Promise<{ session: Ses
   let lease: ReturnType<ChainStore["begin"]> | null = null;
   try {
     lease = chains.begin(plan, fingerprint(), options.again);
-    const log = options.log ?? ((line: string) => process.stderr.write(`${line}\n`));
+    const log = options.log ?? ((line: string) => process.stderr.write(`${clean(line)}\n`));
     for (const [position, stage] of plan.stages.entries()) {
       if (options.signal?.aborted) break;
       if (fingerprint() !== lease.revision.fingerprint) throw new Error("el revisor cambió durante la cadena; reanuda con un snapshot nuevo");

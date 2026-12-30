@@ -129,6 +129,14 @@ try {
   const newFile = await run(project({ a: "1" }, { "comprueba.ts": "process.exit(3)", ...doc("`bun run ./comprueba.ts`") }));
   assert.deepEqual([newFile.suite?.outcome, /en la base, .*no declara el script/.test(newFile.suite?.reason ?? "")], ["failed", true], JSON.stringify(newFile.suite));
 
+  // [FLOW] Lo que la rama escribe en su comando no mueve la terminal de quien mira los avisos
+  const write = process.stderr.write;
+  let warned = "";
+  process.stderr.write = ((part: string) => { warned += part; return true; }) as typeof write;
+  try { await run(project({ a: "1" }, { a: "2", ...doc("`no-existe-\x1b[31mrojo\x1b[2J`") }), { log: undefined }); } finally { process.stderr.write = write; }
+  assert.match(warned, /SUITE :: outcome: not_run .*no-existe-rojo/);
+  assert.doesNotMatch(warned, /[\x00-\x08\x0b-\x1f\x7f-\x9f]/);
+
   // `bun test` no es un script: es el ejecutor de bun, y no necesita que nadie lo declare.
   assert.equal((await run(project({ "a.test.ts": 'import { test } from "bun:test"; test("x", () => {});' }, { b: "1", ...doc("`bun test`") }))).suite?.outcome, "passed");
 
